@@ -22,6 +22,7 @@ import { ComebackIntro, ComebackResult, ComebackStatus } from "../Comeback";
 import { CB_OUT, CB_TOP_CAP, CB_TOP_PLAYER, cbSumPill, cbTopWatch, cbYouPill, listNames } from "@/lib/comeback";
 import { useRevealHold, WatchTv } from "../WatchTv";
 import { useNoTv } from "../NoTv";
+import { Rating } from "../Poster";
 import { WhoAnswered } from "../WhoAnswered";
 import { AirportFact } from "../Airport";
 import { ClosestAnswer } from "../Closest";
@@ -246,7 +247,8 @@ export function PhoneMany({ pub, me, code, members = [] }: { pub: PubMany; me: M
           <div className="eyebrow mb-1" style={{ color: "var(--color-gold)" }}>Which {pub.dish.kind.toLowerCase()}? {pub.dish.ings.length} of {pub.dish.n}</div>
           <ol className="flex flex-col gap-0.5 text-15">{pub.dish.ings.map((t, i) => { const [qty, name] = splitIng(t); return <li key={i} className="flex gap-2 items-baseline"><b>{name}</b>{qty && <span className="text-13 text-[var(--color-ink-2)]">{qty}</span>}</li>; })}</ol>
         </div></div>)}
-      {g.key === "quiz" && pub.theme && <ToSide order={2}><div className="eyebrow text-center" style={{ color: "var(--color-gold)" }}>{pub.theme}</div></ToSide>}
+      {/* (with no TV, the question's level beside its theme, as the TV's poster rates it: 28 Nov) */}
+      {g.key === "quiz" && pub.theme && <ToSide order={2}><div className="eyebrow text-center" style={{ color: "var(--color-gold)" }}>{noTv && pub.level && <Rating level={pub.level} sm />}{pub.theme}</div></ToSide>}
       {/* (the host: the clock in the barrel's empty top-right corner, as with 2 teams: 21 Nov, the owner; one look, 22 Nov) */}
       {g.key === "roulette" && rr && (host ? <div className="relative"><RrPhone rr={rr} me={null} teams={rrT} host />
         {!spinning && <div className="absolute right-0" style={{ top: 28 }}><Clock deadline={pub.deadline} left={pub.left} timeUp={pub.timeUp} size={60} /></div>}</div>

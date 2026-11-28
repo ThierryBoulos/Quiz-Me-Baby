@@ -8,6 +8,7 @@ import { TEAM_MAX } from "@/lib/room";
 import { wholeSentences } from "@/lib/sentences";
 import { useEffect, useState } from "react";
 import { FitBody } from "../TvStage";
+import { Bill } from "../Poster";
 import { useToastOn } from "../Motion";
 import { MajorityJoin, MajorityRevealTv, MajorityTv, WhoPlaysTv } from "../MajorityGame";
 import { Clock, useSecondsLeft } from "../Clock";
@@ -110,7 +111,20 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
         {/* (the comeback: one screen for every setup, components/Comeback.tsx: 25 Nov) */}
         {pub.screen === "q" && g && g.key === "comeback" && pub.comeback && <ComebackQTv teams={T.map((t) => ({ name: t.name, color: t.color }))} c={pub.comeback} question={pub.question}
           clock={<Clock deadline={pub.deadline} left={pub.left} timeUp={pub.timeUp} size={130} />} sent={<Sent pub={pub} mascots />} />}
-        {pub.screen === "q" && g && (g.key === "quiz" || g.key === "sudden") && (<>
+        {/* tonight's bill (28 Nov, the owner: idea 2, option C): a question round's question beside its theme's poster,
+            the level as its rating; the clock and every team's state beside each other under the question (as with 2
+            teams with no lifelines) */}
+        {pub.screen === "q" && g && g.key === "quiz" && pub.theme && (() => { const len = (pub.question || "").length; return (
+          <Bill theme={pub.theme} level={pub.level} u={10}>
+            <div className="tp-now">Now showing · {pub.theme}</div>
+            <div className="font-bold" style={{ fontSize: len > 150 ? 30 : len > 96 ? 34 : len > 56 ? 40 : 46, lineHeight: 1.15 }}>{pub.question}</div>
+            <div className="flex items-center gap-6 w-full">
+              <Clock deadline={pub.deadline} left={pub.left} timeUp={pub.timeUp} size={120} />
+              {/* (up to 4 teams, one under the other, a small mascot before each name; 5 or more, one row of mascots) */}
+              <div className="flex-1 min-w-0"><Sent pub={pub} mascots column={!dense} /></div>
+            </div>
+          </Bill>); })()}
+        {pub.screen === "q" && g && (g.key === "sudden" || (g.key === "quiz" && !pub.theme)) && (<>
           {g.key === "sudden" && <div className="display text-36 leading-none" style={{ color: "var(--color-gold)" }}>First right answer wins the night</div>}
           {pub.theme && <div className="eyebrow text-18" style={{ color: "var(--color-gold)" }}>{pub.theme}</div>}
           <div className="font-bold max-w-[1100px]" style={{ fontSize: (pub.question || "").length > 160 ? 34 : (pub.question || "").length > 100 ? 40 : 50, lineHeight: 1.15 }}>{pub.question}</div>

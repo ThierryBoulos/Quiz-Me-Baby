@@ -5,6 +5,8 @@
    the mini-game intro with its rules. One look everywhere. */
 import { Curtains, MarqueeTitle, Spotlights } from "./Opening";
 import { FitLine } from "./Fit";
+import { useNoTv } from "./NoTv";
+import { Rating } from "./Poster";
 import { SK_ABOVE, SK_BAND2, skBand, skRules } from "./Stakes";
 import { RR_RULE3, rrRule1, rrRule2 } from "@/lib/roulette";
 import { AIRPORT } from "@/lib/minis/airport";
@@ -356,22 +358,26 @@ export function RoundIntro({ pub, canArm, onArm, size, busy }: { pub: Pub; canAr
 }
 
 /* ---- "QUESTION FOR TEAM A": the head of a question or a steal ---- */
-export function AskHead({ pub, you, go, size }: { pub: Pub; you?: string; go?: boolean; size: "tv" | "phone" }) {
+export function AskHead({ pub, you, go, size, bill }: { pub: Pub; you?: string; go?: boolean; size: "tv" | "phone"; bill?: boolean }) {
   const t = (pub.turn ?? 0) as 0 | 1, T = pub.teams, steal = pub.screen === "steal", tv = size === "tv";
+  /* (with no TV, the question's level before its theme, as the TV's poster rates it: 28 Nov) */
+  const noTv = useNoTv();
   const armed = !steal && !!pub.dbl?.[t];
   /* phones, a team's own question: one line, "THEME · Question for TEAM", so Send stays on screen (29 Oct, C18 B) */
   /* (the steal too, in one line: sideways, its four lines pushed the question off the left column: the 4 Nov audit, 1.20) */
   if (!tv) return (
     <div className="flex flex-col items-center text-center gap-1.5 max-w-full">
       <p className={"whofor w-full " + side(t)} style={{ fontSize: 18 }}>{steal ? <><span style={{ color: "var(--color-gold)" }}>Steal · </span>for <b><FitLine>{T[t].name}</FitLine></b>{!pub.noLl && <span className="nolife text-[var(--color-ink-2)]"> · no lifelines</span>}</>
-        : <><span className="text-[var(--color-ink-2)]">{pub.theme}{armed ? " · Double Points" : ""} · </span>Question for <b><FitLine>{T[t].name}</FitLine></b></>}</p>
+        : <><span className="text-[var(--color-ink-2)]">{noTv && pub.level && <Rating level={pub.level} sm />}{pub.theme}{armed ? " · Double Points" : ""} · </span>Question for <b><FitLine>{T[t].name}</FitLine></b></>}</p>
       {you && <p className={"you-line mt-1 " + (go ? "go" : "")}>{you}</p>}
     </div>);
   return (
-    <div className="flex flex-col items-center text-center gap-2">
-      <div className="q-theme" style={steal ? { borderColor: "var(--color-gold)", color: "var(--color-gold)", fontSize: tv ? 15 : undefined } : { fontSize: tv ? 15 : undefined }}>
+    /* (beside a poster, in its column on the left, so the poster can start right under the scores and end above the
+       teams' mascots in the bottom corners; the theme and Double points go on the line above the question: 28 Nov) */
+    <div className={"flex flex-col gap-2 " + (bill ? "items-start text-left" : "items-center text-center")}>
+      {!bill && <div className="q-theme" style={steal ? { borderColor: "var(--color-gold)", color: "var(--color-gold)", fontSize: tv ? 15 : undefined } : { fontSize: tv ? 15 : undefined }}>
         {steal ? "Steal" : pub.theme}{armed && <> &nbsp;·&nbsp; <span style={{ color: "var(--color-gold)" }}>Double points</span></>}
-      </div>
+      </div>}
       <p className={"whofor " + side(t)} style={{ fontSize: tv ? 30 : 18 }}>{steal ? "Steal for" : "Question for"} <b>{T[t].name}</b></p>
       {(steal || !tv) && <p className="reader" style={{ fontSize: tv ? 15 : 11 }}>
         {steal ? "No lifelines on a steal" : pub.captains?.[t] ? `Answer from ${pub.captains[t]} only` : "Only the captain's answer counts"}

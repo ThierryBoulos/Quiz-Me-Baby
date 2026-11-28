@@ -5,6 +5,7 @@ import { TEAM_MAX } from "@/lib/room";
 import { useEffect, useRef, useState } from "react";
 import { FitLine } from "./Fit";
 import { FitBody } from "./TvStage";
+import { Bill } from "./Poster";
 import { MajorityJoin, MajorityRevealTv, MajorityTv, WhoPlaysTv } from "./MajorityGame";
 import type { Pub, Two } from "@/lib/game";
 import { Clock, useAfter, useSecondsLeft } from "./Clock";
@@ -108,21 +109,30 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
       {/* the night's intro, before the first round: the plan, until Let's go */}
       {pub.intro && <NightIntroTv intro={pub.intro} who={pub.intro.go != null ? `${pub.captains?.[pub.intro.go as 0 | 1] || "The captain"} starts the game` : `${host || "The host"} starts the game`} />}
 
-      <FitBody className={"flex-1 flex flex-col items-center justify-center text-center enter " + (pub.screen === "ask" || pub.screen === "steal" ? "gap-4 spot rounded-[32px] relative isolate overflow-hidden " + (pub.turn === 1 ? "b" : "a") : pub.screen === "final" && recap ? "gap-3 recap-on" : "gap-6")} key={bodyKey}>
+      <FitBody className={"flex-1 flex flex-col items-center justify-center text-center enter " + (pub.screen === "ask" || pub.screen === "steal" ? "gap-4 spot rounded-[32px] relative isolate overflow-hidden " + (pub.theme ? "bill-top " : "") + (pub.turn === 1 ? "b" : "a") : pub.screen === "final" && recap ? "gap-3 recap-on" : "gap-6")} key={bodyKey}>
         {/* a steal: the light swings over from the team that missed to the one stealing */}
         {pub.screen === "steal" && <div className={"steal-beam " + (pub.turn === 1 ? "b" : "a")} aria-hidden />}
         {pub.screen === "roundIntro" && <div className="w-full max-w-[1080px]"><RoundIntro pub={pub} size="tv" /></div>}
 
-        {(pub.screen === "ask" || pub.screen === "steal") && (<>
-          <AskHead pub={pub} size="tv" />
-          {/* past ~88 letters a question takes three lines at 46: a size down keeps it to two, so the theme above never meets the bar's line */}
-          <div className="font-bold max-w-[1100px]" style={{ fontSize: (pub.question || "").length > 180 ? 30 : (pub.question || "").length > 88 ? 36 : 46, lineHeight: 1.15 }}>{pub.question}</div>
-          <div className="flex items-center gap-8">
-            <Clock deadline={pub.deadline} left={pub.left} timeUp={pub.timeUp} size={130} />
-            {pub.screen === "ask" && <div className="w-[560px]"><LifelineStrip pub={pub} t={(pub.turn ?? 0) as 0 | 1} size="tv" /></div>}
-          </div>
-          <div className="h-7 text-22 font-bold" style={{ color: tc(pub.turn) }}>{pub.sent?.[pub.turn ?? 0] ? `${T[pub.turn ?? 0].name} have answered…` : ""}</div>
-        </>)}
+        {(pub.screen === "ask" || pub.screen === "steal") && (() => {
+          /* tonight's bill (28 Nov, the owner: idea 2, option C): the question beside its theme's poster, the level as
+             its rating. With lifelines, the clock and the lifelines under the question and "… have answered" under
+             them; with none (off for the night, or a steal), "… have answered" beside the clock */
+          const ll = pub.screen === "ask" && !pub.noLl, len = (pub.question || "").length, t = (pub.turn ?? 0) as 0 | 1;
+          const said = <div className="h-7 text-22 font-bold" style={{ color: tc(t) }}>{pub.sent?.[t] ? `${T[t].name} have answered…` : ""}</div>;
+          return (<>
+            <Bill theme={pub.theme || ""} level={pub.level} u={10}>
+              <AskHead pub={pub} size="tv" bill />
+              <div className="tp-now">Now showing · {pub.theme}{pub.screen === "ask" && pub.dbl?.[t] && <> · <span style={{ color: "var(--color-gold-2, var(--color-gold))" }}>Double points</span></>}</div>
+              {/* the column is narrower beside the poster: a size down sooner keeps a long question to three lines */}
+              <div className="font-bold" style={{ fontSize: len > 150 ? 30 : len > 96 ? 34 : len > 56 ? 40 : 46, lineHeight: 1.15 }}>{pub.question}</div>
+              <div className="flex items-center gap-8">
+                <Clock deadline={pub.deadline} left={pub.left} timeUp={pub.timeUp} size={130} />
+                {ll ? <div className="w-[560px] shrink min-w-0"><LifelineStrip pub={pub} t={t} size="tv" /></div> : said}
+              </div>
+              {ll && said}
+            </Bill>
+          </>); })()}
 
         {/* the answer, the calls and who scores land on the drumroll's hit (BEAT_MS); then the points fly up */}
         {pub.screen === "answer" && pub.result && (<div className={"flex flex-col items-center gap-6 " + (pub.result.stolen ? "shake-beat" : "")}>

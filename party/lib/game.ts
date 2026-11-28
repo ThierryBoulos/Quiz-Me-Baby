@@ -18,6 +18,7 @@ export type Pub = {
   screen: string;                 // roundIntro | ask | steal | answer | roundScore | sudden | final | miniIntro | miniQ | closestReveal | miniSummary | flag… | dish…
   qid?: string;                   // the question on screen now — suggestions are filed under it
   r: number; N: number; theme?: string;
+  level?: string;                 // the question's level, its poster's rating on the TV (easy | medium | hard | expert: 28 Nov)
   turn?: 0 | 1;                   // the team answering (or stealing) now
   first?: 0 | 1;                  // who answers first this round
   question?: string;              // never set for flags or dishes: there the question IS the answer
@@ -220,3 +221,8 @@ export function preloadOf(key: string, qs: { flag?: string; id?: string; photo?:
   return undefined;
 }
 /* (each game's lines, Guess the Flag, Closest To Wins, Drop the Pin, Guess the Airport: lib/minis/, the game's one copy) */
+
+/* a question's level, for its poster's rating (tonight's bill, 28 Nov): one of the four, or nothing (a host's own
+   question may have none) */
+const QUESTION_LEVELS = ["easy", "medium", "hard", "expert"];
+export const levelOf = (v: unknown): string | undefined => (typeof v === "string" && QUESTION_LEVELS.includes(v) ? v : undefined);

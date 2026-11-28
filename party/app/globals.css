@@ -1915,3 +1915,50 @@ html[data-motion="off"] .op-neon span span { animation: none !important; opacity
 /* while the winners walk along the very bottom, "Waiting for … to tap Next" (and a message) steps aside */
 .tv-stage .next-hint, .tv-stage .tv-note { transition: opacity .25s; }
 .tv-stage.msc-walking .next-hint, .tv-stage.msc-walking .tv-note { opacity: 0; }
+
+/* ---- TONIGHT'S BILL (28 Nov, the owner: idea 2, option C, the scene posters): the question beside its theme's poster,
+   components/Poster.tsx. --u: the poster's unit (19 wide, 28 tall) ---- */
+.tp-bill { display: flex; align-items: center; gap: 40px; width: 100%; max-width: 1140px; text-align: left; }
+.tp-side { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 16px; }
+.tp-now { font-size: 15px; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: var(--color-gold); }
+.tp { flex: none; width: calc(19 * var(--u)); aspect-ratio: 27 / 40; border-radius: calc(.5 * var(--u)); position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; text-align: center;
+  background: var(--foot); color: #fff4dc; box-shadow: 0 calc(1.4 * var(--u)) calc(3 * var(--u)) rgba(0,0,0,.6), inset 0 0 0 calc(.12 * var(--u)) rgba(255,255,255,.14); animation: tpIn .8s cubic-bezier(.2,.9,.25,1.05) both; }
+.tp::after { content: ""; position: absolute; inset: 0; background: linear-gradient(120deg, rgba(255,255,255,.13), transparent 38%); pointer-events: none; }
+@keyframes tpIn { from { opacity: 0; transform: translateX(-30px) rotateY(25deg); } to { opacity: 1; transform: none; } }
+.tp-art { width: 100%; height: 62%; display: block; flex: none; }
+.tp-pre { position: absolute; top: 0; left: 0; right: 0; padding: calc(.8 * var(--u)) 0 calc(1.4 * var(--u)); background: linear-gradient(180deg, rgba(0,0,0,.62), transparent);
+  font: 700 calc(.6 * var(--u))/1.2 var(--font-body); letter-spacing: .3em; text-transform: uppercase; color: #fff; text-shadow: 0 0 calc(.5 * var(--u)) rgba(0,0,0,.9); white-space: nowrap; }
+.tp-foot { flex: 1; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; padding: calc(.6 * var(--u)) calc(.8 * var(--u)) calc(.8 * var(--u)); border-top: calc(.2 * var(--u)) solid var(--acc); }
+.tp-tt { font: 400 calc(2.3 * var(--u))/.95 var(--font-display); text-transform: uppercase; letter-spacing: .02em; text-wrap: balance; max-width: 100%; color: var(--acc); }
+.tp-billing { width: 100%; height: calc(1.5 * var(--u)); flex: none; background: repeating-linear-gradient(180deg, rgba(255,240,210,.42) 0 calc(.16 * var(--u)), transparent calc(.16 * var(--u)) calc(.46 * var(--u)));
+  -webkit-mask: linear-gradient(90deg, transparent 4%, #000 10% 90%, transparent 96%); mask: linear-gradient(90deg, transparent 4%, #000 10% 90%, transparent 96%); }
+/* the rating: "RATED" and the level (Expert red with its warning mark, as in Setup) */
+.tp-rate { display: inline-flex; align-items: stretch; border: calc(.14 * var(--u)) solid #fff4dc; color: #fff4dc; flex: none; text-transform: uppercase; }
+.tp-rate > span { padding: calc(.3 * var(--u)) calc(.5 * var(--u)); display: grid; place-items: center; font: 700 calc(.74 * var(--u))/1 var(--font-body); letter-spacing: .14em; }
+.tp-rate b { background: #fff4dc; color: #15172a; padding: calc(.32 * var(--u)) calc(.6 * var(--u)); font: 400 calc(1.6 * var(--u))/1 var(--font-display); letter-spacing: .05em; display: inline-flex; align-items: center; gap: calc(.3 * var(--u)); font-weight: 400; }
+.tp-rate.xp { border-color: #ff6b5e; } .tp-rate.xp > span { color: #ffd2cc; } .tp-rate.xp b { background: linear-gradient(180deg, #ff7b6b, #d8343f); color: #fff; }
+.tp-rate.xp .xp-mark { width: calc(1.3 * var(--u)); height: calc(1.2 * var(--u)); color: #fff; }
+.tp-rate.xp .xp-mark path:last-child { stroke: #8a1010; }
+/* on the phones (no TV): small, beside the theme */
+.tp-rate.sm { --u: 11px; vertical-align: middle; margin-right: 6px; }
+/* the scenes' small motions (Motion off: still) */
+.tp .bob { animation: tpBob 3.2s ease-in-out infinite; transform-box: fill-box; }
+@keyframes tpBob { 50% { transform: translateY(-3px); } }
+.tp .rise { animation: tpRise 3s linear infinite; transform-box: fill-box; opacity: 0; }
+@keyframes tpRise { 0% { opacity: 0; transform: translateY(4px); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-22px); } }
+.tp .tw { animation: tpTw 2.2s ease-in-out infinite; }
+@keyframes tpTw { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+.tp .dr { animation: tpDr 9s ease-in-out infinite alternate; }
+@keyframes tpDr { to { transform: translateX(8px); } }
+.tp .sw { animation: tpSw 3.4s ease-in-out infinite alternate; transform-box: view-box; }
+@keyframes tpSw { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
+@media (prefers-reduced-motion: reduce) { .tp, .tp * { animation: none !important; } .tp .rise { opacity: .9; } }
+html[data-motion="off"] .tp, html[data-motion="off"] .tp * { animation: none !important; } html[data-motion="off"] .tp .rise { opacity: .9; }
+/* (with 2 teams a team's mascot stands in each bottom corner: the question and its poster start right under the
+   scores, so they stay above both) */
+.bill-top { justify-content: flex-start !important; padding-top: 6px; }
+.bill-top .tp-bill { align-items: flex-start; }
+/* (inside "Question for TEAM" on the phones the rating keeps its own look, not the team's colour) */
+.whofor .tp-rate b { color: #15172a; text-shadow: none; letter-spacing: .05em; }
+.whofor .tp-rate.xp b { color: #fff; }
+.whofor .tp-rate > span { color: #fff4dc; }

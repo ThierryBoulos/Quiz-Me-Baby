@@ -4,7 +4,7 @@ import { foolFact, foolSum, type FoolOpt } from "../fool";
 import { QMB, aboutHost, acceptFor, hostOnly, revOf } from "../engine";
 import { getSettings } from "../settings";
 import type { Member } from "../room";
-import { DECIDED, iso, MINI_TITLES, preloadOf, T_NEXT_FALLBACK, type MiniKey, type Pub, type Secret, type Two, poss } from "../game";
+import { DECIDED, iso, levelOf, MINI_TITLES, preloadOf, T_NEXT_FALLBACK, type MiniKey, type Pub, type Secret, type Two, poss } from "../game";
 import { CONTEST_SCREENS, WAITS_FOR_NEXT, dishKind, miniOf, miniState, other, type G, type W } from "./rules";
 import { callsOf, closestW, currentQ, fireOf, leadOf, matchQ, mrTally, okWin, pinW, sayWin, seatOf } from "./reads";
 import { recap } from "./recap";
@@ -130,6 +130,8 @@ export function buildView(s: TvState, mem: Member[]): [Pub, Secret] | null {
     p.llUsed = [[...rd.llUsed[0]], [...rd.llUsed[1]]];
     if (["ask", "steal", "answer"].includes(s.screen)) {
       p.question = q.question;
+      /* its level: the poster's rating (tonight's bill, 28 Nov) */
+      if (levelOf(q.difficulty)) p.level = q.difficulty;
       p.turn = s.screen === "steal" ? other(owner) : owner;
     }
     if (s.screen === "answer") {

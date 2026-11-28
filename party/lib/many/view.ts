@@ -2,7 +2,7 @@
    (the answer and every team's typed answer). Built from the night's state, never stored. */
 import { MANY_COLORS, qidOf, allIn, answered, appCalls, dishRight, distances, fireOfMany, foolRes, legPlaces, legPoints, legWinners, miniOf, mrCount, mrLine, qOf, ranking, recapMany, share, titleOf, roundNumbers, typedKey, type AwardM, type FlagM, type LatLon, type ManyKey, type StateM } from "./logic";
 import { dishKind } from "../tv/rules";
-import { preloadOf, type Preload } from "../game";
+import { levelOf, preloadOf, type Preload } from "../game";
 import { acceptFor, revOf } from "../engine";
 import type { IntroPub } from "../intro";
 import { rrPub, rrQ, rrSpins, type RrLap, type RrPub } from "../roulette";
@@ -45,6 +45,7 @@ export type PubMany = {
   comeback?: ComebackPub;                         // the comeback: who is in it, what each can reach, who is out; at its end who made it
   stakes?: SkPub;                                 // Secret Stakes: the round's themes, who has bet (and each team's bet, drawn only on its own phones), the questions, the reveal
   theme?: string;                                 // a question round: the question's theme
+  level?: string;                                 // its level, the poster's rating on the TV (28 Nov)
   deadline: number | null; left: number; sent: boolean[]; now?: number; paused?: boolean; pausedAway?: boolean;
   roster?: string[];                              // Majority Rules: who plays
   voted?: string[];                               // ...and who has answered (names only, never what)
@@ -155,6 +156,8 @@ export function buildMany(s: StateM, t?: { stakesPick: number; stakes: number; r
     }
     else pub.question = q.question;
     if (m.key === "quiz" && q.theme) pub.theme = q.theme;
+    /* its level: the poster's rating (tonight's bill, 28 Nov) */
+    if (m.key === "quiz" && levelOf(q.difficulty)) pub.level = q.difficulty;
     /* (roster: who counts on this question; mrNot: on the list, not counted now, and why: 25 Nov) */
     if (m.key === "majority") { pub.options = q.options; pub.roster = mrOn(s).map((r) => r.name); pub.voted = Object.keys(s.votes);
       const not = s.roster.filter((r) => r.off).map((r) => ({ name: r.name, why: (s.mrOff || []).includes(r.name) ? "off" as const : "back" as const }));
