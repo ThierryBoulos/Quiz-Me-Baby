@@ -455,7 +455,7 @@ export function HostGame({ pub, secret: raw, send, busy, fire = send }: { pub: P
           <SeeAsk kind={pub.see.kind} />
           {/* (held sideways: the picture smaller, the clock beside it, so the left column fits) */}
           <div className={sideways ? "flex items-center gap-3" : "flex flex-col items-center gap-1"}>
-            <SeePicture see={pub.see} deadline={pub.deadline} left={pub.left} w={sideways ? 110 : 220} />
+            <SeePicture see={pub.see} deadline={pub.deadline} left={pub.left} w={sideways ? 96 : 220} />
             <div className="grid place-items-center main-clock"><Clock deadline={pub.see.typeBy ?? pub.deadline} left={pub.see.typeBy ? undefined : pub.left} timeUp={pub.timeUp} size={sideways ? 56 : 70} /></div></div></div></ToSide>}
         <AnswerCard />
         {(() => { const bz = pub.buzz ?? null; return <WhoAnswered oneCol head={bz != null ? <><bdi>{T[bz].name}</bdi> buzzed{pub.see?.by ? <> (<bdi>{pub.see.by}</bdi>)</> : null}: saying it out loud, and typing it</> : "Waiting for a buzz…"}
