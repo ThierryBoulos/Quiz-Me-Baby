@@ -83,7 +83,7 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
         teams={shownTeams(pub).map((t) => ({ t: t.i, kind: mascotOf(picks, t.i), color: t.color }))} />
       {/* (the owner's pick, 29 Nov: the teams still thinking peek over the poster, the flag, the map, the photo, the picture,
           the board, in a row; each ducks down when its team's answer is in) */}
-      <PeekLayer id={"pk" + pub.screen + (g?.key ?? "") + (pub.qid ?? "")} on={!pub.paused && !pub.intro && pub.screen === "q" && !!g && ((g.key === "quiz" && !!pub.theme) || ["flag", "map", "pin", "airport", "see", "dish"].includes(g.key))}
+      <PeekLayer id={"pk" + pub.screen + (g?.key ?? "") + (pub.qid ?? "")} on={!pub.paused && !pub.intro && !!g && (pub.screen === "q" || (pub.screen === "pick" && (g.key === "stakes" || g.key === "fool")))}
         who={shownTeams(pub).map((t) => g?.key === "see" ? { t: t.i, kind: mascotOf(picks, t.i), color: t.color, in: false, buzz: pub.see?.buzz === t.i }
           : { t: t.i, kind: mascotOf(picks, t.i), color: t.color, in: !!pub.sent[t.i] })} />
       {/* (idea 7, the owner's picks, 29 Nov: nobody gets it, a tumbleweed; every team gets it, the confetti; no steals with 3 to 8) */}

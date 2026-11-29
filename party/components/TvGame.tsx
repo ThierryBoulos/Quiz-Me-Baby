@@ -39,6 +39,9 @@ import { PeekLayer } from "./Peek";
 import { motionOff } from "./Marquee";
 /* the buzzer games' questions, 2 teams: the team that buzzes peeks (not a lock-in) */
 const BUZZ_TV = ["seeQ", "dishQ"];
+/* the screens where the teams answer, every game (29 Nov, the owner: "across all games"); not the Auction's or the
+   Battle of the Captains' runs, where one team answers on and on with no moment its answer goes in */
+const PEEK_TV = ["ask", "steal", "flagQ", "mapQ", "pinQ", "airportQ", "seeQ", "dishQ", "miniQ", "sayQ", "majorityQ", "rouletteQ", "stakesPick", "stakesQ", "foolWrite", "foolPick", "comebackQ", "sudden", "battleTie"];
 
 const tc = (t?: 0 | 1 | null) => (t === 0 ? "var(--color-a)" : t === 1 ? "var(--color-b)" : "var(--color-gold)");
 
@@ -128,7 +131,7 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
       <span className="rider-tpl" aria-hidden>{([0, 1] as const).map((t) => <span key={t} data-rider={t}><Mascot kind={t ? k1 : k0} color={MANY_COLORS[t]} mood="right" size={40} /></span>)}</span>
       {/* (the owner's pick, 29 Nov: the team answering peeks over the poster, the flag, the map, the photo, the picture, the
           board; it ducks down when its answer is in) */}
-      <PeekLayer id={"pk" + key + (pub.qid ?? "")} on={!pub.paused && !pub.intro && ((pub.screen === "ask" || pub.screen === "steal") && !!pub.theme || ["flagQ", "mapQ", "pinQ", "airportQ", "seeQ", "dishQ"].includes(pub.screen))}
+      <PeekLayer id={"pk" + key + (pub.qid ?? "")} on={!pub.paused && !pub.intro && PEEK_TV.includes(pub.screen)}
         who={(pub.screen === "ask" || pub.screen === "steal" ? [pub.turn ?? 0] : [0, 1]).map((t) => BUZZ_TV.includes(pub.screen)
           ? { t, kind: t ? k1 : k0, color: MANY_COLORS[t], in: false, buzz: pub.buzz === t }
           : { t, kind: t ? k1 : k0, color: MANY_COLORS[t], in: !!pub.sent?.[t as 0 | 1] || (pub.screen === "ask" || pub.screen === "steal" ? !!pub.pending : false) })} />
