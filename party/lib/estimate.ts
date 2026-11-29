@@ -19,15 +19,17 @@ const timed = (n: number, clock: (s: Settings) => number, over = 1): Leg => ({ n
 const TWO: Record<string, Leg> = {
   /* (2 teams play 5 of Closest To Wins, 7 of Don't Say the Same and 5 recipes, PARTY_LEGS: it counted 7, 9 and 7, 23 Nov) */
   closest: timed(5, (s) => s.tMini),
-  auction: { n: 3, t: () => 100 },                                   // bids back and forth, then naming them, and the count
+  /* (from the owner's game of 28 Nov, 2 teams of 6 with a host, 54 minutes: the Auction took 8 minutes, about 2 a
+     lot; a flag and a picture went by in about 20 seconds each, reveal and all; the rest came out right) */
+  auction: { n: 3, t: () => 125 },                                   // bids back and forth, then naming them, and the count
   saysame: timed(7, (s) => s.tSay),
   map: timed(3, (s) => s.tMap),
-  flag: timed(10, (s) => s.tFlag),
+  flag: timed(10, (s) => s.tFlag, 0.7),
   dish: { n: 5, t: (s, _p, o) => s.tDishStep * 7 + s.tDishType * 0.6 + o },   // the ingredients come in until someone calls it (5 recipes: PARTY_LEGS)
   pin: timed(7, (s) => s.tPin),
   airport: timed(5, (s) => s.tAirport),
   majority: timed(10, (s) => s.tMajority, 0.6),
-  see: timed(12, (s) => s.tSee),
+  see: timed(12, (s) => s.tSee, 0.5),
   fool: { n: 6, t: (s, p, o) => s.tFoolWrite * p + s.tFoolPick * p + 25 + o },   // write a lie, pick the truth, the reveal
   roulette: { n: 3, t: (s, p, o) => 10 + s.tRoulette * p + o },      // the spin, then each team's chamber
   stakes: { n: 3, t: (s, p, o) => s.tStakesPick * p + s.tStakesQ * p + o },
@@ -35,14 +37,14 @@ const TWO: Record<string, Leg> = {
 const MANY: Record<string, Leg> = {
   quiz: timed(4, (s) => s.tQuestion),
   majority: timed(10, (s) => s.tMajority, 0.6),
-  flag: timed(10, (s) => s.tFlag),
+  flag: timed(10, (s) => s.tFlag, 0.7),
   airport: timed(6, (s) => s.tAirport),
   map: timed(6, (s) => s.tMap),
   closest: timed(5, (s) => s.tMini),
   pin: timed(7, (s) => s.tPin),
   say: timed(6, (s) => s.tSay),
   dish: { n: 5, t: (s, _p, o) => s.tDishStep * 7 + s.tDishType * 0.6 + o },
-  see: timed(12, (s) => s.tSee),
+  see: timed(12, (s) => s.tSee, 0.5),
   fool: { n: 6, t: (s, p, o) => s.tFoolWrite * p + s.tFoolPick * p + 30 + o },
   roulette: { n: 3, t: (s, p, o) => 10 + s.tRoulette * p + o },
   stakes: { n: 3, t: (s, p, o) => s.tStakesPick * p + s.tStakesQ * p + o },

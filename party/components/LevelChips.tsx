@@ -18,9 +18,7 @@ export const SEE_KIND_OPTS = [["face", "Celebrities"], ["logo", "Logos"], ["clos
 
 export function LevelChips({ label, opts, value, set, big }: { label: string; opts: readonly (readonly [string, string])[]; value: string[]; set: (v: string[]) => void; big?: boolean }) {
   return (
-    /* (--n: the row's longest word; every word in the row takes the size that word needs to sit inside its chip, so
-       they all match and none runs over an edge: 29 Nov, the owner, "Medium" spilled out on a phone) */
-    <div className={"lvl-row" + (big ? "" : " compact")} role="group" aria-label={label} style={{ ["--n" as string]: Math.max(...opts.flatMap(([, l]) => l.split(/\s+/).map((w) => w.length))) }}>
+    <div className={"lvl-row" + (big ? "" : " compact")} role="group" aria-label={label}>
       {opts.map(([k, l]) => { const on = value.includes(k); return (
         <button key={k} type="button" className={"chip " + (on ? "chip-on" : "") + (k === "expert" ? " lvl-expert" : "")} aria-pressed={on}
           onClick={() => { const next = on ? value.filter((x) => x !== k) : [...value, k]; if (next.length) set(opts.map(([x]) => x).filter((x) => next.includes(x))); }}><span className="lvl-t">{chipLabel(k, l)}</span></button>); })}

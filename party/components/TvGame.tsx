@@ -116,7 +116,7 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
           the team that scores walks out and celebrates; nobody scores, nobody walks */}
       {MASCOT_SCREENS.includes(pub.screen) && <MascotCorners colors={[MANY_COLORS[0], MANY_COLORS[1]]} moods={moods2(pub, revealed)} away={strolling} show={inPlay2(pub)} low={(pub.screen === "ask" || pub.screen === "steal") && !!pub.theme} />}
       <MascotParade walkers={winners.map((t) => ({ t, kind: t ? k1 : k0, color: MANY_COLORS[t] }))} side={winners.length === 1 && winners[0] === 1 ? "r" : "l"} on={winners.length > 0 && !pub.intro}
-        onAway={(ts) => setStrolling(ts?.[0] ?? null)} key={"walk" + key} />
+        big={/Summary$/.test(pub.screen) || pub.screen === "auctionResult" || pub.screen === "final"} onAway={(ts) => setStrolling(ts?.[0] ?? null)} key={"walk" + key} />
       {/* the night's intro, before the first round: the plan, until Let's go */}
       {pub.intro && <NightIntroTv intro={pub.intro} who={pub.intro.go != null ? `${pub.captains?.[pub.intro.go as 0 | 1] || "The captain"} starts the game` : `${host || "The host"} starts the game`} />}
 

@@ -4,13 +4,16 @@
    bubble, the hoop, the cap, the cup, the mirror ball, the confetti, the burst) is drawn by MascotParade and the CSS
    (app/globals.css, "the winners' celebrations"). The lines in the bubbles are the owner's own. */
 
-export type Cheer = "yay" | "hoop" | "flip" | "pop" | "gotyou" | "noobs" | "school" | "trophy" | "moon" | "disco"
-  | "five" | "bump" | "swing" | "pyramid" | "kick" | "conga" | "wave";
+/* (the moonwalk and the conga are out: 29 Nov, the owner) */
+export type Cheer = "yay" | "hoop" | "flip" | "pop" | "gotyou" | "noobs" | "school" | "trophy" | "disco"
+  | "five" | "bump" | "swing" | "pyramid" | "kick" | "wave";
 
-/* who each one is for: how many walk together (min to max) */
+/* who each one is for: how many walk together (min to max; only: just those sizes) */
 /* need: how much free room above them it takes, in mascot heights (the steps never rise higher than the room
-   there is; one that needs more than there is waits for a screen with the room) */
-export const CHEERS: { k: Cheer; min: number; max: number; name: string; need: number }[] = [
+   there is; one that needs more than there is waits for a screen with the room); a size of its own can need more */
+/* whole: all the winners walk in together from one side, even 5 or 6 (the pyramid: 29 Nov, the owner, "make them
+   come in the same side") */
+export const CHEERS: { k: Cheer; min: number; max: number; name: string; need: number; only?: number[]; needAt?: Record<number, number>; whole?: boolean }[] = [
   { k: "yay", min: 1, max: 4, name: "Yay!", need: 0 },
   { k: "hoop", min: 1, max: 4, name: "Hula hoop", need: 0 },
   { k: "pop", min: 1, max: 4, name: "Confetti cannon", need: 0 },
@@ -19,31 +22,38 @@ export const CHEERS: { k: Cheer; min: number; max: number; name: string; need: n
   { k: "noobs", min: 1, max: 1, name: "Noobs!", need: 0 },
   { k: "school", min: 1, max: 1, name: "Go back to school!", need: .3 },
   { k: "trophy", min: 1, max: 1, name: "The trophy", need: .6 },
-  { k: "moon", min: 1, max: 1, name: "Moonwalk", need: 0 },
   { k: "disco", min: 1, max: 1, name: "Disco", need: .6 },
   { k: "five", min: 2, max: 2, name: "High five", need: .4 },
   { k: "bump", min: 2, max: 2, name: "Chest bump", need: .4 },
   { k: "swing", min: 2, max: 2, name: "Swing round", need: 0 },
-  { k: "pyramid", min: 3, max: 4, name: "Human pyramid", need: .25 },
+  /* (3, 5 or 6, never 4: "a human pyramid with 4 is weird", the owner, 29 Nov; 6 stands three high, so it needs room) */
+  { k: "pyramid", min: 3, max: 6, only: [3, 5, 6], name: "Human pyramid", need: .25, needAt: { 6: .8 }, whole: true },
   { k: "kick", min: 3, max: 4, name: "Kick line", need: .2 },
-  { k: "conga", min: 2, max: 4, name: "Conga", need: .15 },
   { k: "wave", min: 2, max: 4, name: "The wave", need: .4 },
 ];
 /* the words in the bubble, where there are some */
 export const CHEER_SAYS: Partial<Record<Cheer, string>> = { yay: "Yay!", gotyou: "Got you!", noobs: "Noobs!", school: "Go back to school!" };
 /* the ones where the line lets go of hands */
-export const CHEER_FREE: Cheer[] = ["five", "bump", "swing", "pyramid", "conga"];
+export const CHEER_FREE: Cheer[] = ["five", "bump", "swing", "pyramid"];
 
 /* the night's turn: the one that fits and has waited longest (the test page can ask for one: window.__qmbCheer) */
 const used: Partial<Record<Cheer, number>> = {};
 let clock = 0;
-export function pickCheer(sizes: number[], room = 9): Cheer {
+/* n: how many walk out; roomSplit / roomWhole: the free room (in their heights) when more than four come in half from
+   each side, and when they all come in together. Gives the one, and whether they all come in together */
+export function pickCheer(n: number, roomSplit = 9, roomWhole = roomSplit): { k: Cheer; whole: boolean } {
   const ask = typeof window !== "undefined" ? (window as unknown as { __qmbCheer?: Cheer }).__qmbCheer : undefined;
-  const fits = CHEERS.filter((c) => sizes.every((s) => s >= c.min && s <= c.max) && c.need <= room);
-  if (ask && fits.some((c) => c.k === ask)) return ask;
-  const k = fits.reduce((a, c) => ((used[c.k] ?? -1) < (used[a.k] ?? -1) ? c : a), fits[0]).k;
-  used[k] = ++clock;
-  return k;
+  const halves = n > 4 ? [Math.ceil(n / 2), Math.floor(n / 2)] : [n];
+  const fit = (c: (typeof CHEERS)[number]) => { const sizes = c.whole && n <= c.max ? [n] : halves, whole = sizes.length === 1 && n > 4;
+    const room = whole ? roomWhole : roomSplit;
+    return sizes.every((s) => (c.only ? c.only.includes(s) : s >= c.min && s <= c.max) && (c.needAt?.[s] ?? c.need) <= room) ? { k: c.k, whole } : null; };
+  const fits = CHEERS.map(fit).filter((x): x is { k: Cheer; whole: boolean } => !!x);
+  const asked = ask && fits.find((x) => x.k === ask);
+  if (asked) return asked;
+  if (!fits.length) return { k: "yay", whole: false };
+  const best = fits.reduce((a, c) => ((used[c.k] ?? -1) < (used[a.k] ?? -1) ? c : a), fits[0]);
+  used[best.k] = ++clock;
+  return best;
 }
 
 /* what a celebration's steps get: the group (it carries the whole line), each mascot's drawing (they move on their
@@ -106,16 +116,6 @@ export async function runCheer(k: Cheer, c: CheerCtx) {
         /* the cup goes up over its head (the CSS), two hops under it */
         await wait(450); await hop(-26, 420); await hop(-26, 420); await wait(600); break;
       }
-      case "moon": {
-        /* it glides backwards, away from where it faces, spins on the spot, and struts back */
-        const back = -inward * 120;
-        el.classList.add("glide");
-        await group([{ transform: c.at() }, { transform: c.at(back) }], 1300, "linear");
-        el.classList.remove("glide");
-        await group([{ transform: c.at(back) }, { transform: c.at(back, -10, inward * 360) }], 520, "cubic-bezier(.3,0,.4,1)");
-        await wait(240);
-        await group([{ transform: c.at(back, 0, inward * 360) }, { transform: c.at(0, 0, inward * 360) }], 560, "cubic-bezier(.4,0,.4,1)"); break;
-      }
       case "disco": await wait(2300); break;
       case "five": case "bump": {
         /* they let go, face each other (the second turns round), and meet in the air: a slap of hands, or chests */
@@ -140,28 +140,29 @@ export async function runCheer(k: Cheer, c: CheerCtx) {
         await wait(200); break;
       }
       case "pyramid": {
-        /* three: two at the bottom, one up on top; four: three at the bottom, one on top */
-        const base = n === 3 ? [0, 2] : [0, 1, 3], top = n === 3 ? 1 : 2, msc = [...el.querySelectorAll<HTMLElement>(".msc-row > .msc")];
-        const bx: Record<number, number> = n === 3 ? { 0: 40, 2: -40 } : { 0: 0, 1: 0, 3: -100 }, tx = n === 3 ? 0 : -100;
-        msc[top].style.zIndex = "4";
+        /* three: two at the bottom, one on top; five: three, then two; six: three, two, one. Each to its spot (in % of
+           its own size; the line has one every 86%), the bottom row first, then each row climbs up onto the one below */
+        const rows = n === 3 ? [[0, 2], [1]] : n === 5 ? [[0, 2, 4], [1, 3]] : [[0, 2, 5], [1, 4], [3]];
+        const msc = [...el.querySelectorAll<HTMLElement>(".msc-row > .msc")], mid = 86 * (n - 1) / 2, spot: Record<number, [number, number]> = {};
+        rows.forEach((r, lv) => r.forEach((i, j) => { spot[i] = [mid + (j - (r.length - 1) / 2) * 92 - 86 * i, -74 * lv]; }));
+        const to = (i: number, lift = 0, k = 1) => `translate(${spot[i][0] * k}%, ${spot[i][1] + lift}%)`;
         /* (the line crouches to three quarters while they build it, so it fits under the 3-8 answer screens' rows:
-           a pyramid is 1.7 of them high, those screens have room for about 1.3; 29 Nov) */
+           29 Nov) */
         const row = el.querySelector<HTMLElement>(".msc-row"), small = row?.animate([{ transform: "none" }, { transform: "scale(.72)" }], { duration: 320, fill: "forwards", easing: "ease-out" });
         if (row) row.style.transformOrigin = "50% 100%";
-        await all(base.map((i) => one(i, [{ transform: "none" }, { transform: `translateX(${bx[i]}%)` }], 320)));
-        await all([one(top, [{ transform: "none" }, { transform: `translate(${tx / 2}%, -92%)`, offset: .55 }, { transform: `translate(${tx}%, -74%)` }], 560, "cubic-bezier(.3,0,.4,1)")]);
+        await all(rows[0].map((i) => one(i, [{ transform: "none" }, { transform: to(i) }], 320)));
+        for (let lv = 1; lv < rows.length; lv++) {
+          rows[lv].forEach((i) => { if (msc[i]) msc[i].style.zIndex = String(3 + lv); });
+          await all(rows[lv].map((i) => one(i, [{ transform: "none" }, { transform: to(i, -18, .5), offset: .55 }, { transform: to(i) }], 560, "cubic-bezier(.3,0,.4,1)")));
+        }
         el.classList.add("peak"); await wait(1100); el.classList.remove("peak");
-        await all([one(top, [{ transform: `translate(${tx}%, -74%)` }, { transform: `translate(${tx / 2}%, -95%)`, offset: .4 }, { transform: "none" }], 460, "cubic-bezier(.4,0,.6,1)")]);
-        await all(base.map((i) => one(i, [{ transform: `translateX(${bx[i]}%)` }, { transform: "none" }], 260)));
+        for (let lv = rows.length - 1; lv >= 1; lv--)
+          await all(rows[lv].map((i) => one(i, [{ transform: to(i) }, { transform: to(i, -20, .5), offset: .4 }, { transform: "none" }], 460, "cubic-bezier(.4,0,.6,1)")));
+        await all(rows[0].map((i) => one(i, [{ transform: to(i) }, { transform: "none" }], 260)));
         await row?.animate([{ transform: "scale(.72)" }, { transform: "none" }], { duration: 260, easing: "ease-in-out" }).finished; small?.cancel();
-        msc[top].style.zIndex = ""; break;
+        msc.forEach((m) => { m.style.zIndex = ""; }); break;
       }
       case "kick": await wait(1900); break;
-      case "conga": {
-        /* they let go, turn the same way and conga forward, a kick on every fourth step, then back */
-        await group([{ transform: c.at() }, { transform: c.at(inward * 70) }], 1100, "linear");
-        await group([{ transform: c.at(inward * 70) }, { transform: c.at() }], 1100, "linear"); break;
-      }
       case "wave": await wait(1500); break;
     }
   } catch (e) { if (e !== STOP) throw e; }

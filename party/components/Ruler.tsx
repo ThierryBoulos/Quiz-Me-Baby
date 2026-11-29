@@ -24,7 +24,7 @@ const GAP = 10;
    their order gives nothing away; the gold mark, the bands, "off by", the trophy and the points only after that */
 export function Ruler({ teams, ans, width, scale, after }: { teams: RulerTeam[]; ans: number; width?: number; scale?: boolean; after?: number }) {
   const [shown, setShown] = useState(after == null);
-  const picks = useMascotPicks();
+  const picks = useMascotPicks(), many = teams.length > 4;
   useEffect(() => {
     if (after == null) return;
     if (motionOff()) { setShown(true); return; }
@@ -142,9 +142,12 @@ export function Ruler({ teams, ans, width, scale, after }: { teams: RulerTeam[];
           <div key={i} className={"ruler-grp" + (t.win && shown ? " win" : "") + (t.guess == null ? " none" : "")} style={{ ["--c" as string]: t.color, ["--drop" as string]: g.up ? "-36px" : "36px", ...d(0.12 + drop(i) * (two ? 0.14 : 0.1)) }}>
             <span className="ruler-dot" style={{ left: g.x - 12, top: TY - 12 }}>{!two && t.letter}</span>
             <div ref={(el) => { refs.current[i] = el; }} className={"card-l " + (two ? "" : "sm")} style={{ left: g.cx, top: g.ct }}>
-              {/* (its team's mascot before the name; it cheers on the card that takes it, once the answer is in: 28 Nov) */}
-              <Mascot kind={mascotOf(picks, i)} color={t.color} mood={shown && t.win && p >= 1 ? "right" : "idle"} size={two ? 34 : 24} delay={i * 0.37} className="card-msc" />
-              <span className="nm" style={{ color: t.color }}><bdi>{t.name}</bdi></span>
+              {/* who it is (29 Nov, the owner): 2 teams, the mascot and the name; 3 or 4, the letter and the name; 5 or more,
+                  the mascot and the letter, no name (people can't tell the colours apart, and 8 names crowd the line).
+                  The mascot cheers on the card that takes it, once the answer is in */}
+              {(two || many) && <Mascot kind={mascotOf(picks, i)} color={t.color} mood={shown && t.win && p >= 1 ? "right" : "idle"} size={two ? 34 : 26} delay={i * 0.37} className="card-msc" />}
+              {!two && t.letter && <span className="dot ltr card-ltr" style={{ background: t.color, width: 22, height: 22, fontSize: 13 }}>{t.letter}</span>}
+              {!many && <span className="nm" style={{ color: t.color }}><bdi>{t.name}</bdi></span>}
               {/* who takes it, at a glance, however bunched the cards are (the race: once it's run) */}
               {/* (the race: the number counts up; the trophy and the +points keep their room and show at the finish,
                   so the cards, measured at the start, never grow into each other) */}

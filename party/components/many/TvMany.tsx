@@ -74,7 +74,7 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
       <MascotParade walkers={(pub.screen === "reveal" && R ? shownTeams(pub).filter((t) => (g?.key === "majority" ? topOf(R.right) : R.winners || []).includes(t.i))
         : pub.screen === "summary" && pub.summary ? shownTeams(pub).filter((t) => pub.summary!.places?.[t.i] === 1)
         : pub.screen === "final" && pub.final ? shownTeams(pub).filter((t) => pub.final!.order.some((o) => o.team === t.i && o.place === 1)) : []).map((t) => ({ t: t.i, kind: mascotOf(picks, t.i), color: t.color }))}
-        on={!pub.intro && !pub.paused && ["reveal", "summary", "final"].includes(pub.screen)} first={5600} key={"walk" + pub.screen + (g?.key ?? "") + (g?.leg ?? "")} />
+        on={!pub.intro && !pub.paused && ["reveal", "summary", "final"].includes(pub.screen)} big={pub.screen !== "reveal"} first={5600} key={"walk" + pub.screen + (g?.key ?? "") + (g?.leg ?? "")} />
       {/* the night's intro, before the first game: the plan, until the host's Let's go */}
       {pub.intro && <NightIntroTv intro={pub.intro} who={`${host || "The host"} starts the game`} />}
       {/* the host paused it: the question hides until the clock restarts, as with two teams */}
@@ -125,7 +125,7 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
             <div className="flex items-center gap-6 w-full">
               <Clock deadline={pub.deadline} left={pub.left} timeUp={pub.timeUp} size={120} />
               {/* (up to 4 teams, one under the other, a small mascot before each name; 5 or more, one row of mascots) */}
-              <div className="flex-1 min-w-0"><Sent pub={pub} mascots column={!dense} /></div>
+              <div className="flex-1 min-w-0"><Sent pub={pub} mascots column={!dense} roomy /></div>
             </div>
           </Bill>); })()}
         {pub.screen === "q" && g && (g.key === "sudden" || (g.key === "quiz" && !pub.theme)) && (<>
@@ -277,10 +277,10 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
 /* who has answered, and each team's call at the reveal: one copy for every setup (components/TeamCalls.tsx); here,
    which teams are in this question (sudden death's tied ones, the comeback's still in it) and this setup's words */
 const shownTeams = (pub: PubMany) => pub.teams.map((t, i) => ({ i, name: t.name, color: t.color })).filter((t) => (!pub.game?.only || pub.game.only.includes(t.i)) && !pub.comeback?.out[t.i]);
-function Sent({ pub, column, mascots }: { pub: PubMany; column?: boolean; mascots?: boolean }) {
+function Sent({ pub, column, mascots, roomy }: { pub: PubMany; column?: boolean; mascots?: boolean; roomy?: boolean }) {
   const pin = pub.game?.key === "pin", mr = pub.game?.key === "majority";
   /* (a wrong guess in the Cocktail or Dish reads "locked in" too: who got it shows at the reveal, the owner, 2 Nov) */
-  return <SentLine teams={shownTeams(pub)} sent={(i) => !!pub.sent[i]} column={column} on={pin ? "pin in" : "locked in"} off={pin ? "placing…" : mr ? "answering…" : "thinking…"} mascots={mascots} />;
+  return <SentLine teams={shownTeams(pub)} sent={(i) => !!pub.sent[i]} column={column} on={pin ? "pin in" : "locked in"} off={pin ? "placing…" : mr ? "answering…" : "thinking…"} mascots={mascots} roomy={roomy} />;
 }
 function FlagRowsMany({ pub, size, delay, callsAt, mascots }: { pub: PubMany; size: "tv" | "phone"; delay?: (i: number) => React.CSSProperties; callsAt?: number; mascots?: boolean }) {
   const R = pub.reveal!, say = pub.game?.key === "say";

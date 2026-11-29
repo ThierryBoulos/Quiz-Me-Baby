@@ -738,13 +738,14 @@ export function RowsMany({ pub, order, right, size, label, pts }: { pub: PubMany
 /* the rows themselves, for every setup (2 teams' Drop the Pin reveal too: 23 Nov, the owner) */
 export function TeamRows({ teams: T, winners: W, order, right, size, label, pts }: { teams: { name: string; color: string }[]; winners: number[]; order: number[]; right: (t: number) => ReactNode; size: Size; label?: (t: number) => ReactNode; pts?: number[] }) {
   const tv = size === "tv", dense = T.length > 4, picks = useMascotPicks();
-  /* (on the TV, each team's mascot where its dot was: it cheers if its team takes it, sinks if not: 28 Nov) */
+  /* (2 teams on the TV: each team's mascot where its dot was, cheering if its team takes it, sinking if not: 28 Nov;
+     3 teams or more keep their letters, people can't tell the colours apart: 29 Nov, the owner) */
   return (
     <div className="flex flex-col w-full" style={{ gap: tv ? (dense ? 2 : 8) : 4 }} role="list">
       {order.map((t) => (
         <div key={t} role="listitem" className="flex items-center gap-3 min-w-0" style={{ opacity: W.length && !W.includes(t) ? 0.55 : 1 }}>
-          {tv ? <Mascot kind={mascotOf(picks, t)} color={T[t].color} mood={!W.length ? "idle" : W.includes(t) ? "right" : "wrong"} size={dense ? 30 : 44} delay={t * 0.37} />
-            : <Dot t={t} color={T[t].color} size={14} />}
+          {tv && T.length <= 2 ? <Mascot kind={mascotOf(picks, t)} color={T[t].color} mood={!W.length ? "idle" : W.includes(t) ? "right" : "wrong"} size={dense ? 30 : 44} delay={t * 0.37} />
+            : <Dot t={t} color={T[t].color} size={tv ? (dense ? 20 : 24) : 14} />}
           <span className="display truncate flex-1 text-left" style={{ fontSize: tv ? (dense ? 22 : 28) : 16, color: T[t].color }}><bdi>{T[t].name}</bdi>{label?.(t)}</span>
           {/* who takes it: a trophy in a slot of its own, so a long name stops short of it and nothing moves */}
           {W.length > 0 && <span className="shrink-0 text-center leading-none" style={{ width: tv ? (dense ? 26 : 32) : 20, fontSize: tv ? (dense ? 18 : 24) : 14 }} role={W.includes(t) ? "img" : undefined} aria-label={W.includes(t) ? "takes it" : undefined}>{W.includes(t) ? "🏆" : ""}</span>}

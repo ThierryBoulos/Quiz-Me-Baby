@@ -197,7 +197,7 @@ export function Setup({ onStart, busy, ready, why, isHost = false, code, tv, tim
     return (
       <div className="flex flex-col gap-2" role="group" aria-label={label}>
         <div className="field-label !mb-0">{label}</div>
-        <div className="grid grid-cols-5 gap-1.5">
+        <div className="lvl-wrap">
           {LEVELS.map(([k, l]) => <button key={k} type="button" className={"btn btn-sm lvl-chip " + (on.includes(k) ? "btn-gold" : "") + (k === "expert" ? " lvl-expert" : "")} aria-pressed={on.includes(k)} onClick={() => toggle(k)}>{chipLabel(k, l)}</button>)}
           <button type="button" className={"btn btn-sm lvl-chip " + (all ? "btn-gold" : "")} aria-pressed={all} onClick={() => set(all ? QMB.DEFAULT_DIFF : "mixed")}>Mixed</button>
         </div>

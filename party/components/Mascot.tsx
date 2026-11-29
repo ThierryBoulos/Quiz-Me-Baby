@@ -105,8 +105,10 @@ export function MascotCorners({ colors, moods, away, size = 116, show = [true, t
 const STAGE_H = 720, STAGE_W = 1280;
 export type Walker = { t: number; kind: number; color: string };
 type Group = { side: "l" | "r"; list: Walker[]; from: number; to: number };
-export function MascotParade({ walkers, on, side = "l", first = 4200, every = 15000, onAway }: {
-  walkers: Walker[]; on: boolean; side?: "l" | "r"; first?: number; every?: number; onAway?: (ts: number[] | null) => void;
+/* big: a game's result and the night's winner, where they're the show: a size bigger (29 Nov, the owner, "can we have
+   the celebratory mascot slightly bigger?") */
+export function MascotParade({ walkers, on, side = "l", first = 4200, every = 15000, onAway, big }: {
+  walkers: Walker[]; on: boolean; side?: "l" | "r"; first?: number; every?: number; onAway?: (ts: number[] | null) => void; big?: boolean;
 }) {
   /* (it walks on the stage itself, in the stage's own 1280 by 720, wherever this sits in the screen) */
   const anchor = useRef<HTMLSpanElement>(null), boxes = useRef<(HTMLDivElement | null)[]>([]);
@@ -134,27 +136,33 @@ export function MascotParade({ walkers, on, side = "l", first = 4200, every = 15
           const b = (r.bottom - S.top) / k, tp = (r.top - S.top) / k;
           if (tp < floor) low = Math.max(low, b);
         }); return low; };
-      /* the groups: one, or (more than four) half from each side */
-      const split = T.length > 4, groups0 = split ? [{ side: "l" as const, list: T.slice(0, Math.ceil(T.length / 2)) }, { side: "r" as const, list: T.slice(Math.ceil(T.length / 2)) }]
-        : [{ side, list: T }];
-      const most = Math.max(...groups0.map((g) => g.list.length)), unit = most * 0.86 + 0.14;
       /* the corners' height if nothing written comes down to it; else right along the bottom */
       let floor = STAGE_H - 58, room = floor - lowAbove(floor) - 10, low = false;
       if (room * 112 / 128 < 52) { floor = STAGE_H - 4; room = floor - lowAbove(floor) - 6; low = true; }
-      /* (60% of the free height: the rest is headroom for their jumps, a pyramid or a cup held up, 29 Nov) */
-      const w = Math.floor(Math.max(44, Math.min(most > 1 ? 72 : 96, room * 0.6 * 112 / 128, (STAGE_W * (split ? 0.46 : 0.6)) / unit)));
-      const h = w * 128 / 112;
-      const groups: Group[] = groups0.map((g) => { const len = w * (g.list.length * 0.86 + 0.14);
-        const to = g.side === "l" ? Math.max(30, (split ? STAGE_W * 0.25 : STAGE_W * 0.24) - len / 2) : Math.min(STAGE_W - len - 30, STAGE_W * 0.76 - len / 2);
-        return { ...g, from: g.side === "l" ? -len - 30 : STAGE_W + 30, to }; });
-      /* (the free room above them, in their own heights: what they can jump into without meeting a word) */
-      const free = Math.max(0, room - h);
-      setWalk({ w, top: floor - h, low, groups, n, free, cheer: pickCheer(groups.map((g) => g.list.length), free / h) }); n++;
+      /* the groups: one, or (more than four) half from each side; a pyramid of 5 or 6 all come in from one side */
+      const layout = (split: boolean) => {
+        const groups0 = split ? [{ side: "l" as const, list: T.slice(0, Math.ceil(T.length / 2)) }, { side: "r" as const, list: T.slice(Math.ceil(T.length / 2)) }]
+          : [{ side, list: T }];
+        const most = Math.max(...groups0.map((g) => g.list.length)), unit = most * 0.86 + 0.14;
+        /* (60% of the free height: the rest is headroom for their jumps, a pyramid or a cup held up, 29 Nov; a result
+           screen's a size bigger, whatever the room) */
+        const w = Math.floor(Math.max(big ? (most > 1 ? 54 : 60) : 44, Math.min(most > 1 ? 72 : 96, room * 0.6 * 112 / 128, (STAGE_W * (split ? 0.46 : 0.6)) / unit)));
+        const h = w * 128 / 112;
+        const groups: Group[] = groups0.map((g) => { const len = w * (g.list.length * 0.86 + 0.14);
+          const to = g.side === "l" ? Math.max(30, (split ? STAGE_W * 0.25 : STAGE_W * 0.24) - len / 2) : Math.min(STAGE_W - len - 30, STAGE_W * 0.76 - len / 2);
+          return { ...g, from: g.side === "l" ? -len - 30 : STAGE_W + 30, to }; });
+        /* (the free room above them, in their own heights: what they can jump into without meeting a word) */
+        const free = Math.max(0, room - h);
+        return { w, h, groups, free };
+      };
+      const halves = layout(T.length > 4), whole = T.length > 4 ? layout(false) : halves;
+      const pick = pickCheer(T.length, halves.free / halves.h, whole.free / whole.h), L = pick.whole ? whole : halves;
+      setWalk({ w: L.w, top: floor - L.h, low, groups: L.groups, n, free: L.free, cheer: pick.k }); n++;
       timer = window.setTimeout(go, every);
     };
     timer = window.setTimeout(go, first);
     return () => { clearTimeout(timer); setWalk(null); away.current?.(null); };
-  }, [on, who, side, first, every]);
+  }, [on, who, side, first, every, big]);
   /* the walk: out to its spot, the celebration (jumps, "Yay!", a spin), then back the way it came; each group at once */
   useEffect(() => {
     if (!walk) return;
