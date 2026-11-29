@@ -4,8 +4,11 @@
 import type { Bank, Q } from "../engine";
 import type { LatLon, MiniKey, Pub, Two } from "../game";
 import type { G, PKind } from "./rules";
+import type { Reaction } from "../react";
 
 export const newState = () => ({
+  /* the room's reactions on a game's result (lib/react.ts): never saved, they're over in seconds */
+  rx: { key: "", n: {} as Record<string, number>, list: [] as Reaction[], seq: 0 },
   ack: {} as Record<string, Record<string, string>>,     // per phone: the last taps dealt with (see Pub.ack)
   bidTurn: { key: "", at: 0 },                       // the Auction: whose bid it is, since when (an absent captain passes)
   g: null as G, nohost: false, screen: "", step: 0, deadline: null as number | null, left: 0, timeUp: false, total: 0,

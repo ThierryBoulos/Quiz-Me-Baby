@@ -16,6 +16,7 @@ import { extraGame } from "./logic";
 import type { ComebackPub } from "../comeback";
 import { MAP } from "../minis/map";
 import { SAY } from "../minis/say";
+import { liveReactions, reactScreenMany, type Reaction } from "../react";
 
 export type TeamPub = { name: string; captain: string; score: number; color: string };
 export type PubMany = {
@@ -44,6 +45,7 @@ export type PubMany = {
   /* the buzzer, up to 4 teams (What Do You See?, the Cocktail or Dish, the Airport: 29 Nov, the owner): who buzzed, who on
      it hit BUZZ, when its seconds to type run out; out: the teams out of this one */
   bz?: { buzz: number | null; by: string | null; typeBy: number | null };
+  reacts?: Reaction[];                            // the room's reactions on a game's result, while they're up (lib/react.ts)
   roulette?: RrPub;                               // Russian Roulette: the barrel, each team's chamber and question (what's behind them at the reveal)
   see?: SePub;                                    // What Do You See?: the picture and how it clears; at the reveal what it was, the fastest right guess
   fool?: FoolPub;                                 // Fool Me Twice: the fact, who has written and picked, the answers, the reveal
@@ -212,6 +214,8 @@ export function buildMany(s: StateM, t?: { stakesPick: number; stakes: number; r
   if (s.intro) { const games = s.minis.filter((x) => !extraGame(x.key));
     pub.intro = { many: true, teams: s.teams.length, items: games.map((x, i) => ({ kind: x.key === "quiz" ? "q" as const : "mini" as const, key: x.key + i, game: x.key, title: titleOf(s.minis, i),
       ...(x.key === "quiz" ? { themes: [...new Set(x.qs.map((q) => String(q.theme || "")).filter(Boolean))], rounds: roundNumbers(s.minis, i) } : {}) })) }; }
+  /* the room's reactions, while they're up (lib/react.ts) */
+  if (reactScreenMany(s.screen) && s.rx) { const rx = liveReactions(s.rx, `${s.screen}:${s.step}`, Date.now()); if (rx.length) pub.reacts = rx; }
   if (s.screen === "final") pub.final = { order: ranking(s), log: s.log, awards: recapMany(s), games: s.minis.map((_, i) => titleOf(s.minis, i)) };
   if (s.screen !== "final") { const f = fireOfMany(s); if (f.some(Boolean)) pub.fire = f; }
   /* the host's phone: the answer while it's up, and what every captain typed */

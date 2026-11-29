@@ -11,6 +11,7 @@ import type { RrPub } from "./roulette";
 import type { FoolPub, FoolSum } from "./fool";
 import type { SkPub } from "./stakes";
 import type { SePub } from "./see";
+import type { Reaction } from "./react";
 export type Pub = {
   clk?: number;                   // the TV's clock against the server's, ms (16 Nov): phones count down to the same second
   noLl?: boolean;                 // lifelines off for the night (Setup, the owner, 15 Nov): none shown, Double Points too
@@ -30,6 +31,7 @@ export type Pub = {
   teams: Two<Team>;
   sent?: Two<boolean>;            // which captains have sent an answer for this question
   buzz?: 0 | 1 | null;            // who buzzed (dish, sudden death)
+  reacts?: Reaction[];            // the room's reactions on a game's result, while they're up (lib/react.ts)
   by?: string | null;             // ...and who on that team hit BUZZ (the Cocktail or Dish, the Airport: any player can, 29 Nov)
   out?: Two<boolean>;             // who is out of this one (dish, sudden death)
   result?: { answer: string; notes?: string; correct: boolean; stolen: boolean; by: 0 | 1 | null; pts: number; typed?: Two<string[] | null>; owner?: 0 | 1 };

@@ -8,6 +8,7 @@
 import { createContext, Fragment, useContext, useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import { CHEER_FREE, CHEER_SAYS, pickCheer, runCheer, type Cheer } from "./cheers";
+import { takeGameCheer, type GameCheer } from "./gameCheers";
 import { motionOff } from "./Marquee";
 import { MASCOT_COUNT, allMascots, mascotOf, pickedOf, takenBy } from "@/lib/mascots";
 export { MASCOT_COUNT, allMascots, mascotOf, pickedOf, takenBy };
@@ -110,14 +111,17 @@ export type Walker = { t: number; kind: number; color: string };
 type Group = { side: "l" | "r"; list: Walker[]; from: number; to: number };
 /* big: a game's result and the night's winner, where they're the show: a size bigger (29 Nov, the owner, "can we have
    the celebratory mascot slightly bigger?") */
-export function MascotParade({ walkers, on, side = "l", first = 4200, every = 15000, onAway, big }: {
-  walkers: Walker[]; on: boolean; side?: "l" | "r"; first?: number; every?: number; onAway?: (ts: number[] | null) => void; big?: boolean;
+/* (a second sooner than before: 29 Nov, the owner, "the celebratory mascots are entering slightly too late"; game: the
+   mini-game's key, or "t:" and a question round's theme, for its own celebration once a night: components/gameCheers) */
+export function MascotParade({ walkers, on, side = "l", first = 3200, every = 15000, onAway, big, game }: {
+  walkers: Walker[]; on: boolean; side?: "l" | "r"; first?: number; every?: number; onAway?: (ts: number[] | null) => void; big?: boolean; game?: string | null;
 }) {
+  const gameRef = useRef(game); gameRef.current = game;
   /* (it walks on the stage itself, in the stage's own 1280 by 720, wherever this sits in the screen) */
   const anchor = useRef<HTMLSpanElement>(null), boxes = useRef<(HTMLDivElement | null)[]>([]);
   const [stageEl, setStageEl] = useState<HTMLElement | null>(null);
   useEffect(() => { setStageEl((anchor.current?.closest(".tv-stage") as HTMLElement | null) ?? null); }, []);
-  const [walk, setWalk] = useState<{ w: number; top: number; low: boolean; groups: Group[]; n: number; free: number; cheer: Cheer } | null>(null);
+  const [walk, setWalk] = useState<{ w: number; top: number; low: boolean; groups: Group[]; n: number; free: number; cheer: Cheer; gc?: GameCheer | null } | null>(null);
   const [cheer, setCheer] = useState<Cheer | null>(null);
   const away = useRef(onAway); away.current = onAway;
   const list = useRef(walkers); list.current = walkers;
@@ -159,8 +163,10 @@ export function MascotParade({ walkers, on, side = "l", first = 4200, every = 15
         return { w, h, groups, free };
       };
       const halves = layout(T.length > 4), whole = T.length > 4 ? layout(false) : halves;
-      const pick = pickCheer(T.length, halves.free / halves.h, whole.free / whole.h), L = pick.whole ? whole : halves;
-      setWalk({ w: L.w, top: floor - L.h, low, groups: L.groups, n, free: L.free, cheer: pick.k }); n++;
+      /* (the game's or theme's own, the first time tonight: four at most in a group, as the standard ones) */
+      const gc = takeGameCheer(gameRef.current);
+      const pick = gc ? { k: "game" as Cheer, whole: false } : pickCheer(T.length, halves.free / halves.h, whole.free / whole.h), L = pick.whole ? whole : halves;
+      setWalk({ w: L.w, top: floor - L.h, low, groups: L.groups, n, free: L.free, cheer: pick.k, gc }); n++;
       timer = window.setTimeout(go, every);
     };
     timer = window.setTimeout(go, first);
@@ -183,7 +189,7 @@ export function MascotParade({ walkers, on, side = "l", first = 4200, every = 15
       await step([{ transform: at(g.from) }, { transform: at(g.to) }], 1600, "cubic-bezier(.3,.1,.4,1)"); if (dead) return;
       setCheer(walk.cheer);
       await runCheer(walk.cheer, { el, svg: [...el.querySelectorAll<SVGElement>(".msc-row > .msc > svg")], w: walk.w, h: walk.w * 128 / 112, side: g.side,
-        at: (x = 0, y = 0, r = 0) => at(g.to + x, y, r), dead: () => dead });
+        at: (x = 0, y = 0, r = 0) => at(g.to + x, y, r), dead: () => dead }, walk.gc?.move);
       if (dead) return;
       setCheer(null); face(g.side === "l" ? "l" : null);
       await step([{ transform: at(g.to) }, { transform: at(g.from) }], 1500, "cubic-bezier(.6,0,.7,.9)");
@@ -196,7 +202,7 @@ export function MascotParade({ walkers, on, side = "l", first = 4200, every = 15
   }, [walk]);
   return (<span ref={anchor} hidden>{stageEl && walk && createPortal(<>
     {walk.groups.map((g, gi) => (
-      <div key={gi + ":" + walk.n} ref={(el) => { boxes.current[gi] = el; }} className={"msc-walk" + (g.list.length > 1 ? " linked" : "") + (walk.low ? " low" : "") + (g.side === "r" ? " from-r" : "") + (cheer ? " cheer cheer-" + cheer + (CHEER_FREE.includes(cheer) ? " free" : "") : "")} aria-hidden>
+      <div key={gi + ":" + walk.n} ref={(el) => { boxes.current[gi] = el; }} className={"msc-walk" + (g.list.length > 1 ? " linked" : "") + (walk.low ? " low" : "") + (g.side === "r" ? " from-r" : "") + (cheer ? " cheer cheer-" + cheer + (CHEER_FREE.includes(cheer) ? " free" : "") + (cheer === "game" && walk.gc ? " gm-" + walk.gc.move : "") : "")} aria-hidden>
         <div className="msc-row" style={{ ["--w" as string]: walk.w + "px" }}>
           {g.list.map((x, i) => (<Fragment key={x.t}>
             {/* (holding hands: a little joined hand between each two) */}
@@ -204,6 +210,13 @@ export function MascotParade({ walkers, on, side = "l", first = 4200, every = 15
             <Mascot kind={x.kind} color={x.color} mood={cheer ? "yay" : "idle"} size={walk.w} delay={i * 0.11} style={{ ["--i" as string]: i }} />
           </Fragment>))}
           {cheer && CHEER_SAYS[cheer] && <span className="msc-yay">{CHEER_SAYS[cheer]}</span>}
+          {/* a game's own: its thing by each mascot (in its hand, on its head, over its face, above it, in front), its line, and what flies off it */}
+          {cheer === "game" && walk.gc && <>
+            {walk.gc.move === "curtain" ? <span className="msc-curtain" style={{ ["--n" as string]: g.list.length }}><i className="l" /><i className="r" /><span className="sign">{walk.gc.draw("#fff")}</span></span>
+              : g.list.map((x, i) => <span key={"gp" + x.t} className={"msc-gp at-" + walk.gc!.slot + " gp-" + walk.gc!.move} style={{ ["--i" as string]: i }}>{walk.gc!.draw(x.color)}</span>)}
+            {walk.gc.say && <span className="msc-yay">{walk.gc.say}</span>}
+            {walk.gc.fx && <span className={"msc-fx fx-" + walk.gc.fx}>{Array.from({ length: 12 }, (_, i) => <i key={i} style={{ ["--a" as string]: `${(i * 137.5) % 160 - 80}deg`, ["--d" as string]: 0.5 + ((i * 53) % 50) / 100, ["--t" as string]: `${0.2 + (i % 6) * 0.22}s`, ["--c" as string]: g.list[i % g.list.length].color }}>{FX_CHAR[walk.gc!.fx!]}</i>)}</span>}
+          </>}
           {/* the hoops: one round each one's middle, its back half behind it, its front half in front */}
           {cheer === "hoop" && g.list.flatMap((x, i) => ["b", "f"].map((h) => <span key={h + x.t} className={"msc-hoop " + h} style={{ ["--i" as string]: i }}><i /></span>))}
           {cheer === "flip" && <span className="msc-dust" />}
@@ -222,6 +235,8 @@ export function MascotParade({ walkers, on, side = "l", first = 4200, every = 15
   </>, stageEl)}</span>);
 }
 
+/* what flies off a game's own celebration (plain characters, drawn in the game's font, never emoji) */
+const FX_CHAR: Record<string, string> = { sparkle: "✦", hearts: "♥", notes: "♪", cash: "$", flash: "●", bolt: "ϟ", bubbles: "○" };
 /* the room's picks, for a list of teams */
 export const useMascotPicks = () => useContext(Picks);
 /* a mascot that waits (thinking) and takes its mood at a set time after it comes up: at a reveal, when its team's stamp

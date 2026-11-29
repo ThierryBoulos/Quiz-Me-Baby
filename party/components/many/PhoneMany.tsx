@@ -52,6 +52,8 @@ import { SeeCredit, SeePicture, SeeTicks, seeWho } from "../See";
 import { outOf } from "@/lib/see";
 import { SK_TOP_CAP, SK_TOP_PLAYER, SK_TOP_REVEAL, skBetLine, skLevelWord, skRevealPill, skSumPill } from "@/lib/stakes";
 import { WaitMascot } from "../PhoneMascot";
+import { GameEndReact } from "../Reactions";
+import { reactScreenMany } from "@/lib/react";
 
 /* the host's answer card: read straight from the secrets row (only the TV and the host can) */
 /* (only the one for this very question: the TV writes the screen first and the answer just after, so a read in between
@@ -123,7 +125,11 @@ export function ScoreFixMany({ pub, code }: { pub: PubMany; code: string }) {
 const TOP_CAP: Record<string, string> = { roulette: RR_TOP_CAP, stakes: SK_TOP_CAP, flag: FLAG.topCaptain, closest: CLOSEST.topCaptain, pin: PIN.topCaptain, airport: AIRPORT.topCaptain, map: MAP.topCaptain, say: SAY.topCaptain, dish: DISH.topCaptain };
 /* (the buzzer, up to 4 teams: its own captain's line) */
 const TOP_CAP_BZ: Record<string, string> = { airport: AIRPORT.topCaptainBuzz, dish: DISH.topCaptainTwo };
-export function PhoneMany({ pub, me, code, members = [] }: { pub: PubMany; me: Member; code: string; members?: Member[] }) {
+/* (the room's reactions on a game's result, under everything: components/Reactions.tsx) */
+export function PhoneMany(p: { pub: PubMany; me: Member; code: string; members?: Member[] }) {
+  return <><PhoneManyBody {...p} /><GameEndReact on={reactScreenMany(p.pub.screen) && p.me.role !== "host"} k={p.pub.screen + ":" + p.pub.step} code={p.code} reacts={p.pub.reacts} /></>;
+}
+function PhoneManyBody({ pub, me, code, members = [] }: { pub: PubMany; me: Member; code: string; members?: Member[] }) {
   const host = me.role === "host", cap = me.role === "captain", mine = me.team as number | null;
   const g = pub.game, R = pub.reveal, T = pub.teams, sc = pub.screen;
   const noTv = useNoTv();

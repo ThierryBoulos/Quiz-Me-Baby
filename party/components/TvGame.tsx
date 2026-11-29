@@ -37,8 +37,14 @@ import { useLiveCount } from "@/lib/liveCount";
 import { MomentLayer } from "./Moments";
 import { PeekLayer } from "./Peek";
 import { motionOff } from "./Marquee";
+import { ReactLayer } from "./Reactions";
 /* the buzzer games' questions, 2 teams: the team that buzzes peeks (not a lock-in) */
 const BUZZ_TV = ["seeQ", "dishQ", "airportQ"];
+/* which game a screen is in, for its own celebration (components/gameCheers.tsx): a mini-game's key, or a question
+   round's theme */
+const GAME_OF: [RegExp, string][] = [[/^flag/, "flag"], [/^(mini|closest)/, "closest"], [/^auction/, "auction"], [/^say/, "saysame"], [/^map/, "map"], [/^pin/, "pin"],
+  [/^airport/, "airport"], [/^majority/, "majority"], [/^dish/, "dish"], [/^see/, "see"], [/^fool/, "fool"], [/^roulette/, "roulette"], [/^stakes/, "stakes"], [/^battle/, "battle"], [/^comeback/, "comeback"], [/^sudden/, "sudden"]];
+const gameOf2 = (pub: Pub) => { const m = GAME_OF.find(([r]) => r.test(pub.screen)); return m ? m[1] : (pub.screen === "answer" || pub.screen === "roundScore") && pub.theme ? "t:" + pub.theme : null; };
 /* the screens where the teams answer, every game (29 Nov, the owner: "across all games"); not the Auction's or the
    Battle of the Captains' runs, where one team answers on and on with no moment its answer goes in */
 const PEEK_TV = ["ask", "steal", "flagQ", "mapQ", "pinQ", "airportQ", "seeQ", "dishQ", "miniQ", "sayQ", "majorityQ", "rouletteQ", "stakesPick", "stakesQ", "foolWrite", "foolPick", "comebackQ", "sudden", "battleTie"];
@@ -125,7 +131,7 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
       {/* the teams' mascots (28 Nov, the owner's pick): in the bottom corners while a question is up and at its answer;
           the team that scores walks out and celebrates; nobody scores, nobody walks */}
       {MASCOT_SCREENS.includes(pub.screen) && <MascotCorners colors={[MANY_COLORS[0], MANY_COLORS[1]]} moods={moods2(pub, revealed)} away={strolling} show={inPlay2(pub)} low={(pub.screen === "ask" || pub.screen === "steal") && !!pub.theme} />}
-      <MascotParade walkers={winners.map((t) => ({ t, kind: t ? k1 : k0, color: MANY_COLORS[t] }))} side={winners.length === 1 && winners[0] === 1 ? "r" : "l"} on={winners.length > 0 && !pub.intro}
+      <MascotParade game={gameOf2(pub)} walkers={winners.map((t) => ({ t, kind: t ? k1 : k0, color: MANY_COLORS[t] }))} side={winners.length === 1 && winners[0] === 1 ? "r" : "l"} on={winners.length > 0 && !pub.intro}
         big={/Summary$/.test(pub.screen) || pub.screen === "auctionResult" || pub.screen === "final"} onAway={(ts) => setStrolling(ts?.[0] ?? null)} key={"walk" + key} />
       {/* the two mascots that ride the points up, drawn once out of sight (components/Motion.tsx ride) */}
       <span className="rider-tpl" aria-hidden>{([0, 1] as const).map((t) => <span key={t} data-rider={t}><Mascot kind={t ? k1 : k0} color={MANY_COLORS[t]} mood="right" size={40} /></span>)}</span>
@@ -136,6 +142,8 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
           ? { t, kind: t ? k1 : k0, color: MANY_COLORS[t], in: false, buzz: pub.buzz === t }
           : { t, kind: t ? k1 : k0, color: MANY_COLORS[t], in: !!pub.sent?.[t as 0 | 1] || (pub.screen === "ask" || pub.screen === "steal" ? !!pub.pending : false) })} />
       {/* (idea 7, the owner's picks: nobody scores, a tumbleweed; both get it, the confetti; a steal, the thief: 29 Nov) */}
+      {/* the room's reactions, rising (29 Nov, the owner: components/Reactions.tsx) */}
+      <ReactLayer reacts={pub.reacts} />
       <MomentLayer id={"mo" + key + (pub.qid ?? "")} m={pub.screen === "answer" && pub.result ? (pub.result.by == null ? { k: "none" }
           : pub.result.stolen ? { k: "steal", thief: { kind: pub.result.by ? k1 : k0, color: MANY_COLORS[pub.result.by] }, victim: { kind: pub.result.by ? k0 : k1, color: MANY_COLORS[1 - pub.result.by] } } : null)
         : /Reveal$/.test(pub.screen) && pub.screen !== "majorityReveal" && pub.screen !== "foolReveal" ? (pub.reveal?.w === "none" ? { k: "none" } : pub.reveal?.w === "tie" ? { k: "all" } : null) : null} />

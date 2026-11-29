@@ -48,6 +48,10 @@ import { ComebackIntro, ComebackResult, ComebackStatus } from "./Comeback";
 import { CB_TOP_CAP, CB_TOP_PLAYER, cbResultHead, cbRevealHead, cbSumPill, cbTopWatch, cbYouPill, COMEBACK_TITLE } from "@/lib/comeback";
 import { AskHead, battleNeeds, Board, comebackTeams, decidedCall, decidedHead, decidedSub, FlagImg, PinPhoto, pinMarks, LifelineStrip, MiniIntro, RoundIntro, RulingPicker, ScoreBoard, silent, SuddenRules, TEAM_HEX, tieCall, tieHead, Verdict } from "./GameParts";
 import { WaitMascot } from "./PhoneMascot";
+import { GameEndReact } from "./Reactions";
+import { reactScreen2 } from "@/lib/react";
+/* (which result a tap is for: the screen and its step, the same on every phone) */
+const rxKey2Pub = (pub: Pub) => pub.screen + ":" + pub.step;
 
 const tc = (t?: 0 | 1 | null) => (t === 0 ? "var(--color-a)" : t === 1 ? "var(--color-b)" : "var(--color-gold)");
 export const ANSWERING = ["ask", "steal", "miniQ", "flagQ", "seeQ", "dishQ", "mapQ", "sayQ", "pinQ", "airportQ", "majorityQ", "rouletteQ", "stakesQ", "foolWrite", "foolPick", "sudden", "battleQ", "battleTie", "comebackQ"];
@@ -1348,7 +1352,11 @@ function status(pub: Pub, me: Member, noTv = false) {
 
 /* A PLAYER's phone: what's on screen, the scores, and a box to suggest an
    answer to the captain. Players never answer directly. */
-export function PlayerGame({ pub, me, members, code }: { pub: Pub; me: Member; members: Member[]; code: string }) {
+/* (the room's reactions on a game's result, under everything: components/Reactions.tsx) */
+export function PlayerGame(p: { pub: Pub; me: Member; members: Member[]; code: string }) {
+  return <><PlayerGameBody {...p} /><GameEndReact on={reactScreen2(p.pub.screen)} k={rxKey2Pub(p.pub)} code={p.code} reacts={p.pub.reacts} /></>;
+}
+function PlayerGameBody({ pub, me, members, code }: { pub: Pub; me: Member; members: Member[]; code: string }) {
   const noTv = useNoTv();
   const mine = me.team as 0 | 1;
   const [text, setText] = useState(""), [sent, setSent] = useState<string | null>(null);
@@ -1506,7 +1514,10 @@ function AgreeCard({ pub, mine, busy, act }: { pub: Pub; mine: 0 | 1; busy: bool
     </div>);
 }
 
-export function CaptainGame({ pub, me, members, code, hold = false }: { pub: Pub; me: Member; members: Member[]; code: string; hold?: boolean }) {
+export function CaptainGame(p: { pub: Pub; me: Member; members: Member[]; code: string; hold?: boolean }) {
+  return <><CaptainGameBody {...p} /><GameEndReact on={reactScreen2(p.pub.screen)} k={rxKey2Pub(p.pub)} code={p.code} reacts={p.pub.reacts} /></>;
+}
+function CaptainGameBody({ pub, me, members, code, hold = false }: { pub: Pub; me: Member; members: Member[]; code: string; hold?: boolean }) {
   const noTv = useNoTv();
   const mine = me.team as 0 | 1, T = pub.teams, sc = pub.screen, nohost = pub.mode === "nohost";
   const theirs = (mine === 0 ? 1 : 0) as 0 | 1;

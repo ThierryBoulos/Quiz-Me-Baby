@@ -2173,3 +2173,107 @@ html[data-motion="off"] .fly-many { display: none; }
 .peek .peek-one.r.down .peek-dn { transform: translateX(0) rotate(0); animation: none; }
 @keyframes peekL { from { transform: translateX(0) rotate(0); } to { transform: translateX(-65%) rotate(-14deg); } }
 @keyframes peekR { from { transform: translateX(0) rotate(0); } to { transform: translateX(65%) rotate(14deg); } }
+
+/* ---- the twerk, and a game's own celebration (29 Nov, the owner: components/gameCheers.tsx) ---- */
+.msc-walk.cheer-twerk .msc svg { animation: mscTwerk .16s ease-in-out infinite alternate; transform-origin: 50% 95%; }
+@keyframes mscTwerk { from { transform: rotate(-7deg) translateY(1%) scaleY(.97); } to { transform: rotate(7deg) translateY(-2%) scaleY(1.02); } }
+/* the thing, by each mascot (one every --w along the line) */
+.msc-walk .msc-gp { position: absolute; z-index: 4; pointer-events: none; animation: gpIn .3s cubic-bezier(.3,1.5,.5,1) both; }
+.msc-walk .msc-gp svg { display: block; width: 100%; height: auto; overflow: visible; }
+.msc-walk .msc-gp.at-hand { left: calc(var(--i) * var(--w) + var(--w) * .66); bottom: calc(var(--w) * .34); width: calc(var(--w) * .5); transform-origin: 20% 90%; }
+.msc-walk .msc-gp.at-head { left: calc(var(--i) * var(--w) + var(--w) * .5); bottom: calc(var(--w) * 128 / 112 * .72); width: calc(var(--w) * .66); translate: -50% 0; }
+.msc-walk .msc-gp.at-face { left: calc(var(--i) * var(--w) + var(--w) * .5); bottom: calc(var(--w) * 128 / 112 * .42); width: calc(var(--w) * .5); translate: -50% 0; }
+.msc-walk .msc-gp.at-above { left: calc(var(--i) * var(--w) + var(--w) * .5); bottom: calc(var(--w) * 128 / 112 * 1.02); width: calc(var(--w) * .5); translate: -50% 0; }
+.msc-walk .msc-gp.at-front { left: calc(var(--i) * var(--w) + var(--w) * .5); bottom: calc(var(--w) * .12); width: calc(var(--w) * .62); translate: -50% 0; }
+.msc-walk[data-face="l"] .msc-gp.at-hand { left: calc(var(--i) * var(--w) - var(--w) * .16); transform: scaleX(-1); }
+@keyframes gpIn { from { opacity: 0; scale: .3; } to { opacity: 1; scale: 1; } }
+/* its own move */
+.msc-walk .msc-gp.gp-wave svg { animation: gpWave .36s ease-in-out infinite alternate; transform-origin: 15% 95%; }
+@keyframes gpWave { from { transform: rotate(-18deg); } to { transform: rotate(16deg); } }
+.msc-walk .msc-gp.gp-shake svg { animation: gpShake .09s linear infinite alternate; }
+@keyframes gpShake { from { transform: translate(-4%, -6%) rotate(-8deg); } to { transform: translate(4%, 6%) rotate(8deg); } }
+.msc-walk .msc-gp.gp-strum svg { animation: gpStrum .2s ease-in-out infinite alternate; transform-origin: 30% 60%; }
+@keyframes gpStrum { from { transform: rotate(-4deg); } to { transform: rotate(5deg) translateY(3%); } }
+.msc-walk .msc-gp.gp-bob svg { animation: gpBob .3s ease-in-out infinite alternate; }
+@keyframes gpBob { from { transform: translateY(0); } to { transform: translateY(-14%); } }
+.msc-walk .msc-gp.gp-spin.at-above svg, .msc-walk .msc-gp.gp-spin.at-hand svg { animation: gpSpin 1s linear infinite; transform-origin: 50% 50%; }
+@keyframes gpSpin { to { transform: rotate(360deg); } }
+.msc-walk .msc-gp.gp-bang svg { animation: gpBang .32s ease-in infinite; transform-origin: 70% 90%; }
+@keyframes gpBang { 0%, 100% { transform: rotate(0); } 45% { transform: rotate(-38deg); } 60% { transform: rotate(8deg); } }
+.msc-walk .msc-gp.gp-throw svg { animation: gpThrow .9s ease-in-out both; transform-origin: 20% 90%; }
+@keyframes gpThrow { 0% { transform: none; } 40% { transform: rotate(-40deg) translateX(-10%); } 60% { transform: rotate(30deg) translate(30%, -40%); } 100% { transform: none; } }
+.msc-walk .msc-gp.gp-pose svg { animation: gpPose .5s cubic-bezier(.3,1.6,.5,1) .35s both; }
+@keyframes gpPose { from { transform: translateY(-120%); opacity: 0; } to { transform: none; opacity: 1; } }
+.msc-walk.gm-lean .msc-gp.at-hand svg { transform: rotate(-12deg); }
+/* what flies off it */
+.msc-walk .msc-fx { position: absolute; left: 50%; bottom: 80%; width: 0; height: 0; z-index: 5; }
+.msc-walk .msc-fx i { position: absolute; left: -.4em; top: -.5em; font-style: normal; font-weight: 900; font-size: calc(var(--w) * .22); line-height: 1; color: var(--c); opacity: 0;
+  text-shadow: 0 0 8px rgba(0,0,0,.35); animation: fxFly 1.5s ease-out var(--t) infinite; }
+.msc-walk .msc-fx.fx-sparkle i, .msc-walk .msc-fx.fx-flash i, .msc-walk .msc-fx.fx-bolt i { color: var(--color-gold); }
+.msc-walk .msc-fx.fx-hearts i { color: #ff4d82; } .msc-walk .msc-fx.fx-cash i { color: #3ddc84; } .msc-walk .msc-fx.fx-flash i { color: #fff; }
+@keyframes fxFly { 0% { opacity: 0; transform: rotate(var(--a)) translateY(0) scale(.5); } 20% { opacity: 1; } 100% { opacity: 0; transform: rotate(var(--a)) translateY(calc(var(--w) * -1.4 * var(--d))) scale(1.1); } }
+/* Sexy Time: a curtain comes down over them and bounces; the sign hangs on it; hearts (a joke, never more) */
+.msc-walk .msc-curtain { position: absolute; z-index: 6; left: calc(var(--w) * -.12); bottom: calc(var(--w) * -.04); width: calc(var(--w) * (var(--n) + .24)); height: calc(var(--w) * 128 / 112 * 1.08);
+  transform-origin: 50% 0; animation: crtDown .45s cubic-bezier(.3,1.3,.5,1) both, crtBounce .26s ease-in-out .6s 9 alternate; }
+.msc-walk .msc-curtain i { position: absolute; top: 0; bottom: 0; width: 52%; background: repeating-linear-gradient(90deg, #a3123a 0 8%, #c81d4d 8% 16%); box-shadow: inset 0 -6px 12px rgba(0,0,0,.35); }
+.msc-walk .msc-curtain i.l { left: 0; border-radius: 0 0 40% 8%; } .msc-walk .msc-curtain i.r { right: 0; border-radius: 0 0 8% 40%; }
+.msc-walk .msc-curtain::before { content: ""; position: absolute; left: -4%; right: -4%; top: -6px; height: 10px; border-radius: 6px; background: var(--color-gold); }
+.msc-walk .msc-curtain .sign { position: absolute; left: 50%; top: 22%; width: calc(var(--w) * .62); translate: -50% 0; transform-origin: 50% 0; animation: crtSign .5s ease-in-out infinite alternate; }
+.msc-walk .msc-curtain .sign svg { display: block; width: 100%; height: auto; }
+@keyframes crtDown { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes crtBounce { from { transform: skewX(0) scaleY(1); } to { transform: skewX(4deg) scaleY(.97) translateX(2%); } }
+@keyframes crtSign { from { transform: rotate(-8deg); } to { transform: rotate(8deg); } }
+.msc-walk.gm-curtain .msc-fx { bottom: 105%; }
+html[data-motion="off"] .msc-gp, html[data-motion="off"] .msc-fx, html[data-motion="off"] .msc-curtain { display: none; }
+
+/* ---- the room's reactions (29 Nov, the owner: components/Reactions.tsx) ---- */
+.rx-pad { display: flex; flex-direction: column; gap: 6px; padding: 8px 10px 10px; border-radius: 16px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); }
+.rx-pad-head { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--color-ink-3); }
+.rx-pad-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.rx-btn { display: grid; place-items: center; min-height: 44px; border-radius: 12px; background: rgba(255,255,255,.06); transition: transform .1s; }
+.rx-btn:active { transform: scale(.86); background: rgba(245,197,24,.25); }
+.rx-btn:disabled { opacity: .35; }
+.rx-ic { position: relative; display: inline-block; line-height: 0; }
+.rx-ic.rx-m .msc { display: block; }
+.rx-ic .rx-hat { position: absolute; left: 50%; top: -18%; width: 62%; translate: -50% 0; }
+.rx-ic .rx-cap { position: absolute; left: 50%; top: -14%; width: 66%; translate: -50% 0; rotate: -8deg; }
+.rx-ic.still .rx-hat, .rx-ic.still .rx-cap { top: -10%; }
+.rx-ic .rx-say { position: absolute; left: 50%; bottom: 102%; translate: -50% 0; white-space: nowrap; font-family: var(--font-display); text-transform: uppercase; font-size: 22px; line-height: 1;
+  color: #15172a; background: var(--color-ivory, #fff6df); padding: 4px 9px 3px; border-radius: 10px; box-shadow: 0 3px 0 rgba(0,0,0,.3); }
+.rx-layer { position: absolute; inset: 0; z-index: 85; pointer-events: none; overflow: hidden; }
+.rx-layer.phone { position: fixed; z-index: 70; }
+.rx-up { position: absolute; bottom: -12%; display: flex; flex-direction: column; align-items: center; gap: 4px; translate: -50% 0; animation: rxRise 4.2s cubic-bezier(.2,.7,.4,1) forwards; }
+.rx-layer.phone .rx-up .rx-say { font-size: 15px; }
+.rx-name { font-weight: 800; font-size: 15px; white-space: nowrap; text-shadow: 0 2px 6px rgba(0,0,0,.6); }
+.rx-layer.phone .rx-name { font-size: 12px; }
+@keyframes rxRise { 0% { transform: translateY(0) scale(.6); opacity: 0; } 12% { opacity: 1; transform: translateY(-14vh) scale(1.1); } 80% { opacity: 1; } 100% { transform: translateY(-78vh) scale(.95); opacity: 0; } }
+.tv-stage .rx-up { animation-name: rxRiseTv; }
+@keyframes rxRiseTv { 0% { transform: translateY(0) scale(.6); opacity: 0; } 12% { opacity: 1; transform: translateY(-110px) scale(1.1); } 80% { opacity: 1; } 100% { transform: translateY(-560px) scale(.95); opacity: 0; } }
+/* what each one does as it rises */
+.rx-up .rx-lol svg { animation: rxShake .22s ease-in-out infinite alternate; }
+.rx-up .rx-fire svg { animation: rxFlick .18s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+.rx-up .rx-clap svg { animation: rxClap .2s ease-in-out infinite alternate; }
+.rx-up .rx-wow svg { animation: rxPop .5s cubic-bezier(.3,1.6,.5,1) both; }
+.rx-up .rx-twerk .msc svg { animation: mscTwerk .16s ease-in-out infinite alternate; transform-origin: 50% 95%; }
+.rx-up .rx-twerk .msc { transform: scaleX(-1); }
+.rx-up .rx-noob .msc svg { animation: rxShake .3s ease-in-out infinite alternate; }
+.rx-up .rx-yay .msc svg { animation: rxHop .4s ease-in-out infinite alternate; }
+.rx-up .rx-school .rx-cap { animation: rxCapIn .4s cubic-bezier(.3,1.4,.5,1) both; }
+.rx-up .rx-chapeau .msc svg { animation: rxBow 2s ease-in-out .3s both; transform-origin: 50% 100%; }
+.rx-up .rx-chapeau .rx-hat { animation: rxHat 2s ease-in-out .3s both; }
+.rx-up .rx-boom .msc svg { animation: rxHop .35s ease-in-out 3 alternate; }
+.rx-boom { position: absolute; left: 50%; top: 30%; width: 0; height: 0; }
+.rx-boom i { position: absolute; width: 7px; height: 11px; border-radius: 2px; background: var(--c); animation: rxBoom .9s ease-out .15s both; }
+@keyframes rxShake { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+@keyframes rxFlick { from { transform: scaleY(.92) skewX(-4deg); } to { transform: scaleY(1.06) skewX(4deg); } }
+@keyframes rxClap { from { transform: scale(1); } to { transform: scale(.82) rotate(-6deg); } }
+@keyframes rxPop { from { transform: scale(.4); } to { transform: scale(1); } }
+@keyframes rxHop { from { transform: translateY(0); } to { transform: translateY(-16%); } }
+@keyframes rxCapIn { from { translate: -50% -160%; opacity: 0; } to { translate: -50% 0; opacity: 1; } }
+/* the bow: down, the hat comes off with a sweep, back up, the hat back on */
+@keyframes rxBow { 0%, 100% { transform: none; } 30%, 60% { transform: rotate(18deg) translateY(4%); } }
+@keyframes rxHat { 0%, 100% { transform: none; } 30% { transform: translate(60%, 40%) rotate(70deg); } 60% { transform: translate(60%, 40%) rotate(70deg); } 80% { transform: translate(10%, -30%) rotate(-10deg); } }
+@keyframes rxBoom { from { transform: rotate(var(--a)) translateY(0); opacity: 1; } to { transform: rotate(var(--a)) translateY(-60px) rotate(200deg); opacity: 0; } }
+html[data-motion="off"] .rx-up { animation: rxStill 4.2s linear forwards; }
+html[data-motion="off"] .rx-up * { animation: none !important; }
+@keyframes rxStill { 0% { opacity: 0; transform: translateY(-200px); } 10%, 85% { opacity: 1; transform: translateY(-200px); } 100% { opacity: 0; transform: translateY(-200px); } }

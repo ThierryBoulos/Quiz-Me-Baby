@@ -20,6 +20,7 @@ import { CB_NOT_YOURS, CB_OUT } from "../comeback";
 import { FOOL_MAX, foolFact, type FoolFactSum, type FoolOpt } from "../fool";
 import { MAJ } from "../minis/majority";
 import { FOOL } from "../minis/fool";
+import type { Reaction } from "../react";
 
 export const MANY_MINIS = ["quiz", "majority", "flag", "airport", "map", "closest", "pin", "say", "dish", "see", "fool", "roulette", "stakes"] as const;
 /* sudden death isn't picked: it comes when the night ends with teams tied at the top. Nor is the comeback: it comes
@@ -89,6 +90,8 @@ export type MiniM = { key: ManyKey; qs: Q[]; i: number; wins: number[]; right: n
 export type Stats = { firsts: number[]; seconds: number[]; fastest: number[]; km: number[]; kmN: number[]; run: number[]; best: number[]; far?: { km: number; team: number; note?: string } };
 export type Screen = "intro" | "pick" | "q" | "reveal" | "summary" | "final";   // pick: Secret Stakes' bets; Fool Me Twice's picks (after "q", the lies)
 export type StateM = {
+  /* the room's reactions on a game's result (lib/react.ts): not kept, they're over in seconds */
+  rx?: { key: string; n: Record<string, number>; list: Reaction[]; seq: number };
   v: 2; teams: TeamM[]; minis: MiniM[]; mi: number; screen: Screen; step: number;
   deadline: number | null; left: number; total: number;
   spinAt?: number | null;                       // Russian Roulette: when this lap's barrel started spinning (the question is up SPIN_MS later)

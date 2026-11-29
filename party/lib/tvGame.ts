@@ -36,6 +36,8 @@ import { saveLobbyDraft, useLobbyShare } from "./tv/lobbyShare";
 import { useFreshLeftShare, type FreshLeft } from "./freshLeft";
 import { MAJ, mrBackOn } from "./minis/majority";
 import { FOOL } from "./minis/fool";
+import { reactScreen2, takeReaction } from "./react";
+import { rxKey2 } from "./tv/view";
 
 /* sudden death or the tie-breaker: an answer and its call, noted; once the question is decided (a
    right one, or both out) it's the one whose calls can be contested on the next screen. (true: go on) */
@@ -1274,6 +1276,12 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
     { const H = here.current, sent = serverMs(a.at);
       if (sent) { const lag = Date.now() - sent; H.lags = [...H.lags.slice(-29), lag]; if (lag - Math.min(...H.lags) < 30000) H.at[a.user_id] = Date.now(); } }
     if (a.kind === "count") { if (isTvRef.current) onNote(a.user_id, a.payload as Parameters<typeof onNote>[1]); return; }
+    /* a reaction, on a game's result (29 Nov, the owner: lib/react.ts): anyone on a team, four each */
+    if (a.kind === "react") {
+      if (s.g && from && from.role !== "host" && (from.team === 0 || from.team === 1) && reactScreen2(s.screen)
+        && takeReaction(s.rx, rxKey2(s), a.user_id, a.payload.r, from.team, from.name, Date.now())) took.current = true;
+      return;
+    }
     /* what a captain has typed but not sent, for the question on screen: kept, in case the clock runs out first */
     if (a.kind === "draft") {
       const t = from?.team;
@@ -1579,6 +1587,8 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
       /* (a screen the tap changed goes now, with its receipt: a buzz, a reveal, the last Majority answer) */
       if (wanted) void publish();
       else if (a.kind === "answer" && s.screen === "majorityQ") publishSoon();
+      /* (a reaction: a room full of them goes out once a second) */
+      else if (a.kind === "react") publishSoon();
       /* a player's tap (an idea for the captain, a count): the same, so a big room can't make the TV write
          thirty times a second; a captain's or the host's goes out at once (29 Oct) */
       else if (ctx.current.members.find((m) => m.user_id === a.user_id)?.role === "player") publishSoon();

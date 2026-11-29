@@ -15,6 +15,9 @@ import type { TvState } from "./state";
 import { COMEBACK_TITLE } from "../comeback";
 import { MAP } from "../minis/map";
 import { MAJ } from "../minis/majority";
+import { liveReactions, reactScreen2 } from "../react";
+/* which result the reactions are for: this screen, since it came up */
+export const rxKey2 = (s: { screen: string; waitSince?: number | null }) => s.screen + ":" + (s.waitSince ?? 0);
 
 /* The question in play goes out under a number that means nothing outside this game (D5): its
    real id would find the answer in a bank file. The phones use it only to tell questions apart. */
@@ -340,6 +343,8 @@ export function buildView(s: TvState, mem: Member[]): [Pub, Secret] | null {
   }
   if (s.exit) p.exit = true;
   if (Object.keys(s.ack).length) p.ack = s.ack;
+  /* the room's reactions, while they're up (lib/react.ts) */
+  if (reactScreen2(s.screen)) { const rx = liveReactions(s.rx, rxKey2(s), Date.now()); if (rx.length) p.reacts = rx; }
   return [p, secret];
 }
 

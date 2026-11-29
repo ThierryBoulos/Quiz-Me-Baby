@@ -30,6 +30,7 @@ import { SK_THEMES_CHANGED } from "../stakes";
 import { FOOL } from "../minis/fool";
 import { useFreshLeftShare } from "../freshLeft";
 import { imadContest, imadMany } from "./imad";
+import { reactScreenMany, takeReaction } from "../react";
 
 /* a phone flagged (8 Nov, as with two teams): who, in which game, how long (null: still away); not the host's, and
    not with the house rule off. The TV says so; the host's list (no host: the captains') keeps it */
@@ -495,6 +496,12 @@ export function useTvMany(code: string, isTv: boolean, room: Room | null, member
     }
     /* What Do You See? (12 Nov, the owner): anyone on a team buzzes for it; the picture stops while they say it out
        loud and their captain types it */
+    /* a reaction, on a game's result (29 Nov, the owner: lib/react.ts): anyone on a team, four each */
+    if (a.kind === "react") {
+      if (from.role !== "host" && from.team != null && reactScreenMany(s.screen)
+        && takeReaction(s.rx ||= { key: "", n: {}, list: [], seq: 0 }, `${s.screen}:${s.step}`, a.user_id, a.payload.r, from.team as number, from.name, Date.now())) { reply("+"); publishSoon(); return; }
+      reply("-"); return;
+    }
     if (a.kind === "buzz") {
       const r = from.role !== "host" && from.team != null ? buzzSee(s, from.team as number, Date.now(), from.name) : "Only the teams buzz.";
       reply(r === true ? "+" : r);

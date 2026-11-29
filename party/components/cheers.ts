@@ -6,7 +6,9 @@
 
 /* (the moonwalk and the conga are out: 29 Nov, the owner) */
 export type Cheer = "yay" | "hoop" | "flip" | "pop" | "gotyou" | "noobs" | "school" | "trophy" | "disco"
-  | "five" | "bump" | "swing" | "pyramid" | "kick" | "wave";
+  | "five" | "bump" | "swing" | "pyramid" | "kick" | "wave" | "twerk"
+  /* (a game's or a theme's own: components/gameCheers.tsx; never picked here) */
+  | "game";
 
 /* who each one is for: how many walk together (min to max; only: just those sizes) */
 /* need: how much free room above them it takes, in mascot heights (the steps never rise higher than the room
@@ -30,6 +32,8 @@ export const CHEERS: { k: Cheer; min: number; max: number; name: string; need: n
   { k: "pyramid", min: 3, max: 6, only: [3, 5, 6], name: "Human pyramid", need: .25, needAt: { 6: .8 }, whole: true },
   { k: "kick", min: 3, max: 4, name: "Kick line", need: .2 },
   { k: "wave", min: 2, max: 4, name: "The wave", need: .4 },
+  /* (29 Nov, the owner: "one that is moving, jingling his ass… twerking") */
+  { k: "twerk", min: 1, max: 4, name: "Twerk", need: 0 },
 ];
 /* the words in the bubble, where there are some */
 export const CHEER_SAYS: Partial<Record<Cheer, string>> = { yay: "Yay!", gotyou: "Got you!", noobs: "Noobs!", school: "Go back to school!" };
@@ -64,7 +68,7 @@ export type CheerCtx = {
   dead: () => boolean;
 };
 const STOP = Symbol("stop");
-export async function runCheer(k: Cheer, c: CheerCtx) {
+export async function runCheer(k: Cheer, c: CheerCtx, move?: string) {
   const { el, svg, side } = c, n = svg.length;
   const chk = () => { if (c.dead()) throw STOP; };
   const wait = async (ms: number) => { await new Promise((r) => setTimeout(r, ms)); chk(); };
@@ -163,6 +167,24 @@ export async function runCheer(k: Cheer, c: CheerCtx) {
         msc.forEach((m) => { m.style.zIndex = ""; }); break;
       }
       case "kick": await wait(1900); break;
+      /* the twerk: its back to them, the wiggle (the CSS), a look back over its shoulder, a hop round */
+      case "twerk": face(side === "l" ? "l" : null); await wait(1900); face(side === "l" ? null : "l"); await hop(-30, 380); await wait(250); break;
+      /* a game's own (components/gameCheers.tsx): the steps for its move; the thing in each hand moves with the CSS */
+      case "game": {
+        switch (move) {
+          case "hop": for (let i = 0; i < 3; i++) await hop(-36, 420); await wait(300); break;
+          case "spin": { const s = side === "l" ? 360 : -360; await hop(-24, 360);
+            await group([{ transform: c.at() }, { transform: c.at(0, -50, s / 2), offset: .5 }, { transform: c.at(0, 0, s) }], 720, "cubic-bezier(.3,0,.4,1)"); await wait(700); break; }
+          case "throw": await all(svg.map((_, i) => one(i, [{ transform: "none" }, { transform: `rotate(${-12 * inward}deg)`, offset: .4 }, { transform: `rotate(${14 * inward}deg) translateX(${6 * inward}%)`, offset: .6 }, { transform: "none" }], 900, "ease-in-out", i * 90))); await hop(-30, 380); await wait(500); break;
+          case "bang": for (let r = 0; r < 3; r++) await all(svg.map((_, i) => one(i, [{ transform: "none" }, { transform: "translateY(4%) scaleY(.94)", offset: .5 }, { transform: "none" }], 320))); await wait(700); break;
+          case "lean": await all(svg.map((_, i) => one(i, [{ transform: "none" }, { transform: `rotate(${10 * inward}deg)` }], 380))); await wait(1200); await all(svg.map((_, i) => one(i, [{ transform: `rotate(${10 * inward}deg)` }, { transform: "none" }], 300))); break;
+          case "stomp": for (let r = 0; r < 4; r++) await group([{ transform: c.at() }, { transform: c.at(14 * (r % 2 ? -1 : 1), -18), offset: .4 }, { transform: c.at(0, 2), offset: .8 }, { transform: c.at() }], 460); break;
+          case "pose": await hop(-20, 340); await wait(1700); break;
+          case "curtain": await wait(3000); break;
+          default: await wait(2100);   // (wave, shake, bob, strum: the CSS)
+        }
+        break;
+      }
       case "wave": await wait(1500); break;
     }
   } catch (e) { if (e !== STOP) throw e; }
