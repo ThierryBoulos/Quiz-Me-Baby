@@ -11,6 +11,7 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 import { Clock, tvNow } from "./Clock";
 import { motionOff } from "./Marquee";
 import { seeAsk, seeBlur, seeGone, seeSecs, seeStep, seeZoom, type SePub } from "@/lib/see";
+import { LetterRound } from "./many/PartsMany";
 
 export type SeeTeam = { name: string; color: string; letter: string };
 const OK = "var(--color-ok)", NO = "var(--color-no)";
@@ -153,7 +154,7 @@ export function SeeTicks({ teams, out, buzz, size = 22, column }: { teams: SeeTe
       {/* (a long name on one line, cut short with "…": 23 Nov, the owner) */}
       {teams.map((t, i) => (
         <span key={i} className="flex items-center gap-2 font-bold max-w-full min-w-0 whitespace-nowrap" style={{ fontSize: size }}>
-          <span className="dot ltr shrink-0" aria-hidden style={{ background: t.color, width: size * 1.25, height: size * 1.25, fontSize: size * 0.7 }}>{t.letter}</span>
+          <LetterRound letter={t.letter} color={t.color} size={size * 1.25} fontSize={size * 0.7} className="shrink-0" />
           {!many && <bdi className="truncate min-w-0" style={{ color: t.color }}>{t.name}</bdi>}
           <span key={out?.[i] ? "out" : buzz === i ? "buzz" : "wait"} className={"shrink-0" + (out?.[i] || buzz === i ? " sent-pop" : "")} style={{ color: out?.[i] ? NO : buzz === i ? OK : "var(--color-ink-3)", ["--c" as string]: out?.[i] ? NO : OK }}>{out?.[i] ? "✗ out" : buzz === i ? "buzzed!" : many ? "…" : "thinking…"}</span>
         </span>))}

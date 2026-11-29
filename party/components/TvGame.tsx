@@ -16,7 +16,7 @@ import { cbResultDone, cbResultHead, cbRevealHead, COMEBACK_TITLE } from "@/lib/
 import { AskHead, battleNeeds, comebackTeams, decidedFun, decidedHead, decidedPts, decidedWho, silent, tieCall, tieHead, Hud, LifelineStrip, MiniIntro, pinMarks, RoundIntro, ScoreBoard, SuddenRules, Verdict } from "./GameParts";
 import { RouletteTv } from "./Roulette";
 import { StakesTv } from "./Stakes";
-import { takeText, TeamRows as Rows } from "./many/PartsMany";
+import { takeText, TeamRows as Rows, TwoTeamTv } from "./many/PartsMany";
 import { SeeTv } from "./See";
 import { AirportRevealTv, AirportTv } from "./Airport";
 import { ClosestRevealTv, ClosestTv } from "./Closest";
@@ -109,6 +109,7 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
   useEffect(() => { if (pub.screen !== "final") { setRecap(false); return; } const t = setTimeout(() => setRecap(true), 7000); return () => clearTimeout(t); }, [pub.screen]);
   return (
     /* nothing on the TV can be selected or copied */
+    <TwoTeamTv.Provider value={true}>
     <div ref={root} className="relative flex flex-col h-full noselect" onCopy={(e) => e.preventDefault()} onContextMenu={(e) => e.preventDefault()}>
       {/* the tracker, always: Classic's HUD */}
       <Hud pub={pub} size="tv" shown={shown} code={join?.code} />
@@ -242,6 +243,7 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
         {pub.nextBy && !pub.contest && <NextHint pub={pub} />}
       </div>
     </div>
+    </TwoTeamTv.Provider>
   );
 }
 

@@ -15,7 +15,7 @@ import type { Settings } from "@/lib/settings";
 import { TvSettings } from "./TvSettings";
 import { timeLine, estimateTwo } from "@/lib/estimate";
 import { RepeatSheet } from "./RepeatSheet";
-import { FlagExpertNote, LevelChips, SEE_KIND_OPTS, chipLabel } from "./LevelChips";
+import { FlagExpertNote, LevelChips, SEE_KIND_OPTS, chipLabel, useFitRow } from "./LevelChips";
 import { themeLabel, timesOf, topUpThemes, uniqueThemes } from "@/lib/repeat";
 import { RR_SETUP } from "@/lib/roulette";
 import { AIRPORT } from "@/lib/minis/airport";
@@ -187,7 +187,7 @@ export function Setup({ onStart, busy, ready, why, isHost = false, code, tv, tim
       {open === id && <div className="flex flex-wrap gap-2 enter">{children}</div>}
     </div>);
   const Levels = ({ value, set, label }: { value: string; set: (v: string) => void; label: string }) => {
-    const all = value === "mixed", on: string[] = QMB.diffsOf(value);
+    const all = value === "mixed", on: string[] = QMB.diffsOf(value), lvlRow = useFitRow<HTMLDivElement>();
     /* tap a level to add or drop it (the last one can't go); all four is Mixed */
     const toggle = (k: string) => {
       const next = on.includes(k) ? on.filter((x) => x !== k) : [...on, k];
@@ -197,7 +197,7 @@ export function Setup({ onStart, busy, ready, why, isHost = false, code, tv, tim
     return (
       <div className="flex flex-col gap-2" role="group" aria-label={label}>
         <div className="field-label !mb-0">{label}</div>
-        <div className="lvl-wrap">
+        <div ref={lvlRow} className="lvl-wrap">
           {LEVELS.map(([k, l]) => <button key={k} type="button" className={"btn btn-sm lvl-chip " + (on.includes(k) ? "btn-gold" : "") + (k === "expert" ? " lvl-expert" : "")} aria-pressed={on.includes(k)} onClick={() => toggle(k)}>{chipLabel(k, l)}</button>)}
           <button type="button" className={"btn btn-sm lvl-chip " + (all ? "btn-gold" : "")} aria-pressed={all} onClick={() => set(all ? QMB.DEFAULT_DIFF : "mixed")}>Mixed</button>
         </div>

@@ -1881,7 +1881,7 @@ html[data-motion="off"] .op-neon span span { animation: none !important; opacity
 .msc-pick:focus-visible { outline: 3px solid var(--color-gold); outline-offset: 2px; }
 /* no faces for players any more (28 Nov, the owner): a chip with nothing at its start gets an even side; your chip up
    top has your team's mascot where your face was */
-.chip:not(.me-flat):not(:has(> .face)):not(:has(> .msc)) { padding-left: 12px; }
+.chip:not(.me-flat):not(:has(> .face)):not(:has(> .msc)):not(.lvl-row > *) { padding-left: 12px; }
 .chip .msc.chip-msc { margin: -6px 0 -4px 2px; }
 /* a mascot wearing its team's letter */
 .msc-letter { position: relative; display: inline-block; flex: none; line-height: 0; }
@@ -1960,15 +1960,15 @@ html[data-motion="off"] .tp, html[data-motion="off"] .tp * { animation: none !im
 /* (a question with its poster, 2 teams: the question stays in the middle and the mascots stand lower, in the stage's
    bottom margin, so they never meet the poster: 28 Nov, the owner) */
 .msc-corner.low { bottom: -30px; }
-/* a level's word in the middle of its chip, across and down, at the row's own size (29 Nov, the owner: "don't make
-   smaller, just align in the middle"). The chips share the row equally; a chip never gets narrower than its longest
-   word, so where a phone is too narrow for all of them (a Galaxy, 360 wide) the row goes onto two lines instead of a
-   word running out of its chip */
-.lvl-row, .lvl-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
-.lvl-row > .chip, .lvl-wrap > .lvl-chip { flex: 1 1 0; min-width: min-content; }
-.lvl-row .chip { display: flex; align-items: center; justify-content: center; }
-.lvl-row .chip .lvl-t { display: block; text-align: center; overflow-wrap: normal; word-break: keep-all; }
+/* a level's word in the middle of its chip, across and down (29 Nov, the owner: "keep them on one row, but the level
+   should be in the middle"): one row of equal chips; where a word can't fit at its size, the row's words go down
+   together just enough (useFitRow, components/LevelChips.tsx) */
+.lvl-row, .lvl-wrap { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; }
+.lvl-row .chip, .lvl-wrap .lvl-chip { display: flex; align-items: center; justify-content: center; min-width: 0; padding-left: 3px; padding-right: 3px; }
+.lvl-row .chip .lvl-t { display: block; max-width: 100%; text-align: center; overflow-wrap: normal; word-break: keep-all; }
 .lvl-row .chip .lvl-t .xp-label { display: flex; }
+/* (the word sits in the middle by its own capitals and baseline, not by the font's spare room above) */
+@supports (text-box: trim-both cap alphabetic) { .lvl-row .chip .lvl-t, .lvl-wrap .lvl-chip .lvl-t { text-box: trim-both cap alphabetic; } }
 /* ---- the winners' celebrations, taken in turn (28 Nov, the owner: "another version ... alternate"): Yay! (above),
    the hula hoop, flips (a backflip alone; the wave holding hands), the confetti cannon ---- */
 .msc-walk .msc-row > .msc { position: relative; z-index: 1; }
@@ -2074,3 +2074,9 @@ html[data-motion="off"] .msc-cap, html[data-motion="off"] .msc-cup, html[data-mo
   .dot.ltr, .msc-letter .ml, .mq-lobby .ppl .arm, .arm-c, .mq-lobby .team .hd b .dt { display: inline-block; text-align: center; align-content: center; padding-top: 0; padding-bottom: 0; text-box: trim-both cap alphabetic; }
 }
 .ruler-grp .card-l .card-ltr { align-self: center; }
+/* (on the narrowest phones a row of levels takes a little of its card's margin and closer gaps, so the words stay as
+   big as they can: 29 Nov, a row of five on a 360 Galaxy) */
+@media (max-width: 380px) {
+  .lvl-row, .lvl-wrap { gap: 4px; margin-left: -10px; margin-right: -10px; }
+  .lvl-row .chip, .lvl-row.compact .chip, .lvl-row:has(> :nth-child(5)) .chip, .lvl-wrap .lvl-chip { padding-left: 1px; padding-right: 1px; }
+}

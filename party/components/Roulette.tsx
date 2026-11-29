@@ -8,6 +8,7 @@ import { useEffect, useState, type ReactNode, useMemo } from "react";
 import { tvNow } from "./Clock";
 import { playSound } from "@/lib/sound";
 import { HOLD_MS, SPIN_MS, STEP_MS, TURN_MS, type RrPub } from "@/lib/roulette";
+import { LetterRound } from "./many/PartsMany";
 
 export type RrLit = { j: number; color: string; letter: string; theme?: string; level?: string };
 /* every chamber (shown before the spin), and those drawn in earlier spins of this barrel, in the colour of who had them */
@@ -207,8 +208,7 @@ export function LevelChip({ level, small, short }: { level: string; small?: bool
    was behind each one, in the order the chambers click ---- */
 export type RrTeam = { name: string; color: string; letter: string };
 export const lapWord = (rr: Pick<RrPub, "lap" | "laps">) => (rr.lap > rr.laps ? "Tie-breaker spin" : `Spin ${rr.lap} of ${rr.laps}`);
-const LetterDot = ({ t, size }: { t: RrTeam; size: number }) => (
-  <span className="dot ltr shrink-0" aria-hidden style={{ background: t.color, width: size, height: size, fontSize: size * 0.55 }}>{t.letter}</span>);
+const LetterDot = ({ t, size }: { t: RrTeam; size: number }) => <LetterRound letter={t.letter} color={t.color} size={size} fontSize={size * 0.55} className="shrink-0" />;
 export function RouletteTv({ rr, teams, clock, sent, typed, ok, reveal, showQs, sound }: {
   rr: RrPub; teams: RrTeam[]; clock?: ReactNode; sent?: boolean[]; typed?: (string | null)[]; ok?: (boolean | null)[]; reveal?: boolean; showQs?: boolean; sound?: boolean }) {
   const spun = useSpun(rr.spinAt), stage = useSpinStage(reveal ? null : rr.spinAt), k = teams.length, dense = k > 4, tight = k > 6, R = reveal ? rr.rev : undefined;

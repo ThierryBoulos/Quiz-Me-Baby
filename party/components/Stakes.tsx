@@ -5,7 +5,9 @@
    its bet, its answer, and the points on or off its total; after the third round, what each team won or lost.
    Low motion: rows fade in one after another, and at the end each team's chips drop onto its stack (all still, with
    motion off in Settings). */
-import type { ReactNode } from "react";
+import { useContext, type ReactNode } from "react";
+import { TwoTeamTv } from "./many/PartsMany";
+import { Mascot, mascotOf, useMascotPicks } from "./Mascot";
 import { SK_LEVELS, signedPts, skBet, skBetCount, skLevelWord, skRowAt, type SkPub } from "@/lib/stakes";
 
 export type SkTeam = { name: string; color: string; letter: string };
@@ -21,8 +23,12 @@ export const skRules = (n: number, u: number, pickSecs: number, qSecs: number): 
   { text: "Right wins your bet, wrong or no answer loses it, straight on your total. Nobody sees the others' bets till the reveal.", warn: true }];
 const OK = "var(--color-ok)", NO = "var(--color-no)";
 
-const Dot = ({ t, size }: { t: SkTeam; size: number }) => (
-  <span className="dot ltr shrink-0" aria-hidden style={{ background: t.color, width: size, height: size, fontSize: size * 0.55 }}>{t.letter}</span>);
+/* (the 2-team TV: the team's mascot, no A or B: 29 Nov, the owner) */
+function Dot({ t, size }: { t: SkTeam; size: number }) {
+  const two = useContext(TwoTeamTv), picks = useMascotPicks(), i = Math.max(0, t.letter.charCodeAt(0) - 65);
+  if (two) return <Mascot kind={mascotOf(picks, i)} color={t.color} size={Math.round(size * 1.5)} delay={i * 0.6} className="dot-msc shrink-0" />;
+  return <span className="dot ltr shrink-0" aria-hidden style={{ background: t.color, width: size, height: size, fontSize: size * 0.55 }}>{t.letter}</span>;
+}
 /* a level and what it's worth: "Hard +16 −16"; Easy is the safe bet. (12 Nov, the owner: safe in green, the win in
    green and the loss in red, on every screen; Expert no longer lit gold, it's a level like the others) */
 /* warn: the danger sign beside Expert (the legend, the bet buttons): it's almost impossible to get */
@@ -137,7 +143,7 @@ function StakesRevealTv({ sk, teams }: { sk: SkPub; teams: SkTeam[] }) {
    the stack one by one, a team after the other as the rows did; the biggest winner's stack lights up in its colour */
 function StakesSummaryTv({ sk, teams }: { sk: SkPub; teams: SkTeam[] }) {
   const S = sk.sum!, k = teams.length, dense = k > 4, tight = k > 6;
-  const order = teams.map((_, t) => t).sort((a, b) => S.net[a] - S.net[b] || a - b), top = Math.max(...S.net);
+  const order = teams.map((_, t) => t).sort((a, b) => S.net[a] - S.net[b] || a - b), top = Math.max(...S.net), twoTv = useContext(TwoTeamTv);
   const cw = k <= 4 ? 200 : k <= 6 ? 150 : 120, fs = tight ? 30 : dense ? 36 : 48, most = Math.max(1, ...S.net.map((v) => chipsOf(v, sk.unit)));
   return (
     <div className="flex flex-col items-center gap-4 w-full">
@@ -149,10 +155,12 @@ function StakesSummaryTv({ sk, teams }: { sk: SkPub; teams: SkTeam[] }) {
               aria-label={`${T.name}: ${signedPts(v)}, ${S.rounds[t].map((r) => `${skLevelWord(r.level)} ${signedPts(r.delta)}`).join(", ")}`}>
               <span className="display leading-none" style={{ fontSize: fs, height: fs, color: v > 0 ? OK : v < 0 ? NO : "var(--color-ink-3)" }}>{signedPts(v)}</span>
               <Chips n={chipsOf(v, sk.unit)} most={most} lost={v < 0} w={cw} h={dense ? 128 : 150} dense={dense} color={T.color} at={at / 1000} win={v > 0 && v === top} />
+              {/* (the 2-team TV: the team's mascot on a line of its own above the name, no A or B: 29 Nov) */}
+              {twoTv && <Dot t={T} size={20} />}
               <div className="flex items-start justify-center w-full mt-1" style={{ fontSize: dense ? 13 : 16, height: "2.5em" }}>
                 <div className="eyebrow text-center min-w-0 max-w-full" style={{ color: T.color, fontSize: "inherit", letterSpacing: ".1em", lineHeight: 1.25, overflowWrap: "anywhere",
                   display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
-                  <span className="inline-block align-middle mr-1.5" style={{ marginTop: -2 }}><Dot t={T} size={dense ? 14 : 18} /></span><bdi>{T.name}</bdi></div>
+                  {!twoTv && <span className="inline-block align-middle mr-1.5" style={{ marginTop: -2 }}><Dot t={T} size={dense ? 14 : 18} /></span>}<bdi>{T.name}</bdi></div>
               </div>
               <div className="flex flex-col items-center gap-1">{S.rounds[t].map((r, i) => (
                 <span key={i} className="sk-mini" title={`${r.theme}, ${skLevelWord(r.level)}`} style={{ color: r.delta > 0 ? OK : r.delta < 0 ? NO : "var(--color-ink-3)", fontSize: tight ? 14 : dense ? 15 : 18 }}>

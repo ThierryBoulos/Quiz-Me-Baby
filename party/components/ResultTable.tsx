@@ -4,6 +4,7 @@
    many right), and what it scored. Your row is lit. It replaces the stacked headline, "THE ANSWER" and the blocks. */
 import type { ReactNode } from "react";
 import { FitLine } from "./Fit";
+import { LetterRound } from "./many/PartsMany";
 
 export type Tone = "ok" | "no" | "mid";
 export type RRow = { team: number; name: string; color: string; letter: string; place?: number | null; val: ReactNode; sub?: ReactNode;
@@ -41,7 +42,7 @@ export function ResultTable({ rows, head, places, big }: { rows: RRow[]; head: [
       {rows.map((r) => (
         <div key={r.team} role="row" className={"rt-row" + (r.me ? " me" : "") + (r.ok === false ? " out" : "")} style={{ gridTemplateColumns: cols, ["--tc" as string]: r.color }}>
           {places && <span className="rt-pl" role="cell">{r.place ?? "–"}</span>}
-          <span className="rt-nm" role="cell"><span className="dot ltr" aria-hidden style={{ background: r.color, width: 18, height: 18, fontSize: 10 }}>{r.letter}</span><b style={{ color: r.color }}><bdi>{r.name}</bdi></b></span>
+          <span className="rt-nm" role="cell"><LetterRound letter={r.letter} color={r.color} size={18} fontSize={10} /><b style={{ color: r.color }}><bdi>{r.name}</bdi></b></span>
           <span className="rt-val" role="cell"><span className={"rt-v" + (big ? " big" : "")}><bdi>{r.val}</bdi>{r.ok === true && <span className="rt-ok" aria-label="right"> ✓</span>}</span>{r.sub && <span className="rt-sub">{r.sub}</span>}</span>
           {head[1] != null && <span className="rt-end" role="cell">{r.end}</span>}
         </div>))}

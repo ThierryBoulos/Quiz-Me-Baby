@@ -8,7 +8,7 @@ import { cbResultDone, cbResultHead, cbRevealHead, comebackSays } from "@/lib/co
 import { QMB } from "@/lib/engine";
 import { foolDone } from "@/lib/fool";
 import { CodeTiles, motionOff } from "../Marquee";
-import { Fragment, useEffect, useId, useState, type ReactNode } from "react";
+import { createContext, Fragment, useContext, useEffect, useId, useState, type ReactNode } from "react";
 import { IntroFrame, Roll } from "../GameParts";
 import { showKm } from "@/lib/game";
 import { Mascot, mascotOf, useMascotPicks } from "../Mascot";
@@ -30,8 +30,19 @@ import { playSound } from "@/lib/sound";
 import { signedPts, skRowAt } from "@/lib/stakes";
 
 export type Size = "tv" | "phone";
+/* the 2-team TV (29 Nov, the owner: "no need for A B when there are 2 teams, use the mascots instead"): every small
+   lettered round there shows the team's mascot; 3 teams or more keep their letters (people can't tell colours apart) */
+export const TwoTeamTv = createContext(false);
+/* a lettered round given its letter (Roulette, What Do You See?, a results table): on the 2-team TV, the mascot */
+export function LetterRound({ letter, color, size, fontSize, className = "" }: { letter: string; color: string; size: number; fontSize: number; className?: string }) {
+  const two = useContext(TwoTeamTv), picks = useMascotPicks(), i = Math.max(0, letter.charCodeAt(0) - 65);
+  if (two) return <Mascot kind={mascotOf(picks, i)} color={color} size={Math.round(size * 1.5)} delay={i * 0.6} className={"dot-msc " + className} />;
+  return <span className={"dot ltr " + className} aria-hidden style={{ background: color, width: size, height: size, fontSize }}>{letter}</span>;
+}
 /* the team's letter in its dot: eight colours never need telling apart */
 export function Dot({ t, color, size = 18 }: { t: number; color: string; size?: number }) {
+  const two = useContext(TwoTeamTv), picks = useMascotPicks();
+  if (two) return <Mascot kind={mascotOf(picks, t)} color={color} size={Math.round(size * 1.5)} delay={t * 0.6} className="dot-msc" />;
   return <span className="dot ltr" aria-hidden style={{ background: color, width: size, height: size, fontSize: size >= 24 ? 13 : size >= 16 ? 11 : 8, boxShadow: `0 0 12px ${color}` }}>{LETTERS[t]}</span>;
 }
 /* how the teams are packed: up to four sit side by side as the two do; five and six squeeze; seven and eight stack */
@@ -326,16 +337,18 @@ export function revealOf(S: { places: number[] }, k: number) {
 export const resultDone = (pub: PubMany) => (pub.game?.key === "comeback" && pub.comeback ? cbResultDone(pub.comeback) : pub.game?.key === "fool" && pub.summary ? foolDone(pub.summary.places, pub.teams.length) : revealOf(pub.summary!, pub.teams.length).done);
 /* under each one: its place, its name, what the place pays the night */
 export function Caption({ pub, t, dense }: { pub: PubMany; t: number; dense: boolean }) {
-  const S = pub.summary!, T = pub.teams, paid = S.award[t] > 0, lit = paid && S.places[t] === 1;
+  const S = pub.summary!, T = pub.teams, paid = S.award[t] > 0, lit = paid && S.places[t] === 1, picks = useMascotPicks(), two = T.length === 2;
   return (<>
-    <div className="display text-16 leading-none mt-1" style={{ color: lit ? "var(--color-gold)" : "var(--color-ink-3)" }}>{paid ? place(S.places[t]) : "—"}</div>
+    {/* (2 teams: the team's mascot beside its place, no A or B; 3 or more: the letter before the name: 29 Nov, the owner) */}
+    <div className={"display text-16 leading-none mt-1" + (two ? " flex items-center justify-center gap-1.5" : "")} style={{ color: lit ? "var(--color-gold)" : "var(--color-ink-3)" }}>
+      {two && <Mascot kind={mascotOf(picks, t)} color={T[t].color} mood={lit ? "right" : "idle"} size={30} delay={t * 0.6} />}{paid ? place(S.places[t]) : "—"}</div>
     {/* a long name wraps to a second line, tracking a touch tighter, rather than running off or being cut (the owner, 31 Oct);
         the letter flows in front of the name's first word, so the second line has the whole width; every name keeps a
         two-line slot, top-aligned, so the places, the names, the glasses and the points stay level across (the owner, 2 Nov) */}
     <div className="flex items-start justify-center w-full" style={{ fontSize: dense ? 11 : 14, height: "2.5em" }}>
       <div className="eyebrow text-center min-w-0 max-w-full" style={{ color: T[t].color, fontSize: "inherit", letterSpacing: ".1em", lineHeight: 1.25, overflowWrap: "anywhere",
         display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
-        <span className="inline-block align-middle mr-1.5" style={{ marginTop: -2 }}><Dot t={t} color={T[t].color} size={dense ? 14 : 18} /></span><bdi>{T[t].name}</bdi></div></div>
+        {!two && <span className="inline-block align-middle mr-1.5" style={{ marginTop: -2 }}><Dot t={t} color={T[t].color} size={dense ? 14 : 18} /></span>}<bdi>{T[t].name}</bdi></div></div>
     {/* (a two-team round's lecterns: the big number is already what the round adds) */}
     {!S.noAward && <div className="display leading-none" style={{ fontSize: dense ? 22 : 28, color: paid ? "var(--color-ok)" : "var(--color-ink-3)" }}>{paid ? "+" + S.award[t] : "0"}</div>}
   </>);
@@ -513,7 +526,7 @@ function Flaps({ text, at, lit, color, dense, dim }: { text: string; at: number;
    the places, names and points in a row under the board, left to right to the winner, as the pins were. The darts fly in
    one at a time, the last place first; the winner's goes in last and the board lights up in its colour */
 export function DartboardMany({ pub }: { pub: PubMany }) {
-  const S = pub.summary!, T = pub.teams, k = T.length, dense = k > 4, W = 1120, H = dense ? 300 : 310, B = H - (dense ? 86 : 84), R = B / 2 - 2, SW = B * 1.6, cx = SW / 2, cy = B / 2;
+  const S = pub.summary!, T = pub.teams, k = T.length, dense = k > 4, W = 1120, H = dense ? 300 : 310, B = H - (dense ? 86 : 84), R = B / 2 - 2, SW = B * 1.6, cx = SW / 2, cy = B / 2, twoTv = useContext(TwoTeamTv);
   const order = T.map((_, i) => i).sort((a, b) => S.places[b] - S.places[a] || b - a), rv = revealOf(S, k);
   const ps = [...new Set(S.places)].sort((a, b) => a - b), far = (t: number) => (ps.length > 1 ? ps.indexOf(S.places[t]) / (ps.length - 1) : 0);
   const pt = (r: number, a: number) => [cx + r * Math.cos((a * Math.PI) / 180), cy + r * Math.sin((a * Math.PI) / 180)];
@@ -544,7 +557,7 @@ export function DartboardMany({ pub }: { pub: PubMany }) {
                 <line x1={bx} y1={by} x2={sx} y2={sy} stroke="#7d84a8" strokeWidth={Math.max(2, B * 0.012)} />
                 <path d={`M${sx},${sy} l${-uy * br * 1.1},${ux * br * 1.1} L${fx},${fy} Z M${sx},${sy} l${uy * br * 1.1},${-ux * br * 1.1} L${fx},${fy} Z`} fill={c} opacity=".85" />
                 <circle cx={fx} cy={fy} r={br} fill={c} stroke="#04050e" strokeWidth="1.5" />
-                <text x={fx} y={fy + br * 0.42} textAnchor="middle" fontWeight="800" fontSize={br * 1.15} fill="#04050e" style={{ fontFamily: "var(--font-body)" }}>{LETTERS[t]}</text>
+                {!twoTv && <text x={fx} y={fy + br * 0.42} textAnchor="middle" fontWeight="800" fontSize={br * 1.15} fill="#04050e" style={{ fontFamily: "var(--font-body)" }}>{LETTERS[t]}</text>}
               </g>
               <circle className="dt-hit" style={{ animationDelay: d + 0.3 + "s" }} cx={x} cy={y} r={B * 0.035} fill="none" stroke={c} strokeWidth="3" />
             </Fragment>); })}
