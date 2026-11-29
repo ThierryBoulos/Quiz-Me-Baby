@@ -12,7 +12,7 @@
    (3 teams: 10, 8, 6; 9 Nov: nobody pays 1 or 2, so with 8 teams one bad game costs 7, not 9). tied teams share the better place. */
 import { QMB, acceptFor, sayOnList, mapRight } from "../engine";
 import { matchQ } from "../tv/reads";
-import { seeAnswerErr, seeBuzzErr, seeBuzzMs } from "../see";
+import { buzzGame, outOf, seeAnswerErr, seeBuzzErr, seeBuzzMs } from "../see";
 import { poss } from "../game";
 import { SPIN_MS, rrGot, rrQ, type RrLap } from "../roulette";
 import { SK_BET_BAD, SK_BET_IN, type SkPick } from "../stakes";
@@ -33,6 +33,9 @@ export const MANY_LEGS: Record<ManyKey, number> = { sudden: 6, comeback: 3, quiz
 /* the games where each captain types one answer (the app calls it, the host can flip the call) */
 export const TYPED: readonly ManyKey[] = ["quiz", "flag", "airport", "map", "say", "dish", "see", "sudden", "comeback", "roulette", "stakes"];
 export const typedKey = (k: ManyKey | undefined) => !!k && TYPED.includes(k);
+/* this question a buzzer? What Do You See?, the Cocktail or Dish and the Airport, with up to 4 teams (29 Nov, the owner:
+   lib/see.ts); 5 to 8, typed */
+export const buzzOn = (s: StateM) => buzzGame(miniOf(s)?.key, s.teams.length);
 /* a game's name on screen. The question rounds by their numbers: a round is one theme, and they play two at a time
    ("Rounds 3 and 4": 11 Nov, the owner). A round is never left to play alone: with an odd number of rounds the
    last one joins the pair before it, a game of three ("Rounds 5, 6 and 7", six questions, paid once: 17 Nov, the
@@ -192,6 +195,7 @@ export function swapQ(s: StateM, now: number, t: Timers): boolean | string {
     m.qs[m.i] = R; s.paused = false; betPhase(s, now, t); toast(s, W.done); return true;
   }
   if (!m || s.screen !== "q" || m.key === "sudden") return false;
+  if (s.buzz != null) return false;               // (a team that buzzed is answering: not now)
   /* Fool Me Twice: another fact, as hard as this one if there's one left, while lies are written (a lie already in is cleared: every game, 23 Nov) */
   if (m.key === "fool") {
     /* (the words: the engine's, every setup; "New fact." on the TV too, as with 2 teams: 25 Nov) */
@@ -343,22 +347,25 @@ export function captainAnswer(s: StateM, team: number, p: { text?: unknown; n?: 
   if (!m || s.screen !== "q" || team < 0 || team >= s.teams.length) return "Not now.";
   /* (an answer that lands while paused is kept, and the reveal waits for Resume, as with 2 teams: 22 Nov, the owner;
      till then it was refused, 19 Nov review. What Do You See? buzzes first, and there's no buzzing while paused) */
-  if (s.paused && m.key === "see") return "The game is paused.";
+  if (s.paused && buzzOn(s)) return "The game is paused.";
   if (m.only && !m.only.includes(team)) return m.key === "comeback" ? CB_NOT_YOURS : "Only the teams tied at the top answer this one.";
   if (m.key === "comeback" && m.cb?.out[team]) return CB_OUT;
   if (typedKey(m.key)) {
-    /* What Do You See? (the buzzer): only the team that buzzed answers */
-    if (m.key === "see") {
+    /* the buzzer games, up to 4 teams: only the team that buzzed answers */
+    const bz = buzzOn(s);
+    if (bz) {
       /* (the buzzer as with 2 teams: lib/see.ts, 27 Nov, the merge) */
       const err = seeAnswerErr(s.out, s.buzz, team);
-      if (err === "out") return "Your team is out of this picture.";
+      if (err === "out") return `Your team is ${outOf(m.key)}.`;
       if (err != null) return err === "first" ? "Buzz first, then say it and type it." : `${s.teams[err].name} buzzed first.`;
     }
-    if (s.typed[team] != null) return m.key === "dish" || m.key === "see" ? "Your team has had its guess at this one." : "Your answer is in.";
+    if (s.typed[team] != null) return m.key === "dish" || m.key === "see" || bz ? "Your team has had its guess at this one." : "Your answer is in.";
     const text = String(p.text ?? "").trim().slice(0, 80); if (!text) return "Type an answer first.";
     s.typed[team] = text; s.at[team] = order ?? ++s.seq;
-    /* (the app checks it at once: right, and the picture ends, the reveal; wrong, and the team is out) */
-    if (m.key === "see") { const q = qOf(s); if (q && rightOf("see", text, q)) reveal(s); else seeMiss(s, team, now); }
+    /* (What Do You See? typed, 5 to 8 teams: how far into the picture the guess came, for tied teams at the end) */
+    if (m.key === "see" && !bz && s.deadline) (s.ms ||= Array(s.teams.length).fill(null))[team] = seeBuzzMs(s.total, s.deadline, now);
+    /* (the buzzer: the app checks it at once: right, and it ends, the reveal; wrong, and the team is out) */
+    if (bz) { const q = qOf(s); if (q && rightOf(m.key, text, q)) reveal(s); else seeMiss(s, team, now); }
     return true;
   }
   if (m.key === "closest") {
@@ -377,10 +384,10 @@ export function captainAnswer(s: StateM, team: number, p: { text?: unknown; n?: 
 /* What Do You See? (12 Nov, the owner: a buzzer): anyone on a team buzzes for it (by: who). The first team in stops
    the picture where it is, and has 10 seconds to say it out loud, and its captain to type it */
 export function buzzSee(s: StateM, team: number, now = Date.now(), by: string | null = null): true | string {
-  const m = miniOf(s); if (!m || m.key !== "see" || s.screen !== "q" || team < 0 || team >= s.teams.length) return "Not now.";
+  const m = miniOf(s); if (!m || !buzzOn(s) || s.screen !== "q" || team < 0 || team >= s.teams.length) return "Not now.";
   if (s.paused) return "The game is paused.";
   const err = seeBuzzErr(s.out, s.buzz, team);
-  if (err === "out") return "Your team is out of this picture.";
+  if (err === "out") return `Your team is ${outOf(m.key)}.`;
   if (err != null) return err === "again" ? true : `${s.teams[err].name} buzzed first.`;
   if (!s.deadline) return s.away ? "The screen running the game was asleep. Tap again." : "Not now.";
   (s.ms ||= Array(s.teams.length).fill(null))[team] = seeBuzzMs(s.total, s.deadline, now);
@@ -394,7 +401,8 @@ export function seeMiss(s: StateM, team: number, now: number, late = false) {
   (s.out ||= Array(s.teams.length).fill(false))[team] = true; s.buzz = null; s.buzzAt = 0; s.buzzBy = null;
   if (s.out.every(Boolean)) { reveal(s); return; }
   /* (as with 2 teams, who can still buzz: 23 Nov, the owner) */
-  toast(s, (late ? `Time's up. ${s.teams[team].name} are out of this picture.` : `${s.teams[team].name} guessed wrong: out of this picture.`) + " The others can still buzz.");
+  const o = outOf(miniOf(s)?.key ?? "see");
+  toast(s, (late ? `Time's up. ${s.teams[team].name} are ${o}.` : `${s.teams[team].name} guessed wrong: ${o}.`) + " The others can still buzz.");
   if (!s.away) { s.deadline = now + s.left * 1000; s.left = 0; }   // (the game phone asleep: the clock starts when it's back)
 }
 /* ---- Fool Me Twice (16 Nov, the owner), with 3 to 8 teams: each captain writes a lie for the fact's blank (screen
@@ -630,11 +638,11 @@ export function next(s: StateM, now: number, t: Timers) {
   if (s.contest) { s.contest = null; }
   /* What Do You See?: the RIGHT that ended the picture early was turned down (the host, or a contest), and other teams
      never had their go: a new picture for everyone, as with two teams (14 Nov) */
-  if (s.screen === "reveal" && m.key === "see" && !s.ok.some(Boolean)) {
-    const q = qOf(s), ender = q ? s.teams.findIndex((_, t) => s.typed[t] != null && rightOf("see", String(s.typed[t]), q)) : -1;
+  if (s.screen === "reveal" && buzzOn(s) && !s.ok.some(Boolean)) {
+    const q = qOf(s), ender = q ? s.teams.findIndex((_, t) => s.typed[t] != null && rightOf(m.key, String(s.typed[t]), q)) : -1;
     if (ender >= 0 && s.teams.some((_, u) => u !== ender && !s.out?.[u])) {
-      const fresh = s.extra?.see?.shift();
-      if (fresh) { m.qs[m.i] = fresh; ask(s, now, t); toast(s, "The call changed: a new picture for everyone."); return true; }
+      const fresh = s.extra?.[m.key]?.shift();
+      if (fresh) { m.qs[m.i] = fresh; ask(s, now, t); toast(s, `The call changed: a new ${m.key === "see" ? "picture" : m.key === "airport" ? "board" : "recipe"} for everyone.`); return true; }
     }
   }
   /* sudden death: the fastest right answer wins the night (+1, so the standings say so); nobody right, another

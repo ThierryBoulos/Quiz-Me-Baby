@@ -319,7 +319,10 @@ export function buildView(s: TvState, mem: Member[]): [Pub, Secret] | null {
   /* Guess the Airport: the board (never its name, nor its code: they're the answer); at the reveal, all of it */
   if ((s.screen === "airportQ" || s.screen === "airportReveal") && q) {
     const reveal = s.screen === "airportReveal";
-    p.airport = { title: q.boardTitle, board: q.board, code: reveal ? q.code : undefined, city: reveal ? q.city : undefined };
+    p.airport = { title: q.boardTitle, board: q.board, code: reveal ? q.code : undefined, city: reveal ? q.city : undefined,
+      /* (the buzzer, 29 Nov, the owner: who buzzed, and until when its captain types) */
+      ...(!reveal ? { typeBy: s.seeBuzz != null && s.buzzAt && !s.typed[s.seeBuzz] ? s.buzzAt + getSettings().tDishType * 1000 : null } : {}) };
+    if (!reveal) { p.buzz = s.seeBuzz; p.out = [...s.seeOut] as Two<boolean>; p.by = s.seeBuzz != null ? s.seeBy : null; }
     if (reveal) p.reveal = { answer: q.answer, typed: s.typed, ok: s.ok, app: s.app, w: okWin(s), notes: q.notes };
   }
   if ((s.screen === "mapQ" || s.screen === "mapReveal") && q) {
@@ -332,7 +335,7 @@ export function buildView(s: TvState, mem: Member[]): [Pub, Secret] | null {
     const L = g.dishGame.leg, shown = s.screen === "dishQ" ? L.shown : q.ings.length;
     p.dish = { kind: dishKind(q), ings: q.ings.slice(0, shown), n: q.ings.length, late: s.late,
       typeBy: s.screen === "dishQ" && L.buzz != null && s.buzzAt && !s.typed[L.buzz as 0 | 1] && !s.pending ? s.buzzAt + getSettings().tDishType * 1000 : null };
-    p.buzz = L.buzz; p.out = [...L.out] as Two<boolean>;
+    p.buzz = L.buzz; p.out = [...L.out] as Two<boolean>; p.by = L.buzz != null ? s.seeBy : null;
     if (s.screen === "dishReveal") { const sub = g.dishGame.subs[g.dishGame.subs.length - 1]; p.reveal = { answer: q.answer, typed: s.typed, w: sub?.winner ?? "none" }; }
   }
   if (s.exit) p.exit = true;

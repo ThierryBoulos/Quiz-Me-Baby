@@ -24,7 +24,8 @@ import { ImadBubble } from "../TvGame";
 import { RouletteTv } from "../Roulette";
 import { StakesTv } from "../Stakes";
 import { FoolResult, FoolTv } from "../Fool";
-import { SeeCredit, SeePicture, SeeTv, seeWho } from "../See";
+import { BuzzLine, SeeCredit, SeePicture, SeeTv, seeWho } from "../See";
+import { outOf } from "@/lib/see";
 import { AirportRevealTv, AirportTv } from "../Airport";
 import { MapRevealTv, MapTv } from "../MapGame";
 import { SayRevealTv, SayTv, sayWord } from "../SayGame";
@@ -84,7 +85,7 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
       {/* (the owner's pick, 29 Nov: the teams still thinking peek over the poster, the flag, the map, the photo, the picture,
           the board, in a row; each ducks down when its team's answer is in) */}
       <PeekLayer id={"pk" + pub.screen + (g?.key ?? "") + (pub.qid ?? "")} on={!pub.paused && !pub.intro && !!g && (pub.screen === "q" || (pub.screen === "pick" && (g.key === "stakes" || g.key === "fool")))}
-        who={shownTeams(pub).map((t) => g?.key === "see" ? { t: t.i, kind: mascotOf(picks, t.i), color: t.color, in: false, buzz: pub.see?.buzz === t.i }
+        who={shownTeams(pub).map((t) => pub.bz ? { t: t.i, kind: mascotOf(picks, t.i), color: t.color, in: false, buzz: pub.bz.buzz === t.i }
           : { t: t.i, kind: mascotOf(picks, t.i), color: t.color, in: !!pub.sent[t.i] })} />
       {/* (idea 7, the owner's picks, 29 Nov: nobody gets it, a tumbleweed; every team gets it, the confetti; no steals with 3 to 8) */}
       <MomentLayer id={"mo" + pub.screen + (g?.key ?? "") + (pub.qid ?? "")} m={pub.screen === "reveal" && R && !pub.paused && g && !["majority", "fool", "stakes"].includes(g.key) && R.winners
@@ -124,7 +125,9 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
         {pub.screen === "q" && g && g.key === "see" && pub.see && (
           /* (the 2-team screen, one piece: 23 Nov, the owner) */
           <SeeTv see={pub.see} screen="seeQ" teams={T.map((t, i) => ({ name: t.name, color: t.color, letter: LETTERS[i] }))} deadline={pub.deadline} left={pub.left} dense={dense}
-            clock={<Clock deadline={pub.deadline} left={pub.left} timeUp={pub.timeUp} size={130} />} foot={`Right, and you score ${T.length} points. Wrong, and you’re out of this picture.`} />)}
+            clock={<Clock deadline={pub.deadline} left={pub.left} timeUp={pub.timeUp} size={130} />}
+            /* (5 to 8 teams: typed, one guess each, the faster right the more points: 29 Nov, the owner) */
+            {...(pub.bz ? { foot: `Right, and you score ${T.length} points. Wrong, and you’re out of this picture.` } : { typed: <Sent pub={pub} mascots column={false} />, foot: "One guess each. The faster your right answer, the more points." })} />)}
         {/* a question round, and Don't Say the Same's prompt: the words big, the clock, every team's state */}
         {pub.screen === "q" && g && g.key === "say" && <SayTv question={pub.question} many clock={<Clock deadline={pub.deadline} left={pub.left} timeUp={pub.timeUp} size={130} />} sent={<Sent pub={pub} mascots column={false} />} />}
         {/* (the comeback: one screen for every setup, components/Comeback.tsx: 25 Nov) */}
@@ -150,10 +153,13 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
           <Sent pub={pub} mascots />
         </>)}
         {/* Guess the Airport, Guess the Map: the board or the map, the clock and the teams beside it */}
-        {pub.screen === "q" && g && g.key === "airport" && <AirportTv air={pub.airport} dense={dense} clock={<Clock deadline={pub.deadline} left={pub.left} timeUp={pub.timeUp} size={dense ? 120 : 130} />} sent={<Sent pub={pub} mascots column={!dense} />} />}
+        {pub.screen === "q" && g && g.key === "airport" && <AirportTv air={pub.airport} dense={dense} clock={pub.bz?.typeBy ? <Clock deadline={pub.bz.typeBy} size={dense ? 120 : 130} /> : <Clock deadline={pub.deadline} left={pub.left} timeUp={pub.timeUp} size={dense ? 120 : 130} />}
+          /* (the buzzer, 3 or 4 teams: 29 Nov, the owner) */
+          sent={pub.bz ? <BuzzLine teams={T.map((t, i) => ({ name: t.name, color: t.color, letter: LETTERS[i] }))} buzz={pub.bz.buzz} by={pub.bz.by} out={pub.out} what={outOf("airport")} /> : <Sent pub={pub} mascots column={!dense} />} />}
         {pub.screen === "q" && g && g.key === "map" && <MapTv map={pub.map} clock={<Clock deadline={pub.deadline} left={pub.left} timeUp={pub.timeUp} size={120} />} sent={<Sent pub={pub} mascots column={!dense} />} />}
         {/* the Cocktail or Dish: one copy for every setup (components/DishGame.tsx): the ingredients one by one, who has answered */}
-        {pub.screen === "q" && g && g.key === "dish" && pub.dish && <DishTv dish={pub.dish} clock={<Clock deadline={pub.deadline} left={pub.left} timeUp={pub.timeUp} size={120} />} under={<Sent pub={pub} mascots column={!dense} />} />}
+        {pub.screen === "q" && g && g.key === "dish" && pub.dish && <DishTv dish={pub.dish} clock={pub.bz?.typeBy ? <Clock deadline={pub.bz.typeBy} size={120} /> : <Clock deadline={pub.deadline} left={pub.left} timeUp={pub.timeUp} size={120} />}
+          under={pub.bz ? <BuzzLine teams={T.map((t, i) => ({ name: t.name, color: t.color, letter: LETTERS[i] }))} buzz={pub.bz.buzz} by={pub.bz.by} out={pub.out} what={outOf("dish")} /> : <Sent pub={pub} mascots column={!dense} />} />}
         {/* Secret Stakes: the themes and who has bet; "Bets are in" while each team answers on its own phones; the reveal,
             last place first; what each team won or lost */}
         {g && g.key === "stakes" && pub.stakes && ["pick", "q", "reveal", "summary"].includes(pub.screen) && (

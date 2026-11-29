@@ -19,7 +19,7 @@ import { hasUnit, unitTitle, unitWord } from "@/lib/minis/units";
 import { CLOSEST } from "@/lib/minis/closest";
 import { PIN } from "@/lib/minis/pin";
 import { FLAG } from "@/lib/minis/flag";
-import { SEE_RULE1, SEE_RULE2 } from "@/lib/see";
+import { BUZZ_RULE, SEE_RULE1, SEE_RULE2 } from "@/lib/see";
 import { CodeTiles } from "./Marquee";
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
@@ -459,7 +459,8 @@ function rules(pub: Pub): { text: string; warn?: boolean }[] {
     case "airport": return [
       /* (short, the same with or without a host, rule 1 as with 3 to 8: 23 Nov; the city always counts, no rule for
          it: 24 Nov, the owner) */
-      { text: AIRPORT.rule1(t?.airport) }, ...AIRPORT.rules2(n, pts).map((text) => ({ text }))];
+      /* (a buzzer, as What Do You See?: 29 Nov, the owner) */
+      { text: AIRPORT.rule1Buzz(t?.airport) }, { text: BUZZ_RULE(t?.dishType ?? T_DISH_TYPE), warn: true }, ...AIRPORT.rulesTwoBuzz(n, pts).map((text) => ({ text }))];
     /* (the first three the same in every setup, the owner's words: 25 Nov) */
     case "majority": return [...MAJ.rules(n, t?.majority), { text: MAJ.ruleTwo(pts) }];
     /* Russian Roulette (9 Nov, the owner): one barrel, both captains at once, one bullet in the whole game */

@@ -49,6 +49,7 @@ import { SkSub, StakesBet, StakesHostBets, StakesPhone } from "../Stakes";
 import { FoolFact, FoolHostCard, FoolOptions, FoolPredict, FoolReveal, FoolStatus, foolAwardList, foolVotes, ownIndex } from "../Fool";
 import { FOOL_MAX } from "@/lib/fool";
 import { SeeCredit, SeePicture, SeeTicks, seeWho } from "../See";
+import { outOf } from "@/lib/see";
 import { SK_TOP_CAP, SK_TOP_PLAYER, SK_TOP_REVEAL, skBetLine, skLevelWord, skRevealPill, skSumPill } from "@/lib/stakes";
 import { WaitMascot } from "../PhoneMascot";
 
@@ -120,6 +121,8 @@ export function ScoreFixMany({ pub, code }: { pub: PubMany; code: string }) {
 
 /* the line at the top of a captain's phone on a question, the 2-team words (PhoneGame's status) */
 const TOP_CAP: Record<string, string> = { roulette: RR_TOP_CAP, stakes: SK_TOP_CAP, flag: FLAG.topCaptain, closest: CLOSEST.topCaptain, pin: PIN.topCaptain, airport: AIRPORT.topCaptain, map: MAP.topCaptain, say: SAY.topCaptain, dish: DISH.topCaptain };
+/* (the buzzer, up to 4 teams: its own captain's line) */
+const TOP_CAP_BZ: Record<string, string> = { airport: AIRPORT.topCaptainBuzz, dish: DISH.topCaptainTwo };
 export function PhoneMany({ pub, me, code, members = [] }: { pub: PubMany; me: Member; code: string; members?: Member[] }) {
   const host = me.role === "host", cap = me.role === "captain", mine = me.team as number | null;
   const g = pub.game, R = pub.reveal, T = pub.teams, sc = pub.screen;
@@ -168,9 +171,11 @@ export function PhoneMany({ pub, me, code, members = [] }: { pub: PubMany; me: M
   const sentMine = mine != null && pub.sent[mine];
   /* What Do You See?: a buzz in the hand when a new picture opens for buzzing, and on the captain's phone when a
      teammate buzzes (it's this phone that types the answer), as with 2 teams (23 Nov, the owner) */
-  const seeOpen = !host && sc === "q" && g?.key === "see" && mine != null && !pub.see?.out?.[mine] && pub.see?.buzz == null && !pub.paused;
+  /* (the buzzer, up to 4 teams: What Do You See?, the Cocktail or Dish, the Airport, 29 Nov, the owner: pub.bz) */
+  const BZ = sc === "q" ? pub.bz : undefined, bzOut = (t: number | null | undefined) => t != null && !!pub.out?.[t];
+  const seeOpen = !host && !!BZ && mine != null && !bzOut(mine) && BZ.buzz == null && !pub.paused;
   useEffect(() => { if (seeOpen) buzzHand([60, 40, 60]); }, [seeOpen, pub.qid]);
-  const seeMineBuzz = cap && sc === "q" && g?.key === "see" && mine != null && pub.see?.buzz === mine;
+  const seeMineBuzz = cap && !!BZ && mine != null && BZ.buzz === mine;
   useEffect(() => { if (seeMineBuzz) buzzHand([60, 40, 60]); }, [seeMineBuzz]);
   /* Closest To Wins: the number as the game reads it (units from the question: "in millions") */
   const guessN: number = g?.key === "closest" && text.trim() ? QMB.parseNumber(text, pub.question) as number : NaN;
@@ -237,9 +242,9 @@ export function PhoneMany({ pub, me, code, members = [] }: { pub: PubMany; me: M
       {g.key === "see" && pub.see && <div className="flex flex-col items-center gap-1 noselect" {...noCopy}>
         {/* (the question, by kind: the owner, 12 Nov) */}
         <SeeAsk kind={pub.see.kind} />
-        <SeePicture see={pub.see} deadline={pub.deadline} left={pub.left} w={small ? 220 : 340} hold={buzzed && pub.see.buzz == null} /></div>}
+        <SeePicture see={pub.see} deadline={pub.deadline} left={pub.left} w={small ? 220 : 340} hold={!!BZ && buzzed && BZ.buzz == null} /></div>}
       {/* (with no TV, what the TV shows beside the picture: who has buzzed, who is out of it) */}
-      {g.key === "see" && pub.see && noTv && (pub.see.buzz != null || pub.see.out?.some(Boolean)) && <SeeTicks teams={T.map((t, i) => ({ name: t.name, color: t.color, letter: LETTERS[i] }))} out={pub.see.out} buzz={pub.see.buzz} size={15} />}
+      {BZ && noTv && (BZ.buzz != null || pub.out?.some(Boolean)) && <SeeTicks teams={T.map((t, i) => ({ name: t.name, color: t.color, letter: LETTERS[i] }))} out={pub.out} buzz={BZ.buzz} size={15} />}
       {g.key === "airport" && <Board air={pub.airport} size="phone" flip />}
       {/* (with its colour key, as with 2 teams: 24 Nov, the owner) */}
       {g.key === "map" && pub.map && <MapView id={pub.map.id} rev={pub.map.rev} reveal={false} hint={!!pub.map.hint} maxH={small ? 170 : 240} />}
@@ -264,8 +269,8 @@ export function PhoneMany({ pub, me, code, members = [] }: { pub: PubMany; me: M
       {g.key === "pin" && <PinBeside pin={pub.pin} deadline={pub.deadline} left={pub.left} timeUp={pub.timeUp} small={!!small} />}
       {pub.question && <p className={"font-bold leading-snug text-center " + (pub.question.length > 120 ? "text-16" : "text-20")}>{pub.question}</p>}
       {/* (What Do You See?, a buzz: one clock, the team's 10 seconds; the captain who buzzed has it on the answer card) */}
-      {!(small && g.key === "pin") && !spinning && !(host && g.key === "roulette") && !(g.key === "see" && pub.see?.typeBy && cap && pub.see.buzz === mine) && <ToSide order={9} className="side-clock" when={g.key !== "closest"}><div className={"grid place-items-center main-clock" + (g.key === "closest" ? " clock-last" : "")}>
-        <Clock deadline={g.key === "see" && pub.see?.typeBy ? pub.see.typeBy : pub.deadline} left={g.key === "see" && pub.see?.typeBy ? undefined : pub.left} timeUp={pub.timeUp} size={small || sideways ? 70 : 90} /></div></ToSide>}
+      {!(small && g.key === "pin") && !spinning && !(host && g.key === "roulette") && !(BZ?.typeBy && cap && BZ.buzz === mine) && <ToSide order={9} className="side-clock" when={g.key !== "closest"}><div className={"grid place-items-center main-clock" + (g.key === "closest" ? " clock-last" : "")}>
+        <Clock deadline={BZ?.typeBy ? BZ.typeBy : pub.deadline} left={BZ?.typeBy ? undefined : pub.left} timeUp={pub.timeUp} size={small || sideways ? 70 : 90} /></div></ToSide>}
     </div>);
   /* the answer, on a reveal: big, in gold, with the fact behind it */
   /* (Guess the Flag, Closest To Wins, Drop the Pin: one copy for every setup, components/Flag.tsx, Closest.tsx, Pin.tsx) */
@@ -405,21 +410,21 @@ export function PhoneMany({ pub, me, code, members = [] }: { pub: PubMany; me: M
         {!(g.key === "roulette" && spinning) && (() => { const who = T.map((_, i) => i).filter((i) => (!g.only || g.only.includes(i)) && !cb?.out[i]), n = who.filter((i) => pub.sent[i]).length; return (
           <WhoAnswered oneCol={T.some((t) => t.name.length > 8)} head={g.key === "majority" ? `${pub.voted?.length ?? 0} of ${pub.roster?.length ?? 0} players answered`
               /* (What Do You See?: the buzzer: who buzzed and is saying it and typing it, or nobody yet) */
-              : g.key === "see" ? (pub.see?.buzz != null ? <><bdi>{T[pub.see.buzz]?.name}</bdi> buzzed{pub.see.by ? <> (<bdi>{pub.see.by}</bdi>)</> : null}: saying it out loud, and typing it</> : "Waiting for a buzz…") : `${n} of ${who.length} teams answered`}
-            rows={who.map((i) => { const out = (secret.out ?? pub.out)?.[i], t = T[i], bz = g.key === "see" && pub.see?.buzz === i, on = bz || (pub.sent[i] && !out);
+              : BZ ? (BZ.buzz != null ? <><bdi>{T[BZ.buzz]?.name}</bdi> buzzed{BZ.by ? <> (<bdi>{BZ.by}</bdi>)</> : null}: saying it out loud, and typing it</> : "Waiting for a buzz…") : `${n} of ${who.length} teams answered`}
+            rows={who.map((i) => { const out = (secret.out ?? pub.out)?.[i], t = T[i], bz = !!BZ && BZ.buzz === i, on = bz || (pub.sent[i] && !out);
               /* (what each team sent, under its name, the moment it's in, as with 2 teams: 23 Nov, the owner) */
               const x = typedKey(g.key) ? secret.typed?.[i] : g.key === "closest" && secret.nums?.[i] != null ? showNum(secret.nums[i]!) : null;
               return { key: i, name: t.name, color: t.color, dot: <Dot t={i} color={t.color} size={14} />, lit: !!(pub.sent[i] || bz),
                 typed: x ? <div className="text-14 font-bold leading-snug pl-[22px] break-words"><bdi>{x}</bdi></div> : null,
-                statusColor: out ? "var(--color-no)" : on ? "var(--color-ok)" : "var(--color-ink-3)", status: g.key === "majority" ? MAJ.count(pub.mrAnswered?.[i]?.[0] ?? 0, pub.mrAnswered?.[i]?.[1] ?? 0) : out ? "✗ out" : bz ? "buzzed!" : g.key === "see" ? "can buzz" : on ? "✓ in" : "waiting" }; })} />); })()}
+                statusColor: out ? "var(--color-no)" : on ? "var(--color-ok)" : "var(--color-ink-3)", status: g.key === "majority" ? MAJ.count(pub.mrAnswered?.[i]?.[0] ?? 0, pub.mrAnswered?.[i]?.[1] ?? 0) : out ? "✗ out" : bz ? "buzzed!" : BZ ? "can buzz" : on ? "✓ in" : "waiting" }; })} />); })()}
         {/* the same controls as with two teams: Pause, Change question, Reveal now (the 4 Nov audit, 3.11) */}
         {/* (after the answer and the list, not docked over them: the band covered the answer card and the list of who's
            in, the owner, 12 Nov; as with two teams, where these were never docked) */}
         <div className="flex flex-wrap justify-center gap-2 mt-auto pt-1">
           {/* (What Do You See?: a team that buzzed is answering: the clock is stopped for it already) */}
-          {!(g.key === "see" && pub.see?.buzz != null) && <button className="btn btn-sm btn-host" disabled={busy} onClick={() => move("m/pause")}>{pub.paused ? "Resume" : "Pause"}</button>}
+          {!(BZ && BZ.buzz != null) && <button className="btn btn-sm btn-host" disabled={busy} onClick={() => move("m/pause")}>{pub.paused ? "Resume" : "Pause"}</button>}
           {/* (shown even once answers are in: the new question clears them, every game: 23 Nov, the owner) */}
-          {g.key !== "sudden" && !(g.key === "see" && pub.see?.buzz != null) && <button className="btn btn-sm btn-host btn-ghost" disabled={busy} onClick={() => move("m/swap")}>{g.key === "stakes" ? "Change the themes" : g.key === "flag" ? FLAG.change : g.key === "see" ? "Change picture" : g.key === "pin" ? PIN.change : g.key === "airport" ? AIRPORT.change : g.key === "map" ? MAP.change : g.key === "dish" ? DISH.change : "Change question"}</button>}
+          {g.key !== "sudden" && !(BZ && BZ.buzz != null) && <button className="btn btn-sm btn-host btn-ghost" disabled={busy} onClick={() => move("m/swap")}>{g.key === "stakes" ? "Change the themes" : g.key === "flag" ? FLAG.change : g.key === "see" ? "Change picture" : g.key === "pin" ? PIN.change : g.key === "airport" ? AIRPORT.change : g.key === "map" ? MAP.change : g.key === "dish" ? DISH.change : "Change question"}</button>}
           {/* Guess the Map: one hint a map, as with two teams (8 Nov) */}
           {g.key === "map" && !pub.map?.hint && <button className="btn btn-sm btn-host" disabled={busy} onClick={() => move("m/hint")}>Show hint</button>}
           <button className="btn btn-sm btn-host" disabled={busy} onClick={() => move("m/reveal")}>Reveal now</button>
@@ -494,31 +499,31 @@ export function PhoneMany({ pub, me, code, members = [] }: { pub: PubMany; me: M
       {/* THE CAPTAIN answers the rest */}
       {cap && sc === "q" && !pub.paused && g && g.key !== "majority" && !fool && !(g.only && mine != null && !g.only.includes(mine)) && !cbOut && (<>
         {/* the captain's line at the top, as with 2 teams (Russian Roulette 22 Nov, Guess the Flag 23 Nov, the owner) */}
-        {(TOP_CAP[g.key] || cb) && <p className="text-center text-balance leading-snug text-14 font-semibold text-[var(--color-ink-3)]" role="status">{cb ? CB_TOP_CAP : TOP_CAP[g.key]}</p>}
+        {(TOP_CAP[g.key] || cb) && <p className="text-center text-balance leading-snug text-14 font-semibold text-[var(--color-ink-3)]" role="status">{cb ? CB_TOP_CAP : (BZ && TOP_CAP_BZ[g.key]) || TOP_CAP[g.key]}</p>}
         <OnScreen small={g.key === "pin" && !sentMine} />
         {/* What Do You See? (12 Nov, the owner: a buzzer): BUZZ, then 10 seconds to say it out loud and type it; a wrong
             answer (or none in time) and the team is out of this picture, and another team can buzz */}
-        {g.key === "see" ? (() => { const S = pub.see, out = mine != null && !!S?.out?.[mine], bz = S?.buzz ?? null, me2 = bz != null && bz === mine, col = mine != null ? T[mine].color : undefined;
+        {BZ ? (() => { const S = BZ, out = bzOut(mine), bz = S.buzz ?? null, me2 = bz != null && bz === mine, col = mine != null ? T[mine].color : undefined, oo = outOf(g.key);
           /* typing starts the moment this captain taps BUZZ, before the TV's word comes back (the owner, 15 Nov: the
              buzzer felt slow); Send waits for the TV to give the buzz, and if another team was first the box closes */
           const typing = !out && (me2 || (buzzed && bz == null && !pub.paused)) && !sentMine && !sentTxt, early = !me2;
           const go = () => { const t = text.trim(); if (!t || early) return; void send("answer", { text: t, k: `${pub.qid}|q` }).then((ok) => { if (ok) setSentTxt(t); }); };
           return (<>
           <p className="text-center font-bold text-18 text-balance" role="status" style={{ color: out ? "var(--color-no)" : me2 ? "var(--color-gold)" : bz != null ? "var(--color-ink-3)" : undefined }}>
-            {out ? (sentMine ? "Wrong. You’re out of this picture." : "Time’s up. You’re out of this picture.") : me2 ? (sentMine || sentTxt ? "Answer sent. The game checks it." : <>{S?.by && S.by !== me.name ? <bdi>{S.by}</bdi> : "You"} buzzed! Say it out loud and type it.</>)
+            {out ? (sentMine ? `Wrong. You’re ${oo}.` : `Time’s up. You’re ${oo}.`) : me2 ? (sentMine || sentTxt ? "Answer sent. The game checks it." : <>{S.by && S.by !== me.name ? <bdi>{S.by}</bdi> : "You"} buzzed! Say it out loud and type it.</>)
               : bz != null ? <><bdi>{T[bz]?.name}</bdi> buzzed</> : "Know it? BUZZ!"}</p>
           {!out && bz == null && !typing && <BuzzPad color={col} buzzed={buzzed} disabled={busy} buzz={() => { setBuzzed(true); void send("buzz", {}).then((ok) => { if (!ok) setBuzzed(false); }); }} />}
           {typing && (
             <div className="card flex flex-col gap-2">
               <div className="flex items-center justify-between gap-3">
                 <label className="field-label !mb-0" htmlFor="mans">Your answer</label>
-                {S?.typeBy && <div className="flex items-center gap-2 text-13 font-bold" role="timer"><Clock deadline={S.typeBy} size={52} />to say it and type it</div>}
+                {S.typeBy && <div className="flex items-center gap-2 text-13 font-bold" role="timer"><Clock deadline={S.typeBy} size={52} />to say it and type it</div>}
               </div>
               <input id="mans" {...np.props} className="input" autoComplete="off" autoCorrect="off" spellCheck={false} maxLength={80} value={text} onChange={(e) => setText(e.target.value)} placeholder="Type it"
                 onKeyDown={(e) => { if (e.key === "Enter" && !busy && text.trim()) { e.preventDefault(); go(); } }} />
               {np.hint}
               <button className="btn btn-gold btn-lg" disabled={busy || early || !text.trim()} onPointerDown={(e) => e.preventDefault()} onClick={go}>Send</button>
-              <div className="text-13 text-[var(--color-ink-3)]">Say it out loud too! Wrong, and you&rsquo;re out of this picture.</div>
+              <div className="text-13 text-[var(--color-ink-3)]">Say it out loud too! Wrong, and you&rsquo;re {oo}.</div>
             </div>)}
         </>); })()
         : sentMine ? <><WaitMascot seed={pub.qid ?? ""} /><p className="text-center font-bold text-16" role="status">
@@ -540,7 +545,7 @@ export function PhoneMany({ pub, me, code, members = [] }: { pub: PubMany; me: M
               {np.hint}
               <button className="btn btn-gold btn-lg" disabled={busy || !text.trim() || (g.key === "closest" && !Number.isFinite(guessN))} onPointerDown={(e) => e.preventDefault()} onClick={() => { const t = text.trim(); void send("answer", g.key === "closest" ? { n: t, k: `${pub.qid}|q` } : { text: t, k: `${pub.qid}|q` }).then((ok) => { if (ok) setSentTxt(t); }); }}>{g.key === "closest" ? "Lock in" : "Send"}</button>
               {/* (no "Once you send it, it's locked." in Russian Roulette: 22 Nov, the owner) */}
-              {g.key !== "roulette" && g.key !== "closest" && <div className="text-13 text-[var(--color-ink-3)]">{g.key === "dish" ? DISH.boxLine(true) : g.key === "say" ? SAY.boxLine(true) : "Once you send it, it’s locked."}</div>}
+              {g.key !== "roulette" && g.key !== "closest" && <div className="text-13 text-[var(--color-ink-3)]">{g.key === "dish" ? DISH.boxLine(true) : g.key === "see" ? DISH.boxLine(true).replace("recipe", "picture") : g.key === "say" ? SAY.boxLine(true) : "Once you send it, it’s locked."}</div>}
             </div>)}
         {sentMine && g.key === "pin" && pin && <PinMap value={pin} color={mine != null ? T[mine].color : undefined} height="min(40vh, 340px)" label="Your pin" />}
         {/* (Drop the Pin too: a teammate can say "near Rome?", as with 2 teams: 23 Nov, the owner) */}
@@ -561,19 +566,19 @@ export function PhoneMany({ pub, me, code, members = [] }: { pub: PubMany; me: M
         <OnScreen />
         {/* What Do You See? (12 Nov, the owner): any player can buzz for the team (the captain types the answer); who
             buzzed, and whether your team is out of this picture */}
-        {g.key === "see" && mine != null && (() => { const S = pub.see, out = !!S?.out?.[mine], bz = S?.buzz ?? null, col = T[mine]?.color; return (<>
+        {BZ && mine != null && (() => { const S = BZ, out = bzOut(mine), bz = S.buzz ?? null, col = T[mine]?.color, oo = outOf(g.key); return (<>
           <p className="text-center font-bold text-18 text-balance" role="status" style={{ color: out ? "var(--color-no)" : bz === mine ? "var(--color-gold)" : bz != null ? "var(--color-ink-3)" : undefined }}>
             {/* (the 2-team words: 23 Nov, the owner) */}
-            {out ? (sentMine ? "Your team guessed wrong: out of this picture." : "Time’s up. You’re out of this picture.") : bz === mine ? <>{S?.by && S.by !== me.name ? <bdi>{S.by}</bdi> : "You"} buzzed! Say it out loud: your captain types it.</>
+            {out ? (sentMine ? `Your team guessed wrong: ${oo}.` : `Time’s up. You’re ${oo}.`) : bz === mine ? <>{S.by && S.by !== me.name ? <bdi>{S.by}</bdi> : "You"} buzzed! Say it out loud: your captain types it.</>
               : bz != null ? <><bdi>{T[bz]?.name}</bdi> buzzed</> : "Know it? BUZZ!"}</p>
           {!out && bz == null && <BuzzPad color={col} buzzed={buzzed} disabled={busy} buzz={() => { setBuzzed(true); void send("buzz", {}).then((ok) => { if (!ok) setBuzzed(false); }); }} />}
         </>); })()}
         {/* a box to suggest an answer to the captain, as with two teams (the 4 Nov audit, 3.13); not on a map pin */}
-        {spinning || (g.key === "see" && mine != null && pub.see?.out?.[mine]) ? null : mine != null && !pub.sent[mine] && !(g.only && !g.only.includes(mine)) && !cbOut ? (
+        {spinning || (BZ && bzOut(mine)) ? null : mine != null && !pub.sent[mine] && !(g.only && !g.only.includes(mine)) && !cbOut ? (
           <SuggestBox id="msug" label={<>Suggest to {T[mine]?.captain || "your captain"}</>} value={sug} set={setSug} send={() => void suggest()} max={80} number={g.key === "closest"}
             placeholder={g.key === "closest" ? "A number" : "Your answer"} np={np} sent={sugSent} noFill />)
           /* (once the captain has sent it, say so: 12 Nov) */
-          : g.key === "see" ? null : <>{!(cb && (cbOut || !cbIn)) && mine != null && pub.sent[mine] && <WaitMascot seed={pub.qid ?? ""} />}<Line>{cb && cbOut ? CB_OUT : cb && !cbIn ? cbLine : mine != null && pub.sent[mine] ? <>Locked in. The answer comes up when the time&rsquo;s up.</> : "Your captain answers this one."}</Line></>}
+          : BZ ? null : <>{!(cb && (cbOut || !cbIn)) && mine != null && pub.sent[mine] && <WaitMascot seed={pub.qid ?? ""} />}<Line>{cb && cbOut ? CB_OUT : cb && !cbIn ? cbLine : mine != null && pub.sent[mine] ? <>Locked in. The answer comes up when the time&rsquo;s up.</> : "Your captain answers this one."}</Line></>}
       </>)}
 
       {/* the result, on every phone that isn't the host's: who takes it, the answer, then the rows */}

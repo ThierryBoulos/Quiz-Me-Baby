@@ -224,16 +224,17 @@ function two(pub) {
   }
   /* What Do You See? (12 Nov, the owner: a buzzer): a bot captain buzzes a few seconds in, then types its answer (a
      wrong one puts its team out, and the other can buzz) */
-  if (sc === "seeQ") {
+  /* (Guess the Airport the same: a buzzer since 29 Nov, the owner) */
+  if (sc === "seeQ" || sc === "airportQ") {
     /* (any bot on a team with a bot captain may hit BUZZ: a player too; the captain types) */
     if (pub.buzz == null) { const ts = [0, 1].filter((t) => !pub.out?.[t] && botCap(t)), t = ts[Math.floor(Math.random() * ts.length)];
       const team = t == null ? [] : bots.filter((b) => b.team === t && b.role !== "host"), who = team[Math.floor(Math.random() * team.length)];
       if (who) once(`${k}|buzz|${(pub.out || []).map(Number).join("")}`, DELAY * (1 + Math.random() * 2), () => who.send("buzz", {})); }
-    else answer(pub.buzz, { text: guess(right(pub.buzz), "standard"), k: `${pub.qid}|seeQ` });
+    else answer(pub.buzz, { text: guess(right(pub.buzz), sc === "airportQ" ? "airport" : "standard"), k: `${pub.qid}|${sc}` });
     return;
   }
-  if (["flagQ", "mapQ", "sayQ", "airportQ", "rouletteQ", "stakesQ"].includes(sc)) {
-    const kind = { flagQ: "flag", mapQ: "map", airportQ: "airport" }[sc] || "standard";
+  if (["flagQ", "mapQ", "sayQ", "rouletteQ", "stakesQ"].includes(sc)) {
+    const kind = { flagQ: "flag", mapQ: "map" }[sc] || "standard";
     /* (tagged as a real phone tags its answer: Russian Roulette's and Secret Stakes' tags were refused before 11 Nov) */
     for (const t of [0, 1]) answer(t, { text: guess(right(t), kind), ...(sc === "rouletteQ" || sc === "stakesQ" ? { k: `${pub.qid}|${sc}` } : {}) });
     /* the host reveals once both are in, or when the clock has run out (a person's captain who didn't answer) */
@@ -277,12 +278,13 @@ function many(pub) {
   }
   if (sc !== "q") return;
   /* What Do You See? (the buzzer): one bot captain buzzes a few seconds in; the one that buzzed types its answer */
-  if (key === "see") {
+  /* (the buzzer games up to 4 teams: the Cocktail or Dish and the Airport too, 29 Nov, the owner; typed from 5) */
+  if (pub.bz) {
     /* (any bot on a team with a bot captain may hit BUZZ: a player too; the captain types) */
     const capTeams = new Set(bots.filter((b) => b.role === "captain" && b.team != null).map((b) => b.team));
-    const S = pub.see || {}, caps = bots.filter((b) => b.role !== "host" && b.team != null && capTeams.has(b.team) && !S.out?.[b.team]);
+    const S = { ...pub.bz, out: pub.out }, caps = bots.filter((b) => b.role !== "host" && b.team != null && capTeams.has(b.team) && !S.out?.[b.team]);
     if (S.buzz == null) { const b = caps[Math.floor(Math.random() * caps.length)]; if (b) once(`${k}|buzz|${(S.out || []).map(Number).join("")}`, DELAY * (1 + Math.random() * 2), () => b.send("buzz", {})); }
-    else { const b = bots.find((x) => x.role === "captain" && x.team === S.buzz); if (b && !pub.sent?.[S.buzz]) once(`${k}|ans|${S.buzz}`, DELAY, () => b.send("answer", { text: guess(rightFor(pub, secret, S.buzz), "standard"), k: `${pub.qid}|q` })); }
+    else { const b = bots.find((x) => x.role === "captain" && x.team === S.buzz); if (b && !pub.sent?.[S.buzz]) once(`${k}|ans|${S.buzz}`, DELAY, () => b.send("answer", { text: guess(rightFor(pub, secret, S.buzz), { airport: "airport", dish: "dish" }[key] || "standard"), k: `${pub.qid}|q` })); }
     return;
   }
   const only = pub.game?.only;

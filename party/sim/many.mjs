@@ -41,6 +41,8 @@ function night(k, crowd, seed, order = ["majority", "flag", "closest", "pin"]) {
     if (s.screen === "q") {
       const m = L.miniOf(s), q = L.qOf(s);
       if (m.key === "majority") for (const p of s.roster) { if (r() < 0.1) continue; L.vote(s, p.name, r() < 0.5 ? q.answer : q.options[Math.floor(r() * 4)]); }
+      /* the buzzer games, up to 4 teams (29 Nov, the owner): a team buzzes, then types; right ends it, wrong puts it out */
+      else if (L.buzzOn(s)) { for (let t = 0; t < k && s.screen === "q"; t++) { if (r() < 0.2) continue; if (L.buzzSee(s, t, now) !== true) continue; L.captainAnswer(s, t, { text: typedFor(m.key, q, r) }, undefined, now); } }
       /* the Cocktail or Dish: guesses come in one by one; the first right one ends the race */
       else if (m.key === "dish") { for (let t = 0; t < k && s.screen === "q"; t++) { if (r() < 0.2) continue; L.captainAnswer(s, t, { text: typedFor("dish", q, r) }); } }
       else for (let t = 0; t < k; t++) {
@@ -76,11 +78,12 @@ for (const [k, crowd, seed] of [[3, 9, 1], [5, 20, 2], [8, 40, 3]]) {
    and answers. Right ends the picture and pays as many points as there are teams (a 1st place); wrong, or no answer in
    its 10 seconds, puts that team out, the clock goes on and another team can buzz; every team out, or the clock run
    out: nobody */
+/* (29 Nov, the owner: the buzzer up to 4 teams, for the Cocktail or Dish and the Airport too; typed from 5, below) */
 {
   decks.see = pick("see", L.MANY_LEGS.see);
-  for (const [k, seed] of [[3, 5], [6, 6], [8, 7]]) {
+  for (const [k, seed, key] of [[3, 5, "see"], [4, 8, "see"], [3, 11, "dish"], [4, 12, "dish"], [3, 13, "airport"], [4, 14, "airport"]]) {
     const r = rng(seed), teams = Array.from({ length: k }, (_, t) => ({ name: L.defaultName(t), captain: "Cap" + t }));
-    const s = L.newNight(teams, decks, ["see"]), trace = [];
+    const s = L.newNight(teams, decks, [key]), trace = [];
     let now = 0, odd = "";
     L.startMini(s, now, T, []);
     for (let guard = 0; guard < 100 && s.screen !== "final"; guard++) {
@@ -91,6 +94,7 @@ for (const [k, crowd, seed] of [[3, 9, 1], [5, 20, 2], [8, 40, 3]]) {
           if (r() < 0.15) continue;                                   // (this team never buzzes)
           now += 1000 + Math.floor(r() * 2000);
           if (s.deadline && now >= s.deadline) break;                 // (the clock ran out first)
+          if (!L.buzzOn(s)) { odd ||= "not a buzzer with " + k + " teams"; break; }
           if (L.captainAnswer(s, t, { text: q.answer }, undefined, now) === true) odd ||= "an answer taken with no buzz";
           /* (any player on the team can buzz: every other team's is a player's, Maya's; else the captain's) */
           if (L.buzzSee(s, t, now, t % 2 ? "Maya" : null) !== true) { odd ||= "a buzz refused"; continue; }
@@ -115,14 +119,55 @@ for (const [k, crowd, seed] of [[3, 9, 1], [5, 20, 2], [8, 40, 3]]) {
         const got = right.indexOf(true);
         if (got >= 0 && (pl[got] !== 1 || pts[got] !== k)) odd ||= `picture ${L.miniOf(s).i + 1}: the team that got it isn't 1st on ${k} points`;
         if (s.teams.some((_, t) => !right[t] && pts[t] !== 0)) odd ||= "a wrong answer scored";
-        if (s.ms.some((v, t) => (s.typed[t] != null || late[t]) && !(v >= 0 && v <= T.see * 1000))) odd ||= "a buzz's time is off the clock";
-        trace.push(`picture ${L.miniOf(s).i + 1}: ${s.teams.map((_, t) => (right[t] ? `#${pl[t]}` : late[t] ? "late" : s.typed[t] != null ? "x" : "-")).join(" ")} | pts ${pts.join(",")}`);
+        if (s.ms.some((v, t) => (s.typed[t] != null || late[t]) && !(v >= 0 && v <= s.total * 1000))) odd ||= "a buzz's time is off the clock";
+        trace.push(`${key === "see" ? "picture" : key === "dish" ? "recipe" : "board"} ${L.miniOf(s).i + 1}: ${s.teams.map((_, t) => (right[t] ? `#${pl[t]}` : late[t] ? "late" : s.typed[t] != null ? "x" : "-")).join(" ")} | pts ${pts.join(",")}`);
         L.next(s, now, T); continue;
       }
       if (s.screen === "summary") { const M = L.miniOf(s);
         /* teams tied on pictures: the one whose right buzzes were faster all told is placed higher (the owner, 12 Nov) */
-        for (let a = 0; a < k; a++) for (let b = 0; b < k; b++) if (a !== b && M.pts[a] > 0 && M.pts[a] === M.pts[b] && (M.fast[a] < M.fast[b]) !== (M.places[a] < M.places[b])) odd ||= "tied teams not placed by speed";
+        for (let a = 0; a < k; a++) for (let b = 0; b < k; b++) if (key === "see" && a !== b && M.pts[a] > 0 && M.pts[a] === M.pts[b] && (M.fast[a] < M.fast[b]) !== (M.places[a] < M.places[b])) odd ||= "tied teams not placed by speed";
         trace.push(`summary award ${M.award.join(",")} | places ${M.places.join(",")}`); L.next(s, now, T); continue; }
+      if (s.screen === "reveal") { L.next(s, now, T); continue; }
+    }
+    const file = join(here, key === "see" ? `golden/many-see-${k}.txt` : `golden/many-${key}-buzz-${k}.txt`), text = trace.join("\n") + "\n";
+    let verdict;
+    if (s.screen !== "final") { verdict = "NEVER ENDED"; bad++; }
+    else if (odd) { verdict = "WRONG: " + odd; bad++; }
+    else if (update || !existsSync(file)) { writeFileSync(file, text); verdict = "saved"; }
+    else { const want = readFileSync(file, "utf8"); verdict = want === text ? "same as golden" : "DIFFERS"; if (want !== text) bad++; }
+    console.log(`many ${k} teams, ${L.MANY_TITLES?.[key] ?? key}, the buzzer (${L.miniOf(s)?.qs.length ?? s.minis[0]?.qs.length}): ${s.teams.map((x) => x.score).join("-")} — ${verdict}`);
+  }
+}
+/* What Do You See? typed, 5 to 8 teams (29 Nov, the owner): no buzzer; every captain one guess, the faster right the
+   higher; a wrong guess is that team's go, the picture goes on for the others */
+{
+  for (const [k, seed] of [[5, 6], [8, 7]]) {
+    const r = rng(seed), teams = Array.from({ length: k }, (_, t) => ({ name: L.defaultName(t), captain: "Cap" + t }));
+    const s = L.newNight(teams, decks, ["see"]), trace = [];
+    let now = 0, odd = "";
+    L.startMini(s, now, T, []);
+    for (let guard = 0; guard < 100 && s.screen !== "final"; guard++) {
+      if (s.screen === "q") {
+        const q = L.qOf(s), order = [...Array(k).keys()].sort(() => r() - 0.5);
+        if (L.buzzOn(s)) odd ||= "a buzzer with " + k + " teams";
+        if (L.buzzSee(s, 0, now) === true) odd ||= "a buzz taken with " + k + " teams";
+        for (const t of order) {
+          if (r() < 0.15) continue;
+          now += 500 + Math.floor(r() * 1500);
+          if (L.captainAnswer(s, t, { text: r() < 0.45 ? q.answer : "Atlantis" }, undefined, now) !== true) odd ||= "a typed guess refused";
+          if (L.captainAnswer(s, t, { text: q.answer }, undefined, now) === true) odd ||= "a second guess taken";
+          if (s.screen !== "q") odd ||= "a guess ended the picture early";
+        }
+        L.reveal(s);
+        const pl = L.legPlaces(s), pts = L.legPoints(s), right = s.teams.map((_, t) => !!s.ok[t]);
+        if (s.teams.some((_, t) => !right[t] && pts[t] !== 0)) odd ||= "a wrong answer scored";
+        /* (the right ones by speed: the first in is 1st, paid as many points as there are teams) */
+        const firsts = s.teams.map((_, t) => t).filter((t) => right[t]).sort((a, b) => s.at[a] - s.at[b]);
+        if (firsts.length && (pl[firsts[0]] !== 1 || pts[firsts[0]] !== k)) odd ||= "the fastest right guess isn't 1st";
+        trace.push(`picture ${L.miniOf(s).i + 1}: ${s.teams.map((_, t) => (right[t] ? `#${pl[t]}` : s.typed[t] != null ? "x" : "-")).join(" ")} | pts ${pts.join(",")}`);
+        L.next(s, now, T); continue;
+      }
+      if (s.screen === "summary") { const M = L.miniOf(s); trace.push(`summary award ${M.award.join(",")} | places ${M.places.join(",")}`); L.next(s, now, T); continue; }
       if (s.screen === "reveal") { L.next(s, now, T); continue; }
     }
     const file = join(here, `golden/many-see-${k}.txt`), text = trace.join("\n") + "\n";
@@ -131,7 +176,7 @@ for (const [k, crowd, seed] of [[3, 9, 1], [5, 20, 2], [8, 40, 3]]) {
     else if (odd) { verdict = "WRONG: " + odd; bad++; }
     else if (update || !existsSync(file)) { writeFileSync(file, text); verdict = "saved"; }
     else { const want = readFileSync(file, "utf8"); verdict = want === text ? "same as golden" : "DIFFERS"; if (want !== text) bad++; }
-    console.log(`many ${k} teams, What Do You See? (${L.miniOf(s)?.qs.length ?? s.minis[0]?.qs.length} pictures): ${s.teams.map((x) => x.score).join("-")} — ${verdict}`);
+    console.log(`many ${k} teams, What Do You See? typed: ${s.teams.map((x) => x.score).join("-")} — ${verdict}`);
   }
 }
 /* phase 2: a whole evening, every game and two question rounds spread through it */

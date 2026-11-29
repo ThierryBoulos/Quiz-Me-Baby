@@ -1,0 +1,13 @@
+picture 1: x - x x x | pts 0,0,0,0,0
+picture 2: x #1 - x - | pts 0,5,0,0,0
+picture 3: - x x - #1 | pts 0,0,0,0,5
+picture 4: #3 #2 x #1 x | pts 3,4,0,5,0
+picture 5: #1 - x - x | pts 5,0,0,0,0
+picture 6: #1 #2 #3 - - | pts 5,4,3,0,0
+picture 7: x x x x #1 | pts 0,0,0,0,5
+picture 8: #1 #2 x - x | pts 5,4,0,0,0
+picture 9: - x x x #1 | pts 0,0,0,0,5
+picture 10: #1 - #2 - #3 | pts 5,0,4,0,3
+picture 11: x #1 x #3 #2 | pts 0,5,0,3,4
+picture 12: x #2 #1 x x | pts 0,4,5,0,0
+summary award 8,10,5,4,6 | places 2,1,4,5,3

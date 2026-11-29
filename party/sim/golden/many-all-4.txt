@@ -32,62 +32,62 @@ reveal flag 10 won by 1,2,3 | reveal | 15-13-14-18
 summary flag award 8,10,6,5 | summary | 23-23-20-23
 next game | intro | 23-23-20-23
 start airport | q | 23-23-20-23
-reveal airport 1 won by 0,2 | reveal | 23-23-20-23
-reveal airport 2 won by 1,2,3 | reveal | 23-23-20-23
-reveal airport 3 won by 1,2,3 | reveal | 23-23-20-23
-reveal airport 4 won by 0,1,2,3 | reveal | 23-23-20-23
-reveal airport 5 won by 0,1,2,3 | reveal | 23-23-20-23
-summary airport award 6,10,8,5 | summary | 29-33-28-28
-next game | intro | 29-33-28-28
-start map | q | 29-33-28-28
-reveal map 1 won by 3 | reveal | 29-33-28-28
-reveal map 2 won by 0,3 | reveal | 29-33-28-28
-reveal map 3 won by 0,3 | reveal | 29-33-28-28
-summary map award 8,5,5,10 | summary | 37-38-33-38
-next game | intro | 37-38-33-38
-start quiz | q | 37-38-33-38
-reveal quiz 1 won by 0,1 | reveal | 37-38-33-38
-reveal quiz 2 won by - | reveal | 37-38-33-38
-reveal quiz 3 won by 1,3 | reveal | 37-38-33-38
-reveal quiz 4 won by - | reveal | 37-38-33-38
-summary quiz award 8,10,5,6 | summary | 45-48-38-44
-next game | intro | 45-48-38-44
-start closest | q | 45-48-38-44
-reveal closest 1 won by 1 | reveal | 45-48-38-44
-reveal closest 2 won by 3 | reveal | 45-48-38-44
-reveal closest 3 won by 0 | reveal | 45-48-38-44
-reveal closest 4 won by 0 | reveal | 45-48-38-44
-reveal closest 5 won by 1 | reveal | 45-48-38-44
-summary closest award 10,5,8,6 | summary | 55-53-46-50
-next game | intro | 55-53-46-50
-start pin | q | 55-53-46-50
-reveal pin 1 won by 1 | reveal | 55-53-46-50
-reveal pin 2 won by 1 | reveal | 55-53-46-50
-reveal pin 3 won by 0 | reveal | 55-53-46-50
-reveal pin 4 won by 1 | reveal | 55-53-46-50
-reveal pin 5 won by 3 | reveal | 55-53-46-50
-reveal pin 6 won by 1 | reveal | 55-53-46-50
-reveal pin 7 won by 1 | reveal | 55-53-46-50
-summary pin award 8,10,5,6 | summary | 63-63-51-56
-next game | intro | 63-63-51-56
-start say | q | 63-63-51-56
-reveal say 1 won by 1 | reveal | 63-63-51-56
-reveal say 2 won by - | reveal | 63-63-51-56
-reveal say 3 won by - | reveal | 63-63-51-56
-reveal say 4 won by - | reveal | 63-63-51-56
-reveal say 5 won by 1,2 | reveal | 63-63-51-56
-reveal say 6 won by 2 | reveal | 63-63-51-56
-summary say award 5,10,10,5 | summary | 68-73-61-61
-next game | intro | 68-73-61-61
-start dish | q | 68-73-61-61
-reveal dish 1 won by 3 | reveal | 68-73-61-61
-reveal dish 2 won by 3 | reveal | 68-73-61-61
-reveal dish 3 won by 2,3 | reveal | 68-73-61-61
-reveal dish 4 won by 2,3 | reveal | 68-73-61-61
-reveal dish 5 won by 1,3 | reveal | 68-73-61-61
-summary dish award 5,6,8,10 | summary | 73-79-69-71
-next game | final | 73-79-69-71
+reveal airport 1 won by 0 | reveal | 23-23-20-23
+reveal airport 2 won by - | reveal | 23-23-20-23
+reveal airport 3 won by 1 | reveal | 23-23-20-23
+reveal airport 4 won by 0 | reveal | 23-23-20-23
+reveal airport 5 won by 0 | reveal | 23-23-20-23
+summary airport award 10,8,5,5 | summary | 33-31-25-28
+next game | intro | 33-31-25-28
+start map | q | 33-31-25-28
+reveal map 1 won by 1,2,3 | reveal | 33-31-25-28
+reveal map 2 won by 0,1,2,3 | reveal | 33-31-25-28
+reveal map 3 won by 0,1,2,3 | reveal | 33-31-25-28
+summary map award 8,10,6,5 | summary | 41-41-31-33
+next game | intro | 41-41-31-33
+start quiz | q | 41-41-31-33
+reveal quiz 1 won by 3 | reveal | 41-41-31-33
+reveal quiz 2 won by 0,3 | reveal | 41-41-31-33
+reveal quiz 3 won by 0,3 | reveal | 41-41-31-33
+reveal quiz 4 won by 0,1 | reveal | 41-41-31-33
+summary quiz award 10,6,5,8 | summary | 51-47-36-41
+next game | intro | 51-47-36-41
+start closest | q | 51-47-36-41
+reveal closest 1 won by 0 | reveal | 51-47-36-41
+reveal closest 2 won by 1 | reveal | 51-47-36-41
+reveal closest 3 won by 1 | reveal | 51-47-36-41
+reveal closest 4 won by 1 | reveal | 51-47-36-41
+reveal closest 5 won by 3 | reveal | 51-47-36-41
+summary closest award 5,10,6,8 | summary | 56-57-42-49
+next game | intro | 56-57-42-49
+start pin | q | 56-57-42-49
+reveal pin 1 won by 0 | reveal | 56-57-42-49
+reveal pin 2 won by 2 | reveal | 56-57-42-49
+reveal pin 3 won by 1 | reveal | 56-57-42-49
+reveal pin 4 won by 3 | reveal | 56-57-42-49
+reveal pin 5 won by 0 | reveal | 56-57-42-49
+reveal pin 6 won by 1 | reveal | 56-57-42-49
+reveal pin 7 won by 3 | reveal | 56-57-42-49
+summary pin award 8,10,6,5 | summary | 64-67-48-54
+next game | intro | 64-67-48-54
+start say | q | 64-67-48-54
+reveal say 1 won by 0 | reveal | 64-67-48-54
+reveal say 2 won by 2 | reveal | 64-67-48-54
+reveal say 3 won by 0,1 | reveal | 64-67-48-54
+reveal say 4 won by 2 | reveal | 64-67-48-54
+reveal say 5 won by - | reveal | 64-67-48-54
+reveal say 6 won by - | reveal | 64-67-48-54
+summary say award 10,6,10,5 | summary | 74-73-58-59
+next game | intro | 74-73-58-59
+start dish | q | 74-73-58-59
+reveal dish 1 won by 0 | reveal | 74-73-58-59
+reveal dish 2 won by 0 | reveal | 74-73-58-59
+reveal dish 3 won by - | reveal | 74-73-58-59
+reveal dish 4 won by 1 | reveal | 74-73-58-59
+reveal dish 5 won by 0 | reveal | 74-73-58-59
+summary dish award 10,8,5,5 | summary | 84-81-63-64
+next game | final | 84-81-63-64
 games: Rounds 1 and 2, Majority Rules, Guess the Flag, Guess the Airport, Guess the Map, Rounds 3 and 4, Closest To Wins, Drop the Pin, Don't Say the Same as Me, Guess the Cocktail or Dish
-final 1:Team B 2:Team A 3:Team D 4:Team C
+final 1:Team A 2:Team B 3:Team D 4:Team C
 majority: Most right: P0, P5 & P6, 7 of 10. Least right: P4, 1 of 10.
-awards: Most questions won: Team B, 18 | Always the bridesmaid: Team D, 2nd on 13 questions | Best aim, Drop the Pin: Team B, 688 km off on average | Sharpest in Majority Rules: P0, P5 & P6, 7 of 10 | Least right, Majority Rules: P4, 1 of 10
+awards: Most questions won: Team A, 22 | Best aim, Drop the Pin: Team B, 704 km off on average | Furthest pin: Team B, 1,359 km off | Sharpest in Majority Rules: P0, P5 & P6, 7 of 10 | Least right, Majority Rules: P4, 1 of 10

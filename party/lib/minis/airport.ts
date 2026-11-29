@@ -8,6 +8,10 @@ export const AIRPORT = {
   unit: "board",
   setupLine: (secs?: number) => `Five departure boards, ${secs ?? T_AIRPORT} seconds, which airport is it?`,
   rule1: (secs?: number) => `A departures board goes up. Captains have ${secs ?? T_AIRPORT} seconds to type which airport it is.`,
+  /* the buzzer (2 to 4 teams: 29 Nov, the owner) */
+  rule1Buzz: (secs?: number) => `A departures board goes up, ${secs ?? T_AIRPORT} seconds: which airport is it?`,
+  rulesTwoBuzz: (n: number, pts: string) => ["The first right buzz takes it: +1. Wrong, and you're out of that board. Nobody? Nobody.", `Best of ${n} takes ${pts}. Tied? One more board, or a point each.`],
+  topCaptainBuzz: "Which airport? BUZZ!",
   /* 2 teams' rules 2 and 3 */
   rules2: (n: number, pts: string) => ["Guess it right: +1. Both right? A point each. Nobody? Nobody.", `Best of ${n} takes ${pts}. Tied? One more board, or a point each.`],
   topCaptain: "Which airport?",

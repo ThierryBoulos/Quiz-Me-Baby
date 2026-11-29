@@ -165,10 +165,36 @@ export function SeeTicks({ teams, out, buzz, size = 22, column }: { teams: SeeTe
 export const SeeSay = ({ see }: { see: SePub }) => (
   <div className="text-24 font-bold leading-snug text-balance">{see.by ? <><bdi>{see.by}</bdi> buzzed. </> : null}Say it out loud! Captain, type it!</div>);
 
+/* the buzzer under the clock, the Cocktail or Dish and the Airport with 3 or 4 teams (29 Nov, the owner), as What Do
+   You See? says it: who buzzed (and who on it), "Say it out loud! Captain, type it!", every team's state */
+export function BuzzLine({ teams, buzz, by, out, what }: { teams: SeeTeam[]; buzz: number | null; by?: string | null; out?: boolean[]; what: string }) {
+  const b = buzz != null ? teams[buzz] : null;
+  return (<div className="flex flex-col items-center gap-3 w-full">
+    {b ? <>
+      <div className="display text-40 leading-tight text-balance" role="status" style={{ color: b.color }}><bdi>{b.name}</bdi> buzzed!</div>
+      <div className="text-22 font-bold leading-snug text-balance">{by ? <><bdi>{by}</bdi> buzzed. </> : null}Say it out loud! Captain, type it!</div>
+    </> : <div className="text-24 font-bold leading-snug">Know it? Buzz!</div>}
+    <SeeTicks teams={teams} out={out} buzz={buzz} column={teams.length <= 4} size={20} />
+    <div className="text-18 text-[var(--color-ink-2)] leading-snug text-balance">Wrong, and you&rsquo;re {what}.</div>
+  </div>);
+}
+
 /* ---- the TV, every setup (23 Nov, the owner: one look; 3 to 8 teams pass their own line under the teams, and five
    teams or more a smaller picture) ---- */
-export function SeeTv({ see, screen, teams, clock, deadline, left, rows, foot, dense }: {
-  see: SePub; screen: "seeQ" | "seeReveal"; teams: SeeTeam[]; clock?: ReactNode; deadline?: number | null; left?: number; rows?: ReactNode; foot?: string; dense?: boolean }) {
+export function SeeTv({ see, screen, teams, clock, deadline, left, rows, foot, dense, typed }: {
+  see: SePub; screen: "seeQ" | "seeReveal"; teams: SeeTeam[]; clock?: ReactNode; deadline?: number | null; left?: number; rows?: ReactNode; foot?: string; dense?: boolean;
+  typed?: ReactNode }) {
+  /* (5 to 8 teams, typed: one guess each, no buzzer; who has answered under the clock: 29 Nov, the owner) */
+  if (screen === "seeQ" && typed) return (
+    <div className="flex gap-12 items-center w-full justify-center">
+      <div className="flex-1 min-w-0 flex justify-center"><SeePicture see={see} deadline={deadline} left={left} w={dense ? 660 : 720} big /></div>
+      <div className="w-[360px] shrink-0 flex flex-col items-center gap-5">
+        <div className="display text-44 leading-tight text-balance" style={{ color: "var(--color-gold)" }}>{seeAsk(see.kind)}</div>
+        {clock}
+        {typed}
+        {foot && <div className="text-20 text-[var(--color-ink-2)] leading-snug text-balance">{foot}</div>}
+      </div>
+    </div>);
   /* (12 Nov, the owner: a buzzer. A buzz stops the picture where it is; the team that buzzed says it out loud and
      types it, with its own 10 seconds on the clock) */
   if (screen === "seeQ") { const b = see.buzz != null ? teams[see.buzz] : null; return (

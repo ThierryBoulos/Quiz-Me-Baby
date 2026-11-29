@@ -156,6 +156,45 @@ async function see(k, phone, tag) {
 
 /* ---------- Secret Stakes ---------- */
 const bet = async (t, k, level, extra = {}) => { const id = tap(); send("c" + t, "next", { move: { type: "m/bet", k, level, ...extra }, tap: id }); await tick(600); return pub().ack?.["c" + t]?.[id]; };
+/* the buzzer games (29 Nov, the owner): a buzzer up to 4 teams (What Do You See?, the Cocktail or Dish, the Airport),
+   typed from 5 (every captain one guess, the faster right the more points) */
+async function buzzers(k, phone, tag) {
+  const ansOf = () => { const m = mini(); return String(m.qs[m.i].answer); };
+  if (k <= 4) {
+    await see(k, phone, tag);
+    for (const key of ["dish", "airport"]) {
+      await setup(k, phone, [key]); await judge("m/start"); await tick(400);
+      const kq = () => `${pub().qid}|q`;
+      check(`${tag} ${key}: a buzzer with ${k} teams`, pub()?.screen === "q" && !!pub()?.bz, pub()?.screen);
+      send("c0", "answer", { text: ansOf(), k: kq() }); await tick(300);
+      check(`${tag} ${key}: no answer before a buzz`, pub().screen === "q" && !pub().sent[0]);
+      send("p1", "buzz", {}); send("c2", "buzz", {}); await tick(300);
+      check(`${tag} ${key}: a player's buzz taken, another team's in the same instant not`, pub().bz?.buzz === 1 && pub().bz?.by === "Pl1", `${pub().bz?.buzz} ${pub().bz?.by}`);
+      check(`${tag} ${key}: the clock stops for the buzz`, pub().deadline == null && !!pub().bz?.typeBy);
+      send("c1", "answer", { text: "Atlantis", k: kq() }); await tick(400);
+      check(`${tag} ${key}: wrong: that team out, the clock goes on, the others can buzz`, pub().screen === "q" && !!pub().out?.[1] && pub().bz?.buzz == null && pub().deadline != null, JSON.stringify(pub().out));
+      send("c1", "buzz", {}); await tick(300);
+      check(`${tag} ${key}: a team out can't buzz again`, pub().bz?.buzz == null);
+      send("c2", "buzz", {}); await tick(300); send("c2", "answer", { text: ansOf(), k: kq() }); await tick(400);
+      check(`${tag} ${key}: right: the reveal, the team that buzzed takes it`, pub().screen === "reveal" && (pub().reveal?.winners || []).join() === "2", `${pub().screen} ${JSON.stringify(pub().reveal?.winners)}`);
+    }
+    return;
+  }
+  for (const key of ["see", "dish", "airport"]) {
+    await setup(k, phone, [key]); await judge("m/start"); await tick(400);
+    const kq = () => `${pub().qid}|q`;
+    check(`${tag} ${key}: typed with ${k} teams (no buzzer)`, pub()?.screen === "q" && !pub()?.bz, pub()?.screen);
+    send("c0", "buzz", {}); await tick(300);
+    check(`${tag} ${key}: a buzz does nothing`, pub().screen === "q" && pub().deadline != null && !pub().bz);
+    send("c0", "answer", { text: "Atlantis", k: kq() }); await tick(300); send("c1", "answer", { text: ansOf(), k: kq() }); await tick(300); send("c2", "answer", { text: ansOf(), k: kq() }); await tick(1500);
+    check(`${tag} ${key}: every captain one guess, a right one doesn't end it`, pub().screen === "q" && pub().sent[0] && pub().sent[1] && pub().sent[2] && pub().deadline != null, `${pub().screen} ${JSON.stringify(pub().sent)} ${pub().deadline} ${JSON.stringify(pub().ack)}`);
+    send("c1", "answer", { text: "Again", k: kq() }); await tick(300);
+    await judge("m/reveal"); await tick(600);
+    const R = pub().reveal;
+    check(`${tag} ${key}: the faster right first, paid as many points as there are teams`, pub().screen === "reveal" && R?.places?.[1] === 1 && R?.places?.[2] === 2 && R?.pts?.[1] === k && !R?.pts?.[0], `${pub().screen} ${JSON.stringify(R?.places)} ${JSON.stringify(R?.pts)}`);
+  }
+}
+
 async function stakes(k, phone, tag) {
   /* the bets' clock through a reload: it runs on from where it was */
   await setup(k, phone, ["stakes"]); await judge("m/start");
@@ -477,7 +516,8 @@ async function whole(k, phone, tag) {
       const ans = (t) => m.key === "roulette" ? (q?.ch?.[q?.draw?.[t]]?.q?.answer ?? "Paris") : m.key === "stakes" ? (saved().minis[saved().mi].qs[saved().minis[saved().mi].i]?.qs?.[saved().picks?.[t]?.k]?.[saved().picks?.[t]?.level]?.answer ?? "Paris")
         : m.key === "map" ? q?.question : m.key === "say" ? (q?.pool || [])[t % Math.max(1, (q?.pool || []).length)] : q?.answer;
       if (m.key === "majority") { for (let t = 0; t < k; t++) for (const who of ["c" + t, "p" + t]) send(who, "answer", { pick: rnd() < 0.5 ? q?.answer : (P.options || [])[Math.floor(rnd() * 4)] }); }
-      else if (m.key === "see") { for (let t = 0; t < k && pub().screen === "q"; t++) { send("c" + t, "buzz", {}); await tick(600); send("c" + t, "answer", { text: rnd() < 0.4 ? String(q?.answer) : "Atlantis", k: kq }); await tick(900); } }
+      /* (the buzzer games up to 4 teams: What Do You See?, the Cocktail or Dish, the Airport, 29 Nov, the owner; typed from 5, below) */
+      else if (P.bz) { for (let t = 0; t < k && pub().screen === "q"; t++) { send("c" + t, "buzz", {}); await tick(600); send("c" + t, "answer", { text: rnd() < 0.4 ? String(ans(t) ?? "Paris") : "Atlantis", k: kq }); await tick(900); } }
       else if (m.key === "fool") { for (let t = 0; t < k; t++) send("c" + t, "answer", { text: "Lie number " + (t + 1), k: kq }); }
       else for (let t = 0; t < k; t++) {
         if (m.only && !m.only.includes(t)) continue;
@@ -626,7 +666,7 @@ async function net(k, phone, tag) {
 export async function run(only) {
   for (const k of [3, 4, 5, 6, 7, 8]) for (const phone of [false, true]) {   // (every count, 19 Nov review: 4 to 7 never ran through the real referee)
     const tag = `[${k} teams, ${phone ? "no TV" : "TV"}]`;
-    for (const [name, f] of [["see", see], ["stakes", stakes], ["majority", majority], ["majorityDuring", majorityDuring], ["roulette", roulette], ["fool", fool], ["comeback", comeback], ["repeat", repeat], ["kinds", kinds], ["pin", pin], ["away", away], ["whole", whole], ["net", net]]) {
+    for (const [name, f] of [["see", buzzers], ["stakes", stakes], ["majority", majority], ["majorityDuring", majorityDuring], ["roulette", roulette], ["fool", fool], ["comeback", comeback], ["repeat", repeat], ["kinds", kinds], ["pin", pin], ["away", away], ["whole", whole], ["net", net]]) {
       if (only && only !== name) continue;
       try { await f(k, phone, tag); } catch (e) { check(`${tag} ${name}: ran to the end`, false, String(e?.stack || e).split("\n").slice(0, 3).join(" | ")); }
     }

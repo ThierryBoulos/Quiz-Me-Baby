@@ -76,7 +76,7 @@ export function useSecret(code: string, on: boolean) {
 
 /* where a captain buzzes, then types (sudden death and the Battle's tie-breaker have no buzzer since 7 Nov: both type) */
 /* (What Do You See? too, 12 Nov, the owner: buzz, say it out loud and type it) */
-const BUZZ_SCREENS = ["dishQ", "seeQ"];
+const BUZZ_SCREENS = ["dishQ", "seeQ", "airportQ"];   // (the Airport too: 29 Nov, the owner)
 const RACE = (pub: Pub) => (pub.screen === "sudden" && !!pub.sudden?.ready) || pub.screen === "battleTie";
 /* A captain's inbox: what their own players suggest for the question on
    screen, newest first, with who said it. */
@@ -526,7 +526,8 @@ export function HostGame({ pub, secret: raw, send, busy, fire = send }: { pub: P
         <ToSide order={2}><div className="grid place-items-center main-clock"><Clock deadline={pub.deadline} left={pub.left} timeUp={pub.timeUp} size={sideways ? 64 : 90} /></div></ToSide>
         <AnswerCard />
         <Who />
-        <div className="flex flex-wrap gap-2 justify-center mt-auto"><Pause /><Small ghost label={AIRPORT.change} move={{ type: "airport/swap" }} /><Small label="Reveal now" move={{ type: "ui/reveal" }} /></div>
+        {/* (no Pause or Change board while a team that buzzed is answering, as What Do You See?: 29 Nov) */}
+        <div className="flex flex-wrap gap-2 justify-center mt-auto">{pub.buzz == null && <Pause />}{pub.buzz == null && <Small ghost label={AIRPORT.change} move={{ type: "airport/swap" }} />}<Small label="Reveal now" move={{ type: "ui/reveal" }} /></div>
       </div>);
     /* (as with 3 to 8 teams: the answer, the fact, the calls, who takes it: 23 Nov, the owner) */
     case "airportReveal": return (
@@ -1187,7 +1188,7 @@ function OnScreen({ pub, counting, small, side, mine, captain, who, picking, buz
       /* sudden death and the tie-breaker: their clock (with no host; a host's has none) */
       || (RACE(pub) && (!!pub.deadline || (pub.left ?? 0) > 0))) && !(small && pub.screen === "pinQ") && !(pub.screen === "dishQ" && pub.dish?.typeBy)
       /* (What Do You See?, a buzz: one clock, the team's 10 seconds; the captain who buzzed has it on the answer card) */
-      && !(pub.screen === "seeQ" && pub.see?.typeBy && captain && pub.buzz === mine) && <ToSide when={side && pub.screen !== "miniQ"} order={9} className="side-clock"><div className={"grid place-items-center main-clock" + (pub.screen === "miniQ" ? " clock-last" : "")}><Clock deadline={pub.screen === "seeQ" && pub.see?.typeBy ? pub.see.typeBy : pub.deadline} left={pub.screen === "seeQ" && pub.see?.typeBy ? undefined : pub.left} timeUp={pub.timeUp} size={pub.screen === "dishQ" || pub.screen === "mapQ" || small ? 64 : pub.screen === "ask" || pub.screen === "steal" ? 72 : sideways ? 70 : 90} /></div></ToSide>}
+      && !(pub.screen === "seeQ" && pub.see?.typeBy && captain && pub.buzz === mine) && !(pub.screen === "airportQ" && pub.airport?.typeBy && captain && pub.buzz === mine) && <ToSide when={side && pub.screen !== "miniQ"} order={9} className="side-clock"><div className={"grid place-items-center main-clock" + (pub.screen === "miniQ" ? " clock-last" : "")}><Clock deadline={pub.screen === "seeQ" && pub.see?.typeBy ? pub.see.typeBy : pub.screen === "airportQ" && pub.airport?.typeBy ? pub.airport.typeBy : pub.deadline} left={(pub.screen === "seeQ" && pub.see?.typeBy) || (pub.screen === "airportQ" && pub.airport?.typeBy) ? undefined : pub.left} timeUp={pub.timeUp} size={pub.screen === "dishQ" || pub.screen === "mapQ" || small ? 64 : pub.screen === "ask" || pub.screen === "steal" ? 72 : sideways ? 70 : 90} /></div></ToSide>}
     {/* The Comeback: who is still in it, under the question (and, at the reveal, the answer) */}
     {/^comeback(Q|Reveal)$/.test(pub.screen) && <ComebackTop pub={pub} />}
     {/* the Battle: the last answer, once there's no new question to read (during the questions it's on the TV only) */}
@@ -1260,7 +1261,7 @@ function Head({ pub, me, capName, canArm, onArm, busy }: { pub: Pub; me: Member;
   if (pub.screen === "foolPick" && !pub.paused && !pub.lifeline && me.role === "captain" && me.team != null && pub.fool?.opts) return null;
   /* on a question, the question (or flag, or map) is the thing to look at: the instruction steps back */
   /* (out of a picture: said plainly, in red, not stepped back) */
-  const quiet = QUIET.includes(pub.screen) && !pub.paused && !(pub.screen === "seeQ" && me.team != null && (pub.see?.out?.[me.team] || pub.buzz != null));
+  const quiet = QUIET.includes(pub.screen) && !pub.paused && !((pub.screen === "seeQ" || pub.screen === "airportQ") && me.team != null && (pub.out?.[me.team] || pub.buzz != null));
   /* your move now (gold) or stay out of it (grey), so "Type it fast!" and "Not a word!" can't be mixed up (3 Nov) */
   const tone = statusTone(pub, me);
   return <p className={"text-center text-balance leading-snug " + (quiet ? "text-14 font-semibold text-[var(--color-ink-3)]" : "font-bold text-18")} role="status" aria-live="polite"
@@ -1269,8 +1270,8 @@ function Head({ pub, me, capName, canArm, onArm, busy }: { pub: Pub; me: Member;
 function statusTone(pub: Pub, me: Member): "go" | "hush" | "no" | null {
   const mine = me.team, cap = me.role === "captain", sc = pub.screen;
   if (pub.lifeline || pub.paused) return null;
-  if (sc === "seeQ" && mine != null && pub.see?.out?.[mine]) return "no";
-  if (sc === "seeQ" && pub.buzz != null) return pub.buzz === mine ? "go" : "hush";
+  if ((sc === "seeQ" || sc === "airportQ") && mine != null && pub.out?.[mine]) return "no";
+  if ((sc === "seeQ" || sc === "airportQ") && pub.buzz != null) return pub.buzz === mine ? "go" : "hush";
   if (sc === "battleQ") return cap && pub.battle?.cap === mine ? "go" : "hush";
   if (sc === "battleTie" || sc === "sudden") return cap ? "go" : "hush";
   if (sc === "comebackQ") return cap && mine != null && pub.comeback?.teams.includes(mine) ? "go" : "hush";
@@ -1315,7 +1316,12 @@ function status(pub: Pub, me: Member, noTv = false) {
         : cap ? `${me1 || !by ? "You" : by} buzzed! Say it out loud and type it.` : `${me1 ? "You" : by || "Your team"} buzzed! Say it out loud: your captain types it.`)
       : pub.buzz != null ? `${T[pub.buzz].name} buzzed` : "Know it? BUZZ!"; }
     case "pinQ": return cap ? PIN.topCaptain : PIN.topPlayer;
-    case "airportQ": return cap ? AIRPORT.topCaptain : AIRPORT.topPlayer;
+    /* (a buzzer, as What Do You See?: 29 Nov, the owner) */
+    case "airportQ": { const by = pub.by, me1 = !!by && by === me.name;
+      return pub.out?.[mine] ? (!pub.sent?.[mine] ? "Time's up. You're out of this board." : cap ? "Wrong. You're out of this board." : "Your team guessed wrong: out of this board.")
+      : pub.buzz === mine ? (pub.sent?.[mine] ? "Answer sent. The game checks it."
+        : cap ? `${me1 || !by ? "You" : by} buzzed! Say it out loud and type it.` : `${me1 ? "You" : by || "Your team"} buzzed! Say it out loud: your captain types it.`)
+      : pub.buzz != null ? `${T[pub.buzz].name} buzzed` : AIRPORT.topCaptainBuzz; }
     case "rouletteQ": return cap ? RR_TOP_CAP : RR_TOP_PLAYER;
     case "stakesPick": return skBetLine(cap, !!pub.stakes?.locked[mine]);
     case "stakesQ": return cap ? SK_TOP_CAP : SK_TOP_PLAYER;
@@ -1324,7 +1330,9 @@ function status(pub: Pub, me: Member, noTv = false) {
        barrel had stopped: 15 Nov, a live game) */
     case "rouletteReveal": return "The reveal";
     case "majorityQ": return MAJ.top;
-    case "dishQ": return pub.buzz === mine ? (pub.sent?.[mine] ? `Answer sent. ${pub.mode === "nohost" ? "The game checks it." : "The host decides."}` : cap ? "You buzzed! Type it, quick." : "Your captain buzzed!") : pub.buzz != null ? `${T[pub.buzz].name} buzzed` : pub.out?.[mine] ? (pub.dish?.late === mine ? "Time's up. You're out of this one." : "You're out of this one") : cap ? DISH.topCaptainTwo : DISH.topPlayer;
+    case "dishQ": return pub.buzz === mine ? (pub.sent?.[mine] ? `Answer sent. ${pub.mode === "nohost" ? "The game checks it." : "The host decides."}`
+        /* (anyone on the team buzzes, and says it out loud: 29 Nov, the owner) */
+        : cap ? `${pub.by && pub.by !== me.name ? pub.by : "You"} buzzed! Say it out loud and type it.` : `${pub.by === me.name ? "You" : pub.by || "Your team"} buzzed! Say it out loud: your captain types it.`) : pub.buzz != null ? `${T[pub.buzz].name} buzzed` : pub.out?.[mine] ? (pub.dish?.late === mine ? "Time's up. You're out of this one." : "You're out of this one") : cap ? DISH.topCaptainTwo : DISH.topPlayer;
     case "sayQ": return cap ? SAY.topCaptain : SAY.topPlayer;
     /* Team A's captain plays the first half, then Team B's: the one who's finished isn't "next" */
     case "battleQ": return pub.battle?.cap === mine ? (cap ? (pub.mode === "nohost" ? "Your question. Type it fast!" : "Your question. Say it out loud!") : "Your captain's battle. Not a word!")
@@ -1373,7 +1381,7 @@ export function PlayerGame({ pub, me, members, code }: { pub: Pub; me: Member; m
   const [buzzed, setBuzzed] = useState(false);
   const outKey = `${pub.out?.[0]}|${pub.out?.[1]}`;
   useEffect(() => { setBuzzed(false); }, [pub.qid, pub.screen, pub.buzz, outKey]);
-  const canBuzz = pub.screen === "seeQ" && !pub.paused && pub.buzz == null && !pub.out?.[mine];
+  const canBuzz = BUZZ_SCREENS.includes(pub.screen) && !pub.paused && pub.buzz == null && !pub.out?.[mine];
   return (
     <div className="flex flex-col gap-4 flex-1">
       {/* the Battle: your call on your captain's score, above the intro so nobody has to scroll for it */}
@@ -1555,7 +1563,7 @@ export function CaptainGame({ pub, me, members, code, hold = false }: { pub: Pub
   const sentHere = !!pub.sent?.[mine] || !!sentTxt;
   const locked = !!pub.pending || sentHere;
   /* (time's up with a host: nothing more to type or use, the host rules on what's in: the 4 Nov audit, 1.15) */
-  const canType = !pub.paused && ((myTurn && !locked && !pub.timeUp) || (sc === "miniQ" && !sentHere) || ((sc === "flagQ" || sc === "mapQ" || sc === "sayQ" || sc === "airportQ" || sc === "stakesQ" || sc === "foolWrite" || (sc === "rouletteQ" && rrSpun)) && !sentHere)
+  const canType = !pub.paused && ((myTurn && !locked && !pub.timeUp) || (sc === "miniQ" && !sentHere) || ((sc === "flagQ" || sc === "mapQ" || sc === "sayQ" || sc === "stakesQ" || sc === "foolWrite" || (sc === "rouletteQ" && rrSpun)) && !sentHere)
     /* a buzz: one answer, and once it's sent the box closes (it stayed open, with its Send, and got sent twice: 20 Oct) */
     || (BUZZ_SCREENS.includes(sc) && pub.buzz === mine && !pub.pending && !sentHere)
     /* ...and the moment this captain taps BUZZ, before the TV's word comes back: typing starts at once (the owner, 15 Nov:
@@ -1686,6 +1694,7 @@ export function CaptainGame({ pub, me, members, code, hold = false }: { pub: Pub
             {sc === "dishQ" && pub.dish?.typeBy && <div className="flex items-center gap-2 text-13 font-bold" role="timer"><Clock deadline={pub.dish.typeBy} size={52} />to type it</div>}
             {/* What Do You See?: the same 10 seconds, to say it out loud and type it */}
             {sc === "seeQ" && pub.see?.typeBy && <div className="flex items-center gap-2 text-13 font-bold" role="timer"><Clock deadline={pub.see.typeBy} size={52} />to say it and type it</div>}
+            {sc === "airportQ" && pub.airport?.typeBy && <div className="flex items-center gap-2 text-13 font-bold" role="timer"><Clock deadline={pub.airport.typeBy} size={52} />to say it and type it</div>}
           </div>
           <input id="ans" {...np.props} className="input" value={a} maxLength={sc === "foolWrite" ? FOOL_MAX : 80} autoComplete="off" autoCorrect="off" spellCheck={false}
             /* Closest: the number pad, fastest (the reader still takes "1.5 million" if a keyboard sends it) */
@@ -1699,8 +1708,9 @@ export function CaptainGame({ pub, me, members, code, hold = false }: { pub: Pub
           {np.hint}
           <button className="btn btn-gold btn-lg" disabled={busy || early || !a.trim() || (sc === "miniQ" && !Number.isFinite(guess))} onPointerDown={(e) => e.preventDefault()} onClick={() => void send()}>{sc === "miniQ" ? "Lock in" : "Send"}</button>
           {sc === "foolWrite" ? <div className="text-13 text-[var(--color-ink-3)]">{FOOL.boxLine}</div>
-            : ["ask", "steal", "flagQ", "airportQ", "mapQ", "comebackQ"].includes(sc) && <div className="text-13 text-[var(--color-ink-3)]">Once you send it, it&rsquo;s locked.</div>}
+            : ["ask", "steal", "flagQ", "mapQ", "comebackQ"].includes(sc) && <div className="text-13 text-[var(--color-ink-3)]">Once you send it, it&rsquo;s locked.</div>}
           {sc === "seeQ" && <div className="text-13 text-[var(--color-ink-3)]">Say it out loud too! Wrong, and you&rsquo;re out of this picture.</div>}
+          {sc === "airportQ" && <div className="text-13 text-[var(--color-ink-3)]">Say it out loud too! Wrong, and you&rsquo;re out of this board.</div>}
           {sc === "sayQ" && <div className="text-13 text-[var(--color-ink-3)]">{SAY.boxLine(false)}</div>}
           {sc === "dishQ" && <div className="text-13 text-[var(--color-ink-3)]">{DISH.boxLine(false)}</div>}
         </div>)}
@@ -1720,7 +1730,7 @@ export function CaptainGame({ pub, me, members, code, hold = false }: { pub: Pub
           <PinMap value={pinAt} onChange={setPinAt} color={TEAM_HEX[mine]} height="min(520px, max(300px, calc(100dvh - 460px)))" />
           <button className="btn btn-gold btn-lg btn-block dock" disabled={busy || !pinAt} onClick={() => void sendPin()}>Lock in</button>
         </div>)}
-      {!canType && sentHere && !(sc === "seeQ" && pub.see?.out?.[mine]) && (["miniQ", "flagQ", "seeQ", "mapQ", "sayQ", "pinQ", "airportQ", "rouletteQ", "stakesQ"].includes(sc) || (myTurn && !pub.pending) || (BUZZ_SCREENS.includes(sc) && pub.buzz === mine && !pub.pending)) && (
+      {!canType && sentHere && !((sc === "seeQ" || sc === "airportQ") && pub.out?.[mine]) && (["miniQ", "flagQ", "seeQ", "mapQ", "sayQ", "pinQ", "airportQ", "rouletteQ", "stakesQ"].includes(sc) || (myTurn && !pub.pending) || (BUZZ_SCREENS.includes(sc) && pub.buzz === mine && !pub.pending)) && (
         <><WaitMascot seed={pub.qid ?? ""} /><p className="text-center font-bold text-16" role="status">Locked in{sentTxt && sc !== "pinQ" ? `: ${sentTxt}` : ""}.</p></>)}
       {sc === "pinQ" && sentHere && pinAt && <PinMap value={pinAt} color={TEAM_HEX[mine]} height="min(40vh, 340px)" label="Your pin" />}
 

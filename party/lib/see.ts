@@ -76,8 +76,28 @@ export function seeAnswerErr(out: readonly boolean[] | null | undefined, buzz: n
 export const seeBuzzMs = (total: number, deadline: number, now: number) => Math.round(Math.min(total * 1000, Math.max(0, total * 1000 - (deadline - now))));
 /* the words every setup shares: the setup screen's line and the intro's first two rules (23 Nov, the owner) */
 export const SEE_SETUP = "12 pictures: a face, a logo or a close-up, getting clearer. Buzz first and get it right to take it.";
+/* ...typed, 5 to 8 teams (29 Nov, the owner), in the words of the Airport's line */
+export const SEE_SETUP_TYPED = "12 pictures: a face, a logo or a close-up, getting clearer. Captains type one guess; the fastest right answer scores most.";
 export const SEE_RULE1 = "A picture goes up, blurred or zoomed right in, and gets clearer as the clock runs: a famous face, a logo, or a close-up.";
 export const SEE_RULE2 = "Know it? Hit BUZZ: anyone on the team can. The picture stops, and you have 10 seconds to say it out loud while your captain types it.";
 /* the fact behind a picture: only for famous faces and logos, never for a close-up (food, objects, animals), and never
    on the host's phone (23 Nov, the owner) */
 export const seeNotes = (q: { kind?: string; notes?: unknown } | null | undefined) => (q && (q.kind === "face" || q.kind === "logo") && q.notes ? String(q.notes) : undefined);
+/* THE BUZZER GAMES (29 Nov, the owner: "for guess the picture… cocktail or dish… and guess the airport, we do it as a
+   buzzer for up to 4 teams, and then… typed for between 5 to 8 teams. So there is a bit more interaction and people
+   screaming"; his yes the same evening, with "say it out loud" in all three and any player buzzing). Up to 4 teams the
+   first to buzz stops the clock and has its seconds to say it out loud while the captain types it; wrong, that team is
+   out of that one and the others can still buzz. 5 to 8 teams, every captain types one guess, the faster right the more
+   points. One place says which, for every setup. */
+export const BUZZ_UP_TO = 4;
+export const BUZZ_GAMES = ["see", "dish", "airport"] as const;
+export const buzzGame = (key: string | null | undefined, teams: number) => !!key && (BUZZ_GAMES as readonly string[]).includes(key) && teams <= BUZZ_UP_TO;
+/* what "one" of each is, in "out of this picture" (the Cocktail's own: "this one", the owner's words, 24 Nov) */
+export const BUZZ_ONE: Record<string, string> = { see: "picture", dish: "one", airport: "board" };
+export const outOf = (key: string) => `out of this ${BUZZ_ONE[key] ?? "one"}`;
+/* the rules' words for the Cocktail or Dish and the Airport's buzzer (What Do You See?'s own: SEE_RULE2, every setup) */
+export const BUZZ_RULE = (typeSecs: number) => `Know it? Hit BUZZ: anyone on the team can. The clock stops, and you have ${typeSecs} seconds to say it out loud while your captain types it.`;
+/* ...with 3 or 4 teams: the first right buzz scores what a 1st place does */
+export const buzzPts = (key: string, k: number) => `Right, and you score ${k} points. Wrong, and you're ${outOf(key)}: the clock goes on and another team can buzz.`;
+/* What Do You See? typed, 5 to 8 teams: one guess each (as the Cocktail or Dish) */
+export const SEE_TYPED = "Know it? Captains have one guess to type what it is.";

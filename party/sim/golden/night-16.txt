@@ -57,30 +57,36 @@
 1504.25 roundScore | 39 | 6-5 |  | Lions +2 points — steal | 
 1508.75 airportIntro | 40 | 6-5 | 0-0 | Lions +2 points — steal | 
 1512.50 airportQ | 41 | 6-5 | 0-0 | Lions +2 points — steal | 
-1525.00 airportReveal | 41 | 6-5 | 0-1 | Lions +2 points — steal | 
-1546.50 airportQ | 42 | 6-5 | 0-1 | Owls take board 1. | 
-1576.25 airportReveal | 42 | 6-5 | 0-2 | Owls take board 1. | 
-1596.00 airportQ | 43 | 6-5 | 0-2 | Owls take board 2. | 
-1620.50 airportReveal | 43 | 6-5 | 0-3 | Owls take board 2. | 
-1705.00 airportReveal | 43 | 6-5 | 0-3 |  | 
-1720.00 airportReveal | 43 | 6-5 | 0-3 | No answer in time: the call stands. | 
-1760.75 decided | 44 | 6-7 | 0-3 |  | 
-1763.50 roundIntro | 45 | 6-7 |  |  | 
-1794.00 ask | 46 | 6-7 |  |  | 
-1809.50 answer | 46 | 7-7 |  | Lions +1 point | 
-1901.25 ask | 47 | 7-7 |  | Lions +1 point | 
-1931.00 steal | 47 | 7-7 |  | Lions +1 point | 
-1962.00 answer | 48 | 8-7 |  | Lions +1 point — steal | 
-2038.00 roundScore | 49 | 8-7 |  | Lions +1 point — steal | 
-2045.25 roundIntro | 50 | 8-7 |  | Lions +1 point — steal | 
-2057.00 ask | 51 | 8-7 |  | Lions +1 point — steal | 
-2093.75 ask | 51 | 8-7 |  | Lions used Double Dip. | 
-2118.00 steal | 52 | 8-7 |  | Lions used Double Dip. | 
-2149.00 answer | 53 | 8-8 |  | Owls +1 point — steal | 
-2179.25 ask | 54 | 8-8 |  | Owls +1 point — steal | 
-2210.75 answer | 54 | 8-9 |  | Owls +1 point | 
-2220.75 answer | 54 | 8-9 |  |  | 
-2235.75 answer | 54 | 8-9 |  | No answer in time: the call stands. | 
-2275.50 roundScore | 55 | 8-9 |  | No answer in time: the call stands. | 
-2287.25 final | 56 | 8-9 |  | No answer in time: the call stands. | 
-recap: {"margin":1,"sudden":false,"leadChanges":6,"steals":[4,3],"minis":[0,2],"best":{"title":"Guess the Airport","team":1,"legs":[0,3]},"chart":[[0,0],[0,0],[0,1],[1,1],[3,1],[4,1],[4,3],[4,4],[4,5],[6,5],[6,7],[7,7],[8,7],[8,8],[8,9]],"segs":[{"label":"R1","pts":[[0,1],[1,1]]},{"label":"R2","pts":[[3,1],[4,1]]},{"label":"Drop the Pin","pts":[[4,3]]},{"label":"R3","pts":[[4,4],[4,5]]},{"label":"R4","pts":[[6,5]]},{"label":"Guess the Airport","pts":[[6,7]]},{"label":"R5","pts":[[7,7],[8,7]]},{"label":"R6","pts":[[8,8],[8,9]]}],"awards":[{"t":"Comeback","who":"Owls, 3 points down in Round 2","team":1},{"t":"Down to the wire","who":"Won by a single point","team":1},{"t":"Whitewash","who":"Guess the Airport, Owls 3–0","team":1},{"t":"Best thief","who":"Lions, 4 steals","team":0},{"t":"Best aim, Drop the Pin","who":"Lions, 267 km off on average","team":0},{"t":"Furthest pin","who":"Lions, 1,548 km off","team":0,"note":"Oia, Santorini (Santorini, Greece)"}]}
+1548.50 airportQ | 42 | 6-5 | 0-0 | Time's up. ⁨Lions⁩ are out of this board. ⁨Owls⁩ can still buzz. | 
+1554.50 airportReveal | 43 | 6-5 | 0-0 | Time's up. ⁨Lions⁩ are out of this board. ⁨Owls⁩ can still buzz. | 
+1581.75 airportQ | 44 | 6-5 | 0-0 | Nobody got it. | 
+1608.00 airportQ | 45 | 6-5 | 0-0 | Time's up. ⁨Lions⁩ are out of this board. ⁨Owls⁩ can still buzz. | 
+1623.75 airportReveal | 46 | 6-5 | 0-0 | Time's up. ⁨Lions⁩ are out of this board. ⁨Owls⁩ can still buzz. | 
+1705.00 airportQ | 47 | 6-5 | 0-0 | Nobody got it. | 
+1736.00 airportReveal | 48 | 6-5 | 0-0 | Nobody got it. | 
+1746.50 airportQ | 49 | 6-5 | 0-0 | Nobody got it. | 
+1782.50 airportQ | 50 | 6-5 | 0-0 | Time's up. ⁨Owls⁩ are out of this board. ⁨Lions⁩ can still buzz. | 
+1788.50 airportReveal | 51 | 6-5 | 0-0 | Time's up. ⁨Owls⁩ are out of this board. ⁨Lions⁩ can still buzz. | 
+1848.00 airportQ | 52 | 6-5 | 0-0 | Nobody got it. | 
+1879.00 airportReveal | 53 | 6-5 | 0-0 | Nobody got it. | 
+1879.50 airportTie | 54 | 6-5 | 0-0 |  | 
+1889.50 airportSummary | 55 | 7-6 | 0-0 |  | 
+2023.50 roundIntro | 56 | 7-6 |  |  | 
+2031.75 ask | 57 | 7-6 |  |  | 
+2038.00 ask | 57 | 7-6 |  | Lions used Double Dip. | 
+2074.00 answer | 57 | 8-6 |  | Lions +1 point | 
+2151.50 ask | 58 | 8-6 |  | Lions +1 point | 
+2212.50 steal | 59 | 8-6 |  | Lions +1 point | 
+2214.50 answer | 59 | 8-6 |  | Lions +1 point | 
+2224.25 answer | 59 | 8-6 |  |  | 
+2239.25 answer | 59 | 8-6 |  | No answer in time: the call stands. | 
+2279.25 roundScore | 60 | 8-6 |  | No answer in time: the call stands. | 
+2291.00 roundIntro | 61 | 8-6 |  | No answer in time: the call stands. | 
+2325.00 ask | 62 | 8-6 |  | No answer in time: the call stands. | 
+2376.50 answer | 62 | 9-6 |  | Lions +1 point | 
+2446.50 ask | 63 | 9-6 |  | Lions +1 point | 
+2500.50 steal | 63 | 9-6 |  | Lions +1 point | 
+2512.25 answer | 63 | 9-6 |  | Lions +1 point | 
+2535.75 roundScore | 64 | 9-6 |  | Lions +1 point | 
+2536.50 final | 65 | 9-6 |  | Lions +1 point | 
+recap: {"margin":3,"sudden":false,"leadChanges":3,"steals":[3,2],"minis":[0,1],"chart":[[0,0],[0,0],[0,1],[1,1],[3,1],[4,1],[4,3],[4,4],[4,5],[6,5],[7,6],[8,6],[9,6]],"segs":[{"label":"R1","pts":[[0,1],[1,1]]},{"label":"R2","pts":[[3,1],[4,1]]},{"label":"Drop the Pin","pts":[[4,3]]},{"label":"R3","pts":[[4,4],[4,5]]},{"label":"R4","pts":[[6,5]]},{"label":"Guess the Airport","pts":[[7,6]]},{"label":"R5","pts":[[8,6]]},{"label":"R6","pts":[[9,6]]}],"awards":[{"t":"Best thief","who":"Lions, 3 steals","team":0},{"t":"Best aim, Drop the Pin","who":"Lions, 267 km off on average","team":0},{"t":"Furthest pin","who":"Lions, 1,548 km off","team":0,"note":"Oia, Santorini (Santorini, Greece)"}]}

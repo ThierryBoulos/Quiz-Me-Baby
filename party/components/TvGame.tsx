@@ -38,7 +38,7 @@ import { MomentLayer } from "./Moments";
 import { PeekLayer } from "./Peek";
 import { motionOff } from "./Marquee";
 /* the buzzer games' questions, 2 teams: the team that buzzes peeks (not a lock-in) */
-const BUZZ_TV = ["seeQ", "dishQ"];
+const BUZZ_TV = ["seeQ", "dishQ", "airportQ"];
 /* the screens where the teams answer, every game (29 Nov, the owner: "across all games"); not the Auction's or the
    Battle of the Captains' runs, where one team answers on and on with no moment its answer goes in */
 const PEEK_TV = ["ask", "steal", "flagQ", "mapQ", "pinQ", "airportQ", "seeQ", "dishQ", "miniQ", "sayQ", "majorityQ", "rouletteQ", "stakesPick", "stakesQ", "foolWrite", "foolPick", "comebackQ", "sudden", "battleTie"];
@@ -273,11 +273,14 @@ const pointsEach = (n: number) => `${n} point${n === 1 ? "" : "s"} each`;
 /* who buzzed, and who is out (Guess the Cocktail or Dish) */
 /* (a name too wide for the line, 14 wide letters: the line gets smaller until it fits, never off the TV: 27 Nov, the
    big test's worst case) */
-function Buzzed({ pub }: { pub: Pub }) {
+function Buzzed({ pub, what = "one" }: { pub: Pub; what?: string }) {
   const T = pub.teams;
-  if (pub.buzz != null) return <FitLine className="display text-60 enter" min={0.45} style={{ color: tc(pub.buzz) }}><bdi>{T[pub.buzz].name}</bdi> buzzed!</FitLine>;
+  /* (say it out loud, in every buzzer game: 29 Nov, the owner) */
+  if (pub.buzz != null) return (<div className="flex flex-col items-center gap-2 w-full">
+    <FitLine className="display text-60 enter" min={0.45} style={{ color: tc(pub.buzz) }}><bdi>{T[pub.buzz].name}</bdi> buzzed!</FitLine>
+    <div className="text-24 font-bold leading-snug text-balance">{pub.by ? <><bdi>{pub.by}</bdi> buzzed. </> : null}Say it out loud! Captain, type it!</div></div>);
   const out = [0, 1].filter((t) => pub.out?.[t]);
-  return <div className="h-10 text-24 text-[var(--color-ink-2)]">{out.map((t) => `${T[t].name} are out of this one`).join(" · ")}</div>;
+  return <div className="min-h-10 text-24 text-[var(--color-ink-2)] text-balance">{out.length ? out.map((t) => `${T[t].name} are out of this ${what}`).join(" · ") : "Know it? Buzz!"}</div>;
 }
 /* sudden death and the Battle's tie-breaker (7 Nov, no buzzer): where each captain's answer is */
 function SdRace({ pub }: { pub: Pub }) {
@@ -432,7 +435,9 @@ function TvMini({ pub, join, sound = false }: { pub: Pub; join?: Join; sound?: b
   }
   /* Guess the Airport: the board, then its name. The reveal as with 3 to 8 teams, its name on the flaps: the board's
      first rows, the name, its code and city, the note, each team's answer and the call, who takes it (23 Nov, the owner) */
-  if (sc === "airportQ" && pub.airport) return <AirportTv air={pub.airport} clock={<Clock deadline={pub.deadline} left={pub.left} timeUp={pub.timeUp} size={130} />} sent={<Sent pub={pub} column />} />;
+  /* (a buzzer, as What Do You See?: 29 Nov, the owner) */
+  if (sc === "airportQ" && pub.airport) return <AirportTv air={pub.airport} clock={pub.airport.typeBy && pub.buzz != null ? <Clock deadline={pub.airport.typeBy} size={130} /> : <Clock deadline={pub.deadline} left={pub.left} timeUp={pub.timeUp} size={130} />}
+    sent={<Buzzed pub={pub} what="board" />} />;
   if (sc === "airportReveal" && pub.airport) return <AirportRevealTv air={pub.airport} answer={pub.reveal?.answer || ""} notes={pub.reveal?.notes} rows={<TeamRows pub={pub} empty="No answer" callsAt={answerLast(2).calls + 0.6} />}
     head={takeText([0, 1].filter((t) => pub.reveal?.ok?.[t]), ([0, 1] as const).map((t) => ({ name: T[t].name, color: tc(t) })))} />;
   /* Guess the Cocktail or Dish: one copy for every setup (components/DishGame.tsx); under the clock, the buzzer: who

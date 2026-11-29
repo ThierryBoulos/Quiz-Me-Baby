@@ -9,7 +9,8 @@ import { rrPub, rrQ, rrSpins, type RrLap, type RrPub } from "../roulette";
 import { skPub, type SkGame, type SkPub } from "../stakes";
 import { SEE_TYPE, seeNotes, sePic, type SePub } from "../see";
 import { QMB } from "../engine";
-import { skQm, mrOn } from "./logic";
+import { skQm, mrOn, buzzOn } from "./logic";
+import { getSettings } from "../settings";
 import { foolSum, type FoolPub, type FoolSum } from "../fool";
 import { extraGame } from "./logic";
 import type { ComebackPub } from "../comeback";
@@ -27,7 +28,8 @@ export type PubMany = {
     only?: number[];                              // sudden death: the teams tied at the top, the only ones who answer
     themes?: string[] };                          // a question round: its themes, in the order they come
   skIntro?: { unit: number; pick: number; q: number };
-  introSecs?: number;   // a game's intro: its seconds to answer, for its rules (Russian Roulette, Guess the Flag)
+  introSecs?: number;
+  introType?: number;   // ...and the buzzer's seconds to type it (the Cocktail or Dish, the Airport, up to 4 teams)   // a game's intro: its seconds to answer, for its rules (Russian Roulette, Guess the Flag)
   dishKinds?: string;   // the Cocktail or Dish's intro: "Cocktails + dishes", "Cocktails" or "Dishes"
   preload?: Preload;  // the pictures coming up, fetched ahead (as with 2 teams)
   timeUp?: boolean;  // the clock ran out: the second's grace before the reveal (the clocks say "time up", as with 2 teams)   // Secret Stakes' intro: the bet and the seconds
@@ -39,6 +41,9 @@ export type PubMany = {
   map?: { id: string; reveal: boolean; title?: string; rev?: string; hint?: string };
   dish?: { kind: string; ings: string[]; n: number };
   out?: boolean[];
+  /* the buzzer, up to 4 teams (What Do You See?, the Cocktail or Dish, the Airport: 29 Nov, the owner): who buzzed, who on
+     it hit BUZZ, when its seconds to type run out; out: the teams out of this one */
+  bz?: { buzz: number | null; by: string | null; typeBy: number | null };
   roulette?: RrPub;                               // Russian Roulette: the barrel, each team's chamber and question (what's behind them at the reveal)
   see?: SePub;                                    // What Do You See?: the picture and how it clears; at the reveal what it was, the fastest right guess
   fool?: FoolPub;                                 // Fool Me Twice: the fact, who has written and picked, the answers, the reveal
@@ -106,6 +111,8 @@ export function buildMany(s: StateM, t?: { stakesPick: number; stakes: number; r
   /* (Fool Me Twice: its two clocks, for rules 1 and 3, as with 2 teams: 25 Nov) */
   if (m && s.screen === "intro" && m.key === "fool" && t?.fool != null) pub.foolSecs = [t.fool, t.foolPick ?? 20];
   if (m && s.screen === "intro" && (m.key === "roulette" || m.key === "flag" || m.key === "closest" || m.key === "pin" || m.key === "airport" || m.key === "map" || m.key === "say" || m.key === "dish" || m.key === "majority")) { const v = t?.[m.key]; if (v != null) pub.introSecs = v; }
+  /* (the buzzer's seconds to type, for the rules: the Cocktail or Dish and the Airport, up to 4 teams) */
+  if (m && s.screen === "intro" && (m.key === "dish" || m.key === "airport")) pub.introType = getSettings().tDishType;
   /* the Cocktail or Dish's band names tonight's kinds, as with 2 teams ("5 recipes · Cocktails + dishes": 24 Nov) */
   if (m && s.screen === "intro" && m.key === "dish") { const k = new Set(m.qs.map((q) => dishKind(q as never))); pub.dishKinds = k.size > 1 ? "Cocktails + dishes" : k.has("Cocktail") ? "Cocktails" : "Dishes"; }
   if (m?.key === "stakes") {
@@ -142,19 +149,23 @@ export function buildMany(s: StateM, t?: { stakesPick: number; stakes: number; r
     else if (m.key === "airport") pub.airport = { title: q.boardTitle, board: q.board, code: rev ? q.code : undefined, city: rev ? q.city : undefined };
     else if (m.key === "map") pub.map = { id: q.id, reveal: rev, title: rev ? q.question : undefined, ...(rev && revOf(q) ? { rev: revOf(q) } : {}), ...(s.mapHint ? { hint: "on" } : {}) };
     else if (m.key === "dish") { pub.dish = { kind: dishKind(q), ings: (q.ings || []).slice(0, rev ? undefined : Math.max(1, s.shown)), n: (q.ings || []).length };
-      if (rev) pub.out = s.teams.map((_, t) => s.typed[t] != null && !dishRight(s, t)); }
+      if (rev) pub.out = s.teams.map((_, t) => (buzzOn(s) ? !!s.out?.[t] && !s.ok[t] : s.typed[t] != null && !dishRight(s, t))); }
     else if (m.key === "roulette") pub.roulette = rrPub(q as RrLap, m.i, m.qs.length, (q as RrLap).ch.length, m.pts, s.spinAt ?? null, rev ? s.ok : null);
     else if (m.key === "stakes") { /* (each team's own question: pub.stakes.q) */ }
     /* What Do You See?: the picture (never its answer); who buzzed and until when it has to say it and type it, and
        the teams out of this picture (everyone heard it); at the reveal, what it was and the fastest right answer */
     else if (m.key === "see") {
       pub.see = { ...sePic(q), total: s.total || 20, n: m.i + 1, of: m.qs.length, out: s.teams.map((_, t) => !!s.out?.[t]) };
-      if (!rev) { pub.see.buzz = s.buzz ?? null; pub.see.by = s.buzz != null ? s.buzzBy ?? null : null; pub.see.typeBy = s.buzz != null && s.buzzAt ? s.buzzAt + SEE_TYPE * 1000 : null; pub.out = pub.see.out; }
+      if (!rev && buzzOn(s)) { pub.see.buzz = s.buzz ?? null; pub.see.by = s.buzz != null ? s.buzzBy ?? null : null; pub.see.typeBy = s.buzz != null && s.buzzAt ? s.buzzAt + SEE_TYPE * 1000 : null; pub.out = pub.see.out; }
       if (rev) { const pl = legPlaces(s), w = pl.indexOf(1), ms = s.ms || [];
         pub.see.rev = { answer: q.answer, notes: seeNotes(q), credit: q.credit, licence: q.licence, who: w >= 0 ? w : null, ms: w >= 0 ? ms[w] ?? null : null, at: s.teams.map((_, t) => ms[t] ?? null) };
         pub.out = s.teams.map((_, t) => !!s.out?.[t] && !s.ok[t]); }
     }
     else pub.question = q.question;
+    /* the buzzer (up to 4 teams), every buzzer game the same */
+    if (buzzOn(s) && !rev) { const T = m.key === "see" ? SEE_TYPE : getSettings().tDishType;
+      pub.bz = { buzz: s.buzz ?? null, by: s.buzz != null ? s.buzzBy ?? null : null, typeBy: s.buzz != null && s.buzzAt && s.typed[s.buzz] == null ? s.buzzAt + T * 1000 : null };
+      pub.out = s.teams.map((_, t) => !!s.out?.[t]); }
     if (m.key === "quiz" && q.theme) pub.theme = q.theme;
     /* its level: the poster's rating (tonight's bill, 28 Nov) */
     if (m.key === "quiz" && levelOf(q.difficulty)) pub.level = q.difficulty;
@@ -209,8 +220,8 @@ export function buildMany(s: StateM, t?: { stakesPick: number; stakes: number; r
         ...(m.key === "roulette" ? { answers: s.teams.map((_, t) => String(rrQ(q as RrLap, t)?.answer ?? "")) } : {}),
         ...(m.key === "stakes" ? { answers: s.teams.map((_, t) => String(skQm(s, t)?.answer ?? "")) } : {}),
         ...(typedKey(m.key) && m.key !== "roulette" && m.key !== "stakes" ? { accept: acceptFor(q).slice(0, 8) } : {}),
-        step: s.step, qid: pub.qid, ...(m.key === "dish" ? { out: s.teams.map((_, t) => s.typed[t] != null && !dishRight(s, t)) } : {}),
-        ...(m.key === "see" ? { out: s.teams.map((_, t) => !!s.out?.[t]) } : {}) } : { step: s.step };
+        step: s.step, qid: pub.qid, ...(m.key === "dish" && !buzzOn(s) ? { out: s.teams.map((_, t) => s.typed[t] != null && !dishRight(s, t)) } : {}),
+        ...(buzzOn(s) ? { out: s.teams.map((_, t) => !!s.out?.[t]) } : {}) } : { step: s.step };
   void allIn;
   return { pub, secret };
 }

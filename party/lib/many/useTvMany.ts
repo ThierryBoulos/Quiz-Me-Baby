@@ -23,7 +23,7 @@ import { DISH_LAST, poss, T_AWAY, T_GRACE_MS, T_LOBBY_AWAY } from "../game";
 import { SEE_TYPE } from "../see";
 import type { Action, G } from "../tv/rules";
 import { playSound } from "../sound";
-import { MANY_LEGS, MANY_MAX, qidOf, quizGames, quizSizes, MANY_ROUNDS, MANY_THEMES, MANY_MINIS, MANY_PLAYERS, allIn, answered, titleOf, buzzSee, captainAnswer, seeMiss, contestCall, decideContest, setScores, toggleMrOut, showMapHint, defaultName, dishShown, flip, foolAllIn, foolOpen, foolReveal, legWinners, lockStakes, miniOf, newNight, nightOrder, next, pause, qOf, reveal, skipComeback, skQm, stakesBet, startMini, swapQ, vote, type LatLon, type ManyKey, type StateM, type Timers } from "./logic";
+import { MANY_LEGS, MANY_MAX, qidOf, quizGames, quizSizes, MANY_ROUNDS, MANY_THEMES, MANY_MINIS, MANY_PLAYERS, allIn, answered, titleOf, buzzSee, buzzOn, captainAnswer, seeMiss, contestCall, decideContest, setScores, toggleMrOut, showMapHint, defaultName, dishShown, flip, foolAllIn, foolOpen, foolReveal, legWinners, lockStakes, miniOf, newNight, nightOrder, next, pause, qOf, reveal, skipComeback, skQm, stakesBet, startMini, swapQ, vote, type LatLon, type ManyKey, type StateM, type Timers } from "./logic";
 import { buildMany, type PubMany } from "./view";
 import { MAJ, mrBackOn } from "../minis/majority";
 import { SK_THEMES_CHANGED } from "../stakes";
@@ -510,11 +510,12 @@ export function useTvMany(code: string, isTv: boolean, room: Room | null, member
       if (typeof a.payload.k === "string" && /^\d+\.\d+\|q$/.test(a.payload.k) && a.payload.k !== `${qidOf(s)}|q`) { reply("Too late: that answer was for the last question."); publishSoon(); return; }
       /* (Fool Me Twice: a lie landing once the answers are up, or a pick for the fact before: not taken) */
       if (m?.key === "fool" && typeof a.payload.k === "string" && a.payload.k !== `${qidOf(s)}|${s.screen}`) { reply(s.screen === "pick" ? FOOL.lateUp : FOOL.lateLast); publishSoon(); return; }
+      const bz = buzzOn(s);
       const r = m?.key === "majority" ? vote(s, from.name, a.payload.pick)
         : from.role === "captain" ? captainAnswer(s, from.team as number, a.payload as G, Number(a.id) || undefined) : "Your captain answers this one.";
       reply(r === true ? "+" : r);
       /* (What Do You See?: checked the moment it lands: the reveal, or that team out and the clock going on) */
-      if (r === true && m?.key === "see") { if (s.screen === "q") playSound("wrong"); publish(); return; }
+      if (r === true && bz) { if (s.screen === "q") playSound("wrong"); publish(); return; }
       /* everyone answers, the Cocktail or Dish too: the faster right, the more points (the owner, 31 Oct) */
       /* (Fool Me Twice: every lie in, the answers go up; every pick in, the reveal) */
       /* (paused: the answer is kept, and the reveal waits for Resume) */
@@ -638,7 +639,7 @@ export function useTvMany(code: string, isTv: boolean, room: Room | null, member
     if (Date.now() < s.deadline + T_GRACE_MS) { if (graced.current !== s.deadline) { graced.current = s.deadline; publish(); } return "wait"; }
     const m = miniOf(s), k = `${qidOf(s)}|q`;
     /* (no message: it just goes in, every game, every setup: 23 Nov, the owner) */
-    if (m && m.key !== "majority" && m.key !== "see") Object.entries(drafts.current).forEach(([t, d]) => {
+    if (m && m.key !== "majority" && !buzzOn(s)) Object.entries(drafts.current).forEach(([t, d]) => {
       if (d.k !== k || (!d.text && !d.pin)) return;
       captainAnswer(s, Number(t), m.key === "closest" ? { n: d.text } : m.key === "pin" ? { pin: d.pin } : { text: d.text });
     });
@@ -652,7 +653,7 @@ export function useTvMany(code: string, isTv: boolean, room: Room | null, member
       if (offline.current) return;                   // (no internet: nothing runs out; see publish)
       /* What Do You See?: a buzz gets 10 seconds to say it and type it; none by then, and the team is out */
       /* (what that captain typed but didn't send counts, as with 2 teams: 23 Nov, the owner) */
-      if (s.screen === "q" && s.buzz != null && s.buzzAt && !s.away && Date.now() - s.buzzAt >= SEE_TYPE * 1000 + T_GRACE_MS) {
+      if (s.screen === "q" && s.buzz != null && s.buzzAt && !s.away && Date.now() - s.buzzAt >= (miniOf(s)?.key === "see" ? SEE_TYPE : getSettings().tDishType) * 1000 + T_GRACE_MS) {
         const b = s.buzz, d = drafts.current[b]; drafts.current = {};
         if (d && d.k === `${qidOf(s)}|q` && d.text && captainAnswer(s, b, { text: d.text }) === true) { if (s.screen === "q") playSound("wrong"); publish(); return; }
         seeMiss(s, b, Date.now(), true); playSound("wrong"); publish(); return; }

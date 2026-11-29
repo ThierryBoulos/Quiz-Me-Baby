@@ -69,14 +69,14 @@ reveal see 9 | reveal | 45-36-29-39-33-38-33-45
 reveal see 10 | reveal | 45-36-29-39-33-38-33-45
 reveal see 11 | reveal | 45-36-29-39-33-38-33-45
 reveal see 12 | reveal | 45-36-29-39-33-38-33-45
-next game | intro | 53-39-39-42-39-43-36-50
-start stakes | pick | 53-39-39-42-39-43-36-50
-bets in | q | 53-39-39-42-39-43-36-50
-reveal stakes 1 | reveal | 53-39-39-42-39-43-36-50
-bets in | q | 49-43-33-42-43-47-36-44
-reveal stakes 2 | reveal | 49-43-33-42-43-47-36-44
-bets in | q | 45-41-35-38-49-51-30-44
-reveal stakes 3 | reveal | 45-41-35-38-49-51-30-44
-next game | final | 49-35-41-36-55-49-26-38
+next game | intro | 48-39-32-42-36-41-36-48
+start stakes | pick | 48-39-32-42-36-41-36-48
+bets in | q | 48-39-32-42-36-41-36-48
+reveal stakes 1 | reveal | 48-39-32-42-36-41-36-48
+bets in | q | 48-43-32-42-32-47-30-54
+reveal stakes 2 | reveal | 48-43-32-42-32-47-30-54
+bets in | q | 52-41-26-38-26-53-26-48
+reveal stakes 3 | reveal | 52-41-26-38-26-53-26-48
+next game | final | 50-39-20-42-22-51-28-44
 games: Rounds 1 and 2, Majority Rules, Guess the Flag, Rounds 3 and 4, Closest To Wins, Drop the Pin, Rounds 5 and 6, What Do You See?, Secret Stakes
-final 1:Team E 2:Team A 2:Team F 4:Team C 5:Team H 6:Team D 7:Team B 8:Team G
+final 1:Team F 2:Team A 3:Team H 4:Team D 5:Team B 6:Team G 7:Team E 8:Team C

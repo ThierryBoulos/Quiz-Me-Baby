@@ -1,0 +1,6 @@
+board 1: - #1 late | pts 0,3,0
+board 2: x x - | pts 0,0,0
+board 3: - #1 - | pts 0,3,0
+board 4: x #1 late | pts 0,3,0
+board 5: late x - | pts 0,0,0
+summary award 6,10,6 | places 3,1,3

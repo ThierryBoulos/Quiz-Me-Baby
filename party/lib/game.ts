@@ -30,6 +30,7 @@ export type Pub = {
   teams: Two<Team>;
   sent?: Two<boolean>;            // which captains have sent an answer for this question
   buzz?: 0 | 1 | null;            // who buzzed (dish, sudden death)
+  by?: string | null;             // ...and who on that team hit BUZZ (the Cocktail or Dish, the Airport: any player can, 29 Nov)
   out?: Two<boolean>;             // who is out of this one (dish, sudden death)
   result?: { answer: string; notes?: string; correct: boolean; stolen: boolean; by: 0 | 1 | null; pts: number; typed?: Two<string[] | null>; owner?: 0 | 1 };
   roundPts?: Two<number>;
@@ -61,7 +62,7 @@ export type Pub = {
   pin?: { photo: string; credit: string; licence: string;
     reveal?: { at: LatLon; name: string; place: string; pins: Two<LatLon | null>; km: Two<number | null> } };
   /* Guess the Airport: its departures board (time, status, destination, flight, gate); at the reveal, its code and city */
-  airport?: { title: string; board: string[][]; code?: string; city?: string };
+  airport?: { title: string; board: string[][]; code?: string; city?: string; typeBy?: number | null };   // (typeBy: the buzzer's seconds to type, 29 Nov)
   roulette?: RrPub;                     // Russian Roulette: the barrel, each team's chamber and question (what's behind them at the reveal)
   fool?: FoolPub;                       // Fool Me Twice: the fact, who has written and picked, the answers, the reveal
   see?: SePub;                          // What Do You See?: the picture and how it clears; at the reveal, what it was and who got it

@@ -7,7 +7,7 @@ import { useNetProbe } from "./tv/netProbe";
 import { QMB, HOST_ONLY_THEMES, acceptFor, sayOnList, forNoHost, hostOnly, mapRight, loadBank, withCustom, type Bank, type Q } from "./engine";
 import { SPIN_MS, rrQ, type RrLap } from "./roulette";
 import { SK_BET_BAD, SK_BET_IN, SK_THEMES_CHANGED, skQ, type SkGame } from "./stakes";
-import { SEE_TYPE, seeAnswerErr, seeBuzzErr, seeBuzzMs, seeWinner } from "./see";
+import { outOf, SEE_TYPE, seeAnswerErr, seeBuzzErr, seeBuzzMs, seeWinner } from "./see";
 import { CB_IN, CB_NOT_YOURS } from "./comeback";
 import { nextScreenAt, tapOnThisScreen, type ScreenAt } from "./tapOn";
 import { cleanList, mergeCustom } from "./custom";
@@ -482,6 +482,7 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
       const flag = s.screen === "flagQ", q = flag ? g.flagGame.qs[g.flagGame.i] : g.airportGame.qs[g.airportGame.i];
       s.ok = [0, 1].map((t) => !!matchQ(s.typed[t], q)) as Two<boolean>;
       s.app = [...s.ok] as Two<boolean>;
+      if (!flag) { s.seeBuzz = null; s.seeBy = null; s.buzzAt = 0; }
       s.screen = flag ? "flagReveal" : "airportReveal";
     } else if (s.screen === "sayQ") {
       /* dodged = wrote a real answer to the prompt (one on its list, typos allowed), and it isn't the
@@ -540,7 +541,8 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
     const s = st.current, g = s.g, nm = (t: 0 | 1) => iso(g.teams[t].name);
     s.seeOut[team] = true; s.seeBuzz = null; s.seeBy = null; s.buzzAt = 0;
     if (s.seeOut[other(team)]) { reveal(); return; }
-    s.toast = { id: ++s.toastN, text: `${late ? `Time's up. ${nm(team)} are` : `${nm(team)} guessed wrong:`} out of this picture. ${nm(other(team))} can still buzz.` };
+    const o = outOf(s.screen === "airportQ" ? "airport" : "see");
+    s.toast = { id: ++s.toastN, text: `${late ? `Time's up. ${nm(team)} are` : `${nm(team)} guessed wrong:`} ${o}. ${nm(other(team))} can still buzz.` };
     applyFx([{ sound: "wrong" }, { timer: "resume" }]);
   }, [applyFx, reveal]);
 
@@ -837,7 +839,13 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
       else if (s.screen === "mapReveal") play({ type: "map/verdict", w: okW() });
       else if (s.screen === "sayReveal") play({ type: "say/verdict", w: sayW(), said: sayWords(s, current()), ok: [!!s.ok[0], !!s.ok[1]] });
       else if (s.screen === "pinReveal") play({ type: "pin/settle", pins: [s.pins[0], s.pins[1]] });
-      else if (s.screen === "airportReveal") play({ type: "airport/verdict", w: okW() });
+      else if (s.screen === "airportReveal") {
+        /* (the buzzer, 29 Nov: the RIGHT that ended the board was turned down and the other team never had its go: a
+           new board for both, as What Do You See? does) */
+        const ender = ([0, 1] as const).find((t) => s.app[t] && !s.typed[other(t)] && !s.seeOut[other(t)]);
+        if (okW() === "none" && ender != null && !s.ok[ender] && g.airportGame.spare.length) { play({ type: "airport/swap" }); s.toast = { id: ++s.toastN, text: "The call changed: a new board for both teams." }; }
+        else play({ type: "airport/verdict", w: okW() });
+      }
       else if (s.screen === "rouletteReveal") play({ type: "roulette/verdict", ok: [!!s.ok[0], !!s.ok[1]] });
       else if (s.screen === "stakesReveal") play({ type: "stakes/verdict", ok: [!!s.ok[0], !!s.ok[1]] });
       else if (s.screen === "foolReveal" && s.fool) play({ type: "fool/settle", opts: s.fool.opts, picks: [...s.foolPicks] });
@@ -883,7 +891,7 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
        till then refused, 23 Oct) */
     /* (Fool Me Twice: kept too, the next step waiting for Resume, as with 3 to 8: 25 Nov, the owner) */
     /* (the Comeback: kept too, the reveal waiting for Resume, as with 3 to 8: 25 Nov, the owner) */
-    if (s.paused && sc === "seeQ") return "The game is paused.";
+    if (s.paused && (sc === "seeQ" || sc === "airportQ")) return "The game is paused.";
     const rd = g.rounds[g.r];
     if (kind === "lifeline") {
       if (p.key === "dbl" && sc === "roundIntro") { play({ type: "round/armDbl", i: team }); return true; }
@@ -905,13 +913,14 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
         if (L.out[team]) return `${nm(team)} are out of this one.`;
         /* (a second tap on Buzz: theirs is already in) */
         if (L.buzz != null) return L.buzz === team ? true : `${nm(L.buzz)} buzzed first.`;
-        play({ type: "dish/buzz", w: team }); s.buzzAt = Date.now(); return true;
+        play({ type: "dish/buzz", w: team }); s.buzzAt = Date.now(); s.seeBy = typeof p.by === "string" && p.by ? p.by : g.teams[team].captain || null; return true;
       }
       /* What Do You See? (12 Nov, the owner: a buzzer): the first team to buzz stops the picture where it is, and has 10
          seconds to say it out loud, and its captain to type it. Any player on the team can buzz (p.by: who did) */
-      if (sc === "seeQ") {
+      /* (Guess the Airport the same: 29 Nov, the owner) */
+      if (sc === "seeQ" || sc === "airportQ") {
         const err = seeBuzzErr(s.seeOut, s.seeBuzz, team);
-        if (err === "out") return `${nm(team)} are out of this picture.`;
+        if (err === "out") return `${nm(team)} are ${outOf(sc === "seeQ" ? "see" : "airport")}.`;
         if (err != null) return err === "again" ? true : `${nm(err as 0 | 1)} buzzed first.`;
         if (!s.deadline) return false;
         s.seeAt[team] = seeBuzzMs(s.total, s.deadline, Date.now());
@@ -1018,17 +1027,17 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
     /* What Do You See? (12 Nov, the owner: a buzzer): only the team that buzzed answers, once, and the app checks it the
        moment it lands. Right: it's theirs, and the picture ends (the reveal). Wrong: that team is out of this picture,
        the clock goes on and the other team can buzz */
-    if (sc === "seeQ") {
+    if (sc === "seeQ" || sc === "airportQ") {
       if (!texts.length) return false;
       const err = seeAnswerErr(s.seeOut, s.seeBuzz, team);
-      if (err === "out") return `${nm(team)} are out of this picture.`;
+      if (err === "out") return `${nm(team)} are ${outOf(sc === "seeQ" ? "see" : "airport")}.`;
       if (err != null) return err === "first" ? "Buzz first, then say it and type it." : `${nm(err as 0 | 1)} buzzed first.`;
       if (s.typed[team]) return `${poss(nm(team))} answer is already in.`;
       s.typed[team] = texts.slice(0, 1); s.buzzAt = 0;
-      if (matchQ(s.typed[team], g.seeGame.qs[g.seeGame.i])) reveal(); else seeMiss(team, false);
+      if (matchQ(s.typed[team], sc === "seeQ" ? g.seeGame.qs[g.seeGame.i] : g.airportGame.qs[g.airportGame.i])) reveal(); else seeMiss(team, false);
       return true;
     }
-    if (sc === "flagQ" || sc === "mapQ" || sc === "sayQ" || sc === "airportQ" || sc === "rouletteQ" || sc === "stakesQ") {
+    if (sc === "flagQ" || sc === "mapQ" || sc === "sayQ" || sc === "rouletteQ" || sc === "stakesQ") {
       if (!texts.length) return false;
       if (s.typed[team]) return `${poss(nm(team))} answer is already in.`;
       s.typed[team] = texts.slice(0, 1);
@@ -1432,7 +1441,8 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
       return;
     }
     /* What Do You See? (12 Nov, the owner): any player on a team can buzz for it; the captain types the answer */
-    if (a.kind === "buzz" && s.screen === "seeQ" && from.role !== "host" && (from.team === 0 || from.team === 1)) {
+    /* (the Cocktail or Dish and the Airport too: 29 Nov, the owner) */
+    if (a.kind === "buzz" && (s.screen === "seeQ" || s.screen === "dishQ" || s.screen === "airportQ") && from.role !== "host" && (from.team === 0 || from.team === 1)) {
       if (s.g?.nightIntro) { refuse(INTRO_WAIT); return; }
       const ok = captainInput("buzz", from.team, { by: from.name });
       if (ok === true) { took.current = true; void publish(); }
@@ -1787,13 +1797,13 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
         }
       }
       /* What Do You See?: a buzz gets 10 seconds to say it and type it; what's typed but not sent goes in, else the team is out */
-      if (s.screen === "seeQ" && s.buzzAt && s.seeBuzz != null) {
+      if ((s.screen === "seeQ" || s.screen === "airportQ") && s.buzzAt && s.seeBuzz != null) {
         const b = s.seeBuzz;
         if (s.typed[b]) s.buzzAt = 0;
-        else if (now - s.buzzAt >= SEE_TYPE * 1000 + T_GRACE_MS) { if (!takeDraft(b)) seeMiss(b, true); s.step++; changed = true; }
+        else if (now - s.buzzAt >= (s.screen === "seeQ" ? SEE_TYPE : T().tDishType) * 1000 + T_GRACE_MS) { if (!takeDraft(b)) seeMiss(b, true); s.step++; changed = true; }
       }
       /* both answers came in while paused: the reveal, now that the game runs again */
-      if (!s.paused && ["flagQ", "mapQ", "sayQ", "airportQ", "rouletteQ", "stakesQ"].includes(s.screen) && s.typed[0] && s.typed[1]) { reveal(); changed = true; }
+      if (!s.paused && ["flagQ", "mapQ", "sayQ", "rouletteQ", "stakesQ"].includes(s.screen) && s.typed[0] && s.typed[1]) { reveal(); changed = true; }
       /* (the Comeback: its one team's answer, sent while paused) */
       if (!s.paused && s.screen === "comebackQ" && s.g.comeback && s.typed[s.g.comeback.teams[0] as 0 | 1]) { reveal(); changed = true; }
       if (!s.paused && s.screen === "pinQ" && s.pins[0] && s.pins[1]) { reveal(); changed = true; }
@@ -1804,7 +1814,7 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
         const sc = s.screen, took = (t: 0 | 1) => { if (takeDraft(t)) { s.step++; changed = true; } };
         if (sc === "ask" || sc === "steal") { const t = turnTeam(); if (!s.typed[t] && !s.pending) took(t); }
         /* (What Do You See?: nothing to take: only a team that has buzzed types, and its clock is the 10 seconds above) */
-        else if (["miniQ", "flagQ", "mapQ", "sayQ", "pinQ", "airportQ", "rouletteQ", "stakesQ"].includes(sc)) for (const t of [0, 1] as const) { if (sc === "miniQ" ? s.guesses[t] == null : sc === "pinQ" ? !s.pins[t] : !s.typed[t]) took(t); }
+        else if (["miniQ", "flagQ", "mapQ", "sayQ", "pinQ", "rouletteQ", "stakesQ"].includes(sc)) for (const t of [0, 1] as const) { if (sc === "miniQ" ? s.guesses[t] == null : sc === "pinQ" ? !s.pins[t] : !s.typed[t]) took(t); }
         /* (Fool Me Twice: a lie typed but not sent goes in, unless it's the truth: then one of ours takes its place) */
         else if (sc === "foolWrite") for (const t of [0, 1] as const) { if (s.foolLies[t] == null) took(t); }
         else if (sc === "comebackQ" && g.comeback) { const t = g.comeback.teams[0] as 0 | 1; if (!s.typed[t]) took(t); }

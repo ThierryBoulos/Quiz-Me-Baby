@@ -1,0 +1,6 @@
+recipe 1: - #1 x - | pts 0,4,0,0
+recipe 2: #1 - - - | pts 4,0,0,0
+recipe 3: #1 x late late | pts 4,0,0,0
+recipe 4: x - - x | pts 0,0,0,0
+recipe 5: - - #1 - | pts 0,0,4,0
+summary award 10,8,8,5 | places 1,2,2,4

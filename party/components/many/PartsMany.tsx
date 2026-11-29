@@ -22,7 +22,7 @@ import { unitCount, unitTitle } from "@/lib/minis/units";
 import { CLOSEST } from "@/lib/minis/closest";
 import { PIN } from "@/lib/minis/pin";
 import { FLAG } from "@/lib/minis/flag";
-import { SEE_RULE1, SEE_RULE2 } from "@/lib/see";
+import { BUZZ_RULE, buzzGame, buzzPts, SEE_RULE1, SEE_RULE2, SEE_TYPED } from "@/lib/see";
 import { LETTERS, PLACE_PTS } from "@/lib/many/logic";
 import type { PubMany } from "@/lib/many/view";
 import type { Member } from "@/lib/room";
@@ -221,22 +221,24 @@ function rules(pub: PubMany): (string | { text: string; warn?: boolean })[] {
     : `1st gets ${k} points, 2nd ${k - 1}, and so on down to 1. Wrong, nothing.`;
   const pay = `The game's places add to the night: ${PLACE_PTS.slice(0, k).map((p, i) => `${place(i + 1)} ${p}`).join(", ")}. Score nothing, add ${PLACE_PTS[k - 1]}.`;
   const fast = `Fastest right answer first: ${per}`;
+  /* (the buzzer games up to 4 teams, typed from 5: 29 Nov, the owner) */
+  const bz = buzzGame(g.key, k), buzzRule = { text: BUZZ_RULE(pub.introType ?? 10), warn: true };
   switch (g.key) {
     case "majority": return [...MAJ.rules(n, pub.introSecs), MAJ.ruleMany, pay];
     /* the round's themes are in the gold band above ("4 questions – Science & Music"), not said again here (the owner, 31 Oct) */
     case "quiz": return ["Captains type the answer on their phone.", fast, pay];
     case "flag": return [FLAG.rule1(pub.introSecs), fast, pay];
-    case "airport": return [AIRPORT.rule1(pub.introSecs), fast, pay];
+    case "airport": return bz ? [AIRPORT.rule1Buzz(pub.introSecs), buzzRule, buzzPts("airport", k), pay] : [AIRPORT.rule1(pub.introSecs), fast, pay];
     case "map": return [MAP.rule1(pub.introSecs), fast, pay];
     /* (no "Wrong, nothing." where nothing is wrong, only further off: 23 Nov, the owner) */
     case "closest": return [CLOSEST.rule1(pub.introSecs), `Closest guess first: ${per.replace(" Wrong, nothing.", "")}`, pay];
     case "pin": return [PIN.rule1(pub.introSecs), `Closest pin first: ${per.replace(" Wrong, nothing.", "")}`, pay];
     case "say": return [SAY.rule1(pub.introSecs), SAY.ruleMany(k), pay];
-    case "dish": return [DISH.rule1(pub.introSecs), fast, pay];
+    case "dish": return bz ? [DISH.rule1Buzz(pub.introSecs), buzzRule, buzzPts("dish", k), pay] : [DISH.rule1(pub.introSecs), fast, pay];
     /* What Do You See? (12 Nov, the owner): scored as the Cocktail or Dish is here */
     /* (12 Nov, the owner: a buzzer, said out loud and typed; one team gets a picture, and scores what a 1st place does) */
-    case "see": return [SEE_RULE1, { text: SEE_RULE2, warn: true },   // (the same words and the same red in every setup: 23 Nov, the owner)
-      `Right, and you score ${k} points. Wrong, and you're out of this picture: the clock goes on and another team can buzz.`, pay];
+    case "see": return bz ? [SEE_RULE1, { text: SEE_RULE2, warn: true },   // (the same words and the same red in every setup: 23 Nov, the owner)
+      buzzPts("see", k), pay] : [SEE_RULE1, SEE_TYPED, fast, pay];
     /* Russian Roulette (9 Nov, the owner): one barrel, every team spins at once */
     /* (shorter; the bullet is no secret now: everyone sees who drew it once the barrel stops, 11 Nov, the owner) */
     case "roulette": return [rrRule1(pub.introSecs ?? 45), { text: rrRule2(false, n), warn: true }, RR_RULE3,
