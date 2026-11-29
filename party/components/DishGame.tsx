@@ -14,7 +14,7 @@ export const splitIng = (t: string) => { const i = t.indexOf(" — "); return i 
 export function DishTv({ dish, clock, under }: { dish: DishPub; clock?: ReactNode; under?: ReactNode }) {
   return (
     <div className="flex gap-12 items-center w-full justify-center">
-      <ol className="text-left grid gap-2 flex-1 min-w-0 max-w-[620px]" style={{ fontSize: dish.n > 8 ? 22 : 28 }}>
+      <ol data-peek className="text-left grid gap-2 flex-1 min-w-0 max-w-[620px]" style={{ fontSize: dish.n > 8 ? 22 : 28 }}>
         {dish.ings.map((t, i) => { const [qty, name] = splitIng(t); return (
           <li key={i} className="enter flex gap-4 items-baseline"><span className="font-bold">{name}</span>{qty && <span className="text-[var(--color-ink-2)]" style={{ fontSize: "0.8em" }}>{qty}</span>}</li>); })}
       </ol>

@@ -37,6 +37,8 @@ import { useLiveCount } from "@/lib/liveCount";
 import { MomentLayer } from "./Moments";
 import { PeekLayer } from "./Peek";
 import { motionOff } from "./Marquee";
+/* the buzzer games' questions, 2 teams: the team that buzzes peeks (not a lock-in) */
+const BUZZ_TV = ["seeQ", "dishQ"];
 
 const tc = (t?: 0 | 1 | null) => (t === 0 ? "var(--color-a)" : t === 1 ? "var(--color-b)" : "var(--color-gold)");
 
@@ -126,8 +128,10 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
       <span className="rider-tpl" aria-hidden>{([0, 1] as const).map((t) => <span key={t} data-rider={t}><Mascot kind={t ? k1 : k0} color={MANY_COLORS[t]} mood="right" size={40} /></span>)}</span>
       {/* (the owner's pick, 29 Nov: the team answering peeks over the poster, the flag, the map, the photo, the picture, the
           board; it ducks down when its answer is in) */}
-      <PeekLayer id={"pk" + key + (pub.qid ?? "")} on={!pub.paused && !pub.intro && ((pub.screen === "ask" || pub.screen === "steal") && !!pub.theme || ["flagQ", "mapQ", "pinQ", "airportQ", "seeQ"].includes(pub.screen))}
-        who={(pub.screen === "ask" || pub.screen === "steal" ? [pub.turn ?? 0] : [0, 1]).map((t) => ({ t, kind: t ? k1 : k0, color: MANY_COLORS[t], in: !!pub.sent?.[t as 0 | 1] || (pub.screen === "ask" || pub.screen === "steal" ? !!pub.pending : false) }))} />
+      <PeekLayer id={"pk" + key + (pub.qid ?? "")} on={!pub.paused && !pub.intro && ((pub.screen === "ask" || pub.screen === "steal") && !!pub.theme || ["flagQ", "mapQ", "pinQ", "airportQ", "seeQ", "dishQ"].includes(pub.screen))}
+        who={(pub.screen === "ask" || pub.screen === "steal" ? [pub.turn ?? 0] : [0, 1]).map((t) => BUZZ_TV.includes(pub.screen)
+          ? { t, kind: t ? k1 : k0, color: MANY_COLORS[t], in: false, buzz: pub.buzz === t }
+          : { t, kind: t ? k1 : k0, color: MANY_COLORS[t], in: !!pub.sent?.[t as 0 | 1] || (pub.screen === "ask" || pub.screen === "steal" ? !!pub.pending : false) })} />
       {/* (idea 7, the owner's picks: nobody scores, a tumbleweed; both get it, the confetti; a steal, the thief: 29 Nov) */}
       <MomentLayer id={"mo" + key + (pub.qid ?? "")} m={pub.screen === "answer" && pub.result ? (pub.result.by == null ? { k: "none" }
           : pub.result.stolen ? { k: "steal", thief: { kind: pub.result.by ? k1 : k0, color: MANY_COLORS[pub.result.by] }, victim: { kind: pub.result.by ? k0 : k1, color: MANY_COLORS[1 - pub.result.by] } } : null)
@@ -414,7 +418,7 @@ function TvMini({ pub, join, sound = false }: { pub: Pub; join?: Join; sound?: b
       /* (who takes it, as with 3 to 8 teams: 23 Nov, the owner) */
       head={takeText([0, 1].filter((t) => pub.reveal?.ok?.[t]), ([0, 1] as const).map((t) => ({ name: T[t].name, color: `var(--color-${t ? "b" : "a"})` })))} />);
   /* Drop the Pin: the photo while they place their pins; then the map, flying in to the spot */
-  if (sc === "pinQ" && pub.pin) return <PinTv pin={pub.pin} clock={<Clock deadline={pub.deadline} left={pub.left} timeUp={pub.timeUp} size={130} />} sent={<SentLine teams={both(pub)} sent={(t) => !!pub.sent?.[t]} column on="pin in" off="placing…" />} />;
+  if (sc === "pinQ" && pub.pin) return <PinTv pin={pub.pin} clock={<Clock deadline={pub.deadline} left={pub.left} timeUp={pub.timeUp} size={130} />} sent={<SentLine teams={both(pub)} sent={(t) => !!pub.sent?.[t]} column on="pin in" off="placing…" mascots />} />;
   if (sc === "pinReveal" && pub.pin?.reveal) {
     const R = pub.pin.reveal, w = pub.reveal?.w, won = w === "tie" ? [0, 1] : w === 0 || w === 1 ? [w] : [];
     const order = [0, 1].sort((a, b) => (R.km[a] == null ? 1 : 0) - (R.km[b] == null ? 1 : 0) || Math.round(R.km[a] ?? 0) - Math.round(R.km[b] ?? 0) || a - b);
