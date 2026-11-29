@@ -52,5 +52,10 @@ bank is `bank/bank.js`; the maps are drawn by `bank/maps.js` (`node scripts/expo
   room: `cd party && npm run bots -- CODE` (`--host`, `--teams 3-8`, `--players n`; docs/RUNBOOK.md). It's the live
   site: a few games at a time (the owner's yes), and only in rooms the owner opened. Just start it: no reading its
   code or testing it first, unless the owner asks (11 Nov).
+- **The big tests run at night (29 Nov, the owner: "during the day we only focus on building").** By day: type checks,
+  the quick checks of the one game touched, the screen check of just the screens changed, and the recordings. Keep a
+  list of every change made in the day (`docs/TONIGHT.md`). The full run (`npm test` and the whole screen check) is at
+  3am Dubai time (a scheduled task), or when the owner says "test tonight" before bed; fix what it finds overnight,
+  commit, don't push. In the morning, a short overview of what was fixed; the owner says "push".
 - Tests: `cd party && npm test` (engine tests, bank/map/type checks, simulated nights: 2 teams with and without a
   host, 3 to 8 teams, the lobby). Screens: `npm run screens` (docs/RUNBOOK.md, "Everyday jobs").
