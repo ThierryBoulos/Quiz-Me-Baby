@@ -13,7 +13,7 @@ export function dumpMany(bank: { bank: Q[]; never?: unknown[] }) {
   const longNames = ["The Quizzical Owls", "Lions", "Brainy Bunch", "Team D", "Smarty Pants", "Les Gros Malins", "Quizteama Aguilera", "Agatha Quiztie"];
   /* (SCREENS_TEAMS=4,8: other team counts than the usual 3, 5 and 8, e.g. for pictures of a room of four) */
   const asked = (process.env.SCREENS_TEAMS || "").split(",").map(Number).filter((n) => Number.isInteger(n) && n >= 3 && n <= 8);
-  for (const [k, seed] of (asked.length ? asked.map((n) => [n, n] as const) : [[3, 1], [5, 2], [8, 3]] as const)) {
+  for (const [k, seed] of (asked.length ? asked.map((n) => [n, n] as const) : [[3, 1], [4, 4], [5, 2], [8, 3]] as const)) {
     let sd = seed * 7919; const rng = () => ((sd = (Math.imul(sd, 1664525) + 1013904223) >>> 0) / 4294967296);
     const dealer = QMB.createDealer({ bank: () => bank.bank, used: () => new Set(), noRepeat: () => true, rng, never: () => bank.never || [],
       ok: { map: (q: Q) => q.type === "map", flag: (q: Q) => q.type === "flag", dish: (q: Q) => q.type === "dish", pin: (q: Q) => q.type === "pin" && Number.isFinite(q.lat) && !!q.photo,

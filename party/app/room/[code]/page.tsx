@@ -376,6 +376,8 @@ export default function PhoneRoom() {
   const canStart = who?.user_id === me;
   const ready = readyToStart(members);
   const tooLong = (draft ?? "").trim().length > TEAM_MAX;
+  /* the name the team gave itself; none yet: the box is empty and shows the first name as its hint (28 Nov) */
+  const ownName = mine.team != null ? String(((room.state?.teamNames as string[] | undefined) || [])[mine.team] || "") : "";
   const lobby = room.status === "lobby";
   const awayIds = (room.state?.away as string[] | undefined) || [];
   /* a side to pick: a ticket in the team's colour, with who's on it so far */
@@ -586,10 +588,12 @@ export default function PhoneRoom() {
               <div className="flex items-center gap-2"><b className="arm-c lg" aria-hidden>C</b><span className="eyebrow" style={{ color: "var(--color-gold)" }}>You&rsquo;re the captain</span></div>
               <div className="flex items-baseline justify-between"><label className="field-label !mb-0" htmlFor="tname">Name your team</label>
                 <span className="text-12 tabular-nums" aria-live="polite" style={{ color: tooLong ? "var(--color-no)" : "var(--color-ink-3)", fontWeight: tooLong ? 700 : 400 }}>
-                  {(draft ?? teamName(room, mine.team)).trim().length}/{TEAM_MAX}</span></div>
+                  {(draft ?? ownName).trim().length}/{TEAM_MAX}</span></div>
               {/* a form, so the keyboard's Done/Go saves it too; Save keeps the keyboard's focus so the tap never misses */}
               <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); saveTeamName(); }}>
-                <input id="tname" className="input" maxLength={40} enterKeyHint="done" aria-invalid={tooLong} autoComplete="off" value={draft ?? teamName(room, mine.team)}
+                {/* (a team still on its first name shows it as a hint, light and in italics, and the first letter typed
+                    replaces it in white: people didn't see they could change it, 28 Nov, the owner) */}
+                <input id="tname" className="input" maxLength={40} enterKeyHint="done" aria-invalid={tooLong} autoComplete="off" value={draft ?? ownName} placeholder={teamName(room, mine.team)}
                   onChange={(e) => { setDraft(e.target.value); setNameState(null); }} onFocus={(e) => e.currentTarget.select()} />
                 <button type="submit" className="btn shrink-0" onPointerDown={(e) => e.preventDefault()}
                   disabled={busy || nameState === "saving" || tooLong || !(draft ?? "").trim() || (draft ?? "").trim() === teamName(room, mine.team)}>{nameState === "saving" ? "Saving…" : "Save"}</button>

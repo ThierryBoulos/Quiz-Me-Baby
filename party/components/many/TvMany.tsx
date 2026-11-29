@@ -9,6 +9,7 @@ import { wholeSentences } from "@/lib/sentences";
 import { useEffect, useState } from "react";
 import { FitBody } from "../TvStage";
 import { Bill } from "../Poster";
+import { topOf } from "@/lib/mascots";
 import { useToastOn } from "../Motion";
 import { MajorityJoin, MajorityRevealTv, MajorityTv, WhoPlaysTv } from "../MajorityGame";
 import { Clock, useSecondsLeft } from "../Clock";
@@ -68,8 +69,12 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
     <div className="relative flex flex-col h-full noselect" onCopy={(e) => e.preventDefault()} onContextMenu={(e) => e.preventDefault()}>
       <HudMany pub={pub} size="tv" code={join?.code} sound={sound} />
       {/* at every game's answer, the teams that take it walk out together, holding hands, and celebrate (28 Nov, the owner) */}
-      <MascotParade walkers={pub.screen === "reveal" && R ? shownTeams(pub).filter((t) => (R.winners || []).includes(t.i)).map((t) => ({ t: t.i, kind: mascotOf(picks, t.i), color: t.color })) : []}
-        on={!pub.intro && !pub.paused && pub.screen === "reveal"} first={5600} key={"walk" + pub.screen + (g?.key ?? "") + (g?.leg ?? "")} />
+      {/* (Majority Rules has no winners of its own: the teams with the most players in the majority walk, 28 Nov) */}
+      {/* (and at the results: a game's 1st place, and at the end the night's: 28 Nov, the owner) */}
+      <MascotParade walkers={(pub.screen === "reveal" && R ? shownTeams(pub).filter((t) => (g?.key === "majority" ? topOf(R.right) : R.winners || []).includes(t.i))
+        : pub.screen === "summary" && pub.summary ? shownTeams(pub).filter((t) => pub.summary!.places?.[t.i] === 1)
+        : pub.screen === "final" && pub.final ? shownTeams(pub).filter((t) => pub.final!.order.some((o) => o.team === t.i && o.place === 1)) : []).map((t) => ({ t: t.i, kind: mascotOf(picks, t.i), color: t.color }))}
+        on={!pub.intro && !pub.paused && ["reveal", "summary", "final"].includes(pub.screen)} first={5600} key={"walk" + pub.screen + (g?.key ?? "") + (g?.leg ?? "")} />
       {/* the night's intro, before the first game: the plan, until the host's Let's go */}
       {pub.intro && <NightIntroTv intro={pub.intro} who={`${host || "The host"} starts the game`} />}
       {/* the host paused it: the question hides until the clock restarts, as with two teams */}
@@ -116,7 +121,6 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
             teams with no lifelines) */}
         {pub.screen === "q" && g && g.key === "quiz" && pub.theme && (() => { const len = (pub.question || "").length; return (
           <Bill theme={pub.theme} level={pub.level} u={10}>
-            <div className="tp-now">Now showing · {pub.theme}</div>
             <div className="font-bold" style={{ fontSize: len > 150 ? 30 : len > 96 ? 34 : len > 56 ? 40 : 46, lineHeight: 1.15 }}>{pub.question}</div>
             <div className="flex items-center gap-6 w-full">
               <Clock deadline={pub.deadline} left={pub.left} timeUp={pub.timeUp} size={120} />

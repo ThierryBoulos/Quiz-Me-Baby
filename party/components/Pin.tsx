@@ -36,7 +36,8 @@ export function PinRevealTv({ marks, name, place, dense, rows, head }: { marks: 
         <div className="ans-board display text-36 leading-tight beat slam" style={{ ["--beat" as string]: PIN_LAND + "s", color: "var(--color-gold)" }}>{name}</div>
         <div className="text-22 text-[var(--color-ink-2)] -mt-1 beat" style={{ ["--beat" as string]: PIN_LAND + 0.3 + "s" }}>{place}</div>
         <div className="w-full mt-2 beat" style={{ ["--beat" as string]: PIN_LAND + 0.6 + "s" }}>{rows}</div>
-        <div className="display text-36 mt-3 beat slam" style={{ ["--beat" as string]: PIN_LAND + 1.2 + "s", color: head.color }}>{head.text}</div>
+        {/* (a long name and "take it" on two lines: the line breaks before "take it", never inside it: 29 Nov) */}
+        <div className="display text-36 mt-3 beat slam" style={{ ["--beat" as string]: PIN_LAND + 1.2 + "s", color: head.color, textWrap: "balance" }}>{head.text.replace(/ (take|takes) it$/i, (m) => m.replace(/ /g, "\u00a0").replace(/^\u00a0/, " "))}</div>
       </div>
     </div>);
 }

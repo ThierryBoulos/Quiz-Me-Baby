@@ -12,6 +12,8 @@ import { buzzHand } from "./PhoneBits";
 import { d } from "./TvBits";
 import { FitLine } from "./Fit";
 import { motionOff } from "./Marquee";
+import { Mascot, mascotOf, useMascotPicks } from "./Mascot";
+import { topOf } from "@/lib/mascots";
 
 export type MrTeam = { name: string; color: string };
 export type MrEntry = { name: string; team: number; here?: boolean; out?: boolean };
@@ -146,7 +148,7 @@ export function MajorityRevealTv({ question, options, answer, notes, teams, byTe
   question?: string | null; options: string[]; answer: string; notes?: string | null; teams: MrTeam[];
   byTeam?: number[][]; counts?: number[]; right: number[]; of: number[]; fire?: { name: string; n: number }[];
 }) {
-  const k = teams.length, many = k > 4, n = (question || "").length;
+  const k = teams.length, many = k > 4, n = (question || "").length, picks = useMascotPicks(), best = topOf(right);
   return (<>
     <div className="font-bold max-w-[1400px]" style={{ fontSize: many ? (n > 90 ? 36 : 44) : n > 90 ? 40 : 50, lineHeight: 1.12 }}>{question}</div>
     <div className={"grid grid-cols-2 w-full max-w-[1400px] " + (many ? "gap-4" : "gap-5")}>{options.map((o, i) => { const ok = answer === o;
@@ -157,14 +159,15 @@ export function MajorityRevealTv({ question, options, answer, notes, teams, byTe
           <span className="flex-1 min-w-0"><bdi>{o}</bdi></span>
           {many || !byTeam ? <span className="shrink-0 text-26 mr-counts flex items-baseline gap-2" style={{ animationDelay: "0s" }} aria-label={`${total} picked it`}><b><Climb n={total} /></b><span className="text-18 text-[var(--color-ink-2)]">{total === 1 ? "pick" : "picks"}</span></span>
             : <span className={"flex shrink-0 mr-counts " + (k > 2 ? "gap-3 text-22" : "gap-5 text-26")} style={{ animationDelay: "0s" }} aria-label={teams.map((t, m) => `${bare(t.name)} ${byTeam[i]?.[m] ?? 0}`).join(", ")}>{teams.map((t, m) => (
-              <span key={m} className="flex items-center gap-1.5"><span className="inline-block rounded-full shrink-0" style={{ background: t.color, width: k > 2 ? 14 : 16, height: k > 2 ? 14 : 16 }} aria-hidden /><b className="tabular-nums"><Climb n={byTeam[i]?.[m] ?? 0} /></b></span>))}</span>}
+              <span key={m} className="flex items-center gap-1.5"><Mascot kind={mascotOf(picks, m)} color={t.color} size={k > 2 ? 24 : 28} delay={m * 0.37} /><b className="tabular-nums"><Climb n={byTeam[i]?.[m] ?? 0} /></b></span>))}</span>}
         </div>); })}</div>
     {notes && <div className="max-w-[1300px] leading-snug -mt-1 beat" style={{ ["--beat" as string]: CLIMB + 1.2 + "s", color: "var(--color-gold)", fontSize: many ? 24 : 26 }}>{notes}</div>}
     {fire && fire.length > 0 && <div className="text-26 font-bold enter">{fire.map((f) => <span key={f.name} className="mx-3"><span className="flame">🔥</span><bdi>{f.name}</bdi> · {f.n} in a row</span>)}</div>}
     {/* this question, team by team; the game so far is in the bar at the top */}
     <div className="flex flex-wrap justify-center gap-x-6 gap-y-1 max-w-[1200px] beat" style={{ ["--beat" as string]: CLIMB + 1.4 + "s", fontSize: many ? 20 : k > 2 ? 24 : 26 }}>
       <span className="text-[var(--color-ink-2)]">This one:</span>
-      {teams.map((t, i) => <span key={i} className="whitespace-nowrap"><b style={{ color: t.color }}><bdi>{t.name}</bdi></b> {right[i] ?? 0} of {of[i] ?? 0} right</span>)}
+      {/* (each team's mascot before its name: it cheers for the team with the most right, 28 Nov) */}
+      {teams.map((t, i) => <span key={i} className="whitespace-nowrap inline-flex items-center gap-2"><Mascot kind={mascotOf(picks, i)} color={t.color} mood={best.includes(i) ? "right" : "idle"} size={many ? 26 : 32} delay={i * 0.37} /><span><b style={{ color: t.color }}><bdi>{t.name}</bdi></b> {right[i] ?? 0} of {of[i] ?? 0} right</span></span>)}
     </div>
   </>);
 }

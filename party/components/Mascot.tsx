@@ -7,6 +7,7 @@
    mascot.) With Motion off in Settings the mascots stand still and only change face. */
 import { createContext, Fragment, useContext, useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
+import { CHEER_FREE, CHEER_SAYS, pickCheer, runCheer, type Cheer } from "./cheers";
 import { motionOff } from "./Marquee";
 import { MASCOT_COUNT, allMascots, mascotOf, pickedOf, takenBy } from "@/lib/mascots";
 export { MASCOT_COUNT, allMascots, mascotOf, pickedOf, takenBy };
@@ -86,11 +87,11 @@ export function useLater(key: string, ms: number) {
 
 /* THE TV, 2 TEAMS: one mascot in each bottom corner of the stage, under its team's side of the score bar; away: the one
    out on a stroll (it isn't in its corner meanwhile) */
-export function MascotCorners({ colors, moods, away, size = 116, show = [true, true] }: { colors: [string, string]; moods: [Mood, Mood]; away?: number | null; size?: number; show?: [boolean, boolean] }) {
-  const k0 = useMascot(0), k1 = useMascot(1);
+export function MascotCorners({ colors, moods, away, size = 116, show = [true, true], low }: { colors: [string, string]; moods: [Mood, Mood]; away?: number | null; size?: number; show?: [boolean, boolean]; low?: boolean }) {
+  const k0 = useMascot(0), k1 = useMascot(1), c = low ? " low" : "";
   return (<>
-    {show[0] && away !== 0 && <span className="msc-corner l" aria-hidden><Mascot kind={k0} color={colors[0]} mood={moods[0]} size={size} /></span>}
-    {show[1] && away !== 1 && <span className="msc-corner r" aria-hidden><Mascot kind={k1} color={colors[1]} mood={moods[1]} size={size} delay={0.6} /></span>}
+    {show[0] && away !== 0 && <span className={"msc-corner l" + c} aria-hidden><Mascot kind={k0} color={colors[0]} mood={moods[0]} size={size} /></span>}
+    {show[1] && away !== 1 && <span className={"msc-corner r" + c} aria-hidden><Mascot kind={k1} color={colors[1]} mood={moods[1]} size={size} delay={0.6} /></span>}
   </>);
 }
 
@@ -111,8 +112,8 @@ export function MascotParade({ walkers, on, side = "l", first = 4200, every = 15
   const anchor = useRef<HTMLSpanElement>(null), boxes = useRef<(HTMLDivElement | null)[]>([]);
   const [stageEl, setStageEl] = useState<HTMLElement | null>(null);
   useEffect(() => { setStageEl((anchor.current?.closest(".tv-stage") as HTMLElement | null) ?? null); }, []);
-  const [walk, setWalk] = useState<{ w: number; top: number; low: boolean; groups: Group[]; n: number } | null>(null);
-  const [cheer, setCheer] = useState(false);
+  const [walk, setWalk] = useState<{ w: number; top: number; low: boolean; groups: Group[]; n: number; free: number; cheer: Cheer } | null>(null);
+  const [cheer, setCheer] = useState<Cheer | null>(null);
   const away = useRef(onAway); away.current = onAway;
   const list = useRef(walkers); list.current = walkers;
   const who = walkers.map((x) => x.t).join(",");
@@ -140,12 +141,15 @@ export function MascotParade({ walkers, on, side = "l", first = 4200, every = 15
       /* the corners' height if nothing written comes down to it; else right along the bottom */
       let floor = STAGE_H - 58, room = floor - lowAbove(floor) - 10, low = false;
       if (room * 112 / 128 < 52) { floor = STAGE_H - 4; room = floor - lowAbove(floor) - 6; low = true; }
-      const w = Math.floor(Math.max(44, Math.min(most > 1 ? 72 : 96, room * 112 / 128, (STAGE_W * (split ? 0.46 : 0.6)) / unit)));
+      /* (60% of the free height: the rest is headroom for their jumps, a pyramid or a cup held up, 29 Nov) */
+      const w = Math.floor(Math.max(44, Math.min(most > 1 ? 72 : 96, room * 0.6 * 112 / 128, (STAGE_W * (split ? 0.46 : 0.6)) / unit)));
       const h = w * 128 / 112;
       const groups: Group[] = groups0.map((g) => { const len = w * (g.list.length * 0.86 + 0.14);
         const to = g.side === "l" ? Math.max(30, (split ? STAGE_W * 0.25 : STAGE_W * 0.24) - len / 2) : Math.min(STAGE_W - len - 30, STAGE_W * 0.76 - len / 2);
         return { ...g, from: g.side === "l" ? -len - 30 : STAGE_W + 30, to }; });
-      setWalk({ w, top: floor - h, low, groups, n }); n++;
+      /* (the free room above them, in their own heights: what they can jump into without meeting a word) */
+      const free = Math.max(0, room - h);
+      setWalk({ w, top: floor - h, low, groups, n, free, cheer: pickCheer(groups.map((g) => g.list.length), free / h) }); n++;
       timer = window.setTimeout(go, every);
     };
     timer = window.setTimeout(go, first);
@@ -159,16 +163,18 @@ export function MascotParade({ walkers, on, side = "l", first = 4200, every = 15
     away.current?.(walk.groups.flatMap((g) => g.list.map((x) => x.t)));
     if (walk.low) stage?.classList.add("msc-walking");
     const one = async (el: HTMLDivElement, g: Group) => {
-      const at = (x: number, y = 0, r = 0) => `translate(${x}px, ${walk.top + y}px) rotate(${r}deg)`;
+      /* (never higher than the free room above them: 29 Nov) */
+      const at = (x: number, y = 0, r = 0) => `translate(${x}px, ${walk.top + Math.max(y, -walk.free)}px) rotate(${r}deg)`;
       const step = (frames: Keyframe[], ms: number, easing = "ease-in-out") => el.animate(frames, { duration: ms, easing, fill: "forwards" }).finished;
-      el.classList.toggle("face-l", g.side === "r");
+      /* (which way it faces: data-face, which the page's own redraws leave alone) */
+      const face = (d: "l" | null) => { if (d) el.dataset.face = d; else delete el.dataset.face; };
+      face(g.side === "r" ? "l" : null);
       await step([{ transform: at(g.from) }, { transform: at(g.to) }], 1600, "cubic-bezier(.3,.1,.4,1)"); if (dead) return;
-      setCheer(true);
-      for (let i = 0; i < 2; i++) { await step([{ transform: at(g.to) }, { transform: at(g.to, -40), offset: .45 }, { transform: at(g.to) }], 400); if (dead) return; }
-      const spin = g.list.length > 1 ? 0 : g.side === "l" ? 360 : -360;
-      await step([{ transform: at(g.to) }, { transform: at(g.to, -80, spin / 2), offset: .5 }, { transform: at(g.to, 0, spin) }], 640, "cubic-bezier(.3,0,.4,1)"); if (dead) return;
-      await new Promise((r) => setTimeout(r, 260)); if (dead) return;
-      setCheer(false); el.classList.toggle("face-l", g.side === "l");
+      setCheer(walk.cheer);
+      await runCheer(walk.cheer, { el, svg: [...el.querySelectorAll<SVGElement>(".msc-row > .msc > svg")], w: walk.w, h: walk.w * 128 / 112, side: g.side,
+        at: (x = 0, y = 0, r = 0) => at(g.to + x, y, r), dead: () => dead });
+      if (dead) return;
+      setCheer(null); face(g.side === "l" ? "l" : null);
       await step([{ transform: at(g.to) }, { transform: at(g.from) }], 1500, "cubic-bezier(.6,0,.7,.9)");
     };
     void Promise.all(walk.groups.map((g, i) => (boxes.current[i] ? one(boxes.current[i]!, g) : Promise.resolve()))).then(() => {
@@ -179,14 +185,27 @@ export function MascotParade({ walkers, on, side = "l", first = 4200, every = 15
   }, [walk]);
   return (<span ref={anchor} hidden>{stageEl && walk && createPortal(<>
     {walk.groups.map((g, gi) => (
-      <div key={gi + ":" + walk.n} ref={(el) => { boxes.current[gi] = el; }} className={"msc-walk" + (g.list.length > 1 ? " linked" : "") + (cheer ? " cheer" : "")} aria-hidden>
+      <div key={gi + ":" + walk.n} ref={(el) => { boxes.current[gi] = el; }} className={"msc-walk" + (g.list.length > 1 ? " linked" : "") + (walk.low ? " low" : "") + (g.side === "r" ? " from-r" : "") + (cheer ? " cheer cheer-" + cheer + (CHEER_FREE.includes(cheer) ? " free" : "") : "")} aria-hidden>
         <div className="msc-row" style={{ ["--w" as string]: walk.w + "px" }}>
           {g.list.map((x, i) => (<Fragment key={x.t}>
             {/* (holding hands: a little joined hand between each two) */}
             {i > 0 && <span className="msc-hand" style={{ background: `linear-gradient(90deg, ${shade(g.list[i - 1].color, -0.35)}, ${shade(x.color, -0.35)})` }} />}
-            <Mascot kind={x.kind} color={x.color} mood={cheer ? "yay" : "idle"} size={walk.w} delay={i * 0.11} />
+            <Mascot kind={x.kind} color={x.color} mood={cheer ? "yay" : "idle"} size={walk.w} delay={i * 0.11} style={{ ["--i" as string]: i }} />
           </Fragment>))}
-          {cheer && <span className="msc-yay">Yay!</span>}
+          {cheer && CHEER_SAYS[cheer] && <span className="msc-yay">{CHEER_SAYS[cheer]}</span>}
+          {/* the hoops: one round each one's middle, its back half behind it, its front half in front */}
+          {cheer === "hoop" && g.list.flatMap((x, i) => ["b", "f"].map((h) => <span key={h + x.t} className={"msc-hoop " + h} style={{ ["--i" as string]: i }}><i /></span>))}
+          {cheer === "flip" && <span className="msc-dust" />}
+          {/* the graduation cap, the cup, the mirror ball and its lights, the burst where two meet */}
+          {cheer === "school" && <svg className="msc-cap" viewBox="0 0 60 40" aria-hidden><path d="M30 2 L58 13 L30 24 L2 13 Z" fill="#15172a" stroke="#3a3f66" strokeWidth="1.2" /><path d="M14 18 V28 Q30 36 46 28 V18 L30 24 Z" fill="#23264a" /><path d="M30 13 L48 19 V30" fill="none" stroke="#f5c518" strokeWidth="1.6" /><circle cx="48" cy="32" r="2.6" fill="#f5c518" /></svg>}
+          {cheer === "trophy" && <svg className="msc-cup" viewBox="0 0 60 70" aria-hidden><defs><linearGradient id={"cup" + walk.n} x1="0" x2="1"><stop offset="0" stopColor="#ffe58a" /><stop offset=".5" stopColor="#f5c518" /><stop offset="1" stopColor="#b8860b" /></linearGradient></defs>
+            <path d="M14 6 H46 V22 A16 16 0 0 1 14 22 Z" fill={`url(#cup${walk.n})`} /><path d="M14 10 H5 A9 9 0 0 0 16 30 M46 10 H55 A9 9 0 0 1 44 30" fill="none" stroke="#f5c518" strokeWidth="3.4" />
+            <rect x="26" y="37" width="8" height="12" fill="#d4a514" /><rect x="17" y="49" width="26" height="7" rx="2" fill="#f5c518" /><rect x="13" y="56" width="34" height="8" rx="2" fill="#8a5a2b" />
+            <path className="tw" d="M6 0 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z M54 34 l1.5 4 4 1.5 -4 1.5 -1.5 4 -1.5 -4 -4 -1.5 4 -1.5z" fill="#fff6df" /></svg>}
+          {cheer === "disco" && <><span className="msc-ball"><svg viewBox="0 0 40 40" aria-hidden><circle cx="20" cy="20" r="18" fill="#c8cad8" /><g stroke="#7a7d92" strokeWidth=".8"><path d="M2 20H38M5 11H35M5 29H35M20 2V38M11 4V36M29 4V36" /></g><circle cx="14" cy="13" r="3" fill="#fff" /></svg></span><span className="msc-lights">{[0, 1, 2, 3, 4].map((i) => <i key={i} style={{ ["--i" as string]: i }} />)}</span></>}
+          {(cheer === "five" || cheer === "bump") && <span className="msc-burst" />}
+          {cheer === "pop" && <span className="msc-pop">{Array.from({ length: 10 + 6 * g.list.length }, (_, i) => { const a = (i * 137.5) % 180, d = 0.55 + ((i * 53) % 45) / 100;
+            return <i key={i} style={{ ["--a" as string]: `${a - 90}deg`, ["--d" as string]: d, ["--c" as string]: i % 3 === 2 ? "var(--color-gold)" : g.list[i % g.list.length].color, ["--t" as string]: `${(i % 5) * 0.03}s` }} />; })}</span>}
         </div>
       </div>))}
   </>, stageEl)}</span>);

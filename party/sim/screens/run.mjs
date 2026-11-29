@@ -37,7 +37,7 @@ const pubs = JSON.parse(readFileSync(join(out, "pubs.json"), "utf8"));
 const keys = Object.keys(pubs).filter((k) => k.endsWith(".z") || !pubs[k.slice(0, -2) + ".z"]);
 console.log(`${Object.keys(pubs).length} moments kept from the nights; ${keys.length} screens to check`);
 /* EVERY SETUP, BY ITSELF (the owner, 15 Nov): a filter that matches a screen in one setup runs the same screen in all
-   of them: 2 teams with no host (nh, nh2, nhf) and with a host (h, hf), 3, 5 and 8 teams (m3, m5, m8); the phones each with a TV
+   of them: 2 teams with no host (nh, nh2, nhf) and with a host (h, hf), 3, 4, 5 and 8 teams (m3, m4, m5, m8; 4 added 28 Nov, the owner: "need to test the 4 team setup"); the phones each with a TV
    and with none. The same screen: the same name after the setup ("flagQ.flag.z" in nh and h), or the same game and
    moment (2 teams' "flagSummary.flag", 3-8's "summary.flag") */
 const sigOf = (k) => { const [, scr = "", game = ""] = k.split("."); const g = game === "saysame" ? "say" : game;
@@ -49,7 +49,7 @@ if (filter && inPlay.length > hit.length) console.log(`"${filter}" matched ${hit
 /* the Setup before the start: every setup (2 teams with a host, 2 teams with no host: Team A's captain; 3, 5 and 8
    teams), each with a TV and with none, each as it starts and with Expert on (xp), a theme repeated (rep), the Repeat
    window open (repo). A filter matching one runs that kind in every setup */
-const SETUP_BASES = ["2:host", "2:cap", "3:host", "5:host", "8:host"], SETUP_KINDS = ["", "xp", "rep", "repo", "extra"];
+const SETUP_BASES = ["2:host", "2:cap", "3:host", "4:host", "5:host", "8:host"], SETUP_KINDS = ["", "xp", "rep", "repo", "extra"];
 const setupHash = (b, kind, notv) => `setup:${b}${kind ? ":" + kind : ""}${notv ? ":notv" : ""}`;
 const setupJobs = SETUP_KINDS.filter((kind) => !filter || SETUP_BASES.some((b) => [false, true].some((n) => match(setupHash(b, kind, n)))))
   .flatMap((kind) => SETUP_BASES.flatMap((b) => [false, true].map((n) => setupHash(b, kind, n))));
@@ -167,6 +167,21 @@ const PHONE_MEASURE = () => {
     if (/(hidden|clip)/.test(cs.overflow + cs.overflowX + cs.overflowY) && (el.textContent || "").trim() && cs.textOverflow !== "ellipsis" && !(cs.webkitLineClamp > 0) && !/clamp|truncate|line-clamp|roll-win|flap-|pk-body/.test(el.className || "")
       && el.clientHeight > 0 && (el.scrollHeight > el.clientHeight + 3 || el.scrollWidth > el.clientWidth + 3)) bad.push("CLIP " + (el.scrollWidth - el.clientWidth) + "x" + (el.scrollHeight - el.clientHeight) + " " + name(el));
   }
+  /* a word spilling over the edge of its button or chip (28 Nov, the owner: "Medium" ran over its level chip's
+     border on a phone): each bit of text inside one must stay within its border */
+  for (const el of document.querySelectorAll("main button, main .chip, main .badge")) {
+    if (skip(el)) continue; const cs = getComputedStyle(el); if (cs.display === "none" || cs.visibility === "hidden") continue;
+    const r = el.getBoundingClientRect(); if (r.width < 2) continue;
+    const L = r.left + parseFloat(cs.borderLeftWidth) - 1, R = r.right - parseFloat(cs.borderRightWidth) + 1;
+    const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let spill = 0;
+    for (let n = tw.nextNode(); n; n = tw.nextNode()) { if (!n.textContent.trim() || n.parentElement.closest("svg")) continue;
+      /* (only what shows: a name cut short with "…" by a box inside the button is inside it) */
+      let cl = -Infinity, cr = Infinity;
+      for (let e = n.parentElement; e && e !== el.parentElement; e = e.parentElement) { const s = getComputedStyle(e); if (/(hidden|clip)/.test(s.overflowX + s.overflow)) { const b = e.getBoundingClientRect(); cl = Math.max(cl, b.left); cr = Math.min(cr, b.right); } }
+      const rg = document.createRange(); rg.selectNodeContents(n);
+      for (const x of rg.getClientRects()) if (x.width > 0) spill = Math.max(spill, L - Math.max(x.left, cl), Math.min(x.right, cr) - R); }
+    if (spill > 0) bad.push("SPILL " + Math.round(spill) + "px " + name(el));
+  }
   const txt = [...document.querySelectorAll("main *")].filter((el) => !skip(el) && [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim().length > 0))
     .filter((el) => { const cs = getComputedStyle(el); return cs.visibility !== "hidden" && cs.display !== "none" && +cs.opacity > 0.05; });
   const ink = (el, a) => (el.closest(".display") ? { left: a.left, right: a.right, top: a.top + 0.18 * a.height, bottom: a.bottom - 0.08 * a.height } : a);
@@ -243,7 +258,7 @@ const page = async (j, opt) => {
 
 if (want("tv")) {
   /* (the lobby: a filter matching one team count runs them all) */
-  const lobbies = [2, 3, 5, 8].map((t) => `lobby:${t}`);
+  const lobbies = [2, 3, 4, 5, 8].map((t) => `lobby:${t}`);
   const jobs = [...(lobbies.some(match) ? lobbies : []), ...inPlay.map((k) => `tv:${k}`)].map((h) => ({ id: "tv " + h, hash: h, key: h.replace(/^tv:/, "") }));
   mkdirSync(join(out, "tv"), { recursive: true });
   await pool(jobs, 5, async (j) => {
@@ -260,11 +275,12 @@ if (want("phones")) {
   /* (2 teams: the captain and a player with no host, the host with one; 3 and 8 teams: all three (5 is on the TV)) */
   /* (the phones: 3 and 8 teams; with SCREENS_TEAMS, the counts asked for too, so a room of 4 to 7 is pictured on the
      phones as well: 24 Nov, the score header's two rows) */
-  const roles = (k) => (/^nh/.test(k) ? ["cap", "player"] : /^h\w*\./.test(k) ? ["host"] : (process.env.SCREENS_TEAMS ? /^m\dw?\./ : /^m[38]w?\./).test(k) ? ["host", "cap", "player"] : []);
+  const roles = (k) => (/^nh/.test(k) ? ["cap", "player"] : /^h\w*\./.test(k) ? ["host"] : (process.env.SCREENS_TEAMS ? /^m\dw?\./ : /^m[348]w?\./).test(k) ? ["host", "cap", "player"] : []);
   /* the narrowest (Galaxy S), the widest (iPhone Pro Max) and held sideways, the browser's bars showing: the iPhones
      between (393, 402) fit when both ends do. SCREENS_PHONES=all adds the iPhone at 393 */
   /* (SCREENS_PHONES=sideways: only the phone held sideways) */
-  const PHONES = process.env.SCREENS_PHONES === "sideways" ? [["sideways", 852, 340]]
+  /* (SCREENS_PHONES=galaxy: only the narrowest phone, where a squeeze shows first: 29 Nov) */
+  const PHONES = process.env.SCREENS_PHONES === "sideways" ? [["sideways", 852, 340]] : process.env.SCREENS_PHONES === "galaxy" ? [["galaxy", 360, 780]]
     : [["galaxy", 360, 780], ...(process.env.SCREENS_PHONES === "all" ? [["iphone", 393, 852]] : []), ["promax", 440, 956], ["sideways", 852, 340]];
   const jobs = [];
   /* (the worst case, sim/screens/dump.mjs: the narrowest phone and sideways; the widest is never harder) */
@@ -274,7 +290,7 @@ if (want("phones")) {
   for (const [dev, w, h] of PHONES) for (const s of setupJobs)
     jobs.push({ id: `${dev} ${s}`, hash: s, key: s, dev, w, h });
   /* the lobby's new phone screens (28 Nov): the captain's mascot pick, and Pick a side, with 2 and 8 teams */
-  for (const [dev, w, h] of PHONES) for (const s of ["pick:2", "pick:8", "side:2", "side:8"].filter((x) => !filter || match(x)))
+  for (const [dev, w, h] of PHONES) for (const s of ["pick:2", "pick:4", "pick:8", "side:2", "side:4", "side:8"].filter((x) => !filter || match(x)))
     jobs.push({ id: `${dev} ${s}`, hash: s, key: s, dev, w, h });
   for (const [dev] of PHONES) mkdirSync(join(out, dev), { recursive: true });
   await pool(jobs, 7, async (j) => {

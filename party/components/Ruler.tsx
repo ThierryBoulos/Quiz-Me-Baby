@@ -10,6 +10,7 @@ import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from 
 import { motionOff } from "./Marquee";
 import { offBy, showNum } from "@/lib/game";
 import { d } from "./TvBits";
+import { Mascot, mascotOf, useMascotPicks } from "./Mascot";
 
 /* pts: what the guess pays (more than two teams: points by place), shown at the end of its card */
 export type RulerTeam = { name: string; color: string; letter?: string; guess: number | null; win: boolean; pts?: number };
@@ -23,6 +24,7 @@ const GAP = 10;
    their order gives nothing away; the gold mark, the bands, "off by", the trophy and the points only after that */
 export function Ruler({ teams, ans, width, scale, after }: { teams: RulerTeam[]; ans: number; width?: number; scale?: boolean; after?: number }) {
   const [shown, setShown] = useState(after == null);
+  const picks = useMascotPicks();
   useEffect(() => {
     if (after == null) return;
     if (motionOff()) { setShown(true); return; }
@@ -140,6 +142,8 @@ export function Ruler({ teams, ans, width, scale, after }: { teams: RulerTeam[];
           <div key={i} className={"ruler-grp" + (t.win && shown ? " win" : "") + (t.guess == null ? " none" : "")} style={{ ["--c" as string]: t.color, ["--drop" as string]: g.up ? "-36px" : "36px", ...d(0.12 + drop(i) * (two ? 0.14 : 0.1)) }}>
             <span className="ruler-dot" style={{ left: g.x - 12, top: TY - 12 }}>{!two && t.letter}</span>
             <div ref={(el) => { refs.current[i] = el; }} className={"card-l " + (two ? "" : "sm")} style={{ left: g.cx, top: g.ct }}>
+              {/* (its team's mascot before the name; it cheers on the card that takes it, once the answer is in: 28 Nov) */}
+              <Mascot kind={mascotOf(picks, i)} color={t.color} mood={shown && t.win && p >= 1 ? "right" : "idle"} size={two ? 34 : 24} delay={i * 0.37} className="card-msc" />
               <span className="nm" style={{ color: t.color }}><bdi>{t.name}</bdi></span>
               {/* who takes it, at a glance, however bunched the cards are (the race: once it's run) */}
               {/* (the race: the number counts up; the trophy and the +points keep their room and show at the finish,

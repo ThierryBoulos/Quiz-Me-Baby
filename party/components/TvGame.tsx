@@ -1,11 +1,12 @@
 "use client";
 import { MANY_COLORS } from "@/lib/many/logic";
-import { MascotCorners, MascotParade, useLater, useMascot, type Mood } from "./Mascot";
+import { Mascot, MascotCorners, MascotParade, useLater, useMascot, type Mood } from "./Mascot";
 import { TEAM_MAX } from "@/lib/room";
 import { useEffect, useRef, useState } from "react";
 import { FitLine } from "./Fit";
 import { FitBody } from "./TvStage";
 import { Bill } from "./Poster";
+import { topOf } from "@/lib/mascots";
 import { MajorityJoin, MajorityRevealTv, MajorityTv, WhoPlaysTv } from "./MajorityGame";
 import type { Pub, Two } from "@/lib/game";
 import { Clock, useAfter, useSecondsLeft } from "./Clock";
@@ -93,6 +94,16 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
      a mini-game's leg (both, holding hands, when it's tied with a point each); nobody else */
   const winners: (0 | 1)[] = pub.screen === "answer" ? (pub.result?.by != null ? [pub.result.by] : [])
     : pub.screen === "roundScore" ? (() => { const p = pub.roundPts ?? [0, 0]; return p[0] === p[1] ? [] : [p[0] > p[1] ? 0 : 1] as (0 | 1)[]; })()
+    /* (Majority Rules: the team with more players in the majority, both if tied; Fool Me Twice: a team that scored;
+       the Auction: the leg's winner. Every game's answer has its walk: 28 Nov, the owner) */
+    : pub.screen === "majorityReveal" ? topOf(pub.majority?.reveal?.right) as (0 | 1)[]
+    : pub.screen === "foolReveal" ? ((pub.fool?.rev?.pts || []) as number[]).flatMap((p, t) => (p > 0 ? [t as 0 | 1] : []))
+    : pub.screen === "auctionLeg" ? (pub.auction?.last?.won === 0 || pub.auction?.last?.won === 1 ? [pub.auction.last.won] : [])
+    /* the results too (28 Nov, the owner: "make them walk at results"): a game's winner, both when it's tied and both
+       score; the night's winner at the end */
+    : /Summary$/.test(pub.screen) || pub.screen === "auctionResult" ? (pub.summary?.winner === 0 || pub.summary?.winner === 1 ? [pub.summary.winner]
+      : topOf((pub.summary?.award ?? pub.mini?.wins) as number[] | undefined)) as (0 | 1)[]
+    : pub.screen === "final" ? (pub.winner === 0 || pub.winner === 1 ? [pub.winner] : [])
     : /Reveal$/.test(pub.screen) ? (pub.reveal?.w === 0 || pub.reveal?.w === 1 ? [pub.reveal.w] : pub.reveal?.w === "tie" ? [0, 1] : []) : [];
   const k0 = useMascot(0), k1 = useMascot(1);
   useEffect(() => { if (pub.screen !== "final") { setRecap(false); return; } const t = setTimeout(() => setRecap(true), 7000); return () => clearTimeout(t); }, [pub.screen]);
@@ -103,13 +114,13 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
       <Hud pub={pub} size="tv" shown={shown} code={join?.code} />
       {/* the teams' mascots (28 Nov, the owner's pick): in the bottom corners while a question is up and at its answer;
           the team that scores walks out and celebrates; nobody scores, nobody walks */}
-      {MASCOT_SCREENS.includes(pub.screen) && <MascotCorners colors={[MANY_COLORS[0], MANY_COLORS[1]]} moods={moods2(pub, revealed)} away={strolling} show={inPlay2(pub)} />}
+      {MASCOT_SCREENS.includes(pub.screen) && <MascotCorners colors={[MANY_COLORS[0], MANY_COLORS[1]]} moods={moods2(pub, revealed)} away={strolling} show={inPlay2(pub)} low={(pub.screen === "ask" || pub.screen === "steal") && !!pub.theme} />}
       <MascotParade walkers={winners.map((t) => ({ t, kind: t ? k1 : k0, color: MANY_COLORS[t] }))} side={winners.length === 1 && winners[0] === 1 ? "r" : "l"} on={winners.length > 0 && !pub.intro}
         onAway={(ts) => setStrolling(ts?.[0] ?? null)} key={"walk" + key} />
       {/* the night's intro, before the first round: the plan, until Let's go */}
       {pub.intro && <NightIntroTv intro={pub.intro} who={pub.intro.go != null ? `${pub.captains?.[pub.intro.go as 0 | 1] || "The captain"} starts the game` : `${host || "The host"} starts the game`} />}
 
-      <FitBody className={"flex-1 flex flex-col items-center justify-center text-center enter " + (pub.screen === "ask" || pub.screen === "steal" ? "gap-4 spot rounded-[32px] relative isolate overflow-hidden " + (pub.theme ? "bill-top " : "") + (pub.turn === 1 ? "b" : "a") : pub.screen === "final" && recap ? "gap-3 recap-on" : "gap-6")} key={bodyKey}>
+      <FitBody className={"flex-1 flex flex-col items-center justify-center text-center enter " + (pub.screen === "ask" || pub.screen === "steal" ? "gap-4 spot rounded-[32px] relative isolate overflow-hidden " + (pub.turn === 1 ? "b" : "a") : pub.screen === "final" && recap ? "gap-3 recap-on" : "gap-6")} key={bodyKey}>
         {/* a steal: the light swings over from the team that missed to the one stealing */}
         {pub.screen === "steal" && <div className={"steal-beam " + (pub.turn === 1 ? "b" : "a")} aria-hidden />}
         {pub.screen === "roundIntro" && <div className="w-full max-w-[1080px]"><RoundIntro pub={pub} size="tv" /></div>}
@@ -123,7 +134,7 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
           return (<>
             <Bill theme={pub.theme || ""} level={pub.level} u={10}>
               <AskHead pub={pub} size="tv" bill />
-              <div className="tp-now">Now showing · {pub.theme}{pub.screen === "ask" && pub.dbl?.[t] && <> · <span style={{ color: "var(--color-gold-2, var(--color-gold))" }}>Double points</span></>}</div>
+              {pub.screen === "ask" && pub.dbl?.[t] && <span className="badge gold">Double points</span>}
               {/* the column is narrower beside the poster: a size down sooner keeps a long question to three lines */}
               <div className="font-bold" style={{ fontSize: len > 150 ? 30 : len > 96 ? 34 : len > 56 ? 40 : 46, lineHeight: 1.15 }}>{pub.question}</div>
               <div className="flex items-center gap-8">
@@ -309,7 +320,7 @@ function TvComeback({ pub }: { pub: Pub }) {
   if (sc === "comebackQ") return <ComebackQTv teams={teams} c={c} question={pub.question}
     clock={<Clock deadline={pub.deadline} left={pub.left} timeUp={pub.timeUp} size={130} />} sent={<SentLine teams={playing.filter((p) => !c.out[p.i])} sent={(i) => !!pub.sent?.[i]} />} />;
   if (sc === "comebackReveal" && pub.reveal) { const R = pub.reveal; return <ComebackRevealTv question={pub.question} answer={R.answer || ""} notes={R.notes} k={playing.length}
-    rows={<TeamCalls teams={playing} callsAt={answerLast(playing.length).calls} delay={(n) => d(n * 0.08)} ok={(i) => R.ok?.[i]} typed={(i) => R.typed?.[i]?.[0]} />}
+    rows={<TeamCalls teams={playing} callsAt={answerLast(playing.length).calls} delay={(n) => d(n * 0.08)} ok={(i) => R.ok?.[i]} typed={(i) => R.typed?.[i]?.[0]} mascots />}
     head={cbRevealHead(c.teams.filter((i) => R.ok?.[i]), c.i >= c.of, teams)} />; }
   if (sc === "comebackSummary") { const H = cbResultHead(c, teams); return (<>
     <MiniTitle title={COMEBACK_TITLE} />
@@ -322,7 +333,7 @@ function TvComeback({ pub }: { pub: Pub }) {
 
 /* the mini-games on the TV */
 function TvMini({ pub, join, sound = false }: { pub: Pub; join?: Join; sound?: boolean }) {
-  const T = pub.teams, m = pub.mini, sc = pub.screen;
+  const T = pub.teams, m = pub.mini, sc = pub.screen, k0 = useMascot(0), k1 = useMascot(1);
   if (!m) return null;
   /* Majority Rules: before it starts, everyone on their phone: the QR code again, and each team's list */
   if (sc === "majorityIntro") { const L = pub.majority?.list || [], A = pub.majority?.ask; return (
@@ -407,7 +418,7 @@ function TvMini({ pub, join, sound = false }: { pub: Pub; join?: Join; sound?: b
     under={<><Buzzed pub={pub} />{pub.dish.typeBy && pub.buzz != null && <div className="flex items-center gap-4 text-24"><Clock deadline={pub.dish.typeBy} size={80} /><span>to type it</span></div>}</>} />;
   if (sc === "dishReveal" && pub.dish && pub.reveal) { const R = pub.reveal, C = pub.calls || [], c = (t: number) => C.find((x) => x.team === t);
     return <DishRevealTv dish={pub.dish} answer={R.answer || ""}
-      rows={<TeamCalls teams={both(pub)} empty="No answer" callsAt={answerLast(2).calls} delay={(t) => d(t * 0.12)} ok={(t) => !!c(t)?.ok} typed={(t) => c(t)?.text || null} pts={(t) => (R.w === t ? 1 : 0)} />}
+      rows={<TeamCalls teams={both(pub)} empty="No answer" callsAt={answerLast(2).calls} delay={(t) => d(t * 0.12)} ok={(t) => !!c(t)?.ok} typed={(t) => c(t)?.text || null} pts={(t) => (R.w === t ? 1 : 0)} mascots />}
       head={takeText(R.w === 0 || R.w === 1 ? [R.w] : [], ([0, 1] as const).map((t) => ({ name: T[t].name, color: tc(t) })))} />; }
   /* Guess the Map: one copy for every setup (components/MapGame.tsx): the map with its key, the question, the clock and
      who has answered; at the reveal the 3-to-8 design, the title on its tile, the fact, the calls, who takes it (24 Nov,
@@ -439,12 +450,13 @@ function TvMini({ pub, join, sound = false }: { pub: Pub; join?: Join; sound?: b
       {/* (28 Nov, motion only: the new bid comes down like the auctioneer's hammer, the bidder's name lights up in its colour,
           and whose turn it is slides in from that team's side) */}
       <div className="display text-60">{A.bid ? <>Bid: <span key={A.bid} className="gavel inline-block" style={{ ["--c" as string]: tc(A.by) }}>{A.bid}</span> <span key={"b" + A.bid} className="name-flash inline-block" style={{ color: tc(A.by), ["--c" as string]: tc(A.by) }}>{A.by != null ? T[A.by].name : ""}</span></> : "No bid yet"}</div>
-      <div key={"t" + A.turn + ":" + A.bid} className={"text-28 " + (A.turn ? "from-r" : "from-l")} style={{ color: tc(A.turn) }}><b>{T[A.turn].name}</b>: raise{A.bid ? " or pass" : ""}</div>
+      {/* (whose turn: its mascot, thinking, before its name: 28 Nov) */}
+      <div key={"t" + A.turn + ":" + A.bid} className={"text-28 flex items-center gap-3 " + (A.turn ? "from-r" : "from-l")} style={{ color: tc(A.turn) }}><Mascot kind={A.turn ? k1 : k0} color={MANY_COLORS[A.turn]} mood="think" size={56} /><span><b>{T[A.turn].name}</b>: raise{A.bid ? " or pass" : ""}</span></div>
       <div className="text-24 text-[var(--color-ink-2)]">Whoever wins the bid has <b>{pub.timers?.auction ?? 30} seconds</b> to name them.</div>
     </>);
     if (sc === "auctionRun") return (<>
       <div className="text-28 text-[var(--color-ink-2)] max-w-[1000px]">{A.cat}</div>
-      <div className="display text-44" style={{ color: tc(A.by) }}>{A.by != null ? T[A.by].name : ""}: name {A.bid}!</div>
+      <div className="display text-44 flex items-center gap-3" style={{ color: tc(A.by) }}>{A.by != null && <Mascot kind={A.by ? k1 : k0} color={MANY_COLORS[A.by]} mood="think" size={60} />}<span>{A.by != null ? T[A.by].name : ""}: name {A.bid}!</span></div>
       <AuctionCount A={A} color={tc(A.by)} />
       <Clock deadline={pub.deadline} left={pub.left} timeUp={pub.timeUp} size={130} />
       {A.countedBy && <div className="text-22 text-[var(--color-ink-2)]">Counted by <b>{A.countedBy}</b></div>}

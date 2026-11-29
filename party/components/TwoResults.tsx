@@ -12,6 +12,7 @@ import type { PubMany } from "@/lib/many/view";
 import { BallotsMany, BarrelsMany, BubblesMany, PilesMany, WordsMany, Caption, DartboardMany, FlagPoleMany, FlapsMany, GlassesMany, LecternsMany, PinsMapMany, revealOf } from "./many/PartsMany";
 import { PinMap } from "./PinMap";
 import { Ruler } from "./Ruler";
+import { Mascot, mascotOf, useMascotPicks } from "./Mascot";
 
 /* when the line under a two-team picture comes in: once the second team (the winner) has landed; a tie, both at once */
 export const twoDone = (winner: 0 | 1 | null | undefined) => revealOf({ places: winner == null ? [1, 1] : [1, 2] }, 2).done;
@@ -56,7 +57,7 @@ export function RoundLecterns({ pub }: { pub: Pub }) {
 
 /* the Auction: a bidding paddle a team, the lots it won on it; the winner's held up high, the trophy on it */
 export function AuctionPaddles({ pub }: { pub: Pub }) {
-  const A = pub.auction!, P = two(pub, A.wins, A.winner, awardOf(pub, A.winner, A.award)), S = P.summary!, T = P.teams;
+  const A = pub.auction!, P = two(pub, A.wins, A.winner, awardOf(pub, A.winner, A.award)), S = P.summary!, T = P.teams, picks = useMascotPicks();
   return (
     <div className="flex items-end justify-center gap-24" role="list" aria-label={"Lots won: " + T.map((t, i) => `${t.name} ${S.pts[i]}`).join(", ")}>
       {[0, 1].map((t) => { const lit = S.award[t] > 0 && S.places[t] === 1, c = T[t].color; return (
@@ -75,7 +76,8 @@ export function AuctionPaddles({ pub }: { pub: Pub }) {
             {lit && <text x="60" y="99" textAnchor="middle" fontSize="24" role="img" aria-label="takes it">🏆</text>}
           </svg>
           </div>
-          <Caption pub={P} t={t} dense={false} />
+          {/* (its team's mascot beside its caption, cheering if it took the game: 28 Nov) */}
+          <div className="flex items-center gap-2"><Mascot kind={mascotOf(picks, t)} color={MANY_COLORS[t]} mood={lit ? "right" : S.award[t] > 0 ? "idle" : "wrong"} size={56} delay={t * 0.6} /><Caption pub={P} t={t} dense={false} /></div>
         </div>); })}
     </div>);
 }

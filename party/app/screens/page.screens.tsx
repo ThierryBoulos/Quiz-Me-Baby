@@ -105,7 +105,8 @@ export default function Screens() {
         <div className="card flex flex-col gap-3">
           <div className="flex items-center gap-2"><b className="arm-c lg" aria-hidden>C</b><span className="eyebrow" style={{ color: "var(--color-gold)" }}>You&rsquo;re the captain</span></div>
           <label className="field-label !mb-0" htmlFor="tname">Name your team</label>
-          <form className="flex gap-2" onSubmit={(e) => e.preventDefault()}><input id="tname" className="input" defaultValue="WWWWWWWWWWWW" /><button type="submit" className="btn shrink-0">Save</button></form>
+          <form className="flex gap-2" onSubmit={(e) => e.preventDefault()}>{/* (pick:4: a team still on its first name, the box empty, its name as the hint: 28 Nov) */}
+            <input id="tname" className="input" defaultValue={t === 3 ? "" : "WWWWWWWWWWWW"} placeholder={"Team " + "ABCDEFGH"[t]} /><button type="submit" className="btn shrink-0">Save</button></form>
           {/* (another team has picked the fifth: it's greyed out here) */}
           <MascotPick value={t} color={c} onPick={() => {}} taken={new Set([4])} />
           <button type="button" className="btn btn-sm btn-ghost self-start">Step down</button>

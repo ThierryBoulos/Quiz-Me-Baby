@@ -25,3 +25,9 @@ export function allMascots(picks: unknown): number[] {
 export const mascotOf = (picks: unknown, t: number) => allMascots(picks)[t] ?? t % MASCOT_COUNT;
 /* the mascots the other teams (of k) have picked: not to be picked again */
 export const takenBy = (picks: unknown, t: number, k: number) => new Set(Array.from({ length: k }, (_, i) => (i === t ? null : pickedOf(picks, i))).filter((v): v is number => v != null));
+
+/* who walks out when a game counts heads (Majority Rules): the teams with the most, if anyone has any */
+export const topOf = (v: readonly number[] | undefined | null): number[] => {
+  const a = v || [], m = Math.max(0, ...a);
+  return m > 0 ? a.flatMap((x, i) => (x === m ? [i] : [])) : [];
+};
