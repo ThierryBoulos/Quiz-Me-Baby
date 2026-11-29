@@ -2146,3 +2146,30 @@ html[data-motion="off"] .moment { display: none; }
   46% { transform: translate(232px, 0) scaleX(-1); } 50% { transform: translateX(232px) scaleX(1); } 100% { transform: translateX(1420px) scaleX(1); } }
 @keyframes moTiptoe { from { transform: translateY(0) rotate(-3deg); } to { transform: translateY(-6px) rotate(3deg); } }
 @keyframes moSack { 0% { opacity: 0; } 46% { opacity: 1; } 100% { opacity: 1; } }
+/* ---- peeking over the poster, the flag, the map, the photo (29 Nov, the owner's pick: components/Peek.tsx) ---- */
+.peek { position: absolute; z-index: 30; overflow: hidden; pointer-events: none; }
+.peek .peek-one { position: absolute; top: 100%; animation: peekUp .7s cubic-bezier(.3,1.3,.5,1) both; animation-delay: var(--d); }
+.peek .peek-dn { display: block; transition: transform .45s cubic-bezier(.4,0,.3,1); }
+.peek .peek-one.down .peek-dn { transform: translateY(64%); transition-delay: .1s; }
+.peek .peek-one .msc { display: block; animation: peekLook 4.8s ease-in-out infinite; animation-delay: var(--d); }
+@keyframes peekUp { from { transform: translateY(0); } to { transform: translateY(-62%); } }
+@keyframes peekLook { 0%, 30%, 100% { transform: none; } 40% { transform: rotate(-7deg); } 55% { transform: rotate(7deg); } 65% { transform: none; } }
+html[data-motion="off"] .peek { display: none; }
+
+/* ---- the mascot riding the points up (29 Nov, the owner's pick: components/Motion.tsx ride, and the 3-8 flight) ---- */
+.rider { position: absolute; z-index: 81; pointer-events: none; width: 40px; }
+.rider .msc { display: block; width: 40px !important; }
+.rider-tpl { position: absolute; left: -9999px; top: 0; visibility: hidden; pointer-events: none; }
+html[data-motion="off"] .rider { display: none; }
+.rider.sm, .rider.sm .msc { width: 28px !important; }
+.fly-many { position: absolute; z-index: 80; pointer-events: none; white-space: nowrap; font-family: var(--font-display); font-size: 34px; line-height: 1; color: var(--color-ok); text-shadow: 0 0 16px rgba(46,204,113,.7), 0 3px 0 rgba(0,0,0,.35); }
+html[data-motion="off"] .fly-many { display: none; }
+/* (out from the sides of the thing, where there's no room over it: it leans out from behind the edge) */
+.peek .peek-one.l, .peek .peek-one.r { top: 0; animation-name: none; }
+.peek .peek-one.l { left: 100%; } .peek .peek-one.r { right: 100%; }
+.peek .peek-one.l .peek-dn { transform: translateX(-65%) rotate(-14deg); animation: peekL .7s cubic-bezier(.3,1.3,.5,1) both; animation-delay: var(--d); }
+.peek .peek-one.r .peek-dn { transform: translateX(65%) rotate(14deg); animation: peekR .7s cubic-bezier(.3,1.3,.5,1) both; animation-delay: var(--d); }
+.peek .peek-one.l.down .peek-dn { transform: translateX(0) rotate(0); animation: none; }
+.peek .peek-one.r.down .peek-dn { transform: translateX(0) rotate(0); animation: none; }
+@keyframes peekL { from { transform: translateX(0) rotate(0); } to { transform: translateX(-65%) rotate(-14deg); } }
+@keyframes peekR { from { transform: translateX(0) rotate(0); } to { transform: translateX(65%) rotate(14deg); } }

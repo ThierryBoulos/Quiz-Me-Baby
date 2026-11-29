@@ -36,6 +36,8 @@ import { answerLast, SentLine, TeamCalls } from "../TeamCalls";
 import { ComebackIntro, ComebackQTv, ComebackResult, ComebackRevealTv } from "../Comeback";
 import { BallotsMany, BarrelsMany, BarsMany, PilesMany, WordsMany, BoardMany, BubblesMany, byDistance, DartboardMany, FlapsMany, GlassesMany, LecternsMany, FlagPoleMany, PinsMapMany, finalCols, HudMany, IntroMany, kmOf, leader, paid, RowsMany, takes, resultDone } from "./PartsMany";
 import { MomentLayer } from "../Moments";
+import { PeekLayer } from "../Peek";
+import { RideChips } from "../RideChips";
 
 /* a mini-game's reveal: no drumroll, so its pieces land straight away (the same moves, a shorter beat) */
 const QUICK = { ["--beat" as string]: ".15s" };
@@ -76,6 +78,13 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
         : pub.screen === "summary" && pub.summary ? shownTeams(pub).filter((t) => pub.summary!.places?.[t.i] === 1)
         : pub.screen === "final" && pub.final ? shownTeams(pub).filter((t) => pub.final!.order.some((o) => o.team === t.i && o.place === 1)) : []).map((t) => ({ t: t.i, kind: mascotOf(picks, t.i), color: t.color }))}
         on={!pub.intro && !pub.paused && ["reveal", "summary", "final"].includes(pub.screen)} big={pub.screen !== "reveal"} first={5600} key={"walk" + pub.screen + (g?.key ?? "") + (g?.leg ?? "")} />
+      {/* (the owner's pick, 29 Nov: each team's "+N" flies up to its number in "This game" with its mascot riding it) */}
+      <RideChips id={"rc" + pub.screen + (g?.key ?? "") + (pub.qid ?? "")} on={!pub.paused && !pub.intro && pub.screen === "reveal" && !!g && g.key !== "stakes"}
+        teams={shownTeams(pub).map((t) => ({ t: t.i, kind: mascotOf(picks, t.i), color: t.color }))} />
+      {/* (the owner's pick, 29 Nov: the teams still thinking peek over the poster, the flag, the map, the photo, the picture,
+          the board, in a row; each ducks down when its team's answer is in) */}
+      <PeekLayer id={"pk" + pub.screen + (g?.key ?? "") + (pub.qid ?? "")} on={!pub.paused && !pub.intro && pub.screen === "q" && !!g && ((g.key === "quiz" && !!pub.theme) || ["flag", "map", "pin", "airport", "see"].includes(g.key))}
+        who={shownTeams(pub).map((t) => ({ t: t.i, kind: mascotOf(picks, t.i), color: t.color, in: !!pub.sent[t.i] }))} />
       {/* (idea 7, the owner's picks, 29 Nov: nobody gets it, a tumbleweed; every team gets it, the confetti; no steals with 3 to 8) */}
       <MomentLayer id={"mo" + pub.screen + (g?.key ?? "") + (pub.qid ?? "")} m={pub.screen === "reveal" && R && !pub.paused && g && !["majority", "fool", "stakes"].includes(g.key) && R.winners
         ? (R.winners.length === 0 ? { k: "none" } : shownTeams(pub).length > 1 && shownTeams(pub).every((t) => R.winners!.includes(t.i)) ? { k: "all" } : null) : null} />

@@ -35,6 +35,8 @@ import { AwardCards, d, PausedTv, WinSign } from "./TvBits";
 import { NightIntroTv } from "./NightIntro";
 import { useLiveCount } from "@/lib/liveCount";
 import { MomentLayer } from "./Moments";
+import { PeekLayer } from "./Peek";
+import { motionOff } from "./Marquee";
 
 const tc = (t?: 0 | 1 | null) => (t === 0 ? "var(--color-a)" : t === 1 ? "var(--color-b)" : "var(--color-gold)");
 
@@ -93,7 +95,8 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
   const [strolling, setStrolling] = useState<number | null>(null);
   /* who walks out (28 Nov, the owner): the team that scored at an answer, the team that won a round, the team that took
      a mini-game's leg (both, holding hands, when it's tied with a point each); nobody else */
-  const winners: (0 | 1)[] = pub.screen === "answer" ? (pub.result?.by != null ? [pub.result.by] : [])
+  /* (a steal: the thief's moment is the whole show, nobody walks out after it: 29 Nov, the owner) */
+  const winners: (0 | 1)[] = pub.screen === "answer" ? (pub.result?.by != null && !(pub.result.stolen && !motionOff()) ? [pub.result.by] : [])
     : pub.screen === "roundScore" ? (() => { const p = pub.roundPts ?? [0, 0]; return p[0] === p[1] ? [] : [p[0] > p[1] ? 0 : 1] as (0 | 1)[]; })()
     /* (Majority Rules: the team with more players in the majority, both if tied; Fool Me Twice: a team that scored;
        the Auction: the leg's winner. Every game's answer has its walk: 28 Nov, the owner) */
@@ -119,6 +122,12 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
       {MASCOT_SCREENS.includes(pub.screen) && <MascotCorners colors={[MANY_COLORS[0], MANY_COLORS[1]]} moods={moods2(pub, revealed)} away={strolling} show={inPlay2(pub)} low={(pub.screen === "ask" || pub.screen === "steal") && !!pub.theme} />}
       <MascotParade walkers={winners.map((t) => ({ t, kind: t ? k1 : k0, color: MANY_COLORS[t] }))} side={winners.length === 1 && winners[0] === 1 ? "r" : "l"} on={winners.length > 0 && !pub.intro}
         big={/Summary$/.test(pub.screen) || pub.screen === "auctionResult" || pub.screen === "final"} onAway={(ts) => setStrolling(ts?.[0] ?? null)} key={"walk" + key} />
+      {/* the two mascots that ride the points up, drawn once out of sight (components/Motion.tsx ride) */}
+      <span className="rider-tpl" aria-hidden>{([0, 1] as const).map((t) => <span key={t} data-rider={t}><Mascot kind={t ? k1 : k0} color={MANY_COLORS[t]} mood="right" size={40} /></span>)}</span>
+      {/* (the owner's pick, 29 Nov: the team answering peeks over the poster, the flag, the map, the photo, the picture, the
+          board; it ducks down when its answer is in) */}
+      <PeekLayer id={"pk" + key + (pub.qid ?? "")} on={!pub.paused && !pub.intro && ((pub.screen === "ask" || pub.screen === "steal") && !!pub.theme || ["flagQ", "mapQ", "pinQ", "airportQ", "seeQ"].includes(pub.screen))}
+        who={(pub.screen === "ask" || pub.screen === "steal" ? [pub.turn ?? 0] : [0, 1]).map((t) => ({ t, kind: t ? k1 : k0, color: MANY_COLORS[t], in: !!pub.sent?.[t as 0 | 1] || (pub.screen === "ask" || pub.screen === "steal" ? !!pub.pending : false) }))} />
       {/* (idea 7, the owner's picks: nobody scores, a tumbleweed; both get it, the confetti; a steal, the thief: 29 Nov) */}
       <MomentLayer id={"mo" + key + (pub.qid ?? "")} m={pub.screen === "answer" && pub.result ? (pub.result.by == null ? { k: "none" }
           : pub.result.stolen ? { k: "steal", thief: { kind: pub.result.by ? k1 : k0, color: MANY_COLORS[pub.result.by] }, victim: { kind: pub.result.by ? k0 : k1, color: MANY_COLORS[1 - pub.result.by] } } : null)

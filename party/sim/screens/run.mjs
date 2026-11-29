@@ -92,7 +92,7 @@ const TV_MEASURE = () => {
   /* (What Do You See?'s picture is enlarged inside its frame on purpose, the frame cropping it: the frame is checked, not the picture) */
   /* (and the points flying up into the totals: they pass over whatever lies between, as in every game) */
   /* (and the openings: the curtains slide off the stage and the spotlights reach past it, on purpose, then go: 28 Nov) */
-  const skip = (el) => el.closest(".op-curtains,.op-lights,.msc-walk,.moment,.hud-plus,.fly,.tv-glow,.confetti,.confetti-late,.win-flash,.win-ring,.lead-banner,.imad-bubble,.tv-cover,[aria-hidden=\"true\"] svg,.mq-beam,.mq-world,.mq-dust,.mq-floor,.plane-ico,.lectern-spot,.see-frame img,.fool-flap-b")
+  const skip = (el) => el.closest(".op-curtains,.op-lights,.msc-walk,.moment,.rider,.rider-tpl,.fly-many,.peek,.hud-plus,.fly,.tv-glow,.confetti,.confetti-late,.win-flash,.win-ring,.lead-banner,.imad-bubble,.tv-cover,[aria-hidden=\"true\"] svg,.mq-beam,.mq-world,.mq-dust,.mq-floor,.plane-ico,.lectern-spot,.see-frame img,.fool-flap-b")
     || (el.tagName === "svg" && el.closest("svg") !== el);
   const name = (el) => (el.className && typeof el.className === "string" ? "." + el.className.trim().split(/\s+/).slice(0, 3).join(".") : el.tagName.toLowerCase()) + ' "' + (el.textContent || "").trim().slice(0, 40) + '"';
   for (const el of scope.querySelectorAll("*")) {

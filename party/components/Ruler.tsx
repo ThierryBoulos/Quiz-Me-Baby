@@ -153,7 +153,7 @@ export function Ruler({ teams, ans, width, scale, after }: { teams: RulerTeam[];
                   so the cards, measured at the start, never grow into each other) */}
               {t.win && <span className={"trophy" + (after != null ? " pop-in" : "")} role="img" aria-label="takes it" style={p < 1 || !shown ? { visibility: "hidden" } : undefined}>🏆</span>}
               {t.guess == null ? <span className="off">no answer</span> : <><span className="v display text-right" style={scale ? { minWidth: showNum(t.guess).length + "ch" } : undefined}>{showNum(scale ? Math.round(t.guess * p) : t.guess)}</span>{!scale && <span className={"off" + (after != null ? " pop-in" : "")} style={shown ? undefined : { visibility: "hidden" }}>{off === 0 ? "spot on!" : "off by " + showNum(off!)}</span>}</>}
-              {t.pts != null && t.guess != null && <span className={"pts display" + (after != null ? " pop-in" : "")} style={p < 1 || !shown ? { visibility: "hidden" } : undefined}>+{t.pts}</span>}
+              {t.pts != null && t.guess != null && <span data-gain-src={t.pts > 0 ? i : undefined} className={"pts display" + (after != null ? " pop-in" : "")} style={p < 1 || !shown ? { visibility: "hidden" } : undefined}>+{t.pts}</span>}
             </div>
           </div>); })}
     </div>);

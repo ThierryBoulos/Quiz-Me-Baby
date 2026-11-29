@@ -40,7 +40,12 @@ export function MomentLayer({ m, id, at = 0.9 }: { m: Moment | null; id: string;
       c = window.setTimeout(() => setGone(true), at * 1000 + 2100);
     return () => { clearTimeout(a); clearTimeout(b); clearTimeout(c); };
   }, [id, m?.k, at]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => { if (!stage) return; stage.classList.toggle("moment-thief", on && m?.k === "steal"); return () => stage.classList.remove("moment-thief"); }, [on, stage, m?.k]);
+  /* (the steal is the whole show: the corner mascots step aside when the thief comes in and stay out of sight till the
+     next screen, so no sad one and no cheering one after it: 29 Nov, the owner) */
+  const [thief, setThief] = useState(false);
+  useEffect(() => { setThief(false); }, [id]);
+  useEffect(() => { if (on && m?.k === "steal") setThief(true); }, [on, m?.k]);
+  useEffect(() => { if (!stage) return; stage.classList.toggle("moment-thief", thief); return () => stage.classList.remove("moment-thief"); }, [thief, stage]);
   return (<span ref={setAnchor} hidden>{stage && on && m && createPortal(
     <div className={"moment mo-" + m.k} aria-hidden>
       {m.k === "none" && <><div className="mo-gust"><i /><i /><i /></div><div className="mo-roll"><div className="mo-spin"><Tumbleweed /></div></div><div className="mo-dust"><i /><i /><i /></div></>}

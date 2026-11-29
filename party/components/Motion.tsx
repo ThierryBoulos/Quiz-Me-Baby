@@ -50,8 +50,34 @@ function launch(root: HTMLElement | null, t: 0 | 1, n: number, pts: number) {
       { transform: at(mx, my, 1.05), opacity: 1, offset: 0.6 },
       { transform: at(x1, y1, 0.45), opacity: 0.35 },
     ], { duration: FLY_MS, delay: i * 90, easing: "cubic-bezier(.4,0,.6,1)", fill: "both" }).onfinish = () => el.remove();
+    if (i === 0 && pts > 0) ride(root, t, x0, y0, mx, my, x1, b, R, k);
   }
   return true;
+}
+
+/* THE MASCOT RIDES THE POINTS UP (29 Nov, the owner's pick from the jumping options, number 1, "across all mini-games"):
+   the scoring team's mascot sits on the "+2" (or the first coin) as it flies up; it lands on top of its team's score just
+   as the number turns over, bounces twice, and slides back down the outer side. It's only on the score once the points
+   have landed, so it never meets them. The TV draws the two mascots once, out of sight ([data-rider]); this copies one. */
+function ride(root: HTMLElement, t: 0 | 1, x0: number, y0: number, mx: number, my: number, x1: number, b: DOMRect, R: DOMRect, k: number) {
+  const tpl = root.querySelector(`[data-rider="${t}"] > .msc`); if (!tpl) return;
+  const el = document.createElement("div"); el.className = "rider"; el.appendChild(tpl.cloneNode(true));
+  const plate = (root.querySelector(`[data-score="${t}"]`)?.closest(".hud-team") ?? null) as HTMLElement | null;
+  const top = ((plate ? plate.getBoundingClientRect().top : b.top) - R.top) / k;
+  const h = 46, land = Math.max(h / 2 + 2, top - h / 2 + 4), out = t ? 1 : -1, T = FLY_MS + 1500, f = (ms: number) => ms / T;
+  el.style.left = x0 + "px"; el.style.top = y0 + "px";
+  root.appendChild(el);
+  const at = (x: number, y: number, r = 0) => `translate(${x - x0}px, ${y - y0}px) translate(-50%, -50%) rotate(${r}deg)`;
+  el.animate([
+    { transform: at(x0, y0 - 40), opacity: 0 },
+    { transform: at(x0, y0 - 56), opacity: 1, offset: f(FLY_MS * 0.15) },
+    { transform: at(mx, my - 48), opacity: 1, offset: f(FLY_MS * 0.6) },
+    { transform: at(x1, land), offset: f(FLY_MS) },
+    { transform: at(x1, land - 22), offset: f(FLY_MS + 230) }, { transform: at(x1, land), offset: f(FLY_MS + 460) },
+    { transform: at(x1, land - 12), offset: f(FLY_MS + 640) }, { transform: at(x1, land), offset: f(FLY_MS + 820) },
+    { transform: at(x1 + out * 70, land + 30, out * 25), opacity: 1, offset: f(FLY_MS + 1150) },
+    { transform: at(x1 + out * 110, land + 170, out * 40), opacity: 0 },
+  ], { duration: T, easing: "cubic-bezier(.4,0,.6,1)", fill: "both" }).onfinish = () => el.remove();
 }
 
 /* The scores the top bar shows: the real ones, except that one going up waits for its points to land. Down (a
