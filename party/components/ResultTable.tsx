@@ -5,14 +5,17 @@
 import type { ReactNode } from "react";
 import { FitLine } from "./Fit";
 import { LetterRound } from "./many/PartsMany";
+import { ResultMascot } from "./PhoneMascot";
 
 export type Tone = "ok" | "no" | "mid";
 export type RRow = { team: number; name: string; color: string; letter: string; place?: number | null; val: ReactNode; sub?: ReactNode;
   ok?: boolean | null; end?: ReactNode; me?: boolean };
 
 /* "✓ Your team: 1st · +3", "✗ Your team: wrong", "Your team: 310 km off" */
+/* (with your team's mascot beside it, on a captain's or a player's phone: smiling when you got it, sad when you didn't:
+   29 Nov, the owner, components/PhoneMascot.tsx) */
 export function YouPill({ text, tone }: { text: string; tone: Tone }) {
-  return <div className="flex justify-center"><span className={"you-pill " + tone} role="status" aria-live="polite">{tone === "ok" ? "✓ " : tone === "no" ? "✗ " : ""}{text}</span></div>;
+  return <div className="flex justify-center items-center gap-2"><ResultMascot tone={tone} /><span className={"you-pill " + tone} role="status" aria-live="polite">{tone === "ok" ? "✓ " : tone === "no" ? "✗ " : ""}{text}</span></div>;
 }
 
 /* the question (small), the answer (big, gold), the fact under it; label only where the gold word isn't the answer

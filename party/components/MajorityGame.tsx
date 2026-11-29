@@ -13,6 +13,7 @@ import { d } from "./TvBits";
 import { FitLine } from "./Fit";
 import { motionOff } from "./Marquee";
 import { Mascot, mascotOf, useMascotPicks } from "./Mascot";
+import { WaitMascot } from "./PhoneMascot";
 
 export type MrTeam = { name: string; color: string };
 export type MrEntry = { name: string; team: number; here?: boolean; out?: boolean };
@@ -209,7 +210,7 @@ export function MajorityPad({ code, me, qid, k, options, onList, why, up, answer
     return <p className="text-center font-bold text-18" role="status" style={{ color: right ? "var(--color-ok)" : "var(--color-no)" }}>{MAJ.mine(picked, right)}</p>;
   }
   if (up !== "q" || paused) return null;
-  if (picked) return <p className="text-center font-bold text-16" role="status">Locked in. The answer comes up when the time&rsquo;s up.</p>;
+  if (picked) return <><WaitMascot seed={picked} /><p className="text-center font-bold text-16" role="status">Locked in. The answer comes up when the time&rsquo;s up.</p></>;
   const tap = (pick: string) => {
     const t = newTap();
     setMine({ key: k, pick, tap: t }); setNo(null); buzzHand(15);

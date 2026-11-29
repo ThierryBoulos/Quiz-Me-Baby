@@ -1,0 +1,60 @@
+"use client";
+/* MOMENTS WITH THEIR OWN SCENE (idea 7, the owner's picks, 29 Nov). On the TV, once, a moment after the answer is up:
+   - nobody scores: a tumbleweed rolls across the floor, bouncing, a little dust where it lands, a gust behind it
+     ("the stage plays the tumbleweed, but more realistic");
+   - every team gets it: two spotlights swing in and confetti cannons fire from both corners (option A);
+   - a steal comes off (2 teams: there are no steals with 3 to 8): the stealing team's mascot tiptoes in in a burglar's
+     mask, takes the gold star from the other team's mascot and runs off with it in a sack (option B);
+   - the lead changing hands: nothing here (it goes with the leaderboard screen, still to come).
+   It plays on the stage itself (1280 by 720), over everything, touching nothing; the corner mascots step aside while the
+   thief is on. Motion off: no moments. */
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
+import { Mascot } from "./Mascot";
+import { motionOff } from "./Marquee";
+
+export type Moment = { k: "none" } | { k: "all" } | { k: "steal"; thief: { kind: number; color: string }; victim: { kind: number; color: string } };
+
+/* the tumbleweed: a ball of dry twigs, tangled, drawn once (the same every time: a seeded tangle) */
+const TWIGS = (() => { let x = 7; const r = () => { x = (x * 16807) % 2147483647; return x / 2147483647; }; const out: string[] = [];
+  for (let i = 0; i < 46; i++) { const a = r() * Math.PI * 2, b = a + 1.2 + r() * 2.2, rr = 18 + r() * 30, cx = 60 + Math.cos(a) * r() * 16, cy = 60 + Math.sin(a) * r() * 16;
+    const p = (t: number, k: number) => [cx + Math.cos(t) * rr * k, cy + Math.sin(t) * rr * k].map((v) => v.toFixed(1)).join(" ");
+    out.push(`M${p(a, 1)} Q${p((a + b) / 2, 1.25 + r() * .35)} ${p(b, 1)}`); }
+  return out; })();
+function Tumbleweed() {
+  return (<svg viewBox="0 0 120 120" className="mo-tw" aria-hidden>
+    <g fill="none" strokeLinecap="round">
+      {TWIGS.map((d, i) => <path key={i} d={d} stroke={["#b08850", "#8c6a3c", "#c9a46c", "#73552d"][i % 4]} strokeWidth={i % 5 === 0 ? 2.6 : i % 3 === 0 ? 1.2 : 1.8} opacity={.92} />)}
+    </g></svg>);
+}
+const CONF = ["#31c9f7", "#ff4d82", "#3ddc84", "#f5c518", "#b18cff", "#ff9f43", "#ffffff"];
+
+export function MomentLayer({ m, id, at = 0.9 }: { m: Moment | null; id: string; at?: number }) {
+  const [stage, setStage] = useState<HTMLElement | null>(null), [on, setOn] = useState(false);
+  const [anchor, setAnchor] = useState<HTMLSpanElement | null>(null), [gone, setGone] = useState(false);
+  useEffect(() => { setStage((anchor?.closest(".tv-stage") as HTMLElement | null) ?? null); }, [anchor]);
+  useEffect(() => {
+    setOn(false); setGone(false); if (!m || motionOff()) return;
+    /* (the thief: the other mascot's face falls the moment its star goes, a little under half way) */
+    const a = window.setTimeout(() => setOn(true), at * 1000), b = window.setTimeout(() => setOn(false), at * 1000 + (m.k === "steal" ? 4700 : 3800)),
+      c = window.setTimeout(() => setGone(true), at * 1000 + 2100);
+    return () => { clearTimeout(a); clearTimeout(b); clearTimeout(c); };
+  }, [id, m?.k, at]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (!stage) return; stage.classList.toggle("moment-thief", on && m?.k === "steal"); return () => stage.classList.remove("moment-thief"); }, [on, stage, m?.k]);
+  return (<span ref={setAnchor} hidden>{stage && on && m && createPortal(
+    <div className={"moment mo-" + m.k} aria-hidden>
+      {m.k === "none" && <><div className="mo-gust"><i /><i /><i /></div><div className="mo-roll"><div className="mo-spin"><Tumbleweed /></div></div><div className="mo-dust"><i /><i /><i /></div></>}
+      {m.k === "all" && <>
+        <div className="mo-beams"><b className="l" /><b className="r" /></div>
+        {(["l", "r"] as const).map((s) => <div key={s} className={"mo-cannon " + s}>{Array.from({ length: 34 }, (_, i) => {
+          const ang = (s === "l" ? 1 : -1) * (14 + ((i * 37) % 46)), dist = 380 + ((i * 53) % 260);
+          return <i key={i} style={{ ["--ang" as string]: ang + "deg", ["--dist" as string]: dist + "px", ["--c" as string]: CONF[i % CONF.length], ["--t" as string]: (i % 9) * 0.035 + "s", ["--sp" as string]: ((i * 97) % 720 - 360) + "deg" }} />; })}</div>)}
+      </>}
+      {m.k === "steal" && <>
+        <div className="mo-victim"><Mascot kind={m.victim.kind} color={m.victim.color} mood={gone ? "wrong" : "idle"} size={70} key={gone ? "w" : "i"} /><span className="mo-star"><svg viewBox="0 0 40 40"><polygon points="20,2 25,15 39,15 28,24 32,38 20,30 8,38 12,24 1,15 15,15" fill="#f5c518" stroke="#8a6a0a" strokeWidth="1.5" /></svg></span></div>
+        <div className="mo-thief"><span className="who"><Mascot kind={m.thief.kind} color={m.thief.color} mood="think" size={70} />
+          <svg className="mask" viewBox="0 0 60 20"><path d="M2 6 Q30 -2 58 6 L56 14 Q44 18 34 12 L26 12 Q16 18 4 14 Z" fill="#15172a" /><ellipse cx="18" cy="9" rx="6" ry="3.5" fill="#fff" /><ellipse cx="42" cy="9" rx="6" ry="3.5" fill="#fff" /></svg></span>
+          <span className="sack"><svg viewBox="0 0 50 56"><path d="M14 14 Q6 30 8 46 Q10 54 25 54 Q40 54 42 46 Q44 30 36 14 Z" fill="#8a6a4a" stroke="#4a3220" strokeWidth="2" /><path d="M14 14 L36 14 L30 6 L20 6 Z" fill="#6b4f33" /><polygon points="25,22 28,30 36,30 30,35 32,43 25,38 18,43 20,35 14,30 22,30" fill="#f5c518" /></svg></span></div>
+      </>}
+    </div>, stage)}</span>);
+}

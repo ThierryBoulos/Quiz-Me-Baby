@@ -35,6 +35,7 @@ import { useTabLock } from "@/lib/tabLock";
 import { useLiveRoom } from "@/lib/liveCount";
 import { useWakeLock } from "@/lib/wakeLock";
 import { cap1, TEAM_MAX, useAwayWatch, notReadyWhy, readyToStart, starter, teamName, usePresence, useRoom, type Member } from "@/lib/room";
+import { MyTeam } from "@/components/PhoneMascot";
 
 
 /* THE PHONE. In the lobby: pick a side, take the captaincy (one per team),
@@ -517,7 +518,7 @@ export default function PhoneRoom() {
               : <>
                   {!host && <button type="button" className="btn btn-block" onClick={() => setPanel(true)}>The night needs a host. Tap here to be it</button>}
                   {mine.role === "player" && !myCaptain && <button className="btn btn-gold btn-block" disabled={busy} onClick={() => claim("captain")}>Your team has no captain. Make me captain</button>}
-                  <PhoneMany pub={room.state.pub as PubMany} me={mine} code={code} members={members} />
+                  <MyTeam.Provider value={mine.role !== "host" ? (mine.team ?? null) : null}><PhoneMany pub={room.state.pub as PubMany} me={mine} code={code} members={members} /></MyTeam.Provider>
                 </>)
             : <section className="card text-center enter flex-1 grid place-items-center"><div><div className="eyebrow">Game on</div><h1 className="display text-44 mt-2">{noTv ? "Get ready" : "Eyes on the TV"}</h1></div></section>
         ) : !pub ? (
@@ -531,10 +532,10 @@ export default function PhoneRoom() {
               go={mine.role === "host" ? () => void sendMove({ type: "ui/introGo" }) : mine.role === "captain" && I.go != null ? capGo : undefined}
               goAt={mine.role === "captain" && !lead && pub.nextOpenAt ? pub.nextOpenAt : undefined} />; })()
         : mine.role === "host" ? <HostGame pub={pub} secret={secret} send={sendMove} fire={fireMove} busy={busy || waiting} />
-          : mine.role === "captain" ? <CaptainGame pub={pub} me={mine} members={members} code={code} hold={waiting} />
+          : mine.role === "captain" ? <MyTeam.Provider value={mine.team ?? null}><CaptainGame pub={pub} me={mine} members={members} code={code} hold={waiting} /></MyTeam.Provider>
           : <>
               {!myCaptain && <button className="btn btn-gold btn-block" disabled={busy} onClick={() => claim("captain")}>Your team has no captain. Make me captain</button>}
-              <PlayerGame pub={pub} me={mine} members={members} code={code} />
+              <MyTeam.Provider value={mine.team ?? null}><PlayerGame pub={pub} me={mine} members={members} code={code} /></MyTeam.Provider>
             </>
       ) : mine.role === "host" ? (
         <>

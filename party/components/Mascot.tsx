@@ -70,6 +70,9 @@ export function Mascot({ kind, color, mood = "idle", size = 80, delay = 0, class
             : (<g><ellipse cx="38" cy="52" rx="9" ry="10.5" fill="#fff" /><ellipse cx="62" cy="52" rx="9" ry="10.5" fill="#fff" />
               <g className="pu"><circle cx="39" cy="54" r="4.8" fill="#15172a" /><circle cx="63" cy="54" r="4.8" fill="#15172a" /><circle cx="41" cy="52" r="1.6" fill="#fff" /><circle cx="65" cy="52" r="1.6" fill="#fff" /></g>
               <rect className="lid" x="28" y="41" width="20" height="22" rx="10" fill={color} /><rect className="lid" x="52" y="41" width="20" height="22" rx="10" fill={color} /></g>)}
+          {/* (the phone's result, 29 Nov: a tear when your team missed, rosy cheeks when it got it) */}
+          <g className="fx tear"><path d="M31 61 q4 7 0 10 q-4 -3 0 -10z" fill="#8fd3ff" stroke="#15172a" strokeWidth="1" /></g>
+          <g className="fx blush" fill="#ff7aa8"><ellipse cx="24" cy="66" rx="6" ry="3.5" /><ellipse cx="76" cy="66" rx="6" ry="3.5" /></g>
           <g fill="none" stroke="#15172a" strokeWidth="3" strokeLinecap="round"><path className="mo sm" d="M42 70 Q50 77 58 70" /><path className="mo fr" d="M42 75 Q50 68 58 75" /><path className="mo fl" d="M42 72 H58" /></g>
           <ellipse className="mo op" cx="50" cy="72" rx="4.5" ry="5" fill="#15172a" />
           <path className="mo big" d="M38 68 Q50 86 62 68 Z" fill="#15172a" />

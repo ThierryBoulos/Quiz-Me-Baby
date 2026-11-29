@@ -35,6 +35,7 @@ import { FlagTv } from "../Flag";
 import { answerLast, SentLine, TeamCalls } from "../TeamCalls";
 import { ComebackIntro, ComebackQTv, ComebackResult, ComebackRevealTv } from "../Comeback";
 import { BallotsMany, BarrelsMany, BarsMany, PilesMany, WordsMany, BoardMany, BubblesMany, byDistance, DartboardMany, FlapsMany, GlassesMany, LecternsMany, FlagPoleMany, PinsMapMany, finalCols, HudMany, IntroMany, kmOf, leader, paid, RowsMany, takes, resultDone } from "./PartsMany";
+import { MomentLayer } from "../Moments";
 
 /* a mini-game's reveal: no drumroll, so its pieces land straight away (the same moves, a shorter beat) */
 const QUICK = { ["--beat" as string]: ".15s" };
@@ -75,6 +76,9 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
         : pub.screen === "summary" && pub.summary ? shownTeams(pub).filter((t) => pub.summary!.places?.[t.i] === 1)
         : pub.screen === "final" && pub.final ? shownTeams(pub).filter((t) => pub.final!.order.some((o) => o.team === t.i && o.place === 1)) : []).map((t) => ({ t: t.i, kind: mascotOf(picks, t.i), color: t.color }))}
         on={!pub.intro && !pub.paused && ["reveal", "summary", "final"].includes(pub.screen)} big={pub.screen !== "reveal"} first={5600} key={"walk" + pub.screen + (g?.key ?? "") + (g?.leg ?? "")} />
+      {/* (idea 7, the owner's picks, 29 Nov: nobody gets it, a tumbleweed; every team gets it, the confetti; no steals with 3 to 8) */}
+      <MomentLayer id={"mo" + pub.screen + (g?.key ?? "") + (pub.qid ?? "")} m={pub.screen === "reveal" && R && !pub.paused && g && !["majority", "fool", "stakes"].includes(g.key) && R.winners
+        ? (R.winners.length === 0 ? { k: "none" } : shownTeams(pub).length > 1 && shownTeams(pub).every((t) => R.winners!.includes(t.i)) ? { k: "all" } : null) : null} />
       {/* the night's intro, before the first game: the plan, until the host's Let's go */}
       {pub.intro && <NightIntroTv intro={pub.intro} who={`${host || "The host"} starts the game`} />}
       {/* the host paused it: the question hides until the clock restarts, as with two teams */}

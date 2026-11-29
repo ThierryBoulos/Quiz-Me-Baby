@@ -50,6 +50,7 @@ import { FoolFact, FoolHostCard, FoolOptions, FoolPredict, FoolReveal, FoolStatu
 import { FOOL_MAX } from "@/lib/fool";
 import { SeeCredit, SeePicture, SeeTicks, seeWho } from "../See";
 import { SK_TOP_CAP, SK_TOP_PLAYER, SK_TOP_REVEAL, skBetLine, skLevelWord, skRevealPill, skSumPill } from "@/lib/stakes";
+import { WaitMascot } from "../PhoneMascot";
 
 /* the host's answer card: read straight from the secrets row (only the TV and the host can) */
 /* (only the one for this very question: the TV writes the screen first and the answer just after, so a read in between
@@ -520,8 +521,8 @@ export function PhoneMany({ pub, me, code, members = [] }: { pub: PubMany; me: M
               <div className="text-13 text-[var(--color-ink-3)]">Say it out loud too! Wrong, and you&rsquo;re out of this picture.</div>
             </div>)}
         </>); })()
-        : sentMine ? <p className="text-center font-bold text-16" role="status">
-            {`Locked in${sentTxt && g.key !== "pin" ? `: ${sentTxt}` : ""}.`}</p>
+        : sentMine ? <><WaitMascot seed={pub.qid ?? ""} /><p className="text-center font-bold text-16" role="status">
+            {`Locked in${sentTxt && g.key !== "pin" ? `: ${sentTxt}` : ""}.`}</p></>
           : g.key === "pin" ? (
             <div className="flex flex-col gap-2">
               <p className="text-center text-13 text-[var(--color-ink-3)]">{pin ? "Tap anywhere to move your pin, or drag it. Zoom in (pinch, or +) to place it exactly, then Lock in." : "Tap the map to drop your pin. You can move it until you lock in."}</p>
@@ -572,7 +573,7 @@ export function PhoneMany({ pub, me, code, members = [] }: { pub: PubMany; me: M
           <SuggestBox id="msug" label={<>Suggest to {T[mine]?.captain || "your captain"}</>} value={sug} set={setSug} send={() => void suggest()} max={80} number={g.key === "closest"}
             placeholder={g.key === "closest" ? "A number" : "Your answer"} np={np} sent={sugSent} noFill />)
           /* (once the captain has sent it, say so: 12 Nov) */
-          : g.key === "see" ? null : <Line>{cb && cbOut ? CB_OUT : cb && !cbIn ? cbLine : mine != null && pub.sent[mine] ? <>Locked in. The answer comes up when the time&rsquo;s up.</> : "Your captain answers this one."}</Line>}
+          : g.key === "see" ? null : <>{!(cb && (cbOut || !cbIn)) && mine != null && pub.sent[mine] && <WaitMascot seed={pub.qid ?? ""} />}<Line>{cb && cbOut ? CB_OUT : cb && !cbIn ? cbLine : mine != null && pub.sent[mine] ? <>Locked in. The answer comes up when the time&rsquo;s up.</> : "Your captain answers this one."}</Line></>}
       </>)}
 
       {/* the result, on every phone that isn't the host's: who takes it, the answer, then the rows */}

@@ -47,6 +47,7 @@ import { FitLine } from "./Fit";
 import { ComebackIntro, ComebackResult, ComebackStatus } from "./Comeback";
 import { CB_TOP_CAP, CB_TOP_PLAYER, cbResultHead, cbRevealHead, cbSumPill, cbTopWatch, cbYouPill, COMEBACK_TITLE } from "@/lib/comeback";
 import { AskHead, battleNeeds, Board, comebackTeams, decidedCall, decidedHead, decidedSub, FlagImg, PinPhoto, pinMarks, LifelineStrip, MiniIntro, RoundIntro, RulingPicker, ScoreBoard, silent, SuddenRules, TEAM_HEX, tieCall, tieHead, Verdict } from "./GameParts";
+import { WaitMascot } from "./PhoneMascot";
 
 const tc = (t?: 0 | 1 | null) => (t === 0 ? "var(--color-a)" : t === 1 ? "var(--color-b)" : "var(--color-gold)");
 export const ANSWERING = ["ask", "steal", "miniQ", "flagQ", "seeQ", "dishQ", "mapQ", "sayQ", "pinQ", "airportQ", "majorityQ", "rouletteQ", "stakesQ", "foolWrite", "foolPick", "sudden", "battleQ", "battleTie", "comebackQ"];
@@ -1403,7 +1404,7 @@ export function PlayerGame({ pub, me, members, code }: { pub: Pub; me: Member; m
       <WaitingForHost pub={pub} members={members} />
       {canBuzz && <BuzzPad color={tc(mine)} buzzed={buzzed} buzz={() => { setBuzzed(true); void sendAction(code, "buzz", {}).catch(() => setBuzzed(false)); }} />}
       {/* the captain has sent: the players are told, as with 3 to 8 teams (23 Nov, the owner) */}
-      {!pub.paused && ["miniQ", "flagQ", "mapQ", "sayQ", "pinQ", "airportQ", "rouletteQ", "stakesQ"].includes(pub.screen) && pub.sent?.[mine] && <p className="text-center font-bold text-16" role="status">Locked in. The answer comes up when the time&rsquo;s up.</p>}
+      {!pub.paused && ["miniQ", "flagQ", "mapQ", "sayQ", "pinQ", "airportQ", "rouletteQ", "stakesQ"].includes(pub.screen) && pub.sent?.[mine] && <><WaitMascot seed={pub.qid ?? ""} /><p className="text-center font-bold text-16" role="status">Locked in. The answer comes up when the time&rsquo;s up.</p></>}
       {canSuggest && <SuggestBox id="sug" label={pub.screen === "foolWrite" ? FOOL.suggest(cap?.name || "your captain") : `Suggest to ${cap?.name || "your captain"}`} value={text} set={setText} send={() => void suggest()}
         max={pub.screen === "foolWrite" ? FOOL_MAX : 80} number={pub.screen === "miniQ"} placeholder={pub.screen === "miniQ" ? "A number" : pub.screen === "foolWrite" ? FOOL.suggestHint : "Your answer"}
         np={np} limit={pub.screen === "foolWrite" ? FOOL.limit : undefined} sent={sent} />}
@@ -1720,7 +1721,7 @@ export function CaptainGame({ pub, me, members, code, hold = false }: { pub: Pub
           <button className="btn btn-gold btn-lg btn-block dock" disabled={busy || !pinAt} onClick={() => void sendPin()}>Lock in</button>
         </div>)}
       {!canType && sentHere && !(sc === "seeQ" && pub.see?.out?.[mine]) && (["miniQ", "flagQ", "seeQ", "mapQ", "sayQ", "pinQ", "airportQ", "rouletteQ", "stakesQ"].includes(sc) || (myTurn && !pub.pending) || (BUZZ_SCREENS.includes(sc) && pub.buzz === mine && !pub.pending)) && (
-        <p className="text-center font-bold text-16" role="status">Locked in{sentTxt && sc !== "pinQ" ? `: ${sentTxt}` : ""}.</p>)}
+        <><WaitMascot seed={pub.qid ?? ""} /><p className="text-center font-bold text-16" role="status">Locked in{sentTxt && sc !== "pinQ" ? `: ${sentTxt}` : ""}.</p></>)}
       {sc === "pinQ" && sentHere && pinAt && <PinMap value={pinAt} color={TEAM_HEX[mine]} height="min(40vh, 340px)" label="Your pin" />}
 
       {/* the lifelines: everyone sees them; the captain whose question it is taps */}

@@ -26,6 +26,7 @@ import { SideSlot, useSideways } from "@/components/Side";
 import { Setup } from "@/components/Setup";
 import { SetupMany } from "@/components/many/LineupMany";
 import { DEFAULTS } from "@/lib/settings";
+import { MyTeam } from "@/components/PhoneMascot";
 
 const JOIN = { url: "https://quizmebaby.app/join/ABCD", code: "ABCD" };
 /* the night was played on a clock of its own: move its times to now, so clocks and animations run as they did */
@@ -165,10 +166,12 @@ export default function Screens() {
         </div>
         <SideSlot.Provider value={sideways ? sideSlot : null}>
         <div className="main">
+          <MyTeam.Provider value={role !== "host" ? (me.team ?? null) : null}>
           {many ? <PhoneMany pub={pub} me={me} code="ABCD" members={members} />
             : role === "host" ? <HostGame pub={pub} secret={secret} send={send} busy={false} />
             : role === "cap" ? <CaptainGame pub={pub} me={me} members={members} code="ABCD" />
             : <PlayerGame pub={pub} me={me} members={members} code="ABCD" />}
+          </MyTeam.Provider>
         </div>
         </SideSlot.Provider>
       </main>

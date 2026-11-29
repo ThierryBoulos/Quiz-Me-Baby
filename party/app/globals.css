@@ -2080,3 +2080,69 @@ html[data-motion="off"] .msc-cap, html[data-motion="off"] .msc-cup, html[data-mo
   .lvl-row, .lvl-wrap { gap: 4px; margin-left: -10px; margin-right: -10px; }
   .lvl-row .chip, .lvl-row.compact .chip, .lvl-row:has(> :nth-child(5)) .chip, .lvl-wrap .lvl-chip { padding-left: 1px; padding-right: 1px; }
 }
+
+/* ---- your mascot on your phone during a game (29 Nov, the owner's picks C and D: components/PhoneMascot.tsx) ---- */
+.msc.wrong.cry .fx.tear { opacity: 1; animation: mscTear 1.6s ease-in .5s infinite; }
+@keyframes mscTear { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 80% { transform: translateY(9px); opacity: 1; } 100% { transform: translateY(12px); opacity: 0; } }
+.msc.right.res-msc .fx.blush { opacity: .75; }
+.res-msc { flex: none; }
+.wait-msc { position: relative; display: flex; justify-content: center; padding-top: 30px; }
+.wait-msc .wm-balls { position: absolute; top: 0; left: 50%; width: 0; height: 0; }
+.wait-msc .wm-balls i { position: absolute; left: -5px; top: 0; width: 10px; height: 10px; border-radius: 50%; box-shadow: 0 0 0 1.5px #15172a; animation: wmJuggle 1.35s linear infinite; }
+.wait-msc .wm-balls i:nth-child(2) { animation-delay: -.45s; } .wait-msc .wm-balls i:nth-child(3) { animation-delay: -.9s; }
+@keyframes wmJuggle { 0% { transform: translate(-20px, 30px); } 25% { transform: translate(-8px, 2px); } 50% { transform: translate(20px, 30px); } 75% { transform: translate(8px, 2px); } 100% { transform: translate(-20px, 30px); } }
+.wait-msc.juggle .msc .arm.l { animation: wmArmL .34s ease-in-out infinite alternate; } .wait-msc.juggle .msc .arm.r { animation: wmArmR .34s ease-in-out infinite alternate; animation-delay: -.17s; }
+@keyframes wmArmL { from { transform: rotate(110deg); } to { transform: rotate(150deg); } }
+@keyframes wmArmR { from { transform: rotate(-110deg); } to { transform: rotate(-150deg); } }
+.wait-msc .wm-z { position: absolute; top: 2px; left: 50%; margin-left: 14px; }
+.wait-msc.doze .msc .lid { animation: none; transform: scaleY(1); }
+.wait-msc.doze .msc .bod { animation: wmBreathe 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes wmBreathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.035, .98); } }
+html[data-motion="off"] .wait-msc .wm-balls i, html[data-motion="off"] .wait-msc .msc .arm, html[data-motion="off"] .wait-msc .msc .bod, html[data-motion="off"] .msc.wrong.cry .fx.tear { animation: none; }
+
+/* ---- moments with their own scene (idea 7, the owner's picks, 29 Nov: components/Moments.tsx), in the stage's px ---- */
+.moment { position: absolute; inset: 0; pointer-events: none; z-index: 40; overflow: hidden; }
+.tv-stage.moment-thief .msc-corner { opacity: 0; transition: opacity .3s; }
+html[data-motion="off"] .moment { display: none; }
+/* nobody scores: the tumbleweed bounces across the floor, right to left, rolling; dust where it lands; a gust ahead */
+.mo-roll { position: absolute; left: 0; bottom: 2px; width: 84px; height: 84px; animation: moRoll 3.6s linear forwards; }
+.mo-roll svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 8px 6px rgba(0,0,0,.45)); }
+.mo-spin { width: 100%; height: 100%; animation: moSpin .85s linear infinite; }
+@keyframes moSpin { to { transform: rotate(-360deg); } }
+@keyframes moRoll {
+  0% { transform: translate(1340px, 0); animation-timing-function: cubic-bezier(.2,.6,.4,1); }
+  12% { transform: translate(1160px, -34px); animation-timing-function: cubic-bezier(.6,0,.8,.4); }
+  24% { transform: translate(980px, 0); animation-timing-function: cubic-bezier(.2,.6,.4,1); }
+  36% { transform: translate(820px, -24px); animation-timing-function: cubic-bezier(.6,0,.8,.4); }
+  48% { transform: translate(660px, 0); animation-timing-function: cubic-bezier(.2,.6,.4,1); }
+  60% { transform: translate(510px, -16px); animation-timing-function: cubic-bezier(.6,0,.8,.4); }
+  72% { transform: translate(360px, 0); animation-timing-function: cubic-bezier(.2,.6,.4,1); }
+  84% { transform: translate(200px, -9px); animation-timing-function: cubic-bezier(.6,0,.8,.4); }
+  92% { transform: translate(90px, 0); } 100% { transform: translate(-170px, 0); } }
+.mo-dust i { position: absolute; bottom: 0; width: 90px; height: 26px; margin-left: -45px; border-radius: 50%; background: radial-gradient(closest-side, rgba(214,190,150,.55), transparent); opacity: 0; animation: moDust .9s ease-out forwards; }
+.mo-dust i:nth-child(1) { left: 1032px; animation-delay: .86s; } .mo-dust i:nth-child(2) { left: 712px; animation-delay: 1.73s; } .mo-dust i:nth-child(3) { left: 412px; animation-delay: 2.6s; }
+@keyframes moDust { 0% { opacity: .9; transform: scale(.4); } 100% { opacity: 0; transform: scale(1.6, 1.2) translateY(-8px); } }
+.mo-gust i { position: absolute; right: 0; height: 2px; width: 260px; border-radius: 2px; background: linear-gradient(90deg, transparent, rgba(225,212,185,.55), transparent); opacity: 0; animation: moGust 2.4s ease-in-out forwards; }
+.mo-gust i:nth-child(1) { bottom: 60px; } .mo-gust i:nth-child(2) { bottom: 30px; animation-delay: .35s; width: 200px; } .mo-gust i:nth-child(3) { bottom: 82px; animation-delay: .7s; width: 160px; }
+@keyframes moGust { 0% { transform: translateX(80px); opacity: 0; } 25% { opacity: 1; } 100% { transform: translateX(-1400px); opacity: 0; } }
+/* every team gets it: two spotlights swing in, confetti cannons fire from both corners */
+.mo-beams b { position: absolute; top: -80px; width: 300px; height: 880px; margin-left: -150px; background: linear-gradient(180deg, rgba(255,244,200,.42), rgba(255,244,200,0) 85%); clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%); transform-origin: 50% 0; filter: blur(2px); opacity: 0; animation: moBeam 3.6s ease-in-out forwards; }
+.mo-beams .l { left: 180px; --a: -28deg; --b: 18deg; } .mo-beams .r { left: 1100px; --a: 28deg; --b: -18deg; }
+@keyframes moBeam { 0% { opacity: 0; transform: rotate(var(--a)); } 15% { opacity: 1; } 55% { transform: rotate(var(--b)); } 85% { opacity: 1; } 100% { opacity: 0; transform: rotate(calc(var(--b) * .3)); } }
+.mo-cannon { position: absolute; bottom: 0; width: 0; height: 0; } .mo-cannon.l { left: 60px; } .mo-cannon.r { left: 1220px; }
+.mo-cannon i { position: absolute; left: -5px; bottom: 0; width: 10px; height: 17px; border-radius: 2px; background: var(--c); opacity: 0; animation: moConf 3.2s cubic-bezier(.12,.72,.32,1) forwards; animation-delay: var(--t); }
+@keyframes moConf { 0% { opacity: 1; transform: rotate(var(--ang)) translateY(0) rotate(0); } 55% { opacity: 1; transform: rotate(var(--ang)) translateY(calc(var(--dist) * -1)) rotate(var(--sp)); }
+  100% { opacity: 0; transform: rotate(calc(var(--ang) * .4)) translateY(calc(var(--dist) * -.55)) rotate(calc(var(--sp) * 2)); } }
+/* a steal: the thief tiptoes in from the right in its mask, takes the star, turns and runs off with it in a sack */
+.mo-victim { position: absolute; left: 150px; bottom: 4px; }
+.mo-star { position: absolute; left: 54px; top: -8px; width: 30px; animation: moStar 4.7s steps(1) forwards; }
+.mo-star svg, .mo-thief .sack svg { display: block; width: 100%; }
+@keyframes moStar { 0% { opacity: 1; } 45% { opacity: 0; } 100% { opacity: 0; } }
+.mo-thief { position: absolute; left: 0; bottom: 4px; display: flex; align-items: flex-end; animation: moThief 4.7s ease-in-out forwards; }
+.mo-thief .who { position: relative; display: inline-block; animation: moTiptoe .32s ease-in-out infinite alternate; }
+.mo-thief .mask { position: absolute; left: 22%; top: 43%; width: 56%; }
+.mo-thief .sack { width: 46px; margin-left: -12px; opacity: 0; animation: moSack 4.7s steps(1) forwards; }
+@keyframes moThief { 0% { transform: translateX(1320px) scaleX(-1); } 38% { transform: translateX(232px) scaleX(-1); } 42% { transform: translate(232px, -16px) scaleX(-1); }
+  46% { transform: translate(232px, 0) scaleX(-1); } 50% { transform: translateX(232px) scaleX(1); } 100% { transform: translateX(1420px) scaleX(1); } }
+@keyframes moTiptoe { from { transform: translateY(0) rotate(-3deg); } to { transform: translateY(-6px) rotate(3deg); } }
+@keyframes moSack { 0% { opacity: 0; } 46% { opacity: 1; } 100% { opacity: 1; } }
