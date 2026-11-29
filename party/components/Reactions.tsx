@@ -39,7 +39,7 @@ export function ReactIcon({ id, team, size, still }: { id: ReactId; team: number
   return (<span className={"rx-ic rx-m rx-" + id + (still ? " still" : "")} style={{ width: size }}>
     <Mascot kind={mascotOf(picks, team)} color={MANY_COLORS[team] ?? "#31c9f7"} mood={id === "noob" ? "think" : id === "yay" || id === "boom" ? "yay" : "idle"} size={size} />
     {id === "chapeau" && <Hat />}{id === "school" && <Cap />}
-    {id === "boom" && !still && <span className="rx-boom">{[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <i key={i} style={{ ["--a" as string]: `${i * 45}deg`, ["--c" as string]: ["#f5c518", "#ff4d82", "#31c9f7", "#3ddc84"][i % 4] }} />)}</span>}
+    {id === "boom" && !still && <span className="rx-conf">{[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <i key={i} style={{ ["--a" as string]: `${i * 45}deg`, ["--c" as string]: ["#f5c518", "#ff4d82", "#31c9f7", "#3ddc84"][i % 4] }} />)}</span>}
     {R.say && !still && <span className="rx-say">{R.say}</span>}
   </span>);
 }
@@ -59,7 +59,7 @@ export function ReactPad({ code, k }: { code: string; k: string }) {
     <div className="rx-pad-head"><span>React</span><span>{left > 0 ? `${left} left` : "That's your four"}</span></div>
     <div className="rx-pad-grid">{REACTIONS.map((x) => (
       <button key={x.id} type="button" className="rx-btn" disabled={left <= 0} aria-label={x.label} onClick={() => tap(x.id)}>
-        <ReactIcon id={x.id} team={team} size={30} still /></button>))}</div>
+        <ReactIcon id={x.id} team={team} size={x.mascot ? 26 : 30} still />{x.mascot && <span className="rx-btn-l">{x.short}</span>}</button>))}</div>
   </div>);
 }
 

@@ -2233,6 +2233,8 @@ html[data-motion="off"] .msc-gp, html[data-motion="off"] .msc-fx, html[data-moti
 .rx-btn { display: grid; place-items: center; min-height: 44px; border-radius: 12px; background: rgba(255,255,255,.06); transition: transform .1s; }
 .rx-btn:active { transform: scale(.86); background: rgba(245,197,24,.25); }
 .rx-btn:disabled { opacity: .35; }
+.rx-btn { gap: 1px; padding: 3px 0 2px; }
+.rx-btn-l { font-size: 10px; font-weight: 700; line-height: 1; color: var(--color-ink-2); }
 .rx-ic { position: relative; display: inline-block; line-height: 0; }
 .rx-ic.rx-m .msc { display: block; }
 .rx-ic .rx-hat { position: absolute; left: 50%; top: -18%; width: 62%; translate: -50% 0; }
@@ -2262,8 +2264,8 @@ html[data-motion="off"] .msc-gp, html[data-motion="off"] .msc-fx, html[data-moti
 .rx-up .rx-chapeau .msc svg { animation: rxBow 2s ease-in-out .3s both; transform-origin: 50% 100%; }
 .rx-up .rx-chapeau .rx-hat { animation: rxHat 2s ease-in-out .3s both; }
 .rx-up .rx-boom .msc svg { animation: rxHop .35s ease-in-out 3 alternate; }
-.rx-boom { position: absolute; left: 50%; top: 30%; width: 0; height: 0; }
-.rx-boom i { position: absolute; width: 7px; height: 11px; border-radius: 2px; background: var(--c); animation: rxBoom .9s ease-out .15s both; }
+.rx-conf { position: absolute; left: 50%; top: 30%; width: 0; height: 0; }
+.rx-conf i { position: absolute; width: 7px; height: 11px; border-radius: 2px; background: var(--c); animation: rxBoom .9s ease-out .15s both; }
 @keyframes rxShake { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
 @keyframes rxFlick { from { transform: scaleY(.92) skewX(-4deg); } to { transform: scaleY(1.06) skewX(4deg); } }
 @keyframes rxClap { from { transform: scale(1); } to { transform: scale(.82) rotate(-6deg); } }

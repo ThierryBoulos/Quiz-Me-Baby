@@ -708,4 +708,25 @@ for (const [k, crowd, seed] of [[3, 9, 1], [5, 20, 2], [8, 40, 3]]) {
   console.log(`Next and Spin a step behind (both setups): ${cases.length} cases — ${wrong.length ? "FAILED: " + wrong.map((c) => c[0]).join(", ") : "ok"}`);
   if (wrong.length) bad++;
 }
+/* the room's reactions (29 Nov, the owner: lib/react.ts, every setup): four a player per result, only the ten, a team's
+   player only, a new result counts again; what's up goes after REACT_MS */
+{
+  const outR = join(here, ".out/react.mjs");
+  await build({ entryPoints: [join(here, "../lib/react.ts")], outfile: outR, bundle: true, platform: "node", format: "esm", logLevel: "error" });
+  const X = await import(pathToFileURL(outR).href), box = { key: "", n: {}, list: [], seq: 0 };
+  const took = [1, 2, 3, 4, 5].map((i) => X.takeReaction(box, "summary:7", "u1", "lol", 2, "Rami", 1000 + i));
+  const cases = [
+    ["four taken, the fifth not", took.join() === "true,true,true,true,false"],
+    ["not one of the ten", X.takeReaction(box, "summary:7", "u2", "poop", 1, "Maya", 1000) === false],
+    ["no team (the host)", X.takeReaction(box, "summary:7", "u3", "yay", null, "Host", 1000) === false],
+    ["another player has their own four", X.takeReaction(box, "summary:7", "u2", "yay", 1, "Maya", 1100) === true],
+    ["up while fresh", X.liveReactions(box, "summary:7", 1200).length === 5],
+    ["gone after their time", X.liveReactions(box, "summary:7", 1200 + X.REACT_MS).length === 0],
+    ["a new result counts again", X.takeReaction(box, "summary:9", "u1", "fire", 2, "Rami", 9000) === true && X.liveReactions(box, "summary:7", 9000).length === 0],
+    ["the screens: results only", X.reactScreen2("flagSummary") && X.reactScreen2("roundScore") && !X.reactScreen2("flagQ") && X.reactScreenMany("summary") && !X.reactScreenMany("q")],
+  ];
+  const wrong = cases.filter(([, ok]) => !ok);
+  console.log(`reactions: ${cases.length} cases — ${wrong.length ? "FAILED: " + wrong.map((c) => c[0]).join(", ") : "ok"}`);
+  if (wrong.length) bad++;
+}
 process.exit(bad ? 1 : 0);
