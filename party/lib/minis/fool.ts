@@ -3,6 +3,8 @@
    Lock in), and how a game pays (2 teams: most points takes the game, a tie-breaker; 3 to 8: places), in each
    setup's own rules 3 to 5. "Fact", and no levels said: they're the game's own (internal) */
 export const FOOL = {
+  /* the reveal, one card at a time (30 Nov): the teams' lies nobody picked, together */
+  nobodyFell: "Nobody fell for these",
   title: "Fool Me Twice",
   unit: "fact",
   setupLine: "Six strange true facts with a blank: write a lie that sounds true, then find the truth among the lies.",

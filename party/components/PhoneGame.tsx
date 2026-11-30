@@ -32,7 +32,7 @@ import { Clock, useAfter, useSecondsLeft } from "./Clock";
 import { RrPhone, RrPhoneReveal, rrLevelWord, rrPill, SPINNING, useSpinTap, useSpun, type RrTeam } from "./Roulette";
 import { SkSub, StakesBet, StakesHostBets, StakesPhone } from "./Stakes";
 import { SeeCredit, SeePicture, seeWho } from "./See";
-import { FoolFact, FoolHostCard, FoolOptions, FoolReveal, FoolStatus, foolAwardList, foolVotes, ownIndex } from "./Fool";
+import { FoolFact, FoolHostCard, FoolOptions, FoolRevealAll, FoolStatus, foolAwardList, foolVotes, ownIndex } from "./Fool";
 import { FOOL_MAX, foolDone } from "@/lib/fool";
 import { BuzzPad, buzzHand, Line, noCopy, PinBeside, ScoreSheet, SeeAsk, SuggestBox } from "./PhoneBits";
 import { splitIng } from "./DishGame";
@@ -1165,12 +1165,13 @@ function OnScreen({ pub, counting, small, side, mine, captain, who, picking, buz
     {/* Fool Me Twice: the fact (at the reveal, with the truth in it); the answers while they pick (a captain picks from
         its own buttons, below); the reveal */}
     {/^fool(Write|Pick|Reveal)$/.test(pub.screen) && pub.fool && <div className="flex flex-col gap-2 w-full">
-      <FoolFact fool={pub.fool} size={small ? 16 : 19} truth={pub.screen === "foolReveal" ? pub.fool.rev?.answer : undefined} />
+      {pub.screen !== "foolReveal" && <FoolFact fool={pub.fool} size={small ? 16 : 19} />}
       {pub.screen === "foolPick" && pub.fool.opts && !captain && !picking && <FoolOptions opts={pub.fool.opts} seed={(who || "host") + "|" + pub.qid} />}
       {/* (who's in, on every phone, in the TV's words, as with 3 to 8: 25 Nov) */}
       {pub.screen !== "foolReveal" && <FoolStatus teams={foolTeams(pub)} done={(pub.screen === "foolPick" ? pub.fool.picked : pub.fool.wrote) || [false, false]}
         doing={": " + (pub.screen === "foolPick" ? FOOL.picking : FOOL.writing)} finished={": " + (pub.screen === "foolPick" ? FOOL.picked : FOOL.lieInShort)} />}
-      {pub.screen === "foolReveal" && pub.fool.rev && <FoolReveal rev={pub.fool.rev} teams={foolTeams(pub)} />}
+      {/* (the reveal, one card at a time, then the list: components/Fool.tsx, 30 Nov) */}
+      {pub.screen === "foolReveal" && pub.fool.rev && <FoolRevealAll fool={pub.fool} teams={foolTeams(pub)} factSize={small ? 16 : 19} id={"ph|" + pub.fool.fact + "|" + pub.fool.rev.answer} />}
     </div>}
     {/* What Do You See?: the picture, clearing from the TV's clock; at the reveal the whole of it, and its credit */}
     {/* (sideways, the picture stays in the right column, as big as the screen's height allows: under the scores on the

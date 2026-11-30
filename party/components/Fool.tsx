@@ -9,6 +9,10 @@ import { Dot } from "./many/PartsMany";
 import { QMB } from "@/lib/engine";
 import { poss, possEnd } from "@/lib/game";
 import { FOOL } from "@/lib/minis/fool";
+import { Mascot, mascotOf, useMascotPicks } from "./Mascot";
+import { motionOff } from "./Marquee";
+import { useNoTv } from "./NoTv";
+import { WatchTv } from "./WatchTv";
 
 export type FoolTeam = { name: string; color: string };
 const LETTERS = "ABCDEFGHI";
@@ -309,9 +313,71 @@ export function FoolTv({ fool: F, step, teams, dense, clock }: { fool: FoolPub; 
         <div className="flex items-center gap-8">{clock(86)}
           <FoolStatus teams={teams} done={F.picked || teams.map(() => false)} doing={dense ? "…" : ": " + FOOL.picking} finished={dense ? "✓" : ": " + FOOL.picked} tv /></div>
       </>)}
-      {step === "reveal" && F.rev && (<>
-        <FoolFact fool={F} size={F.rev.opts.length > 6 ? 26 : 30} truth={F.rev.answer} />
-        <FoolReveal rev={F.rev} teams={teams} tv />
-      </>)}
+      {step === "reveal" && F.rev && <FoolRevealAll fool={F} teams={teams} tv factSize={F.rev.opts.length > 6 ? 26 : 30} id={"tv|" + F.fact + "|" + F.rev.answer} />}
     </div>);
 }
+
+/* ---- THE REVEAL, ONE CARD AT A TIME (30 Nov, the owner: option A, "similar to Fibbage… with the truth at the end").
+   Each answer someone fell for comes up big in the middle on its own, the fewest takers first: the teams that picked it
+   pop on, sad, then the stamp, LIE! (whose lie) or OUR LIE when it's one of the game's own, and it flies off. The teams'
+   lies nobody fell for come up together and drop away. The truth comes last, in gold, and the teams that found it
+   cheer on it. Then the list as it is today. The TV plays it; with no TV every phone plays it; with a TV, a phone says
+   "Eyes on the TV" until it's over, then shows the list. Motion off: the list straight away ---- */
+type ShowStep = { kind: "lie" | "none" | "truth"; ks: number[]; at: number; len: number };
+const FC_IN = 0.35, FC_PICK = 0.22, FC_HOLD = 0.9, FC_OUT = 0.35, FC_NONE = 1.4, FC_TRUTH = 2.4;
+export function foolShow(rev: FoolRev): { steps: ShowStep[]; ms: number } {
+  const fell = (k: number) => (rev.fooled[k] || []).length, steps: ShowStep[] = [];
+  const lies = rev.opts.map((_, k) => k).filter((k) => !rev.opts[k].truth && fell(k) > 0).sort((a, b) => fell(a) - fell(b) || a - b);
+  const none = rev.opts.map((_, k) => k).filter((k) => !rev.opts[k].truth && !rev.opts[k].ours && rev.opts[k].by.length > 0 && fell(k) === 0);
+  let at = 0.2;
+  for (const k of lies) { const len = FC_IN + fell(k) * FC_PICK + 0.45 + FC_HOLD + FC_OUT; steps.push({ kind: "lie", ks: [k], at, len }); at += len; }
+  if (none.length) { steps.push({ kind: "none", ks: none, at, len: FC_NONE }); at += FC_NONE; }
+  const tk = rev.opts.findIndex((o) => o.truth);
+  if (tk >= 0) { const len = FC_TRUTH + fell(tk) * FC_PICK; steps.push({ kind: "truth", ks: [tk], at, len }); at += len; }
+  return { steps, ms: Math.round(at * 1000) };
+}
+function FoolCard({ rev, k, teams, tv, kind }: { rev: FoolRev; k: number; teams: FoolTeam[]; tv?: boolean; kind: ShowStep["kind"] }) {
+  const o = rev.opts[k], fell = rev.fooled[k] || [], picks = useMascotPicks(), by = o.by.map((w) => teams[w]?.name ?? "").join(" & ");
+  const whose: ReactNode = o.truth ? "The truth" : o.ours ? "One of ours" : <>{o.by.map((w, j) => <Fragment key={w}>{j ? " & " : ""}<bdi style={{ color: teams[w]?.color }}>{teams[w]?.name}</bdi></Fragment>)}{possEnd(by)} lie</>;
+  const size = tv ? (teams.length > 4 ? 100 : 130) : 50;
+  return (
+    <div className={"fc-card" + (o.truth ? " truth" : "") + (tv ? " tv" : "")} style={{ ["--n" as string]: fell.length } as React.CSSProperties}>
+      <b className="fc-text"><bdi>{o.text}</bdi></b>
+      <span className="fc-whose">{whose}</span>
+      {/* the teams that picked it, one after another: sad on a lie, cheering on the truth */}
+      {fell.length > 0 && <span className="fc-picks">{fell.map((t, i) => (
+        <span key={t} className="fc-pick" style={{ animationDelay: `${FC_IN + i * FC_PICK}s` }}>
+          <Mascot kind={mascotOf(picks, t)} color={teams[t]?.color ?? "#888"} size={size} mood={o.truth ? "right" : "wrong"} className={o.truth ? "" : "sad"} />
+          {teams.length > 2 && <span className="fc-letter"><Dot t={t} color={teams[t]?.color ?? "#888"} size={tv ? 26 : 16} /></span>}
+        </span>))}</span>}
+      {kind !== "none" && <span className={"fc-stamp" + (o.truth ? " true" : "")} style={{ animationDelay: `${FC_IN + fell.length * FC_PICK + 0.1}s` }}>{o.truth ? "TRUE!" : o.ours ? "OUR LIE" : "LIE!"}</span>}
+    </div>);
+}
+export function FoolShowStage({ rev, teams, tv, onDone }: { rev: FoolRev; teams: FoolTeam[]; tv?: boolean; onDone: () => void }) {
+  const { steps, ms } = foolShow(rev), [i, setI] = useState(0);
+  useEffect(() => {
+    const ts = steps.map((s, j) => window.setTimeout(() => setI(j), s.at * 1000)); ts.push(window.setTimeout(onDone, ms));
+    return () => ts.forEach(clearTimeout);
+  }, []);   // eslint-disable-line react-hooks/exhaustive-deps
+  const s = steps[i]; if (!s) return null;
+  return (
+    <div className={"fc-stage" + (tv ? " tv" : "")} aria-hidden>
+      {s.kind === "none"
+        ? <div key={"n" + i} className="fc-none" style={{ ["--len" as string]: s.len + "s" } as React.CSSProperties}><span className="fc-none-h">{FOOL.nobodyFell}</span>
+            <div className="fc-none-row">{s.ks.map((k) => <FoolCard key={k} rev={rev} k={k} teams={teams} tv={tv} kind="none" />)}</div></div>
+        : <div key={"c" + i} className={"fc-slot " + s.kind} style={{ ["--len" as string]: s.len + "s" } as React.CSSProperties}><FoolCard rev={rev} k={s.ks[0]} teams={teams} tv={tv} kind={s.kind} /></div>}
+    </div>);
+}
+/* the whole reveal, every setup: the fact (the truth in it once the cards are done), the cards, then the list */
+export function FoolRevealAll({ fool: F, teams, tv, factSize, id }: { fool: FoolPub; teams: FoolTeam[]; tv?: boolean; factSize: number; id: string }) {
+  const noTv = useNoTv(), rev = F.rev!;
+  const [done, setDone] = useState(() => motionOff() || seen.has(id));
+  const mark = () => { seen.add(id); setDone(true); };
+  /* a phone with a TV in the room: the TV plays it; the list once it's over */
+  useEffect(() => { if (done || tv || noTv) return; const t = window.setTimeout(mark, foolShow(rev).ms); return () => clearTimeout(t); }, [id]);   // eslint-disable-line react-hooks/exhaustive-deps
+  return (<>
+    <FoolFact fool={F} size={factSize} truth={done ? rev.answer : undefined} />
+    {done ? <FoolReveal rev={rev} teams={teams} tv={tv} /> : tv || noTv ? <FoolShowStage rev={rev} teams={teams} tv={tv} onDone={mark} /> : <WatchTv />}
+  </>);
+}
+const seen = new Set<string>();

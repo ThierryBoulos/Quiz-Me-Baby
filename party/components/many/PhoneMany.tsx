@@ -46,7 +46,7 @@ import { PIN } from "@/lib/minis/pin";
 import { AnswerLine, AwardList, Pts, ResultTable, TitleLine, WinnerCard, YouPill, type RRow, type Tone } from "../ResultTable";
 import { RrPhone, RrPhoneReveal, rrLevelWord, rrPill, SPINNING, useSpinTap, useSpun } from "../Roulette";
 import { SkSub, StakesBet, StakesHostBets, StakesPhone } from "../Stakes";
-import { FoolFact, FoolHostCard, FoolOptions, FoolPredict, FoolReveal, FoolStatus, foolAwardList, foolVotes, ownIndex } from "../Fool";
+import { FoolFact, FoolHostCard, FoolOptions, FoolPredict, FoolRevealAll, FoolStatus, foolAwardList, foolVotes, ownIndex } from "../Fool";
 import { FOOL_MAX } from "@/lib/fool";
 import { SeeCredit, SeePicture, SeeTicks, seeWho } from "../See";
 import { outOf } from "@/lib/see";
@@ -631,8 +631,7 @@ function PhoneManyBody({ pub, me, code, members = [] }: { pub: PubMany; me: Memb
         const status = <FoolStatus teams={foolT} done={(picking ? F.picked : F.wrote) || T.map(() => false)} doing={T.length > 4 ? "…" : ": " + (picking ? FOOL.picking : FOOL.writing)} finished={T.length > 4 ? "✓" : ": " + (picking ? FOOL.picked : FOOL.lieInShort)} />;
         if (sc === "reveal" && F.rev) { const my = mine != null && !host ? F.rev.pts[mine] ?? 0 : null; return (<>
           {my != null && <YouPill {...FOOL.pill(my)} />}
-          <FoolFact fool={F} size={19} truth={F.rev.answer} />
-          <FoolReveal rev={F.rev} teams={foolT} />
+          <FoolRevealAll fool={F} teams={foolT} factSize={19} id={"ph|" + F.fact + "|" + F.rev.answer} />
           {host && <Main label="Next" on={() => move("m/next")} />}
         </>); }
         if (host) return (<>

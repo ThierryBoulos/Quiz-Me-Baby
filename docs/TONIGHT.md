@@ -31,6 +31,7 @@ Cleared each morning once the owner has the report.
 - Majority Rules: "Who said what", a small button for the host (with no host, both captains) at each reveal and the result: every player in their team's colour, ✓ ✗ – per question, tap a number for who picked which (lib/minis/majority.ts mrEntry/mrLog, components/MajorityGame.tsx WhoSaidWhat)
 - Awards, the owner's list (lib/awards.ts, both setups): up to 4 good and up to 4 cheeky ones, 8 at most; Back from the dead (on their own, not by The Comeback), Down to the wire, Bullseye, Best aim, Bulletproof, High roller, Best liars, Sharpest, Best thief, Biggest win, Auction hero, Captain Fantastic, one per game, Best bets last; cheeky: Least right, Fooled the most, Furthest pin, Wildest guess, Go Back to School (Closest To Wins' lowest); 3-8 teams now keep each Closest guess (Stats.guesses); saved nights updated for the award lines only
 - Reactions: the database change is live (the owner's yes)
+- Fool Me Twice's reveal, every setup: one card at a time (the owner's option A): each answer someone fell for big in the middle, the fewest takers first, the teams that fell for it on it, LIE! or OUR LIE, off it goes; the lies nobody picked together; the truth last, in gold, TRUE!; then today's list. TV plays it; no TV, every phone plays it; with a TV, phones say "Eyes on the TV" till it's over (components/Fool.tsx FoolRevealAll); the screen check waits for it (sim/screens/run.mjs)
 
 ## 29 Nov
 - Peeks: one team at a time, then together at each team's own spot, top and sides, every game (TV, both setups)

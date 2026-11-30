@@ -216,7 +216,8 @@ const PHONE_MEASURE = () => {
   return [...new Set(bad)].slice(0, 10);
 };
 /* (Secret Stakes' reveal brings its rows in one by one: with 8 teams the last lands at about 7 s) */
-const waitFor = (k) => (/\.final/.test(k) ? 12000 : /[Rr]eveal\.(stakes|roulette)/.test(k) ? 8000 : /Reveal|reveal|Result|Summary|summary|roundScore|Review|decided|\.intro/.test(k) ? 6000 : /^lobby/.test(k) ? 3500 : 2500);
+/* (Fool Me Twice's reveal plays its cards one at a time first, up to about 16 s with 8 teams: 30 Nov) */
+const waitFor = (k) => (/\.final/.test(k) ? 12000 : /foolReveal|reveal\.fool/.test(k) ? 20000 : /[Rr]eveal\.(stakes|roulette)/.test(k) ? 8000 : /Reveal|reveal|Result|Summary|summary|roundScore|Review|decided|\.intro/.test(k) ? 6000 : /^lobby/.test(k) ? 3500 : 2500);
 const file = (s) => s.replace(/[^a-z0-9]+/gi, "_");
 /* FASTER (28 Nov, the owner: "make the checks faster", motion still on): a screen is measured as soon as everything on
    it has finished moving (every animation with an end has ended, twice in a row), not after a fixed wait; never sooner
@@ -227,7 +228,7 @@ const settle = async (p, k, max) => {
   if (process.env.SCREENS_SLOW === "1" || /\.final/.test(k)) return p.waitForTimeout(max);
   const t0 = Date.now(); await p.waitForTimeout(Math.min(floorFor(k), max)); let calm = 0;
   while (Date.now() - t0 < max) {
-    const busy = await p.evaluate(() => document.getAnimations().some((a) => a.playState === "running" && Number.isFinite(a.effect?.getComputedTiming?.().endTime ?? Infinity))).catch(() => false);
+    const busy = await p.evaluate(() => !!document.querySelector(".fc-stage") || document.getAnimations().some((a) => a.playState === "running" && Number.isFinite(a.effect?.getComputedTiming?.().endTime ?? Infinity))).catch(() => false);
     calm = busy ? 0 : calm + 1; if (calm >= 2) return;
     await p.waitForTimeout(150);
   }
