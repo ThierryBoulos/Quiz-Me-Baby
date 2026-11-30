@@ -2238,7 +2238,11 @@ html[data-motion="off"] .fly-many { display: none; }
 @keyframes rvArmR { from { transform: rotate(-150deg); } to { transform: rotate(-40deg); } }
 /* the globe: bigger, over its head, the continents going round inside it */
 .msc-walk .msc-gp.gp-globe.at-above { width: calc(var(--w) * .78); bottom: calc(var(--w) * 128 / 112 * .7); }
-.msc-walk .msc-gp.gp-globe .glb-land { animation: glbTurn 2.4s linear infinite; }
+.msc-walk .glb-land { animation: glbTurn 2.4s linear infinite; }
+/* (what's worn, in the mascot's own drawing: it pops on) */
+.msc-walk .msc-worn { transform-box: fill-box; transform-origin: 50% 100%; animation: wornIn .35s cubic-bezier(.3,1.5,.5,1) both; }
+@keyframes wornIn { from { transform: scale(.2); opacity: 0; } to { transform: none; opacity: 1; } }
+html[data-motion="off"] .msc-worn { animation: none; }
 @keyframes glbTurn { from { transform: translateX(0); } to { transform: translateX(-38px); } }
 html[data-motion="off"] .glb-land { animation: none !important; }
 .msc-walk .msc-fx.fx-hearts i { color: #ff4d82; } .msc-walk .msc-fx.fx-cash i { color: #3ddc84; } .msc-walk .msc-fx.fx-flash i { color: #fff; }
@@ -2399,3 +2403,4 @@ html[data-motion="off"] .lb-rk.was { display: none; } html[data-motion="off"] .l
 @keyframes aucCoin { 0% { transform: translateY(0) rotateY(0); opacity: 0; } 10% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(300px) rotateY(720deg); opacity: 0; } }
 html[data-motion="off"] .auc-paddle, html[data-motion="off"] .auc-coins { animation: none !important; }
 html[data-motion="off"] .auc-coins { display: none; }
+.msc-walk .msc > svg { overflow: visible; }

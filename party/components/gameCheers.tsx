@@ -7,7 +7,8 @@
    The things are drawn here, small and flat like the mascots; MascotParade puts one by each mascot and the CSS moves it
    (app/globals.css, "a game's own celebration"). Sexy Time is a joke, never more: they go behind a curtain that bounces,
    hearts, "Do not disturb". */
-import type { ReactNode } from "react";
+import { cloneElement, type ReactNode, type SVGProps } from "react";
+import type React from "react";
 
 /* where the thing sits on the mascot: in its hand, on its head, over its face, above it, in front of it */
 export type Slot = "hand" | "head" | "face" | "eyes" | "above" | "front";
@@ -15,7 +16,7 @@ export type Slot = "hand" | "head" | "face" | "eyes" | "above" | "front";
 export type Move = "wave" | "shake" | "hop" | "spin" | "bob" | "stomp" | "lean" | "throw" | "strum" | "bang" | "pose" | "curtain" | "dance" | "globe";
 export type GameCheer = { key: string; name: string; slot: Slot; move: Move; say?: string; fx?: "sparkle" | "hearts" | "notes" | "cash" | "flash" | "bolt" | "bubbles" | "neon"; draw: (c: string, kind?: number) => ReactNode };
 
-const S = ({ children, vb = "0 0 40 40" }: { children: ReactNode; vb?: string }) => <svg viewBox={vb} aria-hidden>{children}</svg>;
+const S = ({ children, vb = "0 0 40 40", ...rest }: { children: ReactNode; vb?: string } & SVGProps<SVGSVGElement>) => <svg viewBox={vb} aria-hidden {...rest}>{children}</svg>;
 const GOLD = "#f5c518", INK = "#15172a", IVORY = "#fff6df", WOOD = "#8a5a2b";
 
 /* the key: a mini-game's own key (every setup's), or "t:" and the theme's name */
@@ -129,4 +130,17 @@ export function withThemes(game: string | null, p: ThemedPub): string | (string 
     : game === "stakes" ? [...(p.stakes?.rev?.theme || []), ...(p.stakes?.sum?.rounds || []).flat().map((r) => r?.theme), ...(p.stakes?.themes || [])]
     : [p.comeback?.theme];
   return [game, ...[...new Set(th.filter((x): x is string => !!x))].map((x) => "t:" + x)];
+}
+/* what's worn (on the head, the face, the eyes; the globe on the head) is drawn in the mascot's own body, so it moves
+   with every sway, bob and lean (30 Nov, the owner); the rest (in a hand, above, in front) stays beside it. In the
+   mascot's own drawing's units (112 wide, its feet at 114): how wide, and where its bottom sits */
+const WORN: Partial<Record<string, { w: number; yb: number }>> = { head: { w: 73.9, yb: 21.8 }, face: { w: 56, yb: 60.2 }, eyes: { w: 73.9, yb: 66.8 } };
+const wornAt = (gc: GameCheer) => (gc.move === "globe" ? { w: 87.4, yb: 24.4 } : WORN[gc.slot]);
+export const isWorn = (gc: GameCheer | null | undefined) => !!gc && !!wornAt(gc);
+export function wornOf(gc: GameCheer, color: string, kind: number): ReactNode {
+  const at = wornAt(gc), d = gc.draw(color, kind);
+  if (!at || !d || typeof d !== "object" || !("props" in d)) return null;
+  const el = d as React.ReactElement<{ vb?: string }>, [, , vw, vh] = String(el.props.vb || "0 0 40 40").split(/\s+/).map(Number);
+  const h = at.w * (vh || 40) / (vw || 40);
+  return cloneElement(el, { x: 50 - at.w / 2, y: at.yb - h, width: at.w, height: h, overflow: "visible", className: "msc-worn wr-" + gc.move } as Record<string, unknown>);
 }

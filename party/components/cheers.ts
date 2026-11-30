@@ -73,19 +73,7 @@ export async function runCheer(k: Cheer, c: CheerCtx, move?: string) {
   const chk = () => { if (c.dead()) throw STOP; };
   const wait = async (ms: number) => { await new Promise((r) => setTimeout(r, ms)); chk(); };
   const group = async (frames: Keyframe[], ms: number, easing = "ease-in-out") => { await el.animate(frames, { duration: ms, easing, fill: "forwards" }).finished; chk(); };
-  /* what a mascot wears (a game's own: a cap, a mask, the shades, the globe on its head) moves with it, about the same
-     point (30 Nov, the owner: "the hat needs to move WITH the mascot's head") */
-  const worn = [...el.querySelectorAll<HTMLElement>(".msc-gp")];
-  const follow = (i: number, frames: Keyframe[], o: KeyframeAnimationOptions) => {
-    const gp = worn[i], sv = svg[i];
-    if (k !== "game" || !gp || !sv || !/\bat-(head|face|eyes|above)\b/.test(gp.className)) return;
-    const S = sv.getBoundingClientRect(), G = gp.getBoundingClientRect(), cs = getComputedStyle(sv), sc = S.width / (parseFloat(cs.width) || S.width || 1);
-    const [ox, oy] = cs.transformOrigin.split(" ").map((v) => parseFloat(v) || 0);
-    gp.style.transformOrigin = `${(S.left + ox * sc - G.left) / sc}px ${(S.top + oy * sc - G.top) / sc}px`;
-    gp.animate(frames, o);
-  };
-  const one = (i: number, frames: Keyframe[], ms: number, easing = "ease-in-out", delay = 0) => { const o: KeyframeAnimationOptions = { duration: ms, easing, fill: "forwards", delay };
-    follow(i, frames, o); return svg[i].animate(frames, o).finished; };
+  const one = (i: number, frames: Keyframe[], ms: number, easing = "ease-in-out", delay = 0) => svg[i].animate(frames, { duration: ms, easing, fill: "forwards", delay }).finished;
   const all = async (ps: Promise<unknown>[]) => { await Promise.all(ps); chk(); };
   /* inward: the way it faces at its spot (from the left it faces right); +1 right, -1 left */
   const inward = side === "l" ? 1 : -1;
@@ -214,6 +202,6 @@ export async function runCheer(k: Cheer, c: CheerCtx, move?: string) {
       case "wave": await wait(1500); break;
     }
   } catch (e) { if (e !== STOP) throw e; }
-  finally { svg.forEach((s) => s.getAnimations().forEach((a) => a.cancel())); worn.forEach((w) => w.getAnimations().filter((a) => a instanceof CSSAnimation === false).forEach((a) => a.cancel())); el.querySelector(".msc-row")?.getAnimations().forEach((a) => a.cancel());
+  finally { svg.forEach((s) => s.getAnimations().forEach((a) => a.cancel())); el.querySelector(".msc-row")?.getAnimations().forEach((a) => a.cancel());
     el.classList.remove("land", "glide", "hit", "peak"); }
 }

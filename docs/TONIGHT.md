@@ -14,6 +14,7 @@ Cleared each morning once the owner has the report.
 - Roulette, comeback, Secret Stakes: a theme's celebration once the game's own has played (gameCheers withThemes; comeback pubs carry the theme)
 - Leaderboard: arrows by the totals; no TV, the board across the whole phone
 - Auction round result: fell short, the bidder sad with its paddle drooping
+- Worn props (cap, mask, shades, laurels, crown, globe) drawn inside the mascot so they move with it (Mascot wear, gameCheers wornOf)
 
 ## 29 Nov
 - Peeks: one team at a time, then together at each team's own spot, top and sides, every game (TV, both setups)

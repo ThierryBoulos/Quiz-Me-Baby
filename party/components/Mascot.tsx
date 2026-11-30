@@ -5,10 +5,10 @@
    when it's wrong, shrugs when there was no answer. Between questions one walks out and hops about (MascotStroll).
    (The players' faces are gone: 28 Nov, the owner, "it just confuses everyone"; a player is their name, a team its
    mascot.) With Motion off in Settings the mascots stand still and only change face. */
-import { createContext, Fragment, useContext, useEffect, useId, useRef, useState, type CSSProperties } from "react";
+import { createContext, Fragment, useContext, useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { CHEER_FREE, CHEER_SAYS, pickCheer, runCheer, type Cheer } from "./cheers";
-import { takeGameCheer, type GameCheer } from "./gameCheers";
+import { isWorn, takeGameCheer, wornOf, type GameCheer } from "./gameCheers";
 import { motionOff } from "./Marquee";
 import { MASCOT_COUNT, allMascots, mascotOf, pickedOf, takenBy } from "@/lib/mascots";
 export { MASCOT_COUNT, allMascots, mascotOf, pickedOf, takenBy };
@@ -40,8 +40,11 @@ const SHAPES: { body: string; top: string; cream?: boolean; one?: boolean }[] = 
   { body: "M50 24 C78 24 86 48 86 68 C86 92 70 100 50 100 C30 100 14 92 14 68 C14 48 22 24 50 24Z", top: "M14 56 Q-6 40 2 22 Q14 38 20 46Z M86 56 Q106 40 98 22 Q86 38 80 46Z" },
 ];
 
-export function Mascot({ kind, color, mood = "idle", size = 80, delay = 0, className, style, label }: {
+export function Mascot({ kind, color, mood = "idle", size = 80, delay = 0, className, style, label, wear }: {
   kind: number; color: string; mood?: Mood; size?: number; delay?: number; className?: string; style?: CSSProperties; label?: string;
+  /* (what it wears, drawn in its own body so it sways, bobs and leans with it: 30 Nov, the owner, "the cap… needs to
+     move WITH the mascot's head") */
+  wear?: ReactNode;
 }) {
   const id = useId().replace(/:/g, ""), s = SHAPES[((kind % MASCOT_COUNT) + MASCOT_COUNT) % MASCOT_COUNT];
   const [still, setStill] = useState(false);
@@ -78,6 +81,7 @@ export function Mascot({ kind, color, mood = "idle", size = 80, delay = 0, class
           <ellipse className="mo op" cx="50" cy="72" rx="4.5" ry="5" fill="#15172a" />
           {/* (its back, for the twerk: 30 Nov, the owner) */}
           <g className="bk"><ellipse cx="37" cy="88" rx="15" ry="12.5" fill={fill} stroke="#15172a" strokeOpacity=".5" strokeWidth="2.2" /><ellipse cx="63" cy="88" rx="15" ry="12.5" fill={fill} stroke="#15172a" strokeOpacity=".5" strokeWidth="2.2" /><ellipse cx="33" cy="83" rx="5" ry="3" fill="#fff" opacity=".28" /><ellipse cx="59" cy="83" rx="5" ry="3" fill="#fff" opacity=".28" /><path d="M50 70 V84" stroke="#15172a" strokeOpacity=".45" strokeWidth="2.2" strokeLinecap="round" /></g>
+          {wear}
           <path className="mo big" d="M38 68 Q50 86 62 68 Z" fill="#15172a" />
         </g>
       </svg>
@@ -209,13 +213,14 @@ export function MascotParade({ walkers, on, side = "l", first = 3200, every = 15
           {g.list.map((x, i) => (<Fragment key={x.t}>
             {/* (holding hands: a little joined hand between each two) */}
             {i > 0 && <span className="msc-hand" style={{ background: `linear-gradient(90deg, ${shade(g.list[i - 1].color, -0.35)}, ${shade(x.color, -0.35)})` }} />}
-            <Mascot kind={x.kind} color={x.color} mood={cheer ? "yay" : "idle"} size={walk.w} delay={i * 0.11} style={{ ["--i" as string]: i }} />
+            <Mascot kind={x.kind} color={x.color} mood={cheer ? "yay" : "idle"} size={walk.w} delay={i * 0.11} style={{ ["--i" as string]: i }}
+              wear={cheer === "game" && walk.gc && isWorn(walk.gc) ? wornOf(walk.gc, x.color, x.kind) : undefined} />
           </Fragment>))}
           {cheer && CHEER_SAYS[cheer] && <span className="msc-yay">{CHEER_SAYS[cheer]}</span>}
           {/* a game's own: its thing by each mascot (in its hand, on its head, over its face, above it, in front), its line, and what flies off it */}
           {cheer === "game" && walk.gc && <>
             {walk.gc.move === "curtain" ? <span className="msc-curtain" style={{ ["--n" as string]: g.list.length }}><i className="l" /><i className="r" /><span className="sign">{walk.gc.draw("#fff")}</span></span>
-              : g.list.map((x, i) => walk.gc!.draw(x.color, x.kind) == null ? null : <span key={"gp" + x.t} className={"msc-gp at-" + walk.gc!.slot + " gp-" + walk.gc!.move} style={{ ["--i" as string]: i }}>{walk.gc!.draw(x.color, x.kind)}</span>)}
+              : isWorn(walk.gc) ? null : g.list.map((x, i) => walk.gc!.draw(x.color, x.kind) == null ? null : <span key={"gp" + x.t} className={"msc-gp at-" + walk.gc!.slot + " gp-" + walk.gc!.move} style={{ ["--i" as string]: i }}>{walk.gc!.draw(x.color, x.kind)}</span>)}
             {walk.gc.say && <span className="msc-yay">{walk.gc.say}</span>}
             {walk.gc.fx && <span className={"msc-fx fx-" + walk.gc.fx}>{Array.from({ length: 12 }, (_, i) => <i key={i} style={{ ["--a" as string]: `${(i * 137.5) % 160 - 80}deg`, ["--d" as string]: 0.5 + ((i * 53) % 50) / 100, ["--t" as string]: `${0.2 + (i % 6) * 0.22}s`, ["--c" as string]: g.list[i % g.list.length].color }}>{walk.gc!.fx === "notes" ? (i % 2 ? "♫" : "♪") : FX_CHAR[walk.gc!.fx!]}</i>)}</span>}
           </>}
