@@ -50,4 +50,4 @@
 62.50 answer | 37 | 6-3 |  |  | 
 68.00 roundScore | 38 | 6-3 |  |  | 
 68.75 final | 39 | 6-3 |  |  | 
-recap: {"margin":3,"sudden":false,"leadChanges":1,"steals":[2,2],"minis":[1,0],"chart":[[0,0],[0,0],[0,1],[1,1],[1,2],[3,2],[4,2],[4,3],[4,2],[5,2],[6,2],[6,3]],"segs":[{"label":"R1","pts":[[0,1],[1,1]]},{"label":"R2","pts":[[1,2]]},{"label":"Closest To Wins","pts":[[3,2]]},{"label":"R3","pts":[[4,2],[4,3],[4,2],[5,2]]},{"label":"R4","pts":[[6,2],[6,3]]}],"awards":[]}
+recap: {"margin":3,"sudden":false,"leadChanges":1,"steals":[2,2],"minis":[1,0],"chart":[[0,0],[0,0],[0,1],[1,1],[1,2],[3,2],[4,2],[4,3],[4,2],[5,2],[6,2],[6,3]],"segs":[{"label":"R1","pts":[[0,1],[1,1]]},{"label":"R2","pts":[[1,2]]},{"label":"Closest To Wins","pts":[[3,2]]},{"label":"R3","pts":[[4,2],[4,3],[4,2],[5,2]]},{"label":"R4","pts":[[6,2],[6,3]]}],"awards":[{"t":"Bullseye, Closest To Wins","who":"Owls said 27, it was 28","team":1,"note":"For how many years did the Berlin Wall stand?"},{"spoon":true,"t":"Go Back to School, Closest To Wins","who":"Owls, 2 of 5","team":1}]}

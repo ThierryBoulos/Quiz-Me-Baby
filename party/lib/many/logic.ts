@@ -17,8 +17,9 @@ import { poss } from "../game";
 import { SPIN_MS, rrGot, rrQ, type RrLap } from "../roulette";
 import { SK_BET_BAD, SK_BET_IN, type SkPick } from "../stakes";
 import { CB_NOT_YOURS, CB_OUT } from "../comeback";
-import { FOOL_MAX, foolFact, type FoolFactSum, type FoolOpt } from "../fool";
+import { FOOL_MAX, foolFact, foolSum, type FoolFactSum, type FoolOpt } from "../fool";
 import { MAJ, mrEntry, type MrEntry } from "../minis/majority";
+import { bulletAward, closestAwards, foolAwards, gameAward, pickAwards, schoolAward, stakesAwards, topOf, type Cand, type Guess } from "../awards";
 import { FOOL } from "../minis/fool";
 import type { Reaction } from "../react";
 
@@ -88,7 +89,8 @@ export type MiniM = { key: ManyKey; qs: Q[]; i: number; wins: number[]; right: n
   unit?: number; net?: number[]; log?: { i: number; themes: string[]; picks: SkPick[]; ok: boolean[]; bet: number[]; delta: number[]; before: number[] }[] };
 /* the night's numbers for the awards: legs placed 1st and 2nd, the fastest right flags, Drop the Pin's km
    (and how many pins), the run of 1st places now (on fire at 3; a new game starts cold) and the best run */
-export type Stats = { firsts: number[]; seconds: number[]; fastest: number[]; km: number[]; kmN: number[]; run: number[]; best: number[]; far?: { km: number; team: number; note?: string } };
+export type Stats = { firsts: number[]; seconds: number[]; fastest: number[]; km: number[]; kmN: number[]; run: number[]; best: number[]; far?: { km: number; team: number; note?: string };
+  guesses?: Guess[] };   // (Closest To Wins: every guess, for Bullseye and the wildest guess: lib/awards.ts, 30 Nov)
 export type Screen = "intro" | "pick" | "q" | "reveal" | "summary" | "final" | "losersPick" | "losersPicked";   // (the losers pick: 30 Nov)   // pick: Secret Stakes' bets; Fool Me Twice's picks (after "q", the lies)
 /* THE LOSERS PICK (30 Nov, the owner): how many games and trivia picks (a trivia pick plays two rounds of its theme,
    as one game); what can still be picked; who picks, how many each team has had, and every pick so far. cfg: the deal's
@@ -719,6 +721,7 @@ export function next(s: StateM, now: number, t: Timers) {
         if (p === 1) { S.firsts[i]++; S.run[i]++; S.best[i] = Math.max(S.best[i], S.run[i]); } else S.run[i] = 0;
         if (p === 2) S.seconds[i]++;
         if (p === 1 && m.key === "flag") S.fastest[i]++;
+        if (m.key === "closest" && q && s.nums[i] != null && Number.isFinite(Number(q.answer))) (S.guesses ||= []).push({ team: i, g: Number(s.nums[i]), ans: Number(q.answer), q: String(q.question || "") });
         if (m.key === "pin" && s.pins[i] && q) { const km = QMB.kmBetween(s.pins[i]!, q) as number; S.km[i] += km; S.kmN[i]++;
           /* the furthest pin of the night, as with 2 teams (23 Nov, the owner) */
           if (km > (S.far?.km ?? 0)) S.far = { km, team: i, note: q.answer ? (q.place ? `${q.answer} (${q.place})` : String(q.answer)) : undefined }; }
@@ -821,28 +824,44 @@ export const mrLine = (s: StateM): string => MAJ.whoLine(s.who);
 
 /* ---- the end of the night (the two-team night's recap, for N teams): the award cards ---- */
 export type AwardM = { t: string; who: string; team: number | null; note?: string; spoon?: boolean };
-/* the one team with the most of something (a tie, nobody) */
-const topOf = (v: number[], min = 1): number | null => { const best = Math.max(...v); const at = v.filter((x) => x === best).length; return best >= min && at === 1 ? v.indexOf(best) : null; };
 export function recapMany(s: StateM): AwardM[] {
-  const S = s.stats, T = s.teams, nm = (t: number) => T[t].name, out: AwardM[] = [], has = (k: ManyKey) => s.minis.some((m) => m.key === k);
+  /* which and in what order: lib/awards.ts (one list for every setup, the owner's, 30 Nov): up to 4 good ones and up to 4
+     cheeky ones, 8 at most */
+  const S = s.stats, T = s.teams, k = T.length, nm = (t: number) => T[t].name, C: Cand[] = [], mi = (key: ManyKey) => s.minis.find((m) => m.key === key);
   let t: number | null;
-  if ((t = topOf(S.firsts, 2)) != null) out.push({ t: "Most questions won", who: `${nm(t)}, ${S.firsts[t]}`, team: t });
-  if ((t = topOf(S.seconds, 2)) != null && t !== topOf(S.firsts, 2)) out.push({ t: "Always the bridesmaid", who: `${nm(t)}, 2nd on ${S.seconds[t]} question${S.seconds[t] === 1 ? "" : "s"}`, team: t });
-  if (has("pin")) {
-    const legs = s.minis.find((m) => m.key === "pin")!.qs.length, avg = T.map((_, i) => (S.kmN[i] >= Math.ceil(legs / 2) ? S.km[i] / S.kmN[i] : Infinity));
-    const lo = Math.min(...avg); if (Number.isFinite(lo) && avg.filter((x) => x === lo).length === 1) { t = avg.indexOf(lo); out.push({ t: "Best aim, Drop the Pin", who: `${nm(t)}, ${lo < 1 ? "under 1 km" : Math.round(lo).toLocaleString("en") + " km"} off on average`, team: t }); }
-    const f = S.far; if (f && f.km >= 500) out.push({ t: "Furthest pin", who: `${nm(f.team)}, ${Math.round(f.km).toLocaleString("en")} km off`, team: f.team });   // (the team only, not the landmark: 30 Nov, the owner)
+  /* the winner: back from the dead (the furthest behind the leader after a game, on their own: not by making the
+     comeback), and down to the wire (by a point, or in sudden death) */
+  const sc = T.map((x) => x.score), w = topOf(sc);
+  if (w != null) {
+    const cb = mi("comeback");
+    if (!cb?.cb?.made?.[w]) { let d = 0; for (const L of s.log.slice(1)) { const x = Math.max(...L) - L[w]; if (x > d && L[w] === Math.min(...L)) d = x; }
+      if (d >= 5) C.push({ p: 10, t: "Back from the dead", who: `${nm(w)}, last and ${d} points behind`, team: w }); }
+    const second = Math.max(...sc.filter((_, i) => i !== w));
+    if (mi("sudden")) C.push({ p: 20, t: "Down to the wire", who: "Settled in sudden death", team: w });
+    else if (sc[w] - second === 1) C.push({ p: 20, t: "Down to the wire", who: "Won by a single point", team: w });
   }
-  /* Majority Rules' players, one by one (the owner, 30 Oct: these over the flag and streak cards): the sharpest and the
-     wooden spoon, shared by up to three, more than that counted */
-  /* (the words: lib/minis/majority.ts, every setup) */
+  if ((t = topOf(S.firsts, 2)) != null) C.push({ p: 200, t: "Most questions won", who: `${nm(t)}, ${S.firsts[t]}`, team: t });
+  if ((t = topOf(S.seconds, 2)) != null && t !== topOf(S.firsts, 2)) C.push({ p: 210, t: "Always the bridesmaid", who: `${nm(t)}, 2nd on ${S.seconds[t]} question${S.seconds[t] === 1 ? "" : "s"}`, team: t });
+  if ((t = topOf(S.best, 3)) != null) C.push({ p: 220, t: "Hot streak", who: `${nm(t)}, ${S.best[t]} in a row`, team: t });
+  if (mi("flag") && (t = topOf(S.fastest, 2)) != null) C.push({ p: 130, t: "Fastest fingers, Guess the Flag", who: `${nm(t)}, first right ${S.fastest[t]} times`, team: t });
+  const pin = mi("pin");
+  if (pin) {
+    const legs = pin.qs.length, avg = T.map((_, i) => (S.kmN[i] >= Math.ceil(legs / 2) ? S.km[i] / S.kmN[i] : Infinity));
+    const lo = Math.min(...avg); if (Number.isFinite(lo) && avg.filter((x) => x === lo).length === 1) { t = avg.indexOf(lo); C.push({ p: 40, t: "Best aim, Drop the Pin", who: `${nm(t)}, ${lo < 1 ? "under 1 km" : Math.round(lo).toLocaleString("en") + " km"} off on average`, team: t }); }
+    const f = S.far; if (f && f.km >= 500) C.push({ p: 30, spoon: true, t: "Furthest pin", who: `${nm(f.team)}, ${Math.round(f.km).toLocaleString("en")} km off`, team: f.team });   // (the team only, not the landmark: 30 Nov, the owner)
+  }
+  /* Closest To Wins: Bullseye, the wildest guess, Go Back to School (its lowest score) */
+  const cl = mi("closest");
+  if (cl) { C.push(...closestAwards(S.guesses || [], nm)); if (cl.i >= cl.qs.length) C.push(...schoolAward(cl.pts, nm, (n) => `${n} point${n === 1 ? "" : "s"}`)); }
+  /* Russian Roulette (the laps played), Secret Stakes, Fool Me Twice */
+  const rr = mi("roulette");
+  if (rr) C.push(...bulletAward((rr.qs.slice(0, rr.i) as unknown as { draw?: number[]; bullet?: number; ok?: boolean[] }[]).filter((l) => l.draw && l.ok).map((l) => ({ hit: l.draw!.indexOf(l.bullet ?? -1), ok: l.ok! })), k, nm));
+  const sk = mi("stakes"); if (sk?.log) C.push(...stakesAwards(sk.log, k, nm));
+  const fo = mi("fool"); if (fo?.foolLog?.length) C.push(...foolAwards(foolSum(fo.foolLog, k), nm));
+  /* one for each game played */
+  for (const key of ["map", "airport", "say", "dish", "see"] as ManyKey[]) { const m = mi(key); if (m) C.push(...gameAward(key, m.wins, nm)); }
+  /* Majority Rules' players, one by one: the sharpest and the least right (the words: lib/minis/majority.ts, every setup) */
   const M = MAJ.awards(s.who);
-  if (M) { out.push(M.sharp); out.push(M.spoon);   } else {
-    /* no Majority Rules tonight (or everyone level): the quickest flags and the longest run instead */
-    if (has("flag") && (t = topOf(S.fastest, 2)) != null) out.push({ t: "Fastest fingers, Guess the Flag", who: `${nm(t)}, first right ${S.fastest[t]} times`, team: t });
-    if ((t = topOf(S.best, 3)) != null) out.push({ t: "Hot streak", who: `${nm(t)}, ${S.best[t]} in a row`, team: t });
-  }
-  /* eight at most (30 Nov, the owner); the booby prize always ends the card */
-  if (out.length > 8) { const f = out.findIndex((a) => a.t === "Furthest pin"); if (f >= 0) out.splice(f, 1); }
-  return out.length > 8 && out[out.length - 1].spoon ? [...out.slice(0, 7), out[out.length - 1]] : out.slice(0, 8);
+  if (M) C.push({ p: 80, ...M.sharp }, { p: 10, ...M.spoon });
+  return pickAwards(C);
 }

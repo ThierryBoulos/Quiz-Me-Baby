@@ -29,6 +29,8 @@ Cleared each morning once the owner has the report.
 - Sounds, the owner's picks (lib/sound.ts): Game-show stab at every game's title, Shuffle and ding on the leaderboard, Sneaky on a steal, Drumroll then fanfare at the winner's moment, the Lounge (no snare, a walking bass) while the losers pick; TV only, as before
 - Majority Rules' reveal, every setup: wrong first, right last (the wrong answers shake and sink one at a time, the fewest picks first, then the right one lights up); nothing else changed (the other games' answers as before) (components/TeamCalls.tsx answerLast nr)
 - Majority Rules: "Who said what", a small button for the host (with no host, both captains) at each reveal and the result: every player in their team's colour, ✓ ✗ – per question, tap a number for who picked which (lib/minis/majority.ts mrEntry/mrLog, components/MajorityGame.tsx WhoSaidWhat)
+- Awards, the owner's list (lib/awards.ts, both setups): up to 4 good and up to 4 cheeky ones, 8 at most; Back from the dead (on their own, not by The Comeback), Down to the wire, Bullseye, Best aim, Bulletproof, High roller, Best liars, Sharpest, Best thief, Biggest win, Auction hero, Captain Fantastic, one per game, Best bets last; cheeky: Least right, Fooled the most, Furthest pin, Wildest guess, Go Back to School (Closest To Wins' lowest); 3-8 teams now keep each Closest guess (Stats.guesses); saved nights updated for the award lines only
+- Reactions: the database change is live (the owner's yes)
 
 ## 29 Nov
 - Peeks: one team at a time, then together at each team's own spot, top and sides, every game (TV, both setups)
@@ -36,4 +38,4 @@ Cleared each morning once the owner has the report.
 - How to Play: Airport, Cocktail, What Do You See? (the owner's words)
 - 2-team host What Do You See? sideways: smaller picture
 - Celebrations a second sooner; the twerk; a celebration of its own for every mini-game and theme (components/gameCheers.tsx)
-- Reactions on results (components/Reactions.tsx, lib/react.ts), both setups, TV and no TV; needs the 'react' tap kind (SQL awaiting the owner)
+- Reactions on results (components/Reactions.tsx, lib/react.ts), both setups, TV and no TV; the 'react' tap kind is live (the owner's yes, SQL run 30 Nov)

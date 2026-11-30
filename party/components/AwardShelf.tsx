@@ -27,7 +27,7 @@ const P: Record<string, string> = {
 export function iconOf(a: ShelfAward): string {
   const t = a.t.toLowerCase();
   if (a.spoon) return "ribbon";
-  if (/thief/.test(t)) return "mask"; if (/battle|captain/.test(t)) return "crown"; if (/aim|bullseye/.test(t)) return "target";
+  if (/thief|liar/.test(t)) return "mask"; if (/thinker|eagle|school/.test(t)) return "brain"; if (/dead/.test(t)) return "bolt"; if (/battle|captain/.test(t)) return "crown"; if (/aim|bullseye/.test(t)) return "target";
   if (/pin|flyer|map/.test(t)) return "globe"; if (/sharp|brain|lie detector/.test(t)) return "brain"; if (/bridesmaid/.test(t)) return "medal";
   if (/streak|hot/.test(t)) return "flame"; if (/wild|guess|roller|bullet/.test(t)) return "dice";
   if (/biggest|whitewash|wire|comeback|fastest/.test(t)) return "bolt";
