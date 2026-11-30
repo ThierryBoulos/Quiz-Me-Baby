@@ -70,9 +70,9 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
   const [recap, setRecap] = useState(false);
   /* the winner's moment first (components/FinalShow.tsx, 30 Nov, the owner); tied at the top: as before */
   const fsOrder = pub.final ? [...pub.final.order].sort((a, b) => a.place - b.place) : [];
-  const fs = useFinalShow(join?.code ? `${join.code}:${pub.step}` : null, pub.screen === "final" && fsOrder.filter((o) => o.place === 1).length === 1);
-  const fsWas = useRef(false); if (fs) fsWas.current = true; if (pub.screen !== "final") fsWas.current = false;
-  useEffect(() => { if (pub.screen !== "final" || fs) { setRecap(false); return; } const t = setTimeout(() => setRecap(true), fsWas.current ? 1000 : 2500); return () => clearTimeout(t); }, [pub.screen, fs]);
+  const fs = useFinalShow(join?.code ? `${join.code}:${pub.step}` : null, pub.screen === "final" && fsOrder.filter((o) => o.place === 1).length === 1, () => { setAfterFs(true); setRecap(true); });
+  const [afterFs, setAfterFs] = useState(false); useEffect(() => { if (pub.screen !== "final") setAfterFs(false); }, [pub.screen]);
+  useEffect(() => { if (pub.screen !== "final" || fs) { setRecap(false); return; } const t = setTimeout(() => setRecap(true), 2500); return () => clearTimeout(t); }, [pub.screen, fs]);
   const lead = leader(pub);
   /* (Russian Roulette: the host's Start and Next spin the barrel, so the strip says Spin) */
   const spinNext = g?.key === "roulette" && (pub.screen === "intro" || (pub.screen === "reveal" && g.leg < g.of));
@@ -274,11 +274,11 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
         {/* the end: "The winner", a beat, then the name slams down with a flash and a shockwave, and the confetti
             bursts; then the standings come up under it */}
         {pub.screen === "final" && fs && <FinalShowTv teams={T.map((t) => ({ name: t.name, score: t.score, color: t.color }))} order={fsOrder} />}
-        {pub.screen === "final" && pub.final && !fs && (() => {
+        {pub.screen === "final" && pub.final && (!fs || recap) && (() => {
           const tops = pub.final!.order.filter((x) => x.place === 1).map((x) => x.team), c = tops.length === 1 ? T[tops[0]].color : "var(--color-gold)";
           const name = tops.map((t) => T[t].name).join(" & ");
           return (<>
-            <WinSign color={c} eyebrow={tops.length > 1 ? "Tied at the top" : "The winner"} tag={tops.length > 1 ? "Tied at the top" : "Tonight\u2019s winner"} recap={!!recap} label={name} lift><bdi>{name}</bdi></WinSign>
+            {!afterFs && <WinSign color={c} eyebrow={tops.length > 1 ? "Tied at the top" : "The winner"} tag={tops.length > 1 ? "Tied at the top" : "Tonight\u2019s winner"} recap={!!recap} label={name} lift><bdi>{name}</bdi></WinSign>}
             {/* the recap: the night drawn across the whole screen, the award cards under it (the owner, 30 Oct: no
                 nutshell, it crowded the chart) */}
             {recap && (<>

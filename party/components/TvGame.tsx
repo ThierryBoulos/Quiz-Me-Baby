@@ -128,11 +128,12 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
   /* the leaderboard, as the next game's intro comes up (components/Leaderboard.tsx) */
   const lb = useLeaderboard(join?.code, pub.screen, isResult2(pub.screen), /Intro$/.test(pub.screen) || pub.screen === "losersPick", pub.teams.map((t, i) => ({ name: t.name, score: t.score, color: MANY_COLORS[i] })));
   /* the winner's moment first (components/FinalShow.tsx, 30 Nov, the owner), then the final screen as it was */
-  const fs = useFinalShow(join?.code ? `${join.code}:${pub.step}` : null, pub.screen === "final" && (pub.winner === 0 || pub.winner === 1));
-  /* (after the winner's moment, the night's chart a second later: "a few seconds of celebrating, then how the night
-     went", 30 Nov, the owner; without the moment, 7 seconds as before) */
-  const fsWas = useRef(false); if (fs) fsWas.current = true; if (pub.screen !== "final") fsWas.current = false;
-  useEffect(() => { if (pub.screen !== "final" || fs) { setRecap(false); return; } const t = setTimeout(() => setRecap(true), fsWas.current ? 1000 : 7000); return () => clearTimeout(t); }, [pub.screen, fs]);
+  const fs = useFinalShow(join?.code ? `${join.code}:${pub.step}` : null, pub.screen === "final" && (pub.winner === 0 || pub.winner === 1), () => { setAfterFs(true); setRecap(true); });
+  /* (after the moment: straight into the chart, no winner's sign again: the owner, 30 Nov) */
+  const [afterFs, setAfterFs] = useState(false); useEffect(() => { if (pub.screen !== "final") setAfterFs(false); }, [pub.screen]);
+  /* (after the winner's moment, straight to the night's chart, nothing in between: the owner, 30 Nov; without the
+     moment, 7 seconds as before) */
+  useEffect(() => { if (pub.screen !== "final" || fs) { if (fs || pub.screen !== "final") setRecap(false); return; } const t = setTimeout(() => setRecap(true), 7000); return () => clearTimeout(t); }, [pub.screen, fs]);
   return (
     /* nothing on the TV can be selected or copied */
     <TwoTeamTv.Provider value={true}>
@@ -232,10 +233,10 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
         <TvMini pub={pub} join={join} sound={sound} />
 
         {pub.screen === "final" && fs && <FinalShowTv teams={T.map((t, i) => ({ name: t.name, score: t.score, color: MANY_COLORS[i] }))} order={pub.winner === 1 ? [{ team: 1, place: 1 }, { team: 0, place: 2 }] : [{ team: 0, place: 1 }, { team: 1, place: 2 }]} />}
-        {pub.screen === "final" && !fs && (<>
+        {pub.screen === "final" && (!fs || recap) && (<>
           {/* the winner: "The winner", a beat, then the name slams down with a flash and a shockwave, and the confetti bursts */}
-          <WinSign color={tc(pub.winner)} eyebrow={pub.winner == null ? "The night ends" : "The winner"} tag={pub.winner == null ? "The night ends" : "Tonight\u2019s winner"} recap={!!recap}
-            label={pub.winner == null ? "" : T[pub.winner].name}>{pub.winner == null ? "Tied" : <bdi>{T[pub.winner].name}</bdi>}</WinSign>
+          {!afterFs && <WinSign color={tc(pub.winner)} eyebrow={pub.winner == null ? "The night ends" : "The winner"} tag={pub.winner == null ? "The night ends" : "Tonight\u2019s winner"} recap={!!recap}
+            label={pub.winner == null ? "" : T[pub.winner].name}>{pub.winner == null ? "Tied" : <bdi>{T[pub.winner].name}</bdi>}</WinSign>}
           {/* once the recap is up, the big score board goes (the scores stay in the top bar) */}
           {!recap && <ScoreBoard pub={pub} w={[T[0].score, T[1].score]} win={pub.winner} size="tv" />}
           {(!recap || pub.contest) && <SdCalls pub={pub} />}

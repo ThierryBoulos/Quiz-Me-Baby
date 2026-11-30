@@ -8,7 +8,7 @@
      3rd on the low steps, the rest along the bottom, each with its name and points.
    The winner happy, everyone else sad. With a TV: on the TV (the phones as today); with no TV: on every phone, the
    whole screen. Once a night on each screen (a reload doesn't play it again). Motion off: the same picture, still. */
-import { useLayoutEffect, useState, useEffect, type CSSProperties } from "react";
+import { useLayoutEffect, useRef, useState, useEffect, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import { Mascot, mascotOf, useMascotPicks } from "./Mascot";
 import { gameCheerOf, wornOf } from "./gameCheers";
@@ -17,16 +17,19 @@ export const FINAL_SHOW_MS = 6800;
 export type ShowTeam = { name: string; score: number; color: string };
 
 /* true while the moment is on: from the final screen coming up, once per night on this screen */
-export function useFinalShow(id: string | null | undefined, on: boolean) {
+/* onDone: called in the same moment the show ends, so the screen after it comes in at once, never a frame of the
+   screen in between (30 Nov, the owner: today's sign and scores flashed for a second before the chart) */
+export function useFinalShow(id: string | null | undefined, on: boolean, onDone?: () => void) {
   const [show, setShow] = useState(false);
+  const done = useRef(onDone); done.current = onDone;
   useLayoutEffect(() => {
     if (!on) { setShow(false); return; }
     let seen = false;
     try { if (id) { seen = sessionStorage.getItem("qmb-fs:" + id) === "1"; sessionStorage.setItem("qmb-fs:" + id, "1"); } } catch { /* fine: it plays */ }
     if (seen) return;
     setShow(true);
-    const t = setTimeout(() => setShow(false), FINAL_SHOW_MS);
-    return () => clearTimeout(t);
+    const a = setTimeout(() => done.current?.(), FINAL_SHOW_MS - 600), t = setTimeout(() => setShow(false), FINAL_SHOW_MS);
+    return () => { clearTimeout(a); clearTimeout(t); };
   }, [on, id]);
   return show;
 }
