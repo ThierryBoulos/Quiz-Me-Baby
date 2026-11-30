@@ -1,5 +1,6 @@
 "use client";
 import { Snd, soundHere } from "@/lib/sound";
+import { readDraft } from "@/lib/setupDraft";
 import { Zzz } from "@/components/Zzz";
 import { Mascot, MascotPick, mascotOf, takenBy } from "@/components/Mascot";
 import { storeTakenSave } from "@/lib/takeSave";
@@ -650,7 +651,7 @@ export default function PhoneRoom() {
           <div className="screen !max-w-[720px]">
             <MqTop onBack={() => setRules(false)} eyebrow="How to play" title="How the night works" />
             <p className="text-13 text-[var(--color-ink-2)] -mt-2">Times below are the defaults; the {noTv ? "host" : "TV"}&rsquo;s Settings can change them.</p>
-            <Rules noTv={noTv} />
+            <Rules noTv={noTv} lifelines={typeof room.state?.lifelines === "boolean" ? room.state.lifelines : readDraft(code).at ? readDraft(code).v["two.lifelines"] === true : undefined} />
             <button className="btn btn-gold btn-lg btn-block" onClick={() => setRules(false)}>Back to the lobby</button>
           </div>
         </div>)}

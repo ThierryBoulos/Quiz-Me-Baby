@@ -47,6 +47,7 @@ Cleared each morning once the owner has the report.
 - No TV, each game's opening on the phones (a version for the owner): curtains for a mini-game, the spotlights for a round (PhoneOpening)
 - No TV, the peeks: 3-8 also on Secret Stakes' and Fool Me Twice's pick screens; the buzzer games peek the team that buzzed (2 teams and 3-8), as on the TV
 - Game time: Fool Me Twice's card-by-card reveal counted, more cards with more teams (lib/estimate.ts foolCards)
+- How to Play (the owner's yes): with lifelines off for the night, the lifelines sentence and its list are left out, no words changed; the TV puts the host's switch in the lobby's state (room.state.lifelines), the phone setting up uses its own
 ## 29 Nov
 - Peeks: one team at a time, then together at each team's own spot, top and sides, every game (TV, both setups)
 - Buzzer up to 4 teams, typed 5-8: What Do You See?, Cocktail or Dish, Airport (engine, TVs, phones, host, sims)

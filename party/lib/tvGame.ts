@@ -218,7 +218,7 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
   /* The lobby's team names and who's away, as this TV last wrote them. Two writes a beat apart (both
      captains naming their teams in the same second) must each build on the other, not on a room the
      push hasn't brought back yet: on 20 Oct the second name overwrote the first. */
-  const lobbyMine = useRef<{ teamNames?: [string, string]; teamMascots?: (number | null)[]; away?: string[]; timers?: Partial<Settings>; left?: FreshLeft }>({});
+  const lobbyMine = useRef<{ teamNames?: [string, string]; teamMascots?: (number | null)[]; away?: string[]; timers?: Partial<Settings>; left?: FreshLeft; lifelines?: boolean }>({});
   /* (and the newest stamp: a lobby write made before the TV has read back its own Play again must not carry the old one, which the phones would take for an old room) */
   const lobbyState = (room: Room) => ({ ...room.state, ...lobbyMine.current, pubAt: Math.max(Number(room.state?.pubAt) || 0, lastAt.current) || undefined });
   /* the TV's last errors (29 Oct): kept in the room with the next write, so a night that broke can be read
@@ -1440,7 +1440,12 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
     if (a.kind === "setup" && (a.payload.settings || a.payload.forgetPlayed || a.payload.draft) && room.status === "lobby" && from?.role === "host") {
       if (a.payload.settings) saveSettings(cleanSettings(a.payload.settings));
       if (a.payload.forgetPlayed) resetPlayed();
-      if (a.payload.draft) saveLobbyDraft(code, a.payload.draft);
+      if (a.payload.draft) {
+        saveLobbyDraft(code, a.payload.draft);
+        /* the night's lifelines switch, for How to Play on every phone in the lobby (30 Nov, the owner): off unless on */
+        const v = (a.payload.draft as { v?: Record<string, unknown> }).v, ll = v?.["two.lifelines"] === true;
+        if (v && room.state?.lifelines !== ll) { lobbyMine.current.lifelines = ll; void sb().from("rooms").update({ state: { ...lobbyState(room), lifelines: ll } }).eq("code", code).then(() => {}); }
+      }
       return;
     }
     if (!s.g || !from) return;

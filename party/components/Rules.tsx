@@ -26,7 +26,9 @@ const OL = ({ items }: { items: ReactNode[] }) => (
 const Mini = ({ name, children }: { name: string; children: ReactNode }) => <li><B>{name}:</B> {children}</li>;
 
 /* the night: on How to Play, and in the lobby while people wait */
-export function Rules({ fixing = true, noTv = false }: { fixing?: boolean; noTv?: boolean }) {
+/* lifelines: false when they're off for the night (the host's Setup, as the lobby knows it): their sentence and list are
+   left out, no words changed (30 Nov, the owner: "Okay for the how to play change"); not known yet: shown */
+export function Rules({ fixing = true, noTv = false, lifelines }: { fixing?: boolean; noTv?: boolean; lifelines?: boolean }) {
   return (
     <>
       <section className="card flex flex-col gap-3" style={{ borderColor: "rgba(245,197,24,.5)" }}>
@@ -60,12 +62,14 @@ export function Rules({ fixing = true, noTv = false }: { fixing?: boolean; noTv?
         <P>Each round has a theme, and teams compete to answer questions and earn points. Every question has a 60-second timer. Your team discusses the answer, and the captain submits the final response before time runs out.</P>
         <Sub>Playing with 2 teams:</Sub>
         <P>Teams take turns answering different questions at the same difficulty. If a team answers incorrectly or runs out of time, the other team gets <Secs k="tSteal" /> seconds to steal the point. If both teams miss, nobody scores.</P>
+        {lifelines !== false && <>
         <P>You can also use lifelines to give your team an advantage. Lifelines cannot be used on a steal, and each can be used once.</P>
         <UL items={[
           <><B>Call a Friend:</B> Get 30 extra seconds to call someone for help.</>,
           <><B>Double Dip:</B> Submit two answers instead of one. Either answer being correct earns the points.</>,
           <><B>Double Points:</B> Activate this on the captain’s phone before the round starts. A correct answer earns double points. If your opponent steals the question, they get the 2 points instead.</>,
         ]} />
+        </>}
         <Sub>Playing with 3–8 teams:</Sub>
         <P>All teams receive the same question and answer simultaneously within <Secs k="tQuestion" /> seconds. There are no steals or lifelines—just a straight-up trivia showdown.</P>
       </Rule>
