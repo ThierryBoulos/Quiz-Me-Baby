@@ -88,7 +88,8 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
       {/* (and at the results: a game's 1st place, and at the end the night's: 28 Nov, the owner) */}
       <MascotParade game={g ? (g.key === "quiz" ? (pub.theme ? "t:" + pub.theme : null) : withThemes(g.key, pub)) : null} walkers={(pub.screen === "reveal" && R ? shownTeams(pub).filter((t) => (g?.key === "majority" ? topOf(R.right) : R.winners || []).includes(t.i))
         : pub.screen === "summary" && pub.summary ? shownTeams(pub).filter((t) => pub.summary!.places?.[t.i] === 1)
-        : pub.screen === "final" && pub.final ? shownTeams(pub).filter((t) => pub.final!.order.some((o) => o.team === t.i && o.place === 1)) : []).map((t) => ({ t: t.i, kind: mascotOf(picks, t.i), color: t.color }))}
+        /* (the night's end: no march, the winner's moment has had its celebration: 30 Nov, the owner) */
+        : []).map((t) => ({ t: t.i, kind: mascotOf(picks, t.i), color: t.color }))}
         on={!pub.intro && !pub.paused && !fs && ["reveal", "summary", "final"].includes(pub.screen)} big={pub.screen !== "reveal"} first={4600} key={"walk" + pub.screen + (g?.key ?? "") + (g?.leg ?? "")} />
       {/* (the owner's pick, 29 Nov: each team's "+N" flies up to its number in "This game" with its mascot riding it) */}
       <RideChips id={"rc" + pub.screen + (g?.key ?? "") + (pub.qid ?? "")} on={!pub.paused && !pub.intro && pub.screen === "reveal" && !!g && g.key !== "stakes"}

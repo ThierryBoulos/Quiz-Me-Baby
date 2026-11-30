@@ -123,7 +123,8 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
        score; the night's winner at the end */
     : /Summary$/.test(pub.screen) || pub.screen === "auctionResult" ? (pub.summary?.winner === 0 || pub.summary?.winner === 1 ? [pub.summary.winner]
       : topOf((pub.summary?.award ?? pub.mini?.wins) as number[] | undefined)) as (0 | 1)[]
-    : pub.screen === "final" ? (pub.winner === 0 || pub.winner === 1 ? [pub.winner] : [])
+    /* (the night's end: no march any more, the winner's moment has had its celebration: 30 Nov, the owner) */
+    : pub.screen === "final" ? []
     : /Reveal$/.test(pub.screen) ? (pub.reveal?.w === 0 || pub.reveal?.w === 1 ? [pub.reveal.w] : pub.reveal?.w === "tie" ? [0, 1] : []) : [];
   const k0 = useMascot(0), k1 = useMascot(1);
   /* the leaderboard, as the next game's intro comes up (components/Leaderboard.tsx) */
