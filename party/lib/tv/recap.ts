@@ -88,7 +88,7 @@ function awardsOf(s: TvState, steals: Two<number>, best: NonNullable<Pub["recap"
   /* the furthest pin of the night (500 km off or more) */
   { let far = 0, ft: 0 | 1 = 0, fq: G = null;
     for (const sub of (pg?.subs || []) as G[]) ([0, 1] as const).forEach((t) => { const km = sub.km?.[t]; if (km != null && km > far) { far = km; ft = t; fq = sub.q; } });
-    if (far >= 500 && fq) A.far = { t: "Furthest pin", who: `${nm(ft)}, ${Math.round(far).toLocaleString("en")} km off`, team: ft, note: fq.answer ? (fq.place ? `${fq.answer} (${fq.place})` : String(fq.answer)) : undefined }; }
+    if (far >= 500 && fq) A.far = { t: "Furthest pin", who: `${nm(ft)}, ${Math.round(far).toLocaleString("en")} km off`, team: ft }; }   // (the team only, not the landmark: 30 Nov, the owner)
   /* the wildest guess in Closest To Wins: the furthest off for its size (half the answer away or more) */
   { let wild = 0, wt: 0 | 1 = 0, wg = 0, wq: G = null;
     for (const sub of (g.mini?.subs || []) as G[]) { const ans = Number(sub.q?.answer); if (!Number.isFinite(ans)) continue;

@@ -37,7 +37,7 @@ export function AwardCards({ awards, color, rows, solid, name }: { awards: Award
       {A.map((a, i) => (
         <div key={a.t} className="card !p-2 !px-3 text-left min-w-0" style={{ ...(rows ? { gridColumn: rem && i === last ? `${cols - rem + 1} / span 2` : "span 2" } : {}),
           borderColor: a.team != null ? color(a.team) : undefined, ...(solid ? { background: "linear-gradient(180deg, #151a3c, #0c1028)" } : {}) }}>
-          <div className="eyebrow text-18" style={{ color: "var(--color-gold)" }}>{a.spoon ? "🥄" : "🏆"} {a.t}</div>
+          <div className="eyebrow text-18" style={{ color: "var(--color-gold)" }}>{a.spoon ? "🙈" : "🏆"} {a.t}</div>
           <div className={name + " font-bold leading-snug"} style={{ color: a.team != null ? color(a.team) : undefined }}><bdi>{a.who}</bdi></div>
           {a.note && <div className="text-18 text-[var(--color-ink-2)] italic line-clamp-2">{a.note}</div>}
         </div>))}

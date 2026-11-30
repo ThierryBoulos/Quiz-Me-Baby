@@ -4,7 +4,6 @@
    the calls come down as stamps), a game's result as a board of columns, the winner's slam at the end. Only the
    number of teams changes: up to four sit as the two do, eight pack into rows. No buttons: the host's phone runs it. */
 import { MascotParade, mascotOf, useMascotPicks } from "../Mascot";
-import { TEAM_MAX } from "@/lib/room";
 import { wholeSentences } from "@/lib/sentences";
 import { useEffect, useRef, useState } from "react";
 import { FitBody } from "../TvStage";
@@ -345,7 +344,7 @@ function NightChartMany({ pub }: { pub: PubMany }) {
   let last = -Infinity; for (const t of lab) { const v = Math.max(y(L[n - 1][t]), last + 22); at[t] = v; last = v; }
   const over = last - (B + 6); if (over > 0) for (const t of lab) at[t] -= over;
   return (
-    <svg className="night-chart shrink-0" viewBox={`0 0 ${W + 250} ${H}`} width={W + 250} height={H} aria-label={"The scores through the night: " + lab.map((t) => `${T[t].name} ${T[t].score}`).join(", ")}>
+    <svg className="night-chart shrink-0" viewBox={`0 0 ${W + 360} ${H}`} width={W + 360} height={H} aria-label={"The scores through the night: " + lab.map((t) => `${T[t].name} ${T[t].score}`).join(", ")}>
       <line x1={0} y1={B} x2={W} y2={B} stroke="rgba(255,255,255,.14)" strokeWidth={2} />
       {L.map((_, i) => i > 0 && <line key={i} x1={x(i)} y1={PAD} x2={x(i)} y2={B} stroke="rgba(255,255,255,.06)" strokeWidth={1} />)}
       {/* each game under its own stretch of the chart, on as many lines as it needs to fit (up to three) */}
@@ -357,7 +356,7 @@ function NightChartMany({ pub }: { pub: PubMany }) {
       {lab.map((t) => (
         <g key={"l" + t}>
           <line x1={W} y1={y(L[n - 1][t])} x2={W + 14} y2={at[t]} stroke={T[t].color} strokeWidth={1.5} opacity={0.6} />
-          <text x={W + 20} y={at[t] + 6} fill={T[t].color} fontSize={17} fontWeight={800}>{place[t]}. {T[t].name.length > TEAM_MAX ? T[t].name.slice(0, TEAM_MAX - 1) + "…" : T[t].name}  {T[t].score}</text>
+          <text x={W + 20} y={at[t] + 6} fill={T[t].color} fontSize={17} fontWeight={800}>{place[t]}. {T[t].name.length > 22 ? T[t].name.slice(0, 21) + "…" : T[t].name}  {T[t].score}</text>
         </g>))}
     </svg>);
 }

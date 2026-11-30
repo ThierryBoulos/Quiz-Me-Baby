@@ -244,7 +244,7 @@ export function FoolResult({ teams, sum, pts, places, award, two }: { teams: Foo
         <div className="grid w-full" style={{ gap: dense ? 10 : 14, maxWidth: W, gridTemplateColumns: `repeat(${AW.length}, minmax(0, 1fr))` }} role="list" aria-label="The awards">
           {AW.map((a, i) => { const c = a.teams.length === 1 ? teams[a.teams[0]]?.color : undefined; return (
             <div key={a.t} role="listitem" className="rv card !p-2 !px-3 text-left min-w-0" style={{ animationDelay: done + 0.7 + i * 0.3 + "s", borderColor: c, background: "linear-gradient(180deg, #151a3c, #0c1028)" }}>
-              <div className="eyebrow" style={{ color: "var(--color-gold)", fontSize: dense ? 14 : 16 }}>{a.spoon ? "🥄" : "🏆"} {a.t}</div>
+              <div className="eyebrow" style={{ color: "var(--color-gold)", fontSize: dense ? 14 : 16 }}>{a.spoon ? "🙈" : "🏆"} {a.t}</div>
               <div className="font-bold leading-snug line-clamp-2" style={{ fontSize: dense ? 18 : 20 }}>{who(a.teams)}</div>
               <div className="text-[var(--color-ink-2)] leading-snug" style={{ fontSize: dense ? 14 : 16 }}>{foolAwardWhat(a, !!two)}</div>
             </div>); })}

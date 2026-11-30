@@ -829,7 +829,7 @@ export function recapMany(s: StateM): AwardM[] {
   if (has("pin")) {
     const legs = s.minis.find((m) => m.key === "pin")!.qs.length, avg = T.map((_, i) => (S.kmN[i] >= Math.ceil(legs / 2) ? S.km[i] / S.kmN[i] : Infinity));
     const lo = Math.min(...avg); if (Number.isFinite(lo) && avg.filter((x) => x === lo).length === 1) { t = avg.indexOf(lo); out.push({ t: "Best aim, Drop the Pin", who: `${nm(t)}, ${lo < 1 ? "under 1 km" : Math.round(lo).toLocaleString("en") + " km"} off on average`, team: t }); }
-    const f = S.far; if (f && f.km >= 500) out.push({ t: "Furthest pin", who: `${nm(f.team)}, ${Math.round(f.km).toLocaleString("en")} km off`, team: f.team, note: f.note });
+    const f = S.far; if (f && f.km >= 500) out.push({ t: "Furthest pin", who: `${nm(f.team)}, ${Math.round(f.km).toLocaleString("en")} km off`, team: f.team });   // (the team only, not the landmark: 30 Nov, the owner)
   }
   /* Majority Rules' players, one by one (the owner, 30 Oct: these over the flag and streak cards): the sharpest and the
      wooden spoon, shared by up to three, more than that counted */

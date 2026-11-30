@@ -1,7 +1,6 @@
 "use client";
 import { MANY_COLORS } from "@/lib/many/logic";
 import { Mascot, MascotCorners, MascotParade, useLater, useMascot, type Mood } from "./Mascot";
-import { TEAM_MAX } from "@/lib/room";
 import { useEffect, useRef, useState } from "react";
 import { FitLine } from "./Fit";
 import { FitBody } from "./TvStage";
@@ -741,7 +740,7 @@ function NightChart({ pub, short }: { pub: Pub; short?: boolean }) {
   for (const t of order) { const v = Math.max(y(pts[pts.length - 1].v[t]), last + 22); at[t] = v; last = v; }
   const over = last - (B + 6); if (over > 0) for (const t of order) at[t] -= over;
   return (
-    <svg className="night-chart shrink-0" viewBox={`0 0 ${W + 250} ${H}`} width={W + 250} height={H} aria-label={"The scores through the night: " + order.map((t) => `${T[t].name} ${T[t].score}`).join(", ")}>
+    <svg className="night-chart shrink-0" viewBox={`0 0 ${W + 360} ${H}`} width={W + 360} height={H} aria-label={"The scores through the night: " + order.map((t) => `${T[t].name} ${T[t].score}`).join(", ")}>
       <line x1={0} y1={B} x2={W} y2={B} stroke="rgba(255,255,255,.14)" strokeWidth={2} />
       {S.map((g, k) => k > 0 && <line key={"s" + k} x1={x0[k]} y1={PAD} x2={x0[k]} y2={B} stroke="rgba(255,255,255,.06)" strokeWidth={1} />)}
       {S.map((g, k) => g.label && (
@@ -752,7 +751,7 @@ function NightChart({ pub, short }: { pub: Pub; short?: boolean }) {
       {order.map((t) => (
         <g key={"l" + t}>
           <line x1={W} y1={y(pts[pts.length - 1].v[t])} x2={W + 14} y2={at[t]} stroke={tc(t)} strokeWidth={1.5} opacity={0.6} />
-          <text x={W + 20} y={at[t] + 6} fill={tc(t)} fontSize={17} fontWeight={800}>{place(t)}. {T[t].name.length > TEAM_MAX ? T[t].name.slice(0, TEAM_MAX - 1) + "…" : T[t].name} · {T[t].score}</text>
+          <text x={W + 20} y={at[t] + 6} fill={tc(t)} fontSize={17} fontWeight={800}>{place(t)}. {T[t].name.length > 22 ? T[t].name.slice(0, 21) + "…" : T[t].name} · {T[t].score}</text>
         </g>))}
     </svg>);
 }
