@@ -30,7 +30,9 @@ function Tumbleweed() {
 }
 const CONF = ["#31c9f7", "#ff4d82", "#3ddc84", "#f5c518", "#b18cff", "#ff9f43", "#ffffff"];
 
-export function MomentLayer({ m, id, at = 0.9 }: { m: Moment | null; id: string; at?: number }) {
+/* fast: twice as quick (a phone with no TV, the steal: "make it short", 30 Nov, the owner) */
+export function MomentLayer({ m, id, at = 0.9, fast }: { m: Moment | null; id: string; at?: number; fast?: boolean }) {
+  const rate = fast ? 2 : 1;
   const [stage, setStage] = useState<HTMLElement | null>(null), [on, setOn] = useState(false);
   const [anchor, setAnchor] = useState<HTMLSpanElement | null>(null), [gone, setGone] = useState(false);
   useEffect(() => { setStage((anchor?.closest(".tv-stage") as HTMLElement | null) ?? null); }, [anchor]);
@@ -40,8 +42,8 @@ export function MomentLayer({ m, id, at = 0.9 }: { m: Moment | null; id: string;
     const snd = m?.k === "steal" ? window.setTimeout(() => playSound("sneaky"), at * 1000) : 0;
     if (!m || motionOff()) return () => clearTimeout(snd);
     /* (the thief: the other mascot's face falls the moment its star goes, a little under half way) */
-    const a = window.setTimeout(() => setOn(true), at * 1000), b = window.setTimeout(() => setOn(false), at * 1000 + (m.k === "steal" ? 4700 : 3800)),
-      c = window.setTimeout(() => setGone(true), at * 1000 + 2100);
+    const a = window.setTimeout(() => setOn(true), at * 1000), b = window.setTimeout(() => setOn(false), at * 1000 + (m.k === "steal" ? 4700 : 3800) / rate),
+      c = window.setTimeout(() => setGone(true), at * 1000 + 2100 / rate);
     return () => { clearTimeout(a); clearTimeout(b); clearTimeout(c); clearTimeout(snd); };
   }, [id, m?.k, at]); // eslint-disable-line react-hooks/exhaustive-deps
   /* (the steal is the whole show: the corner mascots step aside when the thief comes in and stay out of sight till the
@@ -49,6 +51,7 @@ export function MomentLayer({ m, id, at = 0.9 }: { m: Moment | null; id: string;
   const [thief, setThief] = useState(false);
   useEffect(() => { setThief(false); }, [id]);
   useEffect(() => { if (on && m?.k === "steal") setThief(true); }, [on, m?.k]);
+  useEffect(() => { if (!on || rate === 1 || !stage) return; const r = requestAnimationFrame(() => stage.querySelectorAll(".moment, .moment *").forEach((e) => e.getAnimations().forEach((a) => { a.playbackRate = rate; }))); return () => cancelAnimationFrame(r); }, [on, rate, stage]);
   useEffect(() => { if (!stage) return; stage.classList.toggle("moment-thief", thief); return () => stage.classList.remove("moment-thief"); }, [thief, stage]);
   return (<span ref={setAnchor} hidden>{stage && on && m && createPortal(
     <div className={"moment mo-" + m.k} aria-hidden>

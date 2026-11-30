@@ -98,21 +98,23 @@ export function NightIntroTv({ intro: I, who }: { intro: IntroPub; who: string }
 export function NightIntroPhone({ intro: I, go, goAt, busy, who }: { intro: IntroPub; go?: () => void; goAt?: number; busy?: boolean; who: string }) {
   const late = useAfter(goAt ?? null);
   const noTv = useNoTv();
+  /* (no TV: the TV's opening, shortened: the plan comes in a line at a time, as on the TV, quicker: 30 Nov, the owner) */
+  const pop = (s: number) => (noTv ? { className: "ni-in", style: { animationDelay: `${s.toFixed(2)}s` } } : {});
   if (goAt != null && !late) go = undefined;
   return (
     <section className="flex flex-col gap-3 enter flex-1">
-      <div>
+      <div {...pop(0.05)}>
         <div className="eyebrow" style={{ color: "var(--color-gold)" }}>Tonight{I.many ? ` \u00b7 ${I.teams} teams` : ""}{noTv ? "" : " \u00b7 the plan is on the TV"}</div>
         <h1 className="display text-32 mt-1">{summary(I)}</h1>
       </div>
-      <div className="nl-plg">
+      <div className={"nl-plg" + (noTv ? " ni-in" : "")} style={noTv ? { animationDelay: "0.2s" } : undefined}>
         {I.many ? <><span><i className="sw r" />Rounds</span><span><i className="sw m" />Games</span><span>Each ranks the teams: <b>+{PLACE_PTS[0]} · +{PLACE_PTS[1]} · +{PLACE_PTS[2]}…</b></span></>
           : <><span><i className="sw r" />Rounds <b>+1</b></span><span><i className="sw m" />Games <b>+{I.miniPts ?? 2}</b></span></>}
       </div>
       {I.losers && <div className="nl-losers sm"><b>The losers pick</b><span>{LOSERS_INTRO}</span><span>{I.losers.first} pick first.</span></div>}
       <ol className="nl-vline" aria-label="Tonight's game, in order">
-        {I.items.map((x) => (
-          <li key={x.key} className={x.kind === "q" ? "r" : "m"}>
+        {I.items.map((x, i) => (
+          <li key={x.key} className={(x.kind === "q" ? "r" : "m") + (noTv ? " ni-in" : "")} style={noTv ? { animationDelay: `${(0.3 + i * 0.07).toFixed(2)}s` } : undefined}>
             <span className="k">{x.kind === "q" ? rLab(x) : <GameIcon k={x.game} />}</span>
             <span className="n">{x.kind === "q" ? (x.themes?.length ? x.themes : [x.title]).join(" + ") : x.title}</span>
             {x.kind === "mini" && <span className="d">{introLine(x.game, I.many)}</span>}

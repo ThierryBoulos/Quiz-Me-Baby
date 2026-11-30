@@ -2637,3 +2637,22 @@ html[data-motion="off"] .aws-it { animation: none; }
 .fc-none-row .fc-text { font-size: 15px; }
 .fc-none-row .fc-card.tv .fc-text { font-size: 30px; }
 @keyframes fcDrop { to { transform: translateY(60px); opacity: 0; } }
+
+/* ---- no TV: the TV's moments on every phone (components/PhoneStage.tsx, 30 Nov) ---- */
+.phone-stage-wrap { position: fixed; inset: 0; pointer-events: none; z-index: 95; overflow: hidden; }
+.tv-stage.phone-stage { left: 50%; top: auto; bottom: 0; padding: 0; transform-origin: 50% 100%; background: none; }
+/* a team locks in: its mascot peeks up over the question */
+.ph-peeks { display: flex; justify-content: center; gap: 10px; overflow: hidden; margin-bottom: -4px; }
+.ph-peek { position: relative; display: inline-block; transform: translateY(100%); transition: transform .45s cubic-bezier(.3,1.6,.5,1); }
+.ph-peek.up { transform: translateY(18%); }
+.tv-stage.phone-stage .moment.mo-all { transform-origin: 50% 100%; scale: .68; }
+.ph-peek-l { position: absolute; right: -4px; top: 2px; }
+html[data-motion="off"] .ph-peek { transition: none; }
+/* Russian Roulette, no TV: the bang flashes the phone and shakes it */
+.rr-flash { position: fixed; inset: 0; pointer-events: none; z-index: 66; background: radial-gradient(circle at 50% 40%, #fff6c8, #ffcf3a 40%, rgba(255,120,40,.6) 70%, transparent);
+  opacity: 0; animation: rrFlash .7s ease-out both; animation-delay: var(--rr-at, 0s); }
+@keyframes rrFlash { 0% { opacity: 0; } 8% { opacity: .95; } 100% { opacity: 0; } }
+.rr-shake { animation: rrShake .5s cubic-bezier(.36,.07,.19,.97) both; animation-delay: var(--rr-at, 0s); }
+@keyframes rrShake { 10%, 90% { transform: translateX(-2px); } 20%, 80% { transform: translateX(4px); } 30%, 50%, 70% { transform: translateX(-8px) rotate(-1deg); } 40%, 60% { transform: translateX(8px) rotate(1deg); } }
+html[data-motion="off"] .rr-flash, html[data-motion="off"] .rr-shake { animation: none; opacity: 0; }
+html[data-motion="off"] .rr-shake { opacity: 1; }

@@ -9,6 +9,8 @@ import { tvNow } from "./Clock";
 import { playSound } from "@/lib/sound";
 import { HOLD_MS, SPIN_MS, STEP_MS, TURN_MS, type RrPub } from "@/lib/roulette";
 import { LetterRound } from "./many/PartsMany";
+import { useNoTv } from "./NoTv";
+import { createPortal } from "react-dom";
 
 export type RrLit = { j: number; color: string; letter: string; theme?: string; level?: string };
 /* every chamber (shown before the spin), and those drawn in earlier spins of this barrel, in the colour of who had them */
@@ -317,11 +319,14 @@ export function RrPhone({ rr, me, teams, host }: { rr: RrPub; me: number | null;
 }
 /* the reveal on a phone: the barrel clicking, and the line for your team (or who drew the bullet) */
 export function RrPhoneReveal({ rr, me, teams }: { rr: RrPub; me: number | null; teams: RrTeam[] }) {
-  const R = rr.rev; if (!R) return null;
+  const noTv = useNoTv(), R = rr.rev; if (!R) return null;
   const lit = rr.draw.map((d, t) => ({ j: d.j, color: teams[t].color, letter: teams[t].letter }));
   const order = rrOrder(lit.map((x) => x.j), R.bullet), hit = R.hit, end = rrRevealMs(order.length - 1, hit >= 0);
+  /* (no TV: the bang flashes the whole phone and shakes it, as the TV's chamber fires: 30 Nov, the owner) */
+  const bang = noTv && hit >= 0, at = { ["--rr-at" as string]: `${rrAt(0, true) + 300}ms` };
   return (
-    <div className="flex flex-col items-center gap-2 w-full">
+    <div className={"flex flex-col items-center gap-2 w-full" + (bang ? " rr-shake" : "")} style={bang ? at : undefined}>
+      {bang && typeof document !== "undefined" && createPortal(<div className="rr-flash" style={at} aria-hidden />, document.body)}
       <div className="eyebrow" style={{ color: "var(--color-gold)" }}>{lapWord(rr)}</div>
       <Barrel n={rr.n} lit={lit} bullet={R.bullet >= 0 ? R.bullet : null} reveal size={150} used={(rr.used || []).map((u) => ({ j: u.j, color: teams[u.t]?.color || "#888" }))} />
       {me != null && rr.draw[me] && <div className="flex items-center gap-2 flex-wrap justify-center text-14"><span className="text-[var(--color-ink-2)]">Your chamber: {rr.draw[me].theme}</span><LevelChip level={R.level[me]} small /></div>}

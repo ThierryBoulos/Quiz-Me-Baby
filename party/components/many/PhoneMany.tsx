@@ -56,6 +56,7 @@ import { GameEndReact } from "../Reactions";
 import { LeaderboardPhone, useLeaderboard } from "../Leaderboard";
 import { LOSERS_SCREENS, LosersPhone } from "../LosersPick";
 import { FinalShowPhone, useFinalShow } from "../FinalShow";
+import { PhoneMomentsMany, PhonePeeks } from "../PhoneStage";
 import { AwardShelf } from "../AwardShelf";
 import { reactScreenMany } from "@/lib/react";
 
@@ -142,7 +143,7 @@ export function PhoneMany(p: { pub: PubMany; me: Member; code: string; members?:
   return <>{p.pub.losers && !p.pub.intro && LOSERS_SCREENS.includes(p.pub.screen)
     ? <LosersPhone L={p.pub.losers} teams={p.pub.teams} mine={p.me.team as number | null} captain={p.me.role === "captain"} deadline={p.pub.deadline} left={p.pub.left}
         send={(move) => sendAction(p.code, "next", { move, step: p.pub.step, on: p.pub.screen })} />
-    : <PhoneManyBody {...p} />}<GameEndReact on={reactScreenMany(p.pub.screen) && p.me.role !== "host"} k={p.pub.screen + ":" + p.pub.step} code={p.code} reacts={p.pub.reacts} /><LeaderboardPhone rows={lb} /><FinalMany pub={p.pub} code={p.code} /></>;
+    : <PhoneManyBody {...p} />}<GameEndReact on={reactScreenMany(p.pub.screen) && p.me.role !== "host"} k={p.pub.screen + ":" + p.pub.step} code={p.code} reacts={p.pub.reacts} /><LeaderboardPhone rows={lb} /><FinalMany pub={p.pub} code={p.code} /><PhoneMomentsMany pub={p.pub} /></>;
 }
 function PhoneManyBody({ pub, me, code, members = [] }: { pub: PubMany; me: Member; code: string; members?: Member[] }) {
   const host = me.role === "host", cap = me.role === "captain", mine = me.team as number | null;
@@ -255,6 +256,8 @@ function PhoneManyBody({ pub, me, code, members = [] }: { pub: PubMany; me: Memb
   /* what's on screen, close up: the flag, the photo, the question, and the clock. It can't be selected or copied */
   const OnScreen = ({ small }: { small?: boolean }) => sc !== "q" || !g ? null : (
     <div className="noselect contents" {...noCopy}>
+      {/* (no TV: each team's mascot peeks up over the question once its answer is in: components/PhoneStage.tsx, 30 Nov) */}
+      {!pub.bz && <PhonePeeks teams={T.map((t) => ({ color: t.color }))} sent={T.map((_, i) => !!pub.sent?.[i])} on={!pub.paused} />}
       {/* the comeback: who is still in it, over the question */}
       {cb && <ComebackStatus teams={cbT} c={cb} />}
       {g.key === "flag" && <div className="flex justify-center"><FlagImg name={pub.flag} h={small ? 110 : 150} /></div>}

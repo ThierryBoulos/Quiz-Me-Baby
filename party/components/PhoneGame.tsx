@@ -48,6 +48,8 @@ import { ComebackIntro, ComebackResult, ComebackStatus } from "./Comeback";
 import { CB_TOP_CAP, CB_TOP_PLAYER, cbResultHead, cbRevealHead, cbSumPill, cbTopWatch, cbYouPill, COMEBACK_TITLE } from "@/lib/comeback";
 import { AskHead, battleNeeds, Board, comebackTeams, decidedCall, decidedHead, decidedSub, FlagImg, PinPhoto, pinMarks, LifelineStrip, MiniIntro, RoundIntro, RulingPicker, ScoreBoard, silent, SuddenRules, TEAM_HEX, tieCall, tieHead, Verdict } from "./GameParts";
 import { WaitMascot } from "./PhoneMascot";
+import { PhoneMoments2, PhonePeeks } from "./PhoneStage";
+import { PEEK_TV } from "./TvGame";
 import { GameEndReact } from "./Reactions";
 import { LOSERS_SCREENS, LosersPhone } from "./LosersPick";
 import { FinalShowPhone, useFinalShow } from "./FinalShow";
@@ -219,7 +221,7 @@ function Losers2({ pub, me, code }: { pub: Pub; me?: Member; code?: string }) {
     send={(move) => (code ? sendAction(code, "next", { move, step: pub.step, on: pub.screen, tap: newTap() }) : undefined)} />;
 }
 export function HostGame(p: { pub: Pub; secret: Secret; send: Send; busy: boolean; fire?: Send }) {
-  return <>{losersOn(p.pub) ? <Losers2 pub={p.pub} /> : <HostGameBody {...p} />}<Lb2 pub={p.pub} /><Final2 pub={p.pub} /></>;
+  return <>{losersOn(p.pub) ? <Losers2 pub={p.pub} /> : <HostGameBody {...p} />}<Lb2 pub={p.pub} /><Final2 pub={p.pub} /><PhoneMoments2 pub={p.pub} /></>;
 }
 function HostGameBody({ pub, secret: raw, send, busy, fire = send }: { pub: Pub; secret: Secret; send: Send; busy: boolean; fire?: Send }) {
   const noTv = useNoTv(), sideways = useSideways();
@@ -1153,6 +1155,8 @@ function OnScreen({ pub, counting, small, side, mine, captain, who, picking, buz
   if (pub.paused && pub.agree?.kind === "swap") return <div className="text-center py-8" role="status"><div className="display text-40" style={{ color: "var(--color-gold)" }}>A new {pub.agree.what}?</div><p className="text-14 text-[var(--color-ink-2)] mt-1">The clock is stopped while {poss(pub.teams[pub.agree.team === 0 ? 1 : 0].name)} captain decides.</p></div>;
   if (pub.paused) return <div className="text-center py-8" role="status"><div className="display text-40" style={{ color: "var(--color-gold)" }}>Paused</div><p className="text-14 text-[var(--color-ink-2)] mt-1">{pub.pausedBy ? <><bdi>{pub.pausedBy}</bdi> paused it. </> : null}The question comes back when the clock restarts.</p></div>;
   return (<div className="noselect contents" {...noCopy}>
+    {/* (no TV: each team's mascot peeks up over the question once its answer is in: components/PhoneStage.tsx, 30 Nov) */}
+    <PhonePeeks teams={[0, 1].map((t) => ({ color: MANY_COLORS[t] }))} sent={[!!pub.sent?.[0], !!pub.sent?.[1]]} on={PEEK_TV.includes(pub.screen) && pub.screen !== "ask" && pub.screen !== "steal"} />
     {pub.screen === "sudden" && !pub.sudden?.ready && <SuddenRules pub={pub} size="phone" />}
     {pub.question && ["ask", "steal", "answer", "sudden", "miniQ", "sayQ", "sayReveal", "majorityQ", "battleQ", "battleTie", "comebackQ", "comebackReveal"].includes(pub.screen) && <p className={(/Reveal$|^answer$/.test(pub.screen) ? "text-15 text-[var(--color-ink-2)]" : qCls(pub.question, 20)) + " leading-snug text-center"}>{pub.question}</p>}
     {/* (the question small, the answer on its tile, the fact: the same look as with 3 to 8 teams, 25 Nov, the owner) */}
@@ -1384,7 +1388,7 @@ function status(pub: Pub, me: Member, noTv = false) {
    answer to the captain. Players never answer directly. */
 /* (the room's reactions on a game's result, under everything: components/Reactions.tsx) */
 export function PlayerGame(p: { pub: Pub; me: Member; members: Member[]; code: string }) {
-  return <>{losersOn(p.pub) ? <Losers2 pub={p.pub} me={p.me} code={p.code} /> : <PlayerGameBody {...p} />}<GameEndReact on={reactScreen2(p.pub.screen)} k={rxKey2Pub(p.pub)} code={p.code} reacts={p.pub.reacts} /><Lb2 pub={p.pub} code={p.code} /><Final2 pub={p.pub} code={p.code} /></>;
+  return <>{losersOn(p.pub) ? <Losers2 pub={p.pub} me={p.me} code={p.code} /> : <PlayerGameBody {...p} />}<GameEndReact on={reactScreen2(p.pub.screen)} k={rxKey2Pub(p.pub)} code={p.code} reacts={p.pub.reacts} /><Lb2 pub={p.pub} code={p.code} /><Final2 pub={p.pub} code={p.code} /><PhoneMoments2 pub={p.pub} /></>;
 }
 function PlayerGameBody({ pub, me, members, code }: { pub: Pub; me: Member; members: Member[]; code: string }) {
   const noTv = useNoTv();
@@ -1545,7 +1549,7 @@ function AgreeCard({ pub, mine, busy, act }: { pub: Pub; mine: 0 | 1; busy: bool
 }
 
 export function CaptainGame(p: { pub: Pub; me: Member; members: Member[]; code: string; hold?: boolean }) {
-  return <>{losersOn(p.pub) ? <Losers2 pub={p.pub} me={p.me} code={p.code} /> : <CaptainGameBody {...p} />}<GameEndReact on={reactScreen2(p.pub.screen)} k={rxKey2Pub(p.pub)} code={p.code} reacts={p.pub.reacts} /><Lb2 pub={p.pub} code={p.code} /><Final2 pub={p.pub} code={p.code} /></>;
+  return <>{losersOn(p.pub) ? <Losers2 pub={p.pub} me={p.me} code={p.code} /> : <CaptainGameBody {...p} />}<GameEndReact on={reactScreen2(p.pub.screen)} k={rxKey2Pub(p.pub)} code={p.code} reacts={p.pub.reacts} /><Lb2 pub={p.pub} code={p.code} /><Final2 pub={p.pub} code={p.code} /><PhoneMoments2 pub={p.pub} /></>;
 }
 function CaptainGameBody({ pub, me, members, code, hold = false }: { pub: Pub; me: Member; members: Member[]; code: string; hold?: boolean }) {
   const noTv = useNoTv();

@@ -48,10 +48,10 @@ const BUZZ_TV = ["seeQ", "dishQ", "airportQ"];
    round's theme */
 const GAME_OF: [RegExp, string][] = [[/^flag/, "flag"], [/^(mini|closest)/, "closest"], [/^auction/, "auction"], [/^say/, "saysame"], [/^map/, "map"], [/^pin/, "pin"],
   [/^airport/, "airport"], [/^majority/, "majority"], [/^dish/, "dish"], [/^see/, "see"], [/^fool/, "fool"], [/^roulette/, "roulette"], [/^stakes/, "stakes"], [/^battle/, "battle"], [/^comeback/, "comeback"], [/^sudden/, "sudden"]];
-const gameOf2 = (pub: Pub) => { const m = GAME_OF.find(([r]) => r.test(pub.screen)); return m ? m[1] : (pub.screen === "answer" || pub.screen === "roundScore") && pub.theme ? "t:" + pub.theme : null; };
+export const gameOf2 = (pub: Pub) => { const m = GAME_OF.find(([r]) => r.test(pub.screen)); return m ? m[1] : (pub.screen === "answer" || pub.screen === "roundScore") && pub.theme ? "t:" + pub.theme : null; };
 /* the screens where the teams answer, every game (29 Nov, the owner: "across all games"); not the Auction's or the
    Battle of the Captains' runs, where one team answers on and on with no moment its answer goes in */
-const PEEK_TV = ["ask", "steal", "flagQ", "mapQ", "pinQ", "airportQ", "seeQ", "dishQ", "miniQ", "sayQ", "majorityQ", "rouletteQ", "stakesPick", "stakesQ", "foolWrite", "foolPick", "comebackQ", "sudden", "battleTie"];
+export const PEEK_TV = ["ask", "steal", "flagQ", "mapQ", "pinQ", "airportQ", "seeQ", "dishQ", "miniQ", "sayQ", "majorityQ", "rouletteQ", "stakesPick", "stakesQ", "foolWrite", "foolPick", "comebackQ", "sudden", "battleTie"];
 
 const tc = (t?: 0 | 1 | null) => (t === 0 ? "var(--color-a)" : t === 1 ? "var(--color-b)" : "var(--color-gold)");
 
