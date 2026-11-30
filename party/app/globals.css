@@ -2550,8 +2550,8 @@ html[data-motion="off"] .lp-sulk .msc, html[data-motion="off"] .lp-sulk .peb, ht
 .fs.phone .fs-side .nm { font-size: 4.6cqw; } .fs.phone .fs-side .sc { font-size: 16cqw; } .fs.phone .fs-side .fs-lose { width: 14cqw; }
 .fs.phone .fs-sign { white-space: normal; width: 94cqw; font-size: 13cqw; } .fs.phone .fs-sign small { font-size: 3.4cqw; }
 .fs.phone.two .fs-sign { bottom: 12cqh; }
-.fs.phone.many .fs-pod { bottom: 33cqh; gap: 1.5cqw; } .fs.phone .fs-step.s1 .fs-win { width: 30cqw; } .fs.phone .fs-step .fs-mid { width: 17cqw; }
-.fs.phone .fs-step .blk { width: 30cqw; } .fs.phone .fs-step.s1 .blk { height: 20cqw; } .fs.phone .fs-step.s2 .blk, .fs.phone .fs-step.s3 .blk { height: 16cqw; }
+.fs.phone.many .fs-pod { bottom: 32cqh; gap: 1.5cqw; } .fs.phone .fs-step.s1 .fs-win { width: 30cqw; } .fs.phone .fs-step .fs-mid { width: 17cqw; }
+.fs.phone .fs-step .blk { width: 30cqw; } .fs.phone .fs-step.s1 .blk { height: 25cqw; } .fs.phone .fs-step.s2 .blk, .fs.phone .fs-step.s3 .blk { height: 21cqw; }
 .fs.phone .fs-step .pl { font-size: 5cqw; } .fs.phone .fs-tag { font-size: 2.8cqw; } .fs.phone .fs-tag b { font-size: 3.4cqw; }
 .fs.phone .fs-rest { flex-wrap: wrap; bottom: 3cqh; gap: 2cqw 3cqw; } .fs.phone .fs-r { flex: 0 1 28cqw; } .fs.phone .fs-r .msc { width: 11cqw; }
 html[data-motion="off"] .fs *, html[data-motion="off"] .fs { animation: none !important; }
