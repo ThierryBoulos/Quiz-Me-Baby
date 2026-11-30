@@ -255,9 +255,11 @@ export function useTvMany(code: string, isTv: boolean, room: Room | null, member
        someone got; the fanfare at a game's result and at the end. (Not on the first screen after a refresh) */
     { const h = heard.current;
       if (h && h.screen !== s.screen) {
-        if (s.screen === "intro") { playSound("whoosh"); playSound("jingle"); }
+        /* (a game's title, "Game-show stab"; the winner's moment, "Drumroll, then fanfare": the owner's picks, 30 Nov) */
+        if (s.screen === "intro") playSound("stab");
         else if (s.screen === "reveal") playSound("drumroll");
-        else if (s.screen === "summary" || s.screen === "final") playSound("win");
+        else if (s.screen === "summary") playSound("win");
+        else if (s.screen === "final") playSound("fanfare");
         if (h.screen === "reveal" && h.won && (s.screen === "q" || s.screen === "pick")) playSound("correct");
       }
       /* (Guess the Map's hint: the soft chime, as with 2 teams: 24 Nov, the owner) */

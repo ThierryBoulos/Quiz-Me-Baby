@@ -12,6 +12,7 @@ import { Clock } from "./Clock";
 import { GameIcon } from "./NightIntro";
 import { Mascot, useMascot } from "./Mascot";
 import { useNoTv } from "./NoTv";
+import { Snd } from "@/lib/sound";
 import { MANY_COLORS } from "@/lib/many/logic";
 import { LEVEL_NAMES, LOSERS_GAMES, LOSERS_RANDOM, losersPickedLine, losersPicking, losersTitle, type LosersPub } from "@/lib/losers";
 
@@ -55,6 +56,9 @@ function Sulk({ t, size }: { t: number; size: number }) {
 /* THE TV: picking, then picked */
 export function LosersTv({ L, teams, deadline, left, timeUp }: { L: LosersPub; teams: Team[]; deadline?: number | null; left?: number; timeUp?: boolean }) {
   const kind = useMascot(L.team), color = MANY_COLORS[L.team], name = teams[L.team]?.name || "";
+  /* ("Lounge", the owner's pick, 30 Nov: round and round while they pick; it fades out once they've picked) */
+  const picking = !L.picked;
+  useEffect(() => { if (!picking) return; try { Snd.lounge(); } catch { /* no audio */ } return () => { try { Snd.loungeStop(); } catch { /* no audio */ } }; }, [picking]);
   if (L.picked) return (
     <div className="lp-tv picked">
       <div className="lp-big"><Who name={name} color={color} line={losersPickedLine(L.n)} /></div>

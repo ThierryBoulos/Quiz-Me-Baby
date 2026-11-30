@@ -383,7 +383,7 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
       if (f.host) say(f.host, f.vars);
       if (f.sound && isTvRef.current) { const n = f.sound as SoundName, ms = soundAt(n); if (ms && canPlay()) setTimeout(() => playSound(n), ms); else playSound(n); }
       if (f.go && isTvRef.current) {
-        if (f.go === "roundIntro" || /Intro$/.test(f.go) || (f.go === "sudden" && !s.g.sdReady)) { playSound("whoosh"); playSound("jingle"); }
+        if (f.go === "roundIntro" || /Intro$/.test(f.go) || (f.go === "sudden" && !s.g.sdReady)) playSound("stab");   // (a game's title, "Game-show stab": the owner's pick, 30 Nov)
         else if (f.go === "answer" || f.go === "dishReveal" || f.go === "auctionLeg") playSound("drumroll");
         /* a game's result, and a round's score: the fanfare, as with 3 to 8 teams (22 Nov, the owner) */
         else if (/Summary$/.test(f.go) || f.go === "roundScore") playSound("win");
@@ -438,7 +438,7 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
         /* Secret Stakes: only the questions a team bet on are played (a theme or level nobody picked isn't used up) */
         if (f.go === "stakesQ") applyFx([0, 1].map((t) => skQ(g.stakesGame as SkGame, t)).filter(Boolean).map((q) => ({ used: q })));
       }
-      if (f.finalize) { s.contest = null; s.screen = "final"; s.deadline = null; s.autoAt = null; s.pending = null; if (isTvRef.current) playSound("win"); }
+      if (f.finalize) { s.contest = null; s.screen = "final"; s.deadline = null; s.autoAt = null; s.pending = null; if (isTvRef.current) playSound("fanfare"); }   // (the winner's moment: "Drumroll, then fanfare", 30 Nov)
     }
     /* the TV is asleep: a clock that started meanwhile (the steal, after an answer) waits with the rest */
     if (s.tvAway && s.deadline) { s.left = Math.max(0, (s.deadline - now) / 1000); s.deadline = null; s.paused = true; s.awayPaused = true; s.pausedBy = ""; }

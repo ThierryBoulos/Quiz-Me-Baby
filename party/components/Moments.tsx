@@ -12,6 +12,7 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Mascot } from "./Mascot";
 import { motionOff } from "./Marquee";
+import { playSound } from "@/lib/sound";
 
 export type Moment = { k: "none" } | { k: "all" } | { k: "steal"; thief: { kind: number; color: string }; victim: { kind: number; color: string } };
 
@@ -34,11 +35,14 @@ export function MomentLayer({ m, id, at = 0.9 }: { m: Moment | null; id: string;
   const [anchor, setAnchor] = useState<HTMLSpanElement | null>(null), [gone, setGone] = useState(false);
   useEffect(() => { setStage((anchor?.closest(".tv-stage") as HTMLElement | null) ?? null); }, [anchor]);
   useEffect(() => {
-    setOn(false); setGone(false); if (!m || motionOff()) return;
+    setOn(false); setGone(false);
+    /* (a steal's sound, "Sneaky": the owner's pick, 30 Nov; with the thief, or on its own with motion off) */
+    const snd = m?.k === "steal" ? window.setTimeout(() => playSound("sneaky"), at * 1000) : 0;
+    if (!m || motionOff()) return () => clearTimeout(snd);
     /* (the thief: the other mascot's face falls the moment its star goes, a little under half way) */
     const a = window.setTimeout(() => setOn(true), at * 1000), b = window.setTimeout(() => setOn(false), at * 1000 + (m.k === "steal" ? 4700 : 3800)),
       c = window.setTimeout(() => setGone(true), at * 1000 + 2100);
-    return () => { clearTimeout(a); clearTimeout(b); clearTimeout(c); };
+    return () => { clearTimeout(a); clearTimeout(b); clearTimeout(c); clearTimeout(snd); };
   }, [id, m?.k, at]); // eslint-disable-line react-hooks/exhaustive-deps
   /* (the steal is the whole show: the corner mascots step aside when the thief comes in and stay out of sight till the
      next screen, so no sad one and no cheering one after it: 29 Nov, the owner) */

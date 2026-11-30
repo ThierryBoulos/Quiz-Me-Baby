@@ -11,6 +11,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import { Mascot, mascotOf, useMascotPicks } from "./Mascot";
 import { useNoTv } from "./NoTv";
+import { Snd } from "@/lib/sound";
 
 export type LbTeam = { name: string; score: number; color: string };
 export type LbRow = LbTeam & { team: number; before: number };
@@ -114,6 +115,9 @@ export function LeaderboardBoard({ rows, phone }: { rows: LbRow[]; phone?: boole
 export function LeaderboardTv({ rows }: { rows: LbRow[] | null }) {
   const anchor = useRef<HTMLSpanElement>(null), [stage, setStage] = useState<HTMLElement | null>(null);
   useEffect(() => { setStage((anchor.current?.closest(".tv-stage") as HTMLElement | null) ?? null); }, []);
+  /* ("Shuffle and ding", the owner's pick, 30 Nov: the ticks as the rows swap, at 2.2 s, the bell as the leader settles) */
+  const playing = !!rows;
+  useEffect(() => { if (playing) { try { Snd.shuffle(2.2); } catch { /* no audio */ } } }, [playing]);
   return <span ref={anchor} hidden>{stage && rows && createPortal(<div className="lb-tv" aria-live="polite"><LeaderboardBoard rows={rows} /></div>, stage)}</span>;
 }
 

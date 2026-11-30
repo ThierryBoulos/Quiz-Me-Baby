@@ -2,13 +2,17 @@
 /* The TV's sounds — Classic's (index.html, `Snd`), note for note: the round
    jingle, the whoosh, the drumroll, the ticks, the bells at time-up, right,
    wrong, points and the win. All made by the browser, no audio files. Only
-   the TV plays them; phones stay quiet. No voice. */
+   the TV plays them; phones stay quiet. No voice. The owner's picks (30 Nov, the sound page): a game's title, the
+   leaderboard, a steal, the winner's moment and the losers pick each have their own. */
 type Opt = { type?: OscillatorType; gain?: number; att?: number; to?: number; glide?: number };
 type NOpt = { type?: BiquadFilterType; f0?: number; f1?: number; q?: number; gain?: number; att?: number; hold?: number };
 
 import { getSettings, saveSettings } from "./settings";
 
 let ctx: AudioContext | null = null, master: GainNode | null = null;
+/* where a note goes: the master, or a loop's own volume (the losers pick's lounge, so it can fade out by itself) */
+let out: GainNode | null = null, lounge: GainNode | null = null, loungeT: ReturnType<typeof setInterval> | null = null;
+const midi = (n: number) => 440 * Math.pow(2, (n - 69) / 12);
 /* sound, tick and volume come from Settings */
 const cfg = () => (typeof window === "undefined" ? { sound: true, tick: true, volume: 0.75 } : getSettings());
 let on = cfg().sound;
@@ -35,7 +39,7 @@ function note(freq: number, at: number, dur: number, opt: Opt = {}) {
   g.gain.setValueAtTime(0.0001, t);
   g.gain.exponentialRampToValueAtTime(peak, t + (opt.att || 0.035));
   g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-  o.connect(g); g.connect(master);
+  o.connect(g); g.connect(out || master);
   o.start(t); o.stop(t + dur + 0.05);
 }
 const chord = (fs: number[], at: number, dur: number, opt?: Opt) => fs.forEach((f, i) => note(f, at + i * 0.012, dur, opt));
@@ -54,9 +58,12 @@ function noise(at: number, dur: number, opt: NOpt = {}) {
   g.gain.exponentialRampToValueAtTime(opt.gain || 0.2, t + (opt.att || dur * 0.6));
   if (opt.hold) g.gain.setValueAtTime(opt.gain || 0.2, t + opt.hold);                              // held, then let go
   g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-  src.connect(f); f.connect(g); g.connect(master);
+  src.connect(f); f.connect(g); g.connect(out || master);
   src.start(t); src.stop(t + dur + 0.05);
 }
+
+const kick = (at: number, g = 0.35) => note(120, at, 0.35, { gain: g, att: 0.004, to: 40, glide: 0.25 });
+const snare = (at: number, g = 0.12) => { noise(at, 0.18, { type: "bandpass", f0: 1800, q: 0.7, gain: g, att: 0.003 }); note(190, at, 0.1, { type: "triangle", gain: g * 0.5, att: 0.003 }); };
 
 export const Snd = {
   /* browsers only let sound start after a tap; the TV asks for one if needed */
@@ -118,6 +125,35 @@ export const Snd = {
     noise(0.22, 0.6, { type: "lowpass", f0: 900, f1: 200, gain: 0.12, att: 0.01 }); },
   /* a coin landing on the score (a mini-game's points, one coin each) */
   coin(k = 0) { this.resume(); const f = 1046.5 * Math.pow(2, Math.min(k, 7) / 12); note(f, 0, 0.12, { type: "triangle", gain: 0.07 }); note(f * 2, 0.01, 0.08, { type: "sine", gain: 0.025 }); },
+  /* ---- the owner's picks (30 Nov, the sound page: A for each, Lounge for the losers pick) ---- */
+  /* the leaderboard, "Shuffle and ding": a quick run of ticks as the rows swap, then a bright bell as the leader settles
+     (at: when the rows start to move) */
+  shuffle(at = 0) { this.resume(); for (let i = 0; i < 10; i++) note(900 + i * 60, at + i * 0.07, 0.06, { type: "triangle", gain: 0.05, att: 0.003 });
+    chord([midi(84), midi(88), midi(91)], at + 0.8, 1.4, { type: "triangle", gain: 0.07 }); },
+  /* a game's title, "Game-show stab": three bright brass-like hits and a shimmer, 1.5 seconds */
+  stab() { this.resume(); [0, 0.18, 0.36].forEach((a, i) => chord([midi(60 + i * 2), midi(64 + i * 2), midi(67 + i * 2)], a, i === 2 ? 1.2 : 0.16, { type: "sawtooth", gain: 0.045, att: 0.01 }));
+    noise(0.36, 1, { type: "highpass", f0: 6000, gain: 0.05, att: 0.02 }); },
+  /* the winner's moment, "Drumroll, then fanfare": a drumroll while the camera dives in, a cymbal, a fuller fanfare */
+  fanfare() { this.resume(); for (let i = 0; i < 30; i++) snare(i * 0.05, 0.03 + i * 0.003); kick(1.55, 0.4);
+    noise(1.55, 1.6, { type: "highpass", f0: 4000, gain: 0.14, att: 0.01 });
+    [72, 76, 79, 84, 79, 84, 88].forEach((n, i) => note(midi(n), 1.6 + i * 0.17, 1.4, { type: "sawtooth", gain: 0.035 }));
+    chord([midi(48), midi(55), midi(64)], 1.6, 3, { gain: 0.1 }); },
+  /* a steal, "Sneaky": tiptoe plucks, a pause, then "ta-da!" */
+  sneaky() { this.resume(); [64, 67, 64, 67, 64, 67].forEach((n, i) => note(midi(n - 12), i * 0.14, 0.1, { type: "triangle", gain: 0.1, att: 0.003 }));
+    chord([midi(72), midi(76), midi(79)], 1.1, 1, { type: "triangle", gain: 0.09 }); },
+  /* the losers pick, "Lounge": warm jazz chords over a walking bass (the brush on the snare taken out: the owner, 30 Nov),
+     round and round while they pick; loungeStop() fades it out */
+  lounge() { this.resume(); this.loungeStop(); if (!ctx || !master || !on) return;
+    const g = ctx.createGain(); g.gain.value = 1; g.connect(master); lounge = g;
+    const bar = () => { if (lounge !== g) return; out = g;
+      LOUNGE.forEach(([c, b], i) => { chord(c.map(midi), i * 1.8, 1.7, { type: "sine", gain: 0.045, att: 0.1 });
+        b.forEach((n, j) => note(midi(n), i * 1.8 + j * 0.45, 0.42, { type: "triangle", gain: 0.09, att: 0.01 })); });
+      out = null; };
+    bar(); loungeT = setInterval(bar, 7200); },
+  loungeStop() { if (loungeT) clearInterval(loungeT); loungeT = null; const g = lounge; lounge = null;
+    if (g && ctx) { g.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.25); setTimeout(() => { try { g.disconnect(); } catch { /* gone */ } }, 2000); } },
 };
-export type SoundName = "jingle" | "alarm" | "whoosh" | "drumroll" | "tick" | "correct" | "wrong" | "point" | "win" | "soft" | "coin" | "pour" | "spin" | "click" | "bang";
+/* the chords, each with its four bass notes: A minor 7, D minor 7, G7, C major 7 */
+const LOUNGE: [number[], number[]][] = [[[57, 60, 64, 67], [45, 48, 52, 55]], [[62, 65, 69, 72], [50, 53, 57, 60]], [[55, 59, 62, 65], [43, 47, 50, 53]], [[60, 64, 67, 71], [48, 52, 55, 59]]];
+export type SoundName = "jingle" | "alarm" | "whoosh" | "drumroll" | "tick" | "correct" | "wrong" | "point" | "win" | "soft" | "coin" | "pour" | "spin" | "click" | "bang" | "stab" | "fanfare" | "sneaky";
 export const playSound = (n: SoundName) => { try { Snd[n](); } catch { /* no audio */ } };
