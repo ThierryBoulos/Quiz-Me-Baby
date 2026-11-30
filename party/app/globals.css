@@ -2423,7 +2423,7 @@ html[data-motion="off"] .auc-coins { display: none; }
 .lp-big { font-family: var(--font-display); text-transform: uppercase; font-size: 58px; line-height: 1.04; text-wrap: balance; overflow-wrap: anywhere; }
 .lp-big em { font-style: normal; }
 .lp-left { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 1120px; }
-.lp-left b { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; background: rgba(255,255,255,.07); border: 1px solid rgba(185,192,222,.2); font-size: 19px; font-weight: 700; }
+.lp-left b { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; background: rgba(255,255,255,.07); border: 1px solid rgba(185,192,222,.2); font-size: 20px; font-weight: 700; }
 .lp-left b svg { width: 20px; height: 20px; color: var(--color-gold); }
 .lp-left b.tr { border-color: rgba(245,197,24,.5); color: var(--color-gold); }
 .lp-left.sm { gap: 6px; } .lp-left.sm b { padding: 5px 10px; font-size: 12px; gap: 5px; } .lp-left.sm b svg { width: 14px; height: 14px; }
@@ -2468,7 +2468,7 @@ html[data-motion="off"] .lp-sulk .msc, html[data-motion="off"] .lp-sulk .peb, ht
 .lp-tile.on, .lp-th.on { border-color: var(--color-gold); background: rgba(245,197,24,.18); }
 .lp-themes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
 .lp-th { display: flex; align-items: center; justify-content: center; min-height: 30px; padding: 3px 2px; border-radius: 8px; background: rgba(255,255,255,.05); border: 1px solid rgba(185,192,222,.16);
-  color: var(--color-ink); font-size: 10.5px; font-weight: 700; line-height: 1.08; text-align: center; overflow-wrap: anywhere; }
+  color: var(--color-ink); font-size: 10px; font-weight: 700; line-height: 1.08; text-align: center; overflow-wrap: anywhere; }
 .lp-th.gone { opacity: .3; text-decoration: line-through; }
 .lp-sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: flex; flex-direction: column; gap: 8px; padding: 12px max(14px, env(safe-area-inset-left, 0px)) calc(14px + env(safe-area-inset-bottom, 0px));
   border-radius: 18px 18px 0 0; background: #191d45; border-top: 1px solid rgba(245,197,24,.4); box-shadow: 0 -10px 30px rgba(0,0,0,.45); animation: lpUp .22s ease-out; }
@@ -2579,7 +2579,7 @@ html[data-motion="off"] .fs-conf { display: none; }
 .aws-it.boo b { color: #ff9aa0; }
 .aws.phone { max-width: none; gap: 6px; } .aws.phone .aws-row { gap: 8px; padding-bottom: 12px; }
 .aws.phone .cup { width: 44px; height: 44px; } .aws.phone .cup .msc { width: 30px; left: -22px; }
-.aws.phone .aws-it b { font-size: 10px; } .aws.phone .aws-it span { font-size: 12.5px; } .aws.phone .aws-it i { font-size: 11px; }
+.aws.phone .aws-it b { font-size: 10px; } .aws.phone .aws-it span { font-size: 12px; } .aws.phone .aws-it i { font-size: 11px; }
 html[data-motion="off"] .aws-it { animation: none; }
 
 /* ---- Majority Rules: who said what, the host's small table (30 Nov) ---- */

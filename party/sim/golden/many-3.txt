@@ -44,4 +44,4 @@ summary pin award 8,6,10 | summary | 30-32-34
 next game | final | 30-32-34
 final 1:Team C 2:Team B 3:Team A
 majority: Most right: P0 & P5, 7 of 10. Least right: P2, 1 of 10.
-awards: Most questions won: Team C, 8 | Always the bridesmaid: Team B, 2nd on 10 questions | Best aim, Drop the Pin: Team C, 600 km off on average | Sharpest in Majority Rules: P0 & P5, 7 of 10 | Least right, Majority Rules: P2, 1 of 10
+awards: Bullseye, Closest To Wins: Team C said 3,173, it was 3,200 | Best aim, Drop the Pin: Team C, 600 km off on average | Sharpest in Majority Rules: P0 & P5, 7 of 10 | Fastest fingers, Guess the Flag: Team B, first right 4 times | Most questions won: Team C, 8 | Least right, Majority Rules: P2, 1 of 10 | Furthest pin: Team B, 1,180 km off | Go Back to School, Closest To Wins: Team A, 8 points

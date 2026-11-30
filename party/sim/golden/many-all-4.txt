@@ -90,4 +90,4 @@ next game | final | 84-81-63-64
 games: Rounds 1 and 2, Majority Rules, Guess the Flag, Guess the Airport, Guess the Map, Rounds 3 and 4, Closest To Wins, Drop the Pin, Don't Say the Same as Me, Guess the Cocktail or Dish
 final 1:Team A 2:Team B 3:Team D 4:Team C
 majority: Most right: P0, P5 & P6, 7 of 10. Least right: P4, 1 of 10.
-awards: Most questions won: Team A, 22 | Best aim, Drop the Pin: Team B, 704 km off on average | Furthest pin: Team B, 1,359 km off | Sharpest in Majority Rules: P0, P5 & P6, 7 of 10 | Least right, Majority Rules: P4, 1 of 10
+awards: Bullseye, Closest To Wins: Team A said 202, it was 200 | Best aim, Drop the Pin: Team B, 704 km off on average | Sharpest in Majority Rules: P0, P5 & P6, 7 of 10 | Fastest fingers, Guess the Flag: Team B, first right 5 times | Frequent flyer, Guess the Airport: Team A, 3 boards | Least right, Majority Rules: P4, 1 of 10 | Furthest pin: Team B, 1,359 km off | Go Back to School, Closest To Wins: Team A, 10 points
