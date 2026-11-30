@@ -56,6 +56,7 @@ import { GameEndReact } from "../Reactions";
 import { LeaderboardPhone, useLeaderboard } from "../Leaderboard";
 import { LOSERS_SCREENS, LosersPhone } from "../LosersPick";
 import { FinalShowPhone, useFinalShow } from "../FinalShow";
+import { AwardShelf } from "../AwardShelf";
 import { reactScreenMany } from "@/lib/react";
 
 /* the host's answer card: read straight from the secrets row (only the TV and the host can) */
@@ -379,7 +380,7 @@ function PhoneManyBody({ pub, me, code, members = [] }: { pub: PubMany; me: Memb
       {/* (a tied team's phone: "Tied at the top", as the card above says, not "You won the night!": 26 Nov, the owner) */}
       {my != null && <YouPill text={my === 1 ? (tops.length > 1 ? "Tied at the top" : "You won the night!") : `Your team finished ${place(my)}`} tone={my === 1 ? "ok" : "mid"} />}
       <ResultTable rows={rows} head={["Points"]} places big />
-      <AwardList awards={F.awards.map((a) => ({ ...a, color: a.team != null ? T[a.team].color : undefined }))} />
+      <AwardShelf awards={F.awards} color={(t) => T[t].color} phone />
     </>); };
 
   return (

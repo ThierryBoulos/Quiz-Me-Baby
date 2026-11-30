@@ -840,7 +840,7 @@ export function recapMany(s: StateM): AwardM[] {
     if (has("flag") && (t = topOf(S.fastest, 2)) != null) out.push({ t: "Fastest fingers, Guess the Flag", who: `${nm(t)}, first right ${S.fastest[t]} times`, team: t });
     if ((t = topOf(S.best, 3)) != null) out.push({ t: "Hot streak", who: `${nm(t)}, ${S.best[t]} in a row`, team: t });
   }
-  /* five at most; the wooden spoon always ends the card, so with too many the furthest pin goes first */
-  if (out.length > 5) { const f = out.findIndex((a) => a.t === "Furthest pin"); if (f >= 0) out.splice(f, 1); }
-  return out.length > 5 && out[out.length - 1].spoon ? [...out.slice(0, 4), out[out.length - 1]] : out.slice(0, 5);
+  /* eight at most (30 Nov, the owner); the booby prize always ends the card */
+  if (out.length > 8) { const f = out.findIndex((a) => a.t === "Furthest pin"); if (f >= 0) out.splice(f, 1); }
+  return out.length > 8 && out[out.length - 1].spoon ? [...out.slice(0, 7), out[out.length - 1]] : out.slice(0, 8);
 }

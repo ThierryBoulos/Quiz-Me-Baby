@@ -2556,3 +2556,22 @@ html[data-motion="off"] .lp-sulk .msc, html[data-motion="off"] .lp-sulk .peb, ht
 .fs.phone .fs-rest { flex-wrap: wrap; bottom: 3cqh; gap: 2cqw 3cqw; } .fs.phone .fs-r { flex: 0 1 28cqw; } .fs.phone .fs-r .msc { width: 11cqw; }
 html[data-motion="off"] .fs *, html[data-motion="off"] .fs { animation: none !important; }
 html[data-motion="off"] .fs-conf { display: none; }
+
+/* ---- THE NIGHT'S AWARDS: the trophy shelf, one at a time (30 Nov, the owner: components/AwardShelf.tsx) ---- */
+.aws { position: relative; z-index: 60; width: 100%; max-width: 1100px; display: flex; flex-direction: column; gap: 8px; }
+.aws-row { position: relative; display: flex; justify-content: center; gap: 16px; padding: 0 2% 14px; }
+.aws-shelf { position: absolute; left: 1%; right: 1%; bottom: 0; height: 11px; border-radius: 4px; background: linear-gradient(#d9b266, #7a5a26); box-shadow: 0 6px 14px rgba(0,0,0,.55); z-index: -1; }
+.aws-it { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 0; animation: awsIn 1.7s cubic-bezier(.3,1.1,.5,1) both; }
+@keyframes awsIn { 0% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.3); z-index: 9; } 16% { opacity: 1; transform: translate(var(--dx), var(--dy)) scale(1.8); z-index: 9; }
+  66% { opacity: 1; transform: translate(var(--dx), var(--dy)) scale(1.8); z-index: 9; } 100% { opacity: 1; transform: none; z-index: 1; } }
+.aws .cup { position: relative; width: 62px; height: 62px; }
+.aws .aws-ic { width: 100%; height: 100%; display: block; }
+.aws .cup .msc { position: absolute; width: 44px; left: -32px; bottom: -4px; }
+.aws-it b { margin-top: 6px; font-size: 13px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--color-gold); line-height: 1.15; }
+.aws-it span { font-size: 16px; font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
+.aws-it i { font-size: 12px; color: var(--color-ink-2); line-height: 1.2; }
+.aws-it.boo b { color: #ff9aa0; }
+.aws.phone { max-width: none; gap: 6px; } .aws.phone .aws-row { gap: 8px; padding-bottom: 12px; }
+.aws.phone .cup { width: 44px; height: 44px; } .aws.phone .cup .msc { width: 30px; left: -22px; }
+.aws.phone .aws-it b { font-size: 10px; } .aws.phone .aws-it span { font-size: 12.5px; } .aws.phone .aws-it i { font-size: 11px; }
+html[data-motion="off"] .aws-it { animation: none; }

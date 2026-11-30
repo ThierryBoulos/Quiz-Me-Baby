@@ -30,7 +30,8 @@ import { AuctionPaddles, BattleShields, RoundLecterns, TWO_LOOKS, TwoResult, two
 import { FoolResult, FoolTv } from "./Fool";
 import { foolDone } from "@/lib/fool";
 import { LeadBanner, useFlyingPoints, useScreenAt, useToastOn } from "./Motion";
-import { AwardCards, d, PausedTv, WinSign } from "./TvBits";
+import { d, PausedTv, WinSign } from "./TvBits";
+import { AwardShelf } from "./AwardShelf";
 import { NightIntroTv } from "./NightIntro";
 import { useLiveCount } from "@/lib/liveCount";
 import { MomentLayer } from "./Moments";
@@ -244,7 +245,7 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
           {recap && pub.recap && ((pub.recap.segs?.length ?? 0) > 1 || (pub.recap.chart?.length ?? 0) > 2) && (
             <div className="flex justify-center w-full enter" style={{ position: "relative", zIndex: 60 }}><NightChart pub={pub} short={(pub.recap.awards?.length ?? 0) > 4} /></div>)}
           {/* (every card the same size, both rows; a short last row centred: the owner, 11 Nov) */}
-          {recap && (pub.recap?.awards?.length ?? 0) > 0 && <AwardCards awards={pub.recap!.awards!} color={(t) => tc(t as 0 | 1)} rows name="text-15" />}
+          {recap && (pub.recap?.awards?.length ?? 0) > 0 && <AwardShelf awards={pub.recap!.awards!} color={(t) => tc(t as 0 | 1)} />}
           {(pub.flags?.length ?? 0) > 0 && <div className="text-20 text-[var(--color-ink-2)] max-w-[1000px]">Left the game screen during a question: {awayTotals(pub)}</div>}
         </>)}
         {pub.contest && <ContestBanner pub={pub} />}

@@ -5,7 +5,7 @@
    number of teams changes: up to four sit as the two do, eight pack into rows. No buttons: the host's phone runs it. */
 import { MascotParade, mascotOf, useMascotPicks } from "../Mascot";
 import { wholeSentences } from "@/lib/sentences";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { FitBody } from "../TvStage";
 import { LOSERS_SCREENS, LosersTv } from "../LosersPick";
 import { FinalShowTv, useFinalShow } from "../FinalShow";
@@ -14,7 +14,8 @@ import { topOf } from "@/lib/mascots";
 import { useToastOn } from "../Motion";
 import { MajorityJoin, MajorityRevealTv, MajorityTv, WhoPlaysTv } from "../MajorityGame";
 import { Clock, useSecondsLeft } from "../Clock";
-import { AwardCards, d, PausedTv, WinSign } from "../TvBits";
+import { d, PausedTv, WinSign } from "../TvBits";
+import { AwardShelf } from "../AwardShelf";
 import { PinMap } from "../PinMap";
 import { possEnd, showKm } from "@/lib/game";
 import { LETTERS } from "@/lib/many/logic";
@@ -285,7 +286,7 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
                 {pub.final!.log.length > 2 ? <NightChartMany pub={pub} /> : <BoardMany pub={pub} cols={finalCols(pub)} size="tv" label="Final standings" />}
               </div>
               {/* (solid cards: the confetti behind them stays behind them) */}
-              {pub.final!.awards.length > 0 && <AwardCards awards={pub.final!.awards} color={(t) => T[t].color} solid name="text-20" />}
+              {pub.final!.awards.length > 0 && <AwardShelf awards={pub.final!.awards} color={(t) => T[t].color} />}
             </>)}
           </>); })()}
       </FitBody>

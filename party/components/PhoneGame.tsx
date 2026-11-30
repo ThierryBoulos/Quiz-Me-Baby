@@ -51,6 +51,7 @@ import { WaitMascot } from "./PhoneMascot";
 import { GameEndReact } from "./Reactions";
 import { LOSERS_SCREENS, LosersPhone } from "./LosersPick";
 import { FinalShowPhone, useFinalShow } from "./FinalShow";
+import { AwardShelf } from "./AwardShelf";
 import { LeaderboardPhone, isResult2, useLeaderboard } from "./Leaderboard";
 import { MANY_COLORS } from "@/lib/many/logic";
 import { reactScreen2 } from "@/lib/react";
@@ -1123,7 +1124,7 @@ function Result({ pub, mine, headOnly, part, host = false, act }: { pub: Pub; mi
     {mine != null && <YouPill text={w == null ? "Tied" : w === mine ? "You won the night!" : "Not tonight"} tone={w === mine ? "ok" : w == null ? "mid" : "no"} />}
     <ResultTable big places head={["Points"]} rows={(w === 1 ? [1, 0] as const : [0, 1] as const).map((t) => ({ ...row(t, String(T[t].score), null), place: w == null || w === t ? 1 : 2 }))} />
     {/* the night's awards, as the TV shows them (30 Oct: they took the nutshell's place) */}
-    <AwardList awards={(pub.recap?.awards || []).map((a) => ({ ...a, color: a.team != null ? tc(a.team) : undefined }))} />
+    <AwardShelf awards={pub.recap?.awards || []} color={(t) => tc(t as 0 | 1)} phone />
   </>); }
   return null;
 }
