@@ -19,6 +19,9 @@ const PICK = 25 + 5;
 /* chatter, a phone reconnecting, a call argued over */
 const BUFFER = 1.1;
 
+/* Fool Me Twice's reveal, one card at a time (30 Nov, the owner: "slow down"; components/Fool.tsx foolShow): about 3.5 s
+   for each answer someone fell for (about 6 in 10 teams' picks land on a different lie), then the truth */
+const foolCards = (teams: number) => 4 + 3.5 * Math.max(1, Math.ceil(teams * 0.6)) + 0.5 * teams;
 /* each game: how many questions (legs), and the time one takes (its clock, a reveal, the next one) */
 type Leg = { n: number; t: (s: Settings, part: number, over: number) => number };
 const timed = (n: number, clock: (s: Settings) => number, over = 1): Leg => ({ n, t: (s, part, o) => clock(s) * part + o * over });
@@ -36,7 +39,7 @@ const TWO: Record<string, Leg> = {
   airport: timed(5, (s) => s.tAirport),
   majority: timed(10, (s) => s.tMajority, 0.6),
   see: timed(12, (s) => s.tSee, 0.5),
-  fool: { n: 6, t: (s, p, o) => s.tFoolWrite * p + s.tFoolPick * p + 25 + o },   // write a lie, pick the truth, the reveal
+  fool: { n: 6, t: (s, p, o) => s.tFoolWrite * p + s.tFoolPick * p + 25 + foolCards(2) + o },   // write a lie, pick the truth, the cards, the list
   roulette: { n: 3, t: (s, p, o) => 10 + s.tRoulette * p + o },      // the spin, then each team's chamber
   stakes: { n: 3, t: (s, p, o) => s.tStakesPick * p + s.tStakesQ * p + o },
 };
@@ -51,11 +54,13 @@ const MANY: Record<string, Leg> = {
   say: timed(6, (s) => s.tSay),
   dish: { n: 5, t: (s, _p, o) => s.tDishStep * 7 + s.tDishType * 0.6 + o },
   see: timed(12, (s) => s.tSee, 0.5),
-  fool: { n: 6, t: (s, p, o) => s.tFoolWrite * p + s.tFoolPick * p + 30 + o },
+  fool: { n: 6, t: (s, p, o) => s.tFoolWrite * p + s.tFoolPick * p + 30 + o },   // (+ the cards, by the number of teams: legMany)
   roulette: { n: 3, t: (s, p, o) => 10 + s.tRoulette * p + o },
   stakes: { n: 3, t: (s, p, o) => s.tStakesPick * p + s.tStakesQ * p + o },
 };
 const game = (L: Leg, s: Settings, part: number, over: number) => INTRO + VISUALS + L.n * L.t(s, part, over) + RESULT;
+/* 3 to 8 teams: a game's leg, with Fool Me Twice's cards for this many teams */
+const legMany = (k: string, teams: number): Leg => (k === "fool" ? { n: MANY.fool.n, t: (s, p, o) => MANY.fool.t(s, p, o) + foolCards(teams) } : MANY[k]);
 
 /* two teams: the standard rounds (a question each, and a steal now and then), the mini-games, the Battle */
 export function estimateTwo(o: { standard: boolean; rounds: number; minis: string[]; host: boolean; timers?: Partial<Settings> }): number {
@@ -74,7 +79,7 @@ export function estimateMany(o: { minis: string[]; rounds: number; teams: number
   let t = NIGHT;
   for (const k of o.minis) {
     if (k === "quiz") for (const n of quizSizes(o.rounds)) t += game({ ...MANY.quiz, n }, s, PART_MANY, over);   // the rounds play two at a time, an odd one with the last pair
-    else if (MANY[k]) t += game(MANY[k], s, PART_MANY, over);
+    else if (MANY[k]) t += game(legMany(k, o.teams), s, PART_MANY, over);
   }
   return t * BUFFER;
 }
@@ -90,7 +95,7 @@ export function estimateLosers(o: { teams: number; games: number; rounds: number
     return (NIGHT + o.games * perGame + one([], o.rounds) + (o.games + o.rounds) * PICK) * BUFFER;
   }
   const over = 25 + 1.5 * Math.max(0, o.teams - 2);
-  const perGame = avg(Object.keys(MANY).filter((k) => k !== "quiz" && k !== "stakes").map((k) => game(MANY[k], s, PART_MANY, over)));
+  const perGame = avg(Object.keys(MANY).filter((k) => k !== "quiz" && k !== "stakes").map((k) => game(legMany(k, o.teams), s, PART_MANY, over)));
   const picks = Math.ceil(o.rounds / 2);
   return (NIGHT + o.games * perGame + picks * game(MANY.quiz, s, PART_MANY, over) + (o.games + picks) * PICK) * BUFFER;
 }
