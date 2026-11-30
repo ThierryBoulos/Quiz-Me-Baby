@@ -42,7 +42,7 @@ export function pickSummary(p: Picks, themes: string[], minis: string[]) {
   const own = themes.filter((t) => p.themeDiff[t]).length;
   const bits = [];
   if (set) bits.push(`${set} of ${themes.length} themes hand-picked`);
-  if (mini) bits.push(`${mini} mini-game question${mini === 1 ? "" : "s"} picked`);
+  if (mini) bits.push(`${mini} game question${mini === 1 ? "" : "s"} picked`);
   if (own) bits.push(`${own} theme${own === 1 ? "" : "s"} at their own difficulty`);
   return bits.length ? bits.join(" · ") : "Pick tonight's questions yourself, or set a difficulty per theme.";
 }
@@ -197,7 +197,7 @@ export function Picker({ bank, themes, minis, difficulty, levels = {}, value, on
         {/* (one short line, the owner, 12 Nov) */}
         <p className="text-13 text-[var(--color-ink-2)]">{many ? "Pick 2 per theme." : "Pick 2, 1 per team."}</p>
         {note && <p className="text-13 text-[var(--color-no)]" role="alert">{note}</p>}
-        {!sec ? <p className="text-14 text-[var(--color-ink-2)]">Switch on standard rounds or a mini-game in Setup to pick questions.</p>
+        {!sec ? <p className="text-14 text-[var(--color-ink-2)]">Switch on a game in Setup to pick questions.</p>
           : sec.kind === "theme" ? themeSec(sec.key, sec.extra) : miniSec(sec.key)}
         <button type="button" className="btn btn-sm btn-ghost self-start mt-2" onClick={() => onChange(NO_PICKS)}>Clear every pick</button>
       </div>

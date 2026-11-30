@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useNoTv } from "./NoTv";
 import { QMB, forNoHost, loadBank, themeCounts, withCustom, type Bank, type Q } from "@/lib/engine";
 import { NO_PICKS, Picker, inLevels, pickSummary, type Picks } from "./Picker";
@@ -8,14 +8,14 @@ import { thinLine, type TvShare } from "@/lib/game";
 import { LevelNote } from "./LevelNote";
 import type { FreshLeft } from "@/lib/freshLeft";
 import { sendQuiet } from "@/lib/supabase";
-import { ComebackSwitch } from "./Comeback";
 import { adoptDraft, useDraft, useDraftHost } from "@/lib/setupDraft";
 import { TimersSheet } from "./TimersSheet";
 import type { Settings } from "@/lib/settings";
 import { TvSettings } from "./TvSettings";
 import { timeLine, estimateTwo } from "@/lib/estimate";
 import { RepeatSheet } from "./RepeatSheet";
-import { FlagExpertNote, LevelChips, SEE_KIND_OPTS, chipLabel, useFitRow } from "./LevelChips";
+import { FlagExpertNote, LevelChips, SEE_KIND_OPTS } from "./LevelChips";
+import { ExtrasCard, GameRow, GamesCard, TriviaPanel, randomNight } from "./GamesCard";
 import { themeLabel, timesOf, topUpThemes, uniqueThemes } from "@/lib/repeat";
 import { RR_SETUP } from "@/lib/roulette";
 import { AIRPORT } from "@/lib/minis/airport";
@@ -69,7 +69,6 @@ const FLAG_LEVELS = [["veasy", "Very easy"], ["easy", "Easy"], ["medium", "Mediu
 const DISH_LEVELS = { c: [["c-easy", "Easy"], ["c-medium", "Medium"], ["c-hard", "Hard"]], d: [["d-easy", "Easy"], ["d-medium", "Medium"], ["d-hard", "Hard"]] } as const;
 /* the four levels of a standard question: any mix of them, or Mixed (all four). The default is the
    first three: Expert comes in only when a theme runs out of those. */
-const LEVELS = [["easy", "Easy"], ["medium", "Medium"], ["hard", "Hard"], ["expert", "Expert"]] as const;
 /* (the level chips, the Expert mark, the pictures' kinds: components/LevelChips.tsx, shared with the 3-8 Setup) */
 const ROUND_CHOICES = Array.from({ length: 14 }, (_, i) => i + 1);   // 1 to 14 (11 Nov, the owner)
 const OFF_BY_DEFAULT = ["Know the Host", "Sexy Time", "Lebanon"];
@@ -110,7 +109,6 @@ export function Setup({ onStart, busy, ready, why, isHost = false, code, tv, tim
   /* lifelines on or off for the night (the owner, 15 Nov: useless on a mini-game night) */
   const [lifelines, setLifelines] = useDraft<boolean>(code, "two.lifelines", false);   // (off to start with: the owner, 16 Nov)
   const [note, setNote] = useState<string | null>(null);
-  const [open, setOpen] = useState<"themes" | null>(null);
   /* the host's advanced options: hand-picked questions, a difficulty per theme */
   const [picks, setPicks] = useDraft<Picks>(code, "picks", NO_PICKS);
   const [picking, setPicking] = useState(false);
@@ -158,11 +156,7 @@ export function Setup({ onStart, busy, ready, why, isHost = false, code, tv, tim
   const each = QMB.miniPointValue(standard ? rounds : 0, miniKeys.length, battle) || 2;
   /* (9 Nov: every game 2 points, the Battle too; Secret Stakes none: it's won or lost by the bets, 19 Nov review) */
   const worth = (k: string) => (k === "stakes" ? 0 : each);
-  const stakesOn = miniKeys.includes("stakes");
-  const plan: { key: string; after: number }[] = QMB.planMinis(standard ? rounds : 0, (QMB.INTERLEAVED as string[]).filter((k) => miniKeys.includes(k)));
-  /* (Secret Stakes: its blurb says it plays last; the Battle is last only without it: 19 Nov review) */
-  const slot = (k: string) => k === "stakes" ? "" : k === "battle" ? (stakesOn ? "" : "last") : standard ? (plan.find((p) => p.key === k) ? `after R${plan.find((p) => p.key === k)!.after + 1}` : "")
-    : ["1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th", "9th"][miniKeys.filter((x) => x !== "battle" && x !== "stakes").indexOf(k)] || "";
+  /* (where each falls in the night isn't shown any more: 30 Nov, the owner, "don't say which ones will be first, second") */
   /* a level row (components/LevelChips.tsx, the same piece as the 3-8 Setup's), with its small heading when it has one */
   const LevelRow = ({ tag, ...p }: { label: string; opts: readonly (readonly [string, string])[]; value: string[]; set: (v: string[]) => void; tag?: string; big?: boolean }) => (
     <div className="flex flex-col gap-1.5 pl-1 pb-2">
@@ -174,36 +168,8 @@ export function Setup({ onStart, busy, ready, why, isHost = false, code, tv, tim
   /* what stops the start, in plain words */
   const blocker = !ready ? why
     : standard && picked.length !== rounds ? `Pick ${rounds} themes, one per round (${picked.length} so far).`
-    : !standard && !minis.length ? "With no standard rounds, switch on at least one mini-game."
+    : !standard && !minis.length ? "Switch on at least one game."
     : "";
-
-  const Fold = ({ id, label, summary, children }: { id: "themes"; label: string; summary: string; children: ReactNode }) => (
-    <div className="flex flex-col gap-2">
-      <button type="button" className="flex items-center justify-between gap-3 min-h-[44px] -mx-1 px-1 rounded-[12px] text-left" aria-expanded={open === id}
-        onClick={() => setOpen(open === id ? null : id)}>
-        <span><span className="field-label !mb-0">{label}</span><span className="block text-14 text-[var(--color-ink-2)] mt-0.5">{summary}</span></span>
-        <span className="text-13 font-bold shrink-0" style={{ color: "var(--color-gold)" }}>{open === id ? "Done" : "Change"}</span>
-      </button>
-      {open === id && <div className="flex flex-wrap gap-2 enter">{children}</div>}
-    </div>);
-  const Levels = ({ value, set, label }: { value: string; set: (v: string) => void; label: string }) => {
-    const all = value === "mixed", on: string[] = QMB.diffsOf(value), lvlRow = useFitRow<HTMLDivElement>();
-    /* tap a level to add or drop it (the last one can't go); all four is Mixed */
-    const toggle = (k: string) => {
-      const next = on.includes(k) ? on.filter((x) => x !== k) : [...on, k];
-      if (!next.length) return;
-      set(next.length === 4 ? "mixed" : (QMB.DIFFS as string[]).filter((x) => next.includes(x)).join("+"));
-    };
-    return (
-      <div className="flex flex-col gap-2" role="group" aria-label={label}>
-        <div className="field-label !mb-0">{label}</div>
-        <div ref={lvlRow} className="lvl-wrap">
-          {LEVELS.map(([k, l]) => <button key={k} type="button" className={"btn btn-sm lvl-chip " + (on.includes(k) ? "btn-gold" : "") + (k === "expert" ? " lvl-expert" : "")} aria-pressed={on.includes(k)} onClick={() => toggle(k)}>{chipLabel(k, l)}</button>)}
-          <button type="button" className={"btn btn-sm lvl-chip " + (all ? "btn-gold" : "")} aria-pressed={all} onClick={() => set(all ? QMB.DEFAULT_DIFF : "mixed")}>Mixed</button>
-        </div>
-        <p className="text-12 text-[var(--color-ink-3)] px-1">{levelLine(on, all)}</p>
-      </div>);
-  };
 
   return (
     <section className="flex flex-col gap-3" aria-label="Tonight's game">
@@ -214,116 +180,57 @@ export function Setup({ onStart, busy, ready, why, isHost = false, code, tv, tim
       {/* a picked theme that can't fill its round at the level picked (11 Nov, the owner) */}
       {standard && <LevelNote code={code} themes={picked} bank={bank} left={left} levels={(t) => QMB.diffsOf(picks.themeDiff[t] || difficulty)} onAdd={isHost ? () => setPicking(true) : undefined} />}
 
-      {/* ---- STANDARD TRIVIA ROUNDS ---- */}
-      <div className="card flex flex-col gap-4" style={{ borderColor: standard ? "color-mix(in srgb, var(--color-gold) 40%, transparent)" : undefined }}>
-        <div className="flex items-center justify-between gap-3">
-          <div>
-            <div className="display text-24">Standard rounds</div>
-            <div className="text-13 text-[var(--color-ink-2)]">Trivia by theme. No multiple choice: the captain types the answer.</div>
-          </div>
-          {/* the switch is 60×34 to look at, with a 64×48 area to tap */}
-          <button type="button" role="switch" aria-checked={standard} aria-label="Standard rounds"
-            className="shrink-0 w-[64px] h-[48px] grid place-items-center -mr-1 rounded-full" onClick={() => { setStandard(!standard); setNote(null); }}>
-            <span className="relative block w-[60px] h-[34px] rounded-full transition-colors" style={{ background: standard ? "var(--color-gold)" : "rgba(255,255,255,.14)" }}>
-              <span className="absolute top-[3px] w-[28px] h-[28px] rounded-full bg-white transition-all" style={{ left: standard ? 29 : 3, boxShadow: "0 2px 6px rgba(0,0,0,.4)" }} />
-            </span>
-          </button>
-        </div>
-        {standard ? (<>
-          <div className="flex flex-col gap-2">
-            <label className="field-label !mb-0" htmlFor="rounds">How many rounds?</label>
-            <div className="relative">
-              <select id="rounds" className="input appearance-none pr-12 cursor-pointer" value={rounds} onChange={(e) => { setRounds(Number(e.target.value)); setNote(null); }}>
-                {ROUND_CHOICES.map((n) => <option key={n} value={n}>{n} round{n === 1 ? "" : "s"}</option>)}
-              </select>
-              <svg className="pointer-events-none absolute right-5 top-1/2 -translate-y-1/2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-gold)" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="m6 9 6 6 6-6" /></svg>
-            </div>
-          </div>
-          <Levels value={difficulty} set={setDiff} label="Difficulty" />
-          <Fold id="themes" label="Themes · one per round" summary={!bank ? "Loading the questions…" : `${picked.length} of ${rounds} picked`}>
-            {avail.map((t) => (
-              <button key={t} type="button" className={"chip " + (picked.includes(t) ? "chip-on" : "")} aria-pressed={picked.includes(t)} onClick={() => toggleTheme(t)}>{themeLabel(t, timesOf(picked, t))}</button>))}
-          </Fold>
-          {note && <p className="text-13 text-[var(--color-no)]" role="alert">{note}</p>}
-          {/* lifelines on or off (the owner, 15 Nov), with the host and with none */}
-          <button type="button" role="switch" aria-checked={lifelines} className="flex items-center justify-between gap-3 w-full text-left min-h-[56px] py-1.5" onClick={() => setLifelines(!lifelines)}>
-            <span className="min-w-0"><span className="block font-bold text-15 leading-tight">Lifelines</span>
-              <span className="block text-13 text-[var(--color-ink-2)] leading-snug mt-0.5">Call a Friend, Double Dip and Double Points.</span></span>
-            <span className="relative shrink-0 block w-[48px] h-[28px] rounded-full transition-colors" style={{ background: lifelines ? "var(--color-gold)" : "rgba(255,255,255,.14)" }}>
-              <span className="absolute top-[3px] w-[22px] h-[22px] rounded-full bg-white transition-all" style={{ left: lifelines ? 23 : 3, boxShadow: "0 2px 6px rgba(0,0,0,.4)" }} />
-            </span>
-          </button>
-        </>) : <p className="text-14 text-[var(--color-ink-2)]">Off: tonight is mini-games only, back to back.</p>}
-      </div>
-
-      {/* ---- MINI-GAMES: Classic's list, every game on show with its own levels ---- */}
-      <div className="card flex flex-col gap-2" style={{ borderColor: "color-mix(in srgb, var(--color-a) 35%, transparent)" }}>
-        <div className="mb-1">
-          <div className="flex items-center justify-between gap-3 flex-wrap">
-            <div className="display text-24">Mini-games</div>
-            <span className={"badge shrink-0 " + (miniKeys.length ? "gold" : "line")}>{miniKeys.length ? `${miniKeys.reduce((n, k) => n + worth(k), 0)} pts on the table` : "None"}</span>
-          </div>
-          <div className="text-13 text-[var(--color-ink-2)]">{standard ? "Spread between the rounds." : "Played one after another."}</div>
-        </div>
+      {/* ---- TONIGHT'S GAMES (30 Nov, the owner: one list, Standard Trivia one of them: components/GamesCard.tsx) ---- */}
+      <GamesCard badge={standard || miniKeys.length ? `${(standard ? rounds * 2 : 0) + miniKeys.reduce((n, k) => n + worth(k), 0)} pts on the table` : "None"}>
+        <GameRow id="quiz" name="Standard Trivia" line="Trivia by theme. No multiple choice: the captain types the answer." worth="2 pts a round"
+          on={standard} toggle={() => { setStandard(!standard); setNote(null); }}>
+          <TriviaPanel rounds={rounds} setRounds={(n) => { setRounds(n); setNote(null); }} maxRounds={ROUND_CHOICES.length}
+            levels={QMB.diffsOf(difficulty)} setLevels={(v) => setDiff(v.length === 4 ? "mixed" : v.join("+"))} defaults={QMB.diffsOf(QMB.DEFAULT_DIFF)}
+            themes={!bank ? "Loading the questions…" : `${picked.length} of ${rounds} picked`} note={note} lifelines={{ on: lifelines, set: setLifelines }}
+            chips={avail.map((t) => (
+              <button key={t} type="button" className={"chip " + (picked.includes(t) ? "chip-on" : "")} aria-pressed={picked.includes(t)} onClick={() => toggleTheme(t)}>{themeLabel(t, timesOf(picked, t))}</button>))} />
+        </GameRow>
         {MINIS.map(([k, name, blurb]) => { const on = minis.includes(k); return (
-          <div key={k}>
-            <button type="button" role="switch" aria-checked={on} data-mini={k} className="flex items-center justify-between gap-3 w-full text-left min-h-[56px] py-1.5"
-              onClick={() => setMinis(on ? minis.filter((x) => x !== k) : [...minis, k])}>
-              <span className="min-w-0"><span className="block font-bold text-15 leading-tight">{name}</span>
-                <span className="block text-13 text-[var(--color-ink-2)] leading-snug mt-0.5">{k === "flag" ? FLAG.setupLine(timers?.tFlag) : k === "closest" ? CLOSEST.setupLine(timers?.tMini) : k === "pin" ? PIN.setupLine(timers?.tPin) : k === "airport" ? AIRPORT.setupLine(timers?.tAirport) : k === "map" ? MAP.setupLine(timers?.tMap) : k === "saysame" ? SAY.setupLine(timers?.tSay) : k === "dish" ? DISH.setupLine(timers?.tDishStep) : k === "majority" ? MAJ.setupLine(timers?.tMajority) : blurb}{on && <b style={{ color: "var(--color-gold)" }}> {worth(k) ? `${worth(k)} pts` : ""}{worth(k) && slot(k) ? " · " : ""}{slot(k)}</b>}</span></span>
-              <span className="relative shrink-0 block w-[48px] h-[28px] rounded-full transition-colors" style={{ background: on ? "var(--color-gold)" : "rgba(255,255,255,.14)" }}>
-                <span className="absolute top-[3px] w-[22px] h-[22px] rounded-full bg-white transition-all" style={{ left: on ? 23 : 3, boxShadow: "0 2px 6px rgba(0,0,0,.4)" }} />
-              </span>
-            </button>
-            {on && k === "map" && <LevelRow label="Guess the Map level" opts={MAP_LEVELS} value={mapLevels} set={setMapLevels} />}
-            {on && k === "flag" && <><LevelRow label="Guess the Flag level" opts={FLAG_LEVELS} value={flagLevels} set={setFlagLevels} big /><FlagExpertNote on={flagLevels.includes("expert")} /></>}
-            {on && k === "pin" && <LevelRow label="Drop the Pin level" opts={MAP_LEVELS} value={pinLevels} set={setPinLevels} />}
-            {on && k === "airport" && <LevelRow label="Guess the Airport level" opts={MAP_LEVELS} value={airportLevels} set={setAirportLevels} />}
-            {on && k === "majority" && <LevelRow label="Majority Rules level" opts={MAP_LEVELS} value={majorityLevels} set={setMajorityLevels} />}
-            {on && k === "see" && <><LevelRow label="What Do You See? level" tag="Level" opts={MAP_LEVELS} value={seeLevels} set={setSeeLevels} />
+          <GameRow key={k} id={k} name={name} on={on} toggle={() => setMinis(on ? minis.filter((x) => x !== k) : [...minis, k])} worth={worth(k) ? `${worth(k)} pts` : undefined}
+            line={k === "flag" ? FLAG.setupLine(timers?.tFlag) : k === "closest" ? CLOSEST.setupLine(timers?.tMini) : k === "pin" ? PIN.setupLine(timers?.tPin) : k === "airport" ? AIRPORT.setupLine(timers?.tAirport) : k === "map" ? MAP.setupLine(timers?.tMap) : k === "saysame" ? SAY.setupLine(timers?.tSay) : k === "dish" ? DISH.setupLine(timers?.tDishStep) : k === "majority" ? MAJ.setupLine(timers?.tMajority) : blurb}>
+            {k === "map" && <LevelRow label="Guess the Map level" opts={MAP_LEVELS} value={mapLevels} set={setMapLevels} />}
+            {k === "flag" && <><LevelRow label="Guess the Flag level" opts={FLAG_LEVELS} value={flagLevels} set={setFlagLevels} big /><FlagExpertNote on={flagLevels.includes("expert")} /></>}
+            {k === "pin" && <LevelRow label="Drop the Pin level" opts={MAP_LEVELS} value={pinLevels} set={setPinLevels} />}
+            {k === "airport" && <LevelRow label="Guess the Airport level" opts={MAP_LEVELS} value={airportLevels} set={setAirportLevels} />}
+            {k === "majority" && <LevelRow label="Majority Rules level" opts={MAP_LEVELS} value={majorityLevels} set={setMajorityLevels} />}
+            {k === "see" && <><LevelRow label="What Do You See? level" tag="Level" opts={MAP_LEVELS} value={seeLevels} set={setSeeLevels} />
               <LevelRow label="What Do You See? pictures" tag="Pictures" opts={SEE_KIND_OPTS} value={seeKinds} set={setSeeKinds} /></>}
-            {on && k === "dish" && (<>
+            {k === "dish" && (<>
               <LevelRow label="Cocktail levels" tag="Cocktails" opts={DISH_LEVELS.c} value={dishLevels.filter((l) => l[0] === "c")}
                 set={(v) => setDishLevels([...v, ...dishLevels.filter((l) => l[0] === "d")])} />
               <LevelRow label="Dish levels" tag="Dishes" opts={DISH_LEVELS.d} value={dishLevels.filter((l) => l[0] === "d")}
                 set={(v) => setDishLevels([...dishLevels.filter((l) => l[0] === "c"), ...v])} />
             </>)}
-          </div>); })}
-        {/* the comeback, on or off (17 Nov, the owner: on by default), with the host and with none */}
-        <ComebackSwitch on={comeback} set={setComeback} />
-      </div>
+          </GameRow>); })}
+      </GamesCard>
 
-      {/* ---- ADVANCED: the host only (it shows the answers) ---- */}
-      {isHost && bank && (
-        <div className="card flex flex-col gap-3">
-          <div>
-            <div className="display text-24">Advanced</div>
-            <div className="text-13 text-[var(--color-ink-2)]">Host only. {pickSummary(picks, standard ? uniqueThemes(picked) : [], minis)}{tvQs.length > 0 && ` ${noTv ? "The game phone's" : "The TV's"} own ${tvQs.length} question${tvQs.length === 1 ? " is" : "s are"} in the picker too.`}</div>
-          </div>
-          <div className="flex gap-2 flex-wrap">
-            <button type="button" className="btn btn-sm" onClick={() => setPicking(true)}>Choose questions</button>
-            {standard && <button type="button" className="btn btn-sm" onClick={() => setRepeatOpen(true)}>Repeat a theme</button>}
-            <button type="button" className="btn btn-sm" disabled={!tv} onClick={() => setTvOpen(true)}>{tv ? "Settings" : noTv ? "Settings (waiting for the game…)" : "Settings (waiting for the TV…)"}</button>
-            {(Object.keys(picks.picks).length > 0 || Object.keys(picks.themeDiff).length > 0) && <button type="button" className="btn btn-sm btn-ghost" onClick={() => setPicks(NO_PICKS)}>Clear all picks</button>}
-          </div>
-        </div>)}
-      {/* ---- no host: the starting captain can change the timers, nothing else (11 Nov, the owner) ---- */}
-      {!isHost && (
-        <div className="card flex flex-col gap-3">
-          <div className="min-w-0"><div className="display text-24">Timers</div>
-            <div className="text-13 text-[var(--color-ink-2)]">How long each question and game gets. Saved {noTv ? "on the phone running the game" : "on the TV"}.</div></div>
-          {/* (and beside it, a theme played more than once: the owner, 15 Nov) */}
-          <div className="flex gap-2 flex-wrap">
-            <button type="button" className="btn btn-sm" onClick={() => setTimersOpen(true)}>Change timers</button>
-            {standard && <button type="button" className="btn btn-sm" onClick={() => setRepeatOpen(true)}>Repeat a theme</button>}
-          </div>
-        </div>)}
+      {/* ---- the extras: the Comeback, a random night; the host's Advanced (it shows the answers), or with no host the
+          starting captain's timers (11 Nov, the owner) ---- */}
+      <ExtrasCard comeback={comeback} setComeback={setComeback} onRandom={() => {
+        const r = randomNight({ games: MINIS.map(([k]) => k as string), trivia: true, themes: avail });
+        setMinis(r.games); setStandard(r.trivia); if (r.trivia) { setRounds(r.rounds); setThemes(r.themes); } setNote(null); }}>
+        {isHost && bank ? (<>
+          <button type="button" className="btn btn-sm" onClick={() => setPicking(true)}>Choose questions</button>
+          {standard && <button type="button" className="btn btn-sm" onClick={() => setRepeatOpen(true)}>Repeat a theme</button>}
+          <button type="button" className="btn btn-sm" disabled={!tv} onClick={() => setTvOpen(true)}>{tv ? "Settings" : noTv ? "Settings (waiting for the game…)" : "Settings (waiting for the TV…)"}</button>
+          {(Object.keys(picks.picks).length > 0 || Object.keys(picks.themeDiff).length > 0) && <button type="button" className="btn btn-sm btn-ghost" onClick={() => setPicks(NO_PICKS)}>Clear all picks</button>}
+        </>) : !isHost ? (<>
+          <button type="button" className="btn btn-sm" onClick={() => setTimersOpen(true)}>Change timers</button>
+          {standard && <button type="button" className="btn btn-sm" onClick={() => setRepeatOpen(true)}>Repeat a theme</button>}
+        </>) : null}
+      </ExtrasCard>
+      {isHost && bank && <p className="text-12 text-[var(--color-ink-3)] px-1 -mt-1">{pickSummary(picks, standard ? uniqueThemes(picked) : [], minis)}{tvQs.length > 0 && ` ${noTv ? "The game phone's" : "The TV's"} own ${tvQs.length} question${tvQs.length === 1 ? " is" : "s are"} in the picker too.`}</p>}
       {repeatOpen && <RepeatSheet themes={avail} counts={counts} picked={picked} rounds={rounds} eyebrow={isHost ? "Advanced" : "No host"} onChange={(l) => { setThemes(l); setNote(null); }} onClose={() => setRepeatOpen(false)} />}
       {timersOpen && <TimersSheet code={code} timers={timers} onClose={() => setTimersOpen(false)} />}
       {tvOpen && tv && <TvSettings code={code} tv={tv} onClose={() => setTvOpen(false)} />}
       {picking && full && <Picker bank={full} themes={standard ? uniqueThemes(picked) : []} minis={minis} difficulty={difficulty} levels={{ map: mapLevels, flag: flagLevels, dish: dishLevels, pin: pinLevels, airport: airportLevels, majority: majorityLevels }} value={picks} onChange={setPicks} onClose={() => setPicking(false)}
         onUseTheme={(t) => {
-          if (!standard) return "Switch on standard rounds first.";
+          if (!standard) return "Switch on Standard Trivia first.";
           if (picked.includes(t)) return null;
           if ((counts[t] || 0) < 2) return `Add one more question to ${t}: a round needs two.`;
           if (picked.length < rounds) { setThemes([...picked, t]); return `${t} plays tonight.`; }

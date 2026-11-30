@@ -67,7 +67,8 @@ export const skLevelWord = (level: string) => level[0].toUpperCase() + level.sli
 export const signedPts = (v: number) => (v > 0 ? `+${v}` : v < 0 ? `−${-v}` : "0");
 
 /* ---- Secret Stakes' words, one copy for every setup (25 Nov, the merge) ---- */
-export const SK_SETUP = "The night's last game.";
+/* (30 Nov, the owner: what it is, not where it falls) */
+export const SK_SETUP = "Bet from your total points in secret. Pick a theme and a level. Win or lose your bet.";
 /* a captain's (or player's) top line while bets are placed */
 export const skBetLine = (cap: boolean, locked: boolean) => (cap ? (locked ? "Bet locked in. Waiting for the others." : "Place your bet: a theme, then a level") : "Secret Stakes: your captain bets");
 /* the phones' top lines, in every setup (25 Nov, the owner) */
