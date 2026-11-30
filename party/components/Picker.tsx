@@ -186,7 +186,7 @@ export function Picker({ bank, themes, minis, difficulty, levels = {}, value, on
           <button type="button" className="btn btn-gold btn-sm shrink-0" onClick={onClose}>Done</button>
         </div>
         {/* the chips: one row, pinned, swiped sideways */}
-        <div ref={chips} className="pk-chips" role="tablist" aria-label="Themes and mini-games">
+        <div ref={chips} className="pk-chips" role="tablist" aria-label="Themes and games">
           <button type="button" className="chip pk-chip pk-add" onClick={() => setAdding(true)}>+ Add</button>
           {secs.map((s, j) => (
             <button key={s.kind + s.key} type="button" role="tab" data-i={j} aria-selected={j === i} className={"chip pk-chip " + (j === i ? "chip-on" : "") + (s.extra ? " pk-own" : "")}
@@ -203,7 +203,7 @@ export function Picker({ bank, themes, minis, difficulty, levels = {}, value, on
       </div>
       {/* Back and Next, pinned */}
       {/* (the count right beside Back, where it stays: in the middle it moved with the Next button's theme, 12 Nov) */}
-      <nav className="pk-gutter shrink-0 grid grid-cols-[auto_auto_1fr_auto] items-center gap-3 pt-2" aria-label="Move between themes and mini-games"
+      <nav className="pk-gutter shrink-0 grid grid-cols-[auto_auto_1fr_auto] items-center gap-3 pt-2" aria-label="Move between themes and games"
         style={{ paddingBottom: "calc(10px + env(safe-area-inset-bottom, 0px))", borderTop: "1px solid var(--line)", background: "var(--color-bg)" }}>
         <button type="button" className="btn btn-sm" disabled={i === 0} onClick={() => go(i - 1)}>&lsaquo; Back</button>
         <span className="text-13 text-[var(--color-ink-2)] tabular-nums whitespace-nowrap">{secs.length ? `${i + 1} of ${secs.length}` : ""}</span>

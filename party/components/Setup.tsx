@@ -15,7 +15,7 @@ import { TvSettings } from "./TvSettings";
 import { timeLine, estimateTwo } from "@/lib/estimate";
 import { RepeatSheet } from "./RepeatSheet";
 import { FlagExpertNote, LevelChips, SEE_KIND_OPTS } from "./LevelChips";
-import { ExtrasCard, GameRow, GamesCard, TriviaPanel, randomNight } from "./GamesCard";
+import { AdvancedCard, GameRow, GamesCard, ICONS, TriviaPanel, randomNight } from "./GamesCard";
 import { themeLabel, timesOf, topUpThemes, uniqueThemes } from "@/lib/repeat";
 import { RR_SETUP } from "@/lib/roulette";
 import { AIRPORT } from "@/lib/minis/airport";
@@ -211,20 +211,20 @@ export function Setup({ onStart, busy, ready, why, isHost = false, code, tv, tim
 
       {/* ---- the extras: the Comeback, a random night; the host's Advanced (it shows the answers), or with no host the
           starting captain's timers (11 Nov, the owner) ---- */}
-      <ExtrasCard comeback={comeback} setComeback={setComeback} onRandom={() => {
-        const r = randomNight({ games: MINIS.map(([k]) => k as string), trivia: true, themes: avail });
-        setMinis(r.games); setStandard(r.trivia); if (r.trivia) { setRounds(r.rounds); setThemes(r.themes); } setNote(null); }}>
-        {isHost && bank ? (<>
-          <button type="button" className="btn btn-sm" onClick={() => setPicking(true)}>Choose questions</button>
-          {standard && <button type="button" className="btn btn-sm" onClick={() => setRepeatOpen(true)}>Repeat a theme</button>}
-          <button type="button" className="btn btn-sm" disabled={!tv} onClick={() => setTvOpen(true)}>{tv ? "Settings" : noTv ? "Settings (waiting for the game…)" : "Settings (waiting for the TV…)"}</button>
-          {(Object.keys(picks.picks).length > 0 || Object.keys(picks.themeDiff).length > 0) && <button type="button" className="btn btn-sm btn-ghost" onClick={() => setPicks(NO_PICKS)}>Clear all picks</button>}
-        </>) : !isHost ? (<>
-          <button type="button" className="btn btn-sm" onClick={() => setTimersOpen(true)}>Change timers</button>
-          {standard && <button type="button" className="btn btn-sm" onClick={() => setRepeatOpen(true)}>Repeat a theme</button>}
-        </>) : null}
-      </ExtrasCard>
-      {isHost && bank && <p className="text-12 text-[var(--color-ink-3)] px-1 -mt-1">{pickSummary(picks, standard ? uniqueThemes(picked) : [], minis)}{tvQs.length > 0 && ` ${noTv ? "The game phone's" : "The TV's"} own ${tvQs.length} question${tvQs.length === 1 ? " is" : "s are"} in the picker too.`}</p>}
+      <AdvancedCard comeback={comeback} setComeback={setComeback} opts={[
+        { key: "random", label: "Random night", icon: ICONS.dice, onClick: () => {
+          const r = randomNight({ games: MINIS.map(([k]) => k as string), trivia: true, themes: avail });
+          setMinis(r.games); setStandard(r.trivia); if (r.trivia) { setRounds(r.rounds); setThemes(r.themes); } setNote(null); } },
+        ...(isHost ? [
+          { key: "pick", label: "Choose questions", icon: ICONS.pick, onClick: () => setPicking(true), disabled: !bank },
+          ...(standard ? [{ key: "repeat", label: "Repeat a theme", icon: ICONS.repeat, onClick: () => setRepeatOpen(true) }] : []),
+          { key: "settings", label: tv ? "Settings" : "Settings…", icon: ICONS.gear, onClick: () => setTvOpen(true), disabled: !tv },
+          ...(Object.keys(picks.picks).length > 0 || Object.keys(picks.themeDiff).length > 0 ? [{ key: "clear", label: "Clear picks", icon: ICONS.clear, onClick: () => setPicks(NO_PICKS) }] : []),
+        ] : [
+          { key: "timers", label: "Timers", icon: ICONS.clock, onClick: () => setTimersOpen(true) },
+          ...(standard ? [{ key: "repeat", label: "Repeat a theme", icon: ICONS.repeat, onClick: () => setRepeatOpen(true) }] : []),
+        ])]}
+        note={isHost && bank ? <>{pickSummary(picks, standard ? uniqueThemes(picked) : [], minis)}{tvQs.length > 0 && ` ${noTv ? "The game phone's" : "The TV's"} own ${tvQs.length} question${tvQs.length === 1 ? " is" : "s are"} in the picker too.`}</> : undefined} />
       {repeatOpen && <RepeatSheet themes={avail} counts={counts} picked={picked} rounds={rounds} eyebrow={isHost ? "Advanced" : "No host"} onChange={(l) => { setThemes(l); setNote(null); }} onClose={() => setRepeatOpen(false)} />}
       {timersOpen && <TimersSheet code={code} timers={timers} onClose={() => setTimersOpen(false)} />}
       {tvOpen && tv && <TvSettings code={code} tv={tv} onClose={() => setTvOpen(false)} />}

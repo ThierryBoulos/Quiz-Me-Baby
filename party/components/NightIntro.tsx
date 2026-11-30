@@ -41,20 +41,20 @@ export const GameIcon = ({ k }: { k: string }) => (
 const rLab = (x: IntroItem) => (x.rounds && x.rounds.length > 1 ? `R${x.rounds[0]}\u2013${x.rounds[x.rounds.length - 1]}` : `R${x.rounds?.[0] ?? x.title.replace(/\D/g, "")}`);
 const summary = (I: IntroPub) => {
   const r = roundCount(I), m = I.items.filter((x) => x.kind === "mini").length;
-  return [r ? plural(r, "round", "rounds") : "", m ? plural(m, "mini-game", "mini-games") : ""].filter(Boolean).join(" \u00b7 ");
+  return [r ? plural(r, "trivia round", "trivia rounds") : "", m ? plural(m, "game", "games") : ""].filter(Boolean).join(" + ");   // (30 Nov, the owner: "4 trivia rounds + 13 games")
 };
 function Legend({ I }: { I: IntroPub }) {
   if (I.many) return (
     <div className="nl-legend">
       <div className="li"><span className="sw r" /><b>Rounds</b><span>same question for every team</span></div>
-      <div className="li"><span className="sw m" /><b>Mini-games</b><span>every team plays at once</span></div>
+      <div className="li"><span className="sw m" /><b>Games</b><span>every team plays at once</span></div>
       <div className="places">Each one ranks the teams: {PLACE_PTS.slice(0, Math.min(I.teams, 3)).map((p, i) => <span key={i}><b>+{p}</b> {ordinal(i + 1)}{i < 2 ? " \u00b7 " : ""}</span>)}{I.teams > 3 && <>{" \u00b7 then "}<b>{PLACE_PTS.slice(3, Math.min(I.teams, 6)).map((p) => "+" + p).join(" ")}</b></>}</div>
     </div>);
   const m = I.miniPts ?? 2;
   return (
     <div className="nl-legend">
       <div className="li"><span className="sw r" /><b>Rounds</b><span><span className="pts r">+1</span>a right answer, or a steal</span></div>
-      <div className="li"><span className="sw m" /><b>Mini-games</b><span><span className="pts m">+{m}</span>to the winner</span></div>
+      <div className="li"><span className="sw m" /><b>Games</b><span><span className="pts m">+{m}</span>to the winner</span></div>
     </div>);
 }
 /* who: the TV's last line ("Nour starts the game") */
@@ -105,8 +105,8 @@ export function NightIntroPhone({ intro: I, go, goAt, busy, who }: { intro: Intr
         <h1 className="display text-32 mt-1">{summary(I)}</h1>
       </div>
       <div className="nl-plg">
-        {I.many ? <><span><i className="sw r" />Rounds</span><span><i className="sw m" />Mini-games</span><span>Each ranks the teams: <b>+{PLACE_PTS[0]} · +{PLACE_PTS[1]} · +{PLACE_PTS[2]}…</b></span></>
-          : <><span><i className="sw r" />Rounds <b>+1</b></span><span><i className="sw m" />Mini-games <b>+{I.miniPts ?? 2}</b></span></>}
+        {I.many ? <><span><i className="sw r" />Rounds</span><span><i className="sw m" />Games</span><span>Each ranks the teams: <b>+{PLACE_PTS[0]} · +{PLACE_PTS[1]} · +{PLACE_PTS[2]}…</b></span></>
+          : <><span><i className="sw r" />Rounds <b>+1</b></span><span><i className="sw m" />Games <b>+{I.miniPts ?? 2}</b></span></>}
       </div>
       <ol className="nl-vline" aria-label="Tonight's game, in order">
         {I.items.map((x) => (

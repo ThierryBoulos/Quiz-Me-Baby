@@ -16,6 +16,7 @@ Cleared each morning once the owner has the report.
 - Auction round result: fell short, the bidder sad with its paddle drooping
 - Worn props (cap, mask, shades, laurels, crown, globe) drawn inside the mascot so they move with it (Mascot wear, gameCheers wornOf)
 - Setup, every setup: one Games list (Standard Trivia inside, the 2-team design: components/GamesCard.tsx), no slots, 2 teams' points only, the extras (Comeback, Random night, Advanced/timers); Secret Stakes' line; the picker's wording
+- Setup: Advanced settings back (the Comeback, then option tiles), rounds dropdown smaller, no 3-8 line, Random night 4-8 games; in game: "Up next" on intros (both setups), "4 trivia rounds + 13 games", host lines say game; How to Play (the owner's yes); Kony question
 
 ## 29 Nov
 - Peeks: one team at a time, then together at each team's own spot, top and sides, every game (TV, both setups)

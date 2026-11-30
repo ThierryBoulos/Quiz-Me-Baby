@@ -32,8 +32,8 @@ export function Rules({ fixing = true, noTv = false }: { fixing?: boolean; noTv?
       <section className="card flex flex-col gap-3" style={{ borderColor: "rgba(245,197,24,.5)" }}>
         <UL items={[
           <>Welcome to Quiz Me Baby! Get your team together, go head-to-head against the others, and see who comes out on top.</>,
-          <>The night is made up of different types of games: standard trivia rounds and mini-games. Trivia tests your knowledge across different themes, while mini-games bring a variety of challenges, from guessing and bidding to quick-fire questions.</>,
-          <>You decide how to build your night. Play trivia and mini-games together, or choose just one type. As you play, your team earns points. The goal is simple: finish with the highest score and take the top spot!</>,
+          <>The night is made up of different games. Standard Trivia tests your knowledge across different themes, while the other games bring a variety of challenges, from guessing and bidding to quick-fire questions.</>,
+          <>You decide how to build your night: pick the games you want. As you play, your team earns points. The goal is simple: finish with the highest score and take the top spot!</>,
           <>You can play with 2–8 teams, using a TV as your main screen or just your phones. Each team chooses a captain to submit its final answers, while teammates can suggest answers from their own phones.</>,
         ]} />
         <P><B>Ready? Here’s how to get started.</B></P>
@@ -48,20 +48,18 @@ export function Rules({ fixing = true, noTv = false }: { fixing?: boolean; noTv?
       <Rule n="2" title="Set up your night">
         <P>The host (or Captain A) decides how you want to play:</P>
         <UL items={[
-          <><B>Standard trivia rounds:</B> Choose up to 14 rounds, each with its own theme.</>,
-          <><B>Mini-games:</B> Pick the mini-games you want to include. They’ll be played between standard rounds.</>,
-          <><B>Mix and match:</B> You can play with both or choose either one.</>,
+          <><B>Games:</B> Pick the games you want to play tonight. Standard Trivia is one of them: choose up to 14 rounds, each with its own theme. The other games are played between the rounds.</>,
         ]} />
         <P>You can also adjust the default timings in Settings → Timers on the TV screen, or in Setup on the host&rsquo;s phone (no host: Captain A&rsquo;s).</P>
         <P><B>Scoring with 3–8 teams:</B> Throughout the night, teams are ranked in each game, earning 10 points for 1st place, 8 for 2nd, then 6, 5, 4, 3, 3 and 3 points respectively. Teams tied for a position share the points for the higher-ranked place; incorrect answers earn no points, and the fastest correct answer gets the highest score.</P>
         <P><B>The Comeback:</B> Once a night, halfway through, the teams too far behind to catch up get 3 easy questions, 15 seconds each. All 3 right and a team moves up, to 85% of the leader&rsquo;s score at most, and always at least 4 points behind a team that wasn&rsquo;t playing for it. Miss one and nothing changes.</P>
       </Rule>
 
-      <Rule n="3" title="Standard trivia rounds">
+      <Rule n="3" title="Standard Trivia">
         <P>Each round has a theme, and teams compete to answer questions and earn points. Every question has a 60-second timer. Your team discusses the answer, and the captain submits the final response before time runs out.</P>
         <Sub>Playing with 2 teams:</Sub>
         <P>Teams take turns answering different questions at the same difficulty. If a team answers incorrectly or runs out of time, the other team gets <Secs k="tSteal" /> seconds to steal the point. If both teams miss, nobody scores.</P>
-        <P>You can also use lifelines to give your team an advantage. Lifelines cannot be used on a steal or during mini-games, and each can be used once.</P>
+        <P>You can also use lifelines to give your team an advantage. Lifelines cannot be used on a steal, and each can be used once.</P>
         <UL items={[
           <><B>Call a Friend:</B> Get 30 extra seconds to call someone for help.</>,
           <><B>Double Dip:</B> Submit two answers instead of one. Either answer being correct earns the points.</>,
@@ -71,8 +69,8 @@ export function Rules({ fixing = true, noTv = false }: { fixing?: boolean; noTv?
         <P>All teams receive the same question and answer simultaneously within <Secs k="tQuestion" /> seconds. There are no steals or lifelines—just a straight-up trivia showdown.</P>
       </Rule>
 
-      <Rule n="4" title="Mini-games">
-        <P>Mini-games are selected during setup and appear between trivia rounds. Each mini-game is worth 2 points to the winner, except Secret Stakes.</P>
+      <Rule n="4" title="The other games">
+        <P>They are selected during setup and appear between trivia rounds. Each is worth 2 points to the winner, except Secret Stakes.</P>
         <ul className="flex flex-col gap-2 text-15 leading-relaxed text-[var(--color-ink-2)] list-disc pl-5 marker:text-[var(--color-gold)]">
           <Mini name="Closest To Wins">Teams get the same number-based question and have <Secs k="tMini" /> seconds to enter their estimates. The closest answer wins the leg. Best of 5.</Mini>
         <Mini name="The Auction">2-team setup only. The question is something like: “How many countries can you name?” Captains take turns bidding, raising the number or passing. The highest bidder has <Secs k="tAuction" /> seconds to name that many answers aloud. The host or the other captain counts them. Make your bid and you win the leg; fail and you lose it. Best of 3.</Mini>

@@ -57,7 +57,7 @@
 66.00 dishReveal | 29 | 1-3 | 2-3 |  | 
 (Imad: The referee has spoken. Me. I'm the referee.)
 67.00 dishReveal | 29 | 1-3 | 3-2 | Call changed: Lions take it. | 
-(Imad: ⁨Lions⁩ take the mini-game! 2 points, sweet!)
+(Imad: ⁨Lions⁩ take the game! 2 points, sweet!)
 68.00 dishSummary | 30 | 3-3 | 3-2 | Call changed: Lions take it. | 
 (Imad: Round 2. Movies. Somebody in this room is about to pretend they knew that.)
 68.75 roundIntro | 31 | 3-3 |  | Call changed: Lions take it. | 

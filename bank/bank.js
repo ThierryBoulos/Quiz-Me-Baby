@@ -192,7 +192,7 @@ const SEED = [
 ['Internet & Memes','hard','the-first','What was the first video uploaded to YouTube?','Me at the Zoo','By co-founder Jawed Karim, April 2005.'],
 ['Internet & Memes','hard','optical-illusion','In 2015, the internet split in half over the colours of a certain dress. Name at least two of the colours people argued about.','Any two of blue, black, white and gold','It was blue and black; half the internet saw white and gold.'],
 ['Internet & Memes','hard','optical-illusion','In 2018, an audio clip split the internet — what were the two words people heard?','Laurel and Yanny',''],
-['Internet & Memes','medium','order','Rank these from oldest to most recent: Ice Bucket Challenge, KONY 2012, Rickrolling','Rickrolling (2007) → KONY 2012 (2012) → Ice Bucket Challenge (2014)',''],
+['Internet & Memes','medium','order','Rank these from oldest to most recent: Ice Bucket Challenge, Kony, Rickrolling','Rickrolling (2007) → Kony (2012) → Ice Bucket Challenge (2014)',''],
 ['Internet & Memes','medium','order','Rank these launches from oldest to most recent: Twitter, Myspace, YouTube','Myspace (2003) → YouTube (2005) → Twitter (2006)',''],
 /* ---- KNOW THE HOST ---- */
 ['Know the Host','easy','','What is the host\'s date of birth — day and month?','Host knows this one',''],

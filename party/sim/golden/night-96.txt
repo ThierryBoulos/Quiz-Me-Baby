@@ -76,7 +76,7 @@
 59.00 closestReveal | 28 | 4-1 | 2-2 | Lions take leg 3. | 
 59.75 miniQ | 29 | 4-1 | 2-2 | Owls take leg 4. | 
 60.75 closestReveal | 29 | 4-1 | 3-2 | Owls take leg 4. | 
-(Imad: ⁨Lions⁩ take the mini-game! 2 points, sweet!)
+(Imad: ⁨Lions⁩ take the game! 2 points, sweet!)
 61.50 miniSummary | 30 | 6-1 | 3-2 | Lions take leg 5. | 
 (Imad: Round 3. Geography. Somebody in this room is about to pretend they knew that.)
 62.50 roundIntro | 31 | 6-1 |  | Lions take leg 5. | 
@@ -236,7 +236,7 @@
 329.75 battleReview | 82 | 12-8 | 3-4 | Lions +1 point — steal | 
 330.75 battleReview | 82 | 12-8 | 3-4 |  | 
 345.75 battleReview | 82 | 12-8 | 3-4 | No answer in time: the call stands. | 
-(Imad: Mini-game to ⁨Owls⁩! Did that hurt, ⁨Lions⁩?)
+(Imad: Game to ⁨Owls⁩! Did that hurt, ⁨Lions⁩?)
 346.00 battleSummary | 83 | 12-10 | 3-4 | No answer in time: the call stands. | 
 (Imad: ⁨Lions⁩ WIN! Champions! Unbearable! Champions!)
 347.00 final | 84 | 12-10 |  | No answer in time: the call stands. | 

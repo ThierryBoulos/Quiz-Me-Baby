@@ -1,6 +1,6 @@
 "use client";
 import { MascotLetter, mascotOf } from "../Mascot";
-import { ExtrasCard, GameRow, GamesCard, TriviaPanel, randomNight } from "../GamesCard";
+import { AdvancedCard, GameRow, GamesCard, ICONS, TriviaPanel, randomNight } from "../GamesCard";
 import { PlayerChip } from "../Lineup";
 import { LevelNote } from "../LevelNote";
 import type { FreshLeft } from "@/lib/freshLeft";
@@ -184,7 +184,7 @@ export function SetupMany({ busy, why, k, onStart, code, tv, left, repeatOpen: o
       <div className="eyebrow px-1" style={{ color: "var(--color-gold)" }}>Tonight&rsquo;s game</div>
       {/* ---- TONIGHT'S GAMES: one list, Standard Trivia one of them, in the 2-team design (components/GamesCard.tsx, 30 Nov,
           the owner); no points said with 3 to 8 teams ---- */}
-      <GamesCard badge={night.length ? `${night.length} game${night.length === 1 ? "" : "s"}` : "None"} line="Every team plays every game at the same time.">
+      <GamesCard badge={night.length ? `${night.length} game${night.length === 1 ? "" : "s"}` : "None"}>
         {GAMES.map(([key, blurb]) => { const lit = minis.includes(key); return (
           <GameRow key={key} id={key} name={key === "quiz" ? "Standard Trivia" : MANY_TITLES[key]} on={lit} toggle={() => { setMinis(lit ? minis.filter((x) => x !== key) : [...minis, key]); setNote(null); }}
             line={key === "see" && k > BUZZ_UP_TO ? SEE_SETUP_TYPED : key === "flag" ? FLAG.setupLine(tv?.settings?.tFlag) : key === "closest" ? CLOSEST.setupLine(tv?.settings?.tMini) : key === "pin" ? PIN.setupLine(tv?.settings?.tPin) : key === "airport" ? AIRPORT.setupLine(tv?.settings?.tAirport) : key === "map" ? MAP.setupLine(tv?.settings?.tMap) : key === "say" ? SAY.setupLine(tv?.settings?.tSay) : key === "dish" ? DISH.setupLine(tv?.settings?.tDishStep) : key === "majority" ? MAJ.setupLine(tv?.settings?.tMajority) : blurb}>
@@ -208,15 +208,15 @@ export function SetupMany({ busy, why, k, onStart, code, tv, left, repeatOpen: o
           </GameRow>); })}
       </GamesCard>
       {/* ---- the extras: the Comeback, a random night, the host's Advanced (it shows the answers), as with two teams ---- */}
-      <ExtrasCard comeback={comeback} setComeback={setComeback} onRandom={() => {
-        const r = randomNight({ games: GAMES.map(([g]) => g).filter((g) => g !== "quiz"), trivia: true, themes: avail });
-        setMinis([...(r.trivia ? ["quiz"] : []), ...r.games]); if (r.trivia) { setRounds(r.rounds); setThemes(r.themes); } setNote(null); }}>
-        <button type="button" className="btn btn-sm" onClick={() => setChoosing(true)}>Choose questions</button>
-        {on.includes("quiz") && <button type="button" className="btn btn-sm" onClick={() => setRepeatOpen(true)}>Repeat a theme</button>}
-        <button type="button" className="btn btn-sm" disabled={!tv} onClick={() => setTvOpen(true)}>{tv ? "Settings" : noTv ? "Settings (waiting for the game…)" : "Settings (waiting for the TV…)"}</button>
-        {(Object.keys(picks.picks).length > 0 || Object.keys(picks.themeDiff).length > 0) && <button type="button" className="btn btn-sm btn-ghost" onClick={() => setPicks(NO_PICKS)}>Clear all picks</button>}
-      </ExtrasCard>
-      <p className="text-12 text-[var(--color-ink-3)] px-1 -mt-1">{pickSummary(picks, on.includes("quiz") ? uniqueThemes(picked) : [], pickMinis)}{tvQs.length > 0 && ` ${noTv ? "The game phone's" : "The TV's"} own ${tvQs.length} question${tvQs.length === 1 ? " is" : "s are"} in the picker too.`}</p>
+      <AdvancedCard comeback={comeback} setComeback={setComeback} opts={[
+        { key: "random", label: "Random night", icon: ICONS.dice, onClick: () => {
+          const r = randomNight({ games: GAMES.map(([g]) => g).filter((g) => g !== "quiz"), trivia: true, themes: avail });
+          setMinis([...(r.trivia ? ["quiz"] : []), ...r.games]); if (r.trivia) { setRounds(r.rounds); setThemes(r.themes); } setNote(null); } },
+        { key: "pick", label: "Choose questions", icon: ICONS.pick, onClick: () => setChoosing(true) },
+        ...(on.includes("quiz") ? [{ key: "repeat", label: "Repeat a theme", icon: ICONS.repeat, onClick: () => setRepeatOpen(true) }] : []),
+        { key: "settings", label: tv ? "Settings" : "Settings…", icon: ICONS.gear, onClick: () => setTvOpen(true), disabled: !tv },
+        ...(Object.keys(picks.picks).length > 0 || Object.keys(picks.themeDiff).length > 0 ? [{ key: "clear", label: "Clear picks", icon: ICONS.clear, onClick: () => setPicks(NO_PICKS) }] : []),
+      ]} note={<>{pickSummary(picks, on.includes("quiz") ? uniqueThemes(picked) : [], pickMinis)}{tvQs.length > 0 && ` ${noTv ? "The game phone's" : "The TV's"} own ${tvQs.length} question${tvQs.length === 1 ? " is" : "s are"} in the picker too.`}</>} />
       {repeatOpen && <RepeatSheet themes={avail} counts={counts} picked={picked} rounds={rounds} eyebrow="Advanced" onChange={(l) => { setThemes(l); setNote(null); }} onClose={() => setRepeatOpen(false)} />}
       {tvOpen && tv && <TvSettings code={code} tv={tv} onClose={() => setTvOpen(false)} />}
       {choosing && fullAll && <Picker bank={fullAll} many caps={CAPS} themes={on.includes("quiz") ? uniqueThemes(picked) : []} minis={pickMinis} difficulty={quizLevels.length === 4 ? "mixed" : quizLevels.join("+")}

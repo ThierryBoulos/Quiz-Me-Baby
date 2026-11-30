@@ -513,7 +513,7 @@ export function MiniIntro({ pub, size, head }: { pub: Pub; size: "tv" | "phone";
   const band = m.key === "battle" ? `${m.of} questions each` : m.key === "majority" ? `${m.of} questions` : m.key === "stakes" ? skBand(m.of) : m.key === "see" ? `${m.of} pictures` : m.key === "fool" ? `${m.of} facts` : m.key === "roulette" ? `${m.of} spins` : `Best of ${m.of}`;   // (Russian Roulette: points after 3 spins, no best-of: 19 Nov review)
   /* (Secret Stakes: no winner's points, the bets go straight on the totals) */
   return <IntroFrame tv={tv} title={m.title} rules={rules(pub)}
-    head={head || <div className="eyebrow" style={{ color: "var(--color-gold)", fontSize: tv ? 16 : undefined }}>{m.key === "battle" ? "The last word" : m.key === "stakes" ? SK_ABOVE : "Mini-game"}</div>}
+    head={head || <div className="eyebrow" style={{ color: "var(--color-gold)", fontSize: tv ? 16 : undefined }}>{m.key === "battle" ? "The last word" : m.key === "stakes" ? SK_ABOVE : "Up next"}</div>}
     band={[band, m.key === "stakes" ? SK_BAND2 : <>Winner takes {m.pts} point{m.pts === 1 ? "" : "s"}</>, ...(m.kinds ? [m.kinds] : [])]} />;
 }
 

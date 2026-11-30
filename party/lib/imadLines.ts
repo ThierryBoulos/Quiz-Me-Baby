@@ -168,8 +168,8 @@ export const HOST_LINES: Record<string, string[]> = {
     "Captains only. Teams, sit on your hands."
   ],
   "miniwin": [
-    "{team} take the mini-game! {ptsWord}, sweet!",
-    "Mini-game to {team}! Did that hurt, {other}?",
+    "{team} take the game! {ptsWord}, sweet!",
+    "Game to {team}! Did that hurt, {other}?",
     "And {team} win it! Grab those {ptsWord}.",
     "{team} walk away with it. Classy.",
     "That's {ptsWord} to {team}. The scoreboard shakes."

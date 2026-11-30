@@ -270,7 +270,7 @@ export function IntroMany({ pub, size, head, compact }: { pub: PubMany; size: Si
   /* ("Game 2 of 5" is in the tracker right above: not said twice, the owner, 31 Oct; Secret Stakes' band as with two
      teams, 22 Nov; the frame: GameParts' IntroFrame, every setup, 27 Nov) */
   return <IntroFrame tv={tv} compact={compact} title={g.title} opening={g.key === "quiz" || g.key === "sudden" ? "lights" : "curtain"} rules={rules(pub).map((r) => (typeof r === "string" ? { text: r } : r))}
-    head={head || (g.key === "stakes" ? <div className="eyebrow" style={{ color: "var(--color-gold)", fontSize: tv ? 16 : undefined }}>{SK_ABOVE}</div> : undefined)}
+    head={head || <div className="eyebrow" style={{ color: "var(--color-gold)", fontSize: tv ? 16 : undefined }}>{g.key === "stakes" ? SK_ABOVE : "Up next"}</div>}
     band={[band, ...(g.key === "stakes" ? [SK_BAND2] : [])]} />;
 }
 

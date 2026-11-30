@@ -2404,3 +2404,11 @@ html[data-motion="off"] .lb-rk.was { display: none; } html[data-motion="off"] .l
 html[data-motion="off"] .auc-paddle, html[data-motion="off"] .auc-coins { animation: none !important; }
 html[data-motion="off"] .auc-coins { display: none; }
 .msc-walk .msc > svg { overflow: visible; }
+
+/* ---- Advanced settings' options (30 Nov, the owner: small, and not under the Comeback): a line, then tiles in one row ---- */
+.adv-opts { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; margin-top: 4px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.08); }
+.adv-opt { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 52px; padding: 6px 2px; border-radius: 12px;
+  background: rgba(255,255,255,.05); border: 1px solid rgba(185,192,222,.18); color: var(--color-ink); font-size: 11px; font-weight: 700; line-height: 1.1; text-align: center; }
+.adv-opt svg { color: var(--color-gold); }
+.adv-opt:active { transform: scale(.96); background: rgba(245,197,24,.16); }
+.adv-opt:disabled { opacity: .4; }
