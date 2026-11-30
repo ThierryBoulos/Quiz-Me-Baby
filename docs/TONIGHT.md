@@ -42,6 +42,10 @@ Cleared each morning once the owner has the report.
 - Fool Me Twice's reveal slower (about 3.5 s a card, the same pace for any number of teams), the lies nobody fell for not shown, "Gotcha!" under the named team that fell for it (3-8), a trumpet call for the truth (TV, no-TV game phone); the screen check waits up to 45 s for it
 - The steal (2 teams, every setup): the first team's miss under "Steal for ..." (the owner's option A): their mascot, "Owls said", the answer struck through, WRONG; "No answer" with none; the phones' line says it too (lib/tv/view.ts pub.missed)
 - Lifelines off for the night: no "No lifelines on a steal" on the TV; the Auction's and the Battle's rules don't say "No lifelines"
+- No TV, ride the points on the phones: your team's "+N" and mascot fly into your number at the top (components/PhoneStage.tsx PhoneRide; 3-8: [data-pscore], "This game" during a game)
+- No TV, Majority Rules' reveal on the phones: the four answers, wrong first, right last, then the fact (MajorityRevealPhone), both setups
+- No TV, each game's opening on the phones (a version for the owner): curtains for a mini-game, the spotlights for a round (PhoneOpening)
+- No TV, the peeks: 3-8 also on Secret Stakes' and Fool Me Twice's pick screens; the buzzer games peek the team that buzzed (2 teams and 3-8), as on the TV
 ## 29 Nov
 - Peeks: one team at a time, then together at each team's own spot, top and sides, every game (TV, both setups)
 - Buzzer up to 4 teams, typed 5-8: What Do You See?, Cocktail or Dish, Airport (engine, TVs, phones, host, sims)

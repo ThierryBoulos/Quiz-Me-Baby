@@ -117,7 +117,7 @@ function GameRow({ T, g, me, pc }: { T: PubMany["teams"]; g: NonNullable<PubMany
       <div className={"hud-strip !mt-0" + (grid ? " game-grid" : "")}>
         {ord.map((i) => <span key={i} className={"hs" + (i === me ? " me" : "")} style={{ ["--c" as string]: T[i].color }}>
           <span className="hs-rk">{rank(i)}</span><Dot t={i} color={T[i].color} size={named ? 10 : 13} />
-          {named ? <bdi className="hs-nm">{T[i].name}</bdi> : i === me ? <span>You</span> : null}<b>{val(i)}</b></span>)}
+          {named ? <bdi className="hs-nm">{T[i].name}</bdi> : i === me ? <span>You</span> : null}<b data-pscore={i}>{val(i)}</b></span>)}
       </div>
     </div>);
 }
@@ -201,7 +201,7 @@ export function HudMany({ pub, size, code, me, host, sound = false }: { pub: Pub
           {T.map((t, i) => (
             <span key={i} className={"hs" + (i === me ? " me" : "")} style={{ ["--c" as string]: t.color }}>
               {/* (6 teams or more: the others as their lettered dot and score, so the strip stays on one or two lines) */}
-              <Dot t={i} color={t.color} size={k > 5 && i !== me ? 14 : 10} />{(k <= 5 || i === me) && <bdi className="hs-nm">{t.name}</bdi>}<b>{num(i)}</b>
+              <Dot t={i} color={t.color} size={k > 5 && i !== me ? 14 : 10} />{(k <= 5 || i === me) && <bdi className="hs-nm">{t.name}</bdi>}<b data-pscore={i}>{num(i)}</b>
             </span>))}
         </div>)}
       {/* (no "You're on <team>" line: your team is lit in its colour in the strip above (22 Nov, the owner)) */}

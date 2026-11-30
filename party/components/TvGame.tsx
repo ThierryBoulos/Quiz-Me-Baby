@@ -43,7 +43,7 @@ import { LOSERS_SCREENS, LosersTv } from "./LosersPick";
 import { FinalShowTv, useFinalShow } from "./FinalShow";
 import { withThemes } from "./gameCheers";
 /* the buzzer games' questions, 2 teams: the team that buzzes peeks (not a lock-in) */
-const BUZZ_TV = ["seeQ", "dishQ", "airportQ"];
+export const BUZZ_TV = ["seeQ", "dishQ", "airportQ"];
 /* which game a screen is in, for its own celebration (components/gameCheers.tsx): a mini-game's key, or a question
    round's theme */
 const GAME_OF: [RegExp, string][] = [[/^flag/, "flag"], [/^(mini|closest)/, "closest"], [/^auction/, "auction"], [/^say/, "saysame"], [/^map/, "map"], [/^pin/, "pin"],

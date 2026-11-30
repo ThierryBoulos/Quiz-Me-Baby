@@ -5,11 +5,15 @@
    - everybody gets it: the spotlights and the confetti;
    - a steal (2 teams): the thief in a burglar's mask runs off with the star, quicker than on the TV ("make it short");
    - the end of a game: that game's celebration march, across the bottom;
-   - a team locks in: its mascot peeks up over the question (PhonePeeks, in the question's own place).
+   - a team locks in: its mascot peeks up over the question (PhonePeeks, in the question's own place);
+   - your team scores: its "+N" flies up into your score at the top with your mascot riding it (PhoneRide);
+   - a game opens: the TV's red curtains part (a mini-game), the two spotlights sweep in (a round of questions), shorter,
+     over the phone from under its top bar (PhoneOpening; the owner: "Yes, show me a version").
    The moments are the TV's own (components/Moments.tsx, MascotParade): they're drawn on a see-through copy of the TV's
    1280 by 720 stage, fixed to the bottom of the phone, a little bigger than the phone's width (its far edges just off
    the screen). With a TV in the room, or Motion off, none of this. */
-import { useEffect, useState, type ReactNode } from "react";
+import { useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { MyTeam } from "./PhoneMascot";
 import { createPortal } from "react-dom";
 import { useNoTv } from "./NoTv";
 import { motionOff } from "./Marquee";
@@ -55,10 +59,13 @@ export function PhoneMoments2({ pub }: { pub: Pub }) {
   const m = pub.paused ? null : moment2(pub, k0, k1);
   /* a game's result: its winner marches (both, tied) */
   const w = SUMMARY2(pub.screen) && !pub.paused ? (pub.summary?.winner === 0 || pub.summary?.winner === 1 ? [pub.summary.winner] : [0, 1]) as (0 | 1)[] : [];
-  return (<PhoneStage>
+  const mine = useContext(MyTeam);
+  /* a game's opening: a round's intro (the spotlights), a mini-game's (the curtains) */
+  const open = pub.paused ? null : pub.screen === "roundIntro" ? "lights" : /Intro$/.test(pub.screen) && pub.mini ? "curtains" : null;
+  return (<>{open && <PhoneOpening kind={open} key={"op" + key} />}{mine != null && <PhoneRide v={pub.teams[mine]?.score} sel={`.hud.phone [data-score="${mine}"]`} color={MANY_COLORS[mine]} />}<PhoneStage>
     <MomentLayer id={"pmo" + key} m={m} fast={m?.k === "steal"} />
     <MascotParade game={withThemes(gameOf2(pub), pub)} walkers={w.map((t) => ({ t, kind: t ? k1 : k0, color: MANY_COLORS[t] }))} on={w.length > 0} big first={1600} narrow={1280 / 2.2} key={"pwalk" + key} />
-  </PhoneStage>);
+  </PhoneStage></>);
 }
 
 /* ---- 3 to 8 teams ---- */
@@ -72,11 +79,15 @@ export function momentMany(pub: PubMany): Moment | null {
 export function PhoneMomentsMany({ pub }: { pub: PubMany }) {
   const picks = useMascotPicks(), g = pub.game, key = pub.screen + (g?.key ?? "") + (g?.leg ?? "") + (pub.qid ?? "");
   const w = pub.screen === "summary" && pub.summary && !pub.paused ? shown(pub).filter((t) => pub.summary!.places?.[t.i] === 1) : [];
-  return (<PhoneStage>
+  /* (the number your top bar shows: this game's points during a game (not a share or Sudden Death), else the night's) */
+  const mine = useContext(MyTeam), inGame = !!g && g.key !== "sudden" && g.key !== "comeback" && !!g.pts && !g.shares && pub.screen !== "summary";
+  const v = mine == null ? null : inGame ? g!.pts[mine] : pub.teams[mine]?.score;
+  const open = pub.paused || pub.screen !== "intro" || !g ? null : g.key === "quiz" ? "lights" : "curtains";
+  return (<>{open && <PhoneOpening kind={open} key={"op" + key} />}{mine != null && <PhoneRide key={inGame ? "g" + (g?.key ?? "") : "n"} v={v} sel={`.hud.phone [data-pscore="${mine}"]`} color={pub.teams[mine]?.color ?? MANY_COLORS[mine]} />}<PhoneStage>
     <MomentLayer id={"pmo" + key} m={momentMany(pub)} />
     <MascotParade game={g ? (g.key === "quiz" ? (pub.theme ? "t:" + pub.theme : null) : withThemes(g.key, pub)) : null}
       walkers={w.map((t) => ({ t: t.i, kind: mascotOf(picks, t.i), color: t.color }))} on={w.length > 0} big first={1600} narrow={1280 / 2.2} key={"pwalk" + key} />
-  </PhoneStage>);
+  </PhoneStage></>);
 }
 
 /* ---- a team locks in: its mascot peeks up over the question, and stays up (the owner: "it will give the other team
@@ -93,4 +104,54 @@ export function PhonePeeks({ teams, sent, on }: { teams: { color: string }[]; se
           {k > 2 && <span className="ph-peek-l"><Dot t={i} color={t.color} size={12} /></span>}
         </span>))}
     </div>);
+}
+
+/* ---- your team scores: the "+N" rides up into your number at the top, your mascot on it (30 Nov, the owner: "Yes, do
+   that"; the TV's ride the points, components/Motion.tsx and RideChips.tsx). v: the number your phone's top bar shows
+   for your team (sel finds it: [data-score] or, in a 3-8 game, [data-gscore]); when it goes up, a beat later (the
+   answer first) the "+N" and the mascot fly from the middle of the screen to it, and the number gives a little pop as
+   they land. With no TV only (with a TV, the TV does it); Motion off: nothing. Not your team's: nothing. ---- */
+export function PhoneRide({ v, sel, hold = 1400, color }: { v: number | null | undefined; sel: string; hold?: number; color: string }) {
+  const noTv = useNoTv(), mine = useContext(MyTeam), picks = useMascotPicks(), last = useRef<number | null | undefined>(v), tpl = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const prev = last.current; last.current = v;
+    if (!noTv || mine == null || v == null || prev == null || v <= prev || motionOff()) return;
+    const els: HTMLElement[] = [];
+    const t = window.setTimeout(() => {
+      const dst = document.querySelector<HTMLElement>(sel); if (!dst || typeof dst.animate !== "function") return;
+      const b = dst.getBoundingClientRect(); if (!b.width) return;
+      const x0 = window.innerWidth / 2, y0 = window.innerHeight * 0.55, x1 = b.left + b.width / 2, y1 = b.top + b.height / 2;
+      const mx = x0 + (x1 - x0) * 0.3, my = y0 + (y1 - y0) * 0.75;
+      const at = (x: number, y: number, s: number) => `translate(${x - x0}px, ${y - y0}px) translate(-50%, -50%) scale(${s})`;
+      const plus = document.createElement("div"); plus.className = "ph-ride-plus"; plus.textContent = `+${v - prev}`; plus.style.color = color;
+      plus.style.left = x0 + "px"; plus.style.top = y0 + "px"; document.body.appendChild(plus); els.push(plus);
+      plus.animate([{ transform: at(x0, y0, .6), opacity: 0 }, { transform: at(x0, y0 - 14, 1.2), opacity: 1, offset: .2 }, { transform: at(mx, my, 1), opacity: 1, offset: .6 },
+        { transform: at(x1, y1, .45), opacity: .3 }], { duration: 1100, easing: "cubic-bezier(.4,0,.6,1)", fill: "both" }).onfinish = () => plus.remove();
+      const m = tpl.current?.querySelector(".msc");
+      if (m) { const r = document.createElement("div"); r.className = "ph-ride-m"; r.appendChild(m.cloneNode(true));
+        r.style.left = x0 + "px"; r.style.top = y0 + "px"; document.body.appendChild(r); els.push(r);
+        r.animate([{ transform: at(x0, y0 - 34, .7), opacity: 0 }, { transform: at(x0, y0 - 46, 1), opacity: 1, offset: .2 }, { transform: at(mx, my - 34, 1), opacity: 1, offset: .6 },
+          { transform: at(x1, y1 - 14, .9), opacity: 1, offset: .85 }, { transform: at(x1, y1, 0), opacity: 0 }], { duration: 1250, easing: "cubic-bezier(.4,0,.6,1)", fill: "both" }).onfinish = () => r.remove(); }
+      dst.animate([{ transform: "scale(1)" }, { transform: "scale(1.35)", offset: .4 }, { transform: "scale(1)" }], { duration: 420, delay: 1050, easing: "ease-out" });
+    }, hold);
+    return () => { clearTimeout(t); els.forEach((e) => e.remove()); };
+  }, [v]);   // eslint-disable-line react-hooks/exhaustive-deps
+  if (!noTv || mine == null) return null;
+  return <span ref={tpl} className="rider-tpl" aria-hidden><Mascot kind={mascotOf(picks, mine)} color={color} mood="right" size={34} /></span>;
+}
+
+/* ---- a game opens, no TV: the TV's opening (components/Opening.tsx), over the phone's screen from under its top bar,
+   quicker; once, as the intro comes up. Motion off: nothing ---- */
+export function PhoneOpening({ kind }: { kind: "curtains" | "lights" }) {
+  const noTv = useNoTv(), [top, setTop] = useState<number | null>(null);
+  useEffect(() => {
+    if (!noTv || motionOff()) return;
+    const side = document.querySelector(".screen .side")?.getBoundingClientRect(), hud = document.querySelector(".hud.phone")?.getBoundingClientRect();
+    setTop(Math.round(side && side.height < window.innerHeight * 0.6 ? side.bottom : hud?.bottom ?? 0));
+    const t = window.setTimeout(() => setTop(null), kind === "curtains" ? 1800 : 2300); return () => clearTimeout(t);
+  }, []);   // eslint-disable-line react-hooks/exhaustive-deps
+  if (top == null || typeof document === "undefined") return null;
+  return createPortal(kind === "curtains"
+    ? <div className="op-curtains ph" style={{ top }} aria-hidden><div className="op-rod" /><div className="op-curtain l"><span className="op-fringe" /></div><div className="op-curtain r"><span className="op-fringe" /></div></div>
+    : <div className="op-lights ph" style={{ top }} aria-hidden><div className="op-dark" /><div className="op-beam l" /><div className="op-beam r" /></div>, document.body);
 }

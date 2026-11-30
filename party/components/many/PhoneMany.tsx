@@ -3,6 +3,7 @@
    card on top and one main button docked at the bottom; a captain's answer box, the pin map, the four answers
    of Majority Rules; a result as a headline, then the rows. No score strip: the scores sit behind the Scores
    button in the header, and the tracker lights your team. */
+import { motionOff } from "../Marquee";
 import { useEffect, useState } from "react";
 import { Clock } from "../Clock";
 import { Board, FlagImg } from "../GameParts";
@@ -38,7 +39,7 @@ import { DISH } from "@/lib/minis/dish";
 import { MAJ } from "@/lib/minis/majority";
 import { RR_TOP_CAP, rrRowSub } from "@/lib/roulette";
 import { FOOL } from "@/lib/minis/fool";
-import { MajorityPad as MajorityPadAll, MajorityStart, WhoPlaysDuring, WhoPlaysPhone, WhoSaidWhat } from "../MajorityGame";
+import { MajorityPad as MajorityPadAll, MajorityRevealPhone, MajorityStart, WhoPlaysDuring, WhoPlaysPhone, WhoSaidWhat } from "../MajorityGame";
 import { sayWord } from "../SayGame";
 import { CLOSEST } from "@/lib/minis/closest";
 import { FLAG } from "@/lib/minis/flag";
@@ -257,7 +258,8 @@ function PhoneManyBody({ pub, me, code, members = [] }: { pub: PubMany; me: Memb
   const OnScreen = ({ small }: { small?: boolean }) => sc !== "q" || !g ? null : (
     <div className="noselect contents" {...noCopy}>
       {/* (no TV: each team's mascot peeks up over the question once its answer is in: components/PhoneStage.tsx, 30 Nov) */}
-      {!pub.bz && <PhonePeeks teams={T.map((t) => ({ color: t.color }))} sent={T.map((_, i) => !!pub.sent?.[i])} on={!pub.paused} />}
+      {/* (the buzzer games too, as on the TV: the team that buzzed pops up: 30 Nov, the owner, "across every game") */}
+      <PhonePeeks teams={T.map((t) => ({ color: t.color }))} sent={T.map((_, i) => (pub.bz ? pub.bz.buzz === i : !!pub.sent?.[i]))} on={!pub.paused} />
       {/* the comeback: who is still in it, over the question */}
       {cb && <ComebackStatus teams={cbT} c={cb} />}
       {g.key === "flag" && <div className="flex justify-center"><FlagImg name={pub.flag} h={small ? 110 : 150} /></div>}
@@ -302,8 +304,10 @@ function PhoneManyBody({ pub, me, code, members = [] }: { pub: PubMany; me: Memb
     : g.key === "closest" ? <div className="noselect" {...noCopy}><ClosestAnswer question={pub.question} answer={Number(R.answer)} notes={R.place || R.notes} /></div>
     : g.key === "map" && pub.map ? <div className="noselect" {...noCopy}><MapAnswer map={pub.map} answer={R.answer} notes={R.notes} /></div>
     : g.key === "pin" && R.at ? <div className="noselect" {...noCopy}><PinAnswer name={R.answer} place={R.place} marks={[{ at: R.at, kind: "truth", color: "#F5C518", label: R.answer },
-      ...T.map((t, i) => (R.pins?.[i] ? { at: R.pins[i]!, kind: "pin" as const, color: t.color, ...(T.length > 4 ? { label: showKm(R.off?.[i] ?? 0), letter: LETTERS[i] } : { label: `${t.name.replace(/[⁨⁩]/g, "")} · ${showKm(R.off?.[i] ?? 0)}` }) } : null)).filter((x): x is NonNullable<typeof x> => !!x)]} /></div> : (
-    <div className="noselect" {...noCopy}>
+      ...T.map((t, i) => (R.pins?.[i] ? { at: R.pins[i]!, kind: "pin" as const, color: t.color, ...(T.length > 4 ? { label: showKm(R.off?.[i] ?? 0), letter: LETTERS[i] } : { label: `${t.name.replace(/[⁨⁩]/g, "")} · ${showKm(R.off?.[i] ?? 0)}` }) } : null)).filter((x): x is NonNullable<typeof x> => !!x)]} /></div>
+    /* (no TV, Majority Rules: the four answers, the wrong ones dropping away, then the right one: 30 Nov, the owner) */
+    : g.key === "majority" && noTv && pub.options && (R.byTeam || R.counts) && !motionOff() ? <div className="noselect" {...noCopy}><MajorityRevealPhone question={pub.question} options={pub.options} answer={R.answer} notes={R.notes} counts={R.byTeam ?? R.counts ?? []} /></div>
+    : (<div className="noselect" {...noCopy}>
       <AnswerLine question={["quiz", "say", "majority", "sudden", "comeback"].includes(g.key) ? pub.question : null}
         media={g.key === "see" && pub.see ? <div className="flex flex-col items-center gap-1"><SeePicture see={pub.see} clear w={240} alt={R.answer} /><SeeCredit see={pub.see} size={11} />
             {(() => { const w = seeWho(pub.see, T.map((t, i) => ({ name: t.name, color: t.color, letter: LETTERS[i] })), R.winners?.length); return <span className="display text-18" style={{ color: w.color }}>{w.text}</span>; })()}</div>
@@ -509,6 +513,8 @@ function PhoneManyBody({ pub, me, code, members = [] }: { pub: PubMany; me: Memb
         <MajorityPadAll code={code} me={me} qid={String(pub.qid)} k={`${pub.qid}|q`} options={pub.options || []} onList={onList} why={pub.mrNot?.find((x) => x.name === me.name)?.why ?? null} up="q" paused={pub.paused} disabled={busy} ack={pub.ack} noTv={noTv} />
       </>)}
 
+      {/* (no TV: the peeks while the teams pick too, Secret Stakes' bets and Fool Me Twice's answers, as on the TV: 30 Nov) */}
+      {sc === "pick" && !pub.paused && g && (g.key === "stakes" || g.key === "fool") && <PhonePeeks teams={T.map((t) => ({ color: t.color }))} sent={T.map((_, i) => !!pub.sent?.[i])} on />}
       {/* Secret Stakes: the captain bets (a theme, a level, Lock in); everyone else sees the themes, and their captain's bet once it's in */}
       {!host && sc === "pick" && !pub.paused && g && sk && (<>
         <p className="text-center font-bold text-18" role="status" style={{ color: cap && mine != null && !sk.locked[mine] ? "var(--color-gold)" : undefined }}>

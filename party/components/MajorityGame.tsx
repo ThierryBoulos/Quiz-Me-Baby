@@ -180,6 +180,23 @@ export function MajorityRevealTv({ question, options, answer, notes, teams, byTe
   </>);
 }
 
+/* ---- NO TV, the phones: the same reveal, small (30 Nov, the owner: "Yes, do that"): the question, the four answers with how
+   many picked each, the wrong ones dropping away one at a time, the fewest first, then the right one lighting up, then
+   the fact. counts: each answer's picks (one number, or one a team) ---- */
+export function MajorityRevealPhone({ question, options, answer, notes, counts }: { question?: string | null; options: string[]; answer: string; notes?: string | null; counts: (number | number[])[] }) {
+  const tot = (i: number) => { const c = counts[i]; return Array.isArray(c) ? c.reduce((a, x) => a + x, 0) : c ?? 0; };
+  const wrong = options.map((_, i) => i).filter((i) => options[i] !== answer).sort((a, b) => tot(a) - tot(b) || a - b);
+  const outAt = (i: number) => CLIMB + 0.35 + wrong.indexOf(i) * MR_STEP, winAt = CLIMB + 0.35 + wrong.length * MR_STEP + 0.1;
+  return (
+    <div className="flex flex-col items-center gap-2 text-center w-full">
+      {question && <p className="text-15 text-[var(--color-ink-2)] leading-snug">{question}</p>}
+      <div className="grid gap-1.5 w-full" role="list">{options.map((o, i) => { const ok = o === answer, n = tot(i);
+        return <div key={o} role="listitem" className={"mr-ph-opt " + (ok ? "ok mr-win" : "dim mr-out")} style={d(ok ? winAt : outAt(i))}>
+          <span className="flex-1 min-w-0 text-left"><bdi>{o}</bdi></span><b className="tabular-nums shrink-0"><Climb n={n} /></b></div>; })}</div>
+      {notes && <p className="text-14 leading-snug beat" style={{ ["--beat" as string]: winAt + 0.8 + "s", color: "var(--color-gold)" }}>{notes}</p>}
+    </div>);
+}
+
 /* ---- every player's phone (captains too): four buttons, one tap, locked. After it, nothing says which: a neighbour
    can't read it off this screen. A tap the TV turns down says why and lets go of it. At the reveal, this phone's own
    line. Each phone has the answers in its own order ---- */

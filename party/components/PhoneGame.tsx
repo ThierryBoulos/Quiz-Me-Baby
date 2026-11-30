@@ -1,8 +1,9 @@
 "use client";
+import { motionOff } from "./Marquee";
 import { twoDone } from "./TwoResults";
 import { useRevealHold, WatchTv } from "./WatchTv";
 import { useNoTv } from "./NoTv";
-import { MajorityPad as MajorityPadAll, MajorityStart, WhoPlaysDuring, WhoPlaysPhone, WhoSaidWhat } from "./MajorityGame";
+import { MajorityPad as MajorityPadAll, MajorityRevealPhone, MajorityStart, WhoPlaysDuring, WhoPlaysPhone, WhoSaidWhat } from "./MajorityGame";
 import { NEXT_MOVES, WAITS_FOR_NEXT } from "@/lib/tv/rules";
 import { AnswerLine, AwardList, Pts, ResultTable, TitleLine, WinnerCard, YouPill, type RRow, type Tone } from "./ResultTable";
 import { AirportFact } from "./Airport";
@@ -49,7 +50,7 @@ import { CB_TOP_CAP, CB_TOP_PLAYER, cbResultHead, cbRevealHead, cbSumPill, cbTop
 import { AskHead, missWords, battleNeeds, Board, comebackTeams, decidedCall, decidedHead, decidedSub, FlagImg, PinPhoto, pinMarks, LifelineStrip, MiniIntro, RoundIntro, RulingPicker, ScoreBoard, silent, SuddenRules, TEAM_HEX, tieCall, tieHead, Verdict } from "./GameParts";
 import { WaitMascot } from "./PhoneMascot";
 import { PhoneMoments2, PhonePeeks } from "./PhoneStage";
-import { PEEK_TV } from "./TvGame";
+import { BUZZ_TV, PEEK_TV } from "./TvGame";
 import { GameEndReact } from "./Reactions";
 import { LOSERS_SCREENS, LosersPhone } from "./LosersPick";
 import { FinalShowPhone, useFinalShow } from "./FinalShow";
@@ -1165,11 +1166,14 @@ function OnScreen({ pub, counting, small, side, mine, captain, who, picking, buz
   if (pub.paused) return <div className="text-center py-8" role="status"><div className="display text-40" style={{ color: "var(--color-gold)" }}>Paused</div><p className="text-14 text-[var(--color-ink-2)] mt-1">{pub.pausedBy ? <><bdi>{pub.pausedBy}</bdi> paused it. </> : null}The question comes back when the clock restarts.</p></div>;
   return (<div className="noselect contents" {...noCopy}>
     {/* (no TV: each team's mascot peeks up over the question once its answer is in: components/PhoneStage.tsx, 30 Nov) */}
-    <PhonePeeks teams={[0, 1].map((t) => ({ color: MANY_COLORS[t] }))} sent={[!!pub.sent?.[0], !!pub.sent?.[1]]} on={PEEK_TV.includes(pub.screen) && pub.screen !== "ask" && pub.screen !== "steal"} />
+    <PhonePeeks teams={[0, 1].map((t) => ({ color: MANY_COLORS[t] }))} sent={BUZZ_TV.includes(pub.screen) ? [pub.buzz === 0, pub.buzz === 1] : [!!pub.sent?.[0], !!pub.sent?.[1]]} on={PEEK_TV.includes(pub.screen) && pub.screen !== "ask" && pub.screen !== "steal"} />
     {pub.screen === "sudden" && !pub.sudden?.ready && <SuddenRules pub={pub} size="phone" />}
     {pub.question && ["ask", "steal", "sudden", "miniQ", "sayQ", "sayReveal", "majorityQ", "battleQ", "battleTie", "comebackQ", "comebackReveal"].includes(pub.screen) && <p className={(/Reveal$|^answer$/.test(pub.screen) ? "text-15 text-[var(--color-ink-2)]" : qCls(pub.question, 20)) + " leading-snug text-center"}>{pub.question}</p>}
     {/* (the question small, the answer on its tile, the fact: the same look as with 3 to 8 teams, 25 Nov, the owner) */}
-    {pub.screen === "majorityReveal" && pub.majority?.reveal && <AnswerLine question={pub.question} answer={pub.majority.reveal.answer} fact={pub.majority.reveal.notes} />}
+    {/* (no TV: the four answers, the wrong ones dropping away, then the right one, as on the TV: 30 Nov, the owner) */}
+    {pub.screen === "majorityReveal" && pub.majority?.reveal && (noTv && pub.majority.options && pub.majority.reveal.counts && !motionOff()
+      ? <MajorityRevealPhone question={pub.question} options={pub.majority.options} answer={pub.majority.reveal.answer} notes={pub.majority.reveal.notes} counts={pub.majority.reveal.counts} />
+      : <AnswerLine question={pub.question} answer={pub.majority.reveal.answer} fact={pub.majority.reveal.notes} />)}
     {pub.screen === "flagQ" && <FlagImg name={pub.flag} h={small ? 96 : 150} />}
     {/* (the reveal as with 3 to 8 teams: the flag small, the answer on its tile, the fact under it: 23 Nov, the owner) */}
     {/* (Closest To Wins: the question small, the answer as people write it on its tile, the fact: as with 3 to 8 teams) */}
