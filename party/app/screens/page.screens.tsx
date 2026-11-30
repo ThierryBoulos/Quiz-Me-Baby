@@ -18,6 +18,7 @@ import { TvMany } from "@/components/many/TvMany";
 import { TvStage } from "@/components/TvStage";
 import { HostGame, CaptainGame, PlayerGame } from "@/components/PhoneGame";
 import { PhoneMany } from "@/components/many/PhoneMany";
+import { NightIntroPhone } from "@/components/NightIntro";
 import { Hud } from "@/components/GameParts";
 import { HudMany } from "@/components/many/PartsMany";
 import { NoTv } from "@/components/NoTv";
@@ -142,6 +143,9 @@ export default function Screens() {
       </NoTv.Provider>);
   }
   if (!rec) return null;
+  /* #intro:notv:<key>: the night's plan on a phone, as the room page shows it before the first game (with no TV, it comes
+     in a line at a time: 30 Nov) */
+  if (mode[0] === "intro") { const I = rec.pub.intro; return I ? <NoTv.Provider value={mode.includes("notv")}><main className="screen"><NightIntroPhone intro={I} busy={false} who="The host starts the game." /></main></NoTv.Provider> : null; }
 
   const { pub, secret } = rec, many = Array.isArray(pub.teams) && !("r" in pub);
   if (mode[0] === "tv") return <TvStage>{many ? <TvMany pub={pub} join={JOIN} host="Nour" />

@@ -33,6 +33,7 @@ Cleared each morning once the owner has the report.
 - Reactions: the database change is live (the owner's yes)
 - Fool Me Twice's reveal, every setup: one card at a time (the owner's option A): each answer someone fell for big in the middle, the fewest takers first, the teams that fell for it on it, LIE! or OUR LIE, off it goes; the lies nobody picked together; the truth last, in gold, TRUE!; then today's list. TV plays it; no TV, every phone plays it; with a TV, phones say "Eyes on the TV" till it's over (components/Fool.tsx FoolRevealAll); the screen check waits for it (sim/screens/run.mjs)
 - No TV, the TV's moments on every phone (the owner's picks; components/PhoneStage.tsx): the tumbleweed, the confetti, the steal (twice as quick), each game's celebration march at its result (the walkers stop in the middle: MascotParade narrow), on a see-through copy of the TV's stage at the bottom of the phone; the teams' mascots peek up over the question once their answer is in (PhonePeeks); Russian Roulette's bang flashes and shakes the phone; the night's plan comes in a line at a time
+- 2-team standard trivia, phones: the answer on its tile with the fact under it (as every other game), "Nobody got it." under the table when nobody did; no TV: the spotlights hang from under the phone's header, the steal a little quicker than the TV's (not twice); the screen check page shows the night's plan on a phone (#intro:notv:<key>)
 
 ## 29 Nov
 - Peeks: one team at a time, then together at each team's own spot, top and sides, every game (TV, both setups)

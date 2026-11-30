@@ -30,9 +30,9 @@ function Tumbleweed() {
 }
 const CONF = ["#31c9f7", "#ff4d82", "#3ddc84", "#f5c518", "#b18cff", "#ff9f43", "#ffffff"];
 
-/* fast: twice as quick (a phone with no TV, the steal: "make it short", 30 Nov, the owner) */
+/* fast: a little quicker (a phone with no TV, the steal: "make it short", then "it's too fast, slow down": 30 Nov, the owner) */
 export function MomentLayer({ m, id, at = 0.9, fast }: { m: Moment | null; id: string; at?: number; fast?: boolean }) {
-  const rate = fast ? 2 : 1;
+  const rate = fast ? 1.25 : 1;
   const [stage, setStage] = useState<HTMLElement | null>(null), [on, setOn] = useState(false);
   const [anchor, setAnchor] = useState<HTMLSpanElement | null>(null), [gone, setGone] = useState(false);
   useEffect(() => { setStage((anchor?.closest(".tv-stage") as HTMLElement | null) ?? null); }, [anchor]);

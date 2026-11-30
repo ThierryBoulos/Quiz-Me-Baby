@@ -1044,6 +1044,8 @@ function Result({ pub, mine, headOnly, part, host = false, act }: { pub: Pub; mi
       host && act ? <span className="flex flex-wrap items-center gap-x-2">{c.note && <span>{c.note}</span>}{c.changed && <span style={{ color: "var(--color-gold)" }}>host&rsquo;s call</span>}
         <button type="button" className="text-13 font-bold underline underline-offset-4 min-h-[44px] min-w-[44px] px-2" style={{ color: "var(--color-ink-2)" }} onClick={() => act({ type: "ui/flip", id: c.id })}>Change</button></span> : c.note));
     return (<>{top}{rows.length > 0 && <ResultTable rows={rows} head={["Said", "Pts"]} />}
+      {/* (nobody got it: a line under the table that says so, 30 Nov, the owner) */}
+      {by == null && <p className="text-center font-bold text-15 text-[var(--color-ink-2)]" role="status">Nobody got it.</p>}
       {quiet && <p className="text-center text-13 text-[var(--color-ink-3)]">{quiet}</p>}</>);
   }
   if (sc === "roundScore") { const rp = pub.roundPts ?? [0, 0], w = rp[0] === rp[1] ? null : rp[0] > rp[1] ? 0 : 1;
@@ -1158,7 +1160,7 @@ function OnScreen({ pub, counting, small, side, mine, captain, who, picking, buz
     {/* (no TV: each team's mascot peeks up over the question once its answer is in: components/PhoneStage.tsx, 30 Nov) */}
     <PhonePeeks teams={[0, 1].map((t) => ({ color: MANY_COLORS[t] }))} sent={[!!pub.sent?.[0], !!pub.sent?.[1]]} on={PEEK_TV.includes(pub.screen) && pub.screen !== "ask" && pub.screen !== "steal"} />
     {pub.screen === "sudden" && !pub.sudden?.ready && <SuddenRules pub={pub} size="phone" />}
-    {pub.question && ["ask", "steal", "answer", "sudden", "miniQ", "sayQ", "sayReveal", "majorityQ", "battleQ", "battleTie", "comebackQ", "comebackReveal"].includes(pub.screen) && <p className={(/Reveal$|^answer$/.test(pub.screen) ? "text-15 text-[var(--color-ink-2)]" : qCls(pub.question, 20)) + " leading-snug text-center"}>{pub.question}</p>}
+    {pub.question && ["ask", "steal", "sudden", "miniQ", "sayQ", "sayReveal", "majorityQ", "battleQ", "battleTie", "comebackQ", "comebackReveal"].includes(pub.screen) && <p className={(/Reveal$|^answer$/.test(pub.screen) ? "text-15 text-[var(--color-ink-2)]" : qCls(pub.question, 20)) + " leading-snug text-center"}>{pub.question}</p>}
     {/* (the question small, the answer on its tile, the fact: the same look as with 3 to 8 teams, 25 Nov, the owner) */}
     {pub.screen === "majorityReveal" && pub.majority?.reveal && <AnswerLine question={pub.question} answer={pub.majority.reveal.answer} fact={pub.majority.reveal.notes} />}
     {pub.screen === "flagQ" && <FlagImg name={pub.flag} h={small ? 96 : 150} />}
@@ -1221,7 +1223,8 @@ function OnScreen({ pub, counting, small, side, mine, captain, who, picking, buz
     {pub.screen === "dishQ" && pub.dish && <div className="card"><div className="eyebrow mb-2">Which {pub.dish.kind.toLowerCase()}? {pub.dish.ings.length} of {pub.dish.n}</div><Ings ings={pub.dish.ings} /></div>}
     {pub.reveal && /Reveal$/.test(pub.screen) && !["mapReveal", "sayReveal", "pinReveal", "rouletteReveal", "flagReveal", "closestReveal", "seeReveal", "airportReveal", "dishReveal"].includes(pub.screen) && <div className="display text-30 text-center" style={{ color: "var(--color-gold)" }}>{pub.reveal.answer}</div>}
     {pub.reveal && pub.screen === "sayReveal" && <AnswerLine label={SAY.secret} answer={pub.reveal.answer} />}
-    {pub.screen === "answer" && pub.result && <div className="display text-32 text-center" style={{ color: "var(--color-gold)" }}>{pub.result.answer}</div>}
+    {/* (the question small, the answer on its tile, the fact under it: as every other game's answer, 30 Nov, the owner) */}
+    {pub.screen === "answer" && pub.result && <AnswerLine question={pub.question} answer={pub.result.answer} fact={pub.result.notes} />}
     {(["ask", "steal", "miniQ", "flagQ", "seeQ", "dishQ", "mapQ", "auctionRun", "sayQ", "pinQ", "airportQ", "majorityQ", "stakesQ", "battleQ", "comebackQ", "foolWrite", "foolPick"].includes(pub.screen) || (pub.screen === "rouletteQ" && spun)
       /* sudden death and the tie-breaker: their clock (with no host; a host's has none) */
       || (RACE(pub) && (!!pub.deadline || (pub.left ?? 0) > 0))) && !(small && pub.screen === "pinQ") && !(pub.screen === "dishQ" && pub.dish?.typeBy)

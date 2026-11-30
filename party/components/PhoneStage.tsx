@@ -25,14 +25,17 @@ import { gameOf2 } from "./TvGame";
 /* the stage, as wide as 2.2 phones (the middle of the TV's stage across the screen, so the mascots are a good size), at
    the bottom; the confetti's cannons are in the stage's corners, so that one is drawn smaller, to fit the phone's width */
 export function PhoneStage({ children }: { children: ReactNode }) {
-  const noTv = useNoTv(), [s, setS] = useState(0), [off, setOff] = useState(true);
+  const noTv = useNoTv(), [s, setS] = useState(0), [off, setOff] = useState(true), [beamTop, setBeamTop] = useState(-80);
   useEffect(() => {
     setOff(motionOff());
-    const fit = () => setS(Math.min((window.innerWidth * 2.2) / 1280, window.innerHeight / 720));
+    /* (the spotlights hang from just under the phone's header, not from the middle of the screen: 30 Nov, the owner) */
+    const fit = () => { const k = Math.min((window.innerWidth * 2.2) / 1280, window.innerHeight / 720); setS(k);
+      const h = document.querySelector("main header, header")?.getBoundingClientRect().bottom ?? 0;
+      setBeamTop(Math.round((h + 6 - (window.innerHeight - 720 * k)) / k)); };
     fit(); window.addEventListener("resize", fit); return () => window.removeEventListener("resize", fit);
   }, []);
   if (!noTv || off || !s || typeof document === "undefined") return null;
-  return createPortal(<div className="phone-stage-wrap" aria-hidden><div className="tv-stage phone-stage" style={{ transform: `translateX(-50%) scale(${s})` }}>{children}</div></div>, document.body);
+  return createPortal(<div className="phone-stage-wrap" aria-hidden><div className="tv-stage phone-stage" style={{ transform: `translateX(-50%) scale(${s})`, ["--beam-top" as string]: `${beamTop}px` } as React.CSSProperties}>{children}</div></div>, document.body);
 }
 
 /* ---- 2 teams ---- */

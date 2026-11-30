@@ -2647,7 +2647,12 @@ html[data-motion="off"] .aws-it { animation: none; }
 .ph-peeks.many { gap: 4px; }
 .ph-peek { position: relative; display: inline-block; transform: translateY(100%); transition: transform .45s cubic-bezier(.3,1.6,.5,1); }
 .ph-peek.up { transform: translateY(18%); }
-.tv-stage.phone-stage .moment.mo-all { transform-origin: 50% 100%; scale: .68; }
+/* (the confetti: the cannons at the phone's own edges, the spotlights from just under its header) */
+.tv-stage.phone-stage .moment.mo-all { overflow: visible; }
+.tv-stage.phone-stage .mo-cannon.l { left: 380px; } .tv-stage.phone-stage .mo-cannon.r { left: 900px; }
+.tv-stage.phone-stage .mo-beams .l { left: 470px; } .tv-stage.phone-stage .mo-beams .r { left: 810px; }
+.tv-stage.phone-stage .mo-beams b { top: var(--beam-top, -80px); height: calc(800px - var(--beam-top, -80px)); width: 220px; margin-left: -110px; }
+.tv-stage.phone-stage { overflow: visible; }
 .ph-peek-l { position: absolute; right: -4px; top: 2px; }
 .ph-peek:not(.up) .ph-peek-l { visibility: hidden; }
 html[data-motion="off"] .ph-peek { transition: none; }
