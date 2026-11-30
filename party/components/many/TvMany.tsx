@@ -6,7 +6,7 @@
 import { MascotParade, mascotOf, useMascotPicks } from "../Mascot";
 import { TEAM_MAX } from "@/lib/room";
 import { wholeSentences } from "@/lib/sentences";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FitBody } from "../TvStage";
 import { LOSERS_SCREENS, LosersTv } from "../LosersPick";
 import { FinalShowTv, useFinalShow } from "../FinalShow";
@@ -71,7 +71,8 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
   /* the winner's moment first (components/FinalShow.tsx, 30 Nov, the owner); tied at the top: as before */
   const fsOrder = pub.final ? [...pub.final.order].sort((a, b) => a.place - b.place) : [];
   const fs = useFinalShow(join?.code ? `${join.code}:${pub.step}` : null, pub.screen === "final" && fsOrder.filter((o) => o.place === 1).length === 1);
-  useEffect(() => { if (pub.screen !== "final" || fs) { setRecap(false); return; } const t = setTimeout(() => setRecap(true), 2500); return () => clearTimeout(t); }, [pub.screen, fs]);
+  const fsWas = useRef(false); if (fs) fsWas.current = true; if (pub.screen !== "final") fsWas.current = false;
+  useEffect(() => { if (pub.screen !== "final" || fs) { setRecap(false); return; } const t = setTimeout(() => setRecap(true), fsWas.current ? 1000 : 2500); return () => clearTimeout(t); }, [pub.screen, fs]);
   const lead = leader(pub);
   /* (Russian Roulette: the host's Start and Next spin the barrel, so the strip says Spin) */
   const spinNext = g?.key === "roulette" && (pub.screen === "intro" || (pub.screen === "reveal" && g.leg < g.of));
