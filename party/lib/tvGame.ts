@@ -1437,15 +1437,18 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
     if (a.kind === "setup" && a.payload.forgetPlayed && room.status === "lobby" && !members.some((m) => m.role === "host") && starter(members)?.user_id === a.user_id) {
       resetPlayed(); return;
     }
+    /* the night's lifelines switch, from whoever sets the night up (the host; with no host, the captain starting it), into
+       the lobby's state, for How to Play on every phone (30 Nov, the owner) */
+    if (a.kind === "setup" && typeof a.payload.lifelines === "boolean" && room.status === "lobby"
+      && (from?.role === "host" || (!members.some((m) => m.role === "host") && starter(members)?.user_id === a.user_id))) {
+      const ll = a.payload.lifelines;
+      if (room.state?.lifelines !== ll) { lobbyMine.current.lifelines = ll; void sb().from("rooms").update({ state: { ...lobbyState(room), lifelines: ll } }).eq("code", code).then(() => {}); }
+      return;
+    }
     if (a.kind === "setup" && (a.payload.settings || a.payload.forgetPlayed || a.payload.draft) && room.status === "lobby" && from?.role === "host") {
       if (a.payload.settings) saveSettings(cleanSettings(a.payload.settings));
       if (a.payload.forgetPlayed) resetPlayed();
-      if (a.payload.draft) {
-        saveLobbyDraft(code, a.payload.draft);
-        /* the night's lifelines switch, for How to Play on every phone in the lobby (30 Nov, the owner): off unless on */
-        const v = (a.payload.draft as { v?: Record<string, unknown> }).v, ll = v?.["two.lifelines"] === true;
-        if (v && room.state?.lifelines !== ll) { lobbyMine.current.lifelines = ll; void sb().from("rooms").update({ state: { ...lobbyState(room), lifelines: ll } }).eq("code", code).then(() => {}); }
-      }
+      if (a.payload.draft) saveLobbyDraft(code, a.payload.draft);
       return;
     }
     if (!s.g || !from) return;
