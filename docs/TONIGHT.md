@@ -27,7 +27,7 @@ Cleared each morning once the owner has the report.
 - Awards: the trophy shelf, one at a time (components/AwardShelf.tsx), TV and phones, every setup; a card behind each while it's up big; up to 8 with 3-8 teams; no celebration march on the final screen
 - Slide up (the flag and the question gliding into the reveal): tried and backed out, the owner's no (kept in docs/LATER.md)
 - Sounds, the owner's picks (lib/sound.ts): Game-show stab at every game's title, Shuffle and ding on the leaderboard, Sneaky on a steal, Drumroll then fanfare at the winner's moment, the Lounge (no snare, a walking bass) while the losers pick; TV only, as before
-- Majority Rules' reveal, every setup: wrong first, right last (the wrong answers shake and sink one at a time, the fewest picks first, then the right one lights up); 3-8 teams' answers: the wrong calls land together, then the right ones one by one, the fastest first, each with a bounce (components/TeamCalls.tsx answerLast nr)
+- Majority Rules' reveal, every setup: wrong first, right last (the wrong answers shake and sink one at a time, the fewest picks first, then the right one lights up); 3-8 teams' trivia rounds: the wrong calls land together, then the right ones one by one, the fastest first, each with a bounce (the other games as before) (components/TeamCalls.tsx answerLast nr)
 - Majority Rules: "Who said what", a small button for the host (with no host, both captains) at each reveal and the result: every player in their team's colour, ✓ ✗ – per question, tap a number for who picked which (lib/minis/majority.ts mrEntry/mrLog, components/MajorityGame.tsx WhoSaidWhat)
 
 ## 29 Nov
