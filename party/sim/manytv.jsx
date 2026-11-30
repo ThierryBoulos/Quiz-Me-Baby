@@ -497,14 +497,26 @@ async function pin(k, phone, tag) {
    and every mini-game, 3 to 8 teams, with a TV and with none; the host taps Start and Next, every captain answers (right
    about half the time), every player votes in Majority Rules; it must reach the final with every game played ---------- */
 const ALL = ["majority", "flag", "airport", "map", "closest", "pin", "say", "dish", "see", "fool", "roulette", "stakes"];
-async function whole(k, phone, tag) {
-  await setup(k, phone, ALL, 30 + k, { rounds: 2 });
+/* (L: a losers-pick night instead, 30 Nov: "light testing", run only when asked: node sim/manytv.mjs losers) */
+async function whole(k, phone, tag, L = null) {
+  await setup(k, phone, ALL, 30 + k, L ? { losers: L } : { rounds: 2 });
+  const picks = [];
   let r = 7 + k; const rnd = () => ((r = (Math.imul(r, 1664525) + 1013904223) >>> 0) / 4294967296);
   const played = new Set(); let steps = 0, stuck = 0, lastKey = "";
   for (; steps < 1500 && pub()?.screen !== "final"; steps++) {
     const P = pub(), sc = P.screen, m = mini(), q = m?.qs?.[m.i], kq = `${P.qid}|q`;
     const key = `${sc}|${P.step}|${P.qid}`; if (key === lastKey) { if (++stuck > 6) break; } else { stuck = 0; lastKey = key; }
     if (m) played.add(m.key);
+    /* the losers pick: the losing team's captain picks (now and then the 30 seconds run out, or another captain tries) */
+    if (sc === "losersPick" && P.losers) { const Lp = P.losers, all = [...Lp.games.map((g) => ({ key: g.key })), ...Lp.themes.map((t) => ({ theme: t }))];
+      const last = saved(), want = last.losers.log.length ? [...last.teams.keys()].sort((a, b) => last.teams[a].score - last.teams[b].score || last.losers.picks[a] - last.losers.picks[b])[0] : 0;
+      if (Lp.team !== want && last.teams[Lp.team].score !== last.teams[want].score) check(`${tag} Losers pick: the team last on the scores picks`, false, `team ${Lp.team} picks, team ${want} is last`);
+      if (rnd() < 0.1) { await tick(32000); continue; }
+      if (rnd() < 0.1) { const id = tap(); send("c" + ((Lp.team + 1) % k), "next", { move: { type: "losers/pick", ...all[0], level: "easy" }, tap: id }); await tick(600);
+        if (pub().screen !== "losersPick") check(`${tag} Losers pick: another team's captain can't pick`, false, pub().screen); }
+      const p = all[Math.floor(rnd() * all.length)]; send("c" + Lp.team, "next", { move: { type: "losers/pick", ...p, level: ["easy", "medium", "hard"][Math.floor(rnd() * 3)] }, tap: tap() });
+      await tick(1000); picks.push(p); continue; }
+    if (sc === "losersPicked") { await tick(5000); continue; }
     if (sc === "intro") { await judge("m/start"); await tick(1500); continue; }
     if (sc === "reveal" || sc === "summary") { await judge("m/next"); await tick(1500); continue; }
     if (sc === "pick" && m.key === "stakes") { for (let t = 0; t < k; t++) await bet(t, Math.floor(rnd() * 3), ["easy", "medium", "hard", "expert"][Math.floor(rnd() * 4)]); await tick(1500); continue; }
@@ -534,6 +546,12 @@ async function whole(k, phone, tag) {
     await tick(1500);
   }
   const fin = pub()?.screen === "final", missing = ALL.filter((x) => !played.has(x));
+  if (L) { const S = saved(), got = S.losers?.log?.length ?? 0;
+    check(`${tag} Losers pick: the night reaches the final`, fin, `${pub()?.screen} after ${steps} steps${stuck > 6 ? " (stuck on " + lastKey + ")" : ""}`);
+    check(`${tag} Losers pick: as many picks as Setup asked for`, got === L.games + Math.ceil(L.rounds / 2), `${got} picks: ${(S.losers?.log || []).map((p) => (p.key || p.theme) + (p.level ? " " + p.level : "") + (p.auto ? " (random)" : "")).join(", ")}`);
+    check(`${tag} Losers pick: Team A's captain picks first`, S.losers?.log?.[0]?.team === 0, String(S.losers?.log?.[0]?.team));
+    check(`${tag} Losers pick: Secret Stakes only as the last pick`, (S.losers?.log || []).every((p, i, a) => p.key !== "stakes" || i === a.length - 1), (S.losers?.log || []).map((p) => p.key || p.theme).join(", "));
+    return; }
   check(`${tag} A whole night, every game: it reaches the final`, fin, `${pub()?.screen} after ${steps} steps${stuck > 6 ? " (stuck on " + lastKey + ")" : ""}`);
   check(`${tag} A whole night, every game: every game played`, !missing.length, missing.length ? "missing " + missing.join(", ") : [...played].join(" "));
   /* Exit at the end closes the room (27 Nov, the big test: the write never went out, and the room stayed "playing") */
@@ -666,8 +684,9 @@ async function net(k, phone, tag) {
 export async function run(only) {
   for (const k of [3, 4, 5, 6, 7, 8]) for (const phone of [false, true]) {   // (every count, 19 Nov review: 4 to 7 never ran through the real referee)
     const tag = `[${k} teams, ${phone ? "no TV" : "TV"}]`;
-    for (const [name, f] of [["see", buzzers], ["stakes", stakes], ["majority", majority], ["majorityDuring", majorityDuring], ["roulette", roulette], ["fool", fool], ["comeback", comeback], ["repeat", repeat], ["kinds", kinds], ["pin", pin], ["away", away], ["whole", whole], ["net", net]]) {
+    for (const [name, f] of [["see", buzzers], ["stakes", stakes], ["majority", majority], ["majorityDuring", majorityDuring], ["roulette", roulette], ["fool", fool], ["comeback", comeback], ["repeat", repeat], ["kinds", kinds], ["pin", pin], ["away", away], ["whole", whole], ["net", net], ["losers", (a, b, c) => whole(a, b, c, { games: 5, rounds: 4 })]]) {
       if (only && only !== name) continue;
+      if (!only && name === "losers") continue;   // (light testing: only when asked, 30 Nov, the owner)
       try { await f(k, phone, tag); } catch (e) { check(`${tag} ${name}: ran to the end`, false, String(e?.stack || e).split("\n").slice(0, 3).join(" | ")); }
     }
   }

@@ -23,7 +23,7 @@ import { DISH_LAST, poss, T_AWAY, T_GRACE_MS, T_LOBBY_AWAY } from "../game";
 import { SEE_TYPE } from "../see";
 import type { Action, G } from "../tv/rules";
 import { playSound } from "../sound";
-import { MANY_LEGS, MANY_MAX, qidOf, quizGames, quizSizes, MANY_ROUNDS, MANY_THEMES, MANY_MINIS, MANY_PLAYERS, allIn, answered, titleOf, buzzSee, buzzOn, captainAnswer, seeMiss, contestCall, decideContest, setScores, toggleMrOut, showMapHint, defaultName, dishShown, flip, foolAllIn, foolOpen, foolReveal, legWinners, lockStakes, miniOf, newNight, nightOrder, next, pause, qOf, reveal, skipComeback, skQm, stakesBet, startMini, swapQ, vote, type LatLon, type ManyKey, type StateM, type Timers } from "./logic";
+import { MANY_LEGS, MANY_MAX, qidOf, quizGames, quizSizes, MANY_ROUNDS, MANY_THEMES, MANY_MINIS, MANY_PLAYERS, allIn, answered, titleOf, buzzSee, buzzOn, captainAnswer, seeMiss, contestCall, decideContest, setScores, toggleMrOut, showMapHint, defaultName, dishShown, flip, foolAllIn, foolOpen, foolReveal, legWinners, lockStakes, losersAsk, losersOfferM, losersShow, miniOf, newNight, nightOrder, next, pause, qOf, reveal, skipComeback, skQm, stakesBet, startMini, swapQ, vote, type LatLon, type ManyKey, type StateM, type Timers } from "./logic";
 import { buildMany, type PubMany } from "./view";
 import { MAJ, mrBackOn } from "../minis/majority";
 import { SK_THEMES_CHANGED } from "../stakes";
@@ -100,6 +100,78 @@ const timers = (): Timers => { const t = getSettings(); return { sudden: t.tQues
 const foolSpares = (L: Q[]) => { const a = L.filter((q) => q?.level !== "hard"), b = L.filter((q) => q?.level === "hard"), out: Q[] = [];
   for (let i = 0; i < Math.max(a.length, b.length); i++) { if (a[i]) out.push(a[i]); if (b[i]) out.push(b[i]); }
   return out; };
+/* THE LOSERS PICK (30 Nov, the owner): the pick (auto: time's up, one at random at Medium), dealt now at its level,
+   clear of everything tonight has asked or holds, the same way the night was dealt (dealCfg, kept in s.losers.cfg); a
+   trivia pick plays two rounds of its theme, as one game. Queued as the next game; the pick then shows for a moment */
+const MANY_STATE: Partial<Record<ManyKey, string>> = { flag: "flagGame", airport: "airportGame", map: "mapGame", closest: "mini", pin: "pinGame", majority: "majorityGame", dish: "dishGame", see: "seeGame", roulette: "rouletteGame" };
+const LV_KEY: Partial<Record<ManyKey, string>> = { map: "mapLevels", pin: "pinLevels", airport: "airportLevels", majority: "majorityLevels", see: "seeLevels", flag: "flagLevels", dish: "dishLevels" };
+function losersDeal(b: Bank, s: StateM, p: { key?: ManyKey; theme?: string; level: string | null }): Q[] {
+  let used = new Set<string>(); try { used = new Set(JSON.parse(localStorage.getItem(USED_KEY) || "[]")); } catch { /* none */ }
+  const dealer = QMB.createDealer({ bank: () => b.bank, never: () => b.never || [], used: () => used, noRepeat: () => getSettings().noRepeat, suddenOk: (q: Q) => !hostOnly(q),
+    ok: { map: (q: G) => q.type === "map", flag: (q: G) => q.type === "flag", dish: (q: G) => q.type === "dish",
+      pin: (q: G) => q.type === "pin" && Number.isFinite(q.lat) && Number.isFinite(q.lon) && !!q.photo,
+      airport: (q: G) => q.type === "airport" && Array.isArray(q.board) && q.board.length > 0,
+      majority: (q: G) => q.type === "majority" && Array.isArray(q.options) && q.options.length === 4 && q.options.includes(q.answer) } });
+  /* everything tonight has asked or holds */
+  const spent = new Set<string>(), add = (q: G) => { if (q?.id) spent.add(q.id); if (q?.ch) for (const c of q.ch) if (c?.q?.id) spent.add(c.q.id);
+    if (q?.qs) for (const lv of q.qs as G[]) for (const x of Object.values(lv || {}) as G[]) if (x?.id) spent.add(x.id); };
+  for (const m of s.minis) m.qs.forEach(add);
+  for (const list of Object.values(s.extra || {})) (list || []).forEach(add);
+  (s.spare || []).forEach(add); (s.cbQs || []).forEach(add);
+  const base = { ...(s.losers?.cfg || {}), picks: {}, themeDiff: {}, pickClosest: [], pickSaySame: [], pickMap: [], pickFlag: [], pickDish: [], pickPin: [], pickAirport: [], pickMajority: [] } as G;
+  const all = (m: G): Q[] => [...(m?.qs || []), ...(m?.spare || [])];
+  return dealer.withOnly(spent, () => {
+    if (p.theme) for (const d of [p.level || "medium", "mixed"]) {
+      const g = dealer.buildGame({ ...base, standard: true, rounds: 3, themes: [p.theme], difficulty: d, minis: [] });
+      const qs = (g.rounds || []).flatMap((r: G) => r.q as Q[]); if (qs.length >= 2) return qs; }
+    if (p.theme) return [];
+    const k = p.key!;
+    if (k === "say") return (dealer.saySameDeck({ pickSaySame: [] }) as G[]).filter((q) => (q.pool || []).length >= 5).slice(0, MANY_LEGS.say + 4).map((q) => dealer.drawSaySame(q) as Q);
+    const lk = LV_KEY[k], tries = lk && p.level ? [{ ...base, [lk]: QMB.losersLevels(k, p.level) }, base] : [base];
+    for (const c of tries) {
+      const g = dealer.buildGame({ ...c, standard: false, minis: [k] });
+      const qs = k === "stakes" ? [...(g.stakesGame?.rounds || []), ...(g.stakesGame?.spare || [])]
+        : k === "fool" ? [...(g.foolGame?.qs || []), ...foolSpares(g.foolGame?.spare || [])] : all(g[MANY_STATE[k] as string]);
+      if (qs.length) return qs;
+    }
+    return [];
+  }) as Q[];
+}
+function losersPickM(b: Bank | null, s: StateM, mv: G, auto: boolean): true | string {
+  const L = s.losers; if (!L || !b) return "-";
+  const O = losersOfferM(s), lvls = (p: G) => (p.theme ? ["easy", "medium", "hard", "expert"] : LV_KEY[p.key as ManyKey] ? ["easy", "medium", "hard"] : []);
+  let p: G | null = null;
+  if (!auto) {
+    if (mv.theme && O.themes.includes(String(mv.theme))) p = { theme: String(mv.theme) };
+    else if (mv.key && O.games.includes(mv.key as ManyKey)) p = { key: mv.key };
+    if (!p) return "That one isn\u2019t on the menu any more.";
+    p.level = lvls(p).includes(String(mv.level)) ? String(mv.level) : lvls(p).length ? "medium" : null;
+  }
+  const pool: G[] = [...O.games.map((k) => ({ key: k })), ...O.themes.map((t) => ({ theme: t }))];
+  for (let tries = 0; tries < 6; tries++) {
+    if (!p) { if (!pool.length) break; p = pool.splice(Math.floor(Math.random() * pool.length), 1)[0]; p.level = lvls(p).length ? "medium" : null; p.auto = true; }
+    const qs = losersDeal(b, s, p as { key?: ManyKey; theme?: string; level: string | null });
+    const key = (p.theme ? "quiz" : p.key) as ManyKey, len = MANY_LEGS[key];
+    if (qs.length) {
+      const k = s.teams.length, z = () => Array(k).fill(0);
+      s.minis.push({ key, qs: qs.slice(0, len), i: 0, wins: z(), right: z(), of: z(), pts: z() });
+      const keep = key === "flag" || key === "see" || key === "pin" || key === "airport" || key === "map" || key === "dish" ? 40 : key === "majority" || key === "fool" ? Infinity : 4;
+      s.extra = { ...(s.extra || {}), [key]: qs.slice(len, len + keep) };
+      try { const u = new Set<string>(JSON.parse(localStorage.getItem(USED_KEY) || "[]")); for (const q of qs.slice(0, len)) if (q?.id) u.add(q.id); localStorage.setItem(USED_KEY, JSON.stringify([...u])); } catch { /* in memory only */ }
+      losersShow(s, Date.now(), { ...(p.theme ? { theme: p.theme } : { key: p.key }), level: p.level ?? null, team: L.team, ...(p.auto ? { auto: true } : {}) });
+      return true;
+    }
+    /* (nothing left to deal for it: off the menu) */
+    L.offer = L.offer.filter((x) => x !== p!.key); L.themes = L.themes.filter((x) => x !== p!.theme);
+    if (!auto) return "Not enough questions left for that one. Pick another.";
+    p = null;
+  }
+  /* (nothing at all left to pick: the night ends) */
+  L.games = L.log.filter((x) => x.key).length; L.rounds = L.log.filter((x) => x.theme).length;
+  s.screen = "final"; s.deadline = null; s.step++;
+  return true;
+}
+
 /* Russian Roulette: the questions of a lap's drawn chambers count as played on this TV (a dark chamber's don't) */
 function markRoulette(s: StateM) {
   const m = s.minis[s.mi], lap = m?.key === "roulette" && s.screen === "q" ? (m.qs[m.i] as { ch: { q: Q }[]; draw?: number[] }) : null;
@@ -134,6 +206,7 @@ export function useTvMany(code: string, isTv: boolean, room: Room | null, member
   const sendLine = usePubLine(code, isTv);
   const ctx = useRef({ room, members }); ctx.current = { room, members };
   const bank = useRef<Bank | null>(null);
+  const losersPickTv = (s: StateM, mv: G, auto: boolean) => losersPickM(bank.current, s, mv, auto);
   const saveKey = "qmb.tv." + code + ".many";
   const phoneRef = useRef(phone); phoneRef.current = phone;
   const backedUp = useRef({ t: 0, screen: "" });
@@ -340,7 +413,12 @@ export function useTvMany(code: string, isTv: boolean, room: Room | null, member
       if (a.kind === "setup" && a.payload.start && from?.role === "host") {
         const why = manyNotReady(members, k);
         if (why) { await lobbyWrite({ note: { text: why, at: Date.now() } }); return; }
-        const cfg = (a.payload.cfg || {}) as G;
+        let cfg = (a.payload.cfg || {}) as G;
+        /* THE LOSERS PICK (30 Nov, the owner): only the counts; every game that can play on this bank goes on the menu
+           (dealt here at every level to see which can), every theme too; each is dealt again, at its level, when it's picked */
+        const losers = cfg.losers && typeof cfg.losers === "object" ? cfg.losers as G : null;
+        if (losers) cfg = { ...cfg, minis: MANY_MINIS.filter((x) => x !== "quiz"), themes: [], rounds: 0, quizLevels: ["easy", "medium", "hard", "expert"], mapLevels: QMB.MAP_ORDER, flagLevels: QMB.FLAG_LEVEL_KEYS,
+          dishLevels: QMB.DISH_LEVEL_KEYS, pinLevels: QMB.PIN_ORDER, airportLevels: QMB.AIRPORT_ORDER, majorityLevels: QMB.MAJORITY_ORDER, seeLevels: QMB.SEE_ORDER };
         const picked = (Array.isArray(cfg.minis) ? cfg.minis : []).filter((x: string) => (MANY_MINIS as readonly string[]).includes(x)) as ManyKey[];
         /* the question rounds: how many (1 to 14), one theme each, two questions; they play two at a time, back to
            back, as one game (scored as one: the owner, 11 Nov); an odd round out joins the last pair, so 5 rounds
@@ -379,7 +457,7 @@ export function useTvMany(code: string, isTv: boolean, room: Room | null, member
           ? Object.fromEntries(Object.entries(cfg.themeDiff as Record<string, string>).filter(([t, d]) => themes.includes(t) && typeof d === "string" && /^(easy|medium|hard|expert|mixed)(\+(easy|medium|hard|expert))*$/.test(d))) : {};
         const hand = (k: string) => ids(cfg[k]);
         /* (six pairs more than the rounds take: some for "Change question", the rest held back for sudden death) */
-        const g = dealer.buildGame({ standard: true, rounds: rounds + 6, themes, difficulty: quizLevels.join("+"),
+        const dealCfg = { standard: true, rounds: rounds + 6, themes, difficulty: quizLevels.join("+"),
           minis: keys.map((x) => (x === "say" ? "saysame" : x)), picks, themeDiff,
           mapLevels: lv(cfg.mapLevels, QMB.MAP_ORDER, QMB.MAP_ORDER), airportLevels: lv(cfg.airportLevels, QMB.AIRPORT_ORDER, QMB.AIRPORT_ORDER),
           dishLevels: lv(cfg.dishLevels, ["c-easy", "c-medium", "c-hard", "d-easy", "d-medium", "d-hard"], ["c-medium", "d-medium"]),
@@ -393,7 +471,8 @@ export function useTvMany(code: string, isTv: boolean, room: Room | null, member
           stakesThemes: chosen,
           teamA: { name: "A", captain: "", players: "" }, teamB: { name: "B", captain: "", players: "" },
           pickClosest: hand("pickClosest"), pickAuction: [], pickSaySame: hand("pickSaySame"), pickMap: hand("pickMap"), pickFlag: hand("pickFlag"), pickDish: hand("pickDish"),
-          pickPin: hand("pickPin"), pickAirport: hand("pickAirport"), pickMajority: hand("pickMajority") });
+          pickPin: hand("pickPin"), pickAirport: hand("pickAirport"), pickMajority: hand("pickMajority") };
+        const g = dealer.buildGame(dealCfg);
         /* Don't Say the Same: only the wide prompts (five answers or more), so eight teams have room to dodge */
         const say = (dealer.saySameDeck({ pickSaySame: hand("pickSaySame") }) as G[]).filter((q) => (q.pool || []).length >= 5).slice(0, MANY_LEGS.say + 4).map((q) => dealer.drawSaySame(q) as Q);
         const quiz = (g.rounds || []).flatMap((r: G) => r.q as Q[]);
@@ -416,7 +495,19 @@ export function useTvMany(code: string, isTv: boolean, room: Room | null, member
         const names = manyNames(room, k);
         const teams = names.map((name, t) => ({ name, captain: cap1(members.find((m) => (m.team as number) === t && m.role === "captain")?.name || "") }));
         /* each question-round game two rounds of two questions, the last one three rounds if the rounds are odd */
+        if (losers) {
+          /* (no plan: the night starts with Team A's pick; sudden death's questions and the comeback's are dealt now) */
+          const offer = keys.filter((x) => (decks[x] || []).length > 0);
+          st.current = newNight(teams, { sudden: decks.sudden, comeback: decks.comeback }, [], {});
+          const n = (x: unknown, hi: number) => Math.max(0, Math.min(hi, Math.floor(Number(x) || 0)));
+          const L = { games: n(losers.games, offer.length), rounds: n(Math.ceil((Number(losers.rounds) || 0) / 2), themes.length), offer, themes: [...themes].sort(), team: 0,
+            picks: teams.map(() => 0), log: [], cfg: dealCfg as Record<string, unknown> };
+          if (!L.games && !L.rounds) L.games = Math.min(1, offer.length);
+          st.current.losers = L; st.current.intro = true;
+          losersAsk(st.current, Date.now());
+        } else {
         st.current = newNight(teams, decks, keys, { quiz: quizSizes(rounds) });
+        }
         st.current.intro = true;
         /* the questions dealt count as played on this TV */
         try { for (const mm of st.current.minis) for (const q of mm.qs) if (q?.id) used.add(q.id); localStorage.setItem(USED_KEY, JSON.stringify([...used])); } catch { /* in memory only */ }
@@ -454,7 +545,9 @@ export function useTvMany(code: string, isTv: boolean, room: Room | null, member
       const onThis = tapOnThisScreen(a.payload, t === "m/next" || t === "m/start", s, scrAt.current);
       if (t !== "m/flip" && t !== "m/contestOk" && t !== "m/setScores" && t !== "m/mrOut" && Number(a.payload.step) !== s.step && !onThis) { reply("-"); publish(); return; }
       let ok = false;
-      if (t === "m/go") { ok = !!s.intro; delete s.intro; }
+      if (t === "m/go") { ok = !!s.intro; delete s.intro;
+        /* (the losers pick's 30 seconds start at Let's go) */
+        if (ok && s.screen === "losersPick" && !s.deadline) { s.deadline = Date.now() + QMB.LOSERS_SECS * 1000; s.total = QMB.LOSERS_SECS; } }
       else if (s.intro) ok = false;
       else if (t === "m/start") {
         /* (the host's "Take them off and start": everyone on a list who isn't on the game screen comes off first) */
@@ -490,6 +583,10 @@ export function useTvMany(code: string, isTv: boolean, room: Room | null, member
         /* (a bet tapped on themes that have just been changed: not on the new ones, 14 Nov) */
         if (mv.theme != null && R?.themes?.[Number(mv.k)] !== mv.theme) { reply(SK_THEMES_CHANGED); publish(); return; }
         const r = stakesBet(s, from.team as number, mv.k, mv.level, Date.now(), timers()); reply(r === true ? "+" : r); publish(); return; }
+      /* the losers pick: the losing team's captain, once */
+      if (String(mv.type) === "losers/pick") {
+        if (s.intro || s.screen !== "losersPick" || !s.losers || s.losers.picked || s.losers.team !== from.team) { reply("-"); return; }
+        const r = losersPickTv(s, mv, false); reply(r === true ? "+" : r); publish(); return; }
       if (String(mv.type) !== "m/contest") { reply("-"); return; }
       const r = contestCall(s, from.team as number, Number(mv.t));
       reply(r === true ? "+" : r); publish(); return;
@@ -658,6 +755,9 @@ export function useTvMany(code: string, isTv: boolean, room: Room | null, member
     const t = setInterval(() => {
       const s = st.current; if (!s) return;
       if (offline.current) return;                   // (no internet: nothing runs out; see publish)
+      /* the losers pick: no pick in 30 seconds, one at random (at Medium); the pick shown, then its intro */
+      if (s.screen === "losersPick" && s.deadline && !s.intro && !s.paused && Date.now() >= s.deadline + T_GRACE_MS && s.losers && !s.losers.picked) { losersPickTv(s, {}, true); publish(); return; }
+      if (s.screen === "losersPicked" && s.deadline && Date.now() >= s.deadline) { s.screen = "intro"; s.deadline = null; s.total = 0; s.step++; publish(); return; }
       /* What Do You See?: a buzz gets 10 seconds to say it and type it; none by then, and the team is out */
       /* (what that captain typed but didn't send counts, as with 2 teams: 23 Nov, the owner) */
       if (s.screen === "q" && s.buzz != null && s.buzzAt && !s.away && Date.now() - s.buzzAt >= (miniOf(s)?.key === "see" ? SEE_TYPE : getSettings().tDishType) * 1000 + T_GRACE_MS) {

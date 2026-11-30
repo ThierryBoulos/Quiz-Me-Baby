@@ -10,6 +10,7 @@ import { useState, type ReactNode } from "react";
 import { ComebackSwitch } from "./Comeback";
 import { chipLabel, useFitRow } from "./LevelChips";
 import { levelLine } from "./Setup";
+import { LOSERS_INTRO } from "@/lib/intro";
 
 /* the switch: the same one on every row */
 export const Toggle = ({ on }: { on: boolean }) => (
@@ -105,11 +106,13 @@ export const ICONS = {
   clock: I(<><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2.5 2.5M9 2h6" /></>),
   clear: I(<><path d="M18 6L6 18M6 6l12 12" /></>),
 };
-export function AdvancedCard({ comeback, setComeback, opts, note }: { comeback: boolean; setComeback: (v: boolean) => void; opts: Opt[]; note?: ReactNode }) {
+export function AdvancedCard({ comeback, setComeback, opts, note, losers }: { comeback: boolean; setComeback: (v: boolean) => void; opts: Opt[]; note?: ReactNode;
+  losers?: { on: boolean; set: (v: boolean) => void } }) {
   return (
     <div className="card flex flex-col gap-2">
       <div className="display text-24">Advanced settings</div>
       <ComebackSwitch on={comeback} set={setComeback} />
+      {losers && <LosersSwitch on={losers.on} set={losers.set} />}
       <div className="adv-opts" role="group" aria-label="Options">
         {opts.map((o) => (
           <button key={o.key} type="button" className="adv-opt" data-opt={o.key} disabled={o.disabled} onClick={o.onClick}>{o.icon}<span>{o.label}</span></button>))}
@@ -130,4 +133,35 @@ export function randomNight({ games, trivia, themes }: { games: string[]; trivia
   const rounds = withTrivia ? 2 + Math.floor(Math.random() * 5) : 0;   // 2 to 6 rounds
   const pool = shuffle(themes.filter((t) => !NEVER_RANDOM.includes(t)));
   return { games: picked, trivia: withTrivia, rounds: rounds || 0, themes: pool.slice(0, rounds) };
+}
+
+/* THE LOSERS PICK (30 Nov, the owner), every setup: a switch in Advanced settings, under the Comeback; on, the Games list
+   goes and only two counts are left (the games and the trivia rounds); there's no plan, the losing team picks each game */
+export function LosersSwitch({ on, set }: { on: boolean; set: (v: boolean) => void }) {
+  return (
+    <button type="button" role="switch" aria-checked={on} data-switch="losers" className="flex items-center justify-between gap-3 w-full text-left min-h-[56px] py-1.5" onClick={() => set(!on)}>
+      <span className="min-w-0"><span className="block font-bold text-15 leading-tight">The losers pick</span>
+        <span className="block text-13 text-[var(--color-ink-2)] leading-snug mt-0.5">{LOSERS_INTRO}</span></span>
+      <span className="relative shrink-0 block w-[48px] h-[28px] rounded-full transition-colors" style={{ background: on ? "var(--color-gold)" : "rgba(255,255,255,.14)" }}>
+        <span className="absolute top-[3px] w-[22px] h-[22px] rounded-full bg-white transition-all" style={{ left: on ? 23 : 3, boxShadow: "0 2px 6px rgba(0,0,0,.4)" }} />
+      </span>
+    </button>);
+}
+/* (step: 3 to 8 teams play the trivia rounds two at a time, a pick is two rounds of its theme: 2, 4, 6…) */
+export function LosersCard({ games, setGames, maxGames, rounds, setRounds, maxRounds, step = 1 }: { games: number; setGames: (n: number) => void; maxGames: number;
+  rounds: number; setRounds: (n: number) => void; maxRounds: number; step?: number }) {
+  const row = (id: string, label: string, v: number, set: (n: number) => void, lo: number, hi: number, unit: [string, string], by = 1) => (
+    <label className="flex items-center justify-between gap-3" htmlFor={id}>
+      <span className="field-label !mb-0">{label}</span>
+      <select id={id} className="select" value={v} onChange={(e) => set(Number(e.target.value))}>
+        {Array.from({ length: Math.floor((hi - lo) / by) + 1 }, (_, i) => i * by + lo).map((n) => <option key={n} value={n}>{n} {n === 1 ? unit[0] : unit[1]}</option>)}
+      </select>
+    </label>);
+  return (
+    <div className="card flex flex-col gap-3" data-card="losers">
+      <div><div className="display text-24">The losers pick</div>
+        <p className="text-13 text-[var(--color-ink-2)] mt-0.5">{LOSERS_INTRO}</p></div>
+      {row("lgames", "Games", Math.min(games, maxGames), setGames, 0, maxGames, ["game", "games"])}
+      {row("lrounds", "Trivia rounds", Math.min(Math.round(rounds / step) * step, maxRounds), setRounds, 0, maxRounds, ["round", "rounds"], step)}
+    </div>);
 }

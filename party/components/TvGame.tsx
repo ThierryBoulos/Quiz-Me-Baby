@@ -39,6 +39,7 @@ import { PeekLayer } from "./Peek";
 import { motionOff } from "./Marquee";
 import { ReactLayer } from "./Reactions";
 import { LeaderboardTv, isResult2, useLeaderboard } from "./Leaderboard";
+import { LOSERS_SCREENS, LosersTv } from "./LosersPick";
 import { withThemes } from "./gameCheers";
 /* the buzzer games' questions, 2 teams: the team that buzzes peeks (not a lock-in) */
 const BUZZ_TV = ["seeQ", "dishQ", "airportQ"];
@@ -124,7 +125,7 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
     : /Reveal$/.test(pub.screen) ? (pub.reveal?.w === 0 || pub.reveal?.w === 1 ? [pub.reveal.w] : pub.reveal?.w === "tie" ? [0, 1] : []) : [];
   const k0 = useMascot(0), k1 = useMascot(1);
   /* the leaderboard, as the next game's intro comes up (components/Leaderboard.tsx) */
-  const lb = useLeaderboard(join?.code, pub.screen, isResult2(pub.screen), /Intro$/.test(pub.screen), pub.teams.map((t, i) => ({ name: t.name, score: t.score, color: MANY_COLORS[i] })));
+  const lb = useLeaderboard(join?.code, pub.screen, isResult2(pub.screen), /Intro$/.test(pub.screen) || pub.screen === "losersPick", pub.teams.map((t, i) => ({ name: t.name, score: t.score, color: MANY_COLORS[i] })));
   useEffect(() => { if (pub.screen !== "final") { setRecap(false); return; } const t = setTimeout(() => setRecap(true), 7000); return () => clearTimeout(t); }, [pub.screen]);
   return (
     /* nothing on the TV can be selected or copied */
@@ -220,6 +221,8 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
         </>))}
 
         <TvComeback pub={pub} />
+        {/* the losers pick (30 Nov, the owner): who's picking, then what they picked (components/LosersPick.tsx) */}
+        {pub.losers && LOSERS_SCREENS.includes(pub.screen) && <LosersTv L={pub.losers} teams={pub.teams} deadline={pub.deadline} left={pub.left} timeUp={pub.timeUp} />}
         <TvMini pub={pub} join={join} sound={sound} />
 
         {pub.screen === "final" && (<>

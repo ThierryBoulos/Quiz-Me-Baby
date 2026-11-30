@@ -13,6 +13,7 @@ import { skKey, skPub, skQ, skResult, type SkGame } from "../stakes";
 import { SEE_TYPE, seeNotes, sePic, seeWinner } from "../see";
 import type { TvState } from "./state";
 import { COMEBACK_TITLE } from "../comeback";
+import { LOSERS_LEVELS_ON, type LosersPub } from "../losers";
 import { MAP } from "../minis/map";
 import { MAJ } from "../minis/majority";
 import { liveReactions, reactScreen2 } from "../react";
@@ -46,6 +47,14 @@ const segOf = (s: TvState): string | null => {
   if (/^comeback/.test(sc)) return COMEBACK_TITLE;
   return ["roundIntro", "ask", "steal", "answer", "roundScore"].includes(sc) ? `R${s.g.r + 1}` : null;
 };
+/* THE LOSERS PICK, for the screens (every setup reads the same shape: lib/losers.ts) */
+export function losersPub(g: G, screen: string): LosersPub {
+  const L = g.losers, O = QMB.losersOffer(g), P = L.picked || (screen === "losersPicked" ? L.log[L.log.length - 1] : null);
+  const levels = (k: string) => !!LOSERS_LEVELS_ON[k];
+  return { team: L.team, n: L.log.length + (screen === "losersPick" ? 1 : 0), of: L.games + L.rounds, games: O.games.map((k: string) => ({ key: k, lv: levels(k) })),
+    themes: O.themes, all: L.themes, left: O.left, last: O.last,
+    ...(P ? { picked: { key: P.key, theme: P.theme, level: P.level || null, auto: !!P.auto, team: P.team } } : {}) };
+}
 export function buildView(s: TvState, mem: Member[]): [Pub, Secret] | null {
   const g = s.g;
   if (!g) return null;
@@ -96,20 +105,26 @@ export function buildView(s: TvState, mem: Member[]): [Pub, Secret] | null {
   /* the tracker: every round and mini-game of the night, in order (Classic's schedule/pipState) */
   const live = s.screen === DECIDED ? s.decided?.key ?? null : miniOf(s.screen);
   const sched: { kind: "std" | "mini"; i?: number; key?: string }[] = [];
-  g.rounds.forEach((_: G, i: number) => { sched.push({ kind: "std", i }); (g.plan || []).forEach((pl: G) => { if (pl.after === i) sched.push({ kind: "mini", key: pl.key }); }); });
-  if (!g.rounds.length) (g.plan || []).forEach((pl: G) => sched.push({ kind: "mini", key: pl.key }));
+  /* (the losers pick: what's been picked, in order, then a dot for each pick still to come) */
+  if (g.losers) { let r = 0; for (const x of g.losers.log as G[]) sched.push(x.theme ? { kind: "std", i: r++ } : { kind: "mini", key: x.key });
+    const O = QMB.losersOffer(g); for (let i = 0; i < O.left.games + O.left.rounds; i++) sched.push({ kind: "mini", key: "" }); }
+  else g.rounds.forEach((_: G, i: number) => { sched.push({ kind: "std", i }); (g.plan || []).forEach((pl: G) => { if (pl.after === i) sched.push({ kind: "mini", key: pl.key }); }); });
+  if (!g.rounds.length && !g.losers) (g.plan || []).forEach((pl: G) => sched.push({ kind: "mini", key: pl.key }));
   if (g.hasBattle) sched.push({ kind: "mini", key: "battle" });
   if (g.hasStakes) sched.push({ kind: "mini", key: "stakes" });
   p.pips = sched.map((x) => ({ kind: x.kind, state: x.kind === "mini"
-    ? (live === x.key ? "now" : g.done[x.key!] ? "done" : "todo")
+    ? (x.key && live === x.key ? "now" : x.key && g.done[x.key!] ? "done" : "todo")
     : (x.i === g.r && !live && s.screen !== "final" && s.screen !== "sudden" && !/^comeback/.test(s.screen) ? "now" : g.rounds[x.i!]?.done ? "done" : "todo") }));
   /* the night's intro: the same order, each round with its theme, each mini-game named */
   if (g.nightIntro) {
     let r = 0;
     p.intro = { teams: 2, miniPts: g.miniPts, battlePts: g.battlePts || g.miniPts, go: s.nohost ? leadOf(mem) : null,
+      ...(g.losers ? { losers: { games: g.losers.games, rounds: g.losers.rounds, first: iso(g.teams[0].name) } } : {}),
       items: sched.map((x) => x.kind === "std" ? { kind: "q" as const, key: "q" + x.i, game: "quiz", title: `Round ${++r}`, themes: [String(g.rounds[x.i!]?.theme || "")].filter(Boolean) }
         : { kind: "mini" as const, key: x.key!, game: x.key!, title: MINI_TITLES[x.key as MiniKey] }) };
   }
+  /* the losers pick: who picks, what's still on the menu, and (once picked) the pick */
+  if (g.losers) p.losers = losersPub(g, s.screen);
   p.captains = [0, 1].map((t) => { const n = mem.find((m) => m.team === t && m.role === "captain")?.name; return n ? iso(n) : null; }) as [string | null, string | null];
   { const t = getSettings();
     p.tMini = t.tMini;

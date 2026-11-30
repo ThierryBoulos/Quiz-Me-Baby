@@ -18,6 +18,9 @@ const NIGHTS = [
   { tag: "nhcx", seed: 47, minis: [], rounds: 4, crowd: 3, events: [{ at: 5, type: "score", a: 12, b: 1 }], comeback: "miss", only: /^comeback/ },
   { tag: "hcm", seed: 48, minis: [], rounds: 4, host: true, crowd: 3, events: [{ at: 5, type: "score", a: 12, b: 1 }], comeback: "make", only: /^comeback/ },
   { tag: "hcx", seed: 49, minis: [], rounds: 4, host: true, crowd: 3, events: [{ at: 5, type: "score", a: 1, b: 12 }], comeback: "quiet", only: /^comeback/ },
+  /* the losers pick (30 Nov: light testing, only when asked: QMB_LOSERS=1 npm run screens -- losers): no host and with a host */
+  ...(process.env.QMB_LOSERS ? [{ tag: "nhlp", seed: 52, minis: [], rounds: 1, crowd: 3, losers: { games: 6, rounds: 3 }, only: /^losers/ },
+    { tag: "hlp", seed: 53, minis: [], rounds: 1, host: true, crowd: 3, losers: { games: 6, rounds: 3 }, only: /^losers/ }] : []),
 ];
 
 /* load(n): a fresh copy of the night module for night n (the engine and the bank keep things between games) */

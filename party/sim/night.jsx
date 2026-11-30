@@ -102,7 +102,7 @@ function pinNear(g, bot) {
    imad: Imad on (Settings), his lines on every screen (27 Nov)
    naps: screens (e.g. "flagQ") where the TV's screen goes out of sight 30 s the first time each is up with its clock
      running: the game pauses, and picks up with the clock where it was (27 Nov, the owner: every game) */
-export async function night({ seed, minis, rounds = 6, host = false, again = false, slow = 0, reload = 0, reloadOn = null, sleep = 0, chaos = 0, events = [], net = null, simul = false, edge = false, check = null, crowd = 0, absent = null, tieMore = 0, battleLevel = false, themes = null, seeKinds = null, lifelines = true, phone = false, comeback = null, comebackSwap = false, takeoverOn = null, mrLeave = null, comebackPause = false, badBet = false, imad = false, naps = null }) {
+export async function night({ seed, minis, rounds = 6, host = false, again = false, slow = 0, reload = 0, reloadOn = null, sleep = 0, chaos = 0, events = [], net = null, simul = false, edge = false, check = null, crowd = 0, absent = null, tieMore = 0, battleLevel = false, themes = null, seeKinds = null, lifelines = true, phone = false, comeback = null, comebackSwap = false, takeoverOn = null, mrLeave = null, comebackPause = false, badBet = false, imad = false, naps = null, losers = null }) {
   fake.reset(); resetClock(); localStorage.clear(); seedRandom(seed); phoneMode = phone;
   if (imad) localStorage.setItem("qmb.party.settings", JSON.stringify({ v: 4, imad: true }));
   const napped = new Set();
@@ -165,7 +165,7 @@ export async function night({ seed, minis, rounds = 6, host = false, again = fal
   };
   const tick = (ms) => act(async () => { await advance(ms); });
   await tick(1000);
-  send(host ? "host" : "capA", "setup", { start: true, cfg: { standard: true, rounds, difficulty: "mixed", themes: themes || THEMES.slice(0, rounds), minis, ...(seeKinds ? { seeKinds } : {}), ...(lifelines === false ? { lifelines: false } : {}), ...(comeback === "off" ? { comeback: false } : {}) } });
+  send(host ? "host" : "capA", "setup", { start: true, cfg: { standard: true, rounds, difficulty: "mixed", themes: themes || THEMES.slice(0, rounds), minis, ...(seeKinds ? { seeKinds } : {}), ...(lifelines === false ? { lifelines: false } : {}), ...(comeback === "off" ? { comeback: false } : {}), ...(losers ? { losers } : {}) } });
 
   let reloaded = false, tookOver = false;
   /* the scripted things, waiting for a screen that allows them; a scripted Pause lasts its `for`; a scripted
@@ -505,6 +505,13 @@ export async function night({ seed, minis, rounds = 6, host = false, again = fal
     }
     /* Secret Stakes: each captain bets (now and then one doesn't, and gets the safe bet at time-up); then answers the
        question it bet on, tagged as a real phone tags it */
+    /* the losers pick (30 Nov): the losing team's captain picks (now and then lets the 30 seconds run out); the other
+       captain's tap is turned down */
+    else if (sc === "losersPick" && pub.losers && !pub.intro) {
+      const L = pub.losers, all = [...L.games.map((k) => ({ key: k.key, lv: k.lv })), ...L.themes.map((t) => ({ theme: t, lv: true }))];
+      if (bot() < 0.05) send(C(1 - L.team) || C(L.team), "next", { move: { type: "losers/pick", key: all[0]?.key, theme: all[0]?.theme, level: "easy" }, step });
+      else if (all.length && bot() < 0.5) { const p = all[Math.floor(bot() * all.length)]; send(C(L.team), "next", { move: { type: "losers/pick", key: p.key, theme: p.theme, level: p.lv ? ["easy", "medium", "hard"][Math.floor(bot() * 3)] : null }, step }); }
+    }
     else if (sc === "stakesPick" && pub.stakes && badBet && !bb.done && C(0)) {
       if (!bb.sent) { bb.sent = true; send(C(0), "next", { move: { type: "stakes/pick", k: 0, level: "x" }, step, tap: "badBet" }); }
       else if (pub.ack?.[C(0)]?.badBet !== undefined) { bb.done = true; trace.push(`(a bet with no level: "${pub.ack[C(0)].badBet}")`); if (pub.ack[C(0)].badBet !== "Pick a theme and a level.") cbPauseBad = `Secret Stakes: a bet with no level was answered "${pub.ack[C(0)].badBet}"`; }

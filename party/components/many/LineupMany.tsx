@@ -1,6 +1,6 @@
 "use client";
 import { MascotLetter, mascotOf } from "../Mascot";
-import { AdvancedCard, GameRow, GamesCard, ICONS, TriviaPanel, randomNight } from "../GamesCard";
+import { AdvancedCard, GameRow, GamesCard, ICONS, LosersCard, TriviaPanel, randomNight } from "../GamesCard";
 import { PlayerChip } from "../Lineup";
 import { LevelNote } from "../LevelNote";
 import type { FreshLeft } from "@/lib/freshLeft";
@@ -32,7 +32,7 @@ import { PIN } from "@/lib/minis/pin";
 import { FLAG } from "@/lib/minis/flag";
 import { BUZZ_UP_TO, SEE_SETUP, SEE_SETUP_TYPED } from "@/lib/see";
 import { FlagExpertNote, LevelChips, SEE_KIND_OPTS } from "../LevelChips";
-import { timeLine, estimateMany } from "@/lib/estimate";
+import { timeLine, estimateMany, estimateLosers } from "@/lib/estimate";
 import { RepeatSheet } from "../RepeatSheet";
 import { themeLabel, themeList, timesOf, topUpThemes, uniqueThemes } from "@/lib/repeat";
 
@@ -107,7 +107,7 @@ const OFF_BY_DEFAULT = ["Sexy Time", "Lebanon"];
 const CAPS = { closest: MANY_LEGS.closest, saysame: MANY_LEGS.say, map: MANY_LEGS.map, flag: MANY_LEGS.flag, dish: MANY_LEGS.dish, pin: MANY_LEGS.pin, airport: MANY_LEGS.airport, majority: MANY_LEGS.majority };
 const FLAG_LEVELS = [["veasy", "Very easy"], ["easy", "Easy"], ["medium", "Medium"], ["hard", "Hard"], ["expert", "Expert"]] as const;
 export type CfgMany = { minis: string[]; comeback?: boolean; flagLevels: string[]; pinLevels: string[]; majorityLevels: string[]; rounds: number; quizLevels: string[]; themes: string[];
-  airportLevels: string[]; mapLevels: string[]; dishLevels: string[]; seeLevels?: string[]; seeKinds?: string[]; custom?: unknown[] } & Partial<Picks>;
+  airportLevels: string[]; mapLevels: string[]; dishLevels: string[]; seeLevels?: string[]; seeKinds?: string[]; custom?: unknown[]; losers?: { games: number; rounds: number } } & Partial<Picks>;
 
 export function SetupMany({ busy, why, k, onStart, code, tv, left, repeatOpen: openAtFirst = false }: { busy: boolean; why: string; k: number; onStart: (cfg: CfgMany) => void; code: string; tv?: TvShare; left?: FreshLeft; repeatOpen?: boolean }) {
   const noTv = useNoTv();
@@ -121,6 +121,9 @@ export function SetupMany({ busy, why, k, onStart, code, tv, left, repeatOpen: o
   /* standard rounds: one theme each, 1 to 14, played two at a time (the default night is the same as before: six) */
   const [rounds, setRounds] = useDraft(code, "many.rounds", 6);
   const [comeback, setComeback] = useDraft(code, "many.comeback", true);
+  /* the losers pick (30 Nov, the owner): on, only the counts; the losing team picks each game */
+  const [losers, setLosers] = useDraft(code, "many.losers", false);
+  const [lGames, setLGames] = useDraft(code, "many.lGames", 6), [lRounds, setLRounds] = useDraft(code, "many.lRounds", 4);
   const [quizLevels, setQuizLevels] = useDraft<string[]>(code, "many.quizLevels", ["easy", "medium", "hard"]);
   const [airportLevels, setAirportLevels] = useDraft<string[]>(code, "many.airportLevels", ["easy", "medium"]);   // (mini-games start at Easy and Medium: the owner, 16 Nov)
   const [mapLevels, setMapLevels] = useDraft<string[]>(code, "many.mapLevels", ["easy", "medium"]);
@@ -175,7 +178,7 @@ export function SetupMany({ busy, why, k, onStart, code, tv, left, repeatOpen: o
   /* the order they'll play in: the standard rounds spread through the night, two at a time */
   const night = nightOrder(on.includes("quiz") ? quizGames(rounds) : 0, on);   // (as Start builds it: Secret Stakes last)
   /* (where each falls in the night isn't shown any more: 30 Nov, the owner) */
-  const blocker = why || (!on.length ? "Switch on at least one game." : on.includes("quiz") && bank && picked.length !== rounds ? `Pick ${rounds} themes, one per round (${picked.length} so far).` : "");
+  const blocker = why || (losers ? (lGames + lRounds ? "" : "Pick at least one game or round.") : !on.length ? "Switch on at least one game." : on.includes("quiz") && bank && picked.length !== rounds ? `Pick ${rounds} themes, one per round (${picked.length} so far).` : "");
   /* a level row: the same piece as the 2-team Setup's (components/LevelChips.tsx), with its small heading when it has one */
   const LevelRow = ({ tag, ...p }: { label: string; opts: readonly (readonly [string, string])[]; value: string[]; set: (v: string[]) => void; tag?: string; big?: boolean }) => (
     <div className="flex flex-col gap-1.5 pl-1 pb-2">{tag && <span className="eyebrow !text-11">{tag}</span>}<LevelChips {...p} /></div>);
@@ -184,7 +187,8 @@ export function SetupMany({ busy, why, k, onStart, code, tv, left, repeatOpen: o
       <div className="eyebrow px-1" style={{ color: "var(--color-gold)" }}>Tonight&rsquo;s game</div>
       {/* ---- TONIGHT'S GAMES: one list, Standard Trivia one of them, in the 2-team design (components/GamesCard.tsx, 30 Nov,
           the owner); no points said with 3 to 8 teams ---- */}
-      <GamesCard badge={night.length ? `${night.length} game${night.length === 1 ? "" : "s"}` : "None"}>
+      {losers ? <LosersCard games={lGames} setGames={setLGames} maxGames={GAMES.length - 1} rounds={lRounds} setRounds={setLRounds} maxRounds={Math.min(MANY_ROUNDS, avail.length * 2 || MANY_ROUNDS)} step={2} />
+      : <GamesCard badge={night.length ? `${night.length} game${night.length === 1 ? "" : "s"}` : "None"}>
         {GAMES.map(([key, blurb]) => { const lit = minis.includes(key); return (
           <GameRow key={key} id={key} name={key === "quiz" ? "Standard Trivia" : MANY_TITLES[key]} on={lit} toggle={() => { setMinis(lit ? minis.filter((x) => x !== key) : [...minis, key]); setNote(null); }}
             line={key === "see" && k > BUZZ_UP_TO ? SEE_SETUP_TYPED : key === "flag" ? FLAG.setupLine(tv?.settings?.tFlag) : key === "closest" ? CLOSEST.setupLine(tv?.settings?.tMini) : key === "pin" ? PIN.setupLine(tv?.settings?.tPin) : key === "airport" ? AIRPORT.setupLine(tv?.settings?.tAirport) : key === "map" ? MAP.setupLine(tv?.settings?.tMap) : key === "say" ? SAY.setupLine(tv?.settings?.tSay) : key === "dish" ? DISH.setupLine(tv?.settings?.tDishStep) : key === "majority" ? MAJ.setupLine(tv?.settings?.tMajority) : blurb}>
@@ -206,17 +210,18 @@ export function SetupMany({ busy, why, k, onStart, code, tv, left, repeatOpen: o
               <LevelRow label="Dish levels" tag="Dishes" opts={DISHES} value={dishLevels.filter((l) => l[0] === "d")} set={(v) => setDishLevels([...dishLevels.filter((l) => l[0] === "c"), ...v])} />
             </>)}
           </GameRow>); })}
-      </GamesCard>
+      </GamesCard>}
       {/* ---- the extras: the Comeback, a random night, the host's Advanced (it shows the answers), as with two teams ---- */}
-      <AdvancedCard comeback={comeback} setComeback={setComeback} opts={[
-        { key: "random", label: "Random night", icon: ICONS.dice, onClick: () => {
+      <AdvancedCard comeback={comeback} setComeback={setComeback} losers={{ on: losers, set: setLosers }} opts={[
+        /* (a losers night has no plan: no random night, no hand-picked questions, no repeated theme) */
+        ...(losers ? [] : [{ key: "random", label: "Random night", icon: ICONS.dice, onClick: () => {
           const r = randomNight({ games: GAMES.map(([g]) => g).filter((g) => g !== "quiz"), trivia: true, themes: avail });
           setMinis([...(r.trivia ? ["quiz"] : []), ...r.games]); if (r.trivia) { setRounds(r.rounds); setThemes(r.themes); } setNote(null); } },
-        { key: "pick", label: "Choose questions", icon: ICONS.pick, onClick: () => setChoosing(true) },
-        ...(on.includes("quiz") ? [{ key: "repeat", label: "Repeat a theme", icon: ICONS.repeat, onClick: () => setRepeatOpen(true) }] : []),
+        { key: "pick", label: "Choose questions", icon: ICONS.pick, onClick: () => setChoosing(true) }]),
+        ...(on.includes("quiz") && !losers ? [{ key: "repeat", label: "Repeat a theme", icon: ICONS.repeat, onClick: () => setRepeatOpen(true) }] : []),
         { key: "settings", label: tv ? "Settings" : "Settings…", icon: ICONS.gear, onClick: () => setTvOpen(true), disabled: !tv },
         ...(Object.keys(picks.picks).length > 0 || Object.keys(picks.themeDiff).length > 0 ? [{ key: "clear", label: "Clear picks", icon: ICONS.clear, onClick: () => setPicks(NO_PICKS) }] : []),
-      ]} note={<>{pickSummary(picks, on.includes("quiz") ? uniqueThemes(picked) : [], pickMinis)}{tvQs.length > 0 && ` ${noTv ? "The game phone's" : "The TV's"} own ${tvQs.length} question${tvQs.length === 1 ? " is" : "s are"} in the picker too.`}</>} />
+      ]} note={losers ? undefined : <>{pickSummary(picks, on.includes("quiz") ? uniqueThemes(picked) : [], pickMinis)}{tvQs.length > 0 && ` ${noTv ? "The game phone's" : "The TV's"} own ${tvQs.length} question${tvQs.length === 1 ? " is" : "s are"} in the picker too.`}</>} />
       {repeatOpen && <RepeatSheet themes={avail} counts={counts} picked={picked} rounds={rounds} eyebrow="Advanced" onChange={(l) => { setThemes(l); setNote(null); }} onClose={() => setRepeatOpen(false)} />}
       {tvOpen && tv && <TvSettings code={code} tv={tv} onClose={() => setTvOpen(false)} />}
       {choosing && fullAll && <Picker bank={fullAll} many caps={CAPS} themes={on.includes("quiz") ? uniqueThemes(picked) : []} minis={pickMinis} difficulty={quizLevels.length === 4 ? "mixed" : quizLevels.join("+")}
@@ -231,10 +236,12 @@ export function SetupMany({ busy, why, k, onStart, code, tv, left, repeatOpen: o
         }} />}
       <div className="start-bar">
         {blocker && <p className="text-center text-13 text-[var(--color-ink-2)]" role="status">{blocker}</p>}
-        <button className="btn btn-gold btn-block" disabled={!!blocker || busy} onClick={() => onStart({ minis: on, comeback, flagLevels, pinLevels, majorityLevels, rounds, quizLevels, themes: picked, airportLevels, mapLevels, dishLevels, seeLevels, seeKinds,
+        <button className="btn btn-gold btn-block" disabled={!!blocker || busy} onClick={() => losers ? onStart({ minis: [], comeback, flagLevels, pinLevels, majorityLevels, rounds: 0, quizLevels, themes: [], airportLevels, mapLevels, dishLevels, seeLevels, seeKinds,
+          losers: { games: lGames, rounds: lRounds } }) : onStart({ minis: on, comeback, flagLevels, pinLevels, majorityLevels, rounds, quizLevels, themes: picked, airportLevels, mapLevels, dishLevels, seeLevels, seeKinds,
           custom: getCustom(), ...picks, picks: Object.fromEntries(Object.entries(picks.picks).filter(([t]) => picked.includes(t))) })}>Start the game</button>
         {/* how long it should take, from what's picked and the TV's timers (the owner, 14 Nov) */}
-        {on.length > 0 && <p className="text-center text-12 text-[var(--color-ink-3)] -mt-1">{timeLine(estimateMany({ minis: on, rounds, teams: k, timers: tv?.settings }))}</p>}
+        {losers ? <p className="text-center text-12 text-[var(--color-ink-3)] -mt-1">{timeLine(estimateLosers({ teams: k, games: lGames, rounds: lRounds, host: true, timers: tv?.settings }))}</p>
+          : on.length > 0 && <p className="text-center text-12 text-[var(--color-ink-3)] -mt-1">{timeLine(estimateMany({ minis: on, rounds, teams: k, timers: tv?.settings }))}</p>}
       </div>
     </section>);
 }

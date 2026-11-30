@@ -590,7 +590,9 @@
   }
 
   function createDealer(ctx){
-    const bank = ctx.bank;
+    /* (only: the bank less what tonight has asked or holds, while the losers' pick is dealt: dealPick) */
+    let only = null;
+    const bank = () => only || ctx.bank();
     const ok = Object.assign({ map:() => false, flag:() => false, dish:() => false, pin:() => false, airport:() => false, majority:() => false,
       see:(q) => q.type === 'see' && !!q.photo && SEE_KINDS.indexOf(q.kind) > -1 }, ctx.ok || {});
     const rand = () => (ctx.rng || Math.random)();
@@ -1267,7 +1269,7 @@
       const plan = rounds.length ? planMinis(rounds.length, inter) : inter.map(k => ({ key:k, after:0 }));
       const M = inter.length + (hasBattle ? 1 : 0);
     
-      return {
+      const night = {
         id:uid(), startedAt:new Date().toISOString(), cfg,
         teams:[mk(cfg.teamA, 'a'), mk(cfg.teamB, 'b')],
         rounds,
@@ -1308,6 +1310,15 @@
         battle:null,
         sd:null, screen:'roundIntro'
       };
+      return cfg.losers ? losersInit(night, cfg) : night;
+    }
+    /* THE LOSERS PICK (30 Nov, the owner): one game, or one trivia round, dealt as it's picked, at the level picked,
+       clear of everything tonight has asked or holds (and of what would give one of those away) */
+    function dealPick(g, cfg){ return withOnly(battleSpent(g), () => buildGame(cfg)); }
+    /* (3 to 8 teams: what's spent comes from its own night, and a deal of its own: lib/many/useTvMany.ts) */
+    function withOnly(spent, fn){
+      only = ctx.bank().filter(q => !spent.has(q.id) && !clashesWith(q.id, spent));
+      try { return fn(); } finally { only = null; }
     }
 
     /* 27 Oct: what's nearly played out, for the "bank is getting thin" note. A game type is thin with
@@ -1363,7 +1374,7 @@
     return { bank, shuffle, isFresh, clashesWith, suddenOk, comebackDeck, matchDiff, pairsFor, closestPool, capacity, battlePool, battleReady, buildBattle,
              auctionPool, auctionDeck, saySamePool, commonOf, drawSaySame, saySameDeck,
              mapLevelsOf, mapAt, mapPool, mapDeck, flagLevelsOf, flagPool, flagDeck,
-             dishLevelsOf, dishPool, dishDeck, pinLevelsOf, pinPool, airportLevelsOf, airportPool, majorityLevelsOf, rouletteDeck, stakesDeck, seeDeck, foolDeck, seeLevelsOf, seeKindsOf, diffOf, pickedPair, dishLeg, buildGame, thinBank };
+             dishLevelsOf, dishPool, dishDeck, dealPick, withOnly, pinLevelsOf, pinPool, airportLevelsOf, airportPool, majorityLevelsOf, rouletteDeck, stakesDeck, seeDeck, foolDeck, seeLevelsOf, seeKindsOf, diffOf, pickedPair, dishLeg, buildGame, thinBank };
   }
 
 
@@ -2028,6 +2039,8 @@
   /* the night's steps: every round, every planned mini-game, the Battle and Secret Stakes if they're on; and how
      many of each are still to play */
   function nightSteps(g){
+    if(g.losers){ const L = g.losers, r = g.rounds.filter(x => x.done).length, m = L.log.filter(p => p.key && g.done[p.key]).length;
+      return { total:L.games + L.rounds, rounds:L.rounds - r, minis:L.games - m, left:L.games + L.rounds - r - m }; }
     const minis = (g.plan || []).map(p => p.key).concat(g.hasBattle ? ['battle'] : [], g.hasStakes ? ['stakes'] : []);
     const rounds = g.rounds.filter(r => !r.done).length, left = minis.filter(k => !g.done[k]).length;
     return { total:g.rounds.length + minis.length, rounds, minis:left, left:rounds + left };
@@ -2074,6 +2087,7 @@
      owed against this round, else the next round, else the Battle (chosen in Setup), else Secret Stakes, else the end */
   function nextStep(g, env, fx){
     if(comebackOpen(g, env, fx)) return fx;
+    if(g.losers) return losersNext(g, env, fx);
     const owed = minisAfter(g, g.r);
     if(owed.length) return startMini(g, env, owed[0].key, fx);
     g.r = Math.min(g.r + 1, g.rounds.length);
@@ -2082,6 +2096,88 @@
     if(g.hasStakes && !g.done.stakes) return startMini(g, env, 'stakes', fx);
     return endGame(g, env, fx);
   }
+  /* ---- THE LOSERS PICK (30 Nov, the owner) ----
+     The host sets only how many games and trivia rounds; there's no plan. Team A's captain picks the first; after
+     each game the team that lost picks the next (two teams: the one behind; 3 to 8: last on the night's scores; tied:
+     the one that has picked least, then the one that didn't pick last). Played games and themes go from the menu;
+     Secret Stakes and the Battle only on the last pick; Know the Host never. A game with levels is played at the one
+     picked (Easy, Medium, Hard; trivia also Expert); 30 seconds, then one at random, at Medium. */
+  const LOSERS_SECS = 30, LOSERS_SHOW = 4.5;
+  const LOSERS_LAST = ['battle', 'stakes'];
+  /* the games with levels, and the levels a pick means (Guess the Flag's Easy has Very easy, its Hard has Expert) */
+  const LOSERS_LEVELS = { map:'mapLevels', pin:'pinLevels', airport:'airportLevels', majority:'majorityLevels', see:'seeLevels', flag:'flagLevels', dish:'dishLevels' };
+  function losersLevels(key, lv){
+    if(key === 'flag') return lv === 'easy' ? ['veasy', 'easy'] : lv === 'hard' ? ['hard', 'expert'] : ['medium'];
+    if(key === 'dish') return ['c-' + lv, 'd-' + lv];
+    return [lv];
+  }
+  /* where each game keeps its questions in a night */
+  const LOSERS_STATE = { closest:'mini', saysame:'saySame', map:'mapGame', flag:'flagGame', dish:'dishGame', pin:'pinGame', airport:'airportGame',
+    majority:'majorityGame', roulette:'rouletteGame', see:'seeGame', fool:'foolGame', stakes:'stakesGame' };
+  /* a night dealt with every game, to see which can play on this bank; then emptied, each dealt as it's picked */
+  function losersInit(g, cfg){
+    const games = (g.plan || []).map(p => p.key).concat(g.hasBattle ? ['battle'] : [], g.hasStakes ? ['stakes'] : []);
+    Object.keys(LOSERS_STATE).forEach(k => { const S = g[LOSERS_STATE[k]]; if(!S) return;
+      if(k === 'stakes'){ S.rounds = []; S.spare = []; S.base = 0; } else { S.qs = []; S.spare = []; S.base = 0; } });
+    g.plan = []; g.rounds = []; g.hasBattle = false; g.hasStakes = false;
+    const n = (x, hi) => Math.max(0, Math.min(hi, Math.floor(Number(x) || 0)));
+    const themes = (cfg.losers.themes || []).slice();
+    g.losers = { games:n(cfg.losers.games, games.length), rounds:n(cfg.losers.rounds, themes.length), offer:games, themes,
+      team:0, picks:g.teams.map(() => 0), log:[], picked:null };
+    if(!g.losers.games && !g.losers.rounds) g.losers.games = Math.min(1, games.length);
+    return g;
+  }
+  /* what's still on the menu, and how many of each are left to pick */
+  function losersOffer(g){
+    const L = g.losers, games = L.log.filter(p => p.key).length, rounds = L.log.filter(p => p.theme).length;
+    const left = { games:L.games - games, rounds:L.rounds - rounds }, last = left.games + left.rounds === 1;
+    const had = new Set(L.log.map(p => p.key || p.theme));
+    let G = left.games > 0 ? L.offer.filter(k => !had.has(k)) : [];
+    const T = left.rounds > 0 ? L.themes.filter(t => !had.has(t)) : [];
+    /* (Secret Stakes and the Battle only on the last pick; unless nothing else is left to pick) */
+    const rest = G.filter(k => LOSERS_LAST.indexOf(k) < 0);
+    if(!last && (rest.length || T.length)) G = rest;
+    return { games:G, themes:T, left, last };
+  }
+  /* who picks next: last on the scores; tied, the one that has picked least; then the one that didn't pick last */
+  function losersWho(g){
+    const L = g.losers, prev = L.log.length ? L.log[L.log.length - 1].team : -1;
+    return g.teams.map((t, i) => i).sort((a, b) => (g.teams[a].score - g.teams[b].score) || (L.picks[a] - L.picks[b]) || ((a === prev) - (b === prev)) || (a - b))[0];
+  }
+  function losersNext(g, env, fx){
+    const O = losersOffer(g);
+    if(!O.games.length && !O.themes.length) return endGame(g, env, fx);
+    g.losers.team = losersWho(g); g.losers.picked = null;
+    fx.push({ go:'losersPick' });
+    return fx;
+  }
+  /* the pick: dealt now, at its level (none at that level: at any of the setup's), then shown for a moment */
+  function losersDeal(g, env, p){
+    const cfg = Object.assign({}, g.cfg, { losers:null, picks:{}, themeDiff:{} });
+    if(p.theme){
+      let T = null;
+      for(const d of [p.level, 'mixed']){ T = env.deal.dealPick(g, Object.assign({}, cfg, { standard:true, rounds:1, themes:[p.theme], difficulty:d, minis:[] }));
+        if(T.rounds.length) break; }
+      if(!T.rounds.length) return false;
+      const r = T.rounds[0]; r.n = g.rounds.length + 1;
+      g.rounds.push(r);
+      return r.q.map(q => ({ used:q }));
+    }
+    if(p.key === 'battle'){ g.hasBattle = true; return []; }
+    const lv = LOSERS_LEVELS[p.key];
+    const tries = lv ? [Object.assign({}, cfg, { [lv]:losersLevels(p.key, p.level) }), cfg] : [cfg];
+    for(const c of tries){
+      const T = env.deal.dealPick(g, Object.assign({}, c, { standard:false, minis:[p.key] }));
+      const ok = p.key === 'stakes' ? T.hasStakes : (T.plan || []).some(x => x.key === p.key);
+      if(!ok) continue;
+      if(p.key === 'stakes') g.hasStakes = true;
+      if(LOSERS_STATE[p.key]) g[LOSERS_STATE[p.key]] = T[LOSERS_STATE[p.key]];
+      if(env.trimPick) env.trimPick(g, p.key);
+      return [];
+    }
+    return false;
+  }
+
   /* points to a team, with the pop-up that says so */
   function award(g, team, pts, why, fx){
     g.teams[team].score += pts;
@@ -2097,7 +2193,38 @@
   const levelsFrom = (d) => NEAR[d] || [d];
   const MOVES = {
     /* the game has just been dealt: the first round, or straight into the mini-games */
-    'game/start'(g, a, env){ return g.rounds.length ? [{ go:'roundIntro' }] : nextStep(g, env, []); },
+    /* the losing team's pick (a.auto: time's up, one at random at Medium); then, after a moment, it starts */
+    'losers/pick'(g, a, env){
+      const L = g.losers; if(!L || L.picked) return [];
+      const O = losersOffer(g), lvls = (p) => p.theme ? DIFFS.filter(d => d !== 'mixed') : LOSERS_LEVELS[p.key] ? ['easy', 'medium', 'hard'] : [null];
+      let p = null;
+      if(!a.auto){
+        if(a.theme && O.themes.indexOf(a.theme) > -1) p = { theme:a.theme };
+        else if(a.key && O.games.indexOf(a.key) > -1) p = { key:a.key };
+        if(!p) return [{ toast:'That one isn’t on the menu any more.' }];
+        p.level = lvls(p).indexOf(a.level) > -1 ? a.level : lvls(p)[0] && 'medium';
+      }
+      const all = O.games.map(k => ({ key:k })).concat(O.themes.map(t => ({ theme:t })));
+      const r = (env.rng || Math.random);
+      for(let tries = 0; tries < 6; tries++){
+        if(!p){ if(!all.length) return endGame(g, env, []); p = all.splice(Math.floor(r() * all.length), 1)[0]; p.level = lvls(p)[0] ? 'medium' : null; p.auto = true; }
+        const fx = losersDeal(g, env, p);
+        if(fx){ p.team = L.team; L.picks[L.team]++; L.log.push(p); L.picked = p; return fx.concat([{ go:'losersPicked' }]); }
+        /* (nothing left to deal for it: off the menu, and another) */
+        L.offer = L.offer.filter(k => k !== p.key); L.themes = L.themes.filter(t => t !== p.theme);
+        if(!a.auto) return [{ toast:'Not enough questions left for that one. Pick another.' }];
+        p = null;
+      }
+      return endGame(g, env, []);
+    },
+    'losers/go'(g, a, env){
+      const L = g.losers, p = L && L.picked; if(!p) return [];
+      L.picked = null;
+      if(p.theme){ g.r = g.rounds.length - 1; g.seat = 0; return [{ go:'roundIntro' }]; }
+      return startMini(g, env, p.key, []);
+    },
+    'game/start'(g, a, env){ if(g.losers){ g.losers.team = 0; return [{ go:'losersPick' }]; }
+      return g.rounds.length ? [{ go:'roundIntro' }] : nextStep(g, env, []); },
 
     /* ---- the standard rounds ---- */
     /* double points is armed (or un-armed) at the round intro, before the questions */
@@ -2953,6 +3080,6 @@
   }
 
   return { tidy, asNumber, numWords, distance, isMatch, rankMatch, someOfMatch, parseNumber, COUNTRIES, miniPointValue, planMinis, bestOf, decidedEarly, shuffle:shuffleWith,
-           createDealer, play, MOVES:Object.keys(MOVES), ROULETTE_LAPS, rouletteChambers, SWAP_WORDS,
+           createDealer, play, MOVES:Object.keys(MOVES), LOSERS_SECS, LOSERS_SHOW, LOSERS_LAST, losersLevels, losersOffer, losersWho, nightSteps, ROULETTE_LAPS, rouletteChambers, SWAP_WORDS,
            STAKES_ROUNDS, STAKES_LEVELS, STAKES_DIVISOR, stakesUnit, stakesBet, stakesResult, stakesOrder, stakesBetOk, stakesLock, stakesQuestion, stakesSettle, SEE_LEGS, SEE_ORDER, SEE_KINDS, FOOL_LEGS, FOOL_HARD, foolShow, foolIsTruth, foolSame, foolLie, foolPickErr, dishShownAt, foolOptions, foolScore, COMEBACK_GAP, COMEBACK_NEAR, COMEBACK_SHARE, COMEBACK_LEGS, COMEBACK_SECS, COMEBACK_MIN_GAMES, COMEBACK_ROOM, comebackRoom, comebackPlan, comebackSettle, rouletteHit, rouletteSpin, roulettePts, rouletteSwapQs, rouletteSettle, majorityFreeze, majorityTally, majorityWho, majorityShare:mrShare, closestOff, closestOffs, nearest, nearestTwo, pinOffs, RR_SWAPPED, RR_NONE_LEFT, spareAt, DIFFS, DEFAULT_DIFF, diffsOf, battleSpent, seatTeam, pointValue, minisAfter, LEGS, INTERLEAVED, MAP_ORDER, PIN_ORDER, AIRPORT_ORDER, MAJORITY_ORDER, FLAG_LEVEL_KEYS, DISH_LEVEL_KEYS, BATTLE_SKIP_THEMES, kmBetween, pinLeg };
 });

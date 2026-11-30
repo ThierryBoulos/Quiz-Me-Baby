@@ -4,7 +4,7 @@
    with their names and a line on each; then how to win and who starts the game. It explains itself without a
    host, and a host can talk over it. The phones show the same plan, small, and the Let's go button to the one
    who starts the night. Both modes (lib/intro.ts). */
-import { introLine, type IntroItem, type IntroPub } from "@/lib/intro";
+import { LOSERS_INTRO, introLine, type IntroItem, type IntroPub } from "@/lib/intro";
 import { PLACE_PTS } from "@/lib/many/logic";
 import { useAfter } from "./Clock";
 import { useNoTv } from "./NoTv";
@@ -40,7 +40,7 @@ export const GameIcon = ({ k }: { k: string }) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={IC[k] || ""} /></svg>);
 const rLab = (x: IntroItem) => (x.rounds && x.rounds.length > 1 ? `R${x.rounds[0]}\u2013${x.rounds[x.rounds.length - 1]}` : `R${x.rounds?.[0] ?? x.title.replace(/\D/g, "")}`);
 const summary = (I: IntroPub) => {
-  const r = roundCount(I), m = I.items.filter((x) => x.kind === "mini").length;
+  const r = I.losers ? I.losers.rounds : roundCount(I), m = I.losers ? I.losers.games : I.items.filter((x) => x.kind === "mini").length;
   return [r ? plural(r, "trivia round", "trivia rounds") : "", m ? plural(m, "game", "games") : ""].filter(Boolean).join(" + ");   // (30 Nov, the owner: "4 trivia rounds + 13 games")
 };
 function Legend({ I }: { I: IntroPub }) {
@@ -69,6 +69,7 @@ export function NightIntroTv({ intro: I, who }: { intro: IntroPub; who: string }
           <div className="display nl-big">{summary(I)}</div></div>
         <Legend I={I} />
       </div>
+      {I.losers && <div className="nl-losers ni-in" style={d(0.5)}><b>The losers pick</b><span>{LOSERS_INTRO}</span><span>{I.losers.first} pick first.</span></div>}
       <ol className={"nl-body" + (compact ? " compact" : "")} aria-label="Tonight's game, in order">
         {Array.from({ length: rows }, (_, r) => {
           const its = I.items.slice(r * cols, (r + 1) * cols), more = r < rows - 1;
@@ -108,6 +109,7 @@ export function NightIntroPhone({ intro: I, go, goAt, busy, who }: { intro: Intr
         {I.many ? <><span><i className="sw r" />Rounds</span><span><i className="sw m" />Games</span><span>Each ranks the teams: <b>+{PLACE_PTS[0]} · +{PLACE_PTS[1]} · +{PLACE_PTS[2]}…</b></span></>
           : <><span><i className="sw r" />Rounds <b>+1</b></span><span><i className="sw m" />Games <b>+{I.miniPts ?? 2}</b></span></>}
       </div>
+      {I.losers && <div className="nl-losers sm"><b>The losers pick</b><span>{LOSERS_INTRO}</span><span>{I.losers.first} pick first.</span></div>}
       <ol className="nl-vline" aria-label="Tonight's game, in order">
         {I.items.map((x) => (
           <li key={x.key} className={x.kind === "q" ? "r" : "m"}>

@@ -9,7 +9,10 @@ export type IntroPub = {
   teams: number;
   miniPts?: number; battlePts?: number;   // two teams: what a mini-game (and the Battle) pays its winner
   go?: number | null;            // no host: the team whose captain taps Let's go (null: the host does)
+  losers?: { games: number; rounds: number; first: string };   // the losers pick (30 Nov): no plan, only the counts; who picks first
 };
+/* (the owner's words on the setup drawing, 30 Nov) */
+export const LOSERS_INTRO = "No plan: after each game, the losing team picks the next one.";
 /* what each game is, in a line (the TV's intro; the long rules are in How to play) */
 const TWO: Record<string, string> = {
   closest: "A number question. The nearest guess takes the leg.",

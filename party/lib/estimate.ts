@@ -10,6 +10,12 @@ const PART_TWO = 0.55, PART_MANY = 0.7;
 const INTRO = 35, RESULT = 25;
 /* the night's own intro, and its end (the final, the awards, the recap) */
 const NIGHT = 75 + 150;
+/* the leaderboard before each game, the celebrations and the other new moments on the TV (30 Nov, the owner: "this will
+   add a few seconds"): a game's, and a round's */
+const VISUALS = 12, VISUALS_ROUND = 5;
+/* the losers pick (30 Nov, the owner: "the player now has to choose for like 20 seconds… up to 30"): the pick, and
+   the 4-second card after it */
+const PICK = 25 + 5;
 /* chatter, a phone reconnecting, a call argued over */
 const BUFFER = 1.1;
 
@@ -49,13 +55,13 @@ const MANY: Record<string, Leg> = {
   roulette: { n: 3, t: (s, p, o) => 10 + s.tRoulette * p + o },
   stakes: { n: 3, t: (s, p, o) => s.tStakesPick * p + s.tStakesQ * p + o },
 };
-const game = (L: Leg, s: Settings, part: number, over: number) => INTRO + L.n * L.t(s, part, over) + RESULT;
+const game = (L: Leg, s: Settings, part: number, over: number) => INTRO + VISUALS + L.n * L.t(s, part, over) + RESULT;
 
 /* two teams: the standard rounds (a question each, and a steal now and then), the mini-games, the Battle */
 export function estimateTwo(o: { standard: boolean; rounds: number; minis: string[]; host: boolean; timers?: Partial<Settings> }): number {
   const s = { ...DEFAULTS, ...(o.timers || {}) }, over = 20 + (o.host ? 0 : 8);     // with no host, a moment for the other captain's say
   const question = s.tQuestion * PART_TWO + over + 0.4 * (s.tSteal * PART_TWO + 12);
-  let t = NIGHT + (o.standard ? o.rounds * (15 + 2 * question + 15) : 0);
+  let t = NIGHT + (o.standard ? o.rounds * (15 + 2 * question + 15 + VISUALS_ROUND) : 0);
   for (const k of o.minis) {
     if (k === "battle") t += INTRO + 20 * ((o.host ? s.tBattleHost : s.tBattleTyped) * 0.75 + 3) + 100 + RESULT;   // ten each, the handoff, the review
     else if (TWO[k]) t += game(TWO[k], s, PART_TWO, over);
@@ -71,6 +77,22 @@ export function estimateMany(o: { minis: string[]; rounds: number; teams: number
     else if (MANY[k]) t += game(MANY[k], s, PART_MANY, over);
   }
   return t * BUFFER;
+}
+
+/* THE LOSERS PICK: only the counts are known, so a game is an average one (what's on the menu: any of them), and each
+   pick takes its time. 3-8 teams: a trivia pick plays two rounds of its theme, as one game */
+const avg = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0);
+export function estimateLosers(o: { teams: number; games: number; rounds: number; host: boolean; timers?: Partial<Settings> }): number {
+  const s = { ...DEFAULTS, ...(o.timers || {}) };
+  if (o.teams <= 2) {
+    const one = (minis: string[], rounds = 0) => estimateTwo({ standard: rounds > 0, rounds, minis, host: o.host, timers: o.timers }) / BUFFER - NIGHT;
+    const perGame = avg(Object.keys(TWO).filter((k) => k !== "stakes").map((k) => one([k])));
+    return (NIGHT + o.games * perGame + one([], o.rounds) + (o.games + o.rounds) * PICK) * BUFFER;
+  }
+  const over = 25 + 1.5 * Math.max(0, o.teams - 2);
+  const perGame = avg(Object.keys(MANY).filter((k) => k !== "quiz" && k !== "stakes").map((k) => game(MANY[k], s, PART_MANY, over)));
+  const picks = Math.ceil(o.rounds / 2);
+  return (NIGHT + o.games * perGame + picks * game(MANY.quiz, s, PART_MANY, over) + (o.games + picks) * PICK) * BUFFER;
 }
 
 /* the line: a range around the estimate (12% either side), to the nearest five minutes: "50 min–1h05", "1h10–1h25" */

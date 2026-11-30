@@ -5,6 +5,8 @@ import { dishKind } from "../tv/rules";
 import { levelOf, preloadOf, type Preload } from "../game";
 import { acceptFor, revOf } from "../engine";
 import type { IntroPub } from "../intro";
+import { LOSERS_LEVELS_ON, type LosersPub } from "../losers";
+import { losersOfferM } from "./logic";
 import { rrPub, rrQ, rrSpins, type RrLap, type RrPub } from "../roulette";
 import { skPub, type SkGame, type SkPub } from "../stakes";
 import { SEE_TYPE, seeNotes, sePic, type SePub } from "../see";
@@ -71,6 +73,7 @@ export type PubMany = {
   final?: { order: { team: number; place: number }[]; log: number[][]; awards: AwardM[]; games: string[] };
   fire?: boolean[];                                // three legs in a row at 1st, this game
   intro?: IntroPub;                              // the night's intro (before the first game), until Let's go
+  losers?: LosersPub;                            // the losers pick (30 Nov)
   toast: { id: number; text: string } | null; exit?: boolean; ack?: Record<string, Record<string, string>>;
   /* a captain's contest open on the reveal (the host decides), and the calls already looked at */
   contest?: { t: number; by: number; ok: boolean; text: string } | null;
@@ -212,8 +215,13 @@ export function buildMany(s: StateM, t?: { stakesPick: number; stakes: number; r
   /* (Secret Stakes pays nothing at its end: the bets are already on the totals; its summary is pub.stakes.sum) */
   if (m?.key === "stakes" && pub.summary) { pub.summary.award = s.teams.map(() => 0); pub.summary.noAward = true; }
   /* (What Do You See?'s next pictures: preloadOf, above, as for every game with pictures) */
+  /* the losers pick (30 Nov, the owner): who picks, what's left on the menu, the pick (the shape every setup shares) */
+  if (s.losers) { const L = s.losers, O = losersOfferM(s), P = s.screen === "losersPicked" ? L.log[L.log.length - 1] : null;
+    pub.losers = { team: L.team, n: L.log.length + (s.screen === "losersPick" ? 1 : 0), of: L.games + L.rounds, games: O.games.map((k) => ({ key: k, lv: !!LOSERS_LEVELS_ON[k] })),
+      themes: O.themes, all: L.themes, left: { games: O.left.games, rounds: O.left.rounds * 2 }, last: O.last,
+      ...(P ? { picked: { key: P.key, theme: P.theme, level: P.level, auto: !!P.auto, team: P.team } } : {}) }; }
   if (s.intro) { const games = s.minis.filter((x) => !extraGame(x.key));
-    pub.intro = { many: true, teams: s.teams.length, items: games.map((x, i) => ({ kind: x.key === "quiz" ? "q" as const : "mini" as const, key: x.key + i, game: x.key, title: titleOf(s.minis, i),
+    pub.intro = { many: true, teams: s.teams.length, ...(s.losers ? { losers: { games: s.losers.games, rounds: s.losers.rounds * 2, first: s.teams[0].name } } : {}), items: games.map((x, i) => ({ kind: x.key === "quiz" ? "q" as const : "mini" as const, key: x.key + i, game: x.key, title: titleOf(s.minis, i),
       ...(x.key === "quiz" ? { themes: [...new Set(x.qs.map((q) => String(q.theme || "")).filter(Boolean))], rounds: roundNumbers(s.minis, i) } : {}) })) }; }
   /* the room's reactions, while they're up (lib/react.ts) */
   if (reactScreenMany(s.screen) && s.rx) { const rx = liveReactions(s.rx, `${s.screen}:${s.step}`, Date.now()); if (rx.length) pub.reacts = rx; }

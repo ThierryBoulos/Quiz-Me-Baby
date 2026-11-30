@@ -8,6 +8,7 @@ import { TEAM_MAX } from "@/lib/room";
 import { wholeSentences } from "@/lib/sentences";
 import { useEffect, useState } from "react";
 import { FitBody } from "../TvStage";
+import { LOSERS_SCREENS, LosersTv } from "../LosersPick";
 import { Bill } from "../Poster";
 import { topOf } from "@/lib/mascots";
 import { useToastOn } from "../Motion";
@@ -61,7 +62,7 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
   const g = pub.game, R = pub.reveal, T = pub.teams, k = T.length, dense = k > 4;
   const key = pub.screen + pub.step;
   /* the leaderboard, as the next game's intro comes up (components/Leaderboard.tsx) */
-  const lb = useLeaderboard(join?.code, pub.screen, pub.screen === "summary", pub.screen === "intro", T);
+  const lb = useLeaderboard(join?.code, pub.screen, pub.screen === "summary", pub.screen === "intro" || pub.screen === "losersPick", T);
   /* a message shows for four seconds, then goes */
   const toastOn = useToastOn(pub.toast);
   /* the end: celebrate the winner first, then the standings come up under it */
@@ -108,6 +109,8 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
         </div>)}
 
       <FitBody className={"flex-1 flex flex-col items-center justify-center text-center enter min-h-0" + (pub.screen === "reveal" && (g?.key === "airport" || g?.key === "map") ? " gap-4" : " gap-5") + (pub.screen === "final" && recap ? " recap-on" : "")} key={key}>
+        {/* the losers pick (30 Nov, the owner): who's picking, then what they picked (components/LosersPick.tsx) */}
+        {pub.losers && LOSERS_SCREENS.includes(pub.screen) && <LosersTv L={pub.losers} teams={pub.teams} deadline={pub.deadline} left={pub.left} />}
         {/* the intro: the rules; Majority Rules puts the QR code up again, and how many each team has in */}
         {pub.screen === "intro" && g && (g.key === "majority" ? (
           <div className="flex gap-10 items-start w-full">

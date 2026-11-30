@@ -101,6 +101,8 @@ export const CAPTAIN_MOVES: Record<string, { where: Where; who: Who; nohostOnly?
   "stakes/start": { where: "stakesIntro", who: "lead", nohostOnly: true },
   /* Secret Stakes: each captain bets for their own team, host or not */
   "stakes/pick": { where: "stakesPick", who: "any" },
+  /* the losers pick: the losing team's captain, host or not (the TV checks it's theirs) */
+  "losers/pick": { where: "losersPick", who: "any" },
   /* no host: a captain asks to take an absent teammate off the list; the other captain agrees, or not */
   "ui/mrOut": { where: ["majorityIntro", "majorityQ", "majorityReveal"], who: "any", nohostOnly: true },
   "ui/mrOutOk": { where: ["majorityIntro", "majorityQ", "majorityReveal"], who: "any", nohostOnly: true },

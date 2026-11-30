@@ -51,6 +51,24 @@ function dealerFor(bank: Bank, used: () => Set<string>) {
       majority: (q: G) => q.type === "majority" && Array.isArray(q.options) && q.options.length === 4 && q.options.includes(q.answer) } });
 }
 
+/* Party plays Don't Say the Same as Me best of 6 (its last two prompts, the four-answer
+   one and the coin flip, stay last) and Guess the Cocktail or Dish best of 5. The engine
+   deals Classic's lengths; the legs left over are dropped (Say) or kept back for swaps and
+   tie-breakers (Dish). The host's own picks are the last to go. (key: only that game's, for the losers pick) */
+function partyTrim(g: G, key: string | null, cfg: G = {}) {
+  const trim = (m: G, n: number | undefined, mine: string[] = [], keep = 0) => {
+    if (!m || !n || m.qs.length <= n) return [];
+    const own = new Set(mine), tail: G[] = keep ? m.qs.splice(-keep) : [], cut: G[] = [];
+    while (m.qs.length > n - tail.length) { const i = m.qs.map((q: G) => own.has(q.id)).lastIndexOf(false); cut.unshift(m.qs.splice(i >= 0 ? i : m.qs.length - 1, 1)[0]); }
+    m.qs.push(...tail);
+    m.base = m.qs.length;
+    return cut;
+  };
+  if (!key || key === "saysame") trim(g.saySame, PARTY_LEGS.saysame, cfg.pickSaySame, 2);
+  if (!key || key === "closest") g.mini.spare = [...trim(g.mini, PARTY_LEGS.closest, cfg.pickClosest), ...(g.mini.spare || [])];
+  if ((!key || key === "dish") && g.dishGame) g.dishGame.spare = [...trim(g.dishGame, PARTY_LEGS.dish, cfg.pickDish), ...(g.dishGame.spare || [])];
+}
+
 /* a browser that can play sound at all (the simulator can't: no timers for sounds there) */
 const canPlay = () => typeof window !== "undefined" && !!(window.AudioContext || (window as unknown as { webkitAudioContext?: unknown }).webkitAudioContext);
 
@@ -137,7 +155,8 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
   }, []);   // usedKey only changes with the room code, which remounts the page
   const env = useCallback(() => {
     const bank = st.current.bank!;
-    return { deal: dealerFor(bank, used), settings: seat() };
+    /* (the losers pick: a game dealt as it's picked takes Party's lengths, as at the start) */
+    return { deal: dealerFor(bank, used), settings: seat(), trimPick: (g: G, key: string) => partyTrim(g, key) };
   }, [used]);
 
   /* the lobby: game types nearly out of unplayed questions (the "bank is getting thin" note, on the TV
@@ -395,6 +414,8 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
           : f.go === "dishQ" ? dishTotal(g.dishGame.qs[g.dishGame.i])
           /* (The Comeback's 15 seconds are the game's own, not a Timers setting) */
           : f.go === "comebackQ" ? QMB.COMEBACK_SECS
+          /* the losers pick: 30 seconds (not under the night's intro: its clock starts at Let's go), then the pick shown */
+          : f.go === "losersPick" ? (g.nightIntro ? 0 : QMB.LOSERS_SECS) : f.go === "losersPicked" ? QMB.LOSERS_SHOW
           : f.go === "sayQ" ? T().tSay : f.go === "battleQ" ? (s.nohost ? T().tBattleTyped : T().tBattleHost)
           : ((f.go === "sudden" && g.sdReady) || f.go === "battleTie") && s.nohost ? T().tSudden : 0;
         /* Russian Roulette: the barrel spins first (on the TV and every phone); the clock runs once it stops */
@@ -722,7 +743,8 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
     /* the host moving on past an open contest: that's the host's call */
     if (s.contest && NEXT_MOVES.has(t) && !s.nohost) s.contest = null;
     /* the night's intro: Let's go puts the first round (or game) up; nothing else moves meanwhile */
-    if (t === "ui/introGo") { if (g?.nightIntro) { delete g.nightIntro; s.waitSince = Date.now(); imadNarrate(s); } return; }
+    if (t === "ui/introGo") { if (g?.nightIntro) { delete g.nightIntro; s.waitSince = Date.now(); imadNarrate(s);
+      if (s.screen === "losersPick" && !s.deadline) { s.deadline = Date.now() + QMB.LOSERS_SECS * 1000; s.total = QMB.LOSERS_SECS; } } return; }
     if (g?.nightIntro && t !== "ui/setScore") return;
     if (t === "ui/contestOk") closeContest(!!move.v, true);
     /* the host's Change question: not while a contest or a lifeline is open (an answer already in no longer stops it:
@@ -1227,6 +1249,13 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
       if (s.screen !== was) s.step++;
       return true;
     }
+    /* the losers pick: only the losing team's captain, once */
+    else if (t === "losers/pick") {
+      if (g.losers?.team !== team || g.losers?.picked) return false;
+      if (s.paused && !s.awayPaused) return "The game is paused.";
+      play({ type: t, key: move.key, theme: move.theme, level: move.level });
+      return true;
+    }
     else if (t === "ui/startCall") { if (!s.lifeline?.wait || s.lifeline.team !== team) return false; }
     else if (t === "ui/exit") { /* either captain, with no host */ }
     else if (rule.who === "turn" && turnTeam() !== team) return false;
@@ -1345,9 +1374,12 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
       const team = (t: 0 | 1) => ({ name: cap1(names[t]), captain: cap1(members.find((m) => m.team === t && m.role === "captain")?.name || ""),
         players: members.filter((m) => m.team === t).map((m) => m.name).join(", ") });
       const diff = cleanDiff(cfgIn.difficulty);
-      const minis = (Array.isArray(cfgIn.minis) ? cfgIn.minis : []).filter((k: string) => PARTY_MINIS.includes(k));
+      /* THE LOSERS PICK (30 Nov, the owner): no plan, only how many games and trivia rounds; every game that can play
+         on this bank is on the menu, every theme too (never Know the Host), each dealt at its level when it's picked */
+      const losers = cfgIn.losers && typeof cfgIn.losers === "object" ? cfgIn.losers as G : null;
+      const minis = losers ? [...PARTY_MINIS] : (Array.isArray(cfgIn.minis) ? cfgIn.minis : []).filter((k: string) => PARTY_MINIS.includes(k));
       /* standard rounds can be off (a mini-games-only night), as in Classic */
-      const standard = cfgIn.standard !== false;
+      const standard = losers ? false : cfgIn.standard !== false;
       if (!standard && !minis.length) return;
       const rounds = Math.max(1, Math.min(14, Math.floor(Number(cfgIn.rounds) || 6)));   // 1 to 14 (11 Nov, the owner)
       /* the host's hand-picked questions and per-theme difficulty (only a host can send them: the picker shows answers) */
@@ -1371,22 +1403,11 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
         pickPin: hand("pickPin"), pickAirport: hand("pickAirport"), pickMajority: hand("pickMajority"),
         /* The Comeback (Setup's switch, the owner, 17 Nov): on unless it was switched off (the engine reads g.cfg.comeback) */
         comeback: cfgIn.comeback !== false };
+      if (losers) Object.assign(cfg, { mapLevels: QMB.MAP_ORDER, flagLevels: QMB.FLAG_LEVEL_KEYS, dishLevels: QMB.DISH_LEVEL_KEYS, pinLevels: QMB.PIN_ORDER, airportLevels: QMB.AIRPORT_ORDER,
+        majorityLevels: QMB.MAJORITY_ORDER, seeLevels: QMB.SEE_ORDER, losers: { games: Number(losers.games) || 0, rounds: Number(losers.rounds) || 0,
+          themes: [...new Set(s.bank.bank.filter((q: G) => q.type === "standard" && q.theme && !HOST_ONLY_THEMES.includes(q.theme) && !q.custom).map((q: G) => q.theme as string))].sort() } });
       const g = env().deal.buildGame(cfg);
-      /* Party plays Don't Say the Same as Me best of 6 (its last two prompts, the four-answer
-         one and the coin flip, stay last) and Guess the Cocktail or Dish best of 5. The engine
-         deals Classic's lengths; the legs left over are dropped (Say) or kept back for swaps and
-         tie-breakers (Dish). The host's own picks are the last to go. */
-      const trim = (m: G, n: number | undefined, mine: string[], keep = 0) => {
-        if (!m || !n || m.qs.length <= n) return [];
-        const own = new Set(mine), tail: G[] = keep ? m.qs.splice(-keep) : [], cut: G[] = [];
-        while (m.qs.length > n - tail.length) { const i = m.qs.map((q: G) => own.has(q.id)).lastIndexOf(false); cut.unshift(m.qs.splice(i >= 0 ? i : m.qs.length - 1, 1)[0]); }
-        m.qs.push(...tail);
-        m.base = m.qs.length;
-        return cut;
-      };
-      trim(g.saySame, PARTY_LEGS.saysame, cfg.pickSaySame, 2);
-      g.mini.spare = [...trim(g.mini, PARTY_LEGS.closest, cfg.pickClosest), ...(g.mini.spare || [])];
-      if (g.dishGame) g.dishGame.spare = [...trim(g.dishGame, PARTY_LEGS.dish, cfg.pickDish), ...(g.dishGame.spare || [])];
+      partyTrim(g, null, cfg);
       /* The engine always plays "hosted" here: with no host the TV is the host
          (it checks the answers), so steals and buzzers work as with one. */
       g.hostless = false;
@@ -1843,6 +1864,9 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
         if (["miniQ", "flagQ", "mapQ", "sayQ", "pinQ", "airportQ", "majorityQ", "rouletteQ", "stakesQ", "seeQ", "foolWrite", "foolPick", "comebackQ"].includes(s.screen)) reveal();
         /* Secret Stakes: time's up on the bets: a team that didn't bet takes the safe one (Easy, the first theme) */
         else if (s.screen === "stakesPick") play({ type: "stakes/lock" });
+        /* the losers pick: no pick in time, one at random (at Medium); the pick shown, then it starts */
+        else if (s.screen === "losersPick") play({ type: "losers/pick", auto: true });
+        else if (s.screen === "losersPicked") play({ type: "losers/go" });
         else if (s.screen === "battleQ" && s.nohost) { s.toast = { id: ++s.toastN, text: "Time's up." }; play({ type: "battle/mark", got: false, said: "", review: s.nohost }); }   // (the review after the last one, as a typed answer gets: the 4 Nov audit, 1.14)
         else if (s.screen === "battleTie" && s.nohost) play({ type: "battle/tbWin", w: "none" });
         else if (s.screen === "dishQ") play({ type: "dish/timeUp" });

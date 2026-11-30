@@ -154,6 +154,24 @@ export function dumpMany(bank: { bank: Q[]; never?: unknown[] }) {
         if (was >= 0 && was !== a && was !== b) { S.places[was] = 3; S.award[was] = 6; S.pts[was] = Math.max(0, best - 1); }
         S.places[a] = 1; S.places[b] = 1; S.award[a] = 10; S.award[b] = 10; S.pts[a] = best; S.pts[b] = best;
         got[`m${k}.summary.flag.extra.tied.a`] = c; } }
+    /* THE LOSERS PICK (30 Nov: light testing, only when asked: QMB_LOSERS=1 npm run screens -- losers): the night's intro,
+       the first pick (Team A's), a later one by the last team with every theme and game on the menu and two themes played,
+       and what they picked; the longest names */
+    if (process.env.QMB_LOSERS) {
+      const s2 = L.newNight(teams, { sudden: decks.sudden }, [], {});
+      const offer = (["majority", "flag", "airport", "map", "closest", "pin", "say", "dish", "see", "fool", "roulette", "stakes"] as L.ManyKey[]);
+      s2.losers = { games: 8, rounds: 4, offer, themes: (every as string[]).slice().sort(), team: 0, picks: teams.map(() => 0), log: [] };
+      s2.intro = true; L.losersAsk(s2, now);
+      const snap2 = (extra: string) => { const { pub } = buildMany(s2); got[`m${k}.${pub.screen}${(pub as { intro?: unknown }).intro ? ".intro" : ""}${extra}.a`] = { pub: JSON.parse(JSON.stringify(pub)), secret: { step: s2.step }, now }; };
+      snap2(""); delete s2.intro; s2.deadline = now + 22000; snap2(".first");
+      s2.minis.push({ key: "flag", qs: (decks.flag || []).slice(0, 10), i: 0, wins: Array(k).fill(0), right: Array(k).fill(0), of: Array(k).fill(0), pts: Array(k).fill(0) });
+      L.losersShow(s2, now, { key: "flag", level: "hard", team: 0 }); snap2(".game");
+      s2.screen = "summary"; s2.teams.forEach((t, i) => { t.score = 30 - i * 3; });
+      s2.losers.log.push({ theme: "History", level: "easy", team: 1 }, { theme: "Music", level: "medium", team: 2 });
+      s2.mi = s2.minis.length; L.losersAsk(s2, now); s2.deadline = now + 18000; snap2(".later");
+      s2.minis.push({ key: "quiz", qs: (decks.quiz || []).slice(0, 4), i: 0, wins: Array(k).fill(0), right: Array(k).fill(0), of: Array(k).fill(0), pts: Array(k).fill(0) });
+      L.losersShow(s2, now, { theme: "Mythology & Folklore", level: "expert", team: s2.losers.team, auto: true }); snap2(".trivia");
+    }
   }
   return got;
 }

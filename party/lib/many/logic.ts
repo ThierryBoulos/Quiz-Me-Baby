@@ -88,8 +88,14 @@ export type MiniM = { key: ManyKey; qs: Q[]; i: number; wins: number[]; right: n
 /* the night's numbers for the awards: legs placed 1st and 2nd, the fastest right flags, Drop the Pin's km
    (and how many pins), the run of 1st places now (on fire at 3; a new game starts cold) and the best run */
 export type Stats = { firsts: number[]; seconds: number[]; fastest: number[]; km: number[]; kmN: number[]; run: number[]; best: number[]; far?: { km: number; team: number; note?: string } };
-export type Screen = "intro" | "pick" | "q" | "reveal" | "summary" | "final";   // pick: Secret Stakes' bets; Fool Me Twice's picks (after "q", the lies)
+export type Screen = "intro" | "pick" | "q" | "reveal" | "summary" | "final" | "losersPick" | "losersPicked";   // (the losers pick: 30 Nov)   // pick: Secret Stakes' bets; Fool Me Twice's picks (after "q", the lies)
+/* THE LOSERS PICK (30 Nov, the owner): how many games and trivia picks (a trivia pick plays two rounds of its theme,
+   as one game); what can still be picked; who picks, how many each team has had, and every pick so far. cfg: the deal's
+   settings, so a pick is dealt the same way as the night was (lib/many/useTvMany.ts) */
+export type LosersM = { games: number; rounds: number; offer: ManyKey[]; themes: string[]; team: number; picks: number[];
+  log: { key?: ManyKey; theme?: string; level: string | null; team: number; auto?: boolean }[]; picked?: boolean; cfg?: Record<string, unknown> };
 export type StateM = {
+  losers?: LosersM;
   /* the room's reactions on a game's result (lib/react.ts): not kept, they're over in seconds */
   rx?: { key: string; n: Record<string, number>; list: Reaction[]; seq: number };
   v: 2; teams: TeamM[]; minis: MiniM[]; mi: number; screen: Screen; step: number;
@@ -739,13 +745,15 @@ export function next(s: StateM, now: number, t: Timers) {
     /* the comeback: looked at once, when half the night's games are played and at least two are left. A team is in it
        when it's too far behind to catch up: its gap to the leader is more than COMEBACK_GAP of what it could still
        win back (a game can win back 1st place's points less last place's). Its three questions go in right here */
-    if (s.cbQs && !s.cbDone) { const k = s.teams.length, G = s.minis.filter((x) => !extraGame(x.key)).length, left = G - s.mi;
+    if (s.cbQs && !s.cbDone) { const k = s.teams.length, G = s.losers ? s.losers.games + s.losers.rounds : s.minis.filter((x) => !extraGame(x.key)).length, left = G - s.mi;
       if (s.mi >= Math.ceil(G / 2)) { s.cbDone = true;
         const spread = PLACE_PTS[0] - PLACE_PTS[k - 1];   // (what one game can win back on the leader; the gap is never under two of them)
         /* (the room a team that makes it keeps under the teams that weren't playing for it: a game's worth, 4 points at least: 26 Nov) */
         const plan = left >= 2 ? QMB.comebackPlan(s.teams.map((x) => x.score), spread * left, QMB.COMEBACK_MIN_GAMES * spread, QMB.comebackRoom(spread)) as { teams: number[]; target: (number | null)[]; room: number } | null : null;
         if (plan) s.minis.splice(s.mi, 0, { key: "comeback", qs: s.cbQs, i: 0, wins: n(k), right: n(k), of: n(k), pts: n(k), only: [...plan.teams].sort((a, b) => s.teams[b].score - s.teams[a].score || a - b),
           cb: { target: plan.target, room: plan.room, before: s.teams.map((x) => x.score), out: s.teams.map(() => false) } }); } }
+    /* the losers pick: no game queued, and picks still to make: the losing team picks the next one */
+    if (s.losers && s.mi >= s.minis.length && losersOpen(s)) { losersAsk(s, now); return true; }
     /* the last game played and teams tied at the top: sudden death between them, with the questions held back */
     if (s.mi >= s.minis.length) { const top = Math.max(...s.teams.map((x) => x.score)), tied = s.teams.map((x, i) => (x.score === top ? i : -1)).filter((i) => i >= 0);
       if (tied.length > 1 && top > 0 && (s.spare || []).length) { const k = s.teams.length;
@@ -754,6 +762,36 @@ export function next(s: StateM, now: number, t: Timers) {
   }
   return false;
 }
+/* ---- THE LOSERS PICK, 3 to 8 teams (the 2-team rules: engine/core.js losersOffer and losersWho) ---- */
+export const LOSERS_LAST_M: ManyKey[] = ["stakes"];
+export function losersOfferM(s: StateM) {
+  const L = s.losers!, games = L.log.filter((p) => p.key).length, rounds = L.log.filter((p) => p.theme).length;
+  const left = { games: L.games - games, rounds: L.rounds - rounds }, last = left.games + left.rounds === 1;
+  const had = new Set(L.log.map((p) => p.key || p.theme));
+  let G = left.games > 0 ? L.offer.filter((k) => !had.has(k)) : [];
+  const T = left.rounds > 0 ? L.themes.filter((t) => !had.has(t)) : [];
+  const rest = G.filter((k) => !LOSERS_LAST_M.includes(k));
+  if (!last && (rest.length || T.length)) G = rest;
+  return { games: G, themes: T, left, last };
+}
+const losersOpen = (s: StateM) => { const O = losersOfferM(s); return O.games.length > 0 || O.themes.length > 0; };
+/* last on the night's scores; tied, the team that has picked least; then one that didn't pick last; then the first */
+export function losersWhoM(s: StateM) {
+  const L = s.losers!, prev = L.log.length ? L.log[L.log.length - 1].team : -1;
+  return s.teams.map((_, i) => i).sort((a, b) => (s.teams[a].score - s.teams[b].score) || (L.picks[a] - L.picks[b]) || (Number(a === prev) - Number(b === prev)) || (a - b))[0];
+}
+/* the pick screen: who picks, and their 30 seconds (none under the night's intro: they start at Let's go) */
+export function losersAsk(s: StateM, now: number) {
+  const L = s.losers!; L.team = L.log.length ? losersWhoM(s) : 0; L.picked = false;
+  s.screen = "losersPick"; s.toast = null; s.step++;
+  s.deadline = s.intro ? null : now + QMB.LOSERS_SECS * 1000; s.total = QMB.LOSERS_SECS; s.left = 0;
+}
+/* picked (the game is dealt and queued by the TV): the pick shown for a moment, then its intro */
+export function losersShow(s: StateM, now: number, p: LosersM["log"][number]) {
+  const L = s.losers!; L.log.push(p); L.picks[p.team]++; L.picked = true;
+  s.screen = "losersPicked"; s.deadline = now + QMB.LOSERS_SHOW * 1000; s.total = QMB.LOSERS_SHOW; s.step++;
+}
+
 /* a game's result: its places (the tally, or Majority Rules' share right), paid by PLACE_PTS. A team that scored
    nothing in the game (no answer that placed, no right answer; Roulette's bullet can take it below 0) is last and
    gets the last place's points: 3 with 8 teams, 4 with 5, 6 with 3 (17 Nov, the owner: it used to get nothing, which
