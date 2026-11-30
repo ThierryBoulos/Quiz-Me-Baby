@@ -2593,9 +2593,9 @@ html[data-motion="off"] .aws-it { animation: none; }
 .wsw-t thead th { font-weight: 800; color: var(--color-ink-3); }
 .wsw-t thead button { width: 100%; min-height: 26px; border-radius: 6px; font: inherit; color: inherit; }
 .wsw-t thead button.on { background: var(--color-gold); color: #15172a; }
-.wsw-t .wsw-n { width: 30%; text-align: left; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: 4px; }
+.wsw-t .wsw-n { text-align: left; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: 4px; }
 .wsw-t .wsw-r { width: 13%; text-align: right; font-weight: 800; white-space: nowrap; }
-.wsw-t .wsw-n > span:first-child { display: inline-flex; vertical-align: -2px; margin-right: 3px; }
+.wsw-t .wsw-n > span:first-child { display: inline-grid; place-items: center; vertical-align: middle; position: relative; top: -1px; margin-right: 4px; line-height: 1; }
 .wsw-t tr.wsw-team > * { border-top: 1px solid rgba(255,255,255,.28); }
 .wsw-t td.ok { color: var(--color-ok); font-weight: 800; }
 .wsw-t td.no { color: var(--color-no); }

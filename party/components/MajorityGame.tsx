@@ -238,7 +238,7 @@ export function MajorityPad({ code, me, qid, k, options, onList, why, up, answer
 export function WhoSaidWhat({ log, teams }: { log?: MrLog; teams: MrTeam[] }) {
   const [open, setOpen] = useState(false), [qi, setQi] = useState<number | null>(null);
   if (!log || !log.qs.length) return null;
-  const n = log.qs.length, sel = qi != null && qi < n ? qi : n - 1, Q = log.qs[sel];
+  const n = log.qs.length, sel = qi != null && qi < n ? qi : n - 1, Q = log.qs[sel], qw = Math.min(8, 57 / n);
   const right = (p: (number | null)[]) => p.filter((x, i) => x != null && x === log.qs[i].a).length, of = (p: (number | null)[]) => p.filter((x) => x != null).length;
   const by = (k: number) => log.who.filter((w) => w.p[sel] === k);
   return (
@@ -247,6 +247,8 @@ export function WhoSaidWhat({ log, teams }: { log?: MrLog; teams: MrTeam[] }) {
       {open && (
         <div className="wsw card w-full">
           <table className="wsw-t">
+            {/* (each question's column the same narrow width however many so far; the names get the rest) */}
+            <colgroup><col style={{ width: `${100 - 13 - n * qw}%` }} />{log.qs.map((_, i) => <col key={i} style={{ width: `${qw}%` }} />)}<col style={{ width: "13%" }} /></colgroup>
             <thead><tr><th className="wsw-n" scope="col">Player</th>
               {log.qs.map((_, i) => <th key={i} scope="col"><button type="button" className={i === sel ? "on" : ""} aria-pressed={i === sel} aria-label={`Question ${i + 1}`} onClick={() => setQi(i)}>{i + 1}</button></th>)}
               <th scope="col" className="wsw-r">Right</th></tr></thead>
