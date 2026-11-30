@@ -78,9 +78,9 @@ export function PhoneMomentsMany({ pub }: { pub: PubMany }) {
 export function PhonePeeks({ teams, sent, on }: { teams: { color: string }[]; sent: boolean[]; on: boolean }) {
   const noTv = useNoTv(), picks = useMascotPicks();
   if (!noTv || !on) return null;
-  const k = teams.length, size = k > 4 ? 36 : k > 2 ? 44 : 56;
+  const k = teams.length, size = k > 4 ? 32 : k > 2 ? 44 : 56;
   return (
-    <div className="ph-peeks" aria-hidden style={{ height: Math.round(size * 0.8) }}>
+    <div className={"ph-peeks" + (k > 4 ? " many" : "")} aria-hidden style={{ height: Math.round(size * 0.8) }}>
       {teams.map((t, i) => (
         <span key={i} className={"ph-peek" + (sent[i] ? " up" : "")} style={{ width: size }}>
           <Mascot kind={mascotOf(picks, i)} color={t.color} size={size} mood={sent[i] ? "sent" : "idle"} delay={i * 0.4} />
