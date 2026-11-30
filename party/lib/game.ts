@@ -6,6 +6,7 @@ export type Two<T> = [T, T];
 export type MiniKey = "closest" | "flag" | "dish" | "map" | "auction" | "saysame" | "pin" | "airport" | "majority" | "roulette" | "battle" | "stakes" | "see" | "fool";
 /* a spot on the earth (Drop the Pin), in degrees */
 export type LatLon = { lat: number; lon: number };
+import type { MrLog } from "./minis/majority";
 import { QMB } from "./engine";
 import type { RrPub } from "./roulette";
 import type { FoolPub, FoolSum } from "./fool";
@@ -75,6 +76,7 @@ export type Pub = {
      taken off), and with no host a captain asking to take an absent teammate off (the other captain agrees).
      Then, the list fixed: the names on it, the four answers, how many have answered, and at the reveal how
      each team answered; the running totals. */
+  mrLog?: MrLog;                                  // Majority Rules: who said what, the questions so far (the host's table, 30 Nov)
   majority?: {
     list?: { name: string; team: 0 | 1; here: boolean; out?: boolean }[];
     ask?: { name: string; team: 0 | 1; until: number } | null;

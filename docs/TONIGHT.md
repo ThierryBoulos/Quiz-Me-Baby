@@ -24,6 +24,11 @@ Cleared each morning once the owner has the report.
 - Final screen: the winner's moment (components/FinalShow.tsx): 2 teams the close-up with a worn crown and the scores on the sides, 3-8 the podium on rays (2nd and 3rd the same height, names inside); winner happy, the rest sad; TV, and every phone with no TV; then straight into the chart (no sign in between); the chart's names get the room on the right
 - Awards: One-way traffic is Biggest win; Furthest pin names the team only; no spoon (golden traces updated for the award lines only)
 - Game time: a few seconds more per game and round for the leaderboard and the new visuals; the losers pick's estimate counts ~30 s per pick (lib/estimate.ts)
+- Awards: the trophy shelf, one at a time (components/AwardShelf.tsx), TV and phones, every setup; a card behind each while it's up big; up to 8 with 3-8 teams; no celebration march on the final screen
+- Slide up (the flag and the question gliding into the reveal): tried and backed out, the owner's no (kept in docs/LATER.md)
+- Sounds, the owner's picks (lib/sound.ts): Game-show stab at every game's title, Shuffle and ding on the leaderboard, Sneaky on a steal, Drumroll then fanfare at the winner's moment, the Lounge (no snare, a walking bass) while the losers pick; TV only, as before
+- Majority Rules' reveal, every setup: wrong first, right last (the wrong answers shake and sink one at a time, the fewest picks first, then the right one lights up); 3-8 teams' answers: the wrong calls land together, then the right ones one by one, the fastest first, each with a bounce (components/TeamCalls.tsx answerLast nr)
+- Majority Rules: "Who said what", a small button for the host (with no host, both captains) at each reveal and the result: every player in their team's colour, ✓ ✗ – per question, tap a number for who picked which (lib/minis/majority.ts mrEntry/mrLog, components/MajorityGame.tsx WhoSaidWhat)
 
 ## 29 Nov
 - Peeks: one team at a time, then together at each team's own spot, top and sides, every game (TV, both setups)

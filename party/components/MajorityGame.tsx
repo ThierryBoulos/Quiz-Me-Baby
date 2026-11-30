@@ -6,7 +6,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { Dot } from "./many/PartsMany";
-import { MAJ } from "@/lib/minis/majority";
+import { MAJ, type MrLog } from "@/lib/minis/majority";
 import { sendAction, newTap } from "@/lib/supabase";
 import { buzzHand } from "./PhoneBits";
 import { d } from "./TvBits";
@@ -133,7 +133,7 @@ export function MajorityTv({ question, options, teams, answered, clock, sent }: 
    four, the room's from five); the fact; a player right every time; how each team did on this one ---- */
 /* (28 Nov, the owner's yes to the ideas from Fibbage, motion only: the picks climb from 0 first, then the wrong answers
    dim one by one and the right one lights up, then the fact and how each team did) */
-const CLIMB = 0.9;
+const CLIMB = 0.9, MR_STEP = 0.7;
 function Climb({ n }: { n: number }) {
   const [v, setV] = useState(() => (motionOff() ? n : 0));
   useEffect(() => {
@@ -149,25 +149,29 @@ export function MajorityRevealTv({ question, options, answer, notes, teams, byTe
   byTeam?: number[][]; counts?: number[]; right: number[]; of: number[]; fire?: { name: string; n: number }[];
 }) {
   const k = teams.length, many = k > 4, n = (question || "").length, picks = useMascotPicks();
+  /* wrong first, right last (idea 4, option B: the owner, 30 Nov): once the counts are in, the wrong answers drop away one
+     at a time, the fewest picks first, then the right one lights up; the rest of the screen after it */
+  const tot = (i: number) => counts?.[i] ?? (byTeam?.[i] || []).reduce((a, x) => a + x, 0);
+  const wrong = options.map((_, i) => i).filter((i) => options[i] !== answer).sort((a, b) => tot(a) - tot(b) || a - b);
+  const outAt = (i: number) => CLIMB + 0.35 + wrong.indexOf(i) * MR_STEP, winAt = CLIMB + 0.35 + wrong.length * MR_STEP + 0.1, after = winAt + 0.8;
   return (<>
     <div className="font-bold max-w-[1400px]" style={{ fontSize: many ? (n > 90 ? 36 : 44) : n > 90 ? 40 : 50, lineHeight: 1.12 }}>{question}</div>
     <div className={"grid grid-cols-2 w-full max-w-[1400px] " + (many ? "gap-4" : "gap-5")}>{options.map((o, i) => { const ok = answer === o;
-      const j = options.filter((x, m) => m < i && x !== answer).length;
-      const total = counts?.[i] ?? (byTeam?.[i] || []).reduce((a, x) => a + x, 0);
+      const total = tot(i);
       return (
-        <div key={o} className={"mr-tv-opt rev " + (ok ? "ok mr-win" : "dim mr-out")} style={d(CLIMB + (ok ? 0.75 : 0.12 + j * 0.2))}>
+        <div key={o} className={"mr-tv-opt rev " + (ok ? "ok mr-win" : "dim mr-out")} style={d(ok ? winAt : outAt(i))}>
           <span className="flex-1 min-w-0"><bdi>{o}</bdi></span>
           {many || !byTeam ? <span className="shrink-0 text-26 mr-counts flex items-baseline gap-2" style={{ animationDelay: "0s" }} aria-label={`${total} picked it`}><b><Climb n={total} /></b><span className="text-18 text-[var(--color-ink-2)]">{total === 1 ? "pick" : "picks"}</span></span>
             : <span className={"flex shrink-0 mr-counts " + (k > 2 ? "gap-3 text-22" : "gap-5 text-26")} style={{ animationDelay: "0s" }} aria-label={teams.map((t, m) => `${bare(t.name)} ${byTeam[i]?.[m] ?? 0}`).join(", ")}>{teams.map((t, m) => (
               /* (2 teams: each one's mascot; 3 or 4: each one's letter, people can't tell the colours apart: 29 Nov, the owner) */
               <span key={m} className="flex items-center gap-1.5">{k > 2 ? <Dot t={m} color={t.color} size={24} /> : <Mascot kind={mascotOf(picks, m)} color={t.color} size={28} delay={m * 0.37} />}<b className="tabular-nums"><Climb n={byTeam[i]?.[m] ?? 0} /></b></span>))}</span>}
         </div>); })}</div>
-    {notes && <div className="max-w-[1300px] leading-snug -mt-1 beat" style={{ ["--beat" as string]: CLIMB + 1.2 + "s", color: "var(--color-gold)", fontSize: many ? 24 : 26 }}>{notes}</div>}
-    {fire && fire.length > 0 && <div className="text-26 font-bold enter">{fire.map((f) => <span key={f.name} className="mx-3"><span className="flame">🔥</span><bdi>{f.name}</bdi> · {f.n} in a row</span>)}</div>}
+    {notes && <div className="max-w-[1300px] leading-snug -mt-1 beat" style={{ ["--beat" as string]: after + "s", color: "var(--color-gold)", fontSize: many ? 24 : 26 }}>{notes}</div>}
+    {fire && fire.length > 0 && <div className="text-26 font-bold beat" style={{ ["--beat" as string]: after + 0.2 + "s" }}>{fire.map((f) => <span key={f.name} className="mx-3"><span className="flame">🔥</span><bdi>{f.name}</bdi> · {f.n} in a row</span>)}</div>}
     {/* this question, team by team; the game so far is in the bar at the top */}
     {/* ("This one:" on the left, the teams lined up in columns beside it; 3 teams or more, each with its letter: 29 Nov,
         the owner, "align the teams and move 'this one' on the left", "keep the letters") */}
-    <div className="flex items-start gap-x-5 max-w-[1200px] beat" style={{ ["--beat" as string]: CLIMB + 1.4 + "s", fontSize: many ? 20 : k > 2 ? 24 : 26 }}>
+    <div className="flex items-start gap-x-5 max-w-[1200px] beat" style={{ ["--beat" as string]: after + 0.2 + "s", fontSize: many ? 20 : k > 2 ? 24 : 26 }}>
       <span className="text-[var(--color-ink-2)] whitespace-nowrap">This one:</span>
       <span className={"grid gap-y-1 " + (k > 2 ? "grid-cols-2 gap-x-8" : "grid-cols-2 gap-x-10")}>
         {teams.map((t, i) => <span key={i} className="whitespace-nowrap inline-flex items-center gap-2 justify-self-start">{k > 2 && <Dot t={i} color={t.color} size={many ? 20 : 24} />}<span><b style={{ color: t.color }}><bdi>{t.name}</bdi></b> {right[i] ?? 0} of {of[i] ?? 0} right</span></span>)}
@@ -224,5 +228,42 @@ export function MajorityPad({ code, me, qid, k, options, onList, why, up, answer
         {order.map((o) => <button key={o} type="button" className="btn btn-lg btn-block mr-opt" disabled={disabled} onClick={() => tap(o)}><bdi>{o}</bdi></button>)}
       </div>
       <p className="text-center text-12 text-[var(--color-ink-3)]">One tap, and it&rsquo;s locked.</p>
+    </div>);
+}
+
+/* ---- who said what (30 Nov, the owner: "a very small button… a table… with colored names so that we know who's on which
+   team. This will help with hosting real sessions"): the host's phone (with no host, the captains'), at each reveal and
+   at the result. A small button; open, a table of every player (in their team's colour) and each question so far: ✓
+   right, ✗ wrong, – no answer, blank not counted on it. Tap a question's number for who picked which answer ---- */
+export function WhoSaidWhat({ log, teams }: { log?: MrLog; teams: MrTeam[] }) {
+  const [open, setOpen] = useState(false), [qi, setQi] = useState<number | null>(null);
+  if (!log || !log.qs.length) return null;
+  const n = log.qs.length, sel = qi != null && qi < n ? qi : n - 1, Q = log.qs[sel];
+  const right = (p: (number | null)[]) => p.filter((x, i) => x != null && x === log.qs[i].a).length, of = (p: (number | null)[]) => p.filter((x) => x != null).length;
+  const by = (k: number) => log.who.filter((w) => w.p[sel] === k);
+  return (
+    <div className="flex flex-col items-center gap-2 w-full">
+      <button type="button" className="btn btn-sm btn-ghost wsw-btn" aria-expanded={open} onClick={() => setOpen((o) => !o)}>{open ? "Hide who said what" : "Who said what"}</button>
+      {open && (
+        <div className="wsw card w-full">
+          <table className="wsw-t">
+            <thead><tr><th className="wsw-n" scope="col">Player</th>
+              {log.qs.map((_, i) => <th key={i} scope="col"><button type="button" className={i === sel ? "on" : ""} aria-pressed={i === sel} aria-label={`Question ${i + 1}`} onClick={() => setQi(i)}>{i + 1}</button></th>)}
+              <th scope="col" className="wsw-r">Right</th></tr></thead>
+            {/* (3 teams or more: each team's letter too, the colours alone are hard to tell apart; a line between teams) */}
+            <tbody>{log.who.map((w, j) => (
+              <tr key={w.n} className={j > 0 && log.who[j - 1].t !== w.t ? "wsw-team" : ""}><th scope="row" className="wsw-n" style={{ color: teams[w.t]?.color }}>{teams.length > 2 && <Dot t={w.t} color={teams[w.t]?.color || ""} size={13} />}<bdi>{w.n}</bdi></th>
+                {w.p.map((p, i) => <td key={i} className={(i === sel ? "sel " : "") + (p == null ? "" : p === log.qs[i].a ? "ok" : p < 0 ? "none" : "no")}>{p == null ? "" : p === log.qs[i].a ? "✓" : p < 0 ? "–" : "✗"}</td>)}
+                <td className="wsw-r">{right(w.p)}/{of(w.p)}</td></tr>))}</tbody>
+          </table>
+          {/* the question picked above: what each answer got, and from whom */}
+          <div className="wsw-q">
+            <p className="text-13 text-[var(--color-ink-2)] leading-snug"><b>{sel + 1}.</b> {Q.q}</p>
+            {Q.o.map((o, k) => { const L = by(k); return (
+              <p key={k} className={"wsw-o" + (k === Q.a ? " ok" : "")}><b>{k === Q.a ? "✓ " : ""}<bdi>{o}</bdi>:</b>{" "}
+                {L.length ? L.map((w, j) => <span key={w.n} style={{ color: teams[w.t]?.color }}><bdi>{w.n}</bdi>{j < L.length - 1 ? ", " : ""}</span>) : <span className="text-[var(--color-ink-3)]">nobody</span>}</p>); })}
+            {by(-1).length > 0 && <p className="wsw-o"><b>No answer:</b> {by(-1).map((w, j, L) => <span key={w.n} style={{ color: teams[w.t]?.color }}><bdi>{w.n}</bdi>{j < L.length - 1 ? ", " : ""}</span>)}</p>}
+          </div>
+        </div>)}
     </div>);
 }

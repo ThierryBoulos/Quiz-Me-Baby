@@ -29,11 +29,11 @@ export function MapTv({ map, clock, sent }: { map?: MapPub; clock?: ReactNode; s
 
 /* the TV's reveal (the 3-to-8 design in every setup, item 12): the map redrawn with its key (bigger up to four teams),
    the title on its tile, the fact, each team's call, who takes it */
-export function MapRevealTv({ map, answer, notes, dense, rows, head, headStyle, k = 2 }: {
+export function MapRevealTv({ map, answer, notes, dense, rows, head, headStyle, k = 2, nr = 0 }: {
   map?: MapPub; answer: string; notes?: string | null; dense?: boolean; rows?: ReactNode; head?: { text: string; color: string }; headStyle?: CSSProperties;
-  k?: number;   // how many teams: their answers come in first, then the map's title (components/TeamCalls answerLast, 28 Nov)
+  k?: number; nr?: number;   // how many teams: their answers come in first, then the map's title (components/TeamCalls answerLast, 28 Nov)
 }) {
-  const n = answer.length, at = answerLast(k);
+  const n = answer.length, at = answerLast(k, nr);
   return (<>
     {map && <MapView id={map.id} rev={map.rev} reveal maxH={dense ? 120 : 240} still />}
     <div className="ans-board display beat slam leading-none max-w-[1160px] text-center" style={{ ["--beat" as string]: 0.15 + at.board + "s", fontSize: n > 34 ? (dense ? 40 : 44) : n > 24 ? (dense ? 44 : 56) : dense ? 64 : 80, color: "var(--color-gold)" }}>{answer}</div>

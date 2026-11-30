@@ -493,6 +493,9 @@ html[data-motion="off"] .confetti { display: none; }
 .verdict.stamped { display: inline-block; padding: .1em calc(.34em - .08em) .06em .34em; line-height: 1; border: 2px solid currentColor; border-radius: 7px; transform: rotate(-4deg);
   animation: stampIn .38s cubic-bezier(.2,1.5,.4,1) both; animation-delay: calc(var(--beat) + var(--d, 0s) + var(--calls, 0s) + .12s); }
 /* (the points beside a call that comes in late: with the stamp) */
+/* (3 to 8 teams: a right team's box gives a little bounce as its stamp lands, one after another: 30 Nov) */
+.call-pop { animation: beatIn .42s var(--ease) both, callPop .5s cubic-bezier(.3,1.6,.5,1) both; animation-delay: calc(var(--beat) + var(--d, 0s)), calc(var(--beat) + var(--d, 0s) + var(--calls, 0s) + .1s); }
+@keyframes callPop { 0% { transform: none; } 40% { transform: scale(1.1) translateY(-6px); } 100% { transform: none; } }
 .calls-late { animation: beatIn .3s var(--ease) both; animation-delay: calc(var(--beat) + var(--d, 0s) + var(--calls, 0s) + .25s); }
 @keyframes stampIn { from { opacity: 0; transform: rotate(-14deg) scale(2.4); } to { opacity: 1; transform: rotate(-4deg) scale(1); } }
 .x2 { display: inline-block; font-family: var(--font-display); color: var(--color-gold); border: 3px solid var(--color-gold); border-radius: 10px; padding: 0 .2em; font-size: .72em; line-height: 1.05;
@@ -560,11 +563,13 @@ html[data-motion="off"] .confetti { display: none; }
 @keyframes fadeLate { from { opacity: 0; } to { opacity: 1; } }
 /* ---- batch 2: each game its own moment ---- */
 /* Majority Rules: the wrong answers drop away one after another, then the right one lights up; the counts last */
-.mr-out { animation: mrOut .45s var(--ease) both; animation-delay: var(--d, 0s); }
-@keyframes mrOut { from { opacity: 1; transform: none; filter: none; } to { opacity: .5; transform: translateY(8px) scale(.96); filter: saturate(.4); } }
+/* (wrong first, right last: each wrong one gives a little shake, then sinks; the right one, last, lights up: 30 Nov) */
+.mr-out { animation: mrOut .6s var(--ease) both; animation-delay: var(--d, 0s); }
+@keyframes mrOut { 0% { opacity: 1; transform: none; filter: none; } 25% { opacity: 1; transform: translateX(-7px) rotate(-1deg); filter: none; }
+  45% { transform: translateX(6px) rotate(.8deg); } 100% { opacity: .45; transform: translateY(10px) scale(.94); filter: saturate(.3); } }
 .mr-win { animation: mrWin .7s var(--ease) both; animation-delay: var(--d, 0s); }
 @keyframes mrWin { 0% { background: transparent; border-color: var(--line); box-shadow: none; transform: none; }
-  45% { transform: scale(1.05); box-shadow: 0 0 0 6px rgba(61,220,151,.25), 0 0 44px rgba(61,220,151,.45); }
+  45% { transform: scale(1.08); box-shadow: 0 0 0 7px rgba(61,220,151,.28), 0 0 54px rgba(61,220,151,.5); }
   100% { transform: none; box-shadow: 0 0 0 3px rgba(61,220,151,.18), 0 0 30px rgba(61,220,151,.3); } }
 .mr-counts { animation: beatIn .4s var(--ease) both; animation-delay: 1.05s; }
 /* a number that changes bumps */
@@ -2579,3 +2584,23 @@ html[data-motion="off"] .fs-conf { display: none; }
 .aws.phone .cup { width: 44px; height: 44px; } .aws.phone .cup .msc { width: 30px; left: -22px; }
 .aws.phone .aws-it b { font-size: 10px; } .aws.phone .aws-it span { font-size: 12.5px; } .aws.phone .aws-it i { font-size: 11px; }
 html[data-motion="off"] .aws-it { animation: none; }
+
+/* ---- Majority Rules: who said what, the host's small table (30 Nov) ---- */
+.wsw-btn { font-size: 13px; padding: 4px 12px; min-height: 32px; opacity: .85; }
+.wsw { padding: 10px 8px; display: flex; flex-direction: column; gap: 10px; }
+.wsw-t { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 12px; line-height: 1.2; }
+.wsw-t th, .wsw-t td { padding: 3px 0; text-align: center; border-bottom: 1px solid rgba(255,255,255,.07); }
+.wsw-t thead th { font-weight: 800; color: var(--color-ink-3); }
+.wsw-t thead button { width: 100%; min-height: 26px; border-radius: 6px; font: inherit; color: inherit; }
+.wsw-t thead button.on { background: var(--color-gold); color: #15172a; }
+.wsw-t .wsw-n { width: 30%; text-align: left; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: 4px; }
+.wsw-t .wsw-r { width: 13%; text-align: right; font-weight: 800; white-space: nowrap; }
+.wsw-t .wsw-n > span:first-child { display: inline-flex; vertical-align: -2px; margin-right: 3px; }
+.wsw-t tr.wsw-team > * { border-top: 1px solid rgba(255,255,255,.28); }
+.wsw-t td.ok { color: var(--color-ok); font-weight: 800; }
+.wsw-t td.no { color: var(--color-no); }
+.wsw-t td.none { color: var(--color-ink-3); }
+.wsw-t td.sel { background: rgba(245,197,24,.12); }
+.wsw-q { display: flex; flex-direction: column; gap: 4px; text-align: left; }
+.wsw-o { font-size: 13px; line-height: 1.35; overflow-wrap: anywhere; }
+.wsw-o.ok > b { color: var(--color-ok); }

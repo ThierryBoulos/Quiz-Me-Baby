@@ -18,7 +18,7 @@ import { SPIN_MS, rrGot, rrQ, type RrLap } from "../roulette";
 import { SK_BET_BAD, SK_BET_IN, type SkPick } from "../stakes";
 import { CB_NOT_YOURS, CB_OUT } from "../comeback";
 import { FOOL_MAX, foolFact, type FoolFactSum, type FoolOpt } from "../fool";
-import { MAJ } from "../minis/majority";
+import { MAJ, mrEntry, type MrEntry } from "../minis/majority";
 import { FOOL } from "../minis/fool";
 import type { Reaction } from "../react";
 
@@ -82,6 +82,7 @@ export type MiniM = { key: ManyKey; qs: Q[]; i: number; wins: number[]; right: n
      and at its end who made it and the scores after */
   cb?: { target: (number | null)[]; room?: number; before: number[]; out: boolean[]; made?: boolean[]; after?: number[] };
   words?: { w: string; ok: boolean }[][];         // Don't Say the Same: each team's word every time, and whether it scored, for its pile of word cards at the result
+  mrLog?: MrEntry[];                              // Majority Rules: who said what, question by question (the host's table)
   fired?: number; had?: string[][];               // Russian Roulette: bullets that hit a team so far; each team's themes so far
   /* Secret Stakes: one bet (fixed at its start), what each team has won or lost, and every round's bets */
   unit?: number; net?: number[]; log?: { i: number; themes: string[]; picks: SkPick[]; ok: boolean[]; bet: number[]; delta: number[]; before: number[] }[] };
@@ -687,6 +688,7 @@ export function next(s: StateM, now: number, t: Timers) {
       const q = qOf(s);
       /* (run: right in a row, for the flame on the reveal: as with 2 teams, 25 Nov) */
       QMB.majorityWho(s.who, s.roster, s.votes, q);
+      if (q) m.mrLog = [...(m.mrLog || []), mrEntry(s.roster, s.votes, q as { question?: string; answer: string; options?: string[] })];   // (who said what: the host's table)
     } else if (m.key === "roulette") {
       /* the lap's points (as the calls stand), the bullet, and the themes each team has had (the next spin avoids them) */
       /* (the engine's settle, the same as with 2 teams: 27 Nov, the merge) */

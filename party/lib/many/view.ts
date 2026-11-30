@@ -17,6 +17,7 @@ import { foolSum, type FoolPub, type FoolSum } from "../fool";
 import { extraGame } from "./logic";
 import type { ComebackPub } from "../comeback";
 import { MAP } from "../minis/map";
+import { mrEntry, mrLog, type MrLog } from "../minis/majority";
 import { SAY } from "../minis/say";
 import { liveReactions, reactScreenMany, type Reaction } from "../react";
 
@@ -80,6 +81,7 @@ export type PubMany = {
   contested?: number[];
   hostGone?: { name: string | null; since: number; openAt: number } | null;   // the night waits for a host (TV time)
   mrOut?: string[];                               // Majority Rules: taken off the list (the host's, at its intro)
+  mrLog?: MrLog;                                  // Majority Rules: who said what, the questions so far (the host's table, 30 Nov)
   mrList?: { name: string; team: number; here: boolean; out?: boolean }[];   // ...every team's list at the intro (who's here, who's off)
   mrAnswered?: [number, number][];                // ...each team's answered, of its list, while a question is up
   mrNot?: { name: string; why: "off" | "back" }[];
@@ -188,7 +190,13 @@ export function buildMany(s: StateM, t?: { stakesPick: number; stakes: number; r
   if (s.hostGone) pub.hostGone = s.hostGone;
   if (s.flags?.length) pub.flags = s.flags.slice(-30);
   if (s.mrOut?.length) pub.mrOut = s.mrOut;
-  if (m?.key === "majority" && s.mrList) pub.mrList = s.mrList;   // (before Start, everyone in the room; after, the fixed list: the host's Take off)
+  if (m?.key === "majority" && s.mrList) pub.mrList = s.mrList;
+  /* who said what (30 Nov, the owner): the questions so far, this one too at its reveal, for the host's small table */
+  if (m?.key === "majority" && (s.screen === "reveal" || s.screen === "summary")) {
+    const q = qOf(s) as { question?: string; answer: string; options?: string[] } | null;
+    const log = mrLog([...(m.mrLog || []), ...(s.screen === "reveal" && q ? [mrEntry(s.roster, s.votes, q)] : [])], s.roster);
+    if (log) pub.mrLog = log;
+  }   // (before Start, everyone in the room; after, the fixed list: the host's Take off)
   if (s.imad) pub.imad = s.imad;
   if (m && q && s.screen === "reveal") {
     /* (sudden death pays the night one point, to the fastest right answer) */

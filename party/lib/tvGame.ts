@@ -34,7 +34,7 @@ import { newState, type TvState } from "./tv/state";
 import { setTeams } from "./many/useTvMany";
 import { saveLobbyDraft, useLobbyShare } from "./tv/lobbyShare";
 import { useFreshLeftShare, type FreshLeft } from "./freshLeft";
-import { MAJ, mrBackOn } from "./minis/majority";
+import { MAJ, mrBackOn, mrEntry } from "./minis/majority";
 import { FOOL } from "./minis/fool";
 import { reactScreen2, takeReaction } from "./react";
 import { rxKey2 } from "./tv/view";
@@ -102,6 +102,8 @@ const mrAllIn = (s: TvState) => { const L = (s.mrList || []).filter((e) => !e.of
 function mrWho(s: TvState) {
   const g = s.g, q = currentQ(s); if (!g?.majorityGame || !s.mrList) return;
   g.majorityGame.who = QMB.majorityWho(g.majorityGame.who || {}, s.mrList, s.votes, q);
+  /* (who said what, for the host's table: lib/minis/majority.ts) */
+  if (q) g.majorityGame.log = [...(g.majorityGame.log || []), mrEntry(s.mrList, s.votes, q)];
 }
 /* no host: a mini-game leg's reveal moves on by itself after this long (a tap still moves it on sooner);
    the answer card, the round score, intros and summaries still wait for a tap, so people can argue (29 Oct, D27) */

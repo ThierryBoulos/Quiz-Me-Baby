@@ -63,8 +63,12 @@ export function SentLine({ teams: T, sent, column, on = "locked in", off = "thin
 /* THE ANSWER AFTER THE TEAMS' (28 Nov, the owner's yes to the ideas from Fibbage, motion only: Don't Say the Same, Guess
    the Flag, Guess the Map): each team's answer comes in first, one after another; then the answer slams down; then the
    stamps land; then who takes it. The screens are unchanged; only the order. k: how many teams are shown */
-export const answerLast = (k: number) => { const step = k <= 2 ? 0.12 : 0.08, rows = 0.4 + Math.max(0, k - 1) * step + 0.5;
-  return { board: rows, calls: rows + 0.25, head: rows + 0.9 + k * step }; };
+/* wrong first, right last (idea 4, option B: the owner, 30 Nov), 3 to 8 teams: the wrong calls land together, then the
+   right ones one at a time, the fastest first, each with a little bounce; nr: how many teams are right, so who takes it
+   comes after the last of them */
+export const RIGHT_GAP = 0.55;
+export const answerLast = (k: number, nr = 0) => { const step = k <= 2 ? 0.12 : 0.08, rows = 0.4 + Math.max(0, k - 1) * step + 0.5;
+  return { board: rows, calls: rows + 0.25, head: Math.max(rows + 0.9 + k * step, k > 2 ? rows + 0.25 + nr * RIGHT_GAP + 0.6 : 0) }; };
 
 /* callsAt (seconds, the TV): the teams' answers come in first and the calls (the stamps, the points) only that much later,
    once the answer has been shown (Don't Say the Same, 28 Nov: the answers, then the secret answer, then who said it) */
@@ -76,10 +80,14 @@ export function TeamCalls({ teams: T, ok, typed, pts, places, word, size = "tv",
   const picks = useMascotPicks();
   const k = T.length, tv = size === "tv", n = column ? 1 : tv ? colsFor(k) : k > 4 ? 2 : 1, dense = k > 4;
   const long = T.some((t) => t.name.length > 10);
+  /* (3 to 8 teams on the TV: wrong first, right last, the right ones in the order they came in) */
+  const late = tv && callsAt != null && k > 2;
+  const rights = T.filter((t) => ok(t.i)).map((t) => t.i).sort((a, b) => (places?.(a) ?? 99) - (places?.(b) ?? 99) || a - b);
+  const callAt = (i: number) => (callsAt ?? 0) + (late && rights.includes(i) ? (rights.indexOf(i) + 1) * RIGHT_GAP : 0);
   return (
     <div className="grid w-full" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))`, gap: tv ? "12px 24px" : "12px 10px", maxWidth: tv ? Math.min(1168, n * (dense ? 300 : 390)) : undefined, ["--beat" as string]: ".4s", ...(tv && callsAt != null ? { ["--calls" as string]: callsAt + "s" } : null) }}>
-      {T.map((t) => { const v = ok(t.i), x = typed(t.i), p = pts?.(t.i) ?? 0, pl = places?.(t.i); return (
-        <div key={t.i} className={"flex flex-col items-center gap-1 min-w-0 " + (tv ? "beat" : "")} style={delay?.(t.i)}>
+      {T.map((t) => { const v = ok(t.i), x = typed(t.i), p = pts?.(t.i) ?? 0, pl = places?.(t.i), at = callAt(t.i); return (
+        <div key={t.i} className={"flex flex-col items-center gap-1 min-w-0 " + (tv ? "beat" : "") + (late && v ? " call-pop" : "")} style={{ ...delay?.(t.i), ...(late ? { ["--calls" as string]: at + "s" } : null) }}>
           {/* (the TV: RIGHT or WRONG, "+3" and "1st right" on one middle line, the word in the middle of its box: 24 Nov,
               the owner) */}
           {/* (the TV: the name on a line of its own, whole, over two lines if it must: the 4 Nov audit, 3.6; a phone with
@@ -89,7 +97,7 @@ export function TeamCalls({ teams: T, ok, typed, pts, places, word, size = "tv",
             {tv && mascots ? (
               <span className="basis-full flex items-center justify-center gap-2 min-w-0">
                 <Lettered on={T.length > 2} t={t} size={dense ? 36 : 48}><MascotAt kind={mascotOf(picks, t.i)} color={t.color} size={dense ? 36 : 48} delay={t.i * 0.37}
-                  mood={v == null ? "think" : v ? "right" : !x ? "none" : "wrong"} at={(callsAt ?? 0.4 + t.i * 0.08) + 0.35} /></Lettered>
+                  mood={v == null ? "think" : v ? "right" : !x ? "none" : "wrong"} at={(callsAt != null ? at : 0.4 + t.i * 0.08) + 0.35} /></Lettered>
                 {/* (on one line beside its mascot, a little smaller if it must: a long name broke with one letter alone
                     on the line below, 29 Nov) */}
                 <FitLine className="display leading-tight min-w-0 max-w-full" min={0.6} style={{ color: t.color }}><bdi>{t.name}</bdi></FitLine>

@@ -15,7 +15,7 @@ import type { TvState } from "./state";
 import { COMEBACK_TITLE } from "../comeback";
 import { LOSERS_LEVELS_ON, type LosersPub } from "../losers";
 import { MAP } from "../minis/map";
-import { MAJ } from "../minis/majority";
+import { MAJ, mrEntry, mrLog } from "../minis/majority";
 import { liveReactions, reactScreen2 } from "../react";
 /* which result the reactions are for: this screen, since it came up */
 export const rxKey2 = (s: { screen: string; waitSince?: number | null }) => s.screen + ":" + (s.waitSince ?? 0);
@@ -333,6 +333,11 @@ export function buildView(s: TvState, mem: Member[]): [Pub, Secret] | null {
       p.majority.totals = { right: [m.right[0] + t.right[0], m.right[1] + t.right[1]], of: [m.of[0] + m.n[0], m.of[1] + m.n[1]] };
       if (p.mini) p.mini.wins = [0, 1].map((k) => Math.round((100 * p.majority!.totals!.right[k]) / (p.majority!.totals!.of[k] || 1))) as Two<number>;
     }
+  }
+  /* who said what (30 Nov, the owner): the questions so far, this one too at its reveal, for the host's small table */
+  if ((s.screen === "majorityReveal" || s.screen === "majoritySummary") && g.majorityGame) {
+    const L = s.mrList || [], log = [...(g.majorityGame.log || []), ...(s.screen === "majorityReveal" && q ? [mrEntry(L, s.votes, q)] : [])], T = mrLog(log, L);
+    if (T) p.mrLog = { qs: T.qs, who: T.who.map((w) => ({ ...w, n: iso(w.n) })) };
   }
   if (key === "majority" && p.mini) p.mini.pct = true;
   /* Guess the Airport: the board (never its name, nor its code: they're the answer); at the reveal, all of it */

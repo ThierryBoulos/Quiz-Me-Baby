@@ -85,3 +85,24 @@ export function mrBackOn(out: string[], gone0: string[] | undefined, here: strin
   const back = gone.filter((x) => here.includes(x));
   return back.length ? { out: out.filter((x) => !back.includes(x)), gone: gone.filter((x) => !back.includes(x)), back } : { out, gone, back };
 }
+
+/* ---- who said what (30 Nov, the owner: "a very small button… to see who answered what… which player is very off"):
+   each question's answer from every player counted on it, kept as the game goes, for a small table on the host's
+   phone (with no host, the captains'). One copy for every setup ---- */
+export type MrEntry = { q: string; a: string; o: string[]; v: Record<string, string | null> };
+/* the table: the questions, and each player's picks (the answer's number, -1 no answer, null not counted on it) */
+export type MrLog = { qs: { q: string; a: number; o: string[] }[]; who: { n: string; t: number; p: (number | null)[] }[] };
+type ListEntry = { name: string; team: number; off?: boolean };
+export const mrEntry = (list: ListEntry[], votes: Record<string, string | null | undefined>, q: { question?: string; answer: string; options?: string[] }): MrEntry =>
+  ({ q: q.question || "", a: q.answer, o: [...(q.options || [])], v: Object.fromEntries(list.filter((e) => !e.off).map((e) => [e.name, votes[e.name] ?? null])) });
+export function mrLog(entries: MrEntry[], list: ListEntry[]): MrLog | undefined {
+  if (!entries.length) return undefined;
+  const team = new Map(list.map((e) => [e.name, e.team])), names: string[] = [];
+  for (const e of entries) for (const n of Object.keys(e.v)) if (!names.includes(n)) names.push(n);
+  const qs = entries.map((e) => ({ q: e.q, a: e.o.indexOf(e.a), o: e.o }));
+  const who = names.filter((n) => team.has(n)).map((n) => ({ n, t: team.get(n)!, p: entries.map((e) => (n in e.v ? (e.v[n] == null ? -1 : e.o.indexOf(e.v[n]!)) : null)) }));
+  /* team by team, the most right first */
+  const right = (w: MrLog["who"][number]) => w.p.filter((p, i) => p != null && p === qs[i].a).length;
+  who.sort((x, y) => x.t - y.t || right(y) - right(x) || x.n.localeCompare(y.n));
+  return { qs, who };
+}

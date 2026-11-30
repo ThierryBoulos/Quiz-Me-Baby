@@ -38,7 +38,7 @@ import { DISH } from "@/lib/minis/dish";
 import { MAJ } from "@/lib/minis/majority";
 import { RR_TOP_CAP, rrRowSub } from "@/lib/roulette";
 import { FOOL } from "@/lib/minis/fool";
-import { MajorityPad as MajorityPadAll, MajorityStart, WhoPlaysDuring, WhoPlaysPhone } from "../MajorityGame";
+import { MajorityPad as MajorityPadAll, MajorityStart, WhoPlaysDuring, WhoPlaysPhone, WhoSaidWhat } from "../MajorityGame";
 import { sayWord } from "../SayGame";
 import { CLOSEST } from "@/lib/minis/closest";
 import { FLAG } from "@/lib/minis/flag";
@@ -468,11 +468,13 @@ function PhoneManyBody({ pub, me, code, members = [] }: { pub: PubMany; me: Memb
         {g.key !== "majority" && g.key !== "stakes" && g.key !== "see" && <Big text={W.text} color={W.color} />}
         <ContestMany pub={pub} mine={null} host busy={busy} act={(mv) => { const { type, ...x } = mv; move(String(type), x); }} />
         {g.key === "majority" && <MrDuring />}
+        {/* (who said what: the host's small table, 30 Nov) */}
+        {g.key === "majority" && <WhoSaidWhat log={pub.mrLog} teams={T} />}
         {/* (Next waits for the ruling, as with two teams) */}
         {pub.contest ? <p className="text-center text-13 text-[var(--color-ink-3)] mt-auto" role="status">Next comes back once you&rsquo;ve ruled on the contest.</p>
           : <Main label={g.key === "roulette" && g.leg < g.of ? "Spin" : "Next"} on={() => move("m/next")} flat={g.key === "stakes"} />}
       </>)}
-      {host && sc === "summary" && (<><Summary />{/* the host's Next waits with the result, so a tap can't skip the TV's reveal (the owner, 1 Nov) */}{!held && <Main label="Next" on={() => move("m/next")} />}</>)}
+      {host && sc === "summary" && (<><Summary />{g?.key === "majority" && <WhoSaidWhat log={pub.mrLog} teams={T} />}{/* the host's Next waits with the result, so a tap can't skip the TV's reveal (the owner, 1 Nov) */}{!held && <Main label="Next" on={() => move("m/next")} />}</>)}
       {host && sc === "final" && (<>
         <Final />
         <div className="mt-auto flex flex-col gap-2">

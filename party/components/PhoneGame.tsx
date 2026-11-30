@@ -2,7 +2,7 @@
 import { twoDone } from "./TwoResults";
 import { useRevealHold, WatchTv } from "./WatchTv";
 import { useNoTv } from "./NoTv";
-import { MajorityPad as MajorityPadAll, MajorityStart, WhoPlaysDuring, WhoPlaysPhone } from "./MajorityGame";
+import { MajorityPad as MajorityPadAll, MajorityStart, WhoPlaysDuring, WhoPlaysPhone, WhoSaidWhat } from "./MajorityGame";
 import { NEXT_MOVES, WAITS_FOR_NEXT } from "@/lib/tv/rules";
 import { AnswerLine, AwardList, Pts, ResultTable, TitleLine, WinnerCard, YouPill, type RRow, type Tone } from "./ResultTable";
 import { AirportFact } from "./Airport";
@@ -239,6 +239,8 @@ function HostGameBody({ pub, secret: raw, send, busy, fire = send }: { pub: Pub;
   useEffect(() => { setPicked({}); }, [pub.qid, pub.screen, okNow]);
   /* (Next waits while a captain's contest waits for the host's ruling: the 4 Nov audit, 3.11) */
   /* Majority Rules during the game: the host's list, folded away (a change counts from the next question: 25 Nov) */
+  /* (who said what: the host's small table, at each reveal and the result, 30 Nov) */
+  const MrTable = () => <WhoSaidWhat log={pub.mrLog} teams={[0, 1].map((t) => ({ name: T[t].name, color: tc(t as 0 | 1) }))} />;
   const MrDuring = () => <WhoPlaysDuring teams={[0, 1].map((t) => ({ name: T[t].name, color: tc(t as 0 | 1) }))} list={pub.majority?.list || []} me={{ name: "", team: null }} host busy={busy}
     onToggle={(name) => fire({ type: "ui/mrOut", name })} />;
   const Main = ({ label, move, off, flat }: { label: string; move: Record<string, unknown>; off?: boolean; flat?: boolean }) => {
@@ -546,7 +548,7 @@ function HostGameBody({ pub, secret: raw, send, busy, fire = send }: { pub: Pub;
         <div className="flex flex-wrap gap-2 justify-center mt-auto"><Pause /><Small ghost label="Change question" move={{ type: "majority/swap" }} /><Small label="Reveal now" move={{ type: "ui/reveal" }} /></div>
         <MrDuring />
       </div>); }
-    case "majorityReveal": return <Results><MrDuring /><Main label="Next" move={{ type: "ui/next" }} /></Results>;
+    case "majorityReveal": return <Results><MrDuring /><MrTable /><Main label="Next" move={{ type: "ui/next" }} /></Results>;
     case "airportQ": return (
       <div className="flex flex-col gap-3 flex-1">
         {/* (as with 3 to 8 teams: the board flipping in, the clock under it, the answer, who has answered and what they
@@ -684,6 +686,7 @@ function HostGameBody({ pub, secret: raw, send, busy, fire = send }: { pub: Pub;
     case "miniSummary": case "flagSummary": case "dishSummary": case "mapSummary": case "saySummary": case "pinSummary": case "airportSummary": case "majoritySummary": case "rouletteSummary": case "seeSummary": case "foolSummary": return (
       <div className="flex flex-col gap-4 flex-1">
         <Result pub={pub} host />
+        {pub.screen === "majoritySummary" && <MrTable />}
         {S?.note && <Line className="!text-13">{S.note}</Line>}
         {S?.needsHost ? (<>
           <div className="eyebrow text-center">Still tied. Who gets the {pub.mini?.pts} points?</div>
@@ -1697,6 +1700,8 @@ function CaptainGameBody({ pub, me, members, code, hold = false }: { pub: Pub; m
         <p className="text-center text-13 text-[var(--color-ink-3)]" role="status">{skBetCount(pub.stakes, 2)}</p></>}
       {sc === "majorityQ" && <MajorityPad pub={pub} me={me} code={code} />}
       {nohost && (sc === "majorityQ" || sc === "majorityReveal") && <MajorityList pub={pub} me={me} act={fire} during />}
+      {/* (with no host, both captains have who said what: 30 Nov, the owner) */}
+      {nohost && (sc === "majorityReveal" || sc === "majoritySummary") && <WhoSaidWhat log={pub.mrLog} teams={[0, 1].map((t) => ({ name: pub.teams[t].name, color: tc(t as 0 | 1) }))} />}
       <Result pub={pub} mine={mine} headOnly={CALL_SCREENS.includes(sc)} part="rest" />
       {/* the app's calls, each with a small Contest (the other captain, or the host, decides) */}
       {(CALL_SCREENS.includes(sc) || SD_CALL_SCREENS.includes(sc) || (nohost && sc === "final")) && <Calls pub={pub} mine={mine} busy={busy} act={(m) => void nxt(m)} card={CARD_SCREENS.includes(sc)} />}

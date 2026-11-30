@@ -79,8 +79,8 @@ export function AirportTv({ air, dense, clock, sent }: { air: Pub["airport"]; de
 }
 /* (28 Nov, the owner's yes to the ideas from Fibbage, motion only: each team's answer first, then the flaps turn to the
    airport's name, then the stamps and who takes it: components/TeamCalls answerLast; k: how many teams) */
-export function AirportRevealTv({ air, answer, notes, dense, rows, head, headStyle, k = 2 }: { air: Pub["airport"]; answer: string; notes?: string | null; dense?: boolean; rows: ReactNode; head: { text: string; color: string }; headStyle?: CSSProperties; k?: number }) {
-  const at = answerLast(k);
+export function AirportRevealTv({ air, answer, notes, dense, rows, head, headStyle, k = 2, nr = 0 }: { air: Pub["airport"]; answer: string; notes?: string | null; dense?: boolean; rows: ReactNode; head: { text: string; color: string }; headStyle?: CSSProperties; k?: number; nr?: number }) {
+  const at = answerLast(k, nr);
   return (<>
     <div className="w-full max-w-[860px] board-tight"><Board air={air} size="reveal" /></div>
     <AirportAnswerTv answer={answer} air={air} dense={dense} at={at.board} />

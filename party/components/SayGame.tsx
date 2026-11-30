@@ -23,10 +23,10 @@ export function SayTv({ question, many, clock, sent }: { question?: string; many
 /* THE SECRET ANSWER AFTER THE TEAMS' (28 Nov, the owner's yes to the ideas from Fibbage, motion only): each team's answer
    comes in first; then the game's secret answer slams down; then the stamps land on who said it; then who gets it. The
    screen is unchanged; only the order. k: how many teams (their answers come in one after another first) */
-export function SayRevealTv({ question, answer, dense, rows, head, headStyle, k = 2 }: {
-  question?: string; answer: string; dense?: boolean; rows?: ReactNode; head?: { text: string; color: string }; headStyle?: CSSProperties; k?: number;
+export function SayRevealTv({ question, answer, dense, rows, head, headStyle, k = 2, nr = 0 }: {
+  question?: string; answer: string; dense?: boolean; rows?: ReactNode; head?: { text: string; color: string }; headStyle?: CSSProperties; k?: number; nr?: number;
 }) {
-  const n = answer.length, at = answerLast(k);
+  const n = answer.length, at = answerLast(k, nr);
   return (<>
     {question && <div className="text-22 text-[var(--color-ink-2)] max-w-[1000px] leading-snug clamp2">{question}</div>}
     <div className="eyebrow text-18 -mb-3 beat" style={{ ...QUICK, ["--d" as string]: at.board + "s" }}>{SAY.secret}</div>
