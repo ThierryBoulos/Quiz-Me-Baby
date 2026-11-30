@@ -21,6 +21,8 @@ Cleared each morning once the owner has the report.
 - Losers pick: the menu's tiles three to a row with the games' full names ("Guess the" off); How to Play: the losers pick (the owner's words)
 - Settings: New questions first and Flag phones that leave on again on every TV, once (lib/settings.ts VERSION 5)
 - Setup, Standard Trivia: its levels in Guess the Flag's chips (no "Difficulty", no Mixed), its settings closer together under a line, the lifelines a small On/Off; 3-8 teams "6 of 6 picked" as with 2
+- Final screen: the winner's moment (components/FinalShow.tsx): 2 teams the close-up with a worn crown and the scores on the sides, 3-8 the podium on rays (2nd and 3rd the same height, names inside); winner happy, the rest sad; TV, and every phone with no TV; then straight into the chart (no sign in between); the chart's names get the room on the right
+- Awards: One-way traffic is Biggest win; Furthest pin names the team only; no spoon (golden traces updated for the award lines only)
 - Game time: a few seconds more per game and round for the leaderboard and the new visuals; the losers pick's estimate counts ~30 s per pick (lib/estimate.ts)
 
 ## 29 Nov
