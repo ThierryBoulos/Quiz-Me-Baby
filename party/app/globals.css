@@ -2485,3 +2485,74 @@ html[data-motion="off"] .lp-sulk .msc, html[data-motion="off"] .lp-sulk .peb, ht
 .mini-switch { display: inline-flex; align-items: center; justify-content: center; min-width: 46px; height: 26px; padding: 0 8px; border-radius: 7px; font-size: 12px; font-weight: 800;
   border: 1px solid rgba(185,192,222,.3); color: var(--color-ink-2); background: rgba(255,255,255,.04); flex-shrink: 0; }
 .mini-switch.on { border-color: var(--color-gold); color: #15172a; background: var(--color-gold); }
+
+/* ---- THE WINNER'S MOMENT (30 Nov, the owner: components/FinalShow.tsx), before the final screen, every setup ---- */
+.fs-tv { position: absolute; inset: 0; z-index: 95; }
+.fs-ph { position: fixed; inset: 0; z-index: 95; }
+.fs { position: absolute; inset: 0; overflow: hidden; container-type: size; isolation: isolate; background: radial-gradient(ellipse at 50% 100%, #1d2a5a, #0a0c22 72%);
+  animation: fsOut .6s ease 6.2s both; }
+@keyframes fsOut { to { opacity: 0; visibility: hidden; } }
+.fs-rays { position: absolute; inset: -60%; z-index: 0; background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--wc) 24%, transparent) 0 8deg, transparent 8deg 18deg); animation: fsSpin 20s linear infinite; }
+@keyframes fsSpin { to { rotate: 360deg; } }
+.fs .msc { position: absolute; display: block; }
+.fs-sign { position: absolute; left: 50%; translate: -50% 0; z-index: 3; text-align: center; font-family: var(--font-display); text-transform: uppercase; line-height: .95; white-space: nowrap;
+  text-shadow: 0 0 2.4cqh color-mix(in srgb, currentColor 60%, transparent), 0 .6cqh 0 rgba(0,0,0,.4); animation: fsPop .5s cubic-bezier(.3,1.5,.5,1) both; }
+.fs-sign small { display: block; font-family: var(--font-body, inherit); font-weight: 800; letter-spacing: .2em; color: var(--color-gold); text-shadow: none; }
+@keyframes fsPop { from { opacity: 0; scale: .3; } }
+.fs-conf { position: absolute; inset: 0; pointer-events: none; z-index: 4; }
+.fs-conf i { position: absolute; top: -3cqh; width: 1.6cqh; height: .9cqh; border-radius: .2cqh; animation: fsFall var(--d, 3s) linear var(--w, 0s) infinite both; }
+@keyframes fsFall { from { transform: translateY(0) rotate(0); } to { transform: translateY(110cqh) rotate(720deg); } }
+/* the sad faces: a frown, the lids down, eyes low, no cloud */
+.msc.sad .mo.sm { display: none; } .msc.sad .mo.fr { display: inline; }
+.msc.sad .lid { animation: none; transform: scaleY(.5); } .msc.sad .pu { transform: translate(0, 3px); }
+.msc.sad .arm.l { transform: rotate(-12deg); } .msc.sad .arm.r { transform: rotate(12deg); }
+.msc.sad .bod { animation: fsSigh 3s ease-in-out infinite; }
+@keyframes fsSigh { 50% { transform: translateY(3%) scale(1.04, .95); } }
+
+/* 2 teams: the close-up; the scores on the left and the right */
+.fs.two .fs-cam { position: absolute; inset: 0; z-index: 2; transform-origin: 50% 42%; animation: fsCam 4.2s cubic-bezier(.6,0,.3,1) .2s both; }
+@keyframes fsCam { 0% { scale: .2; } 18% { scale: 1; } 40% { scale: 2.9; } 62% { scale: 2.9; } 85%, 100% { scale: 1; } }
+.fs.two .fs-win { width: 40cqh; left: 50%; top: 18cqh; translate: -50% 0; }
+.fs.two .fs-sign { bottom: 6cqh; font-size: 12cqh; animation-delay: 3.6s; } .fs.two .fs-sign small { font-size: 2.6cqh; margin-bottom: 1cqh; }
+.fs-side { position: absolute; top: 24cqh; width: 26cqw; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 1cqh; text-align: center; animation: fsIn .5s ease 3.4s both; }
+.fs-side.l { left: 2cqw; } .fs-side.r { right: 2cqw; }
+@keyframes fsIn { from { opacity: 0; translate: 0 6cqh; } }
+.fs-side .nm { font-weight: 800; font-size: 3.6cqh; letter-spacing: .08em; text-transform: uppercase; color: var(--c); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fs-side .sc { font-family: var(--font-display); font-size: 22cqh; line-height: .9; color: var(--c); }
+.fs-side:not(.won) .sc, .fs-side:not(.won) .nm { opacity: .55; }
+.fs-side.won .sc { text-shadow: 0 0 3cqh color-mix(in srgb, var(--c) 70%, transparent); }
+.fs-side .fs-lose { position: relative; width: 16cqh; }
+/* 3 to 8 teams: the podium on the rays */
+.fs.many .fs-sign { top: 4cqh; font-size: 10cqh; animation-delay: 2.2s; } .fs.many .fs-sign small { font-size: 2.4cqh; margin-bottom: .8cqh; }
+.fs-pod { position: absolute; left: 50%; bottom: 17cqh; translate: -50% 0; display: flex; align-items: flex-end; gap: 1.5cqh; z-index: 2; }
+.fs-step { position: relative; display: flex; flex-direction: column; align-items: center; animation: fsRise .9s cubic-bezier(.3,1.2,.5,1) .4s both; }
+@keyframes fsRise { from { translate: 0 80cqh; } }
+.fs-step .msc { position: relative; }
+.fs-step.s1 .fs-win { width: 34cqh; animation: fsGrow .9s cubic-bezier(.3,1.4,.5,1) 1.2s both; transform-origin: 50% 100%; }
+@keyframes fsGrow { from { scale: 0; } }
+.fs-step .fs-mid { width: 17cqh; }
+.fs-step .blk { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: .8cqh; padding-top: 1cqh; border-radius: 1.2cqh 1.2cqh 0 0; width: 32cqh; }
+.fs-step.s1 .blk { height: 16cqh; background: linear-gradient(#ffe27a, var(--color-gold)); }
+.fs-step.s2 .blk { height: 10cqh; background: #cfd5ea; width: 26cqh; }
+.fs-step.s3 .blk { height: 7cqh; background: #d59a5f; width: 26cqh; }
+.fs-step .pl { font-family: var(--font-display); font-size: 5cqh; line-height: 1; color: #15172a; }
+.fs-tag { display: inline-flex; align-items: center; gap: .8cqh; max-width: 100%; padding: .4cqh 1cqh; border-radius: 99px; border: .3cqh solid; background: rgba(10,12,34,.85); color: #fff;
+  font-weight: 800; font-size: 2.2cqh; white-space: nowrap; }
+.fs-tag bdi { overflow: hidden; text-overflow: ellipsis; min-width: 0; } .fs-tag b { font-family: var(--font-display); font-weight: 400; font-size: 2.8cqh; }
+.fs-rest { position: absolute; left: 3cqw; right: 3cqw; bottom: 1.5cqh; display: flex; justify-content: center; gap: 2cqw; z-index: 3; animation: fsIn .5s ease 1.8s both; }
+.fs-r { display: flex; flex-direction: column; align-items: center; gap: .6cqh; min-width: 0; flex: 0 1 15cqw; }
+.fs-r .msc { position: relative; width: 9cqh; }
+.fs-r .fs-tag { font-size: 1.9cqh; } .fs-r .fs-tag b { font-size: 2.4cqh; }
+/* a phone (no TV): the same, stacked for a tall screen */
+.fs.phone.two .fs-win { width: 30cqh; top: 30cqh; }
+.fs.phone.two .fs-cam { transform-origin: 50% 46%; }
+.fs.phone .fs-side { top: 5cqh; width: 45cqw; } .fs.phone .fs-side.l { left: 2cqw; } .fs.phone .fs-side.r { right: 2cqw; }
+.fs.phone .fs-side .nm { font-size: 4.6cqw; } .fs.phone .fs-side .sc { font-size: 16cqw; } .fs.phone .fs-side .fs-lose { width: 14cqw; }
+.fs.phone .fs-sign { white-space: normal; width: 94cqw; font-size: 13cqw; } .fs.phone .fs-sign small { font-size: 3.4cqw; }
+.fs.phone.two .fs-sign { bottom: 12cqh; }
+.fs.phone.many .fs-pod { bottom: 26cqh; gap: 1.5cqw; } .fs.phone .fs-step.s1 .fs-win { width: 30cqw; } .fs.phone .fs-step .fs-mid { width: 17cqw; }
+.fs.phone .fs-step .blk { width: 30cqw; } .fs.phone .fs-step.s1 .blk { height: 11cqw; } .fs.phone .fs-step.s2 .blk { height: 7cqw; } .fs.phone .fs-step.s3 .blk { height: 5cqw; }
+.fs.phone .fs-step .pl { font-size: 5cqw; } .fs.phone .fs-tag { font-size: 2.8cqw; } .fs.phone .fs-tag b { font-size: 3.4cqw; }
+.fs.phone .fs-rest { flex-wrap: wrap; bottom: 3cqh; gap: 2cqw 3cqw; } .fs.phone .fs-r { flex: 0 1 28cqw; } .fs.phone .fs-r .msc { width: 11cqw; }
+html[data-motion="off"] .fs *, html[data-motion="off"] .fs { animation: none !important; }
+html[data-motion="off"] .fs-conf { display: none; }

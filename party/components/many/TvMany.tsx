@@ -9,6 +9,7 @@ import { wholeSentences } from "@/lib/sentences";
 import { useEffect, useState } from "react";
 import { FitBody } from "../TvStage";
 import { LOSERS_SCREENS, LosersTv } from "../LosersPick";
+import { FinalShowTv, useFinalShow } from "../FinalShow";
 import { Bill } from "../Poster";
 import { topOf } from "@/lib/mascots";
 import { useToastOn } from "../Motion";
@@ -67,7 +68,10 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
   const toastOn = useToastOn(pub.toast);
   /* the end: celebrate the winner first, then the standings come up under it */
   const [recap, setRecap] = useState(false);
-  useEffect(() => { if (pub.screen !== "final") { setRecap(false); return; } const t = setTimeout(() => setRecap(true), 2500); return () => clearTimeout(t); }, [pub.screen]);
+  /* the winner's moment first (components/FinalShow.tsx, 30 Nov, the owner); tied at the top: as before */
+  const fsOrder = pub.final ? [...pub.final.order].sort((a, b) => a.place - b.place) : [];
+  const fs = useFinalShow(join?.code ? `${join.code}:${pub.step}` : null, pub.screen === "final" && fsOrder.filter((o) => o.place === 1).length === 1);
+  useEffect(() => { if (pub.screen !== "final" || fs) { setRecap(false); return; } const t = setTimeout(() => setRecap(true), 2500); return () => clearTimeout(t); }, [pub.screen, fs]);
   const lead = leader(pub);
   /* (Russian Roulette: the host's Start and Next spin the barrel, so the strip says Spin) */
   const spinNext = g?.key === "roulette" && (pub.screen === "intro" || (pub.screen === "reveal" && g.leg < g.of));
@@ -84,7 +88,7 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
       <MascotParade game={g ? (g.key === "quiz" ? (pub.theme ? "t:" + pub.theme : null) : withThemes(g.key, pub)) : null} walkers={(pub.screen === "reveal" && R ? shownTeams(pub).filter((t) => (g?.key === "majority" ? topOf(R.right) : R.winners || []).includes(t.i))
         : pub.screen === "summary" && pub.summary ? shownTeams(pub).filter((t) => pub.summary!.places?.[t.i] === 1)
         : pub.screen === "final" && pub.final ? shownTeams(pub).filter((t) => pub.final!.order.some((o) => o.team === t.i && o.place === 1)) : []).map((t) => ({ t: t.i, kind: mascotOf(picks, t.i), color: t.color }))}
-        on={!pub.intro && !pub.paused && ["reveal", "summary", "final"].includes(pub.screen)} big={pub.screen !== "reveal"} first={4600} key={"walk" + pub.screen + (g?.key ?? "") + (g?.leg ?? "")} />
+        on={!pub.intro && !pub.paused && !fs && ["reveal", "summary", "final"].includes(pub.screen)} big={pub.screen !== "reveal"} first={4600} key={"walk" + pub.screen + (g?.key ?? "") + (g?.leg ?? "")} />
       {/* (the owner's pick, 29 Nov: each team's "+N" flies up to its number in "This game" with its mascot riding it) */}
       <RideChips id={"rc" + pub.screen + (g?.key ?? "") + (pub.qid ?? "")} on={!pub.paused && !pub.intro && pub.screen === "reveal" && !!g && g.key !== "stakes"}
         teams={shownTeams(pub).map((t) => ({ t: t.i, kind: mascotOf(picks, t.i), color: t.color }))} />
@@ -268,7 +272,8 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
 
         {/* the end: "The winner", a beat, then the name slams down with a flash and a shockwave, and the confetti
             bursts; then the standings come up under it */}
-        {pub.screen === "final" && pub.final && (() => {
+        {pub.screen === "final" && fs && <FinalShowTv teams={T.map((t) => ({ name: t.name, score: t.score, color: t.color }))} order={fsOrder} />}
+        {pub.screen === "final" && pub.final && !fs && (() => {
           const tops = pub.final!.order.filter((x) => x.place === 1).map((x) => x.team), c = tops.length === 1 ? T[tops[0]].color : "var(--color-gold)";
           const name = tops.map((t) => T[t].name).join(" & ");
           return (<>

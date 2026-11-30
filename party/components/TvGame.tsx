@@ -40,6 +40,7 @@ import { motionOff } from "./Marquee";
 import { ReactLayer } from "./Reactions";
 import { LeaderboardTv, isResult2, useLeaderboard } from "./Leaderboard";
 import { LOSERS_SCREENS, LosersTv } from "./LosersPick";
+import { FinalShowTv, useFinalShow } from "./FinalShow";
 import { withThemes } from "./gameCheers";
 /* the buzzer games' questions, 2 teams: the team that buzzes peeks (not a lock-in) */
 const BUZZ_TV = ["seeQ", "dishQ", "airportQ"];
@@ -126,7 +127,9 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
   const k0 = useMascot(0), k1 = useMascot(1);
   /* the leaderboard, as the next game's intro comes up (components/Leaderboard.tsx) */
   const lb = useLeaderboard(join?.code, pub.screen, isResult2(pub.screen), /Intro$/.test(pub.screen) || pub.screen === "losersPick", pub.teams.map((t, i) => ({ name: t.name, score: t.score, color: MANY_COLORS[i] })));
-  useEffect(() => { if (pub.screen !== "final") { setRecap(false); return; } const t = setTimeout(() => setRecap(true), 7000); return () => clearTimeout(t); }, [pub.screen]);
+  /* the winner's moment first (components/FinalShow.tsx, 30 Nov, the owner), then the final screen as it was */
+  const fs = useFinalShow(join?.code ? `${join.code}:${pub.step}` : null, pub.screen === "final" && (pub.winner === 0 || pub.winner === 1));
+  useEffect(() => { if (pub.screen !== "final" || fs) { setRecap(false); return; } const t = setTimeout(() => setRecap(true), 7000); return () => clearTimeout(t); }, [pub.screen, fs]);
   return (
     /* nothing on the TV can be selected or copied */
     <TwoTeamTv.Provider value={true}>
@@ -136,7 +139,7 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
       {/* the teams' mascots (28 Nov, the owner's pick): in the bottom corners while a question is up and at its answer;
           the team that scores walks out and celebrates; nobody scores, nobody walks */}
       {MASCOT_SCREENS.includes(pub.screen) && <MascotCorners colors={[MANY_COLORS[0], MANY_COLORS[1]]} moods={moods2(pub, revealed)} away={strolling} show={inPlay2(pub)} low={(pub.screen === "ask" || pub.screen === "steal") && !!pub.theme} />}
-      <MascotParade game={withThemes(gameOf2(pub), pub)} walkers={winners.map((t) => ({ t, kind: t ? k1 : k0, color: MANY_COLORS[t] }))} side={winners.length === 1 && winners[0] === 1 ? "r" : "l"} on={winners.length > 0 && !pub.intro}
+      <MascotParade game={withThemes(gameOf2(pub), pub)} walkers={winners.map((t) => ({ t, kind: t ? k1 : k0, color: MANY_COLORS[t] }))} side={winners.length === 1 && winners[0] === 1 ? "r" : "l"} on={winners.length > 0 && !pub.intro && !fs}
         big={/Summary$/.test(pub.screen) || pub.screen === "auctionResult" || pub.screen === "final"} onAway={(ts) => setStrolling(ts?.[0] ?? null)} key={"walk" + key} />
       {/* the two mascots that ride the points up, drawn once out of sight (components/Motion.tsx ride) */}
       <span className="rider-tpl" aria-hidden>{([0, 1] as const).map((t) => <span key={t} data-rider={t}><Mascot kind={t ? k1 : k0} color={MANY_COLORS[t]} mood="right" size={40} /></span>)}</span>
@@ -225,7 +228,8 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
         {pub.losers && LOSERS_SCREENS.includes(pub.screen) && <LosersTv L={pub.losers} teams={pub.teams} deadline={pub.deadline} left={pub.left} timeUp={pub.timeUp} />}
         <TvMini pub={pub} join={join} sound={sound} />
 
-        {pub.screen === "final" && (<>
+        {pub.screen === "final" && fs && <FinalShowTv teams={T.map((t, i) => ({ name: t.name, score: t.score, color: MANY_COLORS[i] }))} order={pub.winner === 1 ? [{ team: 1, place: 1 }, { team: 0, place: 2 }] : [{ team: 0, place: 1 }, { team: 1, place: 2 }]} />}
+        {pub.screen === "final" && !fs && (<>
           {/* the winner: "The winner", a beat, then the name slams down with a flash and a shockwave, and the confetti bursts */}
           <WinSign color={tc(pub.winner)} eyebrow={pub.winner == null ? "The night ends" : "The winner"} tag={pub.winner == null ? "The night ends" : "Tonight\u2019s winner"} recap={!!recap}
             label={pub.winner == null ? "" : T[pub.winner].name}>{pub.winner == null ? "Tied" : <bdi>{T[pub.winner].name}</bdi>}</WinSign>
