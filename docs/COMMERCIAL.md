@@ -231,3 +231,156 @@ second free night repeats questions (the reason to buy). "Play without TV" stays
    night with "Host your own night" (each party shows the game to 6 to 30 new people); bars and quiz hosts;
    the Lebanese diaspora for the Lebanon theme; dates that sell party games (New Year's Eve, Christmas, summer).
 7. Measure nights played and free-to-paid; then languages (French, Arabic).
+
+## 5. Stores: Steam, Microsoft Store, later phones (30 Nov 2026)
+
+The plan for selling Quiz Me Baby on Steam and the Microsoft Store as well as on the website, from the same code,
+the same Vercel and the same Supabase. Nothing here is decided until the owner says so; the open choices are marked
+**to decide**. Fees and store rules were checked online on 30 Nov 2026; check them again at sign-up.
+
+### 5.1 How it works (one game, three shops)
+
+- **One game.** The Steam app and the Microsoft Store app are a small window that opens the live site's TV screen.
+  Every push to `main` updates the website, Steam and Microsoft at once. Phones keep joining by QR in the browser,
+  as today: guests never install anything, on any shop.
+- **The window ("the shell")** is the only extra piece: it opens the game, tells our server who the player is on that
+  shop, and nothing else. It changes rarely; only a change to it needs a new upload to Steam or Microsoft.
+- **"Where am I running"**: the game knows if it is on the web, in the Steam app or in the Microsoft app, and changes
+  one thing: how you buy. Web: our checkout. Steam: nothing to buy (the game was bought on Steam). Microsoft:
+  Microsoft's buy button. Steam and Microsoft don't allow our own checkout inside a game sold there.
+- **"Who paid" (the entitlements table, §4 step 2)**: one table, three kinds of name tag. A web buyer is an e-mail;
+  a Steam buyer is their Steam ID (Steam tells us, no sign-up); a Microsoft buyer is their Microsoft account. A room
+  opened by any of them is a full room for everyone in it. A purchase works on the shop it was bought on; linking
+  shops ("connect my Steam") is a later extra.
+- **The six setups**: the Steam and Microsoft apps are the TV, so every TV setup (2 teams with a host, 2 teams with
+  no host, 3 to 8 teams) works there as on the web. "Play without TV" doesn't apply inside the apps (no TV); it stays
+  on phones, in the browser, as today.
+- **What the shops take**: web through a merchant of record about 5% plus a small fee per sale; Steam 30%;
+  Microsoft 12% for games when its payment system is used.
+
+### 5.2 Start with which one? (Claude's suggestion, to decide)
+
+**Steam is the main shop; Microsoft is the free dry run, done while waiting for Steam.**
+
+- Microsoft is free and quick to *list* (the site already has a web-app manifest, `party/app/manifest.ts`; PWABuilder
+  packages it), but *selling* there needs Microsoft's own payment system, about the same work as Steam, for a much
+  smaller party-game audience. Microsoft gives no public download numbers, and discovery for small games is weak.
+- Steam is where party gamers shop: wishlists, Remote Play Together (friends in other cities share one TV), Steam
+  Deck, sales events and a free demo. Jackbox lives there.
+- Steam is slow to open (account checks, a waiting period after the fee, a "Coming Soon" page before release), so the
+  Steam account goes first, the Microsoft listing fills the wait.
+
+So: **open the Steam account now; put a free Microsoft version up first (the free pack only, nothing to buy) to test
+the shell, the age rating and a store review; launch paid on the web and Steam the same week; add Microsoft's paid
+unlock after.**
+
+### 5.3 The plan, in order
+
+**Phase 0: start the clocks (the owner, now; nothing to build)**
+- **todo**: Steamworks account: sign up, pay the $100 Steam Direct fee (paid back after $1,000 of sales), identity,
+  tax and bank details. Note the waiting period before a first release (check at sign-up).
+- **todo**: Microsoft Partner Center: individual developer account (free; ID and selfie check).
+- **todo**: The name's trademark search (§3, Legal) before it goes on any store page.
+- **todo**: A support e-mail on the game's own domain (§3): every store asks for a support contact and a privacy link.
+
+**Phase 1: the paid game, once for all shops (§4 "Technical pieces" 1 to 5, unchanged)**
+- **todo**: Deal and judge on the server (protects the bank; an installed app is easier to dig into than a site).
+- **todo**: Accounts for web buyers, payments through a merchant of record, the free pack and the locks.
+- **todo**: Paid hosting (Vercel Pro, Supabase Pro), error monitoring, backups. One server serves every shop: if it's
+  down, all three are down.
+
+**Phase 2: ready for shops (in the game, one change for all)**
+- **todo**: The entitlements table takes a source: web, Steam, Microsoft (later Apple, Google). Owner-only rules
+  (door 3). Steam IDs are checked on the server only, never trusted from the app.
+- **todo**: "Where am I running": the buy screen per shop (web checkout / none on Steam / Microsoft's button), and no
+  link to the web checkout inside the Steam or Microsoft app.
+- **todo**: Legal pages every store asks for: privacy policy, terms, support page, age notice.
+- **todo**: Content rights before any store page (§3, Content rights): Imad's written consent or a replacement; the
+  logos and celebrity pictures decision of 11 Nov, reviewed with the stores in mind (a brand's complaint to a store can
+  take the whole listing down, not only one picture).
+- **todo**: Age rating: the drinking themes and Sexy Time decide it (IARC questionnaire on Microsoft and Google,
+  Steam's content survey). **To decide**: keep them in the store version, or ship them as an 18+ pack.
+
+**Phase 3: Microsoft Store, free version (the dry run)**
+- **todo**: Package the site with PWABuilder (the manifest, icons, a start page that opens the TV screen).
+- **todo**: Store listing: screenshots of the TV and phones, a short description, the age rating, privacy link.
+- **todo**: Submit as a Game, free, the free pack only, no purchase inside. Learn from the review.
+
+**Phase 4: Steam**
+- **todo (Claude Code)**: The shell: an Electron window opening the TV screen full screen, built for Windows (and
+  Mac / Linux / Steam Deck if cheap: it's the same window).
+- **todo (Claude Code)**: Steam sign-in: the shell gets the player's Steam ticket (steamworks.js); our server checks it
+  with Steam and asks whether that Steam ID owns the game, then writes it in the entitlements table. The Steam Web
+  API key stays on the server only.
+- **todo (Claude Code)**: Remote Play Together switched on and tested (phones join by QR as usual; remote friends
+  through Steam).
+- **todo (Claude Code)**: The upload: a one-command script for the owner (SteamCMD with the owner's Steam login; the
+  owner types the login and code, never Claude).
+- **todo (the owner)**: Test the Steam build on a Windows PC with Steam, in every setup.
+- **todo**: Store page: capsule images in Steam's sizes, 5+ screenshots, a 30 to 60 s trailer of a real night,
+  tags (Party, Trivia, Local Multiplayer, Remote Play Together), languages, the content survey.
+- **todo**: "Coming Soon" page live well before launch (Steam requires a minimum time; check at sign-up) to collect
+  wishlists; every guest's phone, the website and the videos point to "Wishlist on Steam".
+- **todo, to decide**: A free Steam demo (the free pack) and a Steam Next Fest slot: the main free promotion Steam
+  gives small games.
+- **todo**: Steam's build and store page reviews (a few days each).
+
+**Phase 5: launch**
+- **todo**: Web and Steam paid on the same day; Microsoft stays free until Phase 6.
+- **todo**: Launch discount (Steam allows one at launch), and the dates that sell party games (§4 Launch:
+  New Year's Eve, Christmas, summer; Steam's seasonal sales).
+- **todo**: The 7-door security check (§1) before launch, as already planned.
+
+**Phase 6: after launch**
+- **todo**: Microsoft paid unlock with Microsoft's payment system (12%).
+- **todo**: Phones: Android first (easier), iPhone only with real native features (Apple rejects website wrappers);
+  both take their own payment for unlocks. Smart TVs (Fire TV, Android TV) as a possible "TV" shop.
+- **todo**: Linking shops ("connect my Steam") if buyers ask for it.
+
+### 5.4 Price (to decide)
+
+What similar games charge on Steam (US prices, 30 Nov 2026):
+
+| Game | What it is | Price |
+|---|---|---|
+| Jackbox Party Pack 11 (2025) | 5 party games, phones as controllers | $29.99 |
+| Jackbox Party Pack 1 to 3 | 5 games each | $24.99 |
+| It's Quiz Time (2017) | trivia, phones, 30,000+ questions | $24.99 |
+| Use Your Words (2017) | phone party game | $14.99 |
+| Papa's Quiz (2020) | trivia, phones, 1 to 8 players | $12.99 |
+| Party Quiz (2023, full release 2026) | trivia, phones, own quizzes | $11.99 |
+
+- Small phone-trivia games sit at **$12 to $15**; $25 to $30 is for Jackbox's five-game packs.
+- **Claude's suggestion**: Steam at **$14.99** (the full game for good, with launch and seasonal discounts). It sits
+  below the planned web Lifetime of $25: **to decide** whether the web Lifetime comes down to match (one price
+  everywhere is simpler and fairer), or the web keeps the $4.99 night pass as its cheaper way in.
+
+### 5.5 What to expect (benchmark and estimate, not a promise)
+
+Steam doesn't publish sales. The usual estimate is about **25 to 30 sales per Steam review** for recent games
+(more, 40 to 50, for older ones). On that basis:
+
+| Game | Steam reviews | Estimated copies (lifetime) |
+|---|---|---|
+| Use Your Words (2017) | 747 | about 19,000 to 30,000 |
+| Jackbox Party Pack 11 (2025) | 429 | about 11,000 to 13,000 on Steam (Jackbox sells mostly elsewhere) |
+| It's Quiz Time (2017) | 226 | about 6,000 to 9,000 |
+| Party Quiz (2023) | 155 | about 3,900 to 4,700 |
+| Papa's Quiz (2020) | 120 | about 3,000 to 3,600 |
+
+And the wider picture: about half of 2025's Steam releases never reached 10 reviews, the median game earns about
+$1,000 in its lifetime, and about 3% reach 1,000 reviews.
+
+**Quiz Me Baby on Steam, first year, at $14.99** (each copy leaves about $6.60 after discounts, regional prices,
+Steam's 30% and refunds):
+
+| | Reviews | Copies | Money to us |
+|---|---|---|---|
+| Low: launched, little marketing | ~20 | ~600 | ~$4,000 |
+| Middle: steady short videos, the Coming Soon page and a demo, the Lebanese diaspora | ~100 | ~3,000 | ~$20,000 |
+| High: one video or streamer takes off | ~400 | ~12,000 | ~$80,000 |
+
+Claude's read: **the middle is a realistic goal, the low is the most common outcome** for a first game with no
+marketing. What moves it is marketing more than features: wishlists before launch, a demo, and videos of real
+nights. Steam adds to the web, it doesn't replace it: the web keeps the guests who scan a QR and want to host their
+own night.
