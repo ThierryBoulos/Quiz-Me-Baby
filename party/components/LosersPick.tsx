@@ -83,6 +83,9 @@ export function LosersTv({ L, teams, deadline, left, timeUp }: { L: LosersPub; t
 export function LosersPhone({ L, teams, mine, captain, deadline, left, timeUp, send }: { L: LosersPub; teams: Team[]; mine: number | null; captain: boolean;
   deadline?: number | null; left?: number; timeUp?: boolean; send: (move: Record<string, unknown>) => Promise<unknown> | void }) {
   const noTv = useNoTv(), color = MANY_COLORS[L.team], name = teams[L.team]?.name || "", kind = useMascot(L.team);
+  /* (no TV: the TV's Lounge while they pick, on the phone running the game only: lib/sound) */
+  const lounge = noTv && !L.picked;
+  useEffect(() => { if (!lounge) return; try { Snd.lounge(); } catch { /* no audio */ } return () => { try { Snd.loungeStop(); } catch { /* no audio */ } }; }, [lounge]);
   if (L.picked) return (
     <section className="lp-ph picked enter">
       <h1 className="display lp-pl"><Who name={name} color={color} line={losersPickedLine(L.n)} /></h1>

@@ -1,4 +1,5 @@
 "use client";
+import { Snd, soundHere } from "@/lib/sound";
 import { Zzz } from "@/components/Zzz";
 import { Mascot, MascotPick, mascotOf, takenBy } from "@/components/Mascot";
 import { storeTakenSave } from "@/lib/takeSave";
@@ -173,6 +174,15 @@ export default function PhoneRoom() {
      carries on from, so the game waits for the save; started without it, it would start empty) */
   const [taking, setTaking] = useState(false);
   const runs = referee && refLock.state === "mine" && !taking;
+  /* sound: with no TV, the phone running the game plays the TV's sounds; every other phone stays quiet (the owner, 30
+     Nov). Said before the game's own effects run; the first tap on it lets the browser play */
+  soundHere(runs);
+  useEffect(() => {
+    if (!runs) return;
+    const wake = () => Snd.resume();
+    window.addEventListener("pointerdown", wake); window.addEventListener("keydown", wake);
+    return () => { window.removeEventListener("pointerdown", wake); window.removeEventListener("keydown", wake); };
+  }, [runs]);
   const two = useTvGame(code, runs && !many, room, members, true);
   const tvM = useTvMany(code, runs && many, room, members, true);
   /* every phone keeps its screen on while a game is on (the owner, 15 Nov, from a live game: phones went dark mid-question);

@@ -2,7 +2,7 @@
 /* The TV's sounds — Classic's (index.html, `Snd`), note for note: the round
    jingle, the whoosh, the drumroll, the ticks, the bells at time-up, right,
    wrong, points and the win. All made by the browser, no audio files. Only
-   the TV plays them; phones stay quiet. No voice. The owner's picks (30 Nov, the sound page): a game's title, the
+   the TV plays them (with no TV, the phone running the game: soundHere); other phones stay quiet. No voice. The owner's picks (30 Nov, the sound page): a game's title, the
    leaderboard, a steal, the winner's moment and the losers pick each have their own. */
 type Opt = { type?: OscillatorType; gain?: number; att?: number; to?: number; glide?: number };
 type NOpt = { type?: BiquadFilterType; f0?: number; f1?: number; q?: number; gain?: number; att?: number; hold?: number };
@@ -16,6 +16,10 @@ const midi = (n: number) => 440 * Math.pow(2, (n - 69) / 12);
 /* sound, tick and volume come from Settings */
 const cfg = () => (typeof window === "undefined" ? { sound: true, tick: true, volume: 0.75 } : getSettings());
 let on = cfg().sound;
+/* which screen may play: the TV, and with no TV only the phone running the game (the owner, 30 Nov: "this for the phone
+   running the game only"); every other phone stays quiet. The room page says which it is (soundHere) */
+let here = true;
+export const soundHere = (v: boolean) => { here = v; if (!v) Snd.loungeStop(); };
 if (typeof window !== "undefined") window.addEventListener("qmb:settings", () => { const c = cfg(); on = c.sound; if (master && ctx) master.gain.setTargetAtTime(c.volume, ctx.currentTime, 0.05); });
 
 function init() {
@@ -30,7 +34,7 @@ function init() {
   master.connect(lp); lp.connect(ctx.destination);
 }
 function note(freq: number, at: number, dur: number, opt: Opt = {}) {
-  if (!ctx || !master || !on) return;
+  if (!ctx || !master || !on || !here) return;
   const t = ctx.currentTime + at;
   const o = ctx.createOscillator(), g = ctx.createGain();
   o.type = opt.type || "sine"; o.frequency.setValueAtTime(freq, t);
@@ -44,7 +48,7 @@ function note(freq: number, at: number, dur: number, opt: Opt = {}) {
 }
 const chord = (fs: number[], at: number, dur: number, opt?: Opt) => fs.forEach((f, i) => note(f, at + i * 0.012, dur, opt));
 function noise(at: number, dur: number, opt: NOpt = {}) {
-  if (!ctx || !master || !on) return;
+  if (!ctx || !master || !on || !here) return;
   const n = Math.max(1, Math.ceil(ctx.sampleRate * dur));
   const buf = ctx.createBuffer(1, n, ctx.sampleRate), d = buf.getChannelData(0);
   for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
@@ -138,12 +142,18 @@ export const Snd = {
     noise(1.55, 1.6, { type: "highpass", f0: 4000, gain: 0.14, att: 0.01 });
     [72, 76, 79, 84, 79, 84, 88].forEach((n, i) => note(midi(n), 1.6 + i * 0.17, 1.4, { type: "sawtooth", gain: 0.035 }));
     chord([midi(48), midi(55), midi(64)], 1.6, 3, { gain: 0.1 }); },
+  /* Fool Me Twice, the truth comes up: a short trumpet call (the owner, 30 Nov: "a winning sound like trumpets when the
+     truth shows up"): ta-ta-ta-taaa up the chord, the chord held under the last note */
+  trumpet() { this.resume(); [67, 67, 72, 76].forEach((n, i) => { const last = i === 3, at = i < 2 ? i * 0.13 : 0.26 + (i - 2) * 0.2;
+      note(midi(n), at, last ? 1.5 : 0.12, { type: "sawtooth", gain: 0.05, att: 0.012 }); note(midi(n + 12), at, last ? 1.2 : 0.1, { type: "square", gain: 0.012, att: 0.012 }); });
+    chord([midi(60), midi(64), midi(67)], 0.46, 1.6, { type: "sawtooth", gain: 0.022, att: 0.05 }); kick(0.46, 0.25);
+    noise(0.46, 1.1, { type: "highpass", f0: 5000, gain: 0.05, att: 0.02 }); },
   /* a steal, "Sneaky": tiptoe plucks, a pause, then "ta-da!" */
   sneaky() { this.resume(); [64, 67, 64, 67, 64, 67].forEach((n, i) => note(midi(n - 12), i * 0.14, 0.1, { type: "triangle", gain: 0.1, att: 0.003 }));
     chord([midi(72), midi(76), midi(79)], 1.1, 1, { type: "triangle", gain: 0.09 }); },
   /* the losers pick, "Lounge": warm jazz chords over a walking bass (the brush on the snare taken out: the owner, 30 Nov),
      round and round while they pick; loungeStop() fades it out */
-  lounge() { this.resume(); this.loungeStop(); if (!ctx || !master || !on) return;
+  lounge() { this.resume(); this.loungeStop(); if (!ctx || !master || !on || !here) return;
     const g = ctx.createGain(); g.gain.value = 1; g.connect(master); lounge = g;
     const bar = () => { if (lounge !== g) return; out = g;
       LOUNGE.forEach(([c, b], i) => { chord(c.map(midi), i * 1.8, 1.7, { type: "sine", gain: 0.045, att: 0.1 });
@@ -155,5 +165,5 @@ export const Snd = {
 };
 /* the chords, each with its four bass notes: A minor 7, D minor 7, G7, C major 7 */
 const LOUNGE: [number[], number[]][] = [[[57, 60, 64, 67], [45, 48, 52, 55]], [[62, 65, 69, 72], [50, 53, 57, 60]], [[55, 59, 62, 65], [43, 47, 50, 53]], [[60, 64, 67, 71], [48, 52, 55, 59]]];
-export type SoundName = "jingle" | "alarm" | "whoosh" | "drumroll" | "tick" | "correct" | "wrong" | "point" | "win" | "soft" | "coin" | "pour" | "spin" | "click" | "bang" | "stab" | "fanfare" | "sneaky";
+export type SoundName = "jingle" | "alarm" | "whoosh" | "drumroll" | "tick" | "correct" | "wrong" | "point" | "win" | "soft" | "coin" | "pour" | "spin" | "click" | "bang" | "stab" | "fanfare" | "sneaky" | "trumpet";
 export const playSound = (n: SoundName) => { try { Snd[n](); } catch { /* no audio */ } };

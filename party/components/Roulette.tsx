@@ -288,7 +288,9 @@ export function RouletteTv({ rr, teams, clock, sent, typed, ok, reveal, showQs, 
 /* ---- the lap, on a phone: the barrel spinning, then your team's chamber and its question (the host sees every
    team's); at the reveal, what was behind your chamber ---- */
 export function RrPhone({ rr, me, teams, host }: { rr: RrPub; me: number | null; teams: RrTeam[]; host?: boolean }) {
-  const spun = useSpun(rr.spinAt), stage = useSpinStage(rr.spinAt);
+  const spun = useSpun(rr.spinAt), stage = useSpinStage(rr.spinAt), noTv = useNoTv();
+  /* (no TV: the TV's ratchet as it spins, on the phone running the game only: lib/sound) */
+  useRouletteSounds(noTv ? rr : undefined, "spin", `${rr.lap}.${rr.spinAt}.q`);
   const lit = rr.draw.map((d, t) => ({ j: d.j, color: teams[t].color, letter: teams[t].letter }));
   const mine = me != null ? rr.draw[me] : null, left = rr.n - (rr.used || []).length;
   /* until it lands, big enough to read every chamber's theme and points, as on the TV (with no TV, the phones are the
@@ -319,7 +321,13 @@ export function RrPhone({ rr, me, teams, host }: { rr: RrPub; me: number | null;
 }
 /* the reveal on a phone: the barrel clicking, and the line for your team (or who drew the bullet) */
 export function RrPhoneReveal({ rr, me, teams }: { rr: RrPub; me: number | null; teams: RrTeam[] }) {
-  const noTv = useNoTv(), R = rr.rev; if (!R) return null;
+  const noTv = useNoTv(), R = rr.rev;
+  /* (no TV: the TV's clicks and the bang on the phone running the game (lib/sound), and on every phone a buzz in the
+     hand at the bang (the owner, 30 Nov: "only on the bang and on the buzzer"; phones that can) */
+  useRouletteSounds(noTv ? rr : undefined, "reveal", `${rr.lap}.${rr.spinAt}.r`);
+  const bangHit = noTv && !!R && R.hit >= 0;
+  useEffect(() => { if (!bangHit) return; const t = setTimeout(() => { try { navigator.vibrate?.([90, 50, 220]); } catch { /* not supported */ } }, rrAt(0, true) + 300); return () => clearTimeout(t); }, [bangHit, rr.lap, rr.spinAt]);
+  if (!R) return null;
   const lit = rr.draw.map((d, t) => ({ j: d.j, color: teams[t].color, letter: teams[t].letter }));
   const order = rrOrder(lit.map((x) => x.j), R.bullet), hit = R.hit, end = rrRevealMs(order.length - 1, hit >= 0);
   /* (no TV: the bang flashes the whole phone and shakes it, as the TV's chamber fires: 30 Nov, the owner) */

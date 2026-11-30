@@ -46,7 +46,7 @@ import { sayCount, useLiveCount } from "@/lib/liveCount";
 import { FitLine } from "./Fit";
 import { ComebackIntro, ComebackResult, ComebackStatus } from "./Comeback";
 import { CB_TOP_CAP, CB_TOP_PLAYER, cbResultHead, cbRevealHead, cbSumPill, cbTopWatch, cbYouPill, COMEBACK_TITLE } from "@/lib/comeback";
-import { AskHead, battleNeeds, Board, comebackTeams, decidedCall, decidedHead, decidedSub, FlagImg, PinPhoto, pinMarks, LifelineStrip, MiniIntro, RoundIntro, RulingPicker, ScoreBoard, silent, SuddenRules, TEAM_HEX, tieCall, tieHead, Verdict } from "./GameParts";
+import { AskHead, missWords, battleNeeds, Board, comebackTeams, decidedCall, decidedHead, decidedSub, FlagImg, PinPhoto, pinMarks, LifelineStrip, MiniIntro, RoundIntro, RulingPicker, ScoreBoard, silent, SuddenRules, TEAM_HEX, tieCall, tieHead, Verdict } from "./GameParts";
 import { WaitMascot } from "./PhoneMascot";
 import { PhoneMoments2, PhonePeeks } from "./PhoneStage";
 import { PEEK_TV } from "./TvGame";
@@ -1278,7 +1278,7 @@ const RESULT = /^(answer|roundScore|comebackReveal|closestReveal|flagReveal|sayR
 /* a long question (over 120 characters) in a size that keeps Send on screen */
 const qCls = (q?: string | null, base = 18) => "font-bold " + ((q || "").length > 120 ? "text-16" : "text-" + base);
 
-function youLine(pub: Pub, me: Member, capName?: string) {
+function youLine(pub: Pub, me: Member, capName?: string): React.ReactNode {
   const T = pub.teams, mine = me.team as 0 | 1, cap = me.role === "captain", ours = pub.turn === mine, them = T[pub.turn ?? 0].name;
   if (capName) capName = iso(capName);
   const to = capName ? `send ideas to ${capName}` : "send ideas to your captain";
@@ -1286,7 +1286,9 @@ function youLine(pub: Pub, me: Member, capName?: string) {
   if (pub.pending) return pub.pending.team === mine ? "Answer sent. The game is checking it." : `${them} answered. The game is checking it.`;
   /* sent, with a host: locked in until the host rules */
   if (ours && pub.sent?.[mine] && pub.mode === "host") return cap ? "Sent. Waiting for the host." : "Your captain has answered. The host decides.";
-  if (pub.screen === "steal") return ours ? (cap ? "They missed. Your steal, captain: type it below." : `They missed. Your steal: ${to}.`) : `You missed. ${them} can steal it now.`;
+  /* (the first team's miss first, when the game has it: "Owls said ~~Brel~~: wrong.": 30 Nov, the owner, option A) */
+  const miss = missWords(pub, !ours);
+  if (pub.screen === "steal") return ours ? <>{miss ?? "They missed. "}{cap ? "Your steal, captain: type it below." : `Your steal: ${to}.`}</> : <>{miss ?? "You missed. "}{them} can steal it now.</>;
   return ours ? (cap ? "Your question, captain: type the answer below." : `Your team's question: ${to}.`) : "Not yours. If they miss, you can steal it.";
 }
 

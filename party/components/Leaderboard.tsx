@@ -124,6 +124,9 @@ export function LeaderboardTv({ rows }: { rows: LbRow[] | null }) {
 /* a phone: "Look at the TV" while the TV plays it; with no TV, the board itself, smaller */
 export function LeaderboardPhone({ rows }: { rows: LbRow[] | null }) {
   const noTv = useNoTv();
+  /* (no TV: the TV's "Shuffle and ding" on the phone running the game; lib/sound keeps the others quiet) */
+  const playing = noTv && !!rows;
+  useEffect(() => { if (playing) { try { Snd.shuffle(2.2); } catch { /* no audio */ } } }, [playing]);
   if (!rows) return null;
   return (<div className="lb-ph" role="status">{noTv ? <div className="lb-ph-card"><LeaderboardBoard rows={rows} phone /></div>
     : <div className="lb-look"><svg viewBox="0 0 48 40" aria-hidden><rect x="3" y="3" width="42" height="27" rx="4" fill="none" stroke="currentColor" strokeWidth="3" /><path d="M16 37 H32 M24 30 V37" stroke="currentColor" strokeWidth="3" strokeLinecap="round" /></svg>

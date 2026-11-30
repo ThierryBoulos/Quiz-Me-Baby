@@ -52,6 +52,7 @@ export type Pub = {
   agree?: { id: number; kind: "score" | "swap"; team: 0 | 1; until: number; a?: number; b?: number; what?: string } | null;
   /* with a host: what the captain typed (never the answer), so the host's phone shows it the moment it lands */
   said?: Two<string[] | null>;
+  missed?: { said: string[] | null };   // the steal: what the first team said (null: no answer in time), every setup (30 Nov, option A)
   /* pictures coming up next (flags under their public/fx names, map ids, landmark photos), fetched ahead so they show at once */
   preload?: { flags?: string[]; maps?: string[]; pins?: string[]; sees?: string[]; world?: boolean };
   /* the end of the night: a short story of it, shown after the confetti */

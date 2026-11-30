@@ -7,6 +7,8 @@ import { Curtains, MarqueeTitle, Spotlights } from "./Opening";
 import { FitLine } from "./Fit";
 import { useNoTv } from "./NoTv";
 import { Rating } from "./Poster";
+import { Mascot, useMascot } from "./Mascot";
+import { MANY_COLORS } from "@/lib/many/logic";
 import { SK_ABOVE, SK_BAND2, skBand, skRules } from "./Stakes";
 import { RR_RULE3, rrRule1, rrRule2 } from "@/lib/roulette";
 import { AIRPORT } from "@/lib/minis/airport";
@@ -358,7 +360,28 @@ export function RoundIntro({ pub, canArm, onArm, size, busy }: { pub: Pub; canAr
 }
 
 /* ---- "QUESTION FOR TEAM A": the head of a question or a steal ---- */
-export function AskHead({ pub, you, go, size, bill }: { pub: Pub; you?: string; go?: boolean; size: "tv" | "phone"; bill?: boolean }) {
+/* ---- the steal: what the first team said, crossed out (30 Nov, the owner: option A, "a line under the title"). The TV:
+   the first team's mascot, sad, "Owls said", the answer struck through in red and a small WRONG stamp, there the whole
+   steal; no answer in time: "No answer". The phones: the same in their line (missWords) ---- */
+export function StealMiss({ pub, tv }: { pub: Pub; tv?: boolean }) {
+  const t = 1 - (pub.turn ?? 0) as 0 | 1, kind = useMascot(t), M = pub.missed;
+  if (!M) return null;
+  return (
+    <p className={"steal-miss" + (tv ? " tv" : "")}>
+      {tv && <Mascot kind={kind} color={MANY_COLORS[t]} size={40} mood="wrong" className="sad" />}
+      <span className="sm-said"><bdi>{pub.teams[t].name}</bdi>{M.said ? " said" : ":"}</span>
+      {M.said ? <><s className="sm-ans">{M.said.map((a, i) => <Fragment key={i}>{i ? " / " : ""}<bdi>{a}</bdi></Fragment>)}</s><span className="sm-wrong">WRONG</span></>
+        : <span className="sm-none">No answer</span>}
+    </p>);
+}
+/* the phones' line: "Owls said ~~Brel~~: wrong." (the first team's own phones: "You said"); "Owls: no answer." */
+export function missWords(pub: Pub, mine: boolean): ReactNode {
+  const M = pub.missed; if (!M) return null;
+  const who = mine ? "You" : <bdi>{pub.teams[1 - (pub.turn ?? 0)].name}</bdi>;
+  return M.said ? <>{who} said <s className="sm-ans">{M.said.map((a, i) => <Fragment key={i}>{i ? " / " : ""}<bdi>{a}</bdi></Fragment>)}</s>: wrong. </>
+    : <>{who}{mine ? " gave no answer" : ": no answer"}. </>;
+}
+export function AskHead({ pub, you, go, size, bill }: { pub: Pub; you?: ReactNode; go?: boolean; size: "tv" | "phone"; bill?: boolean }) {
   const t = (pub.turn ?? 0) as 0 | 1, T = pub.teams, steal = pub.screen === "steal", tv = size === "tv";
   /* (with no TV, the question's level before its theme, as the TV's poster rates it: 28 Nov) */
   const noTv = useNoTv();
@@ -379,7 +402,9 @@ export function AskHead({ pub, you, go, size, bill }: { pub: Pub; you?: string; 
         {steal ? "Steal" : pub.theme}{armed && <> &nbsp;·&nbsp; <span style={{ color: "var(--color-gold)" }}>Double points</span></>}
       </div>}
       <p className={"whofor " + side(t)} style={{ fontSize: tv ? 30 : 18 }}>{steal ? "Steal for" : "Question for"} <b>{T[t].name}</b></p>
-      {(steal || !tv) && <p className="reader" style={{ fontSize: tv ? 15 : 11 }}>
+      {steal && tv && <StealMiss pub={pub} tv />}
+      {/* (no word of lifelines when they're off for the night: 30 Nov, the owner) */}
+      {((steal && !pub.noLl) || (!steal && !tv)) && <p className="reader" style={{ fontSize: tv ? 15 : 11 }}>
         {steal ? "No lifelines on a steal" : pub.captains?.[t] ? `Answer from ${pub.captains[t]} only` : "Only the captain's answer counts"}
       </p>}
       {you && <p className={"you-line mt-1 " + (go ? "go" : "")}>{you}</p>}
@@ -426,7 +451,7 @@ function rules(pub: Pub): { text: string; warn?: boolean }[] {
       { text: "One captain bids on their phone: how many they can name. The other raises, or passes." },
       { text: `Whoever holds the bid gets ${sec(t?.auction, T_AUCTION)} to name that many, out loud.` },
       { text: `Bids go up to 100. ${host ? "The host counts" : "The other captain counts"}. Make it, you take the leg. Fall short and the other team takes it.` },
-      { text: `No lifelines, no help from the room. Most legs takes ${pts}.`, warn: true }];
+      { text: `${pub.noLl ? "No help" : "No lifelines, no help"} from the room. Most legs takes ${pts}.`, warn: true }];
     case "saysame": return [
       /* (short, the same with or without a host, rule 1 the same in every setup: 24 Nov, the owner) */
       { text: SAY.rule1(t?.say) }, ...SAY.rules2(n, pts).map((text) => ({ text }))];
@@ -480,7 +505,7 @@ function rules(pub: Pub): { text: string; warn?: boolean }[] {
       { text: "Captains only. The room says nothing, and that means nothing.", warn: true },
       { text: `${n} questions each, ${host ? `${sec(t?.battleHost, T_BATTLE_HOST)} a shot, out loud` : `${sec(t?.battleTyped, T_BATTLE_TYPED)} a shot, typed on the phone`}. ${poss(pub.teams[0].name)} captain goes first.` },
       { text: "Same spread for both: five easy, five medium, in the same order. Different questions." },
-      { text: "No lifelines, no conferring, no second guesses." },
+      { text: pub.noLl ? "No conferring, no second guesses." : "No lifelines, no conferring, no second guesses." },
       { text: `Best score takes ${pts}. Tied? One question to settle it (both captains type, the first right answer takes it), or the points shared: ${host ? "the host's call" : "either captain's call"}.` }];
   }
 }

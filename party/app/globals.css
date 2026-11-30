@@ -2605,7 +2605,7 @@ html[data-motion="off"] .aws-it { animation: none; }
 /* ---- Fool Me Twice: the reveal, one card at a time (30 Nov) ---- */
 .fc-stage { position: relative; width: 100%; min-height: 230px; display: grid; place-items: center; overflow-x: clip; }
 .fc-stage.tv { min-height: 380px; }
-.fc-slot { width: min(92%, 760px); display: grid; place-items: center; animation: fcIn .35s cubic-bezier(.3,1.5,.5,1) both, fcOut .35s ease-in calc(var(--len) - .35s) both; }
+.fc-slot { width: min(92%, 760px); display: grid; place-items: center; animation: fcIn .55s cubic-bezier(.3,1.5,.5,1) both, fcOut .5s ease-in calc(var(--len) - .5s) both; }
 .fc-slot.truth { animation: fcIn .5s cubic-bezier(.3,1.5,.5,1) both; }
 @keyframes fcIn { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes fcOut { to { transform: translate(40%, -30%) rotate(14deg) scale(.5); opacity: 0; } }
@@ -2619,24 +2619,21 @@ html[data-motion="off"] .aws-it { animation: none; }
 .fc-whose { font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--color-ink-2); }
 .fc-card.tv .fc-whose { font-size: 20px; }
 .fc-picks { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 10px; min-height: 40px; }
-.fc-pick { position: relative; display: inline-block; animation: fcPick .35s cubic-bezier(.3,1.6,.5,1) both; }
+.fc-pick { position: relative; display: inline-flex; flex-direction: column; align-items: center; animation: fcPick .45s cubic-bezier(.3,1.6,.5,1) both; }
+/* "Gotcha!" under each team that fell for the lie */
+.fc-gotcha { font-size: 11px; font-weight: 900; letter-spacing: .04em; color: var(--color-no); white-space: nowrap; margin-top: 2px; animation: fcGotcha .35s cubic-bezier(.2,1.6,.4,1) both; }
+.fc-card.tv .fc-gotcha { font-size: 22px; margin-top: 4px; }
+@keyframes fcGotcha { from { transform: scale(2); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes fcPick { from { transform: translateY(-40px) scale(.3); opacity: 0; } to { transform: none; opacity: 1; } }
 .fc-card.truth .fc-pick .msc { animation: fcHop .5s ease-in-out infinite alternate; }
 @keyframes fcHop { to { transform: translateY(-8px); } }
+.fc-m { position: relative; display: inline-block; }
 .fc-letter { position: absolute; right: -4px; bottom: 0; }
 .fc-stamp { position: absolute; right: 2px; top: -22px; font-family: var(--font-display, inherit); font-size: 26px; font-weight: 900; letter-spacing: .04em; color: var(--color-no);
-  border: 3px solid currentColor; border-radius: 10px; padding: 2px 10px; transform: rotate(-10deg); background: rgba(10,12,34,.85); animation: fcStamp .3s cubic-bezier(.2,1.6,.4,1) both; }
+  border: 3px solid currentColor; border-radius: 10px; padding: 2px 10px; transform: rotate(-10deg); background: rgba(10,12,34,.85); animation: fcStamp .4s cubic-bezier(.2,1.6,.4,1) both; }
 .fc-stamp.true { color: var(--color-gold); }
 .fc-card.tv .fc-stamp { font-size: 46px; top: -52px; right: -18px; padding: 4px 18px; border-width: 4px; }
 @keyframes fcStamp { from { transform: rotate(-10deg) scale(2.4); opacity: 0; } to { transform: rotate(-10deg); opacity: 1; } }
-.fc-none { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; animation: fcIn .3s ease-out both, fcDrop .45s ease-in calc(var(--len) - .45s) both; }
-.fc-none-h { font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--color-ink-3); }
-.fc-stage.tv .fc-none-h { font-size: 22px; }
-.fc-none-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; width: 100%; }
-.fc-none-row .fc-card { width: auto; min-width: 40%; max-width: 48%; opacity: .7; padding: 10px 12px; }
-.fc-none-row .fc-text { font-size: 15px; }
-.fc-none-row .fc-card.tv .fc-text { font-size: 30px; }
-@keyframes fcDrop { to { transform: translateY(60px); opacity: 0; } }
 
 /* ---- no TV: the TV's moments on every phone (components/PhoneStage.tsx, 30 Nov) ---- */
 .phone-stage-wrap { position: fixed; inset: 0; pointer-events: none; z-index: 95; overflow: hidden; }
@@ -2664,3 +2661,22 @@ html[data-motion="off"] .ph-peek { transition: none; }
 @keyframes rrShake { 10%, 90% { transform: translateX(-2px); } 20%, 80% { transform: translateX(4px); } 30%, 50%, 70% { transform: translateX(-8px) rotate(-1deg); } 40%, 60% { transform: translateX(8px) rotate(1deg); } }
 html[data-motion="off"] .rr-flash, html[data-motion="off"] .rr-shake { animation: none; opacity: 0; }
 html[data-motion="off"] .rr-shake { opacity: 1; }
+
+/* NO TV, THE LAST 5 SECONDS (30 Nov, the owner): the clock pulses red; at 5, one small shake of the phone's screen */
+.clock.clock-last5 { animation: clockLast5 1s ease-in-out infinite; }
+@keyframes clockLast5 { 0%, 100% { box-shadow: 0 0 30px -6px var(--color-no); transform: scale(1); } 50% { box-shadow: 0 0 46px 4px var(--color-no); transform: scale(1.06); } }
+.ph-shake { animation: phShake .5s cubic-bezier(.36,.07,.19,.97) both; }
+@keyframes phShake { 20%, 80% { transform: translateX(-2px); } 40%, 60% { transform: translateX(4px); } 50% { transform: translateX(-4px); } }
+html[data-motion="off"] .clock.clock-last5, html[data-motion="off"] .ph-shake { animation: none; }
+
+/* THE STEAL: what the first team said, under "Steal for ..." (30 Nov, the owner: option A) */
+.steal-miss { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 10px; font-weight: 800; font-size: 14px; max-width: 100%; animation: smIn .5s cubic-bezier(.3,1.3,.5,1) .3s both; }
+.steal-miss.tv { font-size: 24px; gap: 6px 14px; }
+.steal-miss .sm-said { color: var(--color-ink-2); }
+.sm-ans { text-decoration: line-through; text-decoration-color: var(--color-no); text-decoration-thickness: 3px; color: var(--color-ink); overflow-wrap: anywhere; }
+.steal-miss.tv .sm-ans { text-decoration-thickness: 4px; }
+.steal-miss .sm-wrong { font-family: var(--font-display, inherit); font-weight: 400; font-size: .85em; letter-spacing: .04em; color: var(--color-no); border: 3px solid currentColor; border-radius: 8px; padding: 0 8px; transform: rotate(-6deg); animation: smStamp .3s cubic-bezier(.3,1.6,.5,1) .8s both; }
+.steal-miss .sm-none { color: var(--color-no); }
+@keyframes smIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+@keyframes smStamp { from { opacity: 0; transform: rotate(-6deg) scale(2); } to { opacity: 1; transform: rotate(-6deg); } }
+html[data-motion="off"] .steal-miss, html[data-motion="off"] .steal-miss .sm-wrong { animation: none; }

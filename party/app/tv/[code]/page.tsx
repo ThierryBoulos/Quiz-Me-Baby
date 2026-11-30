@@ -10,7 +10,7 @@ import { useTvGame } from "@/lib/tvGame";
 import { ensureSession } from "@/lib/supabase";
 import { notReadyWhy, readyToStart, starter, useRoom } from "@/lib/room";
 import { thinLine, type Pub } from "@/lib/game";
-import { Snd } from "@/lib/sound";
+import { Snd, soundHere } from "@/lib/sound";
 import { useWakeLock } from "@/lib/wakeLock";
 import { useServerClock } from "@/components/Clock";
 import { useTabLock } from "@/lib/tabLock";
@@ -96,6 +96,7 @@ export default function TvRoom() {
   useEffect(() => {
     setSoundOn(Snd.on);
     const t = setInterval(() => setBlocked(Snd.on && Snd.blocked()), 1000);
+    soundHere(true);   // (the TV always plays, even in a tab that was a phone before)
     const wake = () => { Snd.resume(); setBlocked(false); };
     window.addEventListener("pointerdown", wake);
     window.addEventListener("keydown", wake);

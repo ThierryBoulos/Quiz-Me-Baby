@@ -151,6 +151,9 @@ export function buildView(s: TvState, mem: Member[]): [Pub, Secret] | null {
       /* its level: the poster's rating (tonight's bill, 28 Nov) */
       if (levelOf(q.difficulty)) p.level = q.difficulty;
       p.turn = s.screen === "steal" ? other(owner) : owner;
+      /* the steal: the first team's miss, under "Steal for ..." (30 Nov, the owner: option A); not when the steal is on a
+         new question (then their answer was to another one) */
+      if (s.screen === "steal" && !rd.res[g.seat]?.fresh) p.missed = { said: s.typed[owner]?.filter(Boolean).length ? [...s.typed[owner]!] : null };
     }
     if (s.screen === "answer") {
       const res = rd.res[g.seat] || { correct: false, stolen: false };

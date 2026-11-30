@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { useNoTv } from "./NoTv";
 import { sb } from "@/lib/supabase";
 import { LIVE_LINES } from "@/lib/liveLines";
 
@@ -83,6 +84,8 @@ export function useAfter(at?: number | null) {
    or +10 s, fills it again), red for the last 10 seconds, and the number jumps on each of those ticks. */
 const TOPS = new Map<number, number>();
 const BULBS = 30;
+/* the clocks that have shaken the screen at 5 seconds (one shake for each clock, even with two clocks on a screen) */
+const SHOOK = new Set<number>();
 export function Clock({ deadline, left, timeUp, size = 120 }: { deadline?: number | null; left?: number; timeUp?: boolean; size?: number }) {
   const s = useSecondsLeft(deadline, left);
   const [now, setNow] = useState(tvNow());
@@ -95,9 +98,19 @@ export function Clock({ deadline, left, timeUp, size = 120 }: { deadline?: numbe
   const frac = top ? ms / top : 0;
   const paused = !deadline && !!left;
   const col = timeUp ? "var(--color-no)" : s <= 10 ? "var(--color-no)" : "var(--color-gold)";
+  /* no TV, the last 5 seconds: the clock pulses red, and at 5 the phone's screen gives one small shake (the owner, 30
+     Nov: "only do one shake at 5 seconds, not every second") */
+  const noTv = useNoTv(), last5 = noTv && !paused && !timeUp && s > 0 && s <= 5;
+  const at5 = noTv && !paused && !timeUp && s === 5 && !!deadline;
+  useEffect(() => {
+    if (!at5 || SHOOK.has(deadline!)) return; SHOOK.add(deadline!);
+    const el = document.querySelector("main"); if (!el) return;
+    el.classList.remove("ph-shake"); void (el as HTMLElement).offsetWidth; el.classList.add("ph-shake");
+    const t = setTimeout(() => el.classList.remove("ph-shake"), 600); return () => clearTimeout(t);
+  }, [at5, deadline]);
   const w = Math.max(4, size / 22), r = (size - w) / 2, C = 2 * Math.PI * r;
   return (
-    <div className="clock grid place-items-center rounded-full relative" style={{ width: size, height: size, boxShadow: `0 0 30px -6px ${col}` }}>
+    <div className={"clock grid place-items-center rounded-full relative" + (last5 ? " clock-last5" : "")} style={{ width: size, height: size, boxShadow: `0 0 30px -6px ${col}` }}>
       <svg className="absolute inset-0" width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden>
         <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="rgba(255,255,255,.1)" strokeWidth={w} />
         <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={col} strokeWidth={w} strokeLinecap="round"

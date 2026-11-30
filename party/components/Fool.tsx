@@ -1,4 +1,5 @@
 "use client";
+import { playSound } from "@/lib/sound";
 import { HostAnswerCard } from "./HostAnswer";
 /* FOOL ME TWICE's screens (the owner, 16 Nov), the same pieces on the TV and every phone, 2 teams or 8: the fact with
    its blank, who has written and picked, the answers to pick from, and the reveal (each lie, whose it was and who fell
@@ -319,22 +320,20 @@ export function FoolTv({ fool: F, step, teams, dense, clock }: { fool: FoolPub; 
 
 /* ---- THE REVEAL, ONE CARD AT A TIME (30 Nov, the owner: option A, "similar to Fibbage… with the truth at the end").
    Each answer someone fell for comes up big in the middle on its own, the fewest takers first: the teams that picked it
-   pop on, sad, then the stamp, LIE! (whose lie) or OUR LIE when it's one of the game's own, and it flies off. The teams'
-   lies nobody fell for come up together and drop away. The truth comes last, in gold, and the teams that found it
+   pop on, sad, then the stamp, LIE! (whose lie) or OUR LIE when it's one of the game's own, "Gotcha!" under the team
+   the liars named when it fell for it (3 teams or more), and it flies off. The lies nobody fell for aren't shown (30 Nov, the owner: "way too fast. Slow
+   down. Take your time when showing answers... no need for those that nobody fell for"). The truth comes last, in gold, and the teams that found it
    cheer on it. Then the list as it is today. The TV plays it; with no TV every phone plays it; with a TV, a phone says
    "Eyes on the TV" until it's over, then shows the list. Motion off: the list straight away ---- */
-type ShowStep = { kind: "lie" | "none" | "truth"; ks: number[]; at: number; len: number; sp: number };
-const FC_IN = 0.35, FC_PICK = 0.22, FC_HOLD = 0.65, FC_OUT = 0.35, FC_NONE = 1.4, FC_TRUTH = 2.4, FC_LIES = 10;
+type ShowStep = { kind: "lie" | "truth"; ks: number[]; at: number; len: number; sp: number };
+/* (each card at the same, unhurried pace however many teams: the card, each team that fell for it, the stamp and the
+   Gotchas, then a good look at it before it goes) */
+const FC_IN = 0.6, FC_PICK = 0.5, FC_STAMP = 0.3, FC_HOLD = 2, FC_OUT = 0.5, FC_TRUTH = 3.6;
 export function foolShow(rev: FoolRev): { steps: ShowStep[]; ms: number } {
   const fell = (k: number) => (rev.fooled[k] || []).length, steps: ShowStep[] = [];
   const lies = rev.opts.map((_, k) => k).filter((k) => !rev.opts[k].truth && fell(k) > 0).sort((a, b) => fell(a) - fell(b) || a - b);
-  const none = rev.opts.map((_, k) => k).filter((k) => !rev.opts[k].truth && !rev.opts[k].ours && rev.opts[k].by.length > 0 && fell(k) === 0);
-  /* (the lies' cards take about 10 seconds at most, however many: with many teams each one goes quicker, so 8 teams
-     take about 14 seconds in all) */
-  const raw = lies.reduce((a, k) => a + FC_IN + fell(k) * FC_PICK + 0.45 + FC_HOLD, 0), sp = Math.min(1, Math.max(0.45, (FC_LIES - lies.length * FC_OUT) / (raw || 1)));
   let at = 0.2;
-  for (const k of lies) { const len = (FC_IN + fell(k) * FC_PICK + 0.45 + FC_HOLD) * sp + FC_OUT; steps.push({ kind: "lie", ks: [k], at, len, sp }); at += len; }
-  if (none.length) { steps.push({ kind: "none", ks: none, at, len: FC_NONE, sp: 1 }); at += FC_NONE; }
+  for (const k of lies) { const len = FC_IN + fell(k) * FC_PICK + FC_STAMP + FC_HOLD + FC_OUT; steps.push({ kind: "lie", ks: [k], at, len, sp: 1 }); at += len; }
   const tk = rev.opts.findIndex((o) => o.truth);
   if (tk >= 0) { const len = FC_TRUTH + fell(tk) * FC_PICK; steps.push({ kind: "truth", ks: [tk], at, len, sp: 1 }); at += len; }
   return { steps, ms: Math.round(at * 1000) };
@@ -350,25 +349,25 @@ function FoolCard({ rev, k, teams, tv, kind, sp = 1 }: { rev: FoolRev; k: number
       {/* the teams that picked it, one after another: sad on a lie, cheering on the truth */}
       {fell.length > 0 && <span className="fc-picks">{fell.map((t, i) => (
         <span key={t} className="fc-pick" style={{ animationDelay: `${(FC_IN + i * FC_PICK) * sp}s` }}>
-          <Mascot kind={mascotOf(picks, t)} color={teams[t]?.color ?? "#888"} size={size} mood={o.truth ? "right" : "wrong"} className={o.truth ? "" : "sad"} />
-          {teams.length > 2 && <span className="fc-letter"><Dot t={t} color={teams[t]?.color ?? "#888"} size={tv ? 26 : 16} /></span>}
+          <span className="fc-m"><Mascot kind={mascotOf(picks, t)} color={teams[t]?.color ?? "#888"} size={size} mood={o.truth ? "right" : "wrong"} className={o.truth ? "" : "sad"} />
+          {teams.length > 2 && <span className="fc-letter"><Dot t={t} color={teams[t]?.color ?? "#888"} size={tv ? 26 : 16} /></span>}</span>
+          {/* the Gotcha: the team the liars named, and it fell for it (with 3 teams or more; the list says the same) */}
+          {!o.truth && rev.hits.some((h) => h.on === t && o.by.includes(h.by)) && <span className="fc-gotcha" style={{ animationDelay: `${(FC_IN + fell.length * FC_PICK + FC_STAMP + 0.25) * sp}s` }}>Gotcha!</span>}
         </span>))}</span>}
-      {kind !== "none" && <span className={"fc-stamp" + (o.truth ? " true" : "")} style={{ animationDelay: `${(FC_IN + fell.length * FC_PICK + 0.1) * sp}s` }}>{o.truth ? "TRUE!" : o.ours ? "OUR LIE" : "LIE!"}</span>}
+      {<span className={"fc-stamp" + (o.truth ? " true" : "")} style={{ animationDelay: `${(FC_IN + fell.length * FC_PICK + 0.1) * sp}s` }}>{o.truth ? "TRUE!" : o.ours ? "OUR LIE" : "LIE!"}</span>}
     </div>);
 }
 export function FoolShowStage({ rev, teams, tv, onDone }: { rev: FoolRev; teams: FoolTeam[]; tv?: boolean; onDone: () => void }) {
   const { steps, ms } = foolShow(rev), [i, setI] = useState(0);
   useEffect(() => {
-    const ts = steps.map((s, j) => window.setTimeout(() => setI(j), s.at * 1000)); ts.push(window.setTimeout(onDone, ms));
+    /* (the truth comes up to a trumpet call: on the TV, and with no TV on the phone running the game: lib/sound) */
+    const ts = steps.map((s, j) => window.setTimeout(() => { setI(j); if (s.kind === "truth") playSound("trumpet"); }, s.at * 1000)); ts.push(window.setTimeout(onDone, ms));
     return () => ts.forEach(clearTimeout);
   }, []);   // eslint-disable-line react-hooks/exhaustive-deps
   const s = steps[i]; if (!s) return null;
   return (
     <div className={"fc-stage" + (tv ? " tv" : "")} aria-hidden>
-      {s.kind === "none"
-        ? <div key={"n" + i} className="fc-none" style={{ ["--len" as string]: s.len + "s" } as React.CSSProperties}><span className="fc-none-h">{FOOL.nobodyFell}</span>
-            <div className="fc-none-row">{s.ks.map((k) => <FoolCard key={k} rev={rev} k={k} teams={teams} tv={tv} kind="none" />)}</div></div>
-        : <div key={"c" + i} className={"fc-slot " + s.kind} style={{ ["--len" as string]: s.len + "s" } as React.CSSProperties}><FoolCard rev={rev} k={s.ks[0]} teams={teams} tv={tv} kind={s.kind} sp={s.sp} /></div>}
+      <div key={"c" + i} className={"fc-slot " + s.kind} style={{ ["--len" as string]: s.len + "s" } as React.CSSProperties}><FoolCard rev={rev} k={s.ks[0]} teams={teams} tv={tv} kind={s.kind} sp={s.sp} /></div>
     </div>);
 }
 /* the whole reveal, every setup: the fact (the truth in it once the cards are done), the cards, then the list */
