@@ -234,8 +234,8 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
           {/* (the teams' answers first, then the answer, then the stamps: components/TeamCalls answerLast, 28 Nov) */}
           <div className="ans-board display beat slam leading-none max-w-[1160px]" style={{ ["--beat" as string]: 0.15 + answerLast(shownTeams(pub).length).board + "s", fontSize: (R.answer || "").length > 34 ? (dense ? 40 : 44) : (R.answer || "").length > 24 ? (dense ? 44 : 56) : dense ? 64 : 80, color: "var(--color-gold)" }}>{R.answer}</div>
           {R.notes && <div className="text-20 text-[var(--color-ink-2)] max-w-[1000px] leading-snug beat" style={{ ...QUICK, ...d(answerLast(shownTeams(pub).length).board + 0.2) }}>{wholeSentences(R.notes)}</div>}
-          <FlagRowsMany pub={pub} size="tv" delay={(i) => d(i * 0.08)} callsAt={answerLast(shownTeams(pub).length).calls} mascots rightLast />
-          <div className="display text-44 beat" style={{ ...QUICK, ...d(answerLast(shownTeams(pub).length, nRight(pub)).head), color: W.color }}>{W.text}</div>
+          <FlagRowsMany pub={pub} size="tv" delay={(i) => d(i * 0.08)} callsAt={answerLast(shownTeams(pub).length).calls} mascots />
+          <div className="display text-44 beat" style={{ ...QUICK, ...d(answerLast(shownTeams(pub).length).head), color: W.color }}>{W.text}</div>
         </>)}
         {pub.screen === "reveal" && g && R && g.key === "closest" && <ClosestRevealTv question={pub.question} answer={Number(R.answer)} notes={R.notes} dense={dense} head={W} headStyle={d(0.6)}
           ruler={T.map((t, i) => ({ name: t.name, color: t.color, letter: LETTERS[i], guess: R.nums?.[i] ?? null, win: R.winners.includes(i), pts: R.pts?.[i] }))} />}
@@ -314,18 +314,16 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
    column); in sudden death only the teams tied at the top */
 /* who has answered, and each team's call at the reveal: one copy for every setup (components/TeamCalls.tsx); here,
    which teams are in this question (sudden death's tied ones, the comeback's still in it) and this setup's words */
-/* how many of the teams shown are right (who takes it comes after the last of them: TeamCalls answerLast) */
-const nRight = (pub: PubMany) => shownTeams(pub).filter((t) => pub.reveal?.ok?.[t.i]).length;
 const shownTeams = (pub: PubMany) => pub.teams.map((t, i) => ({ i, name: t.name, color: t.color })).filter((t) => (!pub.game?.only || pub.game.only.includes(t.i)) && !pub.comeback?.out[t.i]);
 function Sent({ pub, column, mascots, roomy }: { pub: PubMany; column?: boolean; mascots?: boolean; roomy?: boolean }) {
   const pin = pub.game?.key === "pin", mr = pub.game?.key === "majority";
   /* (a wrong guess in the Cocktail or Dish reads "locked in" too: who got it shows at the reveal, the owner, 2 Nov) */
   return <SentLine teams={shownTeams(pub)} sent={(i) => !!pub.sent[i]} column={column} on={pin ? "pin in" : "locked in"} off={pin ? "placing…" : mr ? "answering…" : "thinking…"} mascots={mascots} roomy={roomy} />;
 }
-function FlagRowsMany({ pub, size, delay, callsAt, mascots, rightLast }: { pub: PubMany; size: "tv" | "phone"; delay?: (i: number) => React.CSSProperties; callsAt?: number; mascots?: boolean; rightLast?: boolean }) {
+function FlagRowsMany({ pub, size, delay, callsAt, mascots }: { pub: PubMany; size: "tv" | "phone"; delay?: (i: number) => React.CSSProperties; callsAt?: number; mascots?: boolean }) {
   const R = pub.reveal!, say = pub.game?.key === "say";
   return <TeamCalls teams={shownTeams(pub)} size={size} delay={delay} callsAt={callsAt} ok={(i) => R.ok?.[i]} typed={(i) => R.typed?.[i]} pts={(i) => R.pts?.[i]} places={(i) => (say ? null : R.places?.[i])}
-    word={say ? (i) => sayWord(R.ok?.[i], R.typed?.[i], R.why?.[i]) : undefined} mascots={mascots} rightLast={rightLast} />;
+    word={say ? (i) => sayWord(R.ok?.[i], R.typed?.[i], R.why?.[i]) : undefined} mascots={mascots} />;
 }
 
 /* a game's name in lines that fit its stretch of the chart (a capital about 0.7 of the size wide, with the spacing) */

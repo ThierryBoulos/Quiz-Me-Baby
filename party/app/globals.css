@@ -493,9 +493,6 @@ html[data-motion="off"] .confetti { display: none; }
 .verdict.stamped { display: inline-block; padding: .1em calc(.34em - .08em) .06em .34em; line-height: 1; border: 2px solid currentColor; border-radius: 7px; transform: rotate(-4deg);
   animation: stampIn .38s cubic-bezier(.2,1.5,.4,1) both; animation-delay: calc(var(--beat) + var(--d, 0s) + var(--calls, 0s) + .12s); }
 /* (the points beside a call that comes in late: with the stamp) */
-/* (3 to 8 teams: a right team's box gives a little bounce as its stamp lands, one after another: 30 Nov) */
-.call-pop { animation: beatIn .42s var(--ease) both, callPop .5s cubic-bezier(.3,1.6,.5,1) both; animation-delay: calc(var(--beat) + var(--d, 0s)), calc(var(--beat) + var(--d, 0s) + var(--calls, 0s) + .1s); }
-@keyframes callPop { 0% { transform: none; } 40% { transform: scale(1.1) translateY(-6px); } 100% { transform: none; } }
 .calls-late { animation: beatIn .3s var(--ease) both; animation-delay: calc(var(--beat) + var(--d, 0s) + var(--calls, 0s) + .25s); }
 @keyframes stampIn { from { opacity: 0; transform: rotate(-14deg) scale(2.4); } to { opacity: 1; transform: rotate(-4deg) scale(1); } }
 .x2 { display: inline-block; font-family: var(--font-display); color: var(--color-gold); border: 3px solid var(--color-gold); border-radius: 10px; padding: 0 .2em; font-size: .72em; line-height: 1.05;

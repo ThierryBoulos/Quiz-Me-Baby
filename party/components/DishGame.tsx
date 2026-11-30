@@ -29,10 +29,10 @@ export function DishTv({ dish, clock, under }: { dish: DishPub; clock?: ReactNod
 
 /* (28 Nov, the owner's yes to the ideas from Fibbage, motion only: each team's answer first, then the dish slams down,
    then the stamps and who takes it: components/TeamCalls answerLast; k: how many teams) */
-export function DishRevealTv({ dish, answer, dense, rows, head, headStyle, k = 2, nr = 0 }: {
-  dish?: DishPub; answer: string; dense?: boolean; rows?: ReactNode; head?: { text: string; color: string }; headStyle?: CSSProperties; k?: number; nr?: number;
+export function DishRevealTv({ dish, answer, dense, rows, head, headStyle, k = 2 }: {
+  dish?: DishPub; answer: string; dense?: boolean; rows?: ReactNode; head?: { text: string; color: string }; headStyle?: CSSProperties; k?: number;
 }) {
-  const n = answer.length, at = answerLast(k, nr);
+  const n = answer.length, at = answerLast(k);
   return (<>
     {dish && <div className="text-20 text-[var(--color-ink-2)] max-w-[1100px] leading-snug clamp2">{dish.ings.map((t) => splitIng(t)[1]).join(", ")}</div>}
     <div className="ans-board display beat slam leading-none max-w-[1160px]" style={{ ["--beat" as string]: 0.15 + at.board + "s", fontSize: n > 34 ? (dense ? 40 : 44) : n > 24 ? (dense ? 44 : 56) : dense ? 64 : 80, color: "var(--color-gold)" }}>{answer}</div>

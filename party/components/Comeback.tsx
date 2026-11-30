@@ -66,9 +66,9 @@ export function ComebackQTv({ teams, c, question, clock, sent }: { teams: CbTeam
    "Lions still in it", "No comeback"): one screen for every setup (25 Nov, the owner) */
 const QUICK = { ["--beat" as string]: ".15s" };
 const at = (x: number) => ({ ["--d" as string]: x + "s" });
-export function ComebackRevealTv({ question, answer, notes, rows, head, dense, k = 2, nr = 0 }: { question?: string | null; answer: string; notes?: string | null; rows: ReactNode; head: { text: string; color: string }; dense?: boolean; k?: number; nr?: number }) {
+export function ComebackRevealTv({ question, answer, notes, rows, head, dense, k = 2 }: { question?: string | null; answer: string; notes?: string | null; rows: ReactNode; head: { text: string; color: string }; dense?: boolean; k?: number }) {
   /* (the teams' answers first, then the answer, then the stamps: components/TeamCalls answerLast, 28 Nov) */
-  const n = answer.length, w = answerLast(k, nr);
+  const n = answer.length, w = answerLast(k);
   return (<>
     {question ? <div className="text-22 text-[var(--color-ink-2)] max-w-[1000px] leading-snug clamp2">{question}</div> : null}
     <div className="ans-board display beat slam leading-none max-w-[1160px]" style={{ ["--beat" as string]: 0.15 + w.board + "s", fontSize: n > 34 ? (dense ? 40 : 44) : n > 24 ? (dense ? 44 : 56) : dense ? 64 : 80, color: "var(--color-gold)" }}>{answer}</div>
