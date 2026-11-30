@@ -982,7 +982,14 @@ function useTwoHold(pub: Pub) {
 /* part: "pill" is only how your team did (it goes at the top of the phone, above the question), "rest" the result without it */
 /* host: the host's phone sees the result at once; everyone else gets "Eyes on the TV" while the TV reveals it (the owner,
    on the 4 Nov audit, 3.9) */
-function Result({ pub, mine, headOnly, part, host = false, act }: { pub: Pub; mine?: 0 | 1; headOnly?: boolean; part?: "pill" | "rest"; host?: boolean; act?: (move: Record<string, unknown>) => void }) {
+/* a reveal nobody got: "Nobody got it." under its table, in every game (30 Nov, the owner) */
+const NOBODY_LINE = <p className="text-center font-bold text-15 text-[var(--color-ink-2)]" role="status">Nobody got it.</p>;
+function Result(p: { pub: Pub; mine?: 0 | 1; headOnly?: boolean; part?: "pill" | "rest"; host?: boolean; act?: (move: Record<string, unknown>) => void }) {
+  const held = useTwoHold(p.pub) && !p.host, sc = p.pub.screen;
+  const nobody = /Reveal$/.test(sc) && !["majorityReveal", "foolReveal", "stakesReveal"].includes(sc) && p.pub.reveal?.w === "none";
+  return <><ResultBody {...p} />{nobody && !held && !p.headOnly && p.part !== "pill" && NOBODY_LINE}</>;
+}
+function ResultBody({ pub, mine, headOnly, part, host = false, act }: { pub: Pub; mine?: 0 | 1; headOnly?: boolean; part?: "pill" | "rest"; host?: boolean; act?: (move: Record<string, unknown>) => void }) {
   const T = pub.teams, sc = pub.screen, m = pub.mini;
   const heldNow = useTwoHold(pub) && !host;
   /* a question's result (the owner's pick, 1 Nov): how your team did in one pill, then a table, a row a team */
@@ -1045,7 +1052,7 @@ function Result({ pub, mine, headOnly, part, host = false, act }: { pub: Pub; mi
         <button type="button" className="text-13 font-bold underline underline-offset-4 min-h-[44px] min-w-[44px] px-2" style={{ color: "var(--color-ink-2)" }} onClick={() => act({ type: "ui/flip", id: c.id })}>Change</button></span> : c.note));
     return (<>{top}{rows.length > 0 && <ResultTable rows={rows} head={["Said", "Pts"]} />}
       {/* (nobody got it: a line under the table that says so, 30 Nov, the owner) */}
-      {by == null && <p className="text-center font-bold text-15 text-[var(--color-ink-2)]" role="status">Nobody got it.</p>}
+      {by == null && NOBODY_LINE}
       {quiet && <p className="text-center text-13 text-[var(--color-ink-3)]">{quiet}</p>}</>);
   }
   if (sc === "roundScore") { const rp = pub.roundPts ?? [0, 0], w = rp[0] === rp[1] ? null : rp[0] > rp[1] ? 0 : 1;

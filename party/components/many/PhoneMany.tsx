@@ -617,6 +617,8 @@ function PhoneManyBody({ pub, me, code, members = [] }: { pub: PubMany; me: Memb
         {g.key === "majority" && <MajorityPadAll code={code} me={me} qid={String(pub.qid)} k={`${pub.qid}|q`} options={pub.options || []} onList={onList} up="reveal" answer={R.answer} ack={pub.ack} noTv={noTv} />}
         {g.key === "roulette" && rr ? <RrPhoneReveal rr={rr} me={mine ?? null} teams={rrT} /> : g.key === "stakes" && sk ? <StakesPhone sk={sk} screen="stakesReveal" teams={rrT} me={mine ?? null} /> : <Answer />}
         {g.key !== "stakes" && <Table />}
+        {/* (nobody got it: a line under the table that says so, every game: 30 Nov, the owner) */}
+        {R.winners && R.winners.length === 0 && !["majority", "fool", "stakes", "sudden"].includes(g.key) && <p className="text-center font-bold text-15 text-[var(--color-ink-2)]" role="status">Nobody got it.</p>}
         {/* Majority Rules: a player right every question so far, as with 2 teams (25 Nov) */}
         {g.key === "majority" && pub.mrFire && <p className="text-center text-15 font-bold">{pub.mrFire.map((f) => <span key={f.name} className="mx-2 inline-block"><span className="flame">🔥</span><bdi>{f.name}</bdi> · {f.n} in a row</span>)}</p>}
         <ContestMany pub={pub} mine={cap ? mine : null} host={false} busy={busy} act={(mv) => void send("next", { move: mv })} />

@@ -30,7 +30,10 @@ export function PhoneStage({ children }: { children: ReactNode }) {
     setOff(motionOff());
     /* (the spotlights hang from just under the phone's header, not from the middle of the screen: 30 Nov, the owner) */
     const fit = () => { const k = Math.min((window.innerWidth * 2.2) / 1280, window.innerHeight / 720); setS(k);
-      const h = document.querySelector("main header, header")?.getBoundingClientRect().bottom ?? 0;
+      /* (below the header, the scores and the game's line, the phone's top part: 30 Nov, the owner; held sideways that part
+         is a column on the left, so just under the header) */
+      const side = document.querySelector(".screen .side")?.getBoundingClientRect();
+      const h = side && side.height < window.innerHeight * 0.6 ? side.bottom : document.querySelector("main header, header")?.getBoundingClientRect().bottom ?? 0;
       setBeamTop(Math.round((h + 6 - (window.innerHeight - 720 * k)) / k)); };
     fit(); window.addEventListener("resize", fit); return () => window.removeEventListener("resize", fit);
   }, []);
