@@ -200,7 +200,7 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
           answered={pub.mrAnswered || []} clock={<Clock deadline={pub.deadline} left={pub.left} timeUp={pub.timeUp} size={100} />} sent={<Sent pub={pub} mascots />} />}
 
         {/* the reveal: the answer lands, then the calls, then who takes it */}
-        {pub.screen === "reveal" && g && R && g.key === "flag" && <FlagTv flag={pub.flag} reveal dense={dense} answer={R.answer} notes={R.notes} k={shownTeams(pub).length} nr={nRight(pub)}
+        {pub.screen === "reveal" && g && R && g.key === "flag" && <FlagTv flag={pub.flag} reveal dense={dense} answer={R.answer} notes={R.notes} k={shownTeams(pub).length}
           rows={<FlagRowsMany pub={pub} size="tv" delay={(i) => d(i * 0.08)} callsAt={answerLast(shownTeams(pub).length).calls} mascots />} head={W} headStyle={d(0.5)} />}
         {/* What Do You See?: the whole picture and what it is, who got it first and how fast, then every team's guess */}
         {pub.screen === "reveal" && g && R && g.key === "see" && pub.see && (() => { const who = seeWho(pub.see, T.map((t, i) => ({ name: t.name, color: t.color, letter: LETTERS[i] })), R.winners?.length); return (<>
@@ -212,29 +212,29 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
               {/* (the 2-team sizes up to four teams; the fact under it: 23 Nov, the owner) */}
               <div className="ans-board display beat slam leading-none" style={{ ["--beat" as string]: 0.15 + answerLast(shownTeams(pub).length).board + "s", fontSize: (R.answer || "").length > 22 ? (dense ? 40 : 44) : (R.answer || "").length > 14 ? (dense ? 48 : 56) : dense ? 56 : 70, color: "var(--color-gold)" }}>{R.answer}</div>
               {R.notes && <div className={(dense ? "text-18" : "text-20") + " text-[var(--color-ink-2)] leading-snug text-center beat"} style={{ ["--beat" as string]: answerLast(shownTeams(pub).length).board + 0.35 + "s" }}>{wholeSentences(R.notes, 120)}</div>}
-              <div className="display text-36 beat" style={{ ...QUICK, ...d(answerLast(shownTeams(pub).length, nRight(pub)).head), color: who.color }}>{who.text}</div>
+              <div className="display text-36 beat" style={{ ...QUICK, ...d(answerLast(shownTeams(pub).length).head), color: who.color }}>{who.text}</div>
             </div>
           </div>
           <FlagRowsMany pub={pub} size="tv" delay={(i) => d(i * 0.08)} callsAt={answerLast(shownTeams(pub).length).calls} mascots />
         </>); })()}
         {/* a typed answer's reveal (question rounds, airports, maps, Don't Say the Same, the Cocktail or Dish): what was
             asked, small; the answer slams in; every team's answer and its call; who takes it */}
-        {pub.screen === "reveal" && g && R && g.key === "airport" && <AirportRevealTv air={pub.airport} answer={R.answer || ""} notes={R.notes} dense={dense} k={shownTeams(pub).length} nr={nRight(pub)}
+        {pub.screen === "reveal" && g && R && g.key === "airport" && <AirportRevealTv air={pub.airport} answer={R.answer || ""} notes={R.notes} dense={dense} k={shownTeams(pub).length}
           rows={<FlagRowsMany pub={pub} size="tv" delay={(i) => d(i * 0.08)} callsAt={answerLast(shownTeams(pub).length).calls + 0.6} mascots />} head={W} headStyle={d(0.5)} />}
-        {pub.screen === "reveal" && g && R && g.key === "map" && <MapRevealTv map={pub.map} answer={R.answer || ""} notes={R.notes} dense={dense} k={shownTeams(pub).length} nr={nRight(pub)}
+        {pub.screen === "reveal" && g && R && g.key === "map" && <MapRevealTv map={pub.map} answer={R.answer || ""} notes={R.notes} dense={dense} k={shownTeams(pub).length}
           rows={<FlagRowsMany pub={pub} size="tv" delay={(i) => d(i * 0.08)} callsAt={answerLast(shownTeams(pub).length).calls} mascots />} head={W} headStyle={d(0.5)} />}
-        {pub.screen === "reveal" && g && R && g.key === "say" && <SayRevealTv question={pub.question || undefined} answer={R.answer || ""} dense={dense} k={shownTeams(pub).length} nr={nRight(pub)}
+        {pub.screen === "reveal" && g && R && g.key === "say" && <SayRevealTv question={pub.question || undefined} answer={R.answer || ""} dense={dense} k={shownTeams(pub).length}
           rows={<FlagRowsMany pub={pub} size="tv" delay={(i) => d(i * 0.08)} callsAt={answerLast(shownTeams(pub).length).calls} mascots />} head={W} headStyle={d(0.5)} />}
-        {pub.screen === "reveal" && g && R && g.key === "dish" && <DishRevealTv dish={pub.dish} answer={R.answer || ""} dense={dense} k={shownTeams(pub).length} nr={nRight(pub)}
+        {pub.screen === "reveal" && g && R && g.key === "dish" && <DishRevealTv dish={pub.dish} answer={R.answer || ""} dense={dense} k={shownTeams(pub).length}
           rows={<FlagRowsMany pub={pub} size="tv" delay={(i) => d(i * 0.08)} callsAt={answerLast(shownTeams(pub).length).calls} mascots />} head={W} headStyle={d(0.5)} />}
-        {pub.screen === "reveal" && g && R && g.key === "comeback" && <ComebackRevealTv question={pub.question} answer={R.answer || ""} notes={R.notes} dense={dense} k={shownTeams(pub).length} nr={nRight(pub)}
+        {pub.screen === "reveal" && g && R && g.key === "comeback" && <ComebackRevealTv question={pub.question} answer={R.answer || ""} notes={R.notes} dense={dense} k={shownTeams(pub).length}
           rows={<FlagRowsMany pub={pub} size="tv" delay={(i) => d(i * 0.08)} callsAt={answerLast(shownTeams(pub).length).calls} mascots />} head={W} />}
         {pub.screen === "reveal" && g && R && ["quiz", "sudden"].includes(g.key) && (<>
           {pub.question ? <div className="text-22 text-[var(--color-ink-2)] max-w-[1000px] leading-snug clamp2">{pub.question}</div> : null}
           {/* (the teams' answers first, then the answer, then the stamps: components/TeamCalls answerLast, 28 Nov) */}
           <div className="ans-board display beat slam leading-none max-w-[1160px]" style={{ ["--beat" as string]: 0.15 + answerLast(shownTeams(pub).length).board + "s", fontSize: (R.answer || "").length > 34 ? (dense ? 40 : 44) : (R.answer || "").length > 24 ? (dense ? 44 : 56) : dense ? 64 : 80, color: "var(--color-gold)" }}>{R.answer}</div>
           {R.notes && <div className="text-20 text-[var(--color-ink-2)] max-w-[1000px] leading-snug beat" style={{ ...QUICK, ...d(answerLast(shownTeams(pub).length).board + 0.2) }}>{wholeSentences(R.notes)}</div>}
-          <FlagRowsMany pub={pub} size="tv" delay={(i) => d(i * 0.08)} callsAt={answerLast(shownTeams(pub).length).calls} mascots />
+          <FlagRowsMany pub={pub} size="tv" delay={(i) => d(i * 0.08)} callsAt={answerLast(shownTeams(pub).length).calls} mascots rightLast />
           <div className="display text-44 beat" style={{ ...QUICK, ...d(answerLast(shownTeams(pub).length, nRight(pub)).head), color: W.color }}>{W.text}</div>
         </>)}
         {pub.screen === "reveal" && g && R && g.key === "closest" && <ClosestRevealTv question={pub.question} answer={Number(R.answer)} notes={R.notes} dense={dense} head={W} headStyle={d(0.6)}
@@ -322,10 +322,10 @@ function Sent({ pub, column, mascots, roomy }: { pub: PubMany; column?: boolean;
   /* (a wrong guess in the Cocktail or Dish reads "locked in" too: who got it shows at the reveal, the owner, 2 Nov) */
   return <SentLine teams={shownTeams(pub)} sent={(i) => !!pub.sent[i]} column={column} on={pin ? "pin in" : "locked in"} off={pin ? "placing…" : mr ? "answering…" : "thinking…"} mascots={mascots} roomy={roomy} />;
 }
-function FlagRowsMany({ pub, size, delay, callsAt, mascots }: { pub: PubMany; size: "tv" | "phone"; delay?: (i: number) => React.CSSProperties; callsAt?: number; mascots?: boolean }) {
+function FlagRowsMany({ pub, size, delay, callsAt, mascots, rightLast }: { pub: PubMany; size: "tv" | "phone"; delay?: (i: number) => React.CSSProperties; callsAt?: number; mascots?: boolean; rightLast?: boolean }) {
   const R = pub.reveal!, say = pub.game?.key === "say";
   return <TeamCalls teams={shownTeams(pub)} size={size} delay={delay} callsAt={callsAt} ok={(i) => R.ok?.[i]} typed={(i) => R.typed?.[i]} pts={(i) => R.pts?.[i]} places={(i) => (say ? null : R.places?.[i])}
-    word={say ? (i) => sayWord(R.ok?.[i], R.typed?.[i], R.why?.[i]) : undefined} mascots={mascots} />;
+    word={say ? (i) => sayWord(R.ok?.[i], R.typed?.[i], R.why?.[i]) : undefined} mascots={mascots} rightLast={rightLast} />;
 }
 
 /* a game's name in lines that fit its stretch of the chart (a capital about 0.7 of the size wide, with the spacing) */

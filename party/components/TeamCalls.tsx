@@ -63,7 +63,7 @@ export function SentLine({ teams: T, sent, column, on = "locked in", off = "thin
 /* THE ANSWER AFTER THE TEAMS' (28 Nov, the owner's yes to the ideas from Fibbage, motion only: Don't Say the Same, Guess
    the Flag, Guess the Map): each team's answer comes in first, one after another; then the answer slams down; then the
    stamps land; then who takes it. The screens are unchanged; only the order. k: how many teams are shown */
-/* wrong first, right last (idea 4, option B: the owner, 30 Nov), 3 to 8 teams: the wrong calls land together, then the
+/* wrong first, right last (idea 4, option B: the owner, 30 Nov), 3 to 8 teams' trivia rounds: the wrong calls land together, then the
    right ones one at a time, the fastest first, each with a little bounce; nr: how many teams are right, so who takes it
    comes after the last of them */
 export const RIGHT_GAP = 0.55;
@@ -72,16 +72,18 @@ export const answerLast = (k: number, nr = 0) => { const step = k <= 2 ? 0.12 : 
 
 /* callsAt (seconds, the TV): the teams' answers come in first and the calls (the stamps, the points) only that much later,
    once the answer has been shown (Don't Say the Same, 28 Nov: the answers, then the secret answer, then who said it) */
-export function TeamCalls({ teams: T, ok, typed, pts, places, word, size = "tv", delay, column, empty = "No answer", callsAt, mascots }: {
+export function TeamCalls({ teams: T, ok, typed, pts, places, word, size = "tv", delay, column, empty = "No answer", callsAt, mascots, rightLast }: {
   teams: CallTeam[]; ok: (i: number) => boolean | null | undefined; typed: (i: number) => string | null | undefined;
   pts?: (i: number) => number | undefined; places?: (i: number) => number | null | undefined; word?: (i: number) => string | undefined;
   size?: "tv" | "phone"; delay?: (n: number) => CSSProperties; column?: boolean; empty?: string; callsAt?: number; mascots?: boolean;
+  rightLast?: boolean;   // (the trivia rounds, 3 to 8 teams: the right ones one at a time, after the wrong ones: 30 Nov)
 }) {
   const picks = useMascotPicks();
   const k = T.length, tv = size === "tv", n = column ? 1 : tv ? colsFor(k) : k > 4 ? 2 : 1, dense = k > 4;
   const long = T.some((t) => t.name.length > 10);
-  /* (3 to 8 teams on the TV: wrong first, right last, the right ones in the order they came in) */
-  const late = tv && callsAt != null && k > 2;
+  /* (3 to 8 teams on the TV, the trivia rounds only: wrong first, right last, the right ones in the order they came in;
+     the other games' answers land together, as before: 30 Nov, the owner) */
+  const late = tv && callsAt != null && k > 2 && !!rightLast;
   const rights = T.filter((t) => ok(t.i)).map((t) => t.i).sort((a, b) => (places?.(a) ?? 99) - (places?.(b) ?? 99) || a - b);
   const callAt = (i: number) => (callsAt ?? 0) + (late && rights.includes(i) ? (rights.indexOf(i) + 1) * RIGHT_GAP : 0);
   return (
