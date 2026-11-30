@@ -32,6 +32,7 @@ import { foolDone } from "@/lib/fool";
 import { LeadBanner, useFlyingPoints, useScreenAt, useToastOn } from "./Motion";
 import { d, PausedTv, WinSign } from "./TvBits";
 import { AwardShelf } from "./AwardShelf";
+import { Slide } from "./Slide";
 import { NightIntroTv } from "./NightIntro";
 import { useLiveCount } from "@/lib/liveCount";
 import { MomentLayer } from "./Moments";
@@ -179,7 +180,7 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
               <AskHead pub={pub} size="tv" bill />
               {pub.screen === "ask" && pub.dbl?.[t] && <span className="badge gold">Double points</span>}
               {/* the column is narrower beside the poster: a size down sooner keeps a long question to three lines */}
-              <div className="font-bold" style={{ fontSize: len > 150 ? 30 : len > 96 ? 34 : len > 56 ? 40 : 46, lineHeight: 1.15 }}>{pub.question}</div>
+              <Slide id={"q:" + pub.question}><div className="font-bold" style={{ fontSize: len > 150 ? 30 : len > 96 ? 34 : len > 56 ? 40 : 46, lineHeight: 1.15 }}>{pub.question}</div></Slide>
               <div className="flex items-center gap-8">
                 <Clock deadline={pub.deadline} left={pub.left} timeUp={pub.timeUp} size={130} />
                 {ll ? <div className="w-[560px] shrink min-w-0"><LifelineStrip pub={pub} t={t} size="tv" /></div> : said}
@@ -190,7 +191,7 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
 
         {/* the answer, the calls and who scores land on the drumroll's hit (BEAT_MS); then the points fly up */}
         {pub.screen === "answer" && pub.result && (<div className={"flex flex-col items-center gap-6 " + (pub.result.stolen ? "shake-beat" : "")}>
-          <div className="text-28 text-[var(--color-ink-2)] max-w-[1000px]">{pub.question}</div>
+          <Slide id={"q:" + pub.question}><div className="text-28 text-[var(--color-ink-2)] max-w-[1000px]">{pub.question}</div></Slide>
           <div className="eyebrow text-18">The answer</div>
           <div className="ans-board display beat slam" data-len={(pub.result.answer || "").length > 40 ? "xl" : (pub.result.answer || "").length > 22 ? "l" : undefined} style={{ fontSize: 96, color: "var(--color-gold)" }}>{pub.result.answer}</div>
           {/* the fun fact goes with the answer */}
