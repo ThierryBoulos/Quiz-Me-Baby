@@ -2603,12 +2603,12 @@ html[data-motion="off"] .aws-it { animation: none; }
 .wsw-o.ok > b { color: var(--color-ok); }
 
 /* ---- Fool Me Twice: the reveal, one card at a time (30 Nov) ---- */
-.fc-stage { position: relative; width: 100%; min-height: 230px; display: grid; place-items: center; }
+.fc-stage { position: relative; width: 100%; min-height: 230px; display: grid; place-items: center; overflow-x: clip; }
 .fc-stage.tv { min-height: 380px; }
 .fc-slot { width: min(92%, 760px); display: grid; place-items: center; animation: fcIn .35s cubic-bezier(.3,1.5,.5,1) both, fcOut .35s ease-in calc(var(--len) - .35s) both; }
 .fc-slot.truth { animation: fcIn .5s cubic-bezier(.3,1.5,.5,1) both; }
 @keyframes fcIn { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
-@keyframes fcOut { to { transform: translate(60%, -30%) rotate(14deg) scale(.6); opacity: 0; } }
+@keyframes fcOut { to { transform: translate(40%, -30%) rotate(14deg) scale(.5); opacity: 0; } }
 .fc-card { position: relative; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; padding: 18px 16px 14px; border-radius: 18px;
   background: rgba(255,255,255,.06); border: 2px solid rgba(185,192,222,.28); box-shadow: 0 10px 30px rgba(0,0,0,.35); }
 .fc-card.tv { padding: 34px 34px 22px; border-radius: 26px; gap: 10px; }
@@ -2624,7 +2624,7 @@ html[data-motion="off"] .aws-it { animation: none; }
 .fc-card.truth .fc-pick .msc { animation: fcHop .5s ease-in-out infinite alternate; }
 @keyframes fcHop { to { transform: translateY(-8px); } }
 .fc-letter { position: absolute; right: -4px; bottom: 0; }
-.fc-stamp { position: absolute; right: -8px; top: -24px; font-family: var(--font-display, inherit); font-size: 26px; font-weight: 900; letter-spacing: .04em; color: var(--color-no);
+.fc-stamp { position: absolute; right: 2px; top: -22px; font-family: var(--font-display, inherit); font-size: 26px; font-weight: 900; letter-spacing: .04em; color: var(--color-no);
   border: 3px solid currentColor; border-radius: 10px; padding: 2px 10px; transform: rotate(-10deg); background: rgba(10,12,34,.85); animation: fcStamp .3s cubic-bezier(.2,1.6,.4,1) both; }
 .fc-stamp.true { color: var(--color-gold); }
 .fc-card.tv .fc-stamp { font-size: 46px; top: -52px; right: -18px; padding: 4px 18px; border-width: 4px; }

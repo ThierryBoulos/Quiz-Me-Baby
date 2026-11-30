@@ -217,7 +217,7 @@ const PHONE_MEASURE = () => {
 };
 /* (Secret Stakes' reveal brings its rows in one by one: with 8 teams the last lands at about 7 s) */
 /* (Fool Me Twice's reveal plays its cards one at a time first, up to about 16 s with 8 teams: 30 Nov) */
-const waitFor = (k) => (/\.final/.test(k) ? 12000 : /foolReveal|reveal\.fool/.test(k) ? 20000 : /[Rr]eveal\.(stakes|roulette)/.test(k) ? 8000 : /Reveal|reveal|Result|Summary|summary|roundScore|Review|decided|\.intro/.test(k) ? 6000 : /^lobby/.test(k) ? 3500 : 2500);
+const waitFor = (k) => (/\.final/.test(k) ? 12000 : /foolReveal|reveal\.fool/.test(k) ? 26000 : /[Rr]eveal\.(stakes|roulette)/.test(k) ? 8000 : /Reveal|reveal|Result|Summary|summary|roundScore|Review|decided|\.intro/.test(k) ? 6000 : /^lobby/.test(k) ? 3500 : 2500);
 const file = (s) => s.replace(/[^a-z0-9]+/gi, "_");
 /* FASTER (28 Nov, the owner: "make the checks faster", motion still on): a screen is measured as soon as everything on
    it has finished moving (every animation with an end has ended, twice in a row), not after a fixed wait; never sooner
@@ -296,7 +296,7 @@ if (want("phones")) {
   for (const [dev] of PHONES) mkdirSync(join(out, dev), { recursive: true });
   await pool(jobs, 7, async (j) => {
     const { ctx, p } = await page(j, { viewport: { width: j.w, height: j.h }, hasTouch: true, isMobile: true });
-    await settle(p, j.key, Math.min(waitFor(j.key), 9000));
+    await settle(p, j.key, Math.min(waitFor(j.key), /foolReveal|reveal\.fool/.test(j.key) ? 26000 : 9000));   // (Fool Me Twice: its cards first, 30 Nov)
     report[j.id] = await p.evaluate(PHONE_MEASURE);
     await p.screenshot({ path: join(out, j.dev, file(j.hash) + ".png"), fullPage: true }); await ctx.close();
   });
