@@ -8,7 +8,6 @@ import type { CSSProperties, ReactNode } from "react";
 import { FlagImg } from "./GameParts";
 import { AnswerLine } from "./ResultTable";
 import { wholeSentences } from "@/lib/sentences";
-import { Slide } from "./Slide";
 
 /* the answer's quick landing, as every reveal has it */
 const QUICK = { ["--beat" as string]: ".15s" } as CSSProperties;
@@ -22,12 +21,12 @@ export function FlagTv({ flag, reveal, dense, clock, sent, answer, notes, rows, 
   k?: number;   // how many teams: their answers come in first, then the country (components/TeamCalls answerLast, 28 Nov)
 }) {
   if (!reveal) return (<>
-    <Slide id={"flag:" + flag}><FlagImg name={flag} h={dense ? 240 : 300} maxW={520} /></Slide>
+    <FlagImg name={flag} h={dense ? 240 : 300} maxW={520} />
     {clock}
     {sent}
   </>);
   return (<>
-    <Slide id={"flag:" + flag}><FlagImg name={flag} h={dense ? 120 : 220} maxW={dense ? 400 : 520} /></Slide>
+    <FlagImg name={flag} h={dense ? 120 : 220} maxW={dense ? 400 : 520} />
     <div className="ans-board display beat slam leading-none" style={{ ["--beat" as string]: 0.15 + answerLast(k).board + "s", fontSize: dense ? 64 : 90, color: "var(--color-gold)" }}>{answer}</div>
     {/* (the fact behind the flag, when it has one: every setup, 23 Nov, the owner) */}
     {notes && <div className={(dense ? "text-18" : "text-22") + " text-[var(--color-ink-2)] text-center beat"} style={{ ...QUICK, ["--d" as string]: answerLast(k).board + 0.2 + "s" }}>{wholeSentences(notes, 120)}</div>}
