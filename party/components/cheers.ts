@@ -73,7 +73,19 @@ export async function runCheer(k: Cheer, c: CheerCtx, move?: string) {
   const chk = () => { if (c.dead()) throw STOP; };
   const wait = async (ms: number) => { await new Promise((r) => setTimeout(r, ms)); chk(); };
   const group = async (frames: Keyframe[], ms: number, easing = "ease-in-out") => { await el.animate(frames, { duration: ms, easing, fill: "forwards" }).finished; chk(); };
-  const one = (i: number, frames: Keyframe[], ms: number, easing = "ease-in-out", delay = 0) => svg[i].animate(frames, { duration: ms, easing, fill: "forwards", delay }).finished;
+  /* what a mascot wears (a game's own: a cap, a mask, the shades, the globe on its head) moves with it, about the same
+     point (30 Nov, the owner: "the hat needs to move WITH the mascot's head") */
+  const worn = [...el.querySelectorAll<HTMLElement>(".msc-gp")];
+  const follow = (i: number, frames: Keyframe[], o: KeyframeAnimationOptions) => {
+    const gp = worn[i], sv = svg[i];
+    if (k !== "game" || !gp || !sv || !/\bat-(head|face|eyes|above)\b/.test(gp.className)) return;
+    const S = sv.getBoundingClientRect(), G = gp.getBoundingClientRect(), cs = getComputedStyle(sv), sc = S.width / (parseFloat(cs.width) || S.width || 1);
+    const [ox, oy] = cs.transformOrigin.split(" ").map((v) => parseFloat(v) || 0);
+    gp.style.transformOrigin = `${(S.left + ox * sc - G.left) / sc}px ${(S.top + oy * sc - G.top) / sc}px`;
+    gp.animate(frames, o);
+  };
+  const one = (i: number, frames: Keyframe[], ms: number, easing = "ease-in-out", delay = 0) => { const o: KeyframeAnimationOptions = { duration: ms, easing, fill: "forwards", delay };
+    follow(i, frames, o); return svg[i].animate(frames, o).finished; };
   const all = async (ps: Promise<unknown>[]) => { await Promise.all(ps); chk(); };
   /* inward: the way it faces at its spot (from the left it faces right); +1 right, -1 left */
   const inward = side === "l" ? 1 : -1;
@@ -187,6 +199,11 @@ export async function runCheer(k: Cheer, c: CheerCtx, move?: string) {
           case "stomp": for (let r = 0; r < 4; r++) await group([{ transform: c.at() }, { transform: c.at(14 * (r % 2 ? -1 : 1), -18), offset: .4 }, { transform: c.at(0, 2), offset: .8 }, { transform: c.at() }], 460); break;
           case "pose": await hop(-20, 340); await wait(1700); break;
           case "curtain": await wait(3000); break;
+          case "globe": await hop(-30, 420); await wait(700); await hop(-30, 420); await wait(700); break;
+          /* the rave: side to side on the beat, arms up (the CSS), a drop and a spin at the end */
+          case "dance": { for (let r = 0; r < 6; r++) { const d = r % 2 ? -1 : 1;
+              await group([{ transform: c.at() }, { transform: c.at(16 * d, -14, 10 * d), offset: .5 }, { transform: c.at(0, 0, 0) }], 380); }
+            const s2 = side === "l" ? 360 : -360; await group([{ transform: c.at() }, { transform: c.at(0, -44, s2 / 2), offset: .5 }, { transform: c.at(0, 0, s2) }], 640, "cubic-bezier(.3,0,.4,1)"); await wait(250); break; }
           /* the rock star: strums, then leans right back on a big chord with a jump, twice */
           case "strum": for (let r = 0; r < 2; r++) { await wait(800);
             await all([...svg.map((_, i) => one(i, [{ transform: "none" }, { transform: `rotate(${-16 * inward}deg)`, offset: .3 }, { transform: `rotate(${-16 * inward}deg)`, offset: .75 }, { transform: "none" }], 900)), hop(-34, 900)]); } await wait(300); break;
@@ -197,6 +214,6 @@ export async function runCheer(k: Cheer, c: CheerCtx, move?: string) {
       case "wave": await wait(1500); break;
     }
   } catch (e) { if (e !== STOP) throw e; }
-  finally { svg.forEach((s) => s.getAnimations().forEach((a) => a.cancel())); el.querySelector(".msc-row")?.getAnimations().forEach((a) => a.cancel());
+  finally { svg.forEach((s) => s.getAnimations().forEach((a) => a.cancel())); worn.forEach((w) => w.getAnimations().filter((a) => a instanceof CSSAnimation === false).forEach((a) => a.cancel())); el.querySelector(".msc-row")?.getAnimations().forEach((a) => a.cancel());
     el.classList.remove("land", "glide", "hit", "peak"); }
 }

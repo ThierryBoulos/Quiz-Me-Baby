@@ -12,8 +12,8 @@ import type { ReactNode } from "react";
 /* where the thing sits on the mascot: in its hand, on its head, over its face, above it, in front of it */
 export type Slot = "hand" | "head" | "face" | "eyes" | "above" | "front";
 /* how they move with it (the steps: components/cheers.ts runGame; the thing's own move: the CSS, .gp-<move>) */
-export type Move = "wave" | "shake" | "hop" | "spin" | "bob" | "stomp" | "lean" | "throw" | "strum" | "bang" | "pose" | "curtain";
-export type GameCheer = { key: string; name: string; slot: Slot; move: Move; say?: string; fx?: "sparkle" | "hearts" | "notes" | "cash" | "flash" | "bolt" | "bubbles"; draw: (c: string, kind?: number) => ReactNode };
+export type Move = "wave" | "shake" | "hop" | "spin" | "bob" | "stomp" | "lean" | "throw" | "strum" | "bang" | "pose" | "curtain" | "dance" | "globe";
+export type GameCheer = { key: string; name: string; slot: Slot; move: Move; say?: string; fx?: "sparkle" | "hearts" | "notes" | "cash" | "flash" | "bolt" | "bubbles" | "neon"; draw: (c: string, kind?: number) => ReactNode };
 
 const S = ({ children, vb = "0 0 40 40" }: { children: ReactNode; vb?: string }) => <svg viewBox={vb} aria-hidden>{children}</svg>;
 const GOLD = "#f5c518", INK = "#15172a", IVORY = "#fff6df", WOOD = "#8a5a2b";
@@ -61,7 +61,16 @@ export const GAME_CHEERS: GameCheer[] = [
   { key: "t:Friends", name: "Coffee clap", slot: "hand", move: "bob", draw: () => <S><path d="M8 14 H28 V30 Q28 36 22 36 H14 Q8 36 8 30 Z" fill="#fff" stroke="#c8cad8" strokeWidth="1.2" /><path d="M28 18 Q36 18 34 25 Q32 29 28 28" fill="none" stroke="#c8cad8" strokeWidth="2.4" /><path d="M14 9 Q16 6 14 3 M20 9 Q22 6 20 3" stroke="#c8cad8" strokeWidth="1.4" fill="none" /><ellipse cx="18" cy="15" rx="9" ry="1.6" fill="#6b4226" /></S> },
   { key: "t:Geek & Gamer", name: "Button mash", slot: "front", move: "shake", say: "GG!", draw: () => <S vb="0 0 40 24"><path d="M6 6 Q2 6 2 14 Q2 22 8 22 Q12 22 14 17 H26 Q28 22 32 22 Q38 22 38 14 Q38 6 34 6 Z" fill="#23264a" stroke="#3a3f66" strokeWidth="1.2" /><path d="M9 11 V17 M6 14 H12" stroke="#fff" strokeWidth="2" /><circle cx="29" cy="11" r="1.8" fill="#ff4d82" /><circle cx="33" cy="14" r="1.8" fill="#3ddc84" /><circle cx="29" cy="17" r="1.8" fill="#31c9f7" /><circle cx="25" cy="14" r="1.8" fill={GOLD} /></S> },
   { key: "t:General Knowledge", name: "Bright idea", slot: "above", move: "hop", fx: "sparkle", draw: () => <S><path d="M20 3 Q31 3 31 14 Q31 20 25 24 V29 H15 V24 Q9 20 9 14 Q9 3 20 3 Z" fill={GOLD} stroke="#8a6a0a" strokeWidth="1.2" /><rect x="15" y="29" width="10" height="6" rx="1" fill="#9aa0b8" /><path d="M15 32 H25" stroke="#6b6f88" strokeWidth="1" /><path d="M16 12 Q20 8 24 12" fill="none" stroke="#fff6df" strokeWidth="1.6" /></S> },
-  { key: "t:Geography", name: "Globe spin", slot: "above", move: "spin", draw: () => <S><circle cx="20" cy="18" r="15" fill="#31c9f7" stroke={INK} strokeWidth="1.2" /><path d="M11 9 Q16 12 13 17 Q10 21 14 26 M24 6 Q30 10 26 15 Q22 19 28 24 Q31 27 29 31" fill="none" stroke="#3ddc84" strokeWidth="4" strokeLinecap="round" /><path d="M20 33 V38 M14 38 H26" stroke={INK} strokeWidth="2" /></S> },
+  { key: "t:Geography", name: "The globe", slot: "above", move: "globe", draw: () => <S vb="0 0 40 46">
+    {/* (30 Nov, the owner: "can't really tell it's a globe": a desk globe on its stand, the oceans blue, the continents
+       turning round inside it, the lines of the map over them) */}
+    <defs><clipPath id="glbClip"><circle cx="20" cy="19" r="14" /></clipPath><radialGradient id="glbSea" cx="35%" cy="30%" r="80%"><stop offset="0" stopColor="#7fd3ff" /><stop offset=".6" stopColor="#2e8fe0" /><stop offset="1" stopColor="#174f9c" /></radialGradient></defs>
+    <path d="M5 26 A16 16 0 0 0 31 34" fill="none" stroke={GOLD} strokeWidth="2.4" strokeLinecap="round" /><path d="M20 35 V40" stroke="#a86f3d" strokeWidth="3" /><rect x="11" y="40" width="18" height="4.5" rx="2" fill="#a86f3d" stroke="#5a3a1c" strokeWidth="1" />
+    <circle cx="20" cy="19" r="14" fill="url(#glbSea)" stroke="#0d2f66" strokeWidth="1.2" />
+    <g clipPath="url(#glbClip)"><g className="glb-land"><g transform="translate(6 5)"><path d="M2 12 Q5 8 9 10 Q11 14 8 17 Q10 21 12 25 Q10 29 7 27 Q5 22 4 18 Q1 16 2 12 Z M16 9 Q20 7 23 9 Q22 12 19 12 Q22 15 23 20 Q21 26 18 24 Q17 19 15 16 Q14 12 16 9 Z M24 8 Q31 6 36 9 Q35 13 31 13 Q29 16 26 14 Q24 12 24 8 Z M31 20 Q34 19 35 22 Q33 24 31 22 Z" fill="#3ddc84" /></g><g transform="translate(44 5)"><path d="M2 12 Q5 8 9 10 Q11 14 8 17 Q10 21 12 25 Q10 29 7 27 Q5 22 4 18 Q1 16 2 12 Z M16 9 Q20 7 23 9 Q22 12 19 12 Q22 15 23 20 Q21 26 18 24 Q17 19 15 16 Q14 12 16 9 Z M24 8 Q31 6 36 9 Q35 13 31 13 Q29 16 26 14 Q24 12 24 8 Z M31 20 Q34 19 35 22 Q33 24 31 22 Z" fill="#3ddc84" /></g></g>
+      <ellipse cx="20" cy="19" rx="14" ry="4.5" fill="none" stroke="#fff" strokeWidth=".6" opacity=".45" /><ellipse cx="20" cy="19" rx="6" ry="14" fill="none" stroke="#fff" strokeWidth=".6" opacity=".45" /><path d="M20 5 V33" stroke="#fff" strokeWidth=".6" opacity=".45" /></g>
+    <ellipse cx="14" cy="12" rx="4.5" ry="2.6" fill="#fff" opacity=".35" transform="rotate(-30 14 12)" />
+  </S> },
   { key: "t:History", name: "The laurels", slot: "head", move: "pose", say: "Veni, vidi, vici!", draw: () => <S vb="0 0 40 20">{[0, 1, 2, 3, 4].map((i) => <g key={i}><ellipse cx={5 + i * 3.2} cy={14 - i * 1.8} rx="3.4" ry="1.6" fill="#3ddc84" transform={`rotate(-30 ${5 + i * 3.2} ${14 - i * 1.8})`} /><ellipse cx={35 - i * 3.2} cy={14 - i * 1.8} rx="3.4" ry="1.6" fill="#3ddc84" transform={`rotate(30 ${35 - i * 3.2} ${14 - i * 1.8})`} /></g>)}</S> },
   { key: "t:Internet & Memes", name: "Deal with it", slot: "face", move: "pose", say: "Deal with it.", draw: () => <S vb="0 0 40 12">{[0, 1, 2, 3].map((r) => <g key={r}><rect x={3 + (r % 2) * 2} y={1 + r * 2.4} width="14" height="2.4" fill={INK} /><rect x={22 + (r % 2) * 2} y={1 + r * 2.4} width="14" height="2.4" fill={INK} /></g>)}<rect x="16" y="1" width="8" height="2.4" fill={INK} /><rect x="1" y="1" width="3" height="2.4" fill={INK} /></S> },
   { key: "t:Know the Host", name: "Mic drop", slot: "hand", move: "throw", say: "Mic drop!", draw: () => <S><rect x="16" y="16" width="8" height="22" rx="3" fill={INK} /><circle cx="20" cy="11" r="8" fill="#9aa0b8" stroke="#6b6f88" strokeWidth="1.2" /><path d="M14 9 H26 M13 13 H27" stroke="#6b6f88" strokeWidth="1" /></S> },
@@ -83,7 +92,15 @@ export const GAME_CHEERS: GameCheer[] = [
   { key: "t:Nature", name: "Flower crown", slot: "head", move: "wave", fx: "sparkle", draw: () => <S vb="0 0 40 16">{[0, 1, 2, 3, 4].map((i) => { const x = 5 + i * 7.5, y = 10 - Math.sin((i / 4) * Math.PI) * 5, c = ["#ff4d82", GOLD, "#b18cff", "#ff9f43", "#31c9f7"][i];
     return <g key={i}>{[0, 72, 144, 216, 288].map((a) => <circle key={a} cx={x + Math.cos(a * Math.PI / 180) * 2.4} cy={y + Math.sin(a * Math.PI / 180) * 2.4} r="1.8" fill={c} />)}<circle cx={x} cy={y} r="1.3" fill="#fff6df" /></g>; })}</S> },
   { key: "t:Quotes", name: "The quill", slot: "hand", move: "wave", say: "“Quote me!”", draw: () => <S><path d="M30 2 Q36 12 26 22 L12 34 L10 36 L12 30 L22 18 Q22 6 30 2 Z" fill={IVORY} stroke="#c8cad8" strokeWidth="1" /><path d="M12 34 L28 6" stroke="#c8cad8" strokeWidth="1" /></S> },
-  { key: "t:Rave Culture", name: "Glow sticks", slot: "hand", move: "wave", draw: () => <S><rect x="8" y="4" width="5" height="32" rx="2.5" fill="#3ddc84" opacity=".95" transform="rotate(-18 10 20)" /><rect x="24" y="4" width="5" height="32" rx="2.5" fill="#ff4d82" opacity=".95" transform="rotate(18 27 20)" /></S> },
+  { key: "t:Rave Culture", name: "Shades on", slot: "eyes", move: "dance", fx: "neon", draw: (_c, kind) => {
+    /* (30 Nov, the owner: "this one should have sunglasses and dancing": neon-rimmed shades on its eyes, two lenses, or one
+       wide one for the one-eyed mascot, and a dance with the lights flying) */
+    const one = kind != null && ((kind % 8) + 8) % 8 === 6;
+    return (<S vb="0 0 60 24"><defs><linearGradient id="rvShade" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stopColor="#3a1f6b" /><stop offset="1" stopColor="#0b0618" /></linearGradient></defs>
+      <path d="M1 7 H59" stroke="#ff2bd6" strokeWidth="2.2" strokeLinecap="round" />
+      {one ? <path d="M14 6 H46 Q47 19 30 20 Q13 19 14 6 Z" fill="url(#rvShade)" stroke="#3dfcff" strokeWidth="1.6" />
+        : <><path d="M8 6 H28 Q28.5 19 18 19 Q7.5 19 8 6 Z" fill="url(#rvShade)" stroke="#3dfcff" strokeWidth="1.6" /><path d="M32 6 H52 Q52.5 19 42 19 Q31.5 19 32 6 Z" fill="url(#rvShade)" stroke="#3dfcff" strokeWidth="1.6" /></>}
+      <path d={one ? "M18 9 L24 9" : "M11 9 L16 9 M35 9 L40 9"} stroke="#fff" strokeWidth="1.4" strokeLinecap="round" opacity=".8" /></S>); } },
   { key: "t:Science", name: "Bubbling flask", slot: "hand", move: "shake", fx: "bubbles", say: "Eureka!", draw: () => <S><path d="M15 3 H25 V14 L35 34 Q36 38 32 38 H8 Q4 38 5 34 L15 14 Z" fill="rgba(255,255,255,.25)" stroke="#c8cad8" strokeWidth="1.4" /><path d="M9 28 H31 L34 34 Q35 37 32 37 H8 Q5 37 6 34 Z" fill="#3ddc84" /><circle cx="17" cy="24" r="2" fill="#3ddc84" /><circle cx="23" cy="20" r="1.4" fill="#3ddc84" /></S> },
   { key: "t:Sexy Time", name: "Do not disturb", slot: "front", move: "curtain", fx: "hearts", draw: () => <S vb="0 0 40 30"><rect x="8" y="2" width="24" height="26" rx="3" fill={IVORY} stroke={INK} strokeWidth="1.2" /><circle cx="20" cy="7" r="3" fill="none" stroke={INK} strokeWidth="1.2" /><text x="20" y="17" textAnchor="middle" fontSize="5.4" fontWeight="900" fill="#e3242b" fontFamily="Arial, sans-serif">DO NOT</text><text x="20" y="23" textAnchor="middle" fontSize="5.4" fontWeight="900" fill="#e3242b" fontFamily="Arial, sans-serif">DISTURB</text></S> },
   { key: "t:Sports", name: "Keepy-uppy", slot: "above", move: "bob", say: "Goal!", draw: () => <S><circle cx="20" cy="20" r="16" fill="#fff" stroke={INK} strokeWidth="1.4" /><path d="M20 12 L27 17 L24 25 H16 L13 17 Z" fill={INK} /><path d="M20 4 V12 M33 15 L27 17 M29 33 L24 25 M11 33 L16 25 M7 15 L13 17" stroke={INK} strokeWidth="1.4" /></S> },
@@ -95,10 +112,21 @@ export const gameCheerOf = (key: string | null | undefined) => (key ? GAME_CHEER
 /* tonight's: each game and theme's own once at least (the first time its winners walk out); the page keeps which have
    been, for the night (a reload starts again: that only means one more) */
 const done = new Set<string>();
-export function takeGameCheer(key: string | null | undefined): GameCheer | null {
+export function takeGameCheer(key: string | (string | null | undefined)[] | null | undefined): GameCheer | null {
   const ask = typeof window !== "undefined" ? (window as unknown as { __qmbGameCheer?: string }).__qmbGameCheer : undefined;
   if (ask) return gameCheerOf(ask);
-  const c = gameCheerOf(key);
-  if (!c || done.has(c.key)) return null;
-  done.add(c.key); return c;
+  /* (a list: the game's own first, then its themes' own: 30 Nov, the owner, "the theme ones can also be used in their
+     respective other mini games… the comeback, the Russian Roulette, the Secret Stakes") */
+  for (const k of Array.isArray(key) ? key : [key]) { const c = gameCheerOf(k); if (c && !done.has(c.key)) { done.add(c.key); return c; } }
+  return null;
+}
+/* the games that are played with the themes: their own, then each theme on the screen (Roulette's chambers, Secret
+   Stakes' bets, the comeback's question) */
+type ThemedPub = { roulette?: { draw?: { theme?: string }[] } | null; stakes?: { themes?: string[]; rev?: { theme?: string[] }; sum?: { rounds?: { theme?: string }[][] } } | null; comeback?: { theme?: string } | null };
+export function withThemes(game: string | null, p: ThemedPub): string | (string | null)[] | null {
+  if (game !== "roulette" && game !== "stakes" && game !== "comeback") return game;
+  const th = game === "roulette" ? (p.roulette?.draw || []).map((d) => d?.theme)
+    : game === "stakes" ? [...(p.stakes?.rev?.theme || []), ...(p.stakes?.sum?.rounds || []).flat().map((r) => r?.theme), ...(p.stakes?.themes || [])]
+    : [p.comeback?.theme];
+  return [game, ...[...new Set(th.filter((x): x is string => !!x))].map((x) => "t:" + x)];
 }

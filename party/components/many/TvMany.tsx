@@ -41,6 +41,7 @@ import { PeekLayer } from "../Peek";
 import { RideChips } from "../RideChips";
 import { ReactLayer } from "../Reactions";
 import { LeaderboardTv, useLeaderboard } from "../Leaderboard";
+import { withThemes } from "../gameCheers";
 
 /* a mini-game's reveal: no drumroll, so its pieces land straight away (the same moves, a shorter beat) */
 const QUICK = { ["--beat" as string]: ".15s" };
@@ -79,7 +80,7 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
       {/* at every game's answer, the teams that take it walk out together, holding hands, and celebrate (28 Nov, the owner) */}
       {/* (Majority Rules has no winners of its own: the teams with the most players in the majority walk, 28 Nov) */}
       {/* (and at the results: a game's 1st place, and at the end the night's: 28 Nov, the owner) */}
-      <MascotParade game={g ? (g.key === "quiz" ? (pub.theme ? "t:" + pub.theme : null) : g.key) : null} walkers={(pub.screen === "reveal" && R ? shownTeams(pub).filter((t) => (g?.key === "majority" ? topOf(R.right) : R.winners || []).includes(t.i))
+      <MascotParade game={g ? (g.key === "quiz" ? (pub.theme ? "t:" + pub.theme : null) : withThemes(g.key, pub)) : null} walkers={(pub.screen === "reveal" && R ? shownTeams(pub).filter((t) => (g?.key === "majority" ? topOf(R.right) : R.winners || []).includes(t.i))
         : pub.screen === "summary" && pub.summary ? shownTeams(pub).filter((t) => pub.summary!.places?.[t.i] === 1)
         : pub.screen === "final" && pub.final ? shownTeams(pub).filter((t) => pub.final!.order.some((o) => o.team === t.i && o.place === 1)) : []).map((t) => ({ t: t.i, kind: mascotOf(picks, t.i), color: t.color }))}
         on={!pub.intro && !pub.paused && ["reveal", "summary", "final"].includes(pub.screen)} big={pub.screen !== "reveal"} first={4600} key={"walk" + pub.screen + (g?.key ?? "") + (g?.leg ?? "")} />

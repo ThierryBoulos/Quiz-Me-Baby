@@ -10,6 +10,10 @@ Cleared each morning once the owner has the report.
 - The Auction, a round's result: the paddle and the spotlight (components/TvGame.tsx)
 - Joining: the card lower, a mascot peeking over it (components/JoinForm.tsx)
 - Celebrations: Fool Me Twice an eye mask on every mascot's eyes (new "eyes" spot), Don't Say the Same only "Shh!", Airport a white pilot's cap and "Ready for takeoff?"
+- Celebrations: Rave Culture shades and a dance; Geography a desk globe on its head; worn props move with the mascot (components/cheers.ts follow); marches a size bigger and on top of everything (z 80)
+- Roulette, comeback, Secret Stakes: a theme's celebration once the game's own has played (gameCheers withThemes; comeback pubs carry the theme)
+- Leaderboard: arrows by the totals; no TV, the board across the whole phone
+- Auction round result: fell short, the bidder sad with its paddle drooping
 
 ## 29 Nov
 - Peeks: one team at a time, then together at each team's own spot, top and sides, every game (TV, both setups)

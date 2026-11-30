@@ -14,6 +14,7 @@ export type ComebackPub = {
   out: boolean[];               // per team: missed one, so it's over for it
   made?: boolean[];             // the result: per team, all three right
   after?: number[];             // the result: every team's score after it
+  theme?: string;               // the question's theme (its celebration can be the theme's own: 30 Nov, the owner)
 };
 export const COMEBACK_TITLE = "The Comeback";
 /* names in a line: "Team B", "Team B and Team E", "Team B, Team E and Team F" */

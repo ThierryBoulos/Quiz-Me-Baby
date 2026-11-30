@@ -179,7 +179,8 @@ export function buildMany(s: StateM, t?: { stakesPick: number; stakes: number; r
       pub.mrAnswered = s.teams.map((_, t) => { const L = mrOn(s).filter((r) => r.team === t); return [L.filter((r) => s.votes[r.name] != null).length, L.length]; }); }
   }
   if (m?.key === "comeback" && m.cb && m.only) pub.comeback = { teams: [...m.only], target: [...m.cb.target], before: [...m.cb.before], i: m.i, of: m.qs.length, out: [...m.cb.out],
-    ...(m.cb.made ? { made: [...m.cb.made], after: [...(m.cb.after || m.cb.before)] } : {}) };
+    ...(m.cb.made ? { made: [...m.cb.made], after: [...(m.cb.after || m.cb.before)] } : {}),
+    ...(m.qs[Math.min(m.i, m.qs.length - 1)]?.theme ? { theme: String(m.qs[Math.min(m.i, m.qs.length - 1)].theme) } : {}) };
   if (s.screen === "reveal") { pub.contest = s.contest ?? null; pub.contested = s.contested || []; }
   if (s.hostGone) pub.hostGone = s.hostGone;
   if (s.flags?.length) pub.flags = s.flags.slice(-30);

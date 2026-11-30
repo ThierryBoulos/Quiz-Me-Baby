@@ -39,6 +39,7 @@ import { PeekLayer } from "./Peek";
 import { motionOff } from "./Marquee";
 import { ReactLayer } from "./Reactions";
 import { LeaderboardTv, isResult2, useLeaderboard } from "./Leaderboard";
+import { withThemes } from "./gameCheers";
 /* the buzzer games' questions, 2 teams: the team that buzzes peeks (not a lock-in) */
 const BUZZ_TV = ["seeQ", "dishQ", "airportQ"];
 /* which game a screen is in, for its own celebration (components/gameCheers.tsx): a mini-game's key, or a question
@@ -134,7 +135,7 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
       {/* the teams' mascots (28 Nov, the owner's pick): in the bottom corners while a question is up and at its answer;
           the team that scores walks out and celebrates; nobody scores, nobody walks */}
       {MASCOT_SCREENS.includes(pub.screen) && <MascotCorners colors={[MANY_COLORS[0], MANY_COLORS[1]]} moods={moods2(pub, revealed)} away={strolling} show={inPlay2(pub)} low={(pub.screen === "ask" || pub.screen === "steal") && !!pub.theme} />}
-      <MascotParade game={gameOf2(pub)} walkers={winners.map((t) => ({ t, kind: t ? k1 : k0, color: MANY_COLORS[t] }))} side={winners.length === 1 && winners[0] === 1 ? "r" : "l"} on={winners.length > 0 && !pub.intro}
+      <MascotParade game={withThemes(gameOf2(pub), pub)} walkers={winners.map((t) => ({ t, kind: t ? k1 : k0, color: MANY_COLORS[t] }))} side={winners.length === 1 && winners[0] === 1 ? "r" : "l"} on={winners.length > 0 && !pub.intro}
         big={/Summary$/.test(pub.screen) || pub.screen === "auctionResult" || pub.screen === "final"} onAway={(ts) => setStrolling(ts?.[0] ?? null)} key={"walk" + key} />
       {/* the two mascots that ride the points up, drawn once out of sight (components/Motion.tsx ride) */}
       <span className="rider-tpl" aria-hidden>{([0, 1] as const).map((t) => <span key={t} data-rider={t}><Mascot kind={t ? k1 : k0} color={MANY_COLORS[t]} mood="right" size={40} /></span>)}</span>
@@ -506,11 +507,12 @@ function TvMini({ pub, join, sound = false }: { pub: Pub; join?: Join; sound?: b
        waving it; a few gold coins when the bid was delivered (fell short: the bid on the paddle struck through) */
     if (sc === "auctionLeg" && A.last) { const L = A.last; return (<>
       <div className="text-28 text-[var(--color-ink-2)] max-w-[1000px]">{A.cat}</div>
-      <div className="auc-leg">
+      <div className={"auc-leg" + (L.made ? "" : " short")}>
         <div className="auc-who">
           <div className="auc-spot" />
           {L.made && <div className="auc-coins" aria-hidden>{Array.from({ length: 7 }, (_, i) => <i key={i} style={{ ["--x" as string]: (6 + i * 13.5) + "%", ["--d" as string]: (0.6 + (i * 0.37) % 1.4) + "s" }} />)}</div>}
-          <Mascot kind={L.won ? k1 : k0} color={MANY_COLORS[L.won]} mood="yay" size={150} />
+          {/* (fell short: the team that bid, sad, its paddle drooping: 30 Nov, the owner) */}
+          <Mascot kind={(L.made ? L.won : L.by) ? k1 : k0} color={MANY_COLORS[L.made ? L.won : L.by]} mood={L.made ? "yay" : "wrong"} size={150} />
           <svg className={"auc-paddle" + (L.made ? "" : " short")} viewBox="0 0 70 110" aria-hidden>
             <rect x="30" y="58" width="10" height="50" rx="4" fill="#a86f3d" stroke="#5a3a1c" strokeWidth="2" />
             <circle cx="35" cy="34" r="31" fill="#fff6df" stroke={MANY_COLORS[L.by]} strokeWidth="6" />

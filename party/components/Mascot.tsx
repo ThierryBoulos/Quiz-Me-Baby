@@ -116,7 +116,7 @@ type Group = { side: "l" | "r"; list: Walker[]; from: number; to: number };
 /* (a second sooner than before: 29 Nov, the owner, "the celebratory mascots are entering slightly too late"; game: the
    mini-game's key, or "t:" and a question round's theme, for its own celebration once a night: components/gameCheers) */
 export function MascotParade({ walkers, on, side = "l", first = 3200, every = 15000, onAway, big, game }: {
-  walkers: Walker[]; on: boolean; side?: "l" | "r"; first?: number; every?: number; onAway?: (ts: number[] | null) => void; big?: boolean; game?: string | null;
+  walkers: Walker[]; on: boolean; side?: "l" | "r"; first?: number; every?: number; onAway?: (ts: number[] | null) => void; big?: boolean; game?: string | (string | null)[] | null;
 }) {
   const gameRef = useRef(game); gameRef.current = game;
   /* (it walks on the stage itself, in the stage's own 1280 by 720, wherever this sits in the screen) */
@@ -155,7 +155,7 @@ export function MascotParade({ walkers, on, side = "l", first = 3200, every = 15
         const most = Math.max(...groups0.map((g) => g.list.length)), unit = most * 0.86 + 0.14;
         /* (60% of the free height: the rest is headroom for their jumps, a pyramid or a cup held up, 29 Nov; a result
            screen's a size bigger, whatever the room) */
-        const w = Math.floor(Math.max(big ? (most > 1 ? 54 : 60) : 44, Math.min(most > 1 ? 72 : 96, room * 0.6 * 112 / 128, (STAGE_W * (split ? 0.46 : 0.6)) / unit)));
+        const w = Math.floor(Math.max(big ? (most > 1 ? 70 : 80) : 58, Math.min(most > 1 ? 88 : 116, room * 0.6 * 112 / 128, (STAGE_W * (split ? 0.46 : 0.6)) / unit)));   // (a size bigger, 30 Nov, the owner: "slightly bigger and more visible on a TV")
         const h = w * 128 / 112;
         const groups: Group[] = groups0.map((g) => { const len = w * (g.list.length * 0.86 + 0.14);
           const to = g.side === "l" ? Math.max(30, (split ? STAGE_W * 0.25 : STAGE_W * 0.24) - len / 2) : Math.min(STAGE_W - len - 30, STAGE_W * 0.76 - len / 2);
@@ -238,7 +238,7 @@ export function MascotParade({ walkers, on, side = "l", first = 3200, every = 15
 }
 
 /* what flies off a game's own celebration (plain characters, drawn in the game's font, never emoji) */
-const FX_CHAR: Record<string, string> = { sparkle: "✦", hearts: "♥", notes: "♪", cash: "$", flash: "●", bolt: "ϟ", bubbles: "○" };
+const FX_CHAR: Record<string, string> = { sparkle: "✦", hearts: "♥", notes: "♪", cash: "$", flash: "●", bolt: "ϟ", bubbles: "○", neon: "●" };
 /* the room's picks, for a list of teams */
 export const useMascotPicks = () => useContext(Picks);
 /* a mascot that waits (thinking) and takes its mood at a set time after it comes up: at a reveal, when its team's stamp

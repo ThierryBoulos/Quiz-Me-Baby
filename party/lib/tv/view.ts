@@ -159,6 +159,7 @@ export function buildView(s: TvState, mem: Member[]): [Pub, Secret] | null {
     p.comeback = { teams: [...C.teams], target: [...C.target], before: [...C.before], i: C.i + (rev ? 1 : 0), of: C.qs.length, out };
     if (sc === "comebackSummary") { const made = [false, false]; made[t] = !!C.made; p.comeback.made = made; p.comeback.after = [...(C.after || C.before)]; }
     if ((sc === "comebackQ" || rev) && q) p.question = q.question;
+    { const th = (q?.theme as string | undefined) || (C.qs[Math.max(0, C.i - 1)]?.theme as string | undefined); if (th) p.comeback.theme = th; }
     if (rev && q) p.reveal = { answer: q.answer, typed: s.typed, ok: s.ok, app: s.app, w: s.ok[t] ? t : "none", notes: q.notes };
   }
   /* the mini-games */
