@@ -40,6 +40,7 @@ import { MomentLayer } from "../Moments";
 import { PeekLayer } from "../Peek";
 import { RideChips } from "../RideChips";
 import { ReactLayer } from "../Reactions";
+import { LeaderboardTv, useLeaderboard } from "../Leaderboard";
 
 /* a mini-game's reveal: no drumroll, so its pieces land straight away (the same moves, a shorter beat) */
 const QUICK = { ["--beat" as string]: ".15s" };
@@ -58,6 +59,8 @@ function HostGoneTv({ info }: { info: { name: string | null; openAt: number } })
 export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?: { url: string; code: string }; host?: string; sound?: boolean }) {
   const g = pub.game, R = pub.reveal, T = pub.teams, k = T.length, dense = k > 4;
   const key = pub.screen + pub.step;
+  /* the leaderboard, as the next game's intro comes up (components/Leaderboard.tsx) */
+  const lb = useLeaderboard(join?.code, pub.screen, pub.screen === "summary", pub.screen === "intro", T);
   /* a message shows for four seconds, then goes */
   const toastOn = useToastOn(pub.toast);
   /* the end: celebrate the winner first, then the standings come up under it */
@@ -91,6 +94,7 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
       {/* (idea 7, the owner's picks, 29 Nov: nobody gets it, a tumbleweed; every team gets it, the confetti; no steals with 3 to 8) */}
       {/* the room's reactions, rising (29 Nov, the owner: components/Reactions.tsx) */}
       <ReactLayer reacts={pub.reacts} />
+      <LeaderboardTv rows={lb} />
       <MomentLayer id={"mo" + pub.screen + (g?.key ?? "") + (pub.qid ?? "")} m={pub.screen === "reveal" && R && !pub.paused && g && !["majority", "fool", "stakes"].includes(g.key) && R.winners
         ? (R.winners.length === 0 ? { k: "none" } : shownTeams(pub).length > 1 && shownTeams(pub).every((t) => R.winners!.includes(t.i)) ? { k: "all" } : null) : null} />
       {/* the night's intro, before the first game: the plan, until the host's Let's go */}

@@ -38,6 +38,7 @@ import { MomentLayer } from "./Moments";
 import { PeekLayer } from "./Peek";
 import { motionOff } from "./Marquee";
 import { ReactLayer } from "./Reactions";
+import { LeaderboardTv, isResult2, useLeaderboard } from "./Leaderboard";
 /* the buzzer games' questions, 2 teams: the team that buzzes peeks (not a lock-in) */
 const BUZZ_TV = ["seeQ", "dishQ", "airportQ"];
 /* which game a screen is in, for its own celebration (components/gameCheers.tsx): a mini-game's key, or a question
@@ -121,6 +122,8 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
     : pub.screen === "final" ? (pub.winner === 0 || pub.winner === 1 ? [pub.winner] : [])
     : /Reveal$/.test(pub.screen) ? (pub.reveal?.w === 0 || pub.reveal?.w === 1 ? [pub.reveal.w] : pub.reveal?.w === "tie" ? [0, 1] : []) : [];
   const k0 = useMascot(0), k1 = useMascot(1);
+  /* the leaderboard, as the next game's intro comes up (components/Leaderboard.tsx) */
+  const lb = useLeaderboard(join?.code, pub.screen, isResult2(pub.screen), /Intro$/.test(pub.screen), pub.teams.map((t, i) => ({ name: t.name, score: t.score, color: MANY_COLORS[i] })));
   useEffect(() => { if (pub.screen !== "final") { setRecap(false); return; } const t = setTimeout(() => setRecap(true), 7000); return () => clearTimeout(t); }, [pub.screen]);
   return (
     /* nothing on the TV can be selected or copied */
@@ -144,6 +147,7 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
       {/* (idea 7, the owner's picks: nobody scores, a tumbleweed; both get it, the confetti; a steal, the thief: 29 Nov) */}
       {/* the room's reactions, rising (29 Nov, the owner: components/Reactions.tsx) */}
       <ReactLayer reacts={pub.reacts} />
+      <LeaderboardTv rows={lb} />
       <MomentLayer id={"mo" + key + (pub.qid ?? "")} m={pub.screen === "answer" && pub.result ? (pub.result.by == null ? { k: "none" }
           : pub.result.stolen ? { k: "steal", thief: { kind: pub.result.by ? k1 : k0, color: MANY_COLORS[pub.result.by] }, victim: { kind: pub.result.by ? k0 : k1, color: MANY_COLORS[1 - pub.result.by] } } : null)
         : /Reveal$/.test(pub.screen) && pub.screen !== "majorityReveal" && pub.screen !== "foolReveal" ? (pub.reveal?.w === "none" ? { k: "none" } : pub.reveal?.w === "tie" ? { k: "all" } : null) : null} />
@@ -497,12 +501,30 @@ function TvMini({ pub, join, sound = false }: { pub: Pub; join?: Join; sound?: b
       <Clock deadline={pub.deadline} left={pub.left} timeUp={pub.timeUp} size={130} />
       {A.countedBy && <div className="text-22 text-[var(--color-ink-2)]">Counted by <b>{A.countedBy}</b></div>}
     </>);
-    if (sc === "auctionLeg" && A.last) return (<>
+    /* a round's result (30 Nov, the owner's pick, the paddle: "make it small and not too much"): the question, and the
+       team that takes the round under a spotlight, its mascot happy, lifting the bidding paddle with the bid on it and
+       waving it; a few gold coins when the bid was delivered (fell short: the bid on the paddle struck through) */
+    if (sc === "auctionLeg" && A.last) { const L = A.last; return (<>
       <div className="text-28 text-[var(--color-ink-2)] max-w-[1000px]">{A.cat}</div>
-      <div key={A.last.made ? "made" : "short"} className={"display beat slam " + (A.last.made ? "glow-ok" : "then-shake")} style={{ fontSize: 90, color: A.last.made ? "var(--color-ok)" : "var(--color-no)" }}>{A.last.made ? "Delivered!" : "Short!"}</div>
-      <div className="text-30 beat" style={d(0.15)}>{T[A.last.by].name} bid {A.last.bid}, named {A.last.count}.</div>
-      <div className="display text-48 beat" style={{ ...d(0.3), color: tc(A.last.won) }}>{T[A.last.won].name} take the leg</div>
-    </>);
+      <div className="auc-leg">
+        <div className="auc-who">
+          <div className="auc-spot" />
+          {L.made && <div className="auc-coins" aria-hidden>{Array.from({ length: 7 }, (_, i) => <i key={i} style={{ ["--x" as string]: (6 + i * 13.5) + "%", ["--d" as string]: (0.6 + (i * 0.37) % 1.4) + "s" }} />)}</div>}
+          <Mascot kind={L.won ? k1 : k0} color={MANY_COLORS[L.won]} mood="yay" size={150} />
+          <svg className={"auc-paddle" + (L.made ? "" : " short")} viewBox="0 0 70 110" aria-hidden>
+            <rect x="30" y="58" width="10" height="50" rx="4" fill="#a86f3d" stroke="#5a3a1c" strokeWidth="2" />
+            <circle cx="35" cy="34" r="31" fill="#fff6df" stroke={MANY_COLORS[L.by]} strokeWidth="6" />
+            <text x="35" y="47" textAnchor="middle" fontFamily="Anton, Impact, sans-serif" fontSize={L.bid > 9 ? 32 : 38} fill="#15172a">{L.bid}</text>
+            {!L.made && <path d="M14 52 L56 16" stroke="#ff4d6a" strokeWidth="6" strokeLinecap="round" />}
+          </svg>
+        </div>
+        <div className="auc-txt">
+          <div key={L.made ? "made" : "short"} className={"display beat slam " + (L.made ? "glow-ok" : "then-shake")} style={{ fontSize: 80, lineHeight: 1, color: L.made ? "var(--color-ok)" : "var(--color-no)" }}>{L.made ? "Delivered!" : "Short!"}</div>
+          <div className="text-28 beat" style={d(0.15)}>{T[L.by].name} bid {L.bid}, named {L.count}.</div>
+          <div className="display text-44 beat" style={{ ...d(0.3), color: tc(L.won) }}>{T[L.won].name} take the leg</div>
+        </div>
+      </div>
+    </>); }
     if (sc === "auctionResult") return (<>
       <MiniTitle title="The Auction" />
       <AuctionPaddles pub={pub} />

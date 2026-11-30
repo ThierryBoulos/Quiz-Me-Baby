@@ -168,7 +168,13 @@ export async function runCheer(k: Cheer, c: CheerCtx, move?: string) {
       }
       case "kick": await wait(1900); break;
       /* the twerk: its back to them, the wiggle (the CSS), a look back over its shoulder, a hop round */
-      case "twerk": face(side === "l" ? "l" : null); await wait(1900); face(side === "l" ? null : "l"); await hop(-30, 380); await wait(250); break;
+      case "twerk": {
+        el.classList.add("tw-back"); await wait(1500);
+        /* the look back over its shoulder, still going */
+        el.classList.remove("tw-back"); face(side === "l" ? "l" : null); await wait(650);
+        el.classList.add("tw-back"); await wait(1000);
+        el.classList.remove("tw-back"); el.classList.remove("cheer-twerk"); face(side === "l" ? null : "l"); await hop(-30, 380); await wait(250); break;
+      }
       /* a game's own (components/gameCheers.tsx): the steps for its move; the thing in each hand moves with the CSS */
       case "game": {
         switch (move) {
@@ -181,6 +187,9 @@ export async function runCheer(k: Cheer, c: CheerCtx, move?: string) {
           case "stomp": for (let r = 0; r < 4; r++) await group([{ transform: c.at() }, { transform: c.at(14 * (r % 2 ? -1 : 1), -18), offset: .4 }, { transform: c.at(0, 2), offset: .8 }, { transform: c.at() }], 460); break;
           case "pose": await hop(-20, 340); await wait(1700); break;
           case "curtain": await wait(3000); break;
+          /* the rock star: strums, then leans right back on a big chord with a jump, twice */
+          case "strum": for (let r = 0; r < 2; r++) { await wait(800);
+            await all([...svg.map((_, i) => one(i, [{ transform: "none" }, { transform: `rotate(${-16 * inward}deg)`, offset: .3 }, { transform: `rotate(${-16 * inward}deg)`, offset: .75 }, { transform: "none" }], 900)), hop(-34, 900)]); } await wait(300); break;
           default: await wait(2100);   // (wave, shake, bob, strum: the CSS)
         }
         break;

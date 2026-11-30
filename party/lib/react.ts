@@ -1,13 +1,16 @@
 /* REACTIONS (29 Nov, the owner: the room reacts, but "only when the screen is pretty much empty… at the end of one
    mini game or at the end of one standard trivia game", "maximum 4 taps per player", one row or two at most). Anyone on
    a team taps one on their phone; it rises up the TV with their name (no TV: on everyone's phone, gone before the next
-   question). Ten: four faces drawn our way, and six of the player's own mascot (components/Reactions.tsx). */
+   question). Ten: five drawn our way (the confetti among them, 30 Nov: "pure confettis… no need for a mascot"), and
+   five of the player's own mascot (components/Reactions.tsx). The four is never said (30 Nov): a fifth tap just isn't
+   shown. */
 export type ReactId = "lol" | "fire" | "wow" | "clap" | "noob" | "yay" | "school" | "twerk" | "chapeau" | "boom";
 export const REACTIONS: { id: ReactId; label: string; say?: string; mascot?: boolean; short?: string }[] = [
   { id: "lol", label: "Crying laughing" }, { id: "fire", label: "On fire" }, { id: "wow", label: "Shocked" }, { id: "clap", label: "Applause" },
+  { id: "boom", label: "Confetti" },
   { id: "noob", label: "Noob!", say: "Noob!", mascot: true, short: "Noob" }, { id: "yay", label: "Yay!", say: "Yay!", mascot: true, short: "Yay" },
   { id: "school", label: "Go back to school!", say: "Go back to school!", mascot: true, short: "School" }, { id: "twerk", label: "Twerk", mascot: true, short: "Twerk" },
-  { id: "chapeau", label: "Chapeau!", say: "Chapeau!", mascot: true, short: "Chapeau" }, { id: "boom", label: "Boom!", say: "Boom!", mascot: true, short: "Boom" },
+  { id: "chapeau", label: "Chapeau!", say: "Chapeau!", mascot: true, short: "Chapeau" },
 ];
 export const isReact = (r: unknown): r is ReactId => REACTIONS.some((x) => x.id === r);
 export const REACT_MAX = 4;

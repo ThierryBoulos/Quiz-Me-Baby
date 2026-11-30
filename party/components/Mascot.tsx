@@ -64,11 +64,11 @@ export function Mascot({ kind, color, mood = "idle", size = 80, delay = 0, class
           <g className="arm l"><ellipse cx="11" cy="70" rx="6" ry="11" fill={dark} /></g><g className="arm r"><ellipse cx="89" cy="70" rx="6" ry="11" fill={dark} /></g>
           {s.top && <path d={s.top} fill={s.cream ? "#fff1d6" : fill} />}
           <path d={s.body} fill={fill} />
-          <ellipse cx="50" cy="82" rx="22" ry="14" fill={light} opacity=".55" />
+          <ellipse className="bel" cx="50" cy="82" rx="22" ry="14" fill={light} opacity=".55" />
           <ellipse cx="34" cy="36" rx="10" ry="6" fill="#fff" opacity=".22" transform="rotate(-25 34 36)" />
-          {s.one ? (<g><circle cx="50" cy="52" r="15" fill="#fff" /><g className="pu"><circle cx="51" cy="53" r="7.5" fill="#15172a" /><circle cx="54" cy="50" r="2.4" fill="#fff" /></g>
+          {s.one ? (<g className="eyes"><circle cx="50" cy="52" r="15" fill="#fff" /><g className="pu"><circle cx="51" cy="53" r="7.5" fill="#15172a" /><circle cx="54" cy="50" r="2.4" fill="#fff" /></g>
             <rect className="lid" x="34" y="36" width="32" height="32" rx="16" fill={color} /></g>)
-            : (<g><ellipse cx="38" cy="52" rx="9" ry="10.5" fill="#fff" /><ellipse cx="62" cy="52" rx="9" ry="10.5" fill="#fff" />
+            : (<g className="eyes"><ellipse cx="38" cy="52" rx="9" ry="10.5" fill="#fff" /><ellipse cx="62" cy="52" rx="9" ry="10.5" fill="#fff" />
               <g className="pu"><circle cx="39" cy="54" r="4.8" fill="#15172a" /><circle cx="63" cy="54" r="4.8" fill="#15172a" /><circle cx="41" cy="52" r="1.6" fill="#fff" /><circle cx="65" cy="52" r="1.6" fill="#fff" /></g>
               <rect className="lid" x="28" y="41" width="20" height="22" rx="10" fill={color} /><rect className="lid" x="52" y="41" width="20" height="22" rx="10" fill={color} /></g>)}
           {/* (the phone's result, 29 Nov: a tear when your team missed, rosy cheeks when it got it) */}
@@ -76,6 +76,8 @@ export function Mascot({ kind, color, mood = "idle", size = 80, delay = 0, class
           <g className="fx blush" fill="#ff7aa8"><ellipse cx="24" cy="66" rx="6" ry="3.5" /><ellipse cx="76" cy="66" rx="6" ry="3.5" /></g>
           <g fill="none" stroke="#15172a" strokeWidth="3" strokeLinecap="round"><path className="mo sm" d="M42 70 Q50 77 58 70" /><path className="mo fr" d="M42 75 Q50 68 58 75" /><path className="mo fl" d="M42 72 H58" /></g>
           <ellipse className="mo op" cx="50" cy="72" rx="4.5" ry="5" fill="#15172a" />
+          {/* (its back, for the twerk: 30 Nov, the owner) */}
+          <g className="bk"><ellipse cx="37" cy="88" rx="15" ry="12.5" fill={fill} stroke="#15172a" strokeOpacity=".5" strokeWidth="2.2" /><ellipse cx="63" cy="88" rx="15" ry="12.5" fill={fill} stroke="#15172a" strokeOpacity=".5" strokeWidth="2.2" /><ellipse cx="33" cy="83" rx="5" ry="3" fill="#fff" opacity=".28" /><ellipse cx="59" cy="83" rx="5" ry="3" fill="#fff" opacity=".28" /><path d="M50 70 V84" stroke="#15172a" strokeOpacity=".45" strokeWidth="2.2" strokeLinecap="round" /></g>
           <path className="mo big" d="M38 68 Q50 86 62 68 Z" fill="#15172a" />
         </g>
       </svg>
@@ -215,7 +217,7 @@ export function MascotParade({ walkers, on, side = "l", first = 3200, every = 15
             {walk.gc.move === "curtain" ? <span className="msc-curtain" style={{ ["--n" as string]: g.list.length }}><i className="l" /><i className="r" /><span className="sign">{walk.gc.draw("#fff")}</span></span>
               : g.list.map((x, i) => <span key={"gp" + x.t} className={"msc-gp at-" + walk.gc!.slot + " gp-" + walk.gc!.move} style={{ ["--i" as string]: i }}>{walk.gc!.draw(x.color)}</span>)}
             {walk.gc.say && <span className="msc-yay">{walk.gc.say}</span>}
-            {walk.gc.fx && <span className={"msc-fx fx-" + walk.gc.fx}>{Array.from({ length: 12 }, (_, i) => <i key={i} style={{ ["--a" as string]: `${(i * 137.5) % 160 - 80}deg`, ["--d" as string]: 0.5 + ((i * 53) % 50) / 100, ["--t" as string]: `${0.2 + (i % 6) * 0.22}s`, ["--c" as string]: g.list[i % g.list.length].color }}>{FX_CHAR[walk.gc!.fx!]}</i>)}</span>}
+            {walk.gc.fx && <span className={"msc-fx fx-" + walk.gc.fx}>{Array.from({ length: 12 }, (_, i) => <i key={i} style={{ ["--a" as string]: `${(i * 137.5) % 160 - 80}deg`, ["--d" as string]: 0.5 + ((i * 53) % 50) / 100, ["--t" as string]: `${0.2 + (i % 6) * 0.22}s`, ["--c" as string]: g.list[i % g.list.length].color }}>{walk.gc!.fx === "notes" ? (i % 2 ? "♫" : "♪") : FX_CHAR[walk.gc!.fx!]}</i>)}</span>}
           </>}
           {/* the hoops: one round each one's middle, its back half behind it, its front half in front */}
           {cheer === "hoop" && g.list.flatMap((x, i) => ["b", "f"].map((h) => <span key={h + x.t} className={"msc-hoop " + h} style={{ ["--i" as string]: i }}><i /></span>))}

@@ -2,6 +2,14 @@
 
 Cleared each morning once the owner has the report.
 
+## 30 Nov
+- The twerk redone: its back to the room, the bottom shaking (components/Mascot.tsx back view, components/cheers.ts); the reaction too
+- Music's celebration: a real electric guitar at the belly, the rock-out lean (components/gameCheers.tsx, cheers.ts)
+- Reactions: no "N left", a fifth tap not sent; new surprised face and clap; the confetti on its own, no mascot (components/Reactions.tsx, lib/react.ts)
+- The leaderboard, the stripes, 2-8 teams: after every mini-game and standard round, on the next intro, TV and phones, no TV on phones (components/Leaderboard.tsx)
+- The Auction, a round's result: the paddle and the spotlight (components/TvGame.tsx)
+- Joining: the card lower, a mascot peeking over it (components/JoinForm.tsx)
+
 ## 29 Nov
 - Peeks: one team at a time, then together at each team's own spot, top and sides, every game (TV, both setups)
 - Buzzer up to 4 teams, typed 5-8: What Do You See?, Cocktail or Dish, Airport (engine, TVs, phones, host, sims)

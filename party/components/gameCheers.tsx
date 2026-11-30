@@ -54,7 +54,18 @@ export const GAME_CHEERS: GameCheer[] = [
   { key: "t:Know the Host", name: "Mic drop", slot: "hand", move: "throw", say: "Mic drop!", draw: () => <S><rect x="16" y="16" width="8" height="22" rx="3" fill={INK} /><circle cx="20" cy="11" r="8" fill="#9aa0b8" stroke="#6b6f88" strokeWidth="1.2" /><path d="M14 9 H26 M13 13 H27" stroke="#6b6f88" strokeWidth="1" /></S> },
   { key: "t:Lebanon", name: "Dabke", slot: "hand", move: "stomp", say: "Yalla!", draw: () => <S><rect x="5" y="2" width="2.4" height="36" rx="1" fill={WOOD} /><rect x="7.4" y="3" width="28" height="18" fill="#fff" stroke="#c8cad8" strokeWidth=".8" /><rect x="7.4" y="3" width="28" height="4.5" fill="#e3242b" /><rect x="7.4" y="16.5" width="28" height="4.5" fill="#e3242b" /><path d="M21.4 7.8 L26 15.6 H16.8 Z M21.4 10 L24.4 15 H18.4 Z" fill="#00a651" /></S> },
   { key: "t:Movies", name: "Action!", slot: "hand", move: "bang", say: "Action!", draw: () => <S><rect x="4" y="16" width="32" height="20" rx="2" fill={INK} /><path d="M4 10 L34 4 L35 10 L5 16 Z" fill="#fff" />{[0, 1, 2, 3].map((i) => <path key={i} d={`M${8 + i * 7} ${15 - i * 1.4} L${12 + i * 7} ${8 - i * 1.4}`} stroke={INK} strokeWidth="2.6" />)}<path d="M8 22 H32 M8 28 H24" stroke="#fff" strokeWidth="1.4" /></S> },
-  { key: "t:Music", name: "Air guitar", slot: "front", move: "strum", fx: "notes", draw: (c) => <S vb="0 0 50 30"><path d="M30 13 L48 5" stroke={WOOD} strokeWidth="3.4" strokeLinecap="round" /><path d="M6 10 Q10 2 18 6 Q24 8 30 9 Q34 14 30 19 Q24 20 18 22 Q10 28 6 20 Q2 15 6 10 Z" fill={c} stroke={INK} strokeWidth="1.2" /><circle cx="19" cy="14" r="3" fill={INK} /><path d="M12 14 H44" stroke="#fff" strokeWidth=".7" /></S> },
+  { key: "t:Music", name: "Rock star", slot: "front", move: "strum", fx: "notes", draw: (c) => <S vb="0 0 64 30">
+    {/* (30 Nov, the owner: "clearer… and better": a real electric guitar across its body, strummed, with a rock-out lean) */}
+    <path d="M30 14.2 L54 6.2 L55 8.6 L31 16.6 Z" fill="#c8894a" stroke="#5a3a1c" strokeWidth=".8" />
+    {[35, 39, 43, 47, 51].map((x, i) => <path key={x} d={`M${x} ${12.6 - i * 1.33} l1 2.4`} stroke="#e8e2d0" strokeWidth=".7" />)}
+    <path d="M53.6 5.4 L60 2 Q63 2 62.4 4.6 L57.6 8.4 L55.2 8.8 Z" fill={INK} stroke="#3a3f66" strokeWidth=".8" />
+    {[0, 1, 2].map((i) => <circle key={i} cx={57 + i * 1.8} cy={4.6 - i * .8} r=".8" fill="#e8e2d0" />)}
+    <path d="M4 13 Q2 5 9 5 Q13 5 15 8 Q18 6 21 8 Q24 3 30 5 Q33 7 31 11 Q35 14 31 18 Q33 22 29 24 Q24 26 21 22 Q18 24 15 22 Q12 27 7 25 Q2 22 4 13 Z" fill={c} stroke={INK} strokeWidth="1.3" />
+    <path d="M8 10 Q12 8 16 11 Q22 9 25 12 Q22 18 16 17 Q11 19 8 16 Z" fill="#fff6df" opacity=".9" />
+    <rect x="17" y="9.5" width="2.2" height="8" rx=".6" fill={INK} /><rect x="22" y="9" width="2.2" height="8" rx=".6" fill={INK} />
+    <circle cx="11" cy="20" r="1.4" fill={GOLD} /><circle cx="14.5" cy="21.4" r="1.4" fill={GOLD} />
+    <path d="M14 13.3 L56 4.4 M14 14.3 L56.4 5.4 M14 15.3 L56.8 6.4" stroke="#fff" strokeWidth=".35" opacity=".85" />
+  </S> },
   { key: "t:Mythology & Folklore", name: "Thunderbolt", slot: "hand", move: "throw", fx: "bolt", draw: () => <S><path d="M24 2 L10 22 H19 L14 38 L31 15 H21 Z" fill={GOLD} stroke="#8a6a0a" strokeWidth="1.2" /></S> },
   { key: "t:Nature", name: "Flower crown", slot: "head", move: "wave", fx: "sparkle", draw: () => <S vb="0 0 40 16">{[0, 1, 2, 3, 4].map((i) => { const x = 5 + i * 7.5, y = 10 - Math.sin((i / 4) * Math.PI) * 5, c = ["#ff4d82", GOLD, "#b18cff", "#ff9f43", "#31c9f7"][i];
     return <g key={i}>{[0, 72, 144, 216, 288].map((a) => <circle key={a} cx={x + Math.cos(a * Math.PI / 180) * 2.4} cy={y + Math.sin(a * Math.PI / 180) * 2.4} r="1.8" fill={c} />)}<circle cx={x} cy={y} r="1.3" fill="#fff6df" /></g>; })}</S> },

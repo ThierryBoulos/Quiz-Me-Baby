@@ -49,6 +49,8 @@ import { CB_TOP_CAP, CB_TOP_PLAYER, cbResultHead, cbRevealHead, cbSumPill, cbTop
 import { AskHead, battleNeeds, Board, comebackTeams, decidedCall, decidedHead, decidedSub, FlagImg, PinPhoto, pinMarks, LifelineStrip, MiniIntro, RoundIntro, RulingPicker, ScoreBoard, silent, SuddenRules, TEAM_HEX, tieCall, tieHead, Verdict } from "./GameParts";
 import { WaitMascot } from "./PhoneMascot";
 import { GameEndReact } from "./Reactions";
+import { LeaderboardPhone, isResult2, useLeaderboard } from "./Leaderboard";
+import { MANY_COLORS } from "@/lib/many/logic";
 import { reactScreen2 } from "@/lib/react";
 /* (which result a tap is for: the screen and its step, the same on every phone) */
 const rxKey2Pub = (pub: Pub) => pub.screen + ":" + pub.step;
@@ -195,7 +197,15 @@ function MajorityList({ pub, me, act, during }: { pub: Pub; me: Member; act?: (m
 
 /* THE HOST'S PHONE: the answer always on top, one main button, judging only
    when there's something to judge. */
-export function HostGame({ pub, secret: raw, send, busy, fire = send }: { pub: Pub; secret: Secret; send: Send; busy: boolean; fire?: Send }) {
+/* the leaderboard on a phone (components/Leaderboard.tsx): "Look at the TV", or with no TV the board itself */
+function Lb2({ pub, code }: { pub: Pub; code?: string }) {
+  const rows = useLeaderboard(code, pub.screen, isResult2(pub.screen), /Intro$/.test(pub.screen), pub.teams.map((t, i) => ({ name: t.name, score: t.score, color: MANY_COLORS[i] })));
+  return <LeaderboardPhone rows={rows} />;
+}
+export function HostGame(p: { pub: Pub; secret: Secret; send: Send; busy: boolean; fire?: Send }) {
+  return <><HostGameBody {...p} /><Lb2 pub={p.pub} /></>;
+}
+function HostGameBody({ pub, secret: raw, send, busy, fire = send }: { pub: Pub; secret: Secret; send: Send; busy: boolean; fire?: Send }) {
   const noTv = useNoTv(), sideways = useSideways();
   const T = pub.teams, turn = pub.turn ?? 0;
   /* only trust the secret when it belongs to this very screen: the question
@@ -1354,7 +1364,7 @@ function status(pub: Pub, me: Member, noTv = false) {
    answer to the captain. Players never answer directly. */
 /* (the room's reactions on a game's result, under everything: components/Reactions.tsx) */
 export function PlayerGame(p: { pub: Pub; me: Member; members: Member[]; code: string }) {
-  return <><PlayerGameBody {...p} /><GameEndReact on={reactScreen2(p.pub.screen)} k={rxKey2Pub(p.pub)} code={p.code} reacts={p.pub.reacts} /></>;
+  return <><PlayerGameBody {...p} /><GameEndReact on={reactScreen2(p.pub.screen)} k={rxKey2Pub(p.pub)} code={p.code} reacts={p.pub.reacts} /><Lb2 pub={p.pub} code={p.code} /></>;
 }
 function PlayerGameBody({ pub, me, members, code }: { pub: Pub; me: Member; members: Member[]; code: string }) {
   const noTv = useNoTv();
@@ -1515,7 +1525,7 @@ function AgreeCard({ pub, mine, busy, act }: { pub: Pub; mine: 0 | 1; busy: bool
 }
 
 export function CaptainGame(p: { pub: Pub; me: Member; members: Member[]; code: string; hold?: boolean }) {
-  return <><CaptainGameBody {...p} /><GameEndReact on={reactScreen2(p.pub.screen)} k={rxKey2Pub(p.pub)} code={p.code} reacts={p.pub.reacts} /></>;
+  return <><CaptainGameBody {...p} /><GameEndReact on={reactScreen2(p.pub.screen)} k={rxKey2Pub(p.pub)} code={p.code} reacts={p.pub.reacts} /><Lb2 pub={p.pub} code={p.code} /></>;
 }
 function CaptainGameBody({ pub, me, members, code, hold = false }: { pub: Pub; me: Member; members: Member[]; code: string; hold?: boolean }) {
   const noTv = useNoTv();

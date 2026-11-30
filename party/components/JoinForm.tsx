@@ -5,13 +5,38 @@ import { useEffect, useRef, useState } from "react";
 import { cap1, cleanCode } from "@/lib/room";
 import { ensureSession, rpc } from "@/lib/supabase";
 import { friendly } from "@/lib/errors";
-import { CodeTiles, MqStage, Sign, useLights } from "@/components/Marquee";
+import { CodeTiles, MqStage, Sign, motionOff, useLights } from "@/components/Marquee";
+import { Mascot } from "@/components/Mascot";
+import { MANY_COLORS } from "@/lib/many/logic";
 
 /* JOIN — one card in the marquee's look (the owner, 1 Nov): the room code in lit letter tiles, your name
    under it, "Take my seat". (No face to pick any more: 28 Nov, the owner, "it just confuses everyone"; a player shows as
    their name, and their team as its mascot.) Errors sit beside the thing that's wrong; a taken name offers a fix. */
 /* (no TV: nobody has a TV to read a new code from) */
 const GAME_OVER_NO_TV = "That game is over. Ask whoever made it for the new code.";
+
+/* the mascots peeking (30 Nov, the owner: "one or 2 mascots max, peeking from behind that box, for 1-2 seconds and go
+   back down… a bit like the peeking… during the game"): now and then one (every third time two) comes up over the card's
+   top edge, looks round and ducks back down; a different one each time. Motion off: none */
+function JoinPeek() {
+  const [p, setP] = useState<{ n: number; at: { x: number; kind: number; color: string; flip: boolean }[] } | null>(null);
+  useEffect(() => {
+    if (motionOff()) return;
+    let n = 0, t = 0;
+    const go = () => {
+      const two = n % 3 === 2, a = (n * 3) % 8, b = (n * 3 + 5) % 8, left = n % 2 === 0;
+      const one = (i: number, l: boolean) => ({ x: l ? 6 + (i % 3) * 4 : 72 + (i % 3) * 4, kind: i, color: MANY_COLORS[(i * 5 + 2) % 8], flip: !l });
+      setP({ n, at: two ? [one(a, true), one(b, false)] : [one(a, left)] }); n++;
+      t = window.setTimeout(go, 5200 + (n % 3) * 1300);
+    };
+    t = window.setTimeout(go, 1400);
+    return () => clearTimeout(t);
+  }, []);
+  if (!p) return null;
+  return (<div className="join-peek" aria-hidden key={p.n}>{p.at.map((m, i) => (
+    <span key={i} className="jp" style={{ left: m.x + "%", animationDelay: i * 0.25 + "s" }}>
+      <span style={{ display: "block", transform: m.flip ? "scaleX(-1)" : undefined }}><Mascot kind={m.kind} color={m.color} size={54} /></span></span>))}</div>);
+}
 
 export function JoinForm({ initial }: { initial: string }) {
   const router = useRouter();
@@ -96,6 +121,7 @@ export function JoinForm({ initial }: { initial: string }) {
       <Sign className="big-sign">Quiz Me Baby!</Sign>
       {/* one card: the code and your name (the owner, 1 Nov: fewer screens, fewer taps; no name, no seat) */}
       <section className="card">
+        <JoinPeek />
         <h1>Join a game</h1>
         <div>
           <div className="flex items-baseline justify-between min-h-[18px]">

@@ -53,6 +53,7 @@ import { outOf } from "@/lib/see";
 import { SK_TOP_CAP, SK_TOP_PLAYER, SK_TOP_REVEAL, skBetLine, skLevelWord, skRevealPill, skSumPill } from "@/lib/stakes";
 import { WaitMascot } from "../PhoneMascot";
 import { GameEndReact } from "../Reactions";
+import { LeaderboardPhone, useLeaderboard } from "../Leaderboard";
 import { reactScreenMany } from "@/lib/react";
 
 /* the host's answer card: read straight from the secrets row (only the TV and the host can) */
@@ -127,7 +128,8 @@ const TOP_CAP: Record<string, string> = { roulette: RR_TOP_CAP, stakes: SK_TOP_C
 const TOP_CAP_BZ: Record<string, string> = { airport: AIRPORT.topCaptainBuzz, dish: DISH.topCaptainTwo };
 /* (the room's reactions on a game's result, under everything: components/Reactions.tsx) */
 export function PhoneMany(p: { pub: PubMany; me: Member; code: string; members?: Member[] }) {
-  return <><PhoneManyBody {...p} /><GameEndReact on={reactScreenMany(p.pub.screen) && p.me.role !== "host"} k={p.pub.screen + ":" + p.pub.step} code={p.code} reacts={p.pub.reacts} /></>;
+  const lb = useLeaderboard(p.code, p.pub.screen, p.pub.screen === "summary", p.pub.screen === "intro", p.pub.teams);
+  return <><PhoneManyBody {...p} /><GameEndReact on={reactScreenMany(p.pub.screen) && p.me.role !== "host"} k={p.pub.screen + ":" + p.pub.step} code={p.code} reacts={p.pub.reacts} /><LeaderboardPhone rows={lb} /></>;
 }
 function PhoneManyBody({ pub, me, code, members = [] }: { pub: PubMany; me: Member; code: string; members?: Member[] }) {
   const host = me.role === "host", cap = me.role === "captain", mine = me.team as number | null;
