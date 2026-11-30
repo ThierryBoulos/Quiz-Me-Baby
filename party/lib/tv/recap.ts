@@ -73,7 +73,7 @@ function awardsOf(s: TvState, steals: Two<number>, best: NonNullable<Pub["recap"
   }
   /* the most one-sided mini-game, when it really was (the other side on a third of the legs or fewer): a whitewash when they got none */
   if (best && Math.max(...best.legs) >= 3 && Math.min(...best.legs) * 3 <= Math.max(...best.legs)) { const hi = Math.max(...best.legs), lo = Math.min(...best.legs);
-    A.oneSided = { t: lo === 0 ? "Whitewash" : "One-way traffic", who: `${best.title}, ${nm(best.team)} ${hi}–${lo}`, team: best.team }; }
+    A.oneSided = { t: lo === 0 ? "Whitewash" : "Biggest win", who: `${best.title}, ${nm(best.team)} ${hi}–${lo}`, team: best.team }; }
   if (steals[0] !== steals[1]) { const t = steals[0] > steals[1] ? 0 : 1; A.thief = { t: "Best thief", who: `${nm(t)}, ${steals[t]} steal${steals[t] === 1 ? "" : "s"}`, team: t }; }
   const b = g.battle;
   if (b?.done && b.winner != null) A.battle = { t: "Battle of the Captains", who: `${g.teams[b.winner].captain || nm(b.winner)}, ${b.score[b.winner]} of ${b.n}`, team: b.winner };
