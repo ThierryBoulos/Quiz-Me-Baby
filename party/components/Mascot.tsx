@@ -215,7 +215,7 @@ export function MascotParade({ walkers, on, side = "l", first = 3200, every = 15
           {/* a game's own: its thing by each mascot (in its hand, on its head, over its face, above it, in front), its line, and what flies off it */}
           {cheer === "game" && walk.gc && <>
             {walk.gc.move === "curtain" ? <span className="msc-curtain" style={{ ["--n" as string]: g.list.length }}><i className="l" /><i className="r" /><span className="sign">{walk.gc.draw("#fff")}</span></span>
-              : g.list.map((x, i) => <span key={"gp" + x.t} className={"msc-gp at-" + walk.gc!.slot + " gp-" + walk.gc!.move} style={{ ["--i" as string]: i }}>{walk.gc!.draw(x.color)}</span>)}
+              : g.list.map((x, i) => walk.gc!.draw(x.color, x.kind) == null ? null : <span key={"gp" + x.t} className={"msc-gp at-" + walk.gc!.slot + " gp-" + walk.gc!.move} style={{ ["--i" as string]: i }}>{walk.gc!.draw(x.color, x.kind)}</span>)}
             {walk.gc.say && <span className="msc-yay">{walk.gc.say}</span>}
             {walk.gc.fx && <span className={"msc-fx fx-" + walk.gc.fx}>{Array.from({ length: 12 }, (_, i) => <i key={i} style={{ ["--a" as string]: `${(i * 137.5) % 160 - 80}deg`, ["--d" as string]: 0.5 + ((i * 53) % 50) / 100, ["--t" as string]: `${0.2 + (i % 6) * 0.22}s`, ["--c" as string]: g.list[i % g.list.length].color }}>{walk.gc!.fx === "notes" ? (i % 2 ? "♫" : "♪") : FX_CHAR[walk.gc!.fx!]}</i>)}</span>}
           </>}

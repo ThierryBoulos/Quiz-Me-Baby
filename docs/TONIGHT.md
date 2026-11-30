@@ -9,6 +9,7 @@ Cleared each morning once the owner has the report.
 - The leaderboard, the stripes, 2-8 teams: after every mini-game and standard round, on the next intro, TV and phones, no TV on phones (components/Leaderboard.tsx)
 - The Auction, a round's result: the paddle and the spotlight (components/TvGame.tsx)
 - Joining: the card lower, a mascot peeking over it (components/JoinForm.tsx)
+- Celebrations: Fool Me Twice an eye mask on every mascot's eyes (new "eyes" spot), Don't Say the Same only "Shh!", Airport a white pilot's cap and "Ready for takeoff?"
 
 ## 29 Nov
 - Peeks: one team at a time, then together at each team's own spot, top and sides, every game (TV, both setups)

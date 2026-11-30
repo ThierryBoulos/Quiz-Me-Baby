@@ -10,10 +10,10 @@
 import type { ReactNode } from "react";
 
 /* where the thing sits on the mascot: in its hand, on its head, over its face, above it, in front of it */
-export type Slot = "hand" | "head" | "face" | "above" | "front";
+export type Slot = "hand" | "head" | "face" | "eyes" | "above" | "front";
 /* how they move with it (the steps: components/cheers.ts runGame; the thing's own move: the CSS, .gp-<move>) */
 export type Move = "wave" | "shake" | "hop" | "spin" | "bob" | "stomp" | "lean" | "throw" | "strum" | "bang" | "pose" | "curtain";
-export type GameCheer = { key: string; name: string; slot: Slot; move: Move; say?: string; fx?: "sparkle" | "hearts" | "notes" | "cash" | "flash" | "bolt" | "bubbles"; draw: (c: string) => ReactNode };
+export type GameCheer = { key: string; name: string; slot: Slot; move: Move; say?: string; fx?: "sparkle" | "hearts" | "notes" | "cash" | "flash" | "bolt" | "bubbles"; draw: (c: string, kind?: number) => ReactNode };
 
 const S = ({ children, vb = "0 0 40 40" }: { children: ReactNode; vb?: string }) => <svg viewBox={vb} aria-hidden>{children}</svg>;
 const GOLD = "#f5c518", INK = "#15172a", IVORY = "#fff6df", WOOD = "#8a5a2b";
@@ -24,15 +24,28 @@ export const GAME_CHEERS: GameCheer[] = [
   { key: "flag", name: "Flag wave", slot: "hand", move: "wave", draw: (c) => <S><rect x="6" y="2" width="2.4" height="36" rx="1" fill={WOOD} /><path d="M8.4 3 H36 V21 H8.4 Z" fill={c} /><path d="M8.4 9 H36 M8.4 15 H36" stroke={IVORY} strokeWidth="2.2" /></S> },
   { key: "closest", name: "Close enough", slot: "hand", move: "hop", say: "Close enough!", draw: () => <S><rect x="2" y="15" width="36" height="10" rx="1.5" fill={GOLD} stroke={INK} strokeWidth="1" />{[6, 10, 14, 18, 22, 26, 30, 34].map((x, i) => <path key={x} d={`M${x} 15 V${i % 2 ? 19 : 21}`} stroke={INK} strokeWidth="1" />)}</S> },
   { key: "auction", name: "Sold!", slot: "hand", move: "bang", say: "Sold!", draw: () => <S><rect x="18" y="14" width="4" height="24" rx="1.5" fill={WOOD} transform="rotate(-35 20 26)" /><rect x="8" y="4" width="24" height="11" rx="3" fill="#a86f3d" stroke="#5a3a1c" strokeWidth="1.2" transform="rotate(-35 20 10)" /></S> },
-  { key: "saysame", name: "Shh!", slot: "face", move: "lean", say: "Shh!", draw: () => <S><rect x="17" y="10" width="6" height="22" rx="3" fill="#ffd9b8" stroke="#c98d63" strokeWidth="1" /></S> },
-  { key: "say", name: "Shh!", slot: "face", move: "lean", say: "Shh!", draw: () => <S><rect x="17" y="10" width="6" height="22" rx="3" fill="#ffd9b8" stroke="#c98d63" strokeWidth="1" /></S> },
+  { key: "saysame", name: "Shh!", slot: "face", move: "lean", say: "Shh!", draw: () => null },   // (30 Nov, the owner: only the "Shh!", no finger)
+  { key: "say", name: "Shh!", slot: "face", move: "lean", say: "Shh!", draw: () => null },   // (30 Nov, the owner: only the "Shh!", no finger)
   { key: "map", name: "The map", slot: "hand", move: "wave", draw: () => <S><path d="M3 8 L14 4 L26 8 L37 4 V32 L26 36 L14 32 L3 36 Z" fill="#e9dcb4" stroke="#8a7646" strokeWidth="1.2" /><path d="M14 4 V32 M26 8 V36" stroke="#8a7646" strokeWidth="1" /><path d="M7 26 Q13 16 20 20 T33 12" fill="none" stroke="#ff4d82" strokeWidth="1.6" strokeDasharray="2 2" /><path d="M31 9 l2 2 m0 -2 l-2 2" stroke="#ff4d82" strokeWidth="1.6" /></S> },
   { key: "pin", name: "Pin throw", slot: "hand", move: "throw", draw: (c) => <S><path d="M20 38 L20 20" stroke="#9aa0b8" strokeWidth="2.4" strokeLinecap="round" /><circle cx="20" cy="12" r="9" fill={c} stroke={INK} strokeWidth="1.2" /><circle cx="17" cy="9" r="2.6" fill="#fff" opacity=".7" /></S> },
-  { key: "airport", name: "Take-off", slot: "head", move: "lean", say: "Wheels up!", draw: () => <S vb="0 0 40 24"><path d="M4 16 Q20 0 36 16 Z" fill={INK} /><rect x="2" y="15" width="36" height="5" rx="2" fill="#23264a" /><path d="M14 9 h12 l-6 -3 z" fill={GOLD} /></S> },
+  { key: "airport", name: "Take-off", slot: "head", move: "lean", say: "Ready for takeoff?", draw: () => <S vb="0 0 40 24">
+    {/* (30 Nov, the owner: "we can't really see it, it's black on black": a white pilot's cap, its gold wings, a blue peak) */}
+    <path d="M5 15 Q5.5 3 20 3 Q34.5 3 35 15 Z" fill="#fff6df" stroke="#9aa0b8" strokeWidth="1" />
+    <rect x="5" y="12" width="30" height="5" rx="1" fill="#2b4fb8" stroke="#1a2f73" strokeWidth=".8" />
+    <path d="M3 17 H37 Q33.5 23 20 23 Q6.5 23 3 17 Z" fill="#1a2f73" stroke="#0d1a45" strokeWidth=".8" />
+    <path d="M11 8.6 Q15.5 6.4 20 8.4 Q24.5 6.4 29 8.6 Q24.5 10.4 20 9.8 Q15.5 10.4 11 8.6 Z" fill={GOLD} stroke="#8a6a0a" strokeWidth=".5" /><circle cx="20" cy="8.8" r="2" fill={GOLD} stroke="#8a6a0a" strokeWidth=".5" />
+  </S> },
   { key: "majority", name: "The ballot", slot: "hand", move: "hop", draw: () => <S><rect x="6" y="16" width="28" height="20" rx="2" fill="#31c9f7" stroke={INK} strokeWidth="1.2" /><rect x="14" y="16" width="12" height="2.5" fill={INK} /><rect x="13" y="4" width="14" height="14" rx="1" fill={IVORY} stroke={INK} strokeWidth="1" /><path d="M16 11 l3 3 5 -6" fill="none" stroke="#3ddc84" strokeWidth="2" /></S> },
   { key: "dish", name: "Cocktail shaker", slot: "hand", move: "shake", draw: () => <S><path d="M13 14 H27 L25 38 H15 Z" fill="#c8cad8" stroke="#6b6f88" strokeWidth="1.2" /><path d="M14 9 H26 V14 H14 Z" fill="#a7aac0" stroke="#6b6f88" strokeWidth="1.2" /><rect x="17" y="3" width="6" height="6" rx="2" fill="#a7aac0" stroke="#6b6f88" strokeWidth="1.2" /><path d="M17 20 V32" stroke="#fff" strokeWidth="1.6" opacity=".6" /></S> },
   { key: "see", name: "The magnifier", slot: "hand", move: "lean", say: "I see it!", draw: () => <S><circle cx="16" cy="16" r="11" fill="rgba(180,230,255,.35)" stroke={GOLD} strokeWidth="3" /><path d="M24 24 L36 36" stroke={WOOD} strokeWidth="5" strokeLinecap="round" /><path d="M11 12 Q14 9 18 10" stroke="#fff" strokeWidth="1.6" fill="none" /></S> },
-  { key: "fool", name: "The disguise", slot: "face", move: "bob", say: "Fooled you!", draw: () => <S vb="0 0 40 24"><circle cx="12" cy="8" r="6" fill="none" stroke={INK} strokeWidth="2" /><circle cx="28" cy="8" r="6" fill="none" stroke={INK} strokeWidth="2" /><path d="M18 8 H22" stroke={INK} strokeWidth="2" /><path d="M20 12 q-3 7 -4 1 M20 12 q3 7 4 1" fill="#5a3a1c" /><path d="M8 16 Q14 22 20 17 Q26 22 32 16 Q26 20 20 19 Q14 20 8 16 Z" fill="#3a2414" /></S> },
+  { key: "fool", name: "The mask", slot: "eyes", move: "pose", say: "Fooled you!", draw: (_c, kind) => {
+    /* (30 Nov, the owner: "the glasses are not on his eyes… maybe easier to put a mask on? and make sure it fits all
+       different mascots": an eye mask on the eye line every mascot shares, with a hole for each of its own eyes, the
+       one-eyed one a single big hole) */
+    const hole = (x: number, rx: number, ry: number) => `M${x - rx} 12 a${rx} ${ry} 0 1 0 ${2 * rx} 0 a${rx} ${ry} 0 1 0 ${-2 * rx} 0 Z`;
+    const holes = kind != null && ((kind % 8) + 8) % 8 === 6 ? hole(30, 13, 11.5) : hole(20.3, 8, 9) + " " + hole(39.7, 8, 9);
+    return (<S vb="0 0 60 24"><path fillRule="evenodd" d={"M2 8 Q6 1 17 2.5 Q25 4 30 7.5 Q35 4 43 2.5 Q54 1 58 8 Q61 17 52 21.5 Q43 25 35.5 19 Q32 16.5 30 17.5 Q28 16.5 24.5 19 Q17 25 8 21.5 Q-1 17 2 8 Z " + holes}
+      fill="#2a1552" stroke={GOLD} strokeWidth="1.4" strokeLinejoin="round" /><path d="M2.5 10 Q-3 9 -5 13 M57.5 10 Q63 9 65 13" stroke="#ff4d82" strokeWidth="1.6" fill="none" strokeLinecap="round" /></S>); } },
   { key: "roulette", name: "Cowboy spin", slot: "head", move: "spin", say: "Bang!", draw: () => <S vb="0 0 40 24"><path d="M2 17 Q20 26 38 17 Q30 20 20 20 Q10 20 2 17 Z" fill="#8a5a2b" /><path d="M10 18 Q11 4 20 5 Q29 4 30 18 Z" fill="#a86f3d" stroke="#5a3a1c" strokeWidth="1" /><path d="M11 15 H29" stroke={INK} strokeWidth="2" /></S> },
   { key: "stakes", name: "All in", slot: "hand", move: "throw", fx: "cash", say: "All in!", draw: () => <S>{[0, 1, 2, 3].map((i) => <g key={i}><ellipse cx="20" cy={32 - i * 6} rx="12" ry="4" fill={["#ff4d82", "#31c9f7", "#3ddc84", GOLD][i]} stroke={INK} strokeWidth="1" /><ellipse cx="20" cy={32 - i * 6} rx="5" ry="1.6" fill="none" stroke="#fff" strokeWidth="1" strokeDasharray="1.5 1.5" /></g>)}</S> },
   { key: "battle", name: "Boxing gloves", slot: "hand", move: "throw", say: "K.O.!", draw: (c) => <S><path d="M10 10 Q10 2 20 2 Q32 2 32 14 Q32 24 22 26 L12 26 Q8 26 8 20 Z" fill={c} stroke={INK} strokeWidth="1.4" /><rect x="10" y="26" width="14" height="10" rx="2" fill={IVORY} stroke={INK} strokeWidth="1.2" /></S> },

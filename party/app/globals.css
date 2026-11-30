@@ -2198,6 +2198,8 @@ html[data-motion="off"] .fly-many { display: none; }
 .msc-walk .msc-gp.at-hand { left: calc(var(--i) * var(--w) + var(--w) * .66); bottom: calc(var(--w) * .34); width: calc(var(--w) * .5); transform-origin: 20% 90%; }
 .msc-walk .msc-gp.at-head { left: calc(var(--i) * var(--w) + var(--w) * .5); bottom: calc(var(--w) * 128 / 112 * .72); width: calc(var(--w) * .66); translate: -50% 0; }
 .msc-walk .msc-gp.at-face { left: calc(var(--i) * var(--w) + var(--w) * .5); bottom: calc(var(--w) * 128 / 112 * .42); width: calc(var(--w) * .5); translate: -50% 0; }
+/* (on the eyes themselves: every mascot's eyes sit on one line, 48% of its height up; the mask 66% of its width) */
+.msc-walk .msc-gp.at-eyes { left: calc(var(--i) * var(--w) + var(--w) * .5); bottom: calc(var(--w) * 128 / 112 * .369); width: calc(var(--w) * .66); translate: -50% 0; }
 .msc-walk .msc-gp.at-above { left: calc(var(--i) * var(--w) + var(--w) * .5); bottom: calc(var(--w) * 128 / 112 * 1.02); width: calc(var(--w) * .5); translate: -50% 0; }
 .msc-walk .msc-gp.at-front { left: calc(var(--i) * var(--w) + var(--w) * .5); bottom: calc(var(--w) * .12); width: calc(var(--w) * .62); translate: -50% 0; }
 .msc-walk[data-face="l"] .msc-gp.at-hand { left: calc(var(--i) * var(--w) - var(--w) * .16); transform: scaleX(-1); }
