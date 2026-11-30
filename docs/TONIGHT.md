@@ -35,6 +35,13 @@ Cleared each morning once the owner has the report.
 - No TV, the TV's moments on every phone (the owner's picks; components/PhoneStage.tsx): the tumbleweed, the confetti, the steal (twice as quick), each game's celebration march at its result (the walkers stop in the middle: MascotParade narrow), on a see-through copy of the TV's stage at the bottom of the phone; the teams' mascots peek up over the question once their answer is in (PhonePeeks); Russian Roulette's bang flashes and shakes the phone; the night's plan comes in a line at a time
 - 2-team standard trivia, phones: the answer on its tile with the fact under it (as every other game), "Nobody got it." under the table when nobody did; no TV: the spotlights hang from under the phone's header, the steal a little quicker than the TV's (not twice); the screen check page shows the night's plan on a phone (#intro:notv:<key>)
 
+- "Nobody got it." under the table on every game's phones when nobody did (2 teams: every reveal but Majority, Fool, Stakes; 3-8: the player's table); no TV: the spotlights start below the header, the scores and the game's line; the steal's thief slower (0.65 of the TV's speed)
+- Sound, no TV: only the phone running the game plays the TV's sounds (lib/sound soundHere; the room page wakes it on the first tap), plus the leaderboard's shuffle, the losers' lounge and Roulette's spin, clicks and bang on its phone screens; the TV page always plays
+- No TV, Roulette's bang: a buzz in the hand on every phone (Android); the buzzer's own buzz was already in, every setup
+- No TV, the last 5 seconds: the clock pulses red, one small shake of the screen at 5 (components/Clock.tsx)
+- Fool Me Twice's reveal slower (about 3.5 s a card, the same pace for any number of teams), the lies nobody fell for not shown, "Gotcha!" under the named team that fell for it (3-8), a trumpet call for the truth (TV, no-TV game phone); the screen check waits up to 45 s for it
+- The steal (2 teams, every setup): the first team's miss under "Steal for ..." (the owner's option A): their mascot, "Owls said", the answer struck through, WRONG; "No answer" with none; the phones' line says it too (lib/tv/view.ts pub.missed)
+- Lifelines off for the night: no "No lifelines on a steal" on the TV; the Auction's and the Battle's rules don't say "No lifelines"
 ## 29 Nov
 - Peeks: one team at a time, then together at each team's own spot, top and sides, every game (TV, both setups)
 - Buzzer up to 4 teams, typed 5-8: What Do You See?, Cocktail or Dish, Airport (engine, TVs, phones, host, sims)
