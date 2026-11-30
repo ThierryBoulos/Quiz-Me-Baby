@@ -8,8 +8,7 @@
    they send at Start is as it was, so the game itself plays as before. */
 import { useState, type ReactNode } from "react";
 import { ComebackSwitch } from "./Comeback";
-import { chipLabel, useFitRow } from "./LevelChips";
-import { levelLine } from "./Setup";
+import { LevelChips } from "./LevelChips";
 import { LOSERS_INTRO } from "@/lib/intro";
 
 /* the switch: the same one on every row */
@@ -54,11 +53,13 @@ export function TriviaPanel({ rounds, setRounds, maxRounds, levels, setLevels, d
   rounds: number; setRounds: (n: number) => void; maxRounds: number; levels: string[]; setLevels: (v: string[]) => void; defaults: string[];
   themes: string; themesHint?: string; chips: ReactNode; note?: string | null; lifelines?: { on: boolean; set: (v: boolean) => void }; extra?: ReactNode;
 }) {
-  const [open, setOpen] = useState(false), lvlRow = useFitRow<HTMLDivElement>();
-  const all = ORDER.every((k) => levels.includes(k));
-  const toggle = (k: string) => { const next = levels.includes(k) ? levels.filter((x) => x !== k) : [...levels, k]; if (next.length) setLevels(ORDER.filter((x) => next.includes(x))); };
+  const [open, setOpen] = useState(false);
+  void defaults;
+  /* (30 Nov, the owner: Standard Trivia's settings close together, so they read as its settings, not as games of their
+     own: the rounds, the levels in Guess the Flag's chips (no "Difficulty" over them), the themes, the lifelines as a
+     line like the rounds' with a small switch of its own) */
   return (
-    <div className="flex flex-col gap-4 pt-1 pb-3">
+    <div className="trivia-panel flex flex-col gap-2.5 pt-0.5 pb-3 pl-3">
       {/* (a size smaller, on one line with its label: 30 Nov, the owner) */}
       <label className="flex items-center justify-between gap-3" htmlFor="rounds">
         <span className="field-label !mb-0">How many rounds?</span>
@@ -66,17 +67,10 @@ export function TriviaPanel({ rounds, setRounds, maxRounds, levels, setLevels, d
           {Array.from({ length: maxRounds }, (_, i) => i + 1).map((n) => <option key={n} value={n}>{n} round{n === 1 ? "" : "s"}</option>)}
         </select>
       </label>
-      <div className="flex flex-col gap-2" role="group" aria-label="Difficulty">
-        <div className="field-label !mb-0">Difficulty</div>
-        <div ref={lvlRow} className="lvl-wrap">
-          {LEVELS.map(([k, l]) => <button key={k} type="button" className={"btn btn-sm lvl-chip " + (levels.includes(k) ? "btn-gold" : "") + (k === "expert" ? " lvl-expert" : "")} aria-pressed={levels.includes(k)} onClick={() => toggle(k)}>{chipLabel(k, l)}</button>)}
-          <button type="button" className={"btn btn-sm lvl-chip " + (all ? "btn-gold" : "")} aria-pressed={all} onClick={() => setLevels(all ? defaults : [...ORDER])}>Mixed</button>
-        </div>
-        <p className="text-12 text-[var(--color-ink-3)] px-1">{levelLine(levels, all)}</p>
-      </div>
+      <LevelChips label="Standard Trivia level" opts={LEVELS} value={levels} set={(v) => setLevels(ORDER.filter((x) => v.includes(x)))} big />
       {extra}
       <div className="flex flex-col gap-2">
-        <button type="button" className="flex items-center justify-between gap-3 min-h-[44px] -mx-1 px-1 rounded-[12px] text-left" aria-expanded={open} onClick={() => setOpen(!open)}>
+        <button type="button" className="flex items-center justify-between gap-3 min-h-[40px] -mx-1 px-1 rounded-[12px] text-left" aria-expanded={open} onClick={() => setOpen(!open)}>
           <span className="min-w-0"><span className="field-label !mb-0">Themes · one per round</span><span className="block text-14 text-[var(--color-ink-2)] mt-0.5">{themes}</span>
             {themesHint && <span className="block text-12 text-[var(--color-ink-3)] mt-0.5">{themesHint}</span>}</span>
           <span className="text-13 font-bold shrink-0" style={{ color: "var(--color-gold)" }}>{open ? "Done" : "Change"}</span>
@@ -85,10 +79,10 @@ export function TriviaPanel({ rounds, setRounds, maxRounds, levels, setLevels, d
         {note && <p className="text-13 text-[var(--color-no)]" role="alert">{note}</p>}
       </div>
       {lifelines && (
-        <button type="button" role="switch" aria-checked={lifelines.on} className="flex items-center justify-between gap-3 w-full text-left min-h-[56px] py-1.5" onClick={() => lifelines.set(!lifelines.on)}>
-          <span className="min-w-0"><span className="block font-bold text-15 leading-tight">Lifelines</span>
-            <span className="block text-13 text-[var(--color-ink-2)] leading-snug mt-0.5">Call a Friend, Double Dip and Double Points.</span></span>
-          <Toggle on={lifelines.on} />
+        <button type="button" role="switch" aria-checked={lifelines.on} className="flex items-center justify-between gap-3 w-full text-left min-h-[40px]" onClick={() => lifelines.set(!lifelines.on)}>
+          <span className="min-w-0"><span className="field-label !mb-0">Lifelines</span>
+            <span className="block text-12 text-[var(--color-ink-3)] mt-0.5">Call a Friend, Double Dip and Double Points.</span></span>
+          <span className={"mini-switch" + (lifelines.on ? " on" : "")} aria-hidden><span>{lifelines.on ? "On" : "Off"}</span></span>
         </button>)}
     </div>);
 }

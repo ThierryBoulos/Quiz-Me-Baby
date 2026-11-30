@@ -18,6 +18,9 @@ Cleared each morning once the owner has the report.
 - Setup, every setup: one Games list (Standard Trivia inside, the 2-team design: components/GamesCard.tsx), no slots, 2 teams' points only, the extras (Comeback, Random night, Advanced/timers); Secret Stakes' line; the picker's wording
 - Setup: Advanced settings back (the Comeback, then option tiles), rounds dropdown smaller, no 3-8 line, Random night 4-8 games; in game: "Up next" on intros (both setups), "4 trivia rounds + 13 games", host lines say game; How to Play (the owner's yes); Kony question
 - THE LOSERS PICK, every setup: a switch in Advanced settings (only the counts of games and trivia rounds); Team A's captain picks first, then the team last on the scores (tied: picked least); the captain's menu (option C), the TV while they pick, the big sad mascot kicking a pebble; 30 s then random at Medium; Stakes and the Battle only on the last pick; 3-8 teams a trivia pick is two rounds. Engine: engine/core.js losers*, dealer withOnly/dealPick; lib/many/logic.ts losers*; lib/many/useTvMany.ts losersDeal/losersPickM; lib/tvGame.ts partyTrim; components/LosersPick.tsx, GamesCard LosersSwitch/LosersCard; checks (only when asked, the owner's "light testing"): node sim/losers.mjs, node sim/manytv.mjs losers, QMB_LOSERS=1 npm run screens -- losers
+- Losers pick: the menu's tiles three to a row with the games' full names ("Guess the" off); How to Play: the losers pick (the owner's words)
+- Settings: New questions first and Flag phones that leave on again on every TV, once (lib/settings.ts VERSION 5)
+- Setup, Standard Trivia: its levels in Guess the Flag's chips (no "Difficulty", no Mixed), its settings closer together under a line, the lifelines a small On/Off; 3-8 teams "6 of 6 picked" as with 2
 - Game time: a few seconds more per game and round for the leaderboard and the new visuals; the losers pick's estimate counts ~30 s per pick (lib/estimate.ts)
 
 ## 29 Nov

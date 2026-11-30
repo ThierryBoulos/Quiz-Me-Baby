@@ -2458,7 +2458,8 @@ html[data-motion="off"] .lp-sulk .msc, html[data-motion="off"] .lp-sulk .peb, ht
 .lp-ttl { font-size: 26px; line-height: 1; color: var(--color-gold); }
 .lp-sub { font-size: 13px; color: var(--color-ink-2); margin-top: 2px; }
 .lp-lab { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--color-ink-3); margin-top: 2px; }
-.lp-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 5px; }
+/* (three to a row, so every full name fits on two lines: 30 Nov, the owner) */
+.lp-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 5px; }
 .lp-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 48px; padding: 5px 2px; border-radius: 12px;
   background: rgba(255,255,255,.05); border: 1px solid rgba(185,192,222,.18); color: var(--color-ink); font-size: 11px; font-weight: 700; line-height: 1.1; text-align: center; }
 .lp-tile svg { width: 17px; height: 17px; color: var(--color-gold); }
@@ -2478,3 +2479,9 @@ html[data-motion="off"] .lp-sulk .msc, html[data-motion="off"] .lp-sulk .peb, ht
 .nl-losers b { font-family: var(--font-display); text-transform: uppercase; font-size: 64px; line-height: 1; color: var(--color-gold); }
 .nl-losers span { font-size: 28px; color: var(--color-ink); text-wrap: balance; }
 .nl-losers.sm { gap: 6px; margin: 8px 0; } .nl-losers.sm b { font-size: 26px; } .nl-losers.sm span { font-size: 14px; }
+/* Standard Trivia's settings, under it (30 Nov, the owner): a thin line down the left ties them to the game; the
+   lifelines' switch small and square, unlike a game's */
+.trivia-panel { border-left: 2px solid color-mix(in srgb, var(--color-gold) 30%, transparent); margin-left: 4px; }
+.mini-switch { display: inline-flex; align-items: center; justify-content: center; min-width: 46px; height: 26px; padding: 0 8px; border-radius: 7px; font-size: 12px; font-weight: 800;
+  border: 1px solid rgba(185,192,222,.3); color: var(--color-ink-2); background: rgba(255,255,255,.04); flex-shrink: 0; }
+.mini-switch.on { border-color: var(--color-gold); color: #15172a; background: var(--color-gold); }

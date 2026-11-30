@@ -20,11 +20,12 @@ export const LOSERS_SECS = 30;
 
 export const LEVEL_NAMES: Record<string, string> = { easy: "Easy", medium: "Medium", hard: "Hard", expert: "Expert" };
 /* each game's full name, and the short one on its tile */
+/* (the tiles: the full name, "Guess the" left off: 30 Nov, the owner) */
 export const LOSERS_GAMES: Record<string, [string, string]> = {
-  flag: ["Guess the Flag", "Flag"], pin: ["Drop the Pin", "Drop the Pin"], closest: ["Closest To Wins", "Closest"], map: ["Guess the Map", "Map"],
-  majority: ["Majority Rules", "Majority"], see: ["What Do You See?", "See?"], fool: ["Fool Me Twice", "Fool"], roulette: ["Russian Roulette", "Roulette"],
-  dish: ["Guess the Cocktail or Dish", "Cocktail"], auction: ["The Auction", "Auction"], saysame: ["Don't Say the Same as Me", "Say the Same"], say: ["Don't Say the Same as Me", "Say the Same"],
-  airport: ["Guess the Airport", "Airport"], battle: ["Battle of the Captains", "Battle"], stakes: ["Secret Stakes", "Stakes"],
+  flag: ["Guess the Flag", "Flag"], pin: ["Drop the Pin", "Drop the Pin"], closest: ["Closest To Wins", "Closest To Wins"], map: ["Guess the Map", "Map"],
+  majority: ["Majority Rules", "Majority Rules"], see: ["What Do You See?", "What Do You See?"], fool: ["Fool Me Twice", "Fool Me Twice"], roulette: ["Russian Roulette", "Russian Roulette"],
+  dish: ["Guess the Cocktail or Dish", "Cocktail or Dish"], auction: ["The Auction", "The Auction"], saysame: ["Don't Say the Same as Me", "Don't Say the Same as Me"], say: ["Don't Say the Same as Me", "Don't Say the Same as Me"],
+  airport: ["Guess the Airport", "Airport"], battle: ["Battle of the Captains", "Battle of the Captains"], stakes: ["Secret Stakes", "Secret Stakes"],
 };
 export const losersTitle = (p: { key?: string; theme?: string }) => (p.theme ? `Trivia: ${p.theme}` : LOSERS_GAMES[p.key || ""]?.[0] || "");
 /* the words (the owner's: "The losing team, Lions, are picking their next game"; the first pick has no loser yet) */

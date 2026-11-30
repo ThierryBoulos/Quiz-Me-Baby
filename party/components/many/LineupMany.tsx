@@ -34,7 +34,7 @@ import { BUZZ_UP_TO, SEE_SETUP, SEE_SETUP_TYPED } from "@/lib/see";
 import { FlagExpertNote, LevelChips, SEE_KIND_OPTS } from "../LevelChips";
 import { timeLine, estimateMany, estimateLosers } from "@/lib/estimate";
 import { RepeatSheet } from "../RepeatSheet";
-import { themeLabel, themeList, timesOf, topUpThemes, uniqueThemes } from "@/lib/repeat";
+import { themeLabel, timesOf, topUpThemes, uniqueThemes } from "@/lib/repeat";
 
 /* every team, every face, the captains marked. The TV (big) packs up to four in a row, then rows of three or four;
    the phones stack them. away: captains the TV hasn't heard from (the lobby). */
@@ -193,7 +193,7 @@ export function SetupMany({ busy, why, k, onStart, code, tv, left, repeatOpen: o
           <GameRow key={key} id={key} name={key === "quiz" ? "Standard Trivia" : MANY_TITLES[key]} on={lit} toggle={() => { setMinis(lit ? minis.filter((x) => x !== key) : [...minis, key]); setNote(null); }}
             line={key === "see" && k > BUZZ_UP_TO ? SEE_SETUP_TYPED : key === "flag" ? FLAG.setupLine(tv?.settings?.tFlag) : key === "closest" ? CLOSEST.setupLine(tv?.settings?.tMini) : key === "pin" ? PIN.setupLine(tv?.settings?.tPin) : key === "airport" ? AIRPORT.setupLine(tv?.settings?.tAirport) : key === "map" ? MAP.setupLine(tv?.settings?.tMap) : key === "say" ? SAY.setupLine(tv?.settings?.tSay) : key === "dish" ? DISH.setupLine(tv?.settings?.tDishStep) : key === "majority" ? MAJ.setupLine(tv?.settings?.tMajority) : blurb}>
             {key === "quiz" && <TriviaPanel rounds={rounds} setRounds={(n) => { setRounds(n); setNote(null); }} maxRounds={MANY_ROUNDS} levels={quizLevels} setLevels={setQuizLevels} defaults={["easy", "medium", "hard"]}
-              themes={picked.length ? `${picked.length} of ${rounds}: ${themeList(picked)}` : bank ? "None yet" : "Loading…"}
+              themes={bank ? `${picked.length} of ${rounds} picked` : "Loading…"}
               themesHint={`The rounds play two at a time${rounds > 2 && rounds % 2 ? ", the last three together" : ""}.`} note={note}
               extra={<LevelNote code={code} themes={picked} bank={bank} left={left} levels={() => quizLevels} onAdd={() => setChoosing(true)} />}
               chips={avail.map((t) => { const on = picked.includes(t); return (

@@ -126,7 +126,10 @@ export default function Screens() {
     /* (#setup:<teams>:<role>:extra, Secret Stakes switched on with the Battle: what each game's line says, 21 Nov) */
     if (mode[3] === "extra" && typeof window !== "undefined" && !localStorage.getItem("qmb.setup.STKS")) localStorage.setItem("qmb.setup.STKS", JSON.stringify({ at: Date.now(), v: {
       "two.minis": ["flag", "closest", "auction", "see", "roulette", "battle", "stakes"] } }));
-    const code = mode[3] === "xp" ? "XPXP" : rep ? "REPT" : mode[3] === "extra" ? "STKS" : "ABCD";
+    /* (#setup:<teams>:<role>:losers, the losers pick switched on: only its two counts, 30 Nov) */
+    if (mode[3] === "losers" && typeof window !== "undefined" && !localStorage.getItem("qmb.setup.LSRS")) localStorage.setItem("qmb.setup.LSRS", JSON.stringify({ at: Date.now(), v: {
+      "two.losers": true, "many.losers": true } }));
+    const code = mode[3] === "xp" ? "XPXP" : rep ? "REPT" : mode[3] === "extra" ? "STKS" : mode[3] === "losers" ? "LSRS" : "ABCD";
     /* (…:notv: the same Setup in a game with no TV, the game run on a phone) */
     return (
       <NoTv.Provider value={mode.includes("notv")}>

@@ -34,7 +34,8 @@ const OLD_DEFAULTS: Partial<Settings> = { tQuestion: 60, tSteal: 30, tContest: 1
 /* ...and the question and the steal went back to 60 and 30 (18 Oct): a TV still on 45 / 20 moves back */
 const WAVE2_DEFAULTS: Partial<Settings> = { tQuestion: 45, tSteal: 20 };
 /* ...and Imad's bubble went off by default (1 Nov): a TV that only saved the old default (on) moves to off, once */
-const VERSION = 4;
+/* ...and New questions first and Flag phones that leave are on, always (30 Nov, the owner): a TV that had them off has them on again, once */
+const VERSION = 5;
 export function getSettings(): Settings {
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
@@ -42,6 +43,7 @@ export function getSettings(): Settings {
       if ((saved.v ?? 1) < 2) for (const [k, v] of Object.entries(OLD_DEFAULTS)) if (saved[k] === v) delete saved[k];
       if ((saved.v ?? 1) < 3) for (const [k, v] of Object.entries(WAVE2_DEFAULTS)) if (saved[k] === v) delete saved[k];
       if ((saved.v ?? 1) < 4 && saved.imad === true) delete saved.imad;
+      if ((saved.v ?? 1) < 5) { delete saved.noRepeat; delete saved.flagAway; }
       saved.v = VERSION;
       try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch { /* private mode */ }
     }

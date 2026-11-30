@@ -49,7 +49,7 @@ if (filter && inPlay.length > hit.length) console.log(`"${filter}" matched ${hit
 /* the Setup before the start: every setup (2 teams with a host, 2 teams with no host: Team A's captain; 3, 5 and 8
    teams), each with a TV and with none, each as it starts and with Expert on (xp), a theme repeated (rep), the Repeat
    window open (repo). A filter matching one runs that kind in every setup */
-const SETUP_BASES = ["2:host", "2:cap", "3:host", "4:host", "5:host", "8:host"], SETUP_KINDS = ["", "xp", "rep", "repo", "extra"];
+const SETUP_BASES = ["2:host", "2:cap", "3:host", "4:host", "5:host", "8:host"], SETUP_KINDS = ["", "xp", "rep", "repo", "extra", "losers"];
 const setupHash = (b, kind, notv) => `setup:${b}${kind ? ":" + kind : ""}${notv ? ":notv" : ""}`;
 const setupJobs = SETUP_KINDS.filter((kind) => !filter || SETUP_BASES.some((b) => [false, true].some((n) => match(setupHash(b, kind, n)))))
   .flatMap((kind) => SETUP_BASES.flatMap((b) => [false, true].map((n) => setupHash(b, kind, n))));
