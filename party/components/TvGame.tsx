@@ -25,7 +25,7 @@ import { MapRevealTv, MapTv } from "./MapGame";
 import { SayRevealTv, SayTv, sayWord } from "./SayGame";
 import { DishRevealTv, DishTv } from "./DishGame";
 import { answerLast, SentLine, TeamCalls, type CallTeam } from "./TeamCalls";
-import { BEAT_MS, BEAT_SCREENS, DECIDED, flyAt, poss, possEnd, showKm, TIE_SCREENS } from "@/lib/game";
+import { BEAT_MS, DECIDED, flyAt, poss, possEnd, showKm, TIE_SCREENS } from "@/lib/game";
 import { AuctionPaddles, BattleShields, RoundLecterns, TWO_LOOKS, TwoResult, twoDone } from "./TwoResults";
 import { FoolResult, FoolTv } from "./Fool";
 import { foolDone } from "@/lib/fool";
@@ -96,7 +96,6 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
   const screenAt = useScreenAt(key);
   const root = useRef<HTMLDivElement>(null);
   const shown = useFlyingPoints(root, pub, screenAt, sound);
-  const beat = BEAT_SCREENS.includes(pub.screen);
   /* a message shows for four seconds, then goes. Not the points or who took a leg: the screen itself shows those */
   const toastShown = useToastOn(pub.toast);
   const said = / \+\d+ points?( — |$)| takes? (leg|map|flag|board|landmark|number|picture) \d+\.$| takes? the tie-breaker\.$|^(Nobody got it\.|Tie — a point each\.|Tied — a point each\.|No pins — no point\.|Both got it — a point each\.|Nobody answered — no point\.)$/.test(pub.toast?.text || "");
@@ -273,7 +272,6 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
       <AwayFlags pub={pub} />
       {/* between questions: a soft glow in the leader's colour (29 Oct); it fades out when a question comes up */}
       <div className="tv-glow" style={{ ["--c" as string]: pub.glow != null ? tc(pub.glow) : "transparent", opacity: pub.glow != null ? 1 : 0 }} aria-hidden />
-      <ImadBubble imad={pub.imad} wait={beat ? Math.max(0, screenAt + BEAT_MS - Date.now()) : 0} />
       <LeadBanner shown={shown} names={[T[0].name, T[1].name]} sound={sound} lift={pub.screen !== "answer"} />
       {/* the strip along the bottom, kept clear of the screen's content: news (a call changed, the host is away,
           a refused tap) and who taps Next, small, on the right */}
@@ -695,27 +693,6 @@ function NextHint({ pub }: { pub: Pub }) {
   return <span className="next-hint">Waiting for <b>{pub.nextBy}</b>{open && pub.nextOther ? <> or <b>{pub.nextOther}</b></> : null} to {TIE_SCREENS.includes(pub.screen) || pub.screen === DECIDED ? "choose" : `tap ${label}`}</span>;
 }
 
-/* Imad's line: his face and a speech bubble, up top, for as long as it takes to read (Classic's #hostBubble) */
-/* wait: on a reveal with a drumroll he speaks on its hit, not before it (he'd give the answer away) */
-export function ImadBubble({ imad, wait = 0 }: { imad?: Pub["imad"]; wait?: number }) {
-  const [on, setOn] = useState<number | null>(null);
-  const id = imad?.id ?? null, len = imad?.text.length ?? 0;
-  const delay = useRef(wait);
-  delay.current = wait;
-  useEffect(() => {
-    if (id == null) return;
-    const w = delay.current;
-    const a = setTimeout(() => setOn(id), w), b = setTimeout(() => setOn(null), w + 1800 + len * 60);
-    return () => { clearTimeout(a); clearTimeout(b); };
-  }, [id, len]);
-  if (!imad || on !== imad.id) return null;
-  return (
-    <div className={"imad-bubble" + (imad.mood ? " " + imad.mood : "")} role="status" aria-live="polite" key={imad.id}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/imad.webp" alt="" />
-      <div className="hb-text">{imad.text}</div>
-    </div>);
-}
 
 /* the chart of the night: both scores drawing themselves across the screen (29 Oct), as the 3-8 team end draws it
    (30 Oct): the night's parts along the bottom, a question round narrow ("R2"), a mini-game wider, named in full on

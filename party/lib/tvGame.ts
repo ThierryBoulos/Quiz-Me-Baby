@@ -1,4 +1,5 @@
 "use client";
+import { mcTen } from "./mcVoice";
 import { MASCOT_COUNT, pickedOf, takenBy } from "@/lib/mascots";
 import { LIVE_LINES, actCount, usePubLine } from "./liveLines";
 import { serverOffset } from "@/components/Clock";
@@ -29,7 +30,7 @@ import { callsOf, closestW, currentQ, leadOf, matchQ, mrTally, okWin, sayWin, sa
 import { buildView, qk, screenQid } from "./tv/view";
 import { inboxMark, useInbox } from "./tv/useInbox";
 import { usePresent } from "./tv/usePresent";
-import { fireLeg, imadNarrate, imadOnToast, imadSay } from "./tv/imad";
+import { fireLeg, mcNarrate, mcOnToast, mcSay } from "./tv/mc";
 import { newState, type TvState } from "./tv/state";
 import { setTeams } from "./many/useTvMany";
 import { saveLobbyDraft, useLobbyShare } from "./tv/lobbyShare";
@@ -358,9 +359,9 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
   const publishRef = useRef(publish);
   publishRef.current = publish;
 
-  /* ---- Imad, the MC (lib/tv/imad.ts) ---- */
-  const say = (moments: string[] | string, extra?: G) => imadSay(st.current, moments, extra);
-  const narrate = () => imadNarrate(st.current);
+  /* ---- the MC (lib/tv/mc.ts) ---- */
+  const say = (moments: string[] | string) => mcSay(st.current, moments);
+  const narrate = () => mcNarrate(st.current);
 
   /* ---- carrying out what the engine says ---- */
   const applyFx = useCallback((fx: G[]) => {
@@ -381,8 +382,8 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
         const rd = s.g.rounds[s.g.r];
         s.lifeline = { key: f.lifeline, team: QMB.seatTeam(s.g, rd, s.g.seat, seat()), deadline: null, ...(f.lifeline === "friend" ? { left: T().tFriend, wait: true } : {}) };   // the friend's clock starts with the call (Start the call)
       }
-      if (f.toast) { s.toast = { id: ++s.toastN, text: f.toast }; fireLeg(s, String(f.toast)); imadOnToast(s, String(f.toast)); }
-      if (f.host) say(f.host, f.vars);
+      if (f.toast) { s.toast = { id: ++s.toastN, text: f.toast }; fireLeg(s, String(f.toast)); mcOnToast(s, String(f.toast)); }
+      if (f.host) say(f.host);
       if (f.sound && isTvRef.current) { const n = f.sound as SoundName, ms = soundAt(n); if (ms && canPlay()) setTimeout(() => playSound(n), ms); else playSound(n); }
       if (f.go && isTvRef.current) {
         if (f.go === "roundIntro" || /Intro$/.test(f.go) || (f.go === "sudden" && !s.g.sdReady)) playSound("stab");   // (a game's title, "Game-show stab": the owner's pick, 30 Nov)
@@ -639,7 +640,7 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
     } else if ((sc === "flagReveal" || sc === "sayReveal" || sc === "mapReveal" || sc === "airportReveal" || sc === "rouletteReveal" || sc === "stakesReveal" || sc === "seeReveal" || sc === "comebackReveal") && /^t[01]$/.test(id)) {
       const t = Number(id[1]) as 0 | 1;
       s.ok[t] = v;
-      s.toast = { id: ++s.toastN, text: `Call changed: ${iso(g.teams[t].name)} ${verdictWord(sc, v)}.` }; imadOnToast(s, "Call changed");
+      s.toast = { id: ++s.toastN, text: `Call changed: ${iso(g.teams[t].name)} ${verdictWord(sc, v)}.` }; mcOnToast(s, "Call changed");
     } else if (sc === "dishReveal" && /^d\d+$/.test(id)) {
       const i = Number(id.slice(1)), L = s.legLog;
       if (!L[i]) return;
@@ -652,7 +653,7 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
     } else if (sc === "battleReview" && /^b[01]-\d+$/.test(id)) {
       const [cap, i] = id.slice(1).split("-").map(Number);
       play({ type: "battle/rule", cap, i, got: v });
-      s.toast = { id: ++s.toastN, text: `Call changed: ${poss(iso(g.teams[cap].name))} answer ${i + 1} is ${v ? "RIGHT" : "WRONG"}.` }; imadOnToast(s, "Call changed");
+      s.toast = { id: ++s.toastN, text: `Call changed: ${poss(iso(g.teams[cap].name))} answer ${i + 1} is ${v ? "RIGHT" : "WRONG"}.` }; mcOnToast(s, "Call changed");
     } else if (/^s\d+$/.test(id) && s.sdLog?.calls[Number(id.slice(1))]) {
       /* sudden death / the tie-breaker: the first right answer (in the order they came) takes it; nobody right
          after all, another question */
@@ -666,7 +667,7 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
       s.toast = { id: ++s.toastN, text: !right ? "Call changed: nobody was right. Another question."
         : right.team === was ? `Call changed, but ${iso(g.teams[was].name)} were right first: it stands.`
         : `Call changed: ${iso(g.teams[right.team].name)} ${tb ? "take the tie-breaker" : "win the night"}.` };
-      imadOnToast(s, "Call changed");
+      mcOnToast(s, "Call changed");
     }
   }, [play]);
 
@@ -745,7 +746,7 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
     /* the host moving on past an open contest: that's the host's call */
     if (s.contest && NEXT_MOVES.has(t) && !s.nohost) s.contest = null;
     /* the night's intro: Let's go puts the first round (or game) up; nothing else moves meanwhile */
-    if (t === "ui/introGo") { if (g?.nightIntro) { delete g.nightIntro; s.waitSince = Date.now(); imadNarrate(s);
+    if (t === "ui/introGo") { if (g?.nightIntro) { delete g.nightIntro; s.waitSince = Date.now(); mcNarrate(s);
       if (s.screen === "losersPick" && !s.deadline) { s.deadline = Date.now() + QMB.LOSERS_SECS * 1000; s.total = QMB.LOSERS_SECS; } } return; }
     if (g?.nightIntro && t !== "ui/setScore") return;
     if (t === "ui/contestOk") closeContest(!!move.v, true);
@@ -1815,7 +1816,7 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
       let changed = false;
       /* the last ten seconds tick; the bells ring at zero */
       const whole = s.deadline ? Math.ceil((s.deadline - now) / 1000) : null;
-      if (whole !== lastWhole.current) { if (whole != null && whole <= 10 && whole > 0) playSound("tick"); lastWhole.current = whole; }
+      if (whole !== lastWhole.current) { if (whole != null && whole <= 10 && whole > 0) playSound("tick"); if (whole === 10 && lastWhole.current === 11) mcTen(); lastWhole.current = whole; }
       if (s.deadline && now >= s.deadline && alarmed.current !== s.deadline) { alarmed.current = s.deadline; playSound("alarm"); }
       if (s.screen === "dishQ" && s.deadline) {
         const q = g.dishGame.qs[g.dishGame.i], L = g.dishGame.leg;
@@ -1870,7 +1871,7 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
       /* (an answer taken just now may have moved the night on already: a new screen, or a new clock) */
       if (s.deadline && now >= s.deadline + T_GRACE_MS) {
         s.deadline = null; s.step++; changed = true;
-        if (s.screen === "ask" || s.screen === "steal") { say("timeup", { t: turnTeam() }); if (!s.nohost) narrate(); }
+        if (s.screen === "ask" || s.screen === "steal") { say("timeup"); if (!s.nohost) narrate(); }
         if (["miniQ", "flagQ", "mapQ", "sayQ", "pinQ", "airportQ", "majorityQ", "rouletteQ", "stakesQ", "seeQ", "foolWrite", "foolPick", "comebackQ"].includes(s.screen)) reveal();
         /* Secret Stakes: time's up on the bets: a team that didn't bet takes the safe one (Easy, the first theme) */
         else if (s.screen === "stakesPick") play({ type: "stakes/lock" });

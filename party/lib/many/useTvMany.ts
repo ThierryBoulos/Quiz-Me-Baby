@@ -1,4 +1,5 @@
 "use client";
+import { mcTen } from "../mcVoice";
 import { MASCOT_COUNT, pickedOf, takenBy } from "@/lib/mascots";
 import { nextScreenAt, tapOnThisScreen, type ScreenAt } from "../tapOn";
 import { LIVE_LINES, actCount, usePubLine } from "../liveLines";
@@ -29,7 +30,7 @@ import { MAJ, mrBackOn } from "../minis/majority";
 import { SK_THEMES_CHANGED } from "../stakes";
 import { FOOL } from "../minis/fool";
 import { useFreshLeftShare } from "../freshLeft";
-import { imadContest, imadMany } from "./imad";
+import { mcMany } from "./mc";
 import { reactScreenMany, takeReaction } from "../react";
 
 /* a phone flagged (8 Nov, as with two teams): who, in which game, how long (null: still away); not the host's, and
@@ -268,7 +269,7 @@ export function useTvMany(code: string, isTv: boolean, room: Room | null, member
     /* the game's screen asleep: a clock that started meanwhile (the last bet in, a new question) waits for it, with all
        its time, as with two teams (14 Nov) */
     if (s.away && s.deadline && (s.screen === "q" || s.screen === "pick") && !s.paused && s.buzz == null) { s.left = Math.max(0.05, (s.deadline - Date.now()) / 1000); s.deadline = null; }
-    imadMany(s);                                    // (Imad's line for this moment, if Settings has him on)
+    mcMany(s);                                      // (the MC's line for this moment, if Settings has him on)
     /* (keyed on the spin and its questions: Change question keeps the spin, and its new questions are played too) */
     if (s.screen === "q" && s.spinAt) { const L = miniOf(s)?.key === "roulette" ? (qOf(s) as { ch?: { q?: Q }[]; draw?: number[] } | null) : null, mk = `${s.spinAt}|${(L?.draw || []).map((j) => L?.ch?.[j]?.q?.id).join()}`;
       if (mk !== marked.current) { marked.current = mk; markRoulette(s); } }
@@ -560,7 +561,7 @@ export function useTvMany(code: string, isTv: boolean, room: Room | null, member
       else if (t === "m/reveal" && s.screen === "q") ok = reveal(s);
       else if (t === "m/next") ok = next(s, Date.now(), timers());
       else if (t === "m/flip") ok = flip(s, Number(mv.t), typeof mv.v === "boolean" ? mv.v : undefined);
-      else if (t === "m/contestOk") { ok = decideContest(s, !!mv.v); if (ok) imadContest(s); }
+      else if (t === "m/contestOk") { ok = decideContest(s, !!mv.v); }
       else if (t === "m/hint") ok = showMapHint(s);
       else if (t === "m/setScores") ok = setScores(s, mv.scores);
       else if (t === "m/mrOut") ok = toggleMrOut(s, mv.name);
@@ -768,7 +769,7 @@ export function useTvMany(code: string, isTv: boolean, room: Room | null, member
         seeMiss(s, b, Date.now(), true); playSound("wrong"); publish(); return; }
       /* the last ten seconds tick; the bells ring at zero (as with 2 teams: 22 Nov, the owner) */
       { const now = Date.now(), whole = s.deadline && (s.screen === "q" || s.screen === "pick") ? Math.ceil((s.deadline - now) / 1000) : null;
-        if (whole !== lastWhole.current) { if (whole != null && whole <= 10 && whole > 0) playSound("tick"); lastWhole.current = whole; }
+        if (whole !== lastWhole.current) { if (whole != null && whole <= 10 && whole > 0) playSound("tick"); if (whole === 10 && lastWhole.current === 11) mcTen(); lastWhole.current = whole; }
         if (whole != null && now >= s.deadline! && alarmed.current !== s.deadline) { alarmed.current = s.deadline; playSound("alarm"); } }
       if ((s.screen !== "q" && s.screen !== "pick") || !s.deadline) return;
       /* (Secret Stakes' bets: time's up, the teams that didn't bet take the safe one, and the questions go up) */

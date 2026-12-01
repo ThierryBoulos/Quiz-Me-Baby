@@ -29,7 +29,7 @@ export function DataPrivacy() {
           <P><B>Where.</B> The server is Supabase, in the EU (Ireland); the site is hosted by Vercel. No ads, no trackers, nothing sold or shared.</P>
 
           <H>Copyright</H>
-          <P>&copy; 2026 Thierry Boulos. Quiz Me Baby, its design, Imad and its questions. All rights reserved.</P>
+          <P>&copy; 2026 Thierry Boulos. Quiz Me Baby, its design, its MC and its questions. All rights reserved.</P>
           <P><B>Flags</B> from Wikimedia Commons, most in the public domain (<A href="/flags/CREDITS.md">flag credits</A>). <B>Drop the Pin photos</B> from Wikimedia Commons, each under the licence named in the <A href="/pins/CREDITS.md">photo credits</A>. <B>Maps</B> from Natural Earth (public domain). <B>Fonts</B>: Anton and Sora, under the SIL Open Font License.</P>
           <P><B>What Do You See? pictures</B> from Wikimedia Commons, each under the licence named in the <A href="/see/CREDITS.md">picture credits</A>. Quiz Me Baby isn&rsquo;t associated with any brand, celebrity or person shown. To have a picture removed, write to Thierryboulos@hotmail.com.</P>
           <P>Some questions are adapted from Open Trivia DB (opentdb.com).</P>

@@ -147,8 +147,8 @@ export type StateM = {
   mrGone?: string[];                            // ...those taken off who were then seen away: back on the game screen, back on the list
   mrList?: { name: string; team: number; here: boolean; out?: boolean }[];   // ...every team's list as it stands, for the screens (the TV fills it)
   mapHint?: boolean;                            // Guess the Map: the host showed this map's hint (8 Nov: as with two teams)
-  /* Imad, the MC (8 Nov: as with two teams; lib/many/imad.ts): his latest line, and what he's said */
-  imad?: { id: number; text: string; mood?: string }; imadN?: number; imadUsed?: Record<string, number[]>; imadOnce?: Record<string, boolean>; imadLeader?: number | null;
+  /* the MC (lib/many/mc.ts): his latest lines (to be said), what he's said tonight, what's been said once */
+  mc?: { id: number; lines: string[] }; mcN?: number; mcUsed?: string[]; mcOnce?: Record<string, boolean>; mcLeader?: number | null;
 };
 export type FlagM = { id: number; name: string; team: number | null; label: string; qid?: string; ms: number | null; kind: "away" | "paste" };
 /* seconds to answer (the Cocktail or Dish: each ingredient's, and the last one's) */

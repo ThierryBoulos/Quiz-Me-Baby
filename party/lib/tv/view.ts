@@ -71,7 +71,7 @@ export function buildView(s: TvState, mem: Member[]): [Pub, Secret] | null {
     ...(g.noLl ? { noLl: true } : {}),
     sent: [!!s.typed[0] || s.guesses[0] != null || !!s.pins?.[0], !!s.typed[1] || s.guesses[1] != null || !!s.pins?.[1]],
     pending: s.pending ? { team: s.pending.team, text: s.pending.text, v: s.pending.v, until: s.pending.until } : null,
-    autoAt: s.autoAt, paused: s.paused, ...(s.skipHostQ ? { skipHostQ: true } : {}), ...(s.paused && s.pausedBy ? { pausedBy: s.pausedBy } : {}), lead: leadOf(mem), imad: s.imad || undefined, flags: s.flags.slice(-30), tvAway: !!s.tvAway,
+    autoAt: s.autoAt, paused: s.paused, ...(s.skipHostQ ? { skipHostQ: true } : {}), ...(s.paused && s.pausedBy ? { pausedBy: s.pausedBy } : {}), lead: leadOf(mem), mc: s.mc || undefined, flags: s.flags.slice(-30), tvAway: !!s.tvAway,
   };
   if (s.hostGone) p.hostGone = s.hostGone;
   if (s.agree) { const A = s.agree; p.agree = { id: A.id, kind: A.kind, team: A.team, until: A.until, ...(A.kind === "score" ? { a: A.a, b: A.b } : { what: A.what }) }; }

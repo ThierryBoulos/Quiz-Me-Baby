@@ -22,7 +22,6 @@ import { LETTERS } from "@/lib/many/logic";
 import type { PubMany } from "@/lib/many/view";
 import { Ruler } from "../Ruler";
 import { NightIntroTv } from "../NightIntro";
-import { ImadBubble } from "../TvGame";
 import { RouletteTv } from "../Roulette";
 import { StakesTv } from "../Stakes";
 import { FoolResult, FoolTv } from "../Fool";
@@ -293,8 +292,6 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
       </FitBody>
 
       {/* between questions: a soft glow in the leader's colour; it fades out when a question comes up */}
-      {/* Imad, the MC (8 Nov: as with two teams; Settings turns him on) */}
-      <ImadBubble imad={pub.imad} />
       <div className="tv-glow" style={{ ["--c" as string]: lead != null ? T[lead].color : "transparent", opacity: lead != null && pub.screen !== "q" ? 1 : 0 }} aria-hidden />
       {/* the strip along the bottom, kept clear of the screen's content: news, and who taps Next, small, on the right */}
       <div className="tv-foot" role="status" aria-live="polite">

@@ -29,7 +29,6 @@ export const newState = () => ({
   segLog: [] as { label: string; at: number }[],
   streak: [0, 0] as Two<number>,                                              // legs taken in a row, this mini-game (on fire at four)
   fireWas: [false, false] as Two<boolean>,                                    // so the flame is announced once each time it lights
-  imadMood: "" as string,                                                     // how Imad takes the latest moment (yes | no | lean)                                              // the score after every change (lead changes, for the recap)
   typed: [null, null] as Two<string[] | null>,       // what each captain sent for the question on screen
   drafts: [null, null] as Two<null | { k: string; texts: string[]; n: string; pin?: LatLon | null; by?: string; seq?: number; at?: number }>,   // ...and what each has typed (or pinned) but not sent (taken at time-up)
   guesses: [null, null] as Two<number | null>,       // Closest To Wins
@@ -62,7 +61,7 @@ export const newState = () => ({
   waitSince: 0,                                      // no host: when this screen started waiting for a Start or Next
   flags: [] as NonNullable<Pub["flags"]>, flagN: 0,  // phones that left the game screen during a question
   tvAway: 0, awayPaused: false,                      // when the TV's screen went to sleep (0: it's on), and whether that paused the clock
-  imad: null as Pub["imad"] | null, imadN: 0, imadQ: [] as string[],   // Imad's latest line, and the ones waiting to go up together
+  mc: null as Pub["mc"] | null, mcN: 0, mcQ: [] as string[],   // the MC's latest lines (to be said), and the ones waiting to go together
   custom: [] as Q[],                                 // questions of their own, sent by the phone that started
   typedLate: null as 0 | 1 | null,                  // with a host: the team whose answer came in after time's up
   seeAt: [null, null] as Two<number | null>,          // What Do You See?: when each team's guess came, ms into the picture's clock

@@ -3,6 +3,7 @@
 Cleared each morning once the owner has the report.
 
 ## 1 Dec
+- The MC's voice in the game in place of Imad (every setup: TV, and the no-TV game phone), the music (home, lobby, losers pick, end of night), Settings' Sound box (MC lines, Sounds and effects, Clock tick, Music, Test sound); Imad, his photo and the jingle retired; nights 96 and 97 saved again (only their MC lines changed). Check: every screen with a TV and with none (the bubble's gone from the TV's top), the Settings page
 - The voice: 79 MC lines made (party/public/voice/mc) and 201 sound options (party/public/sounds, 67 effects x 3) plus 4 music tracks, for the owner's review; nothing in the game plays them yet
 - The voice: the MC's lines' database (party/data/voice/mc-lines.json) and docs/VOICE.md (no game change yet; nothing reads them yet)
 - Home: the line at the bottom is "Thierry Boulos · © 2026 · 1 Dec 2026" (no "Built by", no build code)

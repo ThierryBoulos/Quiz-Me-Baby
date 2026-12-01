@@ -87,7 +87,7 @@ export type PubMany = {
   mrNot?: { name: string; why: "off" | "back" }[];
   foolSecs?: [number, number];                    // Fool Me Twice's intro: seconds to write a lie, and to pick   // ...after Start: on the list but not counted on this question, and why
   mrFire?: { name: string; n: number }[];         // ...a player right every question so far, at the reveal
-  imad?: { id: number; text: string; mood?: string };   // Imad's latest line (the TV's bubble)
+  mc?: { id: number; lines: string[] };   // the MC's latest lines (lib/mcLines.ts), said by the TV or the phone running the game
   flags?: FlagM[];                                // left the screen during a question, or pasted (the host's list; no host: the captains')
 };
 export type SecretMany = { answer?: string; notes?: string; typed?: (string | null)[]; nums?: (number | null)[];
@@ -197,7 +197,7 @@ export function buildMany(s: StateM, t?: { stakesPick: number; stakes: number; r
     const log = mrLog([...(m.mrLog || []), ...(s.screen === "reveal" && q ? [mrEntry(s.roster, s.votes, q)] : [])], s.roster);
     if (log) pub.mrLog = log;
   }   // (before Start, everyone in the room; after, the fixed list: the host's Take off)
-  if (s.imad) pub.imad = s.imad;
+  if (s.mc) pub.mc = s.mc;
   if (m && q && s.screen === "reveal") {
     /* (sudden death pays the night one point, to the fastest right answer) */
     const w = legWinners(s), places = legPlaces(s), pl = { places, pts: m.key === "sudden" ? places.map((p) => (p === 1 ? 1 : 0)) : m.key === "comeback" ? places.map(() => 0) : legPoints(s) };   // (the comeback pays nothing a question: all three, or nothing)

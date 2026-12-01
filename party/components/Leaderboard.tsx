@@ -7,6 +7,8 @@
    say "Look at the TV" meanwhile; with no TV, the same board, smaller, on every phone.
    One piece for every setup: the TV (components/TvGame.tsx, components/many/TvMany.tsx) and the phones
    (components/PhoneGame.tsx, components/many/PhoneMany.tsx) each tell it what screen is up and the totals. */
+import { nextMc } from "@/lib/mcLines";
+import { mcPlay } from "@/lib/mcVoice";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import { Mascot, mascotOf, useMascotPicks } from "./Mascot";
@@ -111,6 +113,14 @@ export function LeaderboardBoard({ rows, phone }: { rows: LbRow[]; phone?: boole
   </div>);
 }
 
+/* the MC on the team at the bottom, once the rows have settled (1 Dec: data/voice/mc-lines.json, the leaderboard's lines);
+   with 3 teams or more, sometimes the line about the middle of the table */
+const lbSaid: string[] = [];
+function useLastPlaceLine(playing: boolean, n: number) {
+  useEffect(() => { if (!playing) return;
+    const id = nextMc(n > 2 && Math.random() < 0.25 ? "lastPlaceMany" : "lastPlace", () => lbSaid, Math.random); if (id) mcPlay([id], 3600); }, [playing]);   // eslint-disable-line react-hooks/exhaustive-deps
+}
+
 /* the TV: over the whole stage while it plays */
 export function LeaderboardTv({ rows }: { rows: LbRow[] | null }) {
   const anchor = useRef<HTMLSpanElement>(null), [stage, setStage] = useState<HTMLElement | null>(null);
@@ -118,6 +128,7 @@ export function LeaderboardTv({ rows }: { rows: LbRow[] | null }) {
   /* ("Shuffle and ding", the owner's pick, 30 Nov: the ticks as the rows swap, at 2.2 s, the bell as the leader settles) */
   const playing = !!rows;
   useEffect(() => { if (playing) { try { Snd.shuffle(2.2); } catch { /* no audio */ } } }, [playing]);
+  useLastPlaceLine(playing, rows?.length ?? 0);
   return <span ref={anchor} hidden>{stage && rows && createPortal(<div className="lb-tv" aria-live="polite"><LeaderboardBoard rows={rows} /></div>, stage)}</span>;
 }
 
@@ -127,6 +138,7 @@ export function LeaderboardPhone({ rows }: { rows: LbRow[] | null }) {
   /* (no TV: the TV's "Shuffle and ding" on the phone running the game; lib/sound keeps the others quiet) */
   const playing = noTv && !!rows;
   useEffect(() => { if (playing) { try { Snd.shuffle(2.2); } catch { /* no audio */ } } }, [playing]);
+  useLastPlaceLine(playing, rows?.length ?? 0);
   if (!rows) return null;
   return (<div className="lb-ph" role="status">{noTv ? <div className="lb-ph-card"><LeaderboardBoard rows={rows} phone /></div>
     : <div className="lb-look"><svg viewBox="0 0 48 40" aria-hidden><rect x="3" y="3" width="42" height="27" rx="4" fill="none" stroke="currentColor" strokeWidth="3" /><path d="M16 37 H32 M24 30 V37" stroke="currentColor" strokeWidth="3" strokeLinecap="round" /></svg>

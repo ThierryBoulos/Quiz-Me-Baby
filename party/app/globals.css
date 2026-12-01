@@ -336,17 +336,6 @@ button.ll:not([disabled]):active { transform: scale(.97); }
 .rules li::before { content: counter(r) ". "; color: var(--color-gold); font-weight: 800; }
 .rules li.warn { color: #ffb347; }
 
-/* ---- Imad's speech bubble on the TV: in the middle of the score bar, over the round label for
-   the few seconds he talks, so he never covers a title, a question or a card. His whole line shows. ---- */
-.imad-bubble { position: absolute; z-index: 40; top: 4px; left: 50%; margin-left: -235px; width: 470px; min-height: 72px; padding: 4px 6px; display: flex; align-items: center; gap: 10px; pointer-events: none;
-  background: rgba(4,5,14,.97); border-radius: 20px;
-  animation: hbIn .3s var(--ease) both; }
-.imad-bubble img { width: 52px; height: 52px; object-fit: contain; flex: none; filter: drop-shadow(0 6px 14px rgba(0,0,0,.5)); }
-.imad-bubble .hb-text { flex: 1; padding: 8px 14px; border-radius: 4px 18px 18px 18px; background: #FFF7DA; color: #1A1400; font-weight: 700; font-size: var(--text-16); line-height: 1.3;
-  box-shadow: 0 14px 34px rgba(0,0,0,.55); animation: hbPop .45s var(--ease) both; }
-@keyframes hbIn { from { opacity: 0; transform: translateY(-10px) scale(.96); } to { opacity: 1; transform: none; } }
-@keyframes hbPop { 0% { transform: scale(.6); opacity: 0; } 60% { transform: scale(1.05); opacity: 1; } 100% { transform: none; } }
-html[data-motion="off"] .imad-bubble, html[data-motion="off"] .imad-bubble .hb-text { animation: none; }
 
 /* ---- the mini-game's own score, under the night's (TV and phones) ---- */
 .hud-mini { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; min-width: 0;
@@ -728,7 +717,7 @@ html[data-motion="off"] .watch-tv svg { animation: none; }
 @keyframes pipDone { 0% { transform: scale(1.9); background: var(--color-gold); } 100% { transform: none; } }
 html[data-motion="off"] .steal-beam, html[data-motion="off"] .lead-banner, html[data-motion="off"] .roll-ring, html[data-motion="off"] .win-ring, html[data-motion="off"] .win-flash, html[data-motion="off"] .ruler-band { display: none; }
 
-/* ---- phase 6 (29 Oct): the glow between questions, the flame, Imad's moves, the chart ---- */
+/* ---- phase 6 (29 Oct): the glow between questions, the flame, the chart ---- */
 /* (past the game's 16:9 frame on every side, so on a screen of another shape, a 16:10 laptop, it has no edge and no
    dark band under it: 11 Nov, the owner) */
 .tv-glow { position: absolute; inset: -30% -20%; z-index: -1; pointer-events: none; transition: opacity 1.4s ease;
@@ -737,16 +726,10 @@ html[data-motion="off"] .steal-beam, html[data-motion="off"] .lead-banner, html[
 @keyframes glowBreathe { 0%, 100% { transform: scale(1); filter: brightness(1); } 50% { transform: scale(1.06); filter: brightness(1.25); } }
 .flame { display: inline-block; font-size: .8em; margin: 0 6px; transform-origin: 50% 90%; animation: flameFlicker .7s ease-in-out infinite alternate; filter: drop-shadow(0 0 8px rgba(255,140,0,.8)); }
 @keyframes flameFlicker { from { transform: scale(1) rotate(-4deg); } to { transform: scale(1.15) rotate(4deg); } }
-.imad-bubble.yes img { animation: imadHop .7s cubic-bezier(.3,1.4,.5,1) both; }
-.imad-bubble.no img { animation: imadShake .7s ease-in-out both; }
-.imad-bubble.lean img { animation: imadLean .9s ease-in-out both; }
-@keyframes imadHop { 0% { transform: translateY(0); } 35% { transform: translateY(-16px) scale(1.06); } 60% { transform: translateY(0) scale(.96); } 80% { transform: translateY(-5px); } 100% { transform: none; } }
-@keyframes imadShake { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-12deg); } 40% { transform: rotate(10deg); } 60% { transform: rotate(-8deg); } 80% { transform: rotate(6deg); } }
-@keyframes imadLean { 0% { transform: none; } 40% { transform: translateX(10px) rotate(8deg) scale(1.08); } 100% { transform: none; } }
 .night-chart { overflow: visible; }
 .chart-line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: chartDraw 2.2s ease-out forwards; filter: drop-shadow(0 0 6px currentColor); }
 @keyframes chartDraw { to { stroke-dashoffset: 0; } }
-html[data-motion="off"] .tv-glow, html[data-motion="off"] .flame, html[data-motion="off"] .imad-bubble img { animation: none; } html[data-motion="off"] .chart-line { animation: none; stroke-dashoffset: 0; }
+html[data-motion="off"] .tv-glow, html[data-motion="off"] .flame { animation: none; } html[data-motion="off"] .chart-line { animation: none; stroke-dashoffset: 0; }
 
 /* ---- MANY TEAMS (30 Oct): 3 to 8 teams in the same tracker. The teams run along the top in one row,
    the night's label and pips under them (the phone's two-team layout, on the TV too). Every dot carries

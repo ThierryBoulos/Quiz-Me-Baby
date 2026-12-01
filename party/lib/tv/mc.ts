@@ -1,0 +1,72 @@
+/* The MC, two teams (1 Dec: the voice in place of Imad's bubble, at the moments Imad spoke): one line per moment, never
+   the same twice in a night (until a moment's lines run out); lines from the same instant ("Correct!" then a lead
+   change) are said one after the other. Which lines go with which moment: lib/mcLines.ts. The TV (or, with no TV, the
+   phone running the game) says them: components/McVoice.tsx. */
+import { getSettings } from "../settings";
+import { nextMc, roundLine } from "../mcLines";
+import { miniOf, miniState, other, type G } from "./rules";
+import { fireOf } from "./reads";
+import type { TvState } from "./state";
+
+/* the MC's own dice, so his lines never touch Math.random (the simulator seeds that one for the bots) */
+let dice = (Date.now() ^ 0x9e3779b9) >>> 0;
+const rnd = () => { dice = (Math.imul(dice, 1664525) + 1013904223) >>> 0; return dice / 4294967296; };
+const seen = (g: G) => () => (g.mcUsed = g.mcUsed || []);
+/* a moment's line (or a line already picked: "mc-..."), queued to be said */
+export function mcSay(s: TvState, moments: string[] | string) {
+  const g = s.g;
+  if (!g || !getSettings().mc) return;
+  for (const m of ([] as string[]).concat(moments)) {
+    const id = m.startsWith("mc-") ? m : nextMc(m, seen(g), rnd);
+    if (id) s.mcQ.push(id);
+    /* a wrong answer: now and then a roast on top */
+    if (m === "wrong" && rnd() < 0.25) { const r = nextMc("roast", seen(g), rnd); if (r) s.mcQ.push(r); }
+  }
+}
+/* once per game, keyed: a screen shown again stays quiet */
+export function mcOnce(s: TvState, key: string, moments: string[] | string) {
+  const g = s.g; g.hostOnce = g.hostOnce || {};
+  if (g.hostOnce[key]) return false;
+  g.hostOnce[key] = true; mcSay(s, moments); return true;
+}
+/* after every move: the screen's own moment, a change of leader, then it's said */
+export function mcNarrate(s: TvState) {
+  const g = s.g;
+  if (!g || g.nightIntro) return;
+  const sc = s.screen, rd = g.rounds[g.r];
+  const opener = () => (g.hostHello ? [] : ((g.hostHello = true), ["start"]));
+  if (sc === "roundIntro" && rd && !g.hostOnce?.["r" + g.r]) { const line = roundLine(g.r + 1, g.rounds.length); mcOnce(s, "r" + g.r, [...opener(), ...(line ? [line] : [])]); }
+  if (/Intro$/.test(sc) && sc !== "roundIntro" && !g.hostOnce?.["mi:" + sc]) mcOnce(s, "mi:" + sc, opener());
+  if (/Summary$|^auctionResult$/.test(sc)) {
+    const m = sc === "auctionResult" ? g.auction : sc === "battleSummary" ? g.battle : miniState(g, miniOf(sc));
+    if (m?.award) { const [a, b] = m.award, w = a > b ? 0 : b > a ? 1 : null;
+      mcOnce(s, "mw:" + sc, w == null ? "minitie" : Math.min(a, b) === 0 && Math.max(a, b) >= 2 ? "massacre" : "miniwin"); }
+  }
+  if (sc === "roundScore") { const d = Math.abs(g.teams[0].score - g.teams[1].score); if (d >= 5) mcOnce(s, "rs" + g.r, "big"); else if (d === 1) mcOnce(s, "rs" + g.r, "close"); else if (d === 0) mcOnce(s, "rs" + g.r, "level"); }
+  if (sc === "sudden") mcOnce(s, "sd" + (g.sdRounds || 1), "sudden");
+  if (sc === "final") mcOnce(s, "final", g.winner == null ? ["finaltie", "goodnight"] : ["final", "losers", "goodnight"]);
+  const d = g.teams[0].score - g.teams[1].score, lead = d > 0 ? 0 : d < 0 ? 1 : null;
+  if (lead != null) { if (g.hostLeader != null && g.hostLeader !== lead) mcSay(s, "lead"); g.hostLeader = lead; }
+  /* on fire: three in a row (its lines, with the team's name, come later) */
+  if (/Intro$/.test(sc)) s.streak = [0, 0];
+  s.fireWas = fireOf(s);
+  mcFlush(s);
+}
+export function mcFlush(s: TvState) {
+  if (s.mcQ.length) { s.mc = { id: ++s.mcN, lines: s.mcQ.slice(0, 3) }; s.mcQ = []; }
+}
+/* the legs taken in a row, from the engine's own words; a new mini-game starts cold (29 Oct) */
+export function fireLeg(s: TvState, text: string) {
+  const g = s.g; if (!g) return;
+  const m = /^(.+?) takes? (?:leg|map|flag|landmark|board|number|picture) \d+\.$/.exec(text);
+  if (m) { const t = g.teams.findIndex((x: G) => x.name === m[1]); if (t === 0 || t === 1) { s.streak[t]++; s.streak[other(t)] = 0; } }
+  else if (/^Nobody got it/.test(text)) s.streak = [0, 0];
+}
+/* a leg's outcome, as the engine says it in a toast. Not every time: he'd never shut up. (29 Oct) */
+export function mcOnToast(s: TvState, text: string) {
+  const g = s.g; if (!g) return;
+  const r = rnd();
+  if (/^Both got it/.test(text)) { if (r < 0.4) mcSay(s, "everybody"); }
+  else if (/^Nobody got it/.test(text)) { if (r < 0.4) mcSay(s, "nobody"); }
+  mcFlush(s);
+}

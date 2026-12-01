@@ -1,0 +1,47 @@
+/* The MC with 3-8 teams (1 Dec: the voice in place of Imad's bubble, at the moments Imad spoke, as with two teams):
+   the night's opening, each round's number, a mini-game won, a new leader, nobody or everybody right at a reveal,
+   sudden death, the final. Which lines go with which moment: lib/mcLines.ts; the TV (or, with no TV, the phone running
+   the game) says them: components/McVoice.tsx. */
+import { getSettings } from "../settings";
+import { nextMc, roundLine } from "../mcLines";
+import { miniOf, type StateM } from "./logic";
+
+let dice = (Date.now() ^ 0x5bd1e995) >>> 0;
+const rnd = () => { dice = (Math.imul(dice, 1664525) + 1013904223) >>> 0; return dice / 4294967296; };
+function say(s: StateM, moments: string[]) {
+  if (!getSettings().mc || !moments.length) return;
+  const used = (s.mcUsed = s.mcUsed || []), out: string[] = [];
+  for (const m of moments) { const id = m.startsWith("mc-") ? m : nextMc(m, () => used, rnd); if (id) out.push(id); }
+  if (out.length) s.mc = { id: (s.mcN = (s.mcN || 0) + 1), lines: out.slice(0, 3) };
+}
+
+/* after every move: the screen's own moment (once each), and a change of leader */
+export function mcMany(s: StateM) {
+  if (!getSettings().mc || s.intro) return;
+  const once = (s.mcOnce = s.mcOnce || {}), m = miniOf(s), moments: string[] = [];
+  if (s.screen === "intro" && m && !once["i" + s.mi]) {
+    once["i" + s.mi] = true;
+    if (!once.hello) { once.hello = true; moments.push("start"); }
+    if (m.key === "quiz") {
+      const n = s.minis.slice(0, s.mi + 1).filter((x) => x.key === "quiz").length, N = s.minis.filter((x) => x.key === "quiz").length;
+      const line = roundLine(n, N); if (line) moments.push(line);
+    } else if (m.key === "sudden") moments.push("sudden");
+  }
+  /* a reveal: nobody right, or every team right (not the games scored by points or bets) */
+  if (s.screen === "reveal" && m && !["majority", "fool", "stakes", "comeback", "closest", "pin"].includes(m.key) && !once["r" + s.mi + ":" + m.i]) {
+    once["r" + s.mi + ":" + m.i] = true;
+    const right = (s.ok || []).filter((x) => x === true).length, playing = (m.only || s.teams.map((_, i) => i)).length;
+    if (right === 0) { if (rnd() < 0.5) moments.push("nobody"); }
+    else if (playing > 1 && right === playing) moments.push("everybody");
+  }
+  /* a mini-game won (a question round has no "mini-game" to win) */
+  if (s.screen === "summary" && m && m.award && m.key !== "quiz" && m.key !== "sudden" && m.key !== "comeback" && !once["s" + s.mi]) {
+    once["s" + s.mi] = true;
+    const firsts = (m.places || []).filter((p) => p === 1).length;
+    moments.push(firsts === 1 ? "miniwin" : "minitie");
+  }
+  const T = s.teams, top = Math.max(...T.map((x) => x.score)), lead = T.filter((x) => x.score === top).length === 1 ? T.findIndex((x) => x.score === top) : null;
+  if (s.screen === "final" && !once.final) { once.final = true; moments.push(...(lead == null ? ["finaltie", "goodnight"] : ["final", "losers", "goodnight"])); }
+  else if (lead != null && top > 0) { if (s.mcLeader != null && s.mcLeader !== lead) moments.push("lead"); s.mcLeader = lead; }
+  say(s, moments);
+}

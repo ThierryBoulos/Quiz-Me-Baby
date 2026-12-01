@@ -1,9 +1,9 @@
 "use client";
+import { soundTest } from "@/lib/mcVoice";
 import { useEffect, useState, type ReactNode } from "react";
 import { DataPrivacy } from "@/components/Privacy";
 import { useNoTv } from "./NoTv";
 import { DEFAULTS, type Settings } from "@/lib/settings";
-import { Snd } from "@/lib/sound";
 import { getMotionPref, setMotionPref } from "./Marquee";
 
 /* THE HOUSE RULES — every setting, on two tabs (General, Timers). The Settings
@@ -91,7 +91,7 @@ export function TimersOnly({ s, set }: { s: Settings; set: (p: Partial<Settings>
 export function HouseRules({ s, set, tab, pick, played, onForget, addQuestion, remote = false }: {
   s: Settings; set: (p: Partial<Settings>) => void; tab: "general" | "timers"; pick: (t: "general" | "timers") => void;
   played: number; onForget: () => void; addQuestion?: ReactNode; remote?: boolean }) {
-  /* with no TV, the phone running the game plays the part (the 4 Nov audit, 3.1), and Imad, who lives on the TV, isn't there */
+  /* with no TV, the phone running the game plays the part (the 4 Nov audit, 3.1) */
   const noTv = useNoTv(), the = noTv ? "the phone running the game" : "the TV";
   const changed = TIMER_KEYS.some((k) => s[k] !== DEFAULTS[k]);
   return (<>
@@ -121,25 +121,21 @@ export function HouseRules({ s, set, tab, pick, played, onForget, addQuestion, r
         </div>
       </Section>
       {addQuestion && <Section title="Add a question">{addQuestion}</Section>}
+      {/* (1 Dec, the owner: one switch each, as compact as possible; Imad's switch retired, the MC is a voice now) */}
       <Section title="Sound">
-        <Toggle on={s.sound} set={(v) => set({ sound: v })} title="Jingles and chimes" help={`A calm 5-second sting at the top of every round, soft bells when a timer runs out. ${noTv ? "Played on the phone running the game." : "Played on the TV only."}`} />
-        <Toggle on={s.tick} set={(v) => set({ tick: v })} title="Quiet tick in the last 10 seconds" help="Barely there. Turn it off if the room is small." />
+        <p className="text-13 text-[var(--color-ink-2)] -mt-2">{noTv ? "On the phone running the game." : "On the TV."}</p>
+        <Toggle on={s.mc} set={(v) => set({ mc: v })} title="MC lines" />
+        <Toggle on={s.sound} set={(v) => set({ sound: v })} title="Sounds and effects" />
+        <Toggle on={s.tick} set={(v) => set({ tick: v })} title="Clock tick, last 10 seconds" />
+        <Toggle on={s.music} set={(v) => set({ music: v })} title="Music" />
         <div className="flex flex-col gap-2">
           <label className="field-label !mb-0" htmlFor="vol">Volume: {Math.round(s.volume * 100)}%</label>
           <input id="vol" type="range" min={0} max={1} step={0.05} value={s.volume} onChange={(e) => set({ volume: Number(e.target.value) })} className="w-full h-11 accent-[var(--color-gold)]" />
         </div>
-        {!remote && <div className="flex flex-wrap gap-2">
-          <button type="button" className="btn btn-sm" onClick={() => Snd.jingle()}>Test jingle</button>
-          <button type="button" className="btn btn-sm" onClick={() => Snd.alarm()}>Test end-of-timer chime</button>
-        </div>}
+        {!remote && <div><button type="button" className="btn btn-sm" onClick={() => soundTest()}>Test sound</button></div>}
       </Section>
 
       {!remote && <Section title="This screen"><MotionToggle /></Section>}
-
-      {/* (Imad is on the TV: with no TV his switch does nothing, so it's hidden: the owner, 4 Nov audit, 3.1) */}
-      {!noTv && <Section title="Your MC: Imad">
-        <Toggle on={s.imad} set={(v) => set({ imad: v })} title="Imad comments" help="He comments on the game in a speech bubble on the TV. Text only, no voice." />
-      </Section>}
 
       </>)}
       <DataPrivacy />

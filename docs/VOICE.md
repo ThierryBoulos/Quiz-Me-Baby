@@ -104,3 +104,16 @@ today's tones in `party/lib/sound.ts`, in every setup.
 
 On the free tier, Google gives this voice **10 lines a day**; with prepaid credit (the owner put $5 in, 1 Dec) it's
 100 a day, about $10 a million audio tokens, 32 a second: all the lines for about 25 cents.
+
+## In the game (1 Dec)
+
+- **The MC** (`lib/mcLines.ts`: which lines go with which moment; `lib/tv/mc.ts` and `lib/many/mc.ts`: the moments, at
+  the same places Imad spoke; `lib/mcMade.ts`: the lines that have a file, written by `node scripts/mc-made.mjs` after
+  each batch). Played by `lib/mcVoice.ts` through `components/McVoice.tsx` (the game), `components/LobbyAudio.tsx`
+  (the lobby: a line about every 40 seconds), the leaderboard (last place) and the clock ("Ten seconds!", half the
+  time). Where the game's sounds play: the TV; with no TV, the phone running the game.
+- **The music**: the opening (home screen, on a TV or laptop, from the first tap), the lobby, the losers pick (in place
+  of the old lounge tune), the end of the night (after the winner's moment and the awards). It dips while the MC speaks.
+- **Settings, Sound**: MC lines, Sounds and effects, Clock tick (last 10 seconds), Music (each on to start), the volume,
+  and Test sound (each one that's on, in turn). Imad's switch, bubble, photo and lines are gone; so is the jingle.
+- The sound effects stay the browser's own tones until the owner has picked from the new ones (the review page).

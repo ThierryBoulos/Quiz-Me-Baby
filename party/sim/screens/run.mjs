@@ -87,12 +87,12 @@ const TV_MEASURE = () => {
   const S = st.getBoundingClientRect(), k = S.width / 1280, bad = [];
   /* the night's intro covers the whole stage: what's behind it doesn't show */
   const scope = st.querySelector(".night-intro") || st;
-  /* not part of the layout: lights, effects, celebrations, the bubble Imad speaks in, the plane that flies off the
+  /* not part of the layout: lights, effects, celebrations, the plane that flies off the
      airport board, the split-flap letters' halves */
   /* (What Do You See?'s picture is enlarged inside its frame on purpose, the frame cropping it: the frame is checked, not the picture) */
   /* (and the points flying up into the totals: they pass over whatever lies between, as in every game) */
   /* (and the openings: the curtains slide off the stage and the spotlights reach past it, on purpose, then go: 28 Nov) */
-  const skip = (el) => el.closest(".op-curtains,.op-lights,.msc-walk,.moment,.rider,.rider-tpl,.fly-many,.peek,.hud-plus,.fly,.tv-glow,.confetti,.confetti-late,.win-flash,.win-ring,.lead-banner,.imad-bubble,.tv-cover,[aria-hidden=\"true\"] svg,.mq-beam,.mq-world,.mq-dust,.mq-floor,.plane-ico,.lectern-spot,.see-frame img,.fool-flap-b")
+  const skip = (el) => el.closest(".op-curtains,.op-lights,.msc-walk,.moment,.rider,.rider-tpl,.fly-many,.peek,.hud-plus,.fly,.tv-glow,.confetti,.confetti-late,.win-flash,.win-ring,.lead-banner,.tv-cover,[aria-hidden=\"true\"] svg,.mq-beam,.mq-world,.mq-dust,.mq-floor,.plane-ico,.lectern-spot,.see-frame img,.fool-flap-b")
     || (el.tagName === "svg" && el.closest("svg") !== el);
   const name = (el) => (el.className && typeof el.className === "string" ? "." + el.className.trim().split(/\s+/).slice(0, 3).join(".") : el.tagName.toLowerCase()) + ' "' + (el.textContent || "").trim().slice(0, 40) + '"';
   for (const el of scope.querySelectorAll("*")) {

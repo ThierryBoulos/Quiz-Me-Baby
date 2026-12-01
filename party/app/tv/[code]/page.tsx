@@ -1,4 +1,6 @@
 "use client";
+import { LobbyAudio } from "@/components/LobbyAudio";
+import { McVoice } from "@/components/McVoice";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -193,6 +195,11 @@ export default function TvRoom() {
         </div>
       )}
       </MascotPicks>
+      {/* the MC's voice and the music (1 Dec): the lobby's, then the game's MC lines and the end of the night's */}
+      {isTv && <LobbyAudio on={room.status === "lobby" && !noTvNow} players={members.filter((m) => m.team != null).length}
+        firstNames={Array.from({ length: teamCount }, (_, t) => (room.state?.teamNames as string[] | undefined)?.[t] || "Team " + "ABCDEFGH"[t]).some((x) => /^Team [A-H]$/.test(x))}
+        allCaptains={Array.from({ length: teamCount }, (_, t) => members.some((m) => m.team === t && m.role === "captain")).every(Boolean)} />}
+      {isTv && room.status !== "lobby" && <McVoice mc={(pubMany || pub)?.mc} screen={(pubMany || pub)?.screen} />}
     </TvStage>
     {/* opened on a phone, the TV's lobby is tiny: the same choice, phone-sized, along the bottom */}
     {isTv && room.status === "lobby" && (

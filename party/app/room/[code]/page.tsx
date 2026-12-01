@@ -1,4 +1,6 @@
 "use client";
+import { LobbyAudio } from "@/components/LobbyAudio";
+import { McVoice } from "@/components/McVoice";
 import { Snd, soundHere } from "@/lib/sound";
 import { readDraft } from "@/lib/setupDraft";
 import { Zzz } from "@/components/Zzz";
@@ -689,5 +691,10 @@ export default function PhoneRoom() {
       </div>
       </SideSlot.Provider>
     </main>
+    {/* no TV: the phone running the game plays the MC's voice and the music, as a TV would (1 Dec) */}
+    {runs && room && <LobbyAudio on={room.status === "lobby"} players={members.filter((m) => m.team != null).length}
+      firstNames={Array.from({ length: teamCount }, (_, t) => (room.state?.teamNames as string[] | undefined)?.[t] || "Team " + "ABCDEFGH"[t]).some((x) => /^Team [A-H]$/.test(x))}
+      allCaptains={Array.from({ length: teamCount }, (_, t) => members.some((m) => m.team === t && m.role === "captain")).every(Boolean)} />}
+    {runs && room && room.status !== "lobby" && <McVoice mc={(many ? tvM.pub : two.pub)?.mc} screen={(many ? tvM.pub : two.pub)?.screen} />}
   </OnPhone.Provider></NoTv.Provider>);
 }

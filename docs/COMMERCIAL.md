@@ -130,7 +130,7 @@ Some of these may not apply now or ever; they're here so nothing is forgotten.
 - **todo**: What personal data is kept (names, team names, answers), for how long (nightly clean-up exists), deletion on request.
 - **todo**: Age: party drinking themes (cocktails, Sexy Time); age gate or a family mode.
 - **todo**: The name "Quiz Me Baby": trademark search; domain.
-- **todo**: Imad (host photo and name in "Imad your MC"): written consent for commercial use, or a replacement.
+- **done (1 Dec)**: Imad (host photo and name in "Imad your MC") retired: his photo, name and lines are gone from the game; the MC is a generated voice (docs/VOICE.md).
 
 ### Content rights
 - **todo**: Flags and landmark photos: check every licence allows commercial use (`party/public/flags/CREDITS.md`, `party/public/pins/CREDITS.md`).
@@ -218,7 +218,7 @@ second free night repeats questions (the reason to buy). "Play without TV" stays
    leaves VAT to us). Web checkout, no app store, so no store commission. Webhook checks (door 7).
 4. The free pack and the locks, enforced where the questions are dealt.
 5. Paid hosting (Vercel Pro, Supabase Pro), error monitoring, backups.
-6. Legal: terms, privacy contact, age notice, the name's trademark search, Imad's consent, image licences.
+6. Legal: terms, privacy contact, age notice, the name's trademark search, image licences (Imad retired, 1 Dec).
 7. The 7-door security check (section 1), then launch.
 
 ### Launch and marketing, in a nutshell
@@ -295,7 +295,7 @@ unlock after.**
 - **todo**: "Where am I running": the buy screen per shop (web checkout / none on Steam / Microsoft's button), and no
   link to the web checkout inside the Steam or Microsoft app.
 - **todo**: Legal pages every store asks for: privacy policy, terms, support page, age notice.
-- **todo**: Content rights before any store page (§3, Content rights): Imad's written consent or a replacement; the
+- **todo**: Content rights before any store page (§3, Content rights): Imad retired on 1 Dec (no consent needed now); the
   logos and celebrity pictures decision of 11 Nov, reviewed with the stores in mind (a brand's complaint to a store can
   take the whole listing down, not only one picture).
 - **todo**: Age rating: the drinking themes and Sexy Time decide it (IARC questionnaire on Microsoft and Google,

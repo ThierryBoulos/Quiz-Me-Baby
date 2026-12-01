@@ -1,8 +1,8 @@
 "use client";
-/* The TV's sounds — Classic's (index.html, `Snd`), note for note: the round
-   jingle, the whoosh, the drumroll, the ticks, the bells at time-up, right,
+/* The TV's sounds — Classic's (index.html, `Snd`), note for note: the
+   whoosh, the drumroll, the ticks, the bells at time-up, right,
    wrong, points and the win. All made by the browser, no audio files. Only
-   the TV plays them (with no TV, the phone running the game: soundHere); other phones stay quiet. No voice. The owner's picks (30 Nov, the sound page): a game's title, the
+   the TV plays them (with no TV, the phone running the game: soundHere); other phones stay quiet. The MC's voice and the music: lib/mcVoice.ts. The owner's picks (30 Nov, the sound page): a game's title, the
    leaderboard, a steal, the winner's moment and the losers pick each have their own. */
 type Opt = { type?: OscillatorType; gain?: number; att?: number; to?: number; glide?: number };
 type NOpt = { type?: BiquadFilterType; f0?: number; f1?: number; q?: number; gain?: number; att?: number; hold?: number };
@@ -10,8 +10,8 @@ type NOpt = { type?: BiquadFilterType; f0?: number; f1?: number; q?: number; gai
 import { getSettings, saveSettings } from "./settings";
 
 let ctx: AudioContext | null = null, master: GainNode | null = null;
-/* where a note goes: the master, or a loop's own volume (the losers pick's lounge, so it can fade out by itself) */
-let out: GainNode | null = null, lounge: GainNode | null = null, loungeT: ReturnType<typeof setInterval> | null = null;
+/* where a note goes (the master) */
+const out: GainNode | null = null;
 const midi = (n: number) => 440 * Math.pow(2, (n - 69) / 12);
 /* sound, tick and volume come from Settings */
 const cfg = () => (typeof window === "undefined" ? { sound: true, tick: true, volume: 0.75 } : getSettings());
@@ -19,7 +19,8 @@ let on = cfg().sound;
 /* which screen may play: the TV, and with no TV only the phone running the game (the owner, 30 Nov: "this for the phone
    running the game only"); every other phone stays quiet. The room page says which it is (soundHere) */
 let here = true;
-export const soundHere = (v: boolean) => { here = v; if (!v) Snd.loungeStop(); };
+export const soundHere = (v: boolean) => { const was = here; here = v; if (was && !v && typeof window !== "undefined") window.dispatchEvent(new Event("qmb:here")); };
+export const soundIsHere = () => here;
 if (typeof window !== "undefined") window.addEventListener("qmb:settings", () => { const c = cfg(); on = c.sound; if (master && ctx) master.gain.setTargetAtTime(c.volume, ctx.currentTime, 0.05); });
 
 function init() {
@@ -75,19 +76,6 @@ export const Snd = {
   blocked() { init(); return !!ctx && ctx.state !== "running"; },
   get on() { return on; },
   set(v: boolean) { on = v; saveSettings({ sound: v }); },
-  jingle() {
-    this.resume();
-    const N = { C3: 130.81, F3: 174.61, G3: 196.0, A3: 220.0, C4: 261.63, E4: 329.63, G4: 392.0, A4: 440.0, B4: 493.88, C5: 523.25, D5: 587.33, E5: 659.25, G5: 783.99 };
-    note(N.C3, 0, 4.6, { type: "sine", gain: 0.075 });
-    note(N.G3, 0.02, 4.6, { type: "sine", gain: 0.05 });
-    [N.C4, N.E4, N.G4, N.B4, N.D5, N.E5, N.G5].forEach((f, i) => note(f, 0.18 + i * 0.185, 1.5, { type: "triangle", gain: 0.125 }));
-    chord([N.A3, N.C4, N.E4], 1.75, 1.6, { type: "sine", gain: 0.08 });
-    chord([N.F3, N.A4, N.C5], 2.6, 1.7, { type: "sine", gain: 0.08 });
-    chord([N.G3, N.B4, N.D5], 3.35, 1.9, { type: "sine", gain: 0.08 });
-    note(N.C5, 4.05, 1.5, { type: "triangle", gain: 0.11 });
-    note(N.E5, 4.08, 1.5, { type: "triangle", gain: 0.085 });
-    note(N.G5, 4.11, 1.6, { type: "triangle", gain: 0.065 });
-  },
   alarm() { this.resume(); [880, 698.46, 523.25].forEach((f, i) => { note(f, i * 0.26, 1.5, { type: "sine", gain: 0.14 }); note(f * 2, i * 0.26, 0.7, { type: "sine", gain: 0.04 }); }); },
   whoosh() { this.resume(); noise(0, 0.6, { f0: 260, f1: 3600, q: 0.7, gain: 0.2, att: 0.42 }); note(98, 0.42, 0.6, { type: "sine", gain: 0.22 }); },
   drumroll() {
@@ -151,19 +139,6 @@ export const Snd = {
   /* a steal, "Sneaky": tiptoe plucks, a pause, then "ta-da!" */
   sneaky() { this.resume(); [64, 67, 64, 67, 64, 67].forEach((n, i) => note(midi(n - 12), i * 0.14, 0.1, { type: "triangle", gain: 0.1, att: 0.003 }));
     chord([midi(72), midi(76), midi(79)], 1.1, 1, { type: "triangle", gain: 0.09 }); },
-  /* the losers pick, "Lounge": warm jazz chords over a walking bass (the brush on the snare taken out: the owner, 30 Nov),
-     round and round while they pick; loungeStop() fades it out */
-  lounge() { this.resume(); this.loungeStop(); if (!ctx || !master || !on || !here) return;
-    const g = ctx.createGain(); g.gain.value = 1; g.connect(master); lounge = g;
-    const bar = () => { if (lounge !== g) return; out = g;
-      LOUNGE.forEach(([c, b], i) => { chord(c.map(midi), i * 1.8, 1.7, { type: "sine", gain: 0.045, att: 0.1 });
-        b.forEach((n, j) => note(midi(n), i * 1.8 + j * 0.45, 0.42, { type: "triangle", gain: 0.09, att: 0.01 })); });
-      out = null; };
-    bar(); loungeT = setInterval(bar, 7200); },
-  loungeStop() { if (loungeT) clearInterval(loungeT); loungeT = null; const g = lounge; lounge = null;
-    if (g && ctx) { g.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.25); setTimeout(() => { try { g.disconnect(); } catch { /* gone */ } }, 2000); } },
 };
-/* the chords, each with its four bass notes: A minor 7, D minor 7, G7, C major 7 */
-const LOUNGE: [number[], number[]][] = [[[57, 60, 64, 67], [45, 48, 52, 55]], [[62, 65, 69, 72], [50, 53, 57, 60]], [[55, 59, 62, 65], [43, 47, 50, 53]], [[60, 64, 67, 71], [48, 52, 55, 59]]];
-export type SoundName = "jingle" | "alarm" | "whoosh" | "drumroll" | "tick" | "correct" | "wrong" | "point" | "win" | "soft" | "coin" | "pour" | "spin" | "click" | "bang" | "stab" | "fanfare" | "sneaky" | "trumpet";
+export type SoundName = "alarm" | "whoosh" | "drumroll" | "tick" | "correct" | "wrong" | "point" | "win" | "soft" | "coin" | "pour" | "spin" | "click" | "bang" | "stab" | "fanfare" | "sneaky" | "trumpet";
 export const playSound = (n: SoundName) => { try { Snd[n](); } catch { /* no audio */ } };

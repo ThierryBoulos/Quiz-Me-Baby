@@ -377,19 +377,18 @@ for (const [k, crowd, seed] of [[3, 9, 1], [5, 20, 2], [8, 40, 3]]) {
   if (!ok) bad++;
   console.log(`Majority Rules list: off ${off}, back ${back}, after Start from the next question ${during}, not on the list refused ${notListed} — ${ok ? "ok" : "FAILED"}`);
 }
-/* 8 Nov: Imad with 3-8 teams (Settings on): a line at each game's intro, a mini-game won, a new leader, the final;
-   every placeholder filled, nothing only two teams have ("both", a buzzer) */
+/* the MC with 3-8 teams (8 Nov with Imad; 1 Dec, the voice): lines at the night's opening, each round, a mini-game won, a
+   new leader, the final; every line has its sound file */
 {
-  const store = { "qmb.party.settings": JSON.stringify({ v: 99, imad: true }) };
+  const store = { "qmb.party.settings": JSON.stringify({ v: 99, mc: true }) };
   globalThis.localStorage = { getItem: (k) => store[k] ?? null, setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; } };
-  const io = join(here, ".out/imad.mjs");
-  await build({ entryPoints: [join(here, "imad-entry.mjs")], outfile: io, bundle: true, platform: "node", format: "esm", logLevel: "error", alias: { "@": join(here, "..") } });
+  const io = join(here, ".out/mc.mjs");
+  await build({ entryPoints: [join(here, "mc-entry.mjs")], outfile: io, bundle: true, platform: "node", format: "esm", logLevel: "error", alias: { "@": join(here, "..") } });
   const I = await import(pathToFileURL(io).href);
-  /* (a name ending in s: "Lions'", never "Lions's", as with 2 teams: 27 Nov) */
   const teams = [0, 1, 2, 3].map((t) => ({ name: ["Lions", "Owls", "Team C", "Bees"][t], captain: "Cap" + t }));
   const s = L.newNight(teams, { quiz: decks.quiz.slice(0, 4), flag: decks.flag, closest: decks.closest }, ["quiz", "flag", "closest"]);
   const said = []; let last = 0;
-  const look = () => { I.imadMany(s); if (s.imad && s.imad.id !== last) { last = s.imad.id; said.push(s.imad.text); } };
+  const look = () => { I.mcMany(s); if (s.mc && s.mc.id !== last) { last = s.mc.id; said.push(...s.mc.lines); } };
   for (let guard = 0; s.screen !== "final" && guard < 400; guard++) {
     look();
     if (s.screen === "intro") L.startMini(s, 0, T, []);
@@ -397,9 +396,9 @@ for (const [k, crowd, seed] of [[3, 9, 1], [5, 20, 2], [8, 40, 3]]) {
     else L.next(s, 0, T);
   }
   look();
-  const ok = said.length >= 4 && said.every((x) => !/\{\w+\}/.test(x) && !/\bboth\b|buzz/i.test(x) && !/s's\b/.test(x)) && I.fillLine("{team}'s", { team: "Lions" }) === "Lions’";
+  const ok = said.length >= 4 && said.every((x) => I.mcText(x)) && Object.values(I.MC_POOLS).flat().every((x) => existsSync(join(here, "../public/voice/mc/" + x + ".mp3")));
   if (!ok) bad++;
-  console.log(`Imad, 3-8 teams: ${said.length} lines, all filled in and fit for many teams ${ok} — ${ok ? "ok" : "FAILED"}`);
+  console.log(`The MC, 3-8 teams: ${said.length} lines said, every line in the lists has its sound file ${ok} — ${ok ? "ok" : "FAILED"}`);
   delete globalThis.localStorage;
 }
 /* 9 Nov: Russian Roulette, 3 to 8 teams: one barrel (6 chambers, 8 with 7 or 8 teams), every team its own chamber

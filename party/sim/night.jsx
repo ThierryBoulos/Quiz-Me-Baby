@@ -4,6 +4,7 @@
    trace (every screen the phones were shown, with the score); with the same
    seed the trace must not change unless the game is meant to.
    Run it with: npm run sim (node sim/run.mjs) */
+import { mcText } from "../lib/mcLines";
 import { advance, clock, flush, resetClock, rng, seedRandom, setVisible } from "./env.js";
 import { act, useEffect, useState } from "react";
 import TestRenderer from "react-test-renderer";
@@ -99,12 +100,11 @@ function pinNear(g, bot) {
    left out, the captain answers at the bots' usual rate. comebackSwap: a new question asked for on its first one.
    reloadOn: the TV's page reloads (once) the first time this screen is up, e.g. "comebackQ" (18 Nov)
    takeoverOn: the same, but another device takes over from the server's copy instead (19 Nov)
-   imad: Imad on (Settings), his lines on every screen (27 Nov)
+   mc: the MC's lines written into the trace, every line the game picks (27 Nov with Imad; 1 Dec, the MC's voice)
    naps: screens (e.g. "flagQ") where the TV's screen goes out of sight 30 s the first time each is up with its clock
      running: the game pauses, and picks up with the clock where it was (27 Nov, the owner: every game) */
-export async function night({ seed, minis, rounds = 6, host = false, again = false, slow = 0, reload = 0, reloadOn = null, sleep = 0, chaos = 0, events = [], net = null, simul = false, edge = false, check = null, crowd = 0, absent = null, tieMore = 0, battleLevel = false, themes = null, seeKinds = null, lifelines = true, phone = false, comeback = null, comebackSwap = false, takeoverOn = null, mrLeave = null, comebackPause = false, badBet = false, imad = false, naps = null, losers = null }) {
+export async function night({ seed, minis, rounds = 6, host = false, again = false, slow = 0, reload = 0, reloadOn = null, sleep = 0, chaos = 0, events = [], net = null, simul = false, edge = false, check = null, crowd = 0, absent = null, tieMore = 0, battleLevel = false, themes = null, seeKinds = null, lifelines = true, phone = false, comeback = null, comebackSwap = false, takeoverOn = null, mrLeave = null, comebackPause = false, badBet = false, mc = false, naps = null, losers = null }) {
   fake.reset(); resetClock(); localStorage.clear(); seedRandom(seed); phoneMode = phone;
-  if (imad) localStorage.setItem("qmb.party.settings", JSON.stringify({ v: 4, imad: true }));
   const napped = new Set();
   const bot = rng(seed * 7919 + 1);
   const t0 = clock(), trace = [], seen = {}; let llShown = false;
@@ -135,13 +135,13 @@ export async function night({ seed, minis, rounds = 6, host = false, again = fal
   const FOLK = ["Maya", "Karim", "Joe", "Rita", "Nadim", "Lina", "Omar", "Tala"];
   for (let i = 0; i < crowd; i++) fake.db.members.push({ room: CODE, user_id: "c" + i, name: FOLK[i], team: (i + 1) % 2, role: "player", face: null });
   fake.setPresence(fake.db.members.map((m) => m.user_id).filter((u) => !absent || fake.db.members.find((m) => m.user_id === u)?.name !== absent));
-  let last = "", lastImad = null;
+  let last = "", lastMc = null;
   fake.onChange((t) => {
     if (t !== "rooms") return;
     const room = fake.db.rooms[0], p = room.state?.pub;
-    /* (Imad on: each new line he says, every name filled in) */
-    if (imad && p?.imad && p.imad.id !== lastImad) { lastImad = p.imad.id; const tx = String(p.imad.text || "");
-      trace.push(`(Imad: ${tx}${/\{\w+\}|s's\b/.test(tx) ? " — NOT FILLED IN" : ""})`); }
+    /* (the MC: each new line the game picks, with its words; a line with no sound file would say so) */
+    if (mc && p?.mc && p.mc.id !== lastMc) { lastMc = p.mc.id;
+      trace.push(`(MC: ${p.mc.lines.map((x) => mcText(x) || x + " — NO FILE").join(" ")})`); }
     const line = p ? [p.screen, p.step, p.teams?.map((x) => x.score).join("-"), p.mini?.wins?.join("-") || "", p.toast?.text || "", p.pending ? "pending" : ""].join(" | ") : `room ${room.status}`;
     if (line === last) return;
     last = line; trace.push(`${((clock() - t0) / 1000).toFixed(2)} ${line}`);
