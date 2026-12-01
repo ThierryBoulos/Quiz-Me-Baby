@@ -79,4 +79,10 @@ export const MC_MADE: Record<string, string> = {
   "mc-that-answer-should-be-illegal": "That answer should be illegal.",
   "mc-pressure-can-you-feel-it": "Pressure! Can you feel it?",
   "mc-let-s-go": "Let's go!",
+  "mc-majority-rules": "Majority Rules!",
+  "mc-fool-me-twice": "Fool Me Twice!",
+  "mc-write-a-lie-good-enough-to-fool-them": "Write a lie good enough to fool them!",
+  "mc-fooled-you": "Fooled you!",
+  "mc-buzz": "Buzz!",
+  "mc-double-points-brave-or-foolish": "Double points! Brave. Or foolish.",
 };

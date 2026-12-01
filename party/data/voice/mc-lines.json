@@ -1828,7 +1828,7 @@
    "batch": "2 (2 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-majority-rules.mp3",
-   "status": "to make",
+   "status": "made",
    "versions": [
     {
      "v": 1,
@@ -1860,7 +1860,7 @@
    "batch": "2 (2 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-fool-me-twice.mp3",
-   "status": "to make",
+   "status": "made",
    "versions": [
     {
      "v": 1,
@@ -2060,7 +2060,7 @@
    "batch": "2 (2 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-write-a-lie-good-enough-to-fool-them.mp3",
-   "status": "to make",
+   "status": "made",
    "versions": [
     {
      "v": 1,
@@ -2440,7 +2440,7 @@
    "batch": "2 (2 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-fooled-you.mp3",
-   "status": "to make",
+   "status": "made",
    "versions": [
     {
      "v": 1,
@@ -2593,7 +2593,7 @@
    "batch": "2 (2 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-buzz.mp3",
-   "status": "to make",
+   "status": "made",
    "versions": [
     {
      "v": 1,
@@ -2710,8 +2710,15 @@
    "batch": "2 (2 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-double-points-brave-or-foolish.mp3",
-   "status": "to make",
-   "versions": []
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 16:20",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Smug and teasing, a cheeky grin, roasting someone in the audience, playful, not angry.: Double points! Brave. Or foolish.",
+     "file": "mc-double-points-brave-or-foolish.mp3"
+    }
+   ]
   },
   {
    "n": 162,
