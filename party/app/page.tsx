@@ -43,7 +43,8 @@ export default function Home() {
       <div className="mq-foot mq-rise">
         <div className="mq-links"><Link href="/how-to-play"><span>How to play</span></Link><Link href="/settings"><span>Settings</span></Link></div>
         <p className="colophon">
-          Built by {BUILD.author} <span className="sep">·</span> © {BUILD.year} <span className="sep">·</span> {BUILD.date} <span className="sep">·</span> {BUILD.code}
+          {/* (1 Dec, the owner: no "Built by", no build code) */}
+          {BUILD.author} <span className="sep">·</span> © {BUILD.year} <span className="sep">·</span> {BUILD.date}
         </p>
       </div>
     </main>

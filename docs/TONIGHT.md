@@ -3,6 +3,7 @@
 Cleared each morning once the owner has the report.
 
 ## 1 Dec
+- Home: the line at the bottom is "Thierry Boulos · © 2026 · 1 Dec 2026" (no "Built by", no build code)
 - With a TV too (the owner's "1, 2, and 5"): ride the points, the clock's last 5 seconds (pulse, one shake at 5) and the peeks play on every phone with a TV in the room as well (components/NoTv.tsx usePhoneMoments, true on the room page). The rest (the moments over the screen, the Majority Rules and Fool Me Twice reveals, the sound) stays no TV only. Check phones with a TV in every setup: the question and pick screens with the peeks
 - The night's full check one part at a time (party/scripts/night.sh; the 3am task runs it part by part)
 - Home (TV and laptops): no line across the screen under the sign; the stage floor fades in (.mq-floor)
