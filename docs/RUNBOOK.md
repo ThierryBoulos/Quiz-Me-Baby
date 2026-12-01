@@ -90,6 +90,10 @@ or set them on Vercel as `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_KE
   the change. Each two-team night runs in a process of its own, four at a time, so a night gives the same trace
   alone (`node sim/run.mjs 60`) as in the full run; a new night with no saved trace fails until it's saved (19 Nov).
   The 3 to 8 team TV checks (`sim/manytv.mjs`) run every team count from 3 to 8, with a TV and with none.
+- **The night's full check (3am Dubai, 1 Dec):** `cd party && scripts/night.sh` does the next part not yet done
+  tonight and stops: `npm test`, the TV screens, the sizes, then the phones one size at a time (360, 393, 440 wide,
+  sideways). Run it again until it says "all done"; after a machine restart it carries on from the part that
+  stopped. `scripts/night.sh status` shows tonight's parts; the reports are in `party/sim/.out/night/<date>/`.
 - **Bots in a real room (when the owner asks for a room full of bots):** the owner opens the
   room (Create game on the TV, or Play without TV) and says the code; `cd party && npm run bots -- ABCD`
   puts a bot captain and a bot player on every team that has no captain, and they play the

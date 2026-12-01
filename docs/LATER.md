@@ -3,6 +3,21 @@
 Ideas the owner has said no to for now but wants kept. Each one says what it was, why it was set aside, and where to
 find what was already built.
 
+## Playing remotely: the phone as the whole show (1 Dec)
+
+**The idea.** Teams not in the room with the TV (playing remotely) get everything on their phones: the owner, 1 Dec: "if
+people want to play remotely, this could be helpful for them if they're not in front of the TV, but this is a very niche
+case, so keep it in mind in case you want to do it later."
+
+**What's already in.** Since 1 Dec, the TV's moments play on every phone with a TV too (the moments, ride the points,
+the last 5 seconds, the Majority Rules and Fool Me Twice reveals, the peeks: `party/components/NoTv.tsx`,
+`usePhoneMoments`). What's left: the sound, which with a TV only the TV plays (`party/lib/sound.ts`, `soundHere`), so
+phones in the same room don't echo. For remote play, a phone away from the TV would need the sound, and anything else
+still shown only on the TV (for example the question's poster and the night's chart).
+
+**If it comes back.** A "playing from somewhere else" switch on the phone, so only those phones play the sound and get
+the TV-only pieces.
+
 ## Moves, not jumps: slide up (30 Nov)
 
 **The idea.** When the question screen turns into the answer, the pieces that are on both screens (the flag, the

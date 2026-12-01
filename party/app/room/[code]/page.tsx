@@ -30,7 +30,7 @@ import { MANY_COLORS } from "@/lib/many/logic";
 import type { PubMany } from "@/lib/many/view";
 import { useFreshBuild } from "@/lib/fresh";
 import { CodeTiles, MqStage, MqTop, Sign, useLights } from "@/components/Marquee";
-import { NoTv, isNoTv } from "@/components/NoTv";
+import { NoTv, OnPhone, isNoTv } from "@/components/NoTv";
 import { useTvGame } from "@/lib/tvGame";
 import { useTvMany } from "@/lib/many/useTvMany";
 import { useTabLock } from "@/lib/tabLock";
@@ -404,7 +404,7 @@ export default function PhoneRoom() {
       <button className="mq-pick" style={{ ["--c" as string]: "var(--color-b)" }} disabled={busy} onClick={() => pickTeam(1)}><Mascot kind={mascotOf(room.state?.teamMascots, 1)} color={MANY_COLORS[1]} size={56} delay={0.6} /><span className="tn"><bdi>{teamName(room, 1)}</bdi></span><small>{sideInfo(1)}</small></button>
     </>);
 
-  return (<NoTv.Provider value={noTv}>
+  return (<NoTv.Provider value={noTv}><OnPhone.Provider value>
     <main className={"screen split" + (lobby ? " mq mq-room" + lights : "")} data-soft={busyAny && !waitLong ? "" : undefined}>
       {lobby && <MqStage />}
       {busyAny && waitLong && <div className="sending" role="progressbar" aria-label="Sending" />}
@@ -689,5 +689,5 @@ export default function PhoneRoom() {
       </div>
       </SideSlot.Provider>
     </main>
-  </NoTv.Provider>);
+  </OnPhone.Provider></NoTv.Provider>);
 }

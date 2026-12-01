@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { useNoTv } from "./NoTv";
+import { usePhoneMoments } from "./NoTv";
 import { sb } from "@/lib/supabase";
 import { LIVE_LINES } from "@/lib/liveLines";
 
@@ -100,7 +100,7 @@ export function Clock({ deadline, left, timeUp, size = 120 }: { deadline?: numbe
   const col = timeUp ? "var(--color-no)" : s <= 10 ? "var(--color-no)" : "var(--color-gold)";
   /* no TV, the last 5 seconds: the clock pulses red, and at 5 the phone's screen gives one small shake (the owner, 30
      Nov: "only do one shake at 5 seconds, not every second") */
-  const noTv = useNoTv(), last5 = noTv && !paused && !timeUp && s > 0 && s <= 5;
+  const noTv = usePhoneMoments(), last5 = noTv && !paused && !timeUp && s > 0 && s <= 5;
   const at5 = noTv && !paused && !timeUp && s === 5 && !!deadline;
   useEffect(() => {
     if (!at5 || SHOOK.has(deadline!)) return; SHOOK.add(deadline!);

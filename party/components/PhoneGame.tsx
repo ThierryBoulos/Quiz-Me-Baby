@@ -2,7 +2,7 @@
 import { motionOff } from "./Marquee";
 import { twoDone } from "./TwoResults";
 import { useRevealHold, WatchTv } from "./WatchTv";
-import { useNoTv } from "./NoTv";
+import { useNoTv, usePhoneMoments } from "./NoTv";
 import { MajorityPad as MajorityPadAll, MajorityRevealPhone, MajorityStart, WhoPlaysDuring, WhoPlaysPhone, WhoSaidWhat } from "./MajorityGame";
 import { NEXT_MOVES, WAITS_FOR_NEXT } from "@/lib/tv/rules";
 import { AnswerLine, AwardList, Pts, ResultTable, TitleLine, WinnerCard, YouPill, type RRow, type Tone } from "./ResultTable";
@@ -1156,7 +1156,7 @@ const foolTeams = (pub: Pub) => ([0, 1] as const).map((t) => ({ name: pub.teams[
 /* (buzzed: this phone has just buzzed, What Do You See?: its picture stops at once) */
 function OnScreen({ pub, counting, small, side, mine, captain, who, picking, buzzed }: { pub: Pub; counting?: boolean; small?: boolean; side?: boolean; mine?: 0 | 1 | null; captain?: boolean; who?: string; picking?: boolean; buzzed?: boolean }) {
   /* (held sideways, the clock is 70, as with 3 to 8 teams: 22 Nov, the owner) */
-  const spun = useSpun(pub.roulette?.spinAt), noTv = useNoTv(), sideways = useSideways();
+  const spun = useSpun(pub.roulette?.spinAt), noTv = useNoTv(), onPhone = usePhoneMoments(), sideways = useSideways();
   /* with no TV, nothing shows whether the other team has answered (19 Nov review): a line for it, in the TV's words
      ("Owls have answered"); who has bet is on every phone now (StakesPhone, StakesBet: 25 Nov) */
   const other = mine === 0 || mine === 1 ? (1 - mine) as 0 | 1 : null;
@@ -1171,7 +1171,7 @@ function OnScreen({ pub, counting, small, side, mine, captain, who, picking, buz
     {pub.question && ["ask", "steal", "sudden", "miniQ", "sayQ", "sayReveal", "majorityQ", "battleQ", "battleTie", "comebackQ", "comebackReveal"].includes(pub.screen) && <p className={(/Reveal$|^answer$/.test(pub.screen) ? "text-15 text-[var(--color-ink-2)]" : qCls(pub.question, 20)) + " leading-snug text-center"}>{pub.question}</p>}
     {/* (the question small, the answer on its tile, the fact: the same look as with 3 to 8 teams, 25 Nov, the owner) */}
     {/* (no TV: the four answers, the wrong ones dropping away, then the right one, as on the TV: 30 Nov, the owner) */}
-    {pub.screen === "majorityReveal" && pub.majority?.reveal && (noTv && pub.majority.options && pub.majority.reveal.counts && !motionOff()
+    {pub.screen === "majorityReveal" && pub.majority?.reveal && (onPhone && pub.majority.options && pub.majority.reveal.counts && !motionOff()
       ? <MajorityRevealPhone question={pub.question} options={pub.majority.options} answer={pub.majority.reveal.answer} notes={pub.majority.reveal.notes} counts={pub.majority.reveal.counts} />
       : <AnswerLine question={pub.question} answer={pub.majority.reveal.answer} fact={pub.majority.reveal.notes} />)}
     {pub.screen === "flagQ" && <FlagImg name={pub.flag} h={small ? 96 : 150} />}

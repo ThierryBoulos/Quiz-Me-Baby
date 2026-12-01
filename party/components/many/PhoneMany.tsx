@@ -22,7 +22,7 @@ import { Dot, IntroMany, paid, pct, place, resultDone, splitIng, takes } from ".
 import { ComebackIntro, ComebackResult, ComebackStatus } from "../Comeback";
 import { CB_OUT, CB_TOP_CAP, CB_TOP_PLAYER, cbSumPill, cbTopWatch, cbYouPill, listNames } from "@/lib/comeback";
 import { useRevealHold, WatchTv } from "../WatchTv";
-import { useNoTv } from "../NoTv";
+import { useNoTv, usePhoneMoments } from "../NoTv";
 import { Rating } from "../Poster";
 import { WhoAnswered } from "../WhoAnswered";
 import { AirportFact } from "../Airport";
@@ -149,7 +149,7 @@ export function PhoneMany(p: { pub: PubMany; me: Member; code: string; members?:
 function PhoneManyBody({ pub, me, code, members = [] }: { pub: PubMany; me: Member; code: string; members?: Member[] }) {
   const host = me.role === "host", cap = me.role === "captain", mine = me.team as number | null;
   const g = pub.game, R = pub.reveal, T = pub.teams, sc = pub.screen;
-  const noTv = useNoTv();
+  const noTv = useNoTv(), onPhone = usePhoneMoments();
   /* (read again as answers come in during the Cocktail or Dish: who's out is on the host's card only; 5 Nov review) */
   const secret = useSecretMany(code, host, pub.step, pub.screen === "q" ? (pub.sent || []).join() : "");
   const [busy, setBusy] = useState(false), [err, setErr] = useState<string | null>(null);
@@ -306,7 +306,7 @@ function PhoneManyBody({ pub, me, code, members = [] }: { pub: PubMany; me: Memb
     : g.key === "pin" && R.at ? <div className="noselect" {...noCopy}><PinAnswer name={R.answer} place={R.place} marks={[{ at: R.at, kind: "truth", color: "#F5C518", label: R.answer },
       ...T.map((t, i) => (R.pins?.[i] ? { at: R.pins[i]!, kind: "pin" as const, color: t.color, ...(T.length > 4 ? { label: showKm(R.off?.[i] ?? 0), letter: LETTERS[i] } : { label: `${t.name.replace(/[⁨⁩]/g, "")} · ${showKm(R.off?.[i] ?? 0)}` }) } : null)).filter((x): x is NonNullable<typeof x> => !!x)]} /></div>
     /* (no TV, Majority Rules: the four answers, the wrong ones dropping away, then the right one: 30 Nov, the owner) */
-    : g.key === "majority" && noTv && pub.options && (R.byTeam || R.counts) && !motionOff() ? <div className="noselect" {...noCopy}><MajorityRevealPhone question={pub.question} options={pub.options} answer={R.answer} notes={R.notes} counts={R.byTeam ?? R.counts ?? []} /></div>
+    : g.key === "majority" && onPhone && pub.options && (R.byTeam || R.counts) && !motionOff() ? <div className="noselect" {...noCopy}><MajorityRevealPhone question={pub.question} options={pub.options} answer={R.answer} notes={R.notes} counts={R.byTeam ?? R.counts ?? []} /></div>
     : (<div className="noselect" {...noCopy}>
       <AnswerLine question={["quiz", "say", "majority", "sudden", "comeback"].includes(g.key) ? pub.question : null}
         media={g.key === "see" && pub.see ? <div className="flex flex-col items-center gap-1"><SeePicture see={pub.see} clear w={240} alt={R.answer} /><SeeCredit see={pub.see} size={11} />

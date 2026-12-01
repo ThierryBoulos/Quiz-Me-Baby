@@ -12,7 +12,7 @@ import { poss, possEnd } from "@/lib/game";
 import { FOOL } from "@/lib/minis/fool";
 import { Mascot, mascotOf, useMascotPicks } from "./Mascot";
 import { motionOff } from "./Marquee";
-import { useNoTv } from "./NoTv";
+import { usePhoneMoments } from "./NoTv";
 import { WatchTv } from "./WatchTv";
 
 export type FoolTeam = { name: string; color: string };
@@ -374,10 +374,10 @@ export function FoolShowStage({ rev, teams, tv, onDone }: { rev: FoolRev; teams:
 }
 /* the whole reveal, every setup: the fact (the truth in it once the cards are done), the cards, then the list */
 export function FoolRevealAll({ fool: F, teams, tv, factSize, id }: { fool: FoolPub; teams: FoolTeam[]; tv?: boolean; factSize: number; id: string }) {
-  const noTv = useNoTv(), rev = F.rev!;
+  const noTv = usePhoneMoments(), rev = F.rev!;
   const [done, setDone] = useState(() => motionOff() || seen.has(id));
   const mark = () => { seen.add(id); setDone(true); };
-  /* a phone with a TV in the room: the TV plays it; the list once it's over */
+  /* (since 1 Dec every phone plays it, with a TV too: components/NoTv.tsx, usePhoneMoments) */
   useEffect(() => { if (done || tv || noTv) return; const t = window.setTimeout(mark, foolShow(rev).ms); return () => clearTimeout(t); }, [id]);   // eslint-disable-line react-hooks/exhaustive-deps
   return (<>
     <FoolFact fool={F} size={factSize} truth={done ? rev.answer : undefined} />

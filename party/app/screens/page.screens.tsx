@@ -21,7 +21,7 @@ import { PhoneMany } from "@/components/many/PhoneMany";
 import { NightIntroPhone } from "@/components/NightIntro";
 import { Hud } from "@/components/GameParts";
 import { HudMany } from "@/components/many/PartsMany";
-import { NoTv } from "@/components/NoTv";
+import { NoTv, OnPhone } from "@/components/NoTv";
 import { TvLobby } from "@/components/LobbyTv";
 import { SideSlot, useSideways } from "@/components/Side";
 import { Setup } from "@/components/Setup";
@@ -161,7 +161,7 @@ export default function Screens() {
      who'll fall for it, as in a real game */
   if (many && role === "cap" && pub.fool?.opts && typeof window !== "undefined") { const lie = secret?.typed?.[0]; try { if (lie) localStorage.setItem("qmb.fool.lie.ABCD." + pub.qid, lie); } catch { /* none */ } }
   return (
-    <NoTv.Provider value={noTv}>
+    <NoTv.Provider value={noTv}><OnPhone.Provider value>
       <main className="screen split">
         <div className="side">
           <header className="flex items-center justify-between gap-3">
@@ -182,6 +182,6 @@ export default function Screens() {
         </div>
         </SideSlot.Provider>
       </main>
-    </NoTv.Provider>
+    </OnPhone.Provider></NoTv.Provider>
   );
 }
