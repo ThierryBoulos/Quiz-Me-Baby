@@ -97,6 +97,15 @@ plan's licence covers speech and music only: the 32 effects first made on it wer
 tracks were made on it and stay. The key is a network secret on the cloud environment (`api.elevenlabs.io`, header
 `xi-api-key`).
 
+Music with options (1 Dec, later): the leaderboard (7.6 s), the winner's moment (6.8 s), thinking music (60 s loop)
+and sudden death (30 s loop), three options each. A cue is cut to its scene and faded; a loop is asked a few seconds
+longer, its first 3 seconds crossfaded into its end (done in two files: in one ffmpeg filter the crossfade waits
+forever and writes nothing; 6 loops were lost to that before it was found). Music costs about 12.5 credits a second.
+The key has its own credit cap in ElevenLabs (10,000), separate from the plan's: when it is reached, every call
+fails with 401 quota_exceeded until the owner raises it (ElevenLabs, Developers, API keys, the key's credit limit).
+The review page's Sounds tab also has Dislike A/B/C (review doc `{pick, dislike: ["a", ...]}`): a disliked option's
+kind of sound is dropped when new versions are made.
+
 Not wired into the game yet: the owner picks first (the review page's Sounds tab), then the picked files replace
 today's tones in `party/lib/sound.ts`, in every setup.
 

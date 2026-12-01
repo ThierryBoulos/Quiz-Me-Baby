@@ -66,7 +66,7 @@ export const MC_MADE: Record<string, string> = {
   "mc-some-teams-are-climbing-some-teams-are-j": "Some teams are climbing. Some teams are just… there.",
   "mc-sudden-death-one-question-one-winner-one": "Sudden death! One question. One winner. One very sad team.",
   "mc-tied-first-right-answer-wins-it-all-no-p": "Tied! First right answer wins it all. No pressure. All the pressure.",
-  "mc-champions-unbearable-champions": "Champions! Unbearable! Champions!",
+  "mc-champions-unbearable-champions": "We have a new champion!",
   "mc-congratulations-you-proud-geek": "Congratulations! You proud geek!",
   "mc-victory-somebody-tell-the-neighbours": "Victory! Somebody tell the neighbours.",
   "mc-a-draw-everybody-wins-nobody-wins": "A draw! Everybody wins! Nobody wins!",

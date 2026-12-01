@@ -4288,6 +4288,121 @@
    "picked": null
   },
   {
+   "id": "mu-winner",
+   "name": "The winner's moment",
+   "group": "Music",
+   "kind": "music",
+   "seconds": 6.8,
+   "when": "The end of the night: the winner's moment, 6.8 seconds (the camera dives in on the winner, the crown, the pull back out), before the final screen and its awards; the end music comes after. It would take the place of today's fanfare there.",
+   "options": [
+    {
+     "k": "a",
+     "make": "Triumphant TV game show winner reveal, about 7 seconds: a fast snare drumroll building for 2 seconds, a huge bright brass fanfare with crashing cymbals as the champion is revealed, a short joyful victory flourish, then a big final hit. No vocals.",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 15:50",
+       "make": "Triumphant TV game show winner reveal, about 7 seconds: a fast snare drumroll building for 2 seconds, a huge bright brass fanfare with crashing cymbals as the champion is revealed, a short joyful victory flourish, then a big final hit. No vocals.",
+       "plan": "Starter",
+       "asked_ms": 7800,
+       "seconds": 6.84,
+       "credits": 0
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Grand orchestral champion fanfare, about 7 seconds: rising strings and timpani for 2 seconds, then soaring trumpets and French horns in a heroic victory theme, a choir-like swell without words, ending on one big sustained chord. No vocals.",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 15:50",
+       "make": "Grand orchestral champion fanfare, about 7 seconds: rising strings and timpani for 2 seconds, then soaring trumpets and French horns in a heroic victory theme, a choir-like swell without words, ending on one big sustained chord. No vocals.",
+       "plan": "Starter",
+       "asked_ms": 7800,
+       "seconds": 6.84,
+       "credits": 0
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Funky party victory sting, about 7 seconds: a quick drum fill, then a punchy disco groove with horns and slap bass celebrating the winner, hand claps, a playful brass riff, ending on a bright stab. No vocals.",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 15:50",
+       "make": "Funky party victory sting, about 7 seconds: a quick drum fill, then a punchy disco groove with horns and slap bass celebrating the winner, hand claps, a playful brass riff, ending on a bright stab. No vocals.",
+       "plan": "Starter",
+       "asked_ms": 7800,
+       "seconds": 6.84,
+       "credits": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mu-think",
+   "name": "Thinking music",
+   "group": "Music",
+   "kind": "music",
+   "seconds": 60,
+   "loop": true,
+   "when": "While the teams answer, in every game: very quiet, much lower than the other music, under everything; it stops when 10 seconds are left (the clock tick takes over) and at the reveal, and dips while the MC speaks. It loops.",
+   "options": [
+    {
+     "k": "a",
+     "make": "Calm quiz show thinking music, soft lounge jazz, gentle brushed drums, upright bass and mellow electric piano, steady relaxed tempo, light and curious, no big changes, continuous with no intro and no ending, background music. No vocals.",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 15:52",
+       "make": "Calm quiz show thinking music, soft lounge jazz, gentle brushed drums, upright bass and mellow electric piano, steady relaxed tempo, light and curious, no big changes, continuous with no intro and no ending, background music. No vocals.",
+       "plan": "Starter",
+       "asked_ms": 66000,
+       "seconds": 60.03
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Light ticking puzzle music for a TV quiz, soft pizzicato strings, marimba and a gentle steady pulse, playful and curious, quiet and unobtrusive, continuous with no intro and no ending, background music. No vocals."
+    },
+    {
+     "k": "c",
+     "make": "Chill lo-fi beat for thinking, soft warm keys, mellow bass, laid-back hip hop drums, relaxed and friendly, steady and even, continuous with no intro and no ending, background music. No vocals."
+    }
+   ]
+  },
+  {
+   "id": "mu-sudden",
+   "name": "Sudden death",
+   "group": "Music",
+   "kind": "music",
+   "seconds": 30,
+   "loop": true,
+   "when": "Sudden death, while the tied teams answer: tense, quiet, under everything; it stops when 10 seconds are left and at the reveal. It loops.",
+   "options": [
+    {
+     "k": "a",
+     "make": "Tense game show suspense bed, a low pulsing synth, a steady heartbeat kick drum and soft high strings holding a nervous note, building tension but playful, not scary, continuous with no intro and no ending. No vocals."
+    },
+    {
+     "k": "b",
+     "make": "Dramatic TV quiz final-question music, quiet ticking clock percussion, low cellos and timpani rolls, suspenseful and exciting like a big money question, continuous with no intro and no ending. No vocals."
+    },
+    {
+     "k": "c",
+     "make": "Edge-of-your-seat sports showdown tension music, driving low toms, staccato strings and a rising synth swell, energetic and nervous but fun, continuous with no intro and no ending. No vocals."
+    }
+   ]
+  },
+  {
    "id": "mu-home",
    "name": "Opening music",
    "when": "The home screen, the first time the game is opened, and until a game is created.",

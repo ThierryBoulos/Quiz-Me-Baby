@@ -3,6 +3,9 @@
 Cleared each morning once the owner has the report.
 
 ## 1 Dec
+- The lobby's Sound button switches all four (MC lines, sounds and effects, clock tick, music), the owner's yes; turning Music back on (there or in Settings) brings back the screen's music (lib/mcVoice.ts soundAll, wanted)
+- MC: "We have a new champion!" in place of "Champions! Unbearable! Champions!" (the old text and its files retired); the review page's New today keeps only what's still open; Dislike A/B/C on the Sounds tab
+- Music options: the winner's moment (3), thinking music (1 of 3 made), sudden death (none yet): the ElevenLabs key's own cap was reached
 - iPhone on silent: the game's tones play anyway on the TV or the no-TV game phone (lib/sound.ts unsilence: iOS 17 audioSession, older iPhones a silent loop). Check on a real iPhone
 - TV lobby tip under the status: "No sound? Use Cast tab, or pick your speaker in the laptop's sound settings." (TV only; the screen check's lobby has it too)
 - MC: 11 lines made again and "Time's up" cut (the owner's notes); Flat, Suspense and Let down restyled for every line; the leaderboard's music, 3 options for the owner (not wired yet)

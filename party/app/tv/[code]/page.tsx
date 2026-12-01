@@ -13,6 +13,7 @@ import { ensureSession } from "@/lib/supabase";
 import { notReadyWhy, readyToStart, starter, useRoom } from "@/lib/room";
 import { thinLine, type Pub } from "@/lib/game";
 import { Snd, soundHere } from "@/lib/sound";
+import { soundAll, soundAny } from "@/lib/mcVoice";
 import { useWakeLock } from "@/lib/wakeLock";
 import { useServerClock } from "@/components/Clock";
 import { useTabLock } from "@/lib/tabLock";
@@ -96,7 +97,7 @@ export default function TvRoom() {
   /* sound needs one tap on this screen after a refresh; any tap does it */
   const [blocked, setBlocked] = useState(false), [soundOn, setSoundOn] = useState(true);
   useEffect(() => {
-    setSoundOn(Snd.on);
+    setSoundOn(soundAny());
     const t = setInterval(() => setBlocked(Snd.on && Snd.blocked()), 1000);
     soundHere(true);   // (the TV always plays, even in a tab that was a phone before)
     const wake = () => { Snd.resume(); setBlocked(false); };
@@ -188,7 +189,8 @@ export default function TvRoom() {
                 <span className="eyebrow text-12 whitespace-nowrap" aria-live="polite"><b className="display text-26 align-middle mr-1.5" style={{ color: "var(--color-gold)" }}>{teamCount}</b>teams</span>
                 <button className="btn btn-sm btn-ghost !px-0 w-8 !min-h-8 h-8 !border-0" style={{ background: "rgba(255,255,255,.07)" }} aria-label="One team more" disabled={teamCount >= MANY_MAX} onClick={() => void M.setTeamCount(teamCount + 1)}>+</button>
               </div>)}
-            <button className="btn btn-sm btn-ghost" onClick={() => { Snd.set(!soundOn); setSoundOn(!soundOn); if (!soundOn) Snd.soft(); }}>Sound: {soundOn ? "on" : "off"}</button>
+            {/* all four at once: the MC, the sounds and effects, the clock tick, the music (1 Dec, the owner) */}
+            <button className="btn btn-sm btn-ghost" onClick={() => { soundAll(!soundOn); setSoundOn(!soundOn); if (!soundOn) Snd.soft(); }}>Sound: {soundOn ? "on" : "off"}</button>
             <ShareButton code={code} />
           </>} />
       ) : pubMany ? <TvMany pub={pubMany} join={{ url: joinUrl, code }} sound={isTv} host={host?.name} /> : pub ? <TvGame pub={pub} onExit={isTv ? exit : undefined} onAgain={isTv ? again : undefined} join={{ url: joinUrl, code }} sound={isTv} host={host?.name} /> : (

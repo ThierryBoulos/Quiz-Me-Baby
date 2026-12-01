@@ -5,7 +5,7 @@ party/public/sounds/<id>.<a|b|c>.mp3. The key is a network secret on the cloud e
   python3 scripts/make-sounds.py effects            every option with no file yet
   python3 scripts/make-sounds.py effects ID ...     only those sounds
   python3 scripts/make-sounds.py redo ID.a ...      those options again (the old file is kept as <id>.<k>.v1.mp3, .v2 ...)
-  python3 scripts/make-sounds.py music              the music tracks with no file yet
+  python3 scripts/make-sounds.py music              the music tracks with no file yet (and music options: <id>.<k>.mp3)
 How an effect is made (1 Dec, after the first ones came out cut off): the newer model (eleven_text_to_sound_v3), the
 description followed closely (prompt_influence 0.55), room asked for round the sound, then here: the silence before it
 is taken off, its natural tail is kept (a single hit: only the first hit is kept, the model repeats it to fill the
@@ -49,11 +49,30 @@ def effect(s, o):
 
 mode = args[0] if args else "effects"; spent = 0
 if mode == "music":
-    for s in [x for x in d["sounds"] if x["kind"] == "music" and not os.path.exists(os.path.join(OUT, x["id"] + ".mp3"))]:
+    for s in [x for x in d["sounds"] if x["kind"] == "music" and not x.get("options") and not os.path.exists(os.path.join(OUT, x["id"] + ".mp3"))]:
         audio, cost = post("https://api.elevenlabs.io/v1/music", {"prompt": s["make"], "music_length_ms": int(s["seconds"] * 1000)})
         dst = os.path.join(OUT, s["id"] + ".mp3"); raw = dst + ".raw.mp3"; open(raw, "wb").write(audio)
         ff("-i", raw, "-af", "loudnorm=I=-18:TP=-1.5", "-b:a", "128k", dst); os.remove(raw); s["status"] = "made"; save(); print("made", s["id"], flush=True)
-    sys.exit(0)
+    # music with options (1 Dec): a cue cut to its scene's length, with a short fade; a loop made seamless (its first
+    # 3 seconds crossfaded into its end, and the last seconds, where the model may wind down, left out)
+    for s in [x for x in d["sounds"] if x["kind"] == "music" and x.get("options")]:
+        for o in s["options"]:
+            dst = os.path.join(OUT, f"{s['id']}.{o['k']}.mp3")
+            if os.path.exists(dst): continue
+            n = s["seconds"]; ask = n + (6 if s.get("loop") else 1)
+            audio, cost = post("https://api.elevenlabs.io/v1/music", {"prompt": o["make"], "music_length_ms": int(ask * 1000)})
+            raw = dst + ".raw.mp3"; open(raw, "wb").write(audio); w = dst + ".w.wav"
+            ff("-i", raw, "-af", "loudnorm=I=-18:TP=-1.5", "-ar", "44100", w)
+            if s.get("loop"):
+                x, y = dst + ".x.wav", dst + ".y.wav"   # (in two files: in one filter, the crossfade waits forever)
+                ff("-i", w, "-af", f"atrim=start=3:end={n + 3}", x); ff("-i", w, "-af", "atrim=start=0:end=3", y)
+                ff("-i", x, "-i", y, "-filter_complex", "[0][1]acrossfade=d=3:c1=tri:c2=tri", "-b:a", "128k", dst); os.remove(x); os.remove(y)
+            else:
+                ff("-i", w, "-af", f"atrim=0:{n},afade=t=in:d=0.01,afade=t=out:st={n - 0.4}:d=0.4", "-b:a", "128k", dst)
+            os.remove(raw); os.remove(w); spent += cost
+            o["status"] = "made"; o.setdefault("versions", []).append({"v": len(o.get("versions", [])) + 1, "at": time.strftime("%Y-%m-%d %H:%M"), "make": o["make"], "plan": "Starter", "asked_ms": int(ask * 1000), "seconds": round(dur(dst), 2), "credits": cost})
+            save(); print("made", s["id"] + "." + o["k"], round(dur(dst), 2), "s", cost, "credits", flush=True)
+    print("done,", spent, "credits", flush=True); sys.exit(0)
 todo = []
 for s in d["sounds"]:
     if s["kind"] != "effect": continue

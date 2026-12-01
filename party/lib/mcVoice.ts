@@ -3,7 +3,7 @@
    running the game: lib/sound.ts, soundHere), each behind its own switch in Settings (MC lines, Music), at the
    Settings volume. The music dips while the MC speaks. Phones only allow sound after a tap: a track that couldn't
    start waits for the first one. */
-import { getSettings } from "./settings";
+import { getSettings, saveSettings } from "./settings";
 import { Snd, soundIsHere } from "./sound";
 
 const TRACKS = { home: "/sounds/mu-home.mp3", lobby: "/sounds/mu-lobby.mp3", losers: "/sounds/mu-losers.mp3", end: "/sounds/mu-end.mp3" } as const;
@@ -12,6 +12,8 @@ const ok = () => typeof window !== "undefined" && soundIsHere();
 
 /* ---- the music ---- */
 let track: HTMLAudioElement | null = null, trackName: Track | null = null, waiting: Track | null = null, speaking = false;
+/* the track the screen wants now, even while Music is off: turned back on, it starts again */
+let wanted: Track | null = null;
 const musicLevel = () => getSettings().volume * 0.4 * (speaking ? 0.3 : 1);
 function fade(a: HTMLAudioElement, to: number, ms: number, done?: () => void) {
   const from = a.volume, t0 = performance.now();
@@ -19,14 +21,19 @@ function fade(a: HTMLAudioElement, to: number, ms: number, done?: () => void) {
   requestAnimationFrame(step);
 }
 export function musicPlay(name: Track) {
-  if (!ok() || !getSettings().music) { musicStop(); return; }
+  wanted = name;
+  if (!ok() || !getSettings().music) { silence(); return; }
   if (trackName === name && track && !track.paused) return;
   musicStop(); const a = new Audio(TRACKS[name]); a.loop = true; a.volume = 0; track = a; trackName = name;
   a.play().then(() => fade(a, musicLevel(), 1500)).catch(() => { if (track === a) { track = null; trackName = null; waiting = name; } });
 }
 export function musicStop(name?: Track) {
-  if (name && trackName !== name && waiting !== name) return;
-  if (!name || waiting === name) waiting = null;
+  if (name && trackName !== name && waiting !== name && wanted !== name) return;
+  wanted = null; silence();
+}
+/* the music stops, the screen still wanting it (Music switched off) */
+function silence() {
+  waiting = null;
   const a = track; track = null; trackName = null;
   if (a) fade(a, 0, 800, () => a.pause());
 }
@@ -52,6 +59,11 @@ export function mcPlay(lines: string[], delay = 900) {
 export function mcTen() { if (Math.random() < 0.5) mcPlay(["mc-ten-seconds"], 0); }
 export function mcStop() { queue = []; const a = cur; cur = null; if (a) a.pause(); speaking = false; duck(); }
 
+/* the lobby's Sound button (1 Dec, the owner): all four together, the MC, the sounds and effects, the clock tick, the
+   music; "on" while any of them is */
+export const soundAny = () => { const s = getSettings(); return s.mc || s.sound || s.tick || s.music; };
+export function soundAll(v: boolean) { Snd.set(v); saveSettings({ mc: v, sound: v, tick: v, music: v }); }
+
 /* Settings' Test sound: each switch that's on, one after the other: the MC, a right answer, three ticks, a few seconds of
    music (none if music is already playing) */
 export function soundTest() {
@@ -70,5 +82,7 @@ if (typeof window !== "undefined") {
   /* this phone stops running the game: its music and its MC stop */
   window.addEventListener("qmb:here", () => { musicStop(); mcStop(); });
   /* a switch turned off in Settings stops it at once; the volume follows */
-  window.addEventListener("qmb:settings", () => { const s = getSettings(); if (!s.music) musicStop(); else duck(); if (!s.mc) mcStop(); });
+  window.addEventListener("qmb:settings", () => { const s = getSettings();
+    if (!s.music) silence(); else if (wanted && trackName !== wanted && waiting !== wanted) musicPlay(wanted); else duck();
+    if (!s.mc) mcStop(); });
 }

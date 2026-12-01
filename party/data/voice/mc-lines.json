@@ -1427,29 +1427,24 @@
   {
    "n": 67,
    "id": "mc-champions-unbearable-champions",
-   "line": "Champions! Unbearable! Champions!",
+   "line": "We have a new champion!",
    "when": "The winner's moment, after the name (one of four).",
    "style": "Booming",
    "from": "Imad",
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-champions-unbearable-champions.mp3",
-   "status": "new version asked",
+   "status": "made",
    "versions": [
     {
-     "v": 1,
-     "at": "2026-12-01 14:25",
-     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. A booming, triumphant announcer crowning a champion, over the top, every word big.: Champions! Unbearable! Champions!",
-     "file": "mc-champions-unbearable-champions.v1.mp3"
-    },
-    {
-     "v": 2,
-     "at": "2026-12-01 15:01",
-     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. A booming, triumphant announcer crowning a champion, over the top, every word big. Much more fun and excitement, a real party, almost laughing with joy.: Champions! Unbearable! Champions!",
+     "v": 3,
+     "at": "2026-12-01 15:49",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. A booming, triumphant announcer crowning a champion, over the top, every word big. Stretch the word \"new\" out long and loud, the big game show announcement, a real party, almost laughing with joy.: We have a new champion!",
      "file": "mc-champions-unbearable-champions.mp3"
     }
    ],
-   "also": "Much more fun and excitement, a real party, almost laughing with joy."
+   "also": "Stretch the word \"new\" out long and loud, the big game show announcement, a real party, almost laughing with joy.",
+   "retired": "\"Champions! Unbearable! Champions!\" (versions 1 and 2), retired 1 Dec, the owner"
   },
   {
    "n": 68,
