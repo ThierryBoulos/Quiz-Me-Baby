@@ -21,15 +21,15 @@
 21.00 flagQ | 10 | 1-0 | 2-1 | Both got it — a point each. | 
 (skip Guess the Flag, at 1-0)
 22.00 flagQ | 11 | 1-0 | 2-1 | Both got it — a point each. | 
-23.00 roundIntro | 11 | 1-0 |  |  | 
-23.75 ask | 12 | 1-0 |  |  | 
-24.75 steal | 12 | 1-0 |  |  | 
+23.00 roundIntro | 11 | 1-0 |  | Both captains agreed: Guess the Flag skipped, no points. | 
+23.75 ask | 12 | 1-0 |  | Both captains agreed: Guess the Flag skipped, no points. | 
+24.75 steal | 12 | 1-0 |  | Both captains agreed: Guess the Flag skipped, no points. | 
 25.50 answer | 12 | 1-1 |  | Owls +1 point — steal | 
 (skip Round 2, at 1-1)
 26.50 answer | 13 | 1-1 |  | Owls +1 point — steal | 
-27.50 miniIntro | 13 | 1-0 | 0-0 |  | 
-28.25 miniQ | 14 | 1-0 | 0-0 |  | 
-29.25 closestReveal | 14 | 1-0 | 0-1 |  | 
+27.50 miniIntro | 13 | 1-0 | 0-0 | Both captains agreed: Round 2 skipped, no points. | 
+28.25 miniQ | 14 | 1-0 | 0-0 | Both captains agreed: Round 2 skipped, no points. | 
+29.25 closestReveal | 14 | 1-0 | 0-1 | Both captains agreed: Round 2 skipped, no points. | 
 30.00 miniQ | 15 | 1-0 | 0-1 | Owls take leg 1. | 
 31.00 closestReveal | 15 | 1-0 | 1-1 | Owls take leg 1. | 
 32.00 miniQ | 16 | 1-0 | 1-1 | Lions take leg 2. | 

@@ -18,9 +18,10 @@
 24.75 sayReveal | 10 | 1-1 | 0-1 | Call changed: ⁨Owls⁩ scores. | 
 25.50 sayQ | 11 | 1-1 | 0-1 | Owls take leg 1. | 
 (skip Don't Say the Same as Me, at 1-1)
-26.50 mapIntro | 12 | 1-1 | 0-0 |  | 
-27.50 mapQ | 13 | 1-1 | 0-0 |  | 
-28.25 mapReveal | 13 | 1-1 | 0-1 |  | 
+26.50 mapIntro | 12 | 1-1 | 0-0 | The host: Don't Say the Same as Me skipped, no points. | 
+27.50 mapQ | 13 | 1-1 | 0-0 | The host: Don't Say the Same as Me skipped, no points. | 
+28.25 mapReveal | 13 | 1-1 | 0-1 | The host: Don't Say the Same as Me skipped, no points. | 
+29.25 mapReveal | 13 | 1-1 | 0-1 |  | 
 30.00 mapReveal | 13 | 1-1 | 0-1 | The host keeps the call. | 
 31.00 mapQ | 14 | 1-1 | 0-1 | Owls take map 1. | 
 32.00 mapReveal | 14 | 1-1 | 1-1 | Owls take map 1. | 

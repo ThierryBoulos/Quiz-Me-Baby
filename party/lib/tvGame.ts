@@ -741,14 +741,15 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
 
   /* Skip game (1 Dec, the owner: "if the night is too long"): the game on now stops, its points are taken back, and
      the night goes straight on to the next game (the host's tap; with no host, both captains agree) */
-  const skipGame = useCallback(() => {
+  const skipGame = useCallback((by: string) => {
     const s = st.current, k = skipKey(s), from = s.skipFrom;
     if (!s.g || !k || !from) return false;
+    const name = skipName(s);
     s.contest = null; s.agree = null; s.lifeline = null; s.pending = null; s.paused = false; s.skipHostQ = false;
     applyFx([{ timer: "stop" }]);
     play({ type: "night/skip", key: k, scores: from.scores });
-    /* (nothing said on the TV: it just goes on to the next game, 1 Dec, the owner) */
-    s.toast = null;
+    /* (the one small line on the TV, on the next game's opening: 1 Dec, the owner; no request shown while it's asked) */
+    s.toast = { id: ++s.toastN, text: `${by}: ${name} skipped, no points.` };
     return true;
   }, [applyFx, play]);
 
@@ -784,7 +785,7 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
       s.toast = { id: ++s.toastN, text: `The host set the scores: ${iso(g.teams[0].name)} ${g.teams[0].score}, ${iso(g.teams[1].name)} ${g.teams[1].score}.` };
     }
     else if (t === "ui/timeUp") { s.deadline = null; s.left = 0; s.timeUp = true; }
-    else if (t === "ui/skip") { if (!s.nohost) skipGame(); }
+    else if (t === "ui/skip") { if (!s.nohost) skipGame("The host"); }
     else if (t === "ui/pause") {
       /* while the TV is asleep its own pause holds the clock; a Pause or Resume tapped meanwhile waits for it */
       if (s.tvAway || s.lifeline || (!s.deadline && !s.paused)) return;
@@ -1239,7 +1240,7 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
       if (A.kind === "skip") {
         if (!move.v) { s.toast = { id: ++s.toastN, text: `${by} said no: ${A.what} goes on.` }; return true; }
         if (s.skipFrom?.label !== A.label) return true;                                  // moved on meanwhile: nothing to skip
-        skipGame();
+        skipGame("Both captains agreed");
         return true;
       }
       if (A.kind === "swap") {

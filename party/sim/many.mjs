@@ -748,7 +748,7 @@ for (const [k, crowd, seed] of [[3, 9, 1], [5, 20, 2], [8, 40, 3]]) {
     cases.push([`${k} teams: mid-game, skipped`, L.skipGame(s, 0, T) === true]);
     cases.push([`${k} teams: the scores as the game began`, s.teams.every((x, i) => x.score === before[i])]);
     cases.push([`${k} teams: straight to the next game's intro`, s.screen === "intro" && L.miniOf(s)?.key === "closest" && s.log.length === logN + 1]);
-    cases.push([`${k} teams: nothing said on the TV`, !s.toast]);
+    cases.push([`${k} teams: the TV's line says it`, /Guess the Flag skipped, no points/.test(s.toast?.text || "")]);
     /* the last game, on its intro: the end */
     cases.push([`${k} teams: the last game on its intro, skipped`, L.skipGame(s, 0, T) === true && s.screen === "final"]);
     cases.push([`${k} teams: nothing to skip at the end`, !L.canSkip(s) && L.skipGame(s, 0, T) === false]);

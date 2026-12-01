@@ -265,16 +265,16 @@ export function canSkip(s: StateM): boolean {
 }
 export function skipGame(s: StateM, now: number, t: Timers): boolean {
   if (!canSkip(s)) return false;
-  const m = miniOf(s)!, was = s.log[s.log.length - 1];
+  const m = miniOf(s)!, title = titleOf(s.minis, s.mi), was = s.log[s.log.length - 1];
   /* (the comeback not started yet: it goes, as its own Skip does) */
-  if (m.key === "comeback" && s.screen === "intro") { skipComeback(s); return true; }
+  if (m.key === "comeback" && s.screen === "intro") { skipComeback(s); toast(s, `The host: ${title} skipped.`); return true; }
   if (was) s.teams.forEach((x, i) => { x.score = was[i] ?? x.score; });
   s.contest = null; s.deadline = null; s.left = 0; s.paused = false; delete s.awayPaused;
   m.skipped = true; m.award = s.teams.map(() => 0);
   s.screen = "summary";
   next(s, now, t);
-  /* (nothing said on the TV: it just goes on to the next game, 1 Dec, the owner) */
-  s.toast = null;
+  /* (the one small line on the TV, on the next game's opening: 1 Dec, the owner) */
+  toast(s, `The host: ${title} skipped, no points.`);
   return true;
 }
 /* the night's order: the question rounds spread through it, one leading each run of the other games */

@@ -15,14 +15,14 @@
 18.50 flagReveal | 11 | 1-0 | 0-1 | Nobody got it. | 
 19.25 flagQ | 12 | 1-0 | 0-1 | Owls take flag 2. | 
 (skip Guess the Flag, at 1-0)
-20.25 roundIntro | 13 | 1-0 |  |  | 
-21.00 ask | 14 | 1-0 |  |  | 
-23.00 steal | 15 | 1-0 |  |  | 
-24.75 answer | 16 | 1-0 |  |  | 
+20.25 roundIntro | 13 | 1-0 |  | The host: Guess the Flag skipped, no points. | 
+21.00 ask | 14 | 1-0 |  | The host: Guess the Flag skipped, no points. | 
+23.00 steal | 15 | 1-0 |  | The host: Guess the Flag skipped, no points. | 
+24.75 answer | 16 | 1-0 |  | The host: Guess the Flag skipped, no points. | 
 (skip Round 2, at 1-0)
-25.50 miniIntro | 17 | 1-0 | 0-0 |  | 
-26.50 miniQ | 18 | 1-0 | 0-0 |  | 
-27.50 closestReveal | 18 | 1-0 | 1-0 |  | 
+25.50 miniIntro | 17 | 1-0 | 0-0 | The host: Round 2 skipped, no points. | 
+26.50 miniQ | 18 | 1-0 | 0-0 | The host: Round 2 skipped, no points. | 
+27.50 closestReveal | 18 | 1-0 | 1-0 | The host: Round 2 skipped, no points. | 
 28.25 miniQ | 19 | 1-0 | 1-0 | Lions take leg 1. | 
 29.25 closestReveal | 19 | 1-0 | 2-0 | Lions take leg 1. | 
 30.00 miniQ | 20 | 1-0 | 2-0 | Lions take leg 2. | 
