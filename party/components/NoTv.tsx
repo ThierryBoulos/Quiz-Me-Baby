@@ -9,10 +9,10 @@ export const useNoTv = () => useContext(NoTv);
 /* the room's flag (room.state.notv), set by the TV's lobby */
 export const isNoTv = (state: unknown) => !!(state as { notv?: boolean } | null | undefined)?.notv;
 
-/* THE TV'S MOMENTS ON A PHONE (30 Nov with no TV; 1 Dec, the owner: "we'll do 1 to 5 now", with a TV too): the moments
-   over the phone's screen (tumbleweed, confetti, the thief, the celebration march, each game's opening), ride the
-   points, the clock's last 5 seconds, the Majority Rules and Fool Me Twice reveals, and the peeks play on every phone,
-   with a TV in the room or not. True on the room page (a phone), false on the TV. The sound stays with the phone running
-   a game with no TV (lib/sound.ts, soundHere), so a room with a TV doesn't echo. */
+/* THREE OF THE NO-TV MOMENTS WITH A TV TOO (1 Dec, the owner: "1, 2, and 5"): ride the points, the clock's last 5
+   seconds, and the peeks play on every phone, with a TV in the room or not. True on the room page (a phone), false on
+   the TV. The rest stays with no TV only (useNoTv): the moments over the screen (tumbleweed, confetti, the thief, the
+   march, each game's opening) and the Majority Rules and Fool Me Twice reveals, which the room watches on the TV, and
+   the sound, so a room with a TV doesn't echo. */
 export const OnPhone = createContext(false);
 export const usePhoneMoments = () => useContext(OnPhone);

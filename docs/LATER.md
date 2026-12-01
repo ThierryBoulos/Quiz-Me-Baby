@@ -9,11 +9,12 @@ find what was already built.
 people want to play remotely, this could be helpful for them if they're not in front of the TV, but this is a very niche
 case, so keep it in mind in case you want to do it later."
 
-**What's already in.** Since 1 Dec, the TV's moments play on every phone with a TV too (the moments, ride the points,
-the last 5 seconds, the Majority Rules and Fool Me Twice reveals, the peeks: `party/components/NoTv.tsx`,
-`usePhoneMoments`). What's left: the sound, which with a TV only the TV plays (`party/lib/sound.ts`, `soundHere`), so
-phones in the same room don't echo. For remote play, a phone away from the TV would need the sound, and anything else
-still shown only on the TV (for example the question's poster and the night's chart).
+**What's already in.** Since 1 Dec, three of the no-TV moments play on every phone with a TV too: ride the points,
+the last 5 seconds, the peeks (`party/components/NoTv.tsx`, `usePhoneMoments`). With a TV, the rest stays on the TV
+(the owner kept these for later): the moments over the screen (tumbleweed, confetti, the thief, the march, each game's
+opening), the Majority Rules and Fool Me Twice reveals (all built for no TV, `useNoTv`), and the sound (`party/lib/sound.ts`,
+`soundHere`), so phones in the same room don't echo. For remote play, a phone away from the TV would need those, and
+anything else still shown only on the TV (for example the question's poster and the night's chart).
 
 **If it comes back.** A "playing from somewhere else" switch on the phone, so only those phones play the sound and get
 the TV-only pieces.

@@ -11,12 +11,12 @@
      over the phone from under its top bar (PhoneOpening; the owner: "Yes, show me a version").
    The moments are the TV's own (components/Moments.tsx, MascotParade): they're drawn on a see-through copy of the TV's
    1280 by 720 stage, fixed to the bottom of the phone, a little bigger than the phone's width (its far edges just off
-   the screen). Since 1 Dec, with a TV in the room too (the owner: "we'll do 1 to 5 now"; components/NoTv.tsx,
-   usePhoneMoments). Motion off: none of this. */
+   the screen). With a TV in the room, none of this (the TV plays them), except ride the points and the peeks, which
+   play with a TV too (1 Dec, the owner: "1, 2, and 5"; components/NoTv.tsx, usePhoneMoments). Motion off: none of it. */
 import { useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { MyTeam } from "./PhoneMascot";
 import { createPortal } from "react-dom";
-import { usePhoneMoments } from "./NoTv";
+import { useNoTv, usePhoneMoments } from "./NoTv";
 import { motionOff } from "./Marquee";
 import { Mascot, MascotParade, mascotOf, useMascot, useMascotPicks } from "./Mascot";
 import { MomentLayer, type Moment } from "./Moments";
@@ -30,7 +30,7 @@ import { gameOf2 } from "./TvGame";
 /* the stage, as wide as 2.2 phones (the middle of the TV's stage across the screen, so the mascots are a good size), at
    the bottom; the confetti's cannons are in the stage's corners, so that one is drawn smaller, to fit the phone's width */
 export function PhoneStage({ children }: { children: ReactNode }) {
-  const noTv = usePhoneMoments(), [s, setS] = useState(0), [off, setOff] = useState(true), [beamTop, setBeamTop] = useState(-80);
+  const noTv = useNoTv(), [s, setS] = useState(0), [off, setOff] = useState(true), [beamTop, setBeamTop] = useState(-80);
   useEffect(() => {
     setOff(motionOff());
     /* (the spotlights hang from just under the phone's header, not from the middle of the screen: 30 Nov, the owner) */
@@ -92,7 +92,8 @@ export function PhoneMomentsMany({ pub }: { pub: PubMany }) {
 }
 
 /* ---- a team locks in: its mascot peeks up over the question, and stays up (the owner: "it will give the other team
-   the information that the other team already answered. Okay, do it"). With no TV only; 3 teams or more, its letter ---- */
+   the information that the other team already answered. Okay, do it"). With a TV too since 1 Dec ("when they answer, they
+   can see who already submitted their answer and who's still pending"); 3 teams or more, its letter ---- */
 export function PhonePeeks({ teams, sent, on }: { teams: { color: string }[]; sent: boolean[]; on: boolean }) {
   const noTv = usePhoneMoments(), picks = useMascotPicks();
   if (!noTv || !on) return null;
@@ -111,7 +112,7 @@ export function PhonePeeks({ teams, sent, on }: { teams: { color: string }[]; se
    that"; the TV's ride the points, components/Motion.tsx and RideChips.tsx). v: the number your phone's top bar shows
    for your team (sel finds it: [data-score] or, in a 3-8 game, [data-gscore]); when it goes up, a beat later (the
    answer first) the "+N" and the mascot fly from the middle of the screen to it, and the number gives a little pop as
-   they land. With no TV only (with a TV, the TV does it); Motion off: nothing. Not your team's: nothing. ---- */
+   they land. With a TV too since 1 Dec (the owner's yes); Motion off: nothing. Not your team's: nothing. ---- */
 export function PhoneRide({ v, sel, hold = 1400, color }: { v: number | null | undefined; sel: string; hold?: number; color: string }) {
   const noTv = usePhoneMoments(), mine = useContext(MyTeam), picks = useMascotPicks(), last = useRef<number | null | undefined>(v), tpl = useRef<HTMLSpanElement>(null);
   useEffect(() => {
@@ -144,7 +145,7 @@ export function PhoneRide({ v, sel, hold = 1400, color }: { v: number | null | u
 /* ---- a game opens, no TV: the TV's opening (components/Opening.tsx), over the phone's screen from under its top bar,
    quicker; once, as the intro comes up. Motion off: nothing ---- */
 export function PhoneOpening({ kind }: { kind: "curtains" | "lights" }) {
-  const noTv = usePhoneMoments(), [top, setTop] = useState<number | null>(null);
+  const noTv = useNoTv(), [top, setTop] = useState<number | null>(null);
   useEffect(() => {
     if (!noTv || motionOff()) return;
     const side = document.querySelector(".screen .side")?.getBoundingClientRect(), hud = document.querySelector(".hud.phone")?.getBoundingClientRect();
