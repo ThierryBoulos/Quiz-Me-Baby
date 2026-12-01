@@ -282,7 +282,9 @@ if (want("phones")) {
      between (393, 402) fit when both ends do. SCREENS_PHONES=all adds the iPhone at 393 */
   /* (SCREENS_PHONES=sideways: only the phone held sideways) */
   /* (SCREENS_PHONES=galaxy: only the narrowest phone, where a squeeze shows first: 29 Nov) */
+  /* (SCREENS_PHONES=iphone or promax: only that one, so a long night's check can go a phone at a time: 1 Dec) */
   const PHONES = process.env.SCREENS_PHONES === "sideways" ? [["sideways", 852, 340]] : process.env.SCREENS_PHONES === "galaxy" ? [["galaxy", 360, 780]]
+    : process.env.SCREENS_PHONES === "iphone" ? [["iphone", 393, 852]] : process.env.SCREENS_PHONES === "promax" ? [["promax", 440, 956]]
     : [["galaxy", 360, 780], ...(process.env.SCREENS_PHONES === "all" ? [["iphone", 393, 852]] : []), ["promax", 440, 956], ["sideways", 852, 340]];
   const jobs = [];
   /* (the worst case, sim/screens/dump.mjs: the narrowest phone and sideways; the widest is never harder) */
