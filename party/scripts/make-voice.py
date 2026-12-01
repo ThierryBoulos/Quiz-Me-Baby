@@ -27,11 +27,11 @@ def make(l):
     os.remove(raw)
 args = sys.argv[1:]
 if args and args[0] == "redo":
-    ids = set(args[1:]); todo = [l for l in d["lines"] if l["id"] in ids]
-    for l in todo:
-        f = os.path.join(OUT, l["id"] + ".mp3"); k = 1
-        while os.path.exists(f) and os.path.exists(os.path.join(OUT, f"{l['id']}.v{k}.mp3")): k += 1
-        if os.path.exists(f): os.rename(f, os.path.join(OUT, f"{l['id']}.v{k}.mp3"))
+    ids = set(args[1:]); todo = [x for x in d["lines"] if x["id"] in ids]
+    for x in todo:
+        f = os.path.join(OUT, x["id"] + ".mp3"); vs = x.setdefault("versions", [])
+        if not vs and os.path.exists(f): vs.append({"v": 1, "at": "", "made": "before versions were kept"})
+        if os.path.exists(f): os.rename(f, os.path.join(OUT, f"{x['id']}.v{len(vs)}.mp3")); vs[-1]["file"] = f"{x['id']}.v{len(vs)}.mp3"
 else:
     b = args[0] if args else "1"
     todo = [l for l in d["lines"] if l["batch"].startswith(b) and not l["needsName"] and not os.path.exists(os.path.join(OUT, l["id"] + ".mp3"))]
@@ -39,7 +39,10 @@ print(len(todo), "to make", flush=True)
 for i, l in enumerate(todo):
     t0 = time.time()
     for attempt in range(3):
-        try: make(l); print(f"{i + 1}/{len(todo)} made {l['id']}", flush=True); break
+        try:
+            make(l); vs = l.setdefault("versions", [])
+            vs.append({"v": len(vs) + 1, "at": time.strftime("%Y-%m-%d %H:%M"), "prompt": prompt(l), "file": l["id"] + ".mp3"})
+            print(f"{i + 1}/{len(todo)} made {l['id']} v{len(vs)}", flush=True); json.dump(d, open(DB, "w"), indent=1, ensure_ascii=False); break
         except urllib.error.HTTPError as e:
             msg = e.read().decode()[:300]
             if e.code == 429 and "PerDay" in msg: print("the day's limit is reached; stopping", flush=True); sys.exit(0)

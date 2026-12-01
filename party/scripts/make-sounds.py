@@ -17,17 +17,20 @@ def make(s):
     dst = os.path.join(OUT, s["id"] + ".mp3"); raw = dst + ".raw.mp3"; open(raw, "wb").write(audio)
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", raw, "-af", "loudnorm=I=-18:TP=-1.5", "-b:a", "128k", dst], check=True); os.remove(raw)
 if args and args[0] == "redo":
-    todo = [s for s in d["sounds"] if s["id"] in set(args[1:])]
-    for s in todo:
-        f = os.path.join(OUT, s["id"] + ".mp3"); k = 1
-        while os.path.exists(os.path.join(OUT, f"{s['id']}.v{k}.mp3")): k += 1
-        if os.path.exists(f): os.rename(f, os.path.join(OUT, f"{s['id']}.v{k}.mp3"))
+    ids = set(args[1:]); todo = [x for x in d["sounds"] if x["id"] in ids]
+    for x in todo:
+        f = os.path.join(OUT, x["id"] + ".mp3"); vs = x.setdefault("versions", [])
+        if not vs and os.path.exists(f): vs.append({"v": 1, "at": "", "made": "before versions were kept"})
+        if os.path.exists(f): os.rename(f, os.path.join(OUT, f"{x['id']}.v{len(vs)}.mp3")); vs[-1]["file"] = f"{x['id']}.v{len(vs)}.mp3"
 else:
     kind = args[0] if args else "effect"
     todo = [s for s in d["sounds"] if s["kind"] == kind and not os.path.exists(os.path.join(OUT, s["id"] + ".mp3"))]
 print(len(todo), "to make", flush=True)
 for s in todo:
-    try: make(s); print("made", s["id"], flush=True)
+    try:
+        make(s); vs = s.setdefault("versions", [])
+        vs.append({"v": len(vs) + 1, "at": time.strftime("%Y-%m-%d %H:%M"), "made": s["make"], "file": s["id"] + ".mp3"})
+        print("made", s["id"], "v" + str(len(vs)), flush=True); json.dump(d, open(DB, "w"), indent=1, ensure_ascii=False)
     except urllib.error.HTTPError as e: print(s["id"], e.code, e.read().decode()[:300], flush=True)
     time.sleep(1)
 for s in d["sounds"]:

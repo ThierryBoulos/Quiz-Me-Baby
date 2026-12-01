@@ -29,7 +29,14 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-choose-your-team-wisely-sit-next-to-some.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01",
+     "file": "mc-choose-your-team-wisely-sit-next-to-some.mp3"
+    }
+   ]
   },
   {
    "n": 2,
