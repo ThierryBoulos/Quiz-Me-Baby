@@ -798,15 +798,16 @@ export function ScoresMany({ pub, me, members, meId, extra, onRemove }: { pub: P
       </div>
       <ol className="flex flex-col gap-1">
         {order.map((t) => (
-          <li key={t} className={"flex items-center gap-2 min-h-[44px] rounded-[14px] px-2 -mx-2" + (members ? " py-1.5" : "")} style={t === me ? { background: `color-mix(in srgb, ${T[t].color} 10%, transparent)`, border: `1px solid color-mix(in srgb, ${T[t].color} 40%, transparent)` } : undefined}>
+          <li key={t} className={"flex flex-wrap items-center gap-2 min-h-[44px] rounded-[14px] px-2 -mx-2" + (members ? " py-1.5" : "")} style={t === me ? { background: `color-mix(in srgb, ${T[t].color} 10%, transparent)`, border: `1px solid color-mix(in srgb, ${T[t].color} 40%, transparent)` } : undefined}>
             <span className="display text-16 w-7 text-right" style={{ color: placeOf(t) === 1 ? "var(--color-gold)" : "var(--color-ink-3)" }}>{placeOf(t)}</span>
             <Dot t={t} color={T[t].color} size={16} />
             {/* (the longest names fit whole, a little smaller: the owner, 1 Dec) */}
             <span className="flex-1 min-w-0 flex flex-col"><FitLine className="font-bold text-16" style={{ color: T[t].color }}><bdi>{T[t].name}</bdi></FitLine>{t === me && <span className="cap self-start">Your team</span>}
-              {members && <Players list={members.filter((m) => (m.team as number) === t)} meId={meId} onRemove={onRemove} />}
-              {t === me && extra}</span>
+              {members && <Players list={members.filter((m) => (m.team as number) === t)} meId={meId} onRemove={onRemove} />}</span>
             {tally && <span className="w-14 shrink-0 text-13 text-[var(--color-ink-2)] tabular-nums text-right" aria-label={`${g!.title}: ${pc ? pct(tally[t]) : `${tally[t]} points`}`}>{pc ? pct(tally[t]) : `${tally[t]} pts`}</span>}
             <span className="display text-26 w-12 text-right" style={{ color: T[t].color }} aria-label={`Total ${T[t].score}`}>{T[t].score}</span>
+            {/* (your captaincy: the row's whole width, under it) */}
+            {t === me && extra && <div className="basis-full min-w-0">{extra}</div>}
           </li>))}
       </ol>
       {tally && g && <div className="text-12 text-[var(--color-ink-3)]">This game: {pc ? "the share of answers right so far." : "points so far."} Total: points for the night.</div>}
@@ -817,8 +818,10 @@ function Players({ list, meId, onRemove }: { list: Member[]; meId?: string | nul
   const L = [...list].sort((x, y) => (x.role === "captain" ? 0 : 1) - (y.role === "captain" ? 0 : 1));
   if (!L.length) return <span className="text-13 text-[var(--color-ink-3)]">Nobody yet</span>;
   return (
-    <span className="text-13 leading-snug text-[var(--color-ink-2)] mt-0.5">
-      {L.map((m, i) => <span key={m.user_id}>{i > 0 && ", "}<span className="whitespace-nowrap">{m.user_id === meId ? <span className="np-me"><bdi>{m.name}</bdi></span> : <bdi>{m.name}</bdi>}{m.role === "captain" && <span className="cap ml-1">Captain</span>}
+    /* (the longest names: a name too wide for the column breaks rather than running into the scores, and Captain and the
+       host's × go on to the next line when there's no room: 2 Dec) */
+    <span className="text-13 leading-snug text-[var(--color-ink-2)] mt-0.5 [overflow-wrap:anywhere]">
+      {L.map((m, i) => <span key={m.user_id}>{i > 0 && ", "}<span>{m.user_id === meId ? <span className="np-me"><bdi>{m.name}</bdi></span> : <bdi>{m.name}</bdi>}{m.role === "captain" && <span className="cap ml-1 whitespace-nowrap">Captain</span>}
         {onRemove && <button type="button" className="np-x" aria-label={`Remove ${m.name}`} onClick={() => onRemove(m)}><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" aria-hidden><path d="M6 6l12 12M18 6 6 18" /></svg></button>}</span></span>)}
     </span>);
 }

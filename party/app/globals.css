@@ -2783,7 +2783,7 @@ html[data-motion="off"] .ko-conf, .ko.hold .ko-conf { display: none; }
 /* your captaincy, in your card or your row */
 .np-rolebar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 10px; border-top: 1px solid var(--line); font-size: var(--text-14); color: var(--color-ink-2); }
 /* 3-8 teams: your own name boxed in gold (no "You": the border says it), on one line; the host's × */
-.np-me { display: inline-block; border: 1px solid var(--color-gold); border-radius: 999px; padding: 0 7px; color: var(--color-ink); font-weight: 700; }
+.np-me { display: inline; border: 1px solid var(--color-gold); border-radius: 999px; padding: 0 6px; color: var(--color-ink); font-weight: 700; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .np-x { display: inline-grid; place-items: center; width: 32px; height: 32px; margin: -8px -4px -8px 0; border-radius: 999px; color: var(--color-ink-3); vertical-align: middle; }
 /* Sound: one switch a line, then the slider */
 .np-sw { display: flex; flex-direction: column; }
