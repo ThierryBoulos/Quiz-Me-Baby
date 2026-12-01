@@ -1,7 +1,8 @@
 # The voice (1 Dec 2026)
 
-The game's spoken voice: the MC's lines, and the questions read aloud. Imad (the text MC in a bubble) retires; his
-switch becomes **MC lines** in Settings, under Sound.
+The game's spoken voice: the MC's lines, and the questions read aloud. Imad (the text MC in a bubble) retires
+completely as the voice comes in: his name, face picture, bubble, lines and code. His switch becomes **MC lines** in
+Settings, under Sound, on from the start (the owner, 1 Dec).
 
 ## Two voices, two Google services
 
@@ -59,11 +60,13 @@ again, still well inside.
 
 A team's name is only known on the night, so it can't be made in advance. The plan:
 
-1. At the start of each game, the TV asks the game's own server for each team's name (8 at most).
+1. When the host starts the game and round 1 begins, the TV sends each team's name (8 at most) to the game's own
+   server. Nothing says a team's name before round 1 (the owner, 1 Dec), so every name is ready before it's needed.
 2. The server checks the database for that name already said. If it's there, it's used; if not, the server asks
    Google (the MC's voice: "Say the team's name like a game show host"), saves the sound file in Supabase's file
    store, and notes it in a new table, so the same name is never made twice.
 3. The TV plays the name, then the line ("[team name] … take the lead!").
+4. Team A to Team H (the names a team has until it picks its own) are made in advance, with the day 3 lines.
 
 What's needed, the owner's part:
 
@@ -72,5 +75,4 @@ What's needed, the owner's part:
 - **A yes for the database change**: a table of names said, and a file store for their sound files
   (`supabase/migrations/` and a paste-ready copy in `docs/sql/`, as always).
 
-Things to settle then: rude team names (the name is said out loud), a short wait for a name not made yet, and names
-being sent to Google. The names count against the same 100 a day as the MC's lines.
+Rude team names are said like any other (the owner, 1 Dec). Names are sent to Google to be voiced. The names count against the same 100 a day as the MC's lines.
