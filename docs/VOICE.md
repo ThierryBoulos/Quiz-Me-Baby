@@ -77,3 +77,19 @@ What's needed, the owner's part:
   (`supabase/migrations/` and a paste-ready copy in `docs/sql/`, as always).
 
 Rude team names are said like any other (the owner, 1 Dec). Names are sent to Google to be voiced. The names count against the same 100 a day as the MC's lines.
+
+## The sounds and the music (ElevenLabs, 1 Dec)
+
+`party/data/voice/sounds.json` holds every sound: its name (`s-correct`, `m-happy`, `mu-lobby`), when it plays, the
+description it's made from, its length and its file (`party/public/sounds/<id>.mp3`). `scripts/make-sounds.py`
+makes them (`effect`, `music`, or `redo` with names). Game sounds (today's tones, to replace), mascot sounds, a
+studio audience, and music: the opening, the lobby, the losers pick, the end of the night.
+
+ElevenLabs' free plan: 10,000 credits a month (a sound effect about 40 credits a second); no commercial use, so the
+ones the owner accepts are made again once on a paid month before the game is sold (docs/COMMERCIAL.md). The key is a
+network secret on the cloud environment (`api.elevenlabs.io`, header `xi-api-key`), restricted to sounds.
+
+## The MC's limit (1 Dec, later)
+
+On the free tier, Google gives this voice **10 lines a day**, not 100 (the 100 was the paid tier). The paid tier:
+about $10 a million audio tokens, 32 a second: all the lines for about 25 cents.
