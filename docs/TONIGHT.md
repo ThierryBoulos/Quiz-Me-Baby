@@ -3,6 +3,7 @@
 Cleared each morning once the owner has the report.
 
 ## 1 Dec
+- The voice: 79 MC lines made (party/public/voice/mc) and 201 sound options (party/public/sounds, 67 effects x 3) plus 4 music tracks, for the owner's review; nothing in the game plays them yet
 - The voice: the MC's lines' database (party/data/voice/mc-lines.json) and docs/VOICE.md (no game change yet; nothing reads them yet)
 - Home: the line at the bottom is "Thierry Boulos · © 2026 · 1 Dec 2026" (no "Built by", no build code)
 - With a TV too (the owner's "1, 2, and 5"): ride the points, the clock's last 5 seconds (pulse, one shake at 5) and the peeks play on every phone with a TV in the room as well (components/NoTv.tsx usePhoneMoments, true on the room page). The rest (the moments over the screen, the Majority Rules and Fool Me Twice reveals, the sound) stays no TV only. Check phones with a TV in every setup: the question and pick screens with the peeks

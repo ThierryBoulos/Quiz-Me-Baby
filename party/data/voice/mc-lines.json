@@ -48,7 +48,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-find-yourself-a-nerd-trust-me-you-ll-nee.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:15",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Smug and teasing, a cheeky grin, roasting someone in the audience, playful, not angry.: Find yourself a nerd. Trust me, you'll need one.",
+     "file": "mc-find-yourself-a-nerd-trust-me-you-ll-nee.mp3"
+    }
+   ]
   },
   {
    "n": 3,
@@ -60,7 +68,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-get-on-the-team-with-the-geek-looks-don.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:15",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Smug and teasing, a cheeky grin, roasting someone in the audience, playful, not angry.: Get on the team with the geek. Looks don't win quizzes.",
+     "file": "mc-get-on-the-team-with-the-geek-looks-don.mp3"
+    }
+   ]
   },
   {
    "n": 4,
@@ -72,7 +88,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-don-t-forget-to-choose-your-team-name-ma.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:15",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Bright and upbeat, quick, keeping the show moving, a smile in the voice.: Don't forget to choose your team name. Make it a good one.",
+     "file": "mc-don-t-forget-to-choose-your-team-name-ma.mp3"
+    }
+   ]
   },
   {
    "n": 5,
@@ -84,7 +108,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-captains-be-ready-your-team-is-counting.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:15",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Smug and teasing, a cheeky grin, roasting someone in the audience, playful, not angry.: Captains, be ready. Your team is counting on you. Poor them.",
+     "file": "mc-captains-be-ready-your-team-is-counting.mp3"
+    }
+   ]
   },
   {
    "n": 6,
@@ -96,7 +128,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-still-picking-teams-the-questions-aren-t.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:16",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Smug and teasing, a cheeky grin, roasting someone in the audience, playful, not angry.: Still picking teams? The questions aren't getting any easier.",
+     "file": "mc-still-picking-teams-the-questions-aren-t.mp3"
+    }
+   ]
   },
   {
    "n": 7,
@@ -108,7 +148,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-grab-your-phone-and-join-a-team.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:16",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Bright and upbeat, quick, keeping the show moving, a smile in the voice.: Grab your phone and join a team!",
+     "file": "mc-grab-your-phone-and-join-a-team.mp3"
+    }
+   ]
   },
   {
    "n": 8,
@@ -120,7 +168,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-pick-your-mascot-it-might-be-the-only-th.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:16",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Smug and teasing, a cheeky grin, roasting someone in the audience, playful, not angry.: Pick your mascot. It might be the only thing you win tonight.",
+     "file": "mc-pick-your-mascot-it-might-be-the-only-th.mp3"
+    }
+   ]
   },
   {
    "n": 9,
@@ -132,7 +188,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-welcome-to-quiz-me-baby.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:16",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels.: Welcome to Quiz Me, Baby!",
+     "file": "mc-welcome-to-quiz-me-baby.mp3"
+    }
+   ]
   },
   {
    "n": 10,
@@ -144,7 +208,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-are-you-ready-to-quiz-me-baby.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:16",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels.: Are you ready to Quiz Me, Baby?!",
+     "file": "mc-are-you-ready-to-quiz-me-baby.mp3"
+    }
+   ]
   },
   {
    "n": 11,
@@ -156,7 +228,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-welcome-welcome-welcome-phones-up-brains.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:16",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels.: Welcome, welcome, welcome! Phones up, brains on, egos at the door.",
+     "file": "mc-welcome-welcome-welcome-phones-up-brains.mp3"
+    }
+   ]
   },
   {
    "n": 12,
@@ -168,7 +248,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-ladies-and-gentlemen-phones-charged-drin.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:16",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels.: Ladies and gentlemen, phones charged, drinks poured? Let's quiz!",
+     "file": "mc-ladies-and-gentlemen-phones-charged-drin.mp3"
+    }
+   ]
   },
   {
    "n": 13,
@@ -180,7 +268,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-friendships-may-end-tonight-that-s-fine.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:16",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Smug and teasing, a cheeky grin, roasting someone in the audience, playful, not angry.: Friendships may end tonight. That's fine. That's the game.",
+     "file": "mc-friendships-may-end-tonight-that-s-fine.mp3"
+    }
+   ]
   },
   {
    "n": 14,
@@ -192,7 +288,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-i-ve-seen-the-questions-some-of-you-are.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:16",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Smug and teasing, a cheeky grin, roasting someone in the audience, playful, not angry.: I've seen the questions. Some of you are not ready.",
+     "file": "mc-i-ve-seen-the-questions-some-of-you-are.mp3"
+    }
+   ]
   },
   {
    "n": 15,
@@ -204,7 +308,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-round-one.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:17",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels.: Round one!",
+     "file": "mc-round-one.mp3"
+    }
+   ]
   },
   {
    "n": 16,
@@ -216,7 +328,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-round-two.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:17",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels.: Round two!",
+     "file": "mc-round-two.mp3"
+    }
+   ]
   },
   {
    "n": 17,
@@ -228,7 +348,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-round-three.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:17",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels.: Round three!",
+     "file": "mc-round-three.mp3"
+    }
+   ]
   },
   {
    "n": 18,
@@ -240,7 +368,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-round-four.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:17",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels.: Round four!",
+     "file": "mc-round-four.mp3"
+    }
+   ]
   },
   {
    "n": 19,
@@ -252,7 +388,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-round-five.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:17",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels.: Round five!",
+     "file": "mc-round-five.mp3"
+    }
+   ]
   },
   {
    "n": 20,
@@ -264,7 +408,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-round-six.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:17",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels.: Round six!",
+     "file": "mc-round-six.mp3"
+    }
+   ]
   },
   {
    "n": 21,
@@ -276,7 +428,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-round-seven.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:17",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels.: Round seven!",
+     "file": "mc-round-seven.mp3"
+    }
+   ]
   },
   {
    "n": 22,
@@ -288,7 +448,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-round-eight.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:17",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels.: Round eight!",
+     "file": "mc-round-eight.mp3"
+    }
+   ]
   },
   {
    "n": 23,
@@ -300,7 +468,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-the-last-round.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:17",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Low and dramatic, slow, building suspense, leaning into the microphone.: The last round!",
+     "file": "mc-the-last-round.mp3"
+    }
+   ]
   },
   {
    "n": 24,
@@ -312,7 +488,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-yes-take-a-bow.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:18",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels.: Yes! Take a bow!",
+     "file": "mc-yes-take-a-bow.mp3"
+    }
+   ]
   },
   {
    "n": 25,
@@ -324,7 +508,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-correct-somebody-s-been-reading.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:18",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Smug and teasing, a cheeky grin, roasting someone in the audience, playful, not angry.: Correct! Somebody's been reading.",
+     "file": "mc-correct-somebody-s-been-reading.mp3"
+    }
+   ]
   },
   {
    "n": 26,
@@ -336,7 +528,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-nailed-it-frame-that-answer.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:18",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Bright and upbeat, quick, keeping the show moving, a smile in the voice.: Nailed it. Frame that answer.",
+     "file": "mc-nailed-it-frame-that-answer.mp3"
+    }
+   ]
   },
   {
    "n": 27,
@@ -344,12 +544,26 @@
    "line": "Ding ding ding!",
    "when": "A right answer (one of six).",
    "style": "Hype",
-   "also": "Stretch only the last 'ding', long.",
+   "also": "Three quick dings like a bell; hold only the last 'ding' a little longer. The whole line takes under 3 seconds.",
    "from": "Imad",
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-ding-ding-ding.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:18",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels. Stretch only the last 'ding', long.: Ding ding ding!",
+     "file": "mc-ding-ding-ding.v1.mp3"
+    },
+    {
+     "v": 2,
+     "at": "2026-12-01 14:27",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels. Three quick dings like a bell; hold only the last 'ding' a little longer. The whole line takes under 3 seconds.: Ding ding ding!",
+     "file": "mc-ding-ding-ding.mp3"
+    }
+   ]
   },
   {
    "n": 28,
@@ -362,7 +576,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-correct-mama-would-be-proud.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:18",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Bright and upbeat, quick, keeping the show moving, a smile in the voice. A short pause between 'Correct!' and 'Mama'.: Correct! Mama would be proud.",
+     "file": "mc-correct-mama-would-be-proud.mp3"
+    }
+   ]
   },
   {
    "n": 29,
@@ -375,7 +597,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-that-s-the-one-smooth-very-smooth.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:18",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Bright and upbeat, quick, keeping the show moving, a smile in the voice. A pause between 'Smooth.' and 'Very smooth.': That's the one! Smooth. Very smooth.",
+     "file": "mc-that-s-the-one-smooth-very-smooth.mp3"
+    }
+   ]
   },
   {
    "n": 30,
@@ -387,7 +617,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-oh-no-no-no-no.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:18",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Flat and deadpan, completely unimpressed, no excitement at all, slow, almost bored.: Oh no. No, no, no.",
+     "file": "mc-oh-no-no-no-no.mp3"
+    }
+   ]
   },
   {
    "n": 31,
@@ -399,7 +637,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-wrong-but-said-with-such-confidence.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:18",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Smug and teasing, a cheeky grin, roasting someone in the audience, playful, not angry.: Wrong! But said with such confidence.",
+     "file": "mc-wrong-but-said-with-such-confidence.mp3"
+    }
+   ]
   },
   {
    "n": 32,
@@ -412,7 +658,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-that-s-a-choice.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:18",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Flat and deadpan, completely unimpressed, no excitement at all, slow, almost bored. Stretch the 's' of 'That's', then a little pause before 'a choice'.: That's… a choice.",
+     "file": "mc-that-s-a-choice.mp3"
+    }
+   ]
   },
   {
    "n": 33,
@@ -424,7 +678,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-incorrect-somebody-s-teacher-is-crying-s.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:19",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Mock disappointment, a sigh in the voice, like a let-down teacher shaking his head.: Incorrect. Somebody's teacher is crying somewhere.",
+     "file": "mc-incorrect-somebody-s-teacher-is-crying-s.mp3"
+    }
+   ]
   },
   {
    "n": 34,
@@ -436,7 +698,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-not-quite-not-even-the-same-continent.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:19",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Smug and teasing, a cheeky grin, roasting someone in the audience, playful, not angry.: Not quite. Not even the same continent.",
+     "file": "mc-not-quite-not-even-the-same-continent.mp3"
+    }
+   ]
   },
   {
    "n": 35,
@@ -448,7 +718,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-wrong-you-need-to-go-back-to-school.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:19",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Smug and teasing, a cheeky grin, roasting someone in the audience, playful, not angry.: Wrong! You need to go back to school.",
+     "file": "mc-wrong-you-need-to-go-back-to-school.mp3"
+    }
+   ]
   },
   {
    "n": 36,
@@ -460,7 +738,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-hmm-no-hard-no.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:19",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Flat and deadpan, completely unimpressed, no excitement at all, slow, almost bored.: Hmm. No. Hard no.",
+     "file": "mc-hmm-no-hard-no.mp3"
+    }
+   ]
   },
   {
    "n": 37,
@@ -472,7 +758,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-ten-seconds.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:19",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Fast and urgent, the clock running out, pressing.: Ten seconds!",
+     "file": "mc-ten-seconds.mp3"
+    }
+   ]
   },
   {
    "n": 38,
@@ -484,7 +778,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-time-the-clock-waits-for-no-one-especial.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:19",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Smug and teasing, a cheeky grin, roasting someone in the audience, playful, not angry.: Time! The clock waits for no one. Especially not you.",
+     "file": "mc-time-the-clock-waits-for-no-one-especial.mp3"
+    }
+   ]
   },
   {
    "n": 39,
@@ -496,7 +798,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-too-slow.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:19",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Smug and teasing, a cheeky grin, roasting someone in the audience, playful, not angry.: Too slow!",
+     "file": "mc-too-slow.mp3"
+    }
+   ]
   },
   {
    "n": 40,
@@ -508,7 +818,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-time-s-up-somewhere-a-snail-is-laughing.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:19",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Flat and deadpan, completely unimpressed, no excitement at all, slow, almost bored.: Time's up. Somewhere, a snail is laughing.",
+     "file": "mc-time-s-up-somewhere-a-snail-is-laughing.mp3"
+    }
+   ]
   },
   {
    "n": 41,
@@ -520,7 +838,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-nobody-not-one-the-question-wins.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:20",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Flat and deadpan, completely unimpressed, no excitement at all, slow, almost bored.: Nobody. Not one. The question wins.",
+     "file": "mc-nobody-not-one-the-question-wins.mp3"
+    }
+   ]
   },
   {
    "n": 42,
@@ -532,7 +858,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-nobody-got-it-everybody-loses-wonderful.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:20",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Smug and teasing, a cheeky grin, roasting someone in the audience, playful, not angry.: Nobody got it! Everybody loses! Wonderful!",
+     "file": "mc-nobody-got-it-everybody-loses-wonderful.mp3"
+    }
+   ]
   },
   {
    "n": 43,
@@ -544,7 +878,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-wow-total-silence-beautiful.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:22",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Flat and deadpan, completely unimpressed, no excitement at all, slow, almost bored.: Wow. Total silence. Beautiful.",
+     "file": "mc-wow-total-silence-beautiful.mp3"
+    }
+   ]
   },
   {
    "n": 44,
@@ -556,7 +898,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-everybody-got-it-look-at-you-all-geniuse.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:22",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels.: Everybody got it! Look at you, all geniuses tonight.",
+     "file": "mc-everybody-got-it-look-at-you-all-geniuse.mp3"
+    }
+   ]
   },
   {
    "n": 45,
@@ -568,7 +918,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-too-easy-the-next-one-s-going-to-hurt.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:22",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Smug and teasing, a cheeky grin, roasting someone in the audience, playful, not angry.: Too easy. The next one's going to hurt.",
+     "file": "mc-too-easy-the-next-one-s-going-to-hurt.mp3"
+    }
+   ]
   },
   {
    "n": 46,
@@ -580,7 +938,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-steal-time.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:22",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels.: Steal time!",
+     "file": "mc-steal-time.mp3"
+    }
+   ]
   },
   {
    "n": 47,
@@ -592,7 +958,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-the-door-is-open-walk-right-in.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:23",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Smug and teasing, a cheeky grin, roasting someone in the audience, playful, not angry.: The door is open. Walk right in!",
+     "file": "mc-the-door-is-open-walk-right-in.mp3"
+    }
+   ]
   },
   {
    "n": 48,
@@ -604,7 +978,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-stolen-daylight-robbery.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:23",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Gasping and scandalised, like he can't believe what he just saw.: Stolen! Daylight robbery!",
+     "file": "mc-stolen-daylight-robbery.mp3"
+    }
+   ]
   },
   {
    "n": 49,
@@ -616,7 +998,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-thief-brilliant-brilliant-thief.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:23",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels.: Thief! Brilliant, brilliant thief.",
+     "file": "mc-thief-brilliant-brilliant-thief.mp3"
+    }
+   ]
   },
   {
    "n": 50,
@@ -628,7 +1018,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-missed-the-steal-the-point-floats-away-i.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:23",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Flat and deadpan, completely unimpressed, no excitement at all, slow, almost bored.: Missed the steal. The point floats away into the night.",
+     "file": "mc-missed-the-steal-the-point-floats-away-i.mp3"
+    }
+   ]
   },
   {
    "n": 51,
@@ -640,7 +1038,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-plot-twist-new-leaders.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:23",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Gasping and scandalised, like he can't believe what he just saw.: Plot twist! New leaders!",
+     "file": "mc-plot-twist-new-leaders.mp3"
+    }
+   ]
   },
   {
    "n": 52,
@@ -652,7 +1058,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-oh-the-tables-have-turned.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:23",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels.: Oh, the tables have turned!",
+     "file": "mc-oh-the-tables-have-turned.mp3"
+    }
+   ]
   },
   {
    "n": 53,
@@ -664,7 +1078,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-it-s-tight-nobody-breathe.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:23",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Low and dramatic, slow, building suspense, leaning into the microphone.: It's tight! Nobody breathe.",
+     "file": "mc-it-s-tight-nobody-breathe.mp3"
+    }
+   ]
   },
   {
    "n": 54,
@@ -676,7 +1098,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-neck-and-neck-my-heart-can-t-take-this.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:23",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Low and dramatic, slow, building suspense, leaning into the microphone.: Neck and neck! My heart can't take this.",
+     "file": "mc-neck-and-neck-my-heart-can-t-take-this.mp3"
+    }
+   ]
   },
   {
    "n": 55,
@@ -688,7 +1118,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-tied-it-s-anybody-s-night.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:23",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Low and dramatic, slow, building suspense, leaning into the microphone.: Tied! It's anybody's night.",
+     "file": "mc-tied-it-s-anybody-s-night.mp3"
+    }
+   ]
   },
   {
    "n": 56,
@@ -700,7 +1138,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-that-s-not-a-gap-that-s-a-canyon.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:24",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Smug and teasing, a cheeky grin, roasting someone in the audience, playful, not angry.: That's not a gap. That's a canyon.",
+     "file": "mc-that-s-not-a-gap-that-s-a-canyon.mp3"
+    }
+   ]
   },
   {
    "n": 57,
@@ -712,7 +1158,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-that-s-a-massacre.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:24",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Gasping and scandalised, like he can't believe what he just saw.: That's a massacre!",
+     "file": "mc-that-s-a-massacre.mp3"
+    }
+   ]
   },
   {
    "n": 58,
@@ -724,7 +1178,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-game-over-did-that-hurt-it-looked-like-i.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:24",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Smug and teasing, a cheeky grin, roasting someone in the audience, playful, not angry.: Game over. Did that hurt? It looked like it hurt.",
+     "file": "mc-game-over-did-that-hurt-it-looked-like-i.mp3"
+    }
+   ]
   },
   {
    "n": 59,
@@ -736,7 +1198,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-tied-points-for-everyone-glory-for-nobod.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:24",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Flat and deadpan, completely unimpressed, no excitement at all, slow, almost bored.: Tied! Points for everyone, glory for nobody.",
+     "file": "mc-tied-points-for-everyone-glory-for-nobod.mp3"
+    }
+   ]
   },
   {
    "n": 60,
@@ -748,7 +1218,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-last-place-somebody-bring-them-a-tissue.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:24",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Smug and teasing, a cheeky grin, roasting someone in the audience, playful, not angry.: Last place. Somebody bring them a tissue.",
+     "file": "mc-last-place-somebody-bring-them-a-tissue.mp3"
+    }
+   ]
   },
   {
    "n": 61,
@@ -760,7 +1238,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-at-the-bottom-of-the-table-enjoying-the.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:24",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Smug and teasing, a cheeky grin, roasting someone in the audience, playful, not angry.: At the bottom of the table, enjoying the view.",
+     "file": "mc-at-the-bottom-of-the-table-enjoying-the.mp3"
+    }
+   ]
   },
   {
    "n": 62,
@@ -772,7 +1258,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-don-t-look-at-the-scores-seriously-don-t.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:24",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Smug and teasing, a cheeky grin, roasting someone in the audience, playful, not angry.: Don't look at the scores. Seriously, don't.",
+     "file": "mc-don-t-look-at-the-scores-seriously-don-t.mp3"
+    }
+   ]
   },
   {
    "n": 63,
@@ -784,7 +1278,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-last-place-but-first-place-in-our-hearts.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:24",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Smug and teasing, a cheeky grin, roasting someone in the audience, playful, not angry.: Last place… but first place in our hearts. Not really.",
+     "file": "mc-last-place-but-first-place-in-our-hearts.mp3"
+    }
+   ]
   },
   {
    "n": 64,
@@ -796,7 +1298,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-some-teams-are-climbing-some-teams-are-j.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:25",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Flat and deadpan, completely unimpressed, no excitement at all, slow, almost bored.: Some teams are climbing. Some teams are just… there.",
+     "file": "mc-some-teams-are-climbing-some-teams-are-j.mp3"
+    }
+   ]
   },
   {
    "n": 65,
@@ -808,7 +1318,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-sudden-death-one-question-one-winner-one.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:25",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Low and dramatic, slow, building suspense, leaning into the microphone.: Sudden death! One question. One winner. One very sad team.",
+     "file": "mc-sudden-death-one-question-one-winner-one.mp3"
+    }
+   ]
   },
   {
    "n": 66,
@@ -820,7 +1338,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-tied-first-right-answer-wins-it-all-no-p.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:25",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Low and dramatic, slow, building suspense, leaning into the microphone.: Tied! First right answer wins it all. No pressure. All the pressure.",
+     "file": "mc-tied-first-right-answer-wins-it-all-no-p.mp3"
+    }
+   ]
   },
   {
    "n": 67,
@@ -832,7 +1358,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-champions-unbearable-champions.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:25",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. A booming, triumphant announcer crowning a champion, over the top, every word big.: Champions! Unbearable! Champions!",
+     "file": "mc-champions-unbearable-champions.mp3"
+    }
+   ]
   },
   {
    "n": 68,
@@ -844,7 +1378,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-congratulations-you-proud-geek.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:25",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. A booming, triumphant announcer crowning a champion, over the top, every word big.: Congratulations! You proud geek!",
+     "file": "mc-congratulations-you-proud-geek.mp3"
+    }
+   ]
   },
   {
    "n": 69,
@@ -856,7 +1398,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-victory-somebody-tell-the-neighbours.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:25",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. A booming, triumphant announcer crowning a champion, over the top, every word big.: Victory! Somebody tell the neighbours.",
+     "file": "mc-victory-somebody-tell-the-neighbours.mp3"
+    }
+   ]
   },
   {
    "n": 70,
@@ -868,7 +1418,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-a-draw-everybody-wins-nobody-wins.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:25",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels.: A draw! Everybody wins! Nobody wins!",
+     "file": "mc-a-draw-everybody-wins-nobody-wins.mp3"
+    }
+   ]
   },
   {
    "n": 71,
@@ -880,7 +1438,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-you-were-great-not-good-enough-but-great.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:25",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Smug and teasing, a cheeky grin, roasting someone in the audience, playful, not angry.: You were great. Not good enough, but great.",
+     "file": "mc-you-were-great-not-good-enough-but-great.mp3"
+    }
+   ]
   },
   {
    "n": 72,
@@ -892,7 +1458,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-thank-you-for-playing-quiz-me-baby-good.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:25",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Warm and relaxed, smiling, a friendly goodbye.: Thank you for playing Quiz Me, Baby! Good night!",
+     "file": "mc-thank-you-for-playing-quiz-me-baby-good.mp3"
+    }
+   ]
   },
   {
    "n": 73,
@@ -904,7 +1478,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-oh-that-s-embarrassing.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:25",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Flat and deadpan, completely unimpressed, no excitement at all, slow, almost bored.: Oh, that's embarrassing.",
+     "file": "mc-oh-that-s-embarrassing.mp3"
+    }
+   ]
   },
   {
    "n": 74,
@@ -916,7 +1498,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-somebody-call-their-parents.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:26",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Smug and teasing, a cheeky grin, roasting someone in the audience, playful, not angry.: Somebody call their parents.",
+     "file": "mc-somebody-call-their-parents.mp3"
+    }
+   ]
   },
   {
    "n": 75,
@@ -928,7 +1518,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-i-m-not-angry-i-m-just-disappointed.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:26",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Mock disappointment, a sigh in the voice, like a let-down teacher shaking his head.: I'm not angry. I'm just disappointed.",
+     "file": "mc-i-m-not-angry-i-m-just-disappointed.mp3"
+    }
+   ]
   },
   {
    "n": 76,
@@ -940,7 +1538,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-who-taught-you-that-get-a-refund.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:26",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Smug and teasing, a cheeky grin, roasting someone in the audience, playful, not angry.: Who taught you that? Get a refund.",
+     "file": "mc-who-taught-you-that-get-a-refund.mp3"
+    }
+   ]
   },
   {
    "n": 77,
@@ -952,7 +1558,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-that-answer-should-be-illegal.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:26",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Gasping and scandalised, like he can't believe what he just saw.: That answer should be illegal.",
+     "file": "mc-that-answer-should-be-illegal.mp3"
+    }
+   ]
   },
   {
    "n": 78,
@@ -964,7 +1578,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-pressure-can-you-feel-it.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:26",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Low and dramatic, slow, building suspense, leaning into the microphone.: Pressure! Can you feel it?",
+     "file": "mc-pressure-can-you-feel-it.mp3"
+    }
+   ]
   },
   {
    "n": 79,
@@ -976,7 +1598,15 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-let-s-go.mp3",
-   "status": "to make"
+   "status": "made",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 14:26",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels.: Let's go!",
+     "file": "mc-let-s-go.mp3"
+    }
+   ]
   },
   {
    "n": 80,

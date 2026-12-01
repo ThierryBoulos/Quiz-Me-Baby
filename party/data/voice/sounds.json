@@ -1,582 +1,4235 @@
 {
- "about": "The game's sounds and music: every sound, when it plays, how it's made, and its file. docs/VOICE.md says how it all works.",
- "service": "ElevenLabs (sound effects: /v1/sound-generation; music: /v1/music). The key is a network secret on the cloud environment.",
+ "about": "The game's sounds and music: every sound, when it plays, the three descriptions it's made from (options a, b, c: the owner picks one), and its files. docs/VOICE.md says how it all works.",
+ "service": "ElevenLabs. Effects: /v1/sound-generation, model eleven_text_to_sound_v3, prompt_influence 0.55, made on the Starter plan (commercial licence). Music: /v1/music. The key is a network secret on the cloud environment.",
  "sounds": [
   {
-   "id": "s-jingle",
-   "name": "Game title jingle",
-   "when": "A mini-game's or round's title comes up.",
-   "make": "Short bright TV game show jingle, punchy brass and synth, upbeat, ends on a hit",
-   "seconds": 2,
+   "id": "s-open",
+   "name": "Show opening",
+   "when": "The night starts, with \"Welcome to Quiz Me, Baby!\".",
+   "group": "The show and its titles",
    "kind": "effect",
-   "group": "Game sounds, to replace",
-   "file": "party/public/sounds/s-jingle.mp3",
-   "status": "made",
-   "versions": [
+   "replaces": "jingle",
+   "seconds": 5,
+   "options": [
     {
-     "v": 1,
-     "at": "2026-12-01",
-     "file": "s-jingle.mp3"
+     "k": "a",
+     "make": "Big brassy TV game show opening theme sting, punchy horn section and live drums, bright and exciting, building to a final triumphant hit with a cymbal crash and a short reverb tail, studio recording",
+     "file": "party/public/sounds/s-open.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:21",
+       "make": "Big brassy TV game show opening theme sting, punchy horn section and live drums, bright and exciting, building to a final triumphant hit with a cymbal crash and a short reverb tail, studio recording",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 3.4,
+       "credits": 50
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Retro 1970s game show intro fanfare, funky wah guitar, brass stabs and a timpani roll, glamorous and showy, ending on one big sustained chord",
+     "file": "party/public/sounds/s-open.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:21",
+       "make": "Retro 1970s game show intro fanfare, funky wah guitar, brass stabs and a timpani roll, glamorous and showy, ending on one big sustained chord",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 3.4,
+       "credits": 50
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Modern prime-time quiz show opener, shimmering synth riser into a bold orchestral hit with sparkling chimes, dramatic and glossy, clean ending",
+     "file": "party/public/sounds/s-open.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:21",
+       "make": "Modern prime-time quiz show opener, shimmering synth riser into a bold orchestral hit with sparkling chimes, dramatic and glossy, clean ending",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 3.55,
+       "credits": 50
+      }
+     ]
     }
-   ]
+   ],
+   "picked": null
+  },
+  {
+   "id": "s-stab",
+   "name": "A game's title",
+   "when": "A round's or a mini-game's title comes up.",
+   "group": "The show and its titles",
+   "kind": "effect",
+   "replaces": "stab",
+   "seconds": 2.5,
+   "options": [
+    {
+     "k": "a",
+     "make": "Three bright rising brass stabs, classic game show title sting, tight horn section, the last hit rings out with a cymbal shimmer",
+     "file": "party/public/sounds/s-stab.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:21",
+       "make": "Three bright rising brass stabs, classic game show title sting, tight horn section, the last hit rings out with a cymbal shimmer",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.72,
+       "credits": 25
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Short punchy big band hit, a snare roll into a 'ta-da' brass chord, showbiz, natural room reverb",
+     "file": "party/public/sounds/s-stab.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:21",
+       "make": "Short punchy big band hit, a snare roll into a 'ta-da' brass chord, showbiz, natural room reverb",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.46,
+       "credits": 25
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Sparkling synth and brass flourish, a quick upward run into a bold stinger chord, glossy TV quiz show bumper",
+     "file": "party/public/sounds/s-stab.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:21",
+       "make": "Sparkling synth and brass flourish, a quick upward run into a bold stinger chord, glossy TV quiz show bumper",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.62,
+       "credits": 25
+      }
+     ]
+    }
+   ],
+   "picked": null
+  },
+  {
+   "id": "s-curtain",
+   "name": "Curtains open",
+   "when": "A mini-game opens: the red curtains part.",
+   "group": "The show and its titles",
+   "kind": "effect",
+   "replaces": "new",
+   "seconds": 2.5,
+   "options": [
+    {
+     "k": "a",
+     "make": "Heavy velvet theatre curtains sliding open on a metal rail, soft fabric swish and smooth rollers, close recording, quiet theatre ambience",
+     "file": "party/public/sounds/s-curtain.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:21",
+       "make": "Heavy velvet theatre curtains sliding open on a metal rail, soft fabric swish and smooth rollers, close recording, quiet theatre ambience",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.12,
+       "credits": 25
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Stage curtain drawn open quickly, a rope pulley creak and a thick cloth whoosh, then settling",
+     "file": "party/public/sounds/s-curtain.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:21",
+       "make": "Stage curtain drawn open quickly, a rope pulley creak and a thick cloth whoosh, then settling",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.38,
+       "credits": 25
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Theatrical curtain reveal, fast fabric swoosh with a magical shimmer rising underneath, ending in a soft sparkle",
+     "file": "party/public/sounds/s-curtain.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:21",
+       "make": "Theatrical curtain reveal, fast fabric swoosh with a magical shimmer rising underneath, ending in a soft sparkle",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.54,
+       "credits": 25
+      }
+     ]
+    }
+   ],
+   "picked": null
+  },
+  {
+   "id": "s-spotlight",
+   "name": "Spotlights on",
+   "when": "A round of questions opens: the two spotlights sweep in.",
+   "group": "The show and its titles",
+   "kind": "effect",
+   "replaces": "new",
+   "seconds": 2.5,
+   "options": [
+    {
+     "k": "a",
+     "make": "Big stage spotlight switching on with a heavy electrical clunk and a deep hum, echo in a large empty theatre",
+     "file": "party/public/sounds/s-spotlight.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:21",
+       "make": "Big stage spotlight switching on with a heavy electrical clunk and a deep hum, echo in a large empty theatre",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.48,
+       "credits": 25
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Two stadium floodlights powering on one after the other, ka-chunk, ka-chunk, electric buzz fading out",
+     "file": "party/public/sounds/s-spotlight.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:21",
+       "make": "Two stadium floodlights powering on one after the other, ka-chunk, ka-chunk, electric buzz fading out",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.4,
+       "credits": 25
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Cinematic light sweep, a bright airy swoosh passing from left to right with a soft high shimmer tail",
+     "file": "party/public/sounds/s-spotlight.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:21",
+       "make": "Cinematic light sweep, a bright airy swoosh passing from left to right with a soft high shimmer tail",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.67,
+       "credits": 25
+      }
+     ]
+    }
+   ],
+   "picked": null
+  },
+  {
+   "id": "s-start",
+   "name": "The game starts",
+   "when": "The host taps Start.",
+   "group": "The show and its titles",
+   "kind": "effect",
+   "replaces": "new",
+   "seconds": 3,
+   "options": [
+    {
+     "k": "a",
+     "make": "Huge show-starting riser, a rising whoosh and drum build exploding into a brass hit, here we go, big finish with reverb tail",
+     "file": "party/public/sounds/s-start.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:21",
+       "make": "Huge show-starting riser, a rising whoosh and drum build exploding into a brass hit, here we go, big finish with reverb tail",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.77,
+       "credits": 30
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Sports arena air horn blast followed by a punchy drum fill, kick-off energy",
+     "file": "party/public/sounds/s-start.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:21",
+       "make": "Sports arena air horn blast followed by a punchy drum fill, kick-off energy",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.72,
+       "credits": 30
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Stage lights powering up in sequence, rising electric hum into a big orchestral hit",
+     "file": "party/public/sounds/s-start.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:21",
+       "make": "Stage lights powering up in sequence, rising electric hum into a big orchestral hit",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.96,
+       "credits": 30
+      }
+     ]
+    }
+   ],
+   "picked": null
   },
   {
    "id": "s-correct",
    "name": "Right answer",
    "when": "RIGHT goes up.",
-   "make": "Cheerful game show correct-answer chime, bright bell ding with a sparkle",
-   "seconds": 1,
+   "group": "Answers",
    "kind": "effect",
-   "group": "Game sounds, to replace",
-   "file": "party/public/sounds/s-correct.mp3",
-   "status": "made",
-   "versions": [
+   "replaces": "correct",
+   "seconds": 2,
+   "options": [
     {
-     "v": 1,
-     "at": "2026-12-01",
-     "file": "s-correct.mp3"
+     "k": "a",
+     "make": "Classic game show correct answer bell, two bright ascending ding-ding tones, clean and cheerful, natural ringing decay",
+     "file": "party/public/sounds/s-correct.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:20",
+       "make": "Classic game show correct answer bell, two bright ascending ding-ding tones, clean and cheerful, natural ringing decay",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.36,
+       "credits": 20
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Happy sparkling chime arpeggio rising quickly, glockenspiel and small bells, positive win sound, shimmering tail",
+     "file": "party/public/sounds/s-correct.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:20",
+       "make": "Happy sparkling chime arpeggio rising quickly, glockenspiel and small bells, positive win sound, shimmering tail",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.65,
+       "credits": 20
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Bright marimba and soft synth success jingle, three quick upward notes ending on a warm chord, friendly, gentle reverb",
+     "file": "party/public/sounds/s-correct.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:20",
+       "make": "Bright marimba and soft synth success jingle, three quick upward notes ending on a warm chord, friendly, gentle reverb",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.49,
+       "credits": 20
+      }
+     ]
     }
-   ]
+   ],
+   "picked": null
   },
   {
    "id": "s-wrong",
    "name": "Wrong answer",
    "when": "WRONG goes up.",
-   "make": "Comedic game show wrong-answer buzzer, low double buzz",
-   "seconds": 1,
+   "group": "Answers",
    "kind": "effect",
-   "group": "Game sounds, to replace",
-   "file": "party/public/sounds/s-wrong.mp3",
-   "status": "made",
-   "versions": [
+   "replaces": "wrong",
+   "seconds": 2,
+   "options": [
     {
-     "v": 1,
-     "at": "2026-12-01",
-     "file": "s-wrong.mp3"
+     "k": "a",
+     "make": "Classic game show wrong answer buzzer, harsh low double buzz, bzzt-bzzt, loud and short, a little studio room echo",
+     "file": "party/public/sounds/s-wrong.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:21",
+       "make": "Classic game show wrong answer buzzer, harsh low double buzz, bzzt-bzzt, loud and short, a little studio room echo",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 0.99,
+       "credits": 20
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Comedy fail sound, two descending wah-wah notes on a muted trumpet, playful, not sad",
+     "file": "party/public/sounds/s-wrong.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:21",
+       "make": "Comedy fail sound, two descending wah-wah notes on a muted trumpet, playful, not sad",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.91,
+       "credits": 20
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Dull low thud with a descending synth tone, bwomp, a soft negative game sound, gentle not harsh",
+     "file": "party/public/sounds/s-wrong.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:21",
+       "make": "Dull low thud with a descending synth tone, bwomp, a soft negative game sound, gentle not harsh",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.36,
+       "credits": 20
+      }
+     ]
     }
-   ]
+   ],
+   "picked": null
   },
   {
-   "id": "s-alarm",
-   "name": "Time's up",
-   "when": "The clock reaches zero.",
-   "make": "Game show time's-up buzzer alarm, loud and short",
-   "seconds": 1.5,
+   "id": "s-nobody",
+   "name": "Nobody got it",
+   "when": "Nobody got it: the tumbleweed rolls across.",
+   "group": "Answers",
    "kind": "effect",
-   "group": "Game sounds, to replace",
-   "file": "party/public/sounds/s-alarm.mp3",
-   "status": "made",
-   "versions": [
+   "replaces": "new",
+   "seconds": 4,
+   "options": [
     {
-     "v": 1,
-     "at": "2026-12-01",
-     "file": "s-alarm.mp3"
+     "k": "a",
+     "make": "Lonely desert wind blowing with a dry tumbleweed rustling past, western, empty, fading away",
+     "file": "party/public/sounds/s-nobody.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:21",
+       "make": "Lonely desert wind blowing with a dry tumbleweed rustling past, western, empty, fading away",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.61,
+       "credits": 40
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Spaghetti western two-note whistle melody over quiet wind, comedic awkward silence",
+     "file": "party/public/sounds/s-nobody.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:21",
+       "make": "Spaghetti western two-note whistle melody over quiet wind, comedic awkward silence",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 3.21,
+       "credits": 40
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Crickets chirping in an awkward silence with a single distant cough, comedic empty room",
+     "file": "party/public/sounds/s-nobody.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:21",
+       "make": "Crickets chirping in an awkward silence with a single distant cough, comedic empty room",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 3.53,
+       "credits": 40
+      }
+     ]
     }
-   ]
+   ],
+   "picked": null
+  },
+  {
+   "id": "s-everybody",
+   "name": "Everybody got it",
+   "when": "Everybody got it: the spotlights and confetti.",
+   "group": "Answers",
+   "kind": "effect",
+   "replaces": "new",
+   "seconds": 3,
+   "options": [
+    {
+     "k": "a",
+     "make": "Two confetti cannons firing with loud air pops, then paper confetti fluttering down and a party horn toot",
+     "file": "party/public/sounds/s-everybody.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:21",
+       "make": "Two confetti cannons firing with loud air pops, then paper confetti fluttering down and a party horn toot",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 3.11,
+       "credits": 30
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Party popper bursts with a bright celebratory chime flourish, festive and sparkling",
+     "file": "party/public/sounds/s-everybody.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:21",
+       "make": "Party popper bursts with a bright celebratory chime flourish, festive and sparkling",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.7,
+       "credits": 30
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Champagne cork pop and fizz with a small crowd cheering 'yay' and a glittery shimmer",
+     "file": "party/public/sounds/s-everybody.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:21",
+       "make": "Champagne cork pop and fizz with a small crowd cheering 'yay' and a glittery shimmer",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.74,
+       "credits": 30
+      }
+     ]
+    }
+   ],
+   "picked": null
   },
   {
    "id": "s-tick",
    "name": "Clock tick",
-   "when": "Each of the clock's last seconds.",
-   "make": "Single crisp clock tick, close and dry",
-   "seconds": 0.3,
+   "when": "Each of the last 10 seconds.",
+   "group": "The clock",
    "kind": "effect",
-   "group": "Game sounds, to replace",
-   "file": "party/public/sounds/s-tick.mp3",
-   "status": "made",
-   "versions": [
+   "replaces": "tick",
+   "seconds": 0.6,
+   "single": true,
+   "options": [
     {
-     "v": 1,
-     "at": "2026-12-01",
-     "file": "s-tick.mp3"
+     "k": "a",
+     "make": "Single crisp mechanical stopwatch tick, close-miked, dry, a tiny natural decay",
+     "file": "party/public/sounds/s-tick.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:20",
+       "make": "Single crisp mechanical stopwatch tick, close-miked, dry, a tiny natural decay",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 0.5,
+       "credits": 6
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Single tense woodblock tick with a slight reverb, game show countdown",
+     "file": "party/public/sounds/s-tick.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:20",
+       "make": "Single tense woodblock tick with a slight reverb, game show countdown",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 0.47,
+       "credits": 6
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Single soft electronic countdown blip, a short high beep with a quick fade",
+     "file": "party/public/sounds/s-tick.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:20",
+       "make": "Single soft electronic countdown blip, a short high beep with a quick fade",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 0.44,
+       "credits": 6
+      }
+     ]
     }
-   ]
+   ],
+   "picked": null
+  },
+  {
+   "id": "s-tick-last",
+   "name": "The last 3 seconds",
+   "when": "Each of the last 3 seconds, in place of the tick.",
+   "group": "The clock",
+   "kind": "effect",
+   "replaces": "new",
+   "seconds": 0.8,
+   "single": true,
+   "options": [
+    {
+     "k": "a",
+     "make": "Single urgent high-pitched countdown beep, sharp and loud, alarm-like, short ring",
+     "file": "party/public/sounds/s-tick-last.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:21",
+       "make": "Single urgent high-pitched countdown beep, sharp and loud, alarm-like, short ring",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 0.84,
+       "credits": 8
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Single heavy clock tock with a deep heartbeat thump underneath, tense",
+     "file": "party/public/sounds/s-tick-last.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:21",
+       "make": "Single heavy clock tock with a deep heartbeat thump underneath, tense",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 0.81,
+       "credits": 8
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Single metallic clock strike with a short tense shimmer, dramatic",
+     "file": "party/public/sounds/s-tick-last.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:22",
+       "make": "Single metallic clock strike with a short tense shimmer, dramatic",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 0.6,
+       "credits": 8
+      }
+     ]
+    }
+   ],
+   "picked": null
+  },
+  {
+   "id": "s-timesup",
+   "name": "Time's up",
+   "when": "The clock reaches zero.",
+   "group": "The clock",
+   "kind": "effect",
+   "replaces": "alarm",
+   "seconds": 2.5,
+   "options": [
+    {
+     "k": "a",
+     "make": "Game show time's up buzzer, one long loud descending electronic honk, final, with studio echo",
+     "file": "party/public/sounds/s-timesup.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:22",
+       "make": "Game show time's up buzzer, one long loud descending electronic honk, final, with studio echo",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.57,
+       "credits": 25
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Three descending chime notes, bing bong bung, an end-of-timer bell, clear and final, ringing out",
+     "file": "party/public/sounds/s-timesup.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:22",
+       "make": "Three descending chime notes, bing bong bung, an end-of-timer bell, clear and final, ringing out",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.85,
+       "credits": 25
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Wind-up alarm clock bell ringing briefly then stopped by a dull thud, comedic time's up",
+     "file": "party/public/sounds/s-timesup.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:22",
+       "make": "Wind-up alarm clock bell ringing briefly then stopped by a dull thud, comedic time's up",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.27,
+       "credits": 25
+      }
+     ]
+    }
+   ],
+   "picked": null
   },
   {
    "id": "s-drumroll",
    "name": "Drumroll",
-   "when": "Just before an answer is revealed.",
-   "make": "Rising snare drumroll building tension, no final hit",
+   "when": "Just before an answer is shown.",
+   "group": "Reveals and twists",
+   "kind": "effect",
+   "replaces": "drumroll",
    "seconds": 3,
-   "kind": "effect",
-   "group": "Game sounds, to replace",
-   "file": "party/public/sounds/s-drumroll.mp3",
-   "status": "made",
-   "versions": [
+   "options": [
     {
-     "v": 1,
-     "at": "2026-12-01",
-     "file": "s-drumroll.mp3"
+     "k": "a",
+     "make": "Tight snare drumroll building in volume, ending with a single cymbal crash, live drum kit, studio recording",
+     "file": "party/public/sounds/s-drumroll.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:20",
+       "make": "Tight snare drumroll building in volume, ending with a single cymbal crash, live drum kit, studio recording",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 3.0,
+       "credits": 30
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Orchestral timpani roll rising in tension, swelling crescendo into one big boom hit",
+     "file": "party/public/sounds/s-drumroll.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:20",
+       "make": "Orchestral timpani roll rising in tension, swelling crescendo into one big boom hit",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.77,
+       "credits": 30
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Fast suspense riser with ticking and a rising synth whoosh, ending in a deep impact, modern quiz show reveal",
+     "file": "party/public/sounds/s-drumroll.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:20",
+       "make": "Fast suspense riser with ticking and a rising synth whoosh, ending in a deep impact, modern quiz show reveal",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.99,
+       "credits": 30
+      }
+     ]
     }
-   ]
+   ],
+   "picked": null
   },
   {
-   "id": "s-stab",
-   "name": "Dramatic sting",
-   "when": "A big moment: a lead change, sudden death.",
-   "make": "Dramatic orchestral stab, game show tension sting",
+   "id": "s-reveal",
+   "name": "A card flips over",
+   "when": "Fool Me Twice: each answer's card comes up.",
+   "group": "Reveals and twists",
+   "kind": "effect",
+   "replaces": "new",
+   "seconds": 1.2,
+   "single": true,
+   "options": [
+    {
+     "k": "a",
+     "make": "Single playing card flipped over onto a table with a snappy flick and a tiny magical sparkle",
+     "file": "party/public/sounds/s-reveal.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:22",
+       "make": "Single playing card flipped over onto a table with a snappy flick and a tiny magical sparkle",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 0.39,
+       "credits": 12
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Quick paper whoosh and flip with a soft pop, a clean card reveal",
+     "file": "party/public/sounds/s-reveal.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:22",
+       "make": "Quick paper whoosh and flip with a soft pop, a clean card reveal",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 0.52,
+       "credits": 12
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Wooden game tile flipping over with a clack, close and dry",
+     "file": "party/public/sounds/s-reveal.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:22",
+       "make": "Wooden game tile flipping over with a clack, close and dry",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 0.81,
+       "credits": 12
+      }
+     ]
+    }
+   ],
+   "picked": null
+  },
+  {
+   "id": "s-dropaway",
+   "name": "A wrong answer drops away",
+   "when": "Majority Rules and the 3-8 reveal: a wrong answer drops away.",
+   "group": "Reveals and twists",
+   "kind": "effect",
+   "replaces": "new",
    "seconds": 1.5,
-   "kind": "effect",
-   "group": "Game sounds, to replace",
-   "file": "party/public/sounds/s-stab.mp3",
-   "status": "made",
-   "versions": [
+   "options": [
     {
-     "v": 1,
-     "at": "2026-12-01",
-     "file": "s-stab.mp3"
+     "k": "a",
+     "make": "Short descending slide whistle, cartoon drop, quick and falling away",
+     "file": "party/public/sounds/s-dropaway.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:22",
+       "make": "Short descending slide whistle, cartoon drop, quick and falling away",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.46,
+       "credits": 15
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Soft downward whoosh with a muffled thump at the end, something sliding off screen",
+     "file": "party/public/sounds/s-dropaway.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:22",
+       "make": "Soft downward whoosh with a muffled thump at the end, something sliding off screen",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.07,
+       "credits": 15
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Quick descending xylophone run, playful bloop-bloop-bloop falling down",
+     "file": "party/public/sounds/s-dropaway.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:22",
+       "make": "Quick descending xylophone run, playful bloop-bloop-bloop falling down",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.57,
+       "credits": 15
+      }
+     ]
     }
-   ]
+   ],
+   "picked": null
   },
   {
-   "id": "s-whoosh",
-   "name": "Whoosh",
-   "when": "A card or a score flies across the screen.",
-   "make": "Quick airy whoosh swipe",
-   "seconds": 0.6,
+   "id": "s-lead",
+   "name": "Lead change",
+   "when": "The leader changes: the banner sweeps in.",
+   "group": "Reveals and twists",
    "kind": "effect",
-   "group": "Game sounds, to replace",
-   "file": "party/public/sounds/s-whoosh.mp3",
-   "status": "made",
-   "versions": [
+   "replaces": "whoosh",
+   "seconds": 2,
+   "options": [
     {
-     "v": 1,
-     "at": "2026-12-01",
-     "file": "s-whoosh.mp3"
+     "k": "a",
+     "make": "Fast dramatic whoosh passing by, ending in a deep bass impact, cinematic transition",
+     "file": "party/public/sounds/s-lead.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:22",
+       "make": "Fast dramatic whoosh passing by, ending in a deep bass impact, cinematic transition",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.7,
+       "credits": 20
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Quick rising sweep into a bright brass stab, breaking news sting, urgent",
+     "file": "party/public/sounds/s-lead.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:22",
+       "make": "Quick rising sweep into a bright brass stab, breaking news sting, urgent",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.83,
+       "credits": 20
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Vinyl record scratch followed by a punchy drum hit, plot twist, comedic surprise",
+     "file": "party/public/sounds/s-lead.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:22",
+       "make": "Vinyl record scratch followed by a punchy drum hit, plot twist, comedic surprise",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 0.84,
+       "credits": 20
+      }
+     ]
     }
-   ]
+   ],
+   "picked": null
+  },
+  {
+   "id": "s-sudden",
+   "name": "Sudden death",
+   "when": "The night ends tied: sudden death opens.",
+   "group": "Reveals and twists",
+   "kind": "effect",
+   "replaces": "new",
+   "seconds": 4,
+   "options": [
+    {
+     "k": "a",
+     "make": "Deep ominous orchestral hit with low brass, then a slow heavy heartbeat, tense showdown, dark reverb tail",
+     "file": "party/public/sounds/s-sudden.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:22",
+       "make": "Deep ominous orchestral hit with low brass, then a slow heavy heartbeat, tense showdown, dark reverb tail",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 4.02,
+       "credits": 40
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Tense suspense drone with a ticking clock and two slow heartbeat thumps, final round pressure",
+     "file": "party/public/sounds/s-sudden.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:22",
+       "make": "Tense suspense drone with a ticking clock and two slow heartbeat thumps, final round pressure",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 4.0,
+       "credits": 40
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Western duel sting, a church bell toll and a low dramatic guitar twang, standoff",
+     "file": "party/public/sounds/s-sudden.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:22",
+       "make": "Western duel sting, a church bell toll and a low dramatic guitar twang, standoff",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 3.27,
+       "credits": 40
+      }
+     ]
+    }
+   ],
+   "picked": null
+  },
+  {
+   "id": "s-rimshot",
+   "name": "Rimshot",
+   "when": "After a roast from the MC, now and then.",
+   "group": "Reveals and twists",
+   "kind": "effect",
+   "replaces": "new",
+   "seconds": 1.8,
+   "options": [
+    {
+     "k": "a",
+     "make": "Classic comedy rimshot, ba-dum-tss, snare, tom and crash cymbal, live drum kit in a small club",
+     "file": "party/public/sounds/s-rimshot.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:22",
+       "make": "Classic comedy rimshot, ba-dum-tss, snare, tom and crash cymbal, live drum kit in a small club",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.44,
+       "credits": 18
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Quick jazz drum sting, two snare hits and a splash cymbal, punchline",
+     "file": "party/public/sounds/s-rimshot.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:22",
+       "make": "Quick jazz drum sting, two snare hits and a splash cymbal, punchline",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.8,
+       "credits": 18
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Vaudeville joke sting, a short muted trumpet wah and a choked cymbal",
+     "file": "party/public/sounds/s-rimshot.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:22",
+       "make": "Vaudeville joke sting, a short muted trumpet wah and a choked cymbal",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.04,
+       "credits": 18
+      }
+     ]
+    }
+   ],
+   "picked": null
   },
   {
    "id": "s-point",
-   "name": "Point lands",
-   "when": "A point lands in a team's score.",
-   "make": "Small bright sparkle ping, like a coin landing",
-   "seconds": 0.5,
+   "name": "Points land",
+   "when": "Points land on a team's total.",
+   "group": "Points and scores",
    "kind": "effect",
-   "group": "Game sounds, to replace",
-   "file": "party/public/sounds/s-point.mp3",
-   "status": "made",
-   "versions": [
+   "replaces": "point",
+   "seconds": 1.5,
+   "options": [
     {
-     "v": 1,
-     "at": "2026-12-01",
-     "file": "s-point.mp3"
+     "k": "a",
+     "make": "Two coins dropping into a glass jar of coins, bright clinks with a tiny shimmer, close recording",
+     "file": "party/public/sounds/s-point.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:22",
+       "make": "Two coins dropping into a glass jar of coins, bright clinks with a tiny shimmer, close recording",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.23,
+       "credits": 15
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Cash register ka-ching bell with a short coin jingle, bright",
+     "file": "party/public/sounds/s-point.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:22",
+       "make": "Cash register ka-ching bell with a short coin jingle, bright",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.41,
+       "credits": 15
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Sparkly magical point pickup, a quick two-note chime with a glitter tail, video game reward",
+     "file": "party/public/sounds/s-point.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:22",
+       "make": "Sparkly magical point pickup, a quick two-note chime with a glitter tail, video game reward",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.31,
+       "credits": 15
+      }
+     ]
     }
-   ]
+   ],
+   "picked": null
   },
   {
    "id": "s-coin",
-   "name": "Points tally",
-   "when": "Points counting up, one after another.",
-   "make": "Arcade coin collect blip, short and bright",
-   "seconds": 0.3,
+   "name": "Points count up",
+   "when": "A mini-game's points land one at a time (played higher each time).",
+   "group": "Points and scores",
    "kind": "effect",
-   "group": "Game sounds, to replace",
-   "file": "party/public/sounds/s-coin.mp3",
-   "status": "made",
-   "versions": [
+   "replaces": "coin",
+   "seconds": 0.6,
+   "single": true,
+   "options": [
     {
-     "v": 1,
-     "at": "2026-12-01",
-     "file": "s-coin.mp3"
-    }
-   ]
-  },
-  {
-   "id": "s-soft",
-   "name": "Soft tap",
-   "when": "A quiet notice: someone joined, a setting changed.",
-   "make": "Soft gentle interface pop",
-   "seconds": 0.2,
-   "kind": "effect",
-   "group": "Game sounds, to replace",
-   "file": "party/public/sounds/s-soft.mp3",
-   "status": "made",
-   "versions": [
+     "k": "a",
+     "make": "Single retro arcade coin pickup blip, bright bling, very short",
+     "file": "party/public/sounds/s-coin.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:22",
+       "make": "Single retro arcade coin pickup blip, bright bling, very short",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 0.57,
+       "credits": 6
+      }
+     ]
+    },
     {
-     "v": 1,
-     "at": "2026-12-01",
-     "file": "s-soft.mp3"
-    }
-   ]
-  },
-  {
-   "id": "s-shuffle",
-   "name": "Leaderboard shuffle",
-   "when": "The leaderboard reorders.",
-   "make": "Playful rising xylophone run, quick",
-   "seconds": 1,
-   "kind": "effect",
-   "group": "Game sounds, to replace",
-   "file": "party/public/sounds/s-shuffle.mp3",
-   "status": "made",
-   "versions": [
+     "k": "b",
+     "make": "Single small metal coin clink landing on a pile of coins, crisp",
+     "file": "party/public/sounds/s-coin.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:22",
+       "make": "Single small metal coin clink landing on a pile of coins, crisp",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 0.55,
+       "credits": 6
+      }
+     ]
+    },
     {
-     "v": 1,
-     "at": "2026-12-01",
-     "file": "s-shuffle.mp3"
+     "k": "c",
+     "make": "Single glassy bell tink, pure and short",
+     "file": "party/public/sounds/s-coin.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:22",
+       "make": "Single glassy bell tink, pure and short",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 0.47,
+       "credits": 6
+      }
+     ]
     }
-   ]
+   ],
+   "picked": null
   },
   {
    "id": "s-win",
    "name": "A game won",
-   "when": "A mini-game's winner.",
-   "make": "Short victory fanfare, brass, celebratory",
-   "seconds": 2,
+   "when": "A mini-game's result, and the scores after a round.",
+   "group": "Points and scores",
    "kind": "effect",
-   "group": "Game sounds, to replace",
-   "file": "party/public/sounds/s-win.mp3",
-   "status": "made",
-   "versions": [
+   "replaces": "win",
+   "seconds": 3,
+   "options": [
     {
-     "v": 1,
-     "at": "2026-12-01",
-     "file": "s-win.mp3"
+     "k": "a",
+     "make": "Short triumphant brass victory fanfare, ta-ta-ta-taaa, bright trumpets and a cymbal, game win",
+     "file": "party/public/sounds/s-win.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:22",
+       "make": "Short triumphant brass victory fanfare, ta-ta-ta-taaa, bright trumpets and a cymbal, game win",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.38,
+       "credits": 30
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Cheerful rising marimba and brass win jingle with sparkles, upbeat, quiz show round win",
+     "file": "party/public/sounds/s-win.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:22",
+       "make": "Cheerful rising marimba and brass win jingle with sparkles, upbeat, quiz show round win",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.56,
+       "credits": 30
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Funky big band win sting, horns and drums landing on a happy final chord",
+     "file": "party/public/sounds/s-win.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:22",
+       "make": "Funky big band win sting, horns and drums landing on a happy final chord",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.59,
+       "credits": 30
+      }
+     ]
     }
-   ]
+   ],
+   "picked": null
+  },
+  {
+   "id": "s-lose",
+   "name": "A game lost",
+   "when": "A mini-game lost by a mile; last place on the leaderboard.",
+   "group": "Points and scores",
+   "kind": "effect",
+   "replaces": "new",
+   "seconds": 3,
+   "options": [
+    {
+     "k": "a",
+     "make": "Sad trombone, wah wah wah waaah, four descending notes, classic comedic fail",
+     "file": "party/public/sounds/s-lose.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:22",
+       "make": "Sad trombone, wah wah wah waaah, four descending notes, classic comedic fail",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 3.0,
+       "credits": 30
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Balloon deflating and squealing away, ending in a tiny sad squeak, comedic loss",
+     "file": "party/public/sounds/s-lose.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:22",
+       "make": "Balloon deflating and squealing away, ending in a tiny sad squeak, comedic loss",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.98,
+       "credits": 30
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Slow descending tuba line ending on a low flat note, clownish defeat",
+     "file": "party/public/sounds/s-lose.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:22",
+       "make": "Slow descending tuba line ending on a low flat note, clownish defeat",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.56,
+       "credits": 30
+      }
+     ]
+    }
+   ],
+   "picked": null
+  },
+  {
+   "id": "s-shuffle",
+   "name": "Leaderboard shuffle",
+   "when": "The leaderboard's rows swap places, then settle.",
+   "group": "Points and scores",
+   "kind": "effect",
+   "replaces": "shuffle",
+   "seconds": 3,
+   "options": [
+    {
+     "k": "a",
+     "make": "Rapid rattling ticks like cards being shuffled, speeding along, then a bright bell ding as it settles",
+     "file": "party/public/sounds/s-shuffle.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:22",
+       "make": "Rapid rattling ticks like cards being shuffled, speeding along, then a bright bell ding as it settles",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.96,
+       "credits": 30
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Split-flap scoreboard clattering through positions, fast mechanical flaps, ending with a chime",
+     "file": "party/public/sounds/s-shuffle.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:22",
+       "make": "Split-flap scoreboard clattering through positions, fast mechanical flaps, ending with a chime",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.46,
+       "credits": 30
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Playful rising xylophone run of quick steps, finishing on a sparkling high note",
+     "file": "party/public/sounds/s-shuffle.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:23",
+       "make": "Playful rising xylophone run of quick steps, finishing on a sparkling high note",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.25,
+       "credits": 30
+      }
+     ]
+    }
+   ],
+   "picked": null
+  },
+  {
+   "id": "s-climb",
+   "name": "A team climbs",
+   "when": "A team moves up the leaderboard.",
+   "group": "Points and scores",
+   "kind": "effect",
+   "replaces": "new",
+   "seconds": 1.5,
+   "options": [
+    {
+     "k": "a",
+     "make": "Short ascending slide whistle, cartoon zip upward",
+     "file": "party/public/sounds/s-climb.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:23",
+       "make": "Short ascending slide whistle, cartoon zip upward",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.65,
+       "credits": 15
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Quick rising xylophone glissando ending on a bright ping",
+     "file": "party/public/sounds/s-climb.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:23",
+       "make": "Quick rising xylophone glissando ending on a bright ping",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.07,
+       "credits": 15
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Springy upward boing-whip, cartoon launch",
+     "file": "party/public/sounds/s-climb.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:23",
+       "make": "Springy upward boing-whip, cartoon launch",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.38,
+       "credits": 15
+      }
+     ]
+    }
+   ],
+   "picked": null
   },
   {
    "id": "s-fanfare",
    "name": "Winner of the night",
    "when": "The winner's moment at the end of the night.",
-   "make": "Big triumphant game show fanfare with drums, brass and a cheering crowd",
-   "seconds": 4,
+   "group": "Points and scores",
    "kind": "effect",
-   "group": "Game sounds, to replace",
-   "file": "party/public/sounds/s-fanfare.mp3",
-   "status": "made",
-   "versions": [
+   "replaces": "fanfare",
+   "seconds": 6,
+   "options": [
     {
-     "v": 1,
-     "at": "2026-12-01",
-     "file": "s-fanfare.mp3"
+     "k": "a",
+     "make": "Grand triumphant orchestral winner fanfare, a snare roll into blazing trumpets, timpani and a huge cymbal crash, champions, long glorious final chord",
+     "file": "party/public/sounds/s-fanfare.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:23",
+       "make": "Grand triumphant orchestral winner fanfare, a snare roll into blazing trumpets, timpani and a huge cymbal crash, champions, long glorious final chord",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 5.93,
+       "credits": 60
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Big band game show grand prize theme, brass section blast, drum fill and glittering chimes with a crowd cheering underneath, ending big",
+     "file": "party/public/sounds/s-fanfare.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:23",
+       "make": "Big band game show grand prize theme, brass section blast, drum fill and glittering chimes with a crowd cheering underneath, ending big",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 4.31,
+       "credits": 60
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Epic victory sting, rising strings and choir into a heroic brass hit with fireworks pops, cinematic celebration",
+     "file": "party/public/sounds/s-fanfare.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:23",
+       "make": "Epic victory sting, rising strings and choir into a heroic brass hit with fireworks pops, cinematic celebration",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 5.59,
+       "credits": 60
+      }
+     ]
     }
-   ]
+   ],
+   "picked": null
+  },
+  {
+   "id": "s-award",
+   "name": "An award lands",
+   "when": "The end of the night: each award lands on its shelf.",
+   "group": "Points and scores",
+   "kind": "effect",
+   "replaces": "new",
+   "seconds": 2,
+   "options": [
+    {
+     "k": "a",
+     "make": "Trophy placed on a wooden shelf with a solid clunk, followed by a bright golden shimmer chime",
+     "file": "party/public/sounds/s-award.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:23",
+       "make": "Trophy placed on a wooden shelf with a solid clunk, followed by a bright golden shimmer chime",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.23,
+       "credits": 20
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Sparkling award sting, a quick harp glissando up to a shiny bell",
+     "file": "party/public/sounds/s-award.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:23",
+       "make": "Sparkling award sting, a quick harp glissando up to a shiny bell",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.75,
+       "credits": 20
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Medal clink and a short proud brass ta-da, a small ceremony",
+     "file": "party/public/sounds/s-award.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:23",
+       "make": "Medal clink and a short proud brass ta-da, a small ceremony",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.54,
+       "credits": 20
+      }
+     ]
+    }
+   ],
+   "picked": null
+  },
+  {
+   "id": "s-buzzer",
+   "name": "Buzz in",
+   "when": "A buzzer game: a team buzzes.",
+   "group": "Inside the mini-games",
+   "kind": "effect",
+   "replaces": "new",
+   "seconds": 1.5,
+   "options": [
+    {
+     "k": "a",
+     "make": "Game show contestant buzzer, one sharp loud electronic buzz-in, punchy, short studio echo",
+     "file": "party/public/sounds/s-buzzer.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:23",
+       "make": "Game show contestant buzzer, one sharp loud electronic buzz-in, punchy, short studio echo",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.28,
+       "credits": 15
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Big red button slapped by a hand, followed by a bright two-tone buzz-in signal",
+     "file": "party/public/sounds/s-buzzer.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:23",
+       "make": "Big red button slapped by a hand, followed by a bright two-tone buzz-in signal",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.52,
+       "credits": 15
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Hotel desk bell struck hard once, a sharp ding ringing out",
+     "file": "party/public/sounds/s-buzzer.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:23",
+       "make": "Hotel desk bell struck hard once, a sharp ding ringing out",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 0.91,
+       "credits": 15
+      }
+     ]
+    }
+   ],
+   "picked": null
   },
   {
    "id": "s-trumpet",
    "name": "The truth",
-   "when": "Fool Me Twice: the truth's card.",
-   "make": "Royal herald trumpet call, short and grand",
-   "seconds": 2,
+   "when": "Fool Me Twice: the truth's card, in gold.",
+   "group": "Inside the mini-games",
    "kind": "effect",
-   "group": "Game sounds, to replace",
-   "file": "party/public/sounds/s-trumpet.mp3",
-   "status": "made",
-   "versions": [
+   "replaces": "trumpet",
+   "seconds": 3,
+   "options": [
     {
-     "v": 1,
-     "at": "2026-12-01",
-     "file": "s-trumpet.mp3"
+     "k": "a",
+     "make": "Royal herald trumpet fanfare, ta-ta-ta-taaaa, bright natural trumpets in a stone hall, proud held final note",
+     "file": "party/public/sounds/s-trumpet.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:23",
+       "make": "Royal herald trumpet fanfare, ta-ta-ta-taaaa, bright natural trumpets in a stone hall, proud held final note",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.61,
+       "credits": 30
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Golden reveal sting, a shimmering harp glissando into a warm brass chord, the truth revealed, angelic",
+     "file": "party/public/sounds/s-trumpet.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:23",
+       "make": "Golden reveal sting, a shimmering harp glissando into a warm brass chord, the truth revealed, angelic",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.59,
+       "credits": 30
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Game show big reveal hit, a drum fill into triumphant horns with sparkle, clean ending",
+     "file": "party/public/sounds/s-trumpet.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:23",
+       "make": "Game show big reveal hit, a drum fill into triumphant horns with sparkle, clean ending",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.96,
+       "credits": 30
+      }
+     ]
     }
-   ]
+   ],
+   "picked": null
+  },
+  {
+   "id": "s-lie",
+   "name": "LIE! stamp",
+   "when": "Fool Me Twice: LIE! is stamped on a card.",
+   "group": "Inside the mini-games",
+   "kind": "effect",
+   "replaces": "new",
+   "seconds": 1.2,
+   "single": true,
+   "options": [
+    {
+     "k": "a",
+     "make": "Heavy rubber stamp slammed on a wooden desk, loud thud with a paper slap, close",
+     "file": "party/public/sounds/s-lie.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:23",
+       "make": "Heavy rubber stamp slammed on a wooden desk, loud thud with a paper slap, close",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 0.52,
+       "credits": 12
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Courtroom gavel, single hard wooden knock with room echo",
+     "file": "party/public/sounds/s-lie.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:23",
+       "make": "Courtroom gavel, single hard wooden knock with room echo",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 0.78,
+       "credits": 12
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Cartoon bonk with a short low brass blat, busted",
+     "file": "party/public/sounds/s-lie.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:23",
+       "make": "Cartoon bonk with a short low brass blat, busted",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.12,
+       "credits": 12
+      }
+     ]
+    }
+   ],
+   "picked": null
+  },
+  {
+   "id": "s-gotcha",
+   "name": "Gotcha!",
+   "when": "Fool Me Twice: a team fell for a lie.",
+   "group": "Inside the mini-games",
+   "kind": "effect",
+   "replaces": "new",
+   "seconds": 2,
+   "options": [
+    {
+     "k": "a",
+     "make": "Mischievous cartoon sting, quick pizzicato strings and a cheeky slide whistle",
+     "file": "party/public/sounds/s-gotcha.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:23",
+       "make": "Mischievous cartoon sting, quick pizzicato strings and a cheeky slide whistle",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.31,
+       "credits": 20
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Metal trap snapping shut with a clang, followed by a comedic boing",
+     "file": "party/public/sounds/s-gotcha.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:23",
+       "make": "Metal trap snapping shut with a clang, followed by a comedic boing",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.28,
+       "credits": 20
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Sneaky short clarinet laugh riff, nyah-nyah, taunting",
+     "file": "party/public/sounds/s-gotcha.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:23",
+       "make": "Sneaky short clarinet laugh riff, nyah-nyah, taunting",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.41,
+       "credits": 20
+      }
+     ]
+    }
+   ],
+   "picked": null
   },
   {
    "id": "s-sneaky",
    "name": "The thief",
-   "when": "A steal: the thief runs off.",
-   "make": "Sneaky cartoon burglar tiptoe music, pizzicato strings",
-   "seconds": 2,
+   "when": "A steal: the thief runs off with the star.",
+   "group": "Inside the mini-games",
    "kind": "effect",
-   "group": "Game sounds, to replace",
-   "file": "party/public/sounds/s-sneaky.mp3",
-   "status": "made",
-   "versions": [
+   "replaces": "sneaky",
+   "seconds": 3,
+   "options": [
     {
-     "v": 1,
-     "at": "2026-12-01",
-     "file": "s-sneaky.mp3"
+     "k": "a",
+     "make": "Sneaky cartoon tiptoe, pizzicato strings stepping upward, a short pause, then a bright ta-da chord",
+     "file": "party/public/sounds/s-sneaky.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:23",
+       "make": "Sneaky cartoon tiptoe, pizzicato strings stepping upward, a short pause, then a bright ta-da chord",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.75,
+       "credits": 30
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Cat burglar jazz, muted trumpet and a creeping double bass, ending with a quick cymbal getaway",
+     "file": "party/public/sounds/s-sneaky.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:23",
+       "make": "Cat burglar jazz, muted trumpet and a creeping double bass, ending with a quick cymbal getaway",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 3.03,
+       "credits": 30
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Quick cartoon scurrying footsteps running away with a swoosh, then a cash register ka-ching",
+     "file": "party/public/sounds/s-sneaky.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:23",
+       "make": "Quick cartoon scurrying footsteps running away with a swoosh, then a cash register ka-ching",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.85,
+       "credits": 30
+      }
+     ]
     }
-   ]
+   ],
+   "picked": null
   },
   {
    "id": "s-spin",
-   "name": "Barrel spin",
-   "when": "Russian Roulette: the barrel spins.",
-   "make": "Revolver cylinder spinning, ratcheting clicks slowing down",
-   "seconds": 2,
+   "name": "The barrel spins",
+   "when": "Russian Roulette: the barrel spins and slows.",
+   "group": "Inside the mini-games",
    "kind": "effect",
-   "group": "Game sounds, to replace",
-   "file": "party/public/sounds/s-spin.mp3",
-   "status": "made",
-   "versions": [
+   "replaces": "spin",
+   "seconds": 3.5,
+   "options": [
     {
-     "v": 1,
-     "at": "2026-12-01",
-     "file": "s-spin.mp3"
+     "k": "a",
+     "make": "Revolver cylinder spun by hand, fast metallic ratcheting clicks gradually slowing to a stop, close-miked, dry",
+     "file": "party/public/sounds/s-spin.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:23",
+       "make": "Revolver cylinder spun by hand, fast metallic ratcheting clicks gradually slowing to a stop, close-miked, dry",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.88,
+       "credits": 35
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Prize wheel spinning, its plastic clicker ticking fast then slowing down to the last tick",
+     "file": "party/public/sounds/s-spin.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:23",
+       "make": "Prize wheel spinning, its plastic clicker ticking fast then slowing down to the last tick",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.74,
+       "credits": 35
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Tense roulette spin, metallic whirring ratchet over a low suspense drone, slowing to silence",
+     "file": "party/public/sounds/s-spin.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:23",
+       "make": "Tense roulette spin, metallic whirring ratchet over a low suspense drone, slowing to silence",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 3.11,
+       "credits": 35
+      }
+     ]
     }
-   ]
+   ],
+   "picked": null
   },
   {
    "id": "s-click",
    "name": "Empty chamber",
    "when": "Russian Roulette: safe.",
-   "make": "Revolver hammer click on an empty chamber, dry metallic",
-   "seconds": 0.5,
+   "group": "Inside the mini-games",
    "kind": "effect",
-   "group": "Game sounds, to replace",
-   "file": "party/public/sounds/s-click.mp3",
-   "status": "made",
-   "versions": [
+   "replaces": "click",
+   "seconds": 1,
+   "single": true,
+   "options": [
     {
-     "v": 1,
-     "at": "2026-12-01",
-     "file": "s-click.mp3"
+     "k": "a",
+     "make": "Revolver hammer falling on an empty chamber, single dry metallic click, close, tiny room tail",
+     "file": "party/public/sounds/s-click.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:20",
+       "make": "Revolver hammer falling on an empty chamber, single dry metallic click, close, tiny room tail",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 0.44,
+       "credits": 10
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Single heavy mechanical switch clack, dry and close",
+     "file": "party/public/sounds/s-click.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:20",
+       "make": "Single heavy mechanical switch clack, dry and close",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 0.68,
+       "credits": 10
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Single dry metallic click with a short hollow ring",
+     "file": "party/public/sounds/s-click.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:20",
+       "make": "Single dry metallic click with a short hollow ring",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 0.5,
+       "credits": 10
+      }
+     ]
     }
-   ]
+   ],
+   "picked": null
   },
   {
    "id": "s-bang",
    "name": "The bang",
    "when": "Russian Roulette: the bullet.",
-   "make": "Cartoon gunshot bang with a comedic echo, not realistic",
-   "seconds": 1,
+   "group": "Inside the mini-games",
    "kind": "effect",
-   "group": "Game sounds, to replace",
-   "file": "party/public/sounds/s-bang.mp3",
-   "status": "made",
-   "versions": [
+   "replaces": "bang",
+   "seconds": 2.5,
+   "options": [
     {
-     "v": 1,
-     "at": "2026-12-01",
-     "file": "s-bang.mp3"
+     "k": "a",
+     "make": "Cartoon gunshot bang with a ricochet and a comedic echo, slapstick, not realistic",
+     "file": "party/public/sounds/s-bang.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:23",
+       "make": "Cartoon gunshot bang with a ricochet and a comedic echo, slapstick, not realistic",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.33,
+       "credits": 25
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Big party popper cannon explosion, a loud bang with confetti fluttering down, startling but fun",
+     "file": "party/public/sounds/s-bang.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:23",
+       "make": "Big party popper cannon explosion, a loud bang with confetti fluttering down, startling but fun",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.25,
+       "credits": 25
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Old western pistol shot echoing off canyon walls",
+     "file": "party/public/sounds/s-bang.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:23",
+       "make": "Old western pistol shot echoing off canyon walls",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.65,
+       "credits": 25
+      }
+     ]
     }
-   ]
+   ],
+   "picked": null
   },
   {
    "id": "s-pour",
-   "name": "Pour",
-   "when": "Cocktail or Dish: an ingredient goes in.",
-   "make": "Liquid pouring into a glass with ice",
-   "seconds": 1.5,
+   "name": "The glass fills",
+   "when": "Guess the Cocktail or Dish: the result, a glass filling for each point.",
+   "group": "Inside the mini-games",
    "kind": "effect",
-   "group": "Game sounds, to replace",
-   "file": "party/public/sounds/s-pour.mp3",
-   "status": "made",
-   "versions": [
+   "replaces": "pour",
+   "seconds": 3,
+   "options": [
     {
-     "v": 1,
-     "at": "2026-12-01",
-     "file": "s-pour.mp3"
+     "k": "a",
+     "make": "Drink poured into a tall glass over ice cubes, the liquid rising in pitch as it fills, a few fizzy bubbles at the end",
+     "file": "party/public/sounds/s-pour.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:23",
+       "make": "Drink poured into a tall glass over ice cubes, the liquid rising in pitch as it fills, a few fizzy bubbles at the end",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.46,
+       "credits": 30
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Cocktail shaker shaken briskly with ice, then a quick pour and a glass clink",
+     "file": "party/public/sounds/s-pour.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:24",
+       "make": "Cocktail shaker shaken briskly with ice, then a quick pour and a glass clink",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.48,
+       "credits": 30
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Frying pan sizzle followed by a chef's service bell ding, order up",
+     "file": "party/public/sounds/s-pour.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:24",
+       "make": "Frying pan sizzle followed by a chef's service bell ding, order up",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 3.16,
+       "credits": 30
+      }
+     ]
     }
-   ]
+   ],
+   "picked": null
+  },
+  {
+   "id": "s-gavel",
+   "name": "Sold!",
+   "when": "The Auction: the bidding closes.",
+   "group": "Inside the mini-games",
+   "kind": "effect",
+   "replaces": "new",
+   "seconds": 2,
+   "options": [
+    {
+     "k": "a",
+     "make": "Auctioneer's wooden gavel struck twice on a block, bang bang, sold, auction room echo",
+     "file": "party/public/sounds/s-gavel.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:24",
+       "make": "Auctioneer's wooden gavel struck twice on a block, bang bang, sold, auction room echo",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.04,
+       "credits": 20
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Single hard gavel knock followed by a cash register cha-ching",
+     "file": "party/public/sounds/s-gavel.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:24",
+       "make": "Single hard gavel knock followed by a cash register cha-ching",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.12,
+       "credits": 20
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Auction bell ding and a quick murmur from an impressed crowd",
+     "file": "party/public/sounds/s-gavel.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:24",
+       "make": "Auction bell ding and a quick murmur from an impressed crowd",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.14,
+       "credits": 20
+      }
+     ]
+    }
+   ],
+   "picked": null
+  },
+  {
+   "id": "s-flaps",
+   "name": "The departure board",
+   "when": "Guess the Airport: the board's flaps turn.",
+   "group": "Inside the mini-games",
+   "kind": "effect",
+   "replaces": "new",
+   "seconds": 3,
+   "options": [
+    {
+     "k": "a",
+     "make": "Airport split-flap departure board flipping, rapid mechanical clattering flaps settling one by one to a stop",
+     "file": "party/public/sounds/s-flaps.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:24",
+       "make": "Airport split-flap departure board flipping, rapid mechanical clattering flaps settling one by one to a stop",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.87,
+       "credits": 30
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Airport public address chime, a soft three-tone bing-bong-bing in a large terminal with echo",
+     "file": "party/public/sounds/s-flaps.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:24",
+       "make": "Airport public address chime, a soft three-tone bing-bong-bing in a large terminal with echo",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.77,
+       "credits": 30
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Aeroplane passing overhead with a whoosh, then a cabin seatbelt chime ding",
+     "file": "party/public/sounds/s-flaps.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:24",
+       "make": "Aeroplane passing overhead with a whoosh, then a cabin seatbelt chime ding",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.74,
+       "credits": 30
+      }
+     ]
+    }
+   ],
+   "picked": null
+  },
+  {
+   "id": "s-pin",
+   "name": "The pin lands",
+   "when": "Drop the Pin: the pins land on the map.",
+   "group": "Inside the mini-games",
+   "kind": "effect",
+   "replaces": "new",
+   "seconds": 1.2,
+   "single": true,
+   "options": [
+    {
+     "k": "a",
+     "make": "Map pin pushed into a cork board, short sharp thock, close",
+     "file": "party/public/sounds/s-pin.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:24",
+       "make": "Map pin pushed into a cork board, short sharp thock, close",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 0.44,
+       "credits": 12
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Cartoon dart landing in a board with a wobbling thunk",
+     "file": "party/public/sounds/s-pin.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:24",
+       "make": "Cartoon dart landing in a board with a wobbling thunk",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.02,
+       "credits": 12
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Soft plop of a marker landing, with a quick sonar ping",
+     "file": "party/public/sounds/s-pin.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:24",
+       "make": "Soft plop of a marker landing, with a quick sonar ping",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 0.68,
+       "credits": 12
+      }
+     ]
+    }
+   ],
+   "picked": null
+  },
+  {
+   "id": "s-picture",
+   "name": "The picture clears",
+   "when": "What Do You See?: the picture comes clear.",
+   "group": "Inside the mini-games",
+   "kind": "effect",
+   "replaces": "new",
+   "seconds": 2,
+   "options": [
+    {
+     "k": "a",
+     "make": "Camera lens focusing with a soft servo whirr, then a shutter click",
+     "file": "party/public/sounds/s-picture.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:24",
+       "make": "Camera lens focusing with a soft servo whirr, then a shutter click",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.91,
+       "credits": 20
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Magical shimmer sweep, glittering chimes rising as something comes into focus",
+     "file": "party/public/sounds/s-picture.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:24",
+       "make": "Magical shimmer sweep, glittering chimes rising as something comes into focus",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.28,
+       "credits": 20
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Instant camera ejecting a photo with a mechanical whirr",
+     "file": "party/public/sounds/s-picture.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:24",
+       "make": "Instant camera ejecting a photo with a mechanical whirr",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.06,
+       "credits": 20
+      }
+     ]
+    }
+   ],
+   "picked": null
+  },
+  {
+   "id": "s-bet",
+   "name": "Bets are in",
+   "when": "Secret Stakes: a team's bet is in.",
+   "group": "Inside the mini-games",
+   "kind": "effect",
+   "replaces": "new",
+   "seconds": 1.5,
+   "options": [
+    {
+     "k": "a",
+     "make": "Stack of casino poker chips pushed onto felt, clay chips clacking, close",
+     "file": "party/public/sounds/s-bet.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:27",
+       "make": "Stack of casino poker chips pushed onto felt, clay chips clacking, close",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.2,
+       "credits": 15
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Poker chip tossed onto a pile with a bright clack and one dramatic low piano note",
+     "file": "party/public/sounds/s-bet.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:24",
+       "make": "Poker chip tossed onto a pile with a bright clack and one dramatic low piano note",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.2,
+       "credits": 15
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Slot machine lever pulled, ka-chunk, the reels starting to spin",
+     "file": "party/public/sounds/s-bet.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:24",
+       "make": "Slot machine lever pulled, ka-chunk, the reels starting to spin",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.23,
+       "credits": 15
+      }
+     ]
+    }
+   ],
+   "picked": null
+  },
+  {
+   "id": "s-boxing",
+   "name": "The battle bell",
+   "when": "Battle of the Captains starts.",
+   "group": "Inside the mini-games",
+   "kind": "effect",
+   "replaces": "new",
+   "seconds": 2,
+   "options": [
+    {
+     "k": "a",
+     "make": "Boxing ring bell struck twice, ding ding, loud and metallic, arena echo",
+     "file": "party/public/sounds/s-boxing.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:24",
+       "make": "Boxing ring bell struck twice, ding ding, loud and metallic, arena echo",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.46,
+       "credits": 20
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Single boxing bell with a roaring arena crowd swelling behind it",
+     "file": "party/public/sounds/s-boxing.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:24",
+       "make": "Single boxing bell with a roaring arena crowd swelling behind it",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.14,
+       "credits": 20
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Air horn blast and a ring bell ding, fight night",
+     "file": "party/public/sounds/s-boxing.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:24",
+       "make": "Air horn blast and a ring bell ding, fight night",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.28,
+       "credits": 20
+      }
+     ]
+    }
+   ],
+   "picked": null
+  },
+  {
+   "id": "s-jinx",
+   "name": "They said the same",
+   "when": "Don't Say the Same as Me: an answer matched.",
+   "group": "Inside the mini-games",
+   "kind": "effect",
+   "replaces": "new",
+   "seconds": 1.5,
+   "options": [
+    {
+     "k": "a",
+     "make": "Two cartoon heads bonking together, a hollow coconut bonk with dizzy birds twittering",
+     "file": "party/public/sounds/s-jinx.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:24",
+       "make": "Two cartoon heads bonking together, a hollow coconut bonk with dizzy birds twittering",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.57,
+       "credits": 15
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Glitchy two-tone error beep, uh-oh, comedic",
+     "file": "party/public/sounds/s-jinx.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:24",
+       "make": "Glitchy two-tone error beep, uh-oh, comedic",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.67,
+       "credits": 15
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Short old-fashioned car horn awooga, comedic alarm",
+     "file": "party/public/sounds/s-jinx.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:24",
+       "make": "Short old-fashioned car horn awooga, comedic alarm",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 0.99,
+       "credits": 15
+      }
+     ]
+    }
+   ],
+   "picked": null
+  },
+  {
+   "id": "s-comeback",
+   "name": "The Comeback",
+   "when": "The Comeback: a team makes it back.",
+   "group": "Inside the mini-games",
+   "kind": "effect",
+   "replaces": "new",
+   "seconds": 3,
+   "options": [
+    {
+     "k": "a",
+     "make": "Rising heroic riser, a whoosh building upward into a triumphant brass hit, back from the dead",
+     "file": "party/public/sounds/s-comeback.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:24",
+       "make": "Rising heroic riser, a whoosh building upward into a triumphant brass hit, back from the dead",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.69,
+       "credits": 30
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Heart monitor flatline tone that suddenly beeps back to life with three quick beeps, comedic revival",
+     "file": "party/public/sounds/s-comeback.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:24",
+       "make": "Heart monitor flatline tone that suddenly beeps back to life with three quick beeps, comedic revival",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 3.13,
+       "credits": 30
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Rocket powering up and launching with a rising roar and sparkle",
+     "file": "party/public/sounds/s-comeback.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:24",
+       "make": "Rocket powering up and launching with a rising roar and sparkle",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 3.19,
+       "credits": 30
+      }
+     ]
+    }
+   ],
+   "picked": null
+  },
+  {
+   "id": "s-phone",
+   "name": "Calling a friend",
+   "when": "Lifelines on: a team calls a friend.",
+   "group": "Inside the mini-games",
+   "kind": "effect",
+   "replaces": "new",
+   "seconds": 2.5,
+   "options": [
+    {
+     "k": "a",
+     "make": "Old rotary telephone ringing twice, classic mechanical bell ring, close",
+     "file": "party/public/sounds/s-phone.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:24",
+       "make": "Old rotary telephone ringing twice, classic mechanical bell ring, close",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.62,
+       "credits": 25
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Phone dial tone followed by three quick touch-tone beeps",
+     "file": "party/public/sounds/s-phone.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:24",
+       "make": "Phone dial tone followed by three quick touch-tone beeps",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.61,
+       "credits": 25
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Retro mobile phone ringtone, a short cheerful melody",
+     "file": "party/public/sounds/s-phone.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:24",
+       "make": "Retro mobile phone ringtone, a short cheerful melody",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.44,
+       "credits": 25
+      }
+     ]
+    }
+   ],
+   "picked": null
+  },
+  {
+   "id": "s-double",
+   "name": "Double points",
+   "when": "Lifelines on: a team plays Double.",
+   "group": "Inside the mini-games",
+   "kind": "effect",
+   "replaces": "new",
+   "seconds": 2,
+   "options": [
+    {
+     "k": "a",
+     "make": "Video game power-up, a rising sparkly synth sweep ending in a strong bright chime",
+     "file": "party/public/sounds/s-double.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:24",
+       "make": "Video game power-up, a rising sparkly synth sweep ending in a strong bright chime",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.44,
+       "credits": 20
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Slot machine jackpot, bells ringing and coins pouring, a short burst",
+     "file": "party/public/sounds/s-double.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:24",
+       "make": "Slot machine jackpot, bells ringing and coins pouring, a short burst",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.7,
+       "credits": 20
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Electric energy charge-up zap ending in a bright power chord hit",
+     "file": "party/public/sounds/s-double.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:24",
+       "make": "Electric energy charge-up zap ending in a bright power chord hit",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.72,
+       "credits": 20
+      }
+     ]
+    }
+   ],
+   "picked": null
+  },
+  {
+   "id": "s-soft",
+   "name": "Soft tap",
+   "when": "A quiet notice: a hint appears, the host makes a call.",
+   "group": "Small sounds",
+   "kind": "effect",
+   "replaces": "soft",
+   "seconds": 0.6,
+   "single": true,
+   "options": [
+    {
+     "k": "a",
+     "make": "Soft gentle interface pop, a rounded bloop, quiet and friendly",
+     "file": "party/public/sounds/s-soft.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:24",
+       "make": "Soft gentle interface pop, a rounded bloop, quiet and friendly",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 0.37,
+       "credits": 6
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Light wooden tap, a single soft knock, close and dry",
+     "file": "party/public/sounds/s-soft.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:27",
+       "make": "Light wooden tap, a single soft knock, close and dry",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 0.81,
+       "credits": 6
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Tiny water droplet plip, clean",
+     "file": "party/public/sounds/s-soft.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:25",
+       "make": "Tiny water droplet plip, clean",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 0.44,
+       "credits": 6
+      }
+     ]
+    }
+   ],
+   "picked": null
+  },
+  {
+   "id": "s-join",
+   "name": "A player joins",
+   "when": "The lobby: a player joins a team.",
+   "group": "Small sounds",
+   "kind": "effect",
+   "replaces": "new",
+   "seconds": 1,
+   "options": [
+    {
+     "k": "a",
+     "make": "Bubbly pop with a tiny rising chirp, friendly, someone arriving",
+     "file": "party/public/sounds/s-join.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:25",
+       "make": "Bubbly pop with a tiny rising chirp, friendly, someone arriving",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 0.78,
+       "credits": 10
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Short bright doorbell ding-dong",
+     "file": "party/public/sounds/s-join.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:25",
+       "make": "Short bright doorbell ding-dong",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.2,
+       "credits": 10
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Quick cheerful two-note whistle, woo-hoo",
+     "file": "party/public/sounds/s-join.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:25",
+       "make": "Quick cheerful two-note whistle, woo-hoo",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.15,
+       "credits": 10
+      }
+     ]
+    }
+   ],
+   "picked": null
+  },
+  {
+   "id": "m-hello",
+   "name": "Mascot says hello",
+   "when": "The lobby: a team picks its mascot.",
+   "group": "The mascots",
+   "kind": "effect",
+   "replaces": "new",
+   "seconds": 1.5,
+   "options": [
+    {
+     "k": "a",
+     "make": "Cute small cartoon creature, high-pitched squeaky voice, no real words: a happy little greeting, like 'hello!' in gibberish, friendly",
+     "file": "party/public/sounds/m-hello.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:25",
+       "make": "Cute small cartoon creature, high-pitched squeaky voice, no real words: a happy little greeting, like 'hello!' in gibberish, friendly",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.54,
+       "credits": 15
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Tiny toy-like creature chirping a two-note greeting, bee-boo, bright and cute",
+     "file": "party/public/sounds/m-hello.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:25",
+       "make": "Tiny toy-like creature chirping a two-note greeting, bee-boo, bright and cute",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.49,
+       "credits": 15
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Small fuzzy monster saying a cheerful 'hiya' in gibberish, then a short giggle",
+     "file": "party/public/sounds/m-hello.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:25",
+       "make": "Small fuzzy monster saying a cheerful 'hiya' in gibberish, then a short giggle",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.62,
+       "credits": 15
+      }
+     ]
+    }
+   ],
+   "picked": null
   },
   {
    "id": "m-happy",
    "name": "Mascot cheers",
-   "when": "A team's mascot after a right answer.",
-   "make": "Cute cartoon creature happy squeal, short",
-   "seconds": 0.8,
+   "when": "A team's mascot when its team is right.",
+   "group": "The mascots",
    "kind": "effect",
-   "group": "Mascot sounds, new",
-   "file": "party/public/sounds/m-happy.mp3",
-   "status": "made",
-   "versions": [
+   "replaces": "new",
+   "seconds": 1.5,
+   "options": [
     {
-     "v": 1,
-     "at": "2026-12-01",
-     "file": "m-happy.mp3"
+     "k": "a",
+     "make": "Cute small cartoon creature, high-pitched squeaky voice, no real words: cheering 'yaaay', a joyful squeal",
+     "file": "party/public/sounds/m-happy.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:25",
+       "make": "Cute small cartoon creature, high-pitched squeaky voice, no real words: cheering 'yaaay', a joyful squeal",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.44,
+       "credits": 15
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Tiny toy-like creature, an excited giggle-squeak and a little woohoo",
+     "file": "party/public/sounds/m-happy.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:25",
+       "make": "Tiny toy-like creature, an excited giggle-squeak and a little woohoo",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.31,
+       "credits": 15
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Small fuzzy monster, a happy purring trill rising into a squeak of delight",
+     "file": "party/public/sounds/m-happy.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:25",
+       "make": "Small fuzzy monster, a happy purring trill rising into a squeak of delight",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.41,
+       "credits": 15
+      }
+     ]
     }
-   ]
+   ],
+   "picked": null
   },
   {
    "id": "m-sad",
-   "name": "Mascot sad",
-   "when": "A team's mascot after a wrong answer.",
-   "make": "Cute cartoon creature sad 'awww', short",
-   "seconds": 1,
+   "name": "Mascot is sad",
+   "when": "A team's mascot when its team is wrong.",
+   "group": "The mascots",
    "kind": "effect",
-   "group": "Mascot sounds, new",
-   "file": "party/public/sounds/m-sad.mp3",
-   "status": "made",
-   "versions": [
+   "replaces": "new",
+   "seconds": 2,
+   "options": [
     {
-     "v": 1,
-     "at": "2026-12-01",
-     "file": "m-sad.mp3"
+     "k": "a",
+     "make": "Cute small cartoon creature, high-pitched squeaky voice, no real words: a sad descending 'awwww', disappointed",
+     "file": "party/public/sounds/m-sad.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:25",
+       "make": "Cute small cartoon creature, high-pitched squeaky voice, no real words: a sad descending 'awwww', disappointed",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.91,
+       "credits": 20
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Tiny toy-like creature whimpering with a little sniffle, pitiful but funny",
+     "file": "party/public/sounds/m-sad.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:25",
+       "make": "Tiny toy-like creature whimpering with a little sniffle, pitiful but funny",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.14,
+       "credits": 20
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Small fuzzy monster grumbling 'hmph', then a deflated sigh",
+     "file": "party/public/sounds/m-sad.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:25",
+       "make": "Small fuzzy monster grumbling 'hmph', then a deflated sigh",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.8,
+       "credits": 20
+      }
+     ]
     }
-   ]
+   ],
+   "picked": null
   },
   {
    "id": "m-peek",
-   "name": "Mascot peeks",
+   "name": "Mascot peeks up",
    "when": "A team locks in: its mascot peeks up.",
-   "make": "Tiny cartoon pop with a little squeak",
-   "seconds": 0.4,
+   "group": "The mascots",
    "kind": "effect",
-   "group": "Mascot sounds, new",
-   "file": "party/public/sounds/m-peek.mp3",
-   "status": "made",
-   "versions": [
+   "replaces": "new",
+   "seconds": 1,
+   "options": [
     {
-     "v": 1,
-     "at": "2026-12-01",
-     "file": "m-peek.mp3"
+     "k": "a",
+     "make": "Tiny cartoon pop with a curious squeaky 'oh?', a small creature peeking up",
+     "file": "party/public/sounds/m-peek.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:20",
+       "make": "Tiny cartoon pop with a curious squeaky 'oh?', a small creature peeking up",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 0.63,
+       "credits": 10
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Quick rubbery boop pop-up with a short chirp",
+     "file": "party/public/sounds/m-peek.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:20",
+       "make": "Quick rubbery boop pop-up with a short chirp",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 0.63,
+       "credits": 10
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Small creature's inquisitive 'hm?' with a soft pop",
+     "file": "party/public/sounds/m-peek.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:20",
+       "make": "Small creature's inquisitive 'hm?' with a soft pop",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 0.55,
+       "credits": 10
+      }
+     ]
     }
-   ]
+   ],
+   "picked": null
   },
   {
    "id": "m-ride",
    "name": "Riding the points",
-   "when": "The mascot rides its +N into the score.",
-   "make": "Cartoon creature saying 'wheee!', quick",
-   "seconds": 1,
+   "when": "The mascot rides its team's points up into the score.",
+   "group": "The mascots",
    "kind": "effect",
-   "group": "Mascot sounds, new",
-   "file": "party/public/sounds/m-ride.mp3",
-   "status": "made",
-   "versions": [
+   "replaces": "new",
+   "seconds": 2,
+   "options": [
     {
-     "v": 1,
-     "at": "2026-12-01",
-     "file": "m-ride.mp3"
+     "k": "a",
+     "make": "Cute small cartoon creature, high-pitched squeaky voice, no real words: shouting 'wheeeee' while flying past, joyful",
+     "file": "party/public/sounds/m-ride.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:25",
+       "make": "Cute small cartoon creature, high-pitched squeaky voice, no real words: shouting 'wheeeee' while flying past, joyful",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.88,
+       "credits": 20
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Tiny toy-like creature, a gleeful rising squeal like on a rollercoaster",
+     "file": "party/public/sounds/m-ride.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:25",
+       "make": "Tiny toy-like creature, a gleeful rising squeal like on a rollercoaster",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.75,
+       "credits": 20
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Small fuzzy monster yelling 'yahoo' in gibberish, zooming upward with a zip",
+     "file": "party/public/sounds/m-ride.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:25",
+       "make": "Small fuzzy monster yelling 'yahoo' in gibberish, zooming upward with a zip",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.78,
+       "credits": 20
+      }
+     ]
     }
-   ]
+   ],
+   "picked": null
   },
   {
    "id": "m-jump",
    "name": "Mascot jumps",
    "when": "A mascot jumps onto something.",
-   "make": "Cartoon spring boing",
-   "seconds": 0.5,
+   "group": "The mascots",
    "kind": "effect",
-   "group": "Mascot sounds, new",
-   "file": "party/public/sounds/m-jump.mp3",
-   "status": "made",
-   "versions": [
+   "replaces": "new",
+   "seconds": 1,
+   "options": [
     {
-     "v": 1,
-     "at": "2026-12-01",
-     "file": "m-jump.mp3"
+     "k": "a",
+     "make": "Cartoon spring boing, bouncy, with a tiny creature's 'hup'",
+     "file": "party/public/sounds/m-jump.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:25",
+       "make": "Cartoon spring boing, bouncy, with a tiny creature's 'hup'",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 0.99,
+       "credits": 10
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Rubbery toy bounce, sproing",
+     "file": "party/public/sounds/m-jump.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:25",
+       "make": "Rubbery toy bounce, sproing",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 0.5,
+       "credits": 10
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Small creature's effort grunt 'hup' and a soft landing thump",
+     "file": "party/public/sounds/m-jump.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:25",
+       "make": "Small creature's effort grunt 'hup' and a soft landing thump",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 0.55,
+       "credits": 10
+      }
+     ]
     }
-   ]
+   ],
+   "picked": null
   },
   {
    "id": "m-march",
    "name": "Celebration march",
-   "when": "A game's end: the winners march.",
-   "make": "Tiny cartoon footsteps marching, playful, in rhythm",
-   "seconds": 2,
+   "when": "A game's end: the winners march across.",
+   "group": "The mascots",
    "kind": "effect",
-   "group": "Mascot sounds, new",
-   "file": "party/public/sounds/m-march.mp3",
-   "status": "made",
-   "versions": [
+   "replaces": "new",
+   "seconds": 3,
+   "options": [
     {
-     "v": 1,
-     "at": "2026-12-01",
-     "file": "m-march.mp3"
+     "k": "a",
+     "make": "Tiny cartoon creatures marching in step, little squeaky footsteps with a toy drum, playful parade",
+     "file": "party/public/sounds/m-march.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:25",
+       "make": "Tiny cartoon creatures marching in step, little squeaky footsteps with a toy drum, playful parade",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 3.06,
+       "credits": 30
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Small creatures chanting a happy gibberish marching chant, hup-hup-hup, with a toy trumpet toot",
+     "file": "party/public/sounds/m-march.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:25",
+       "make": "Small creatures chanting a happy gibberish marching chant, hup-hup-hup, with a toy trumpet toot",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 3.11,
+       "credits": 30
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Squeaky rubber shoes strutting proudly in rhythm, comedic walk",
+     "file": "party/public/sounds/m-march.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:25",
+       "make": "Squeaky rubber shoes strutting proudly in rhythm, comedic walk",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.82,
+       "credits": 30
+      }
+     ]
     }
-   ]
+   ],
+   "picked": null
   },
   {
    "id": "m-giggle",
    "name": "Mascot giggles",
    "when": "The winners' mascots laugh at the losers.",
-   "make": "Mischievous cartoon creature giggle",
-   "seconds": 1,
+   "group": "The mascots",
    "kind": "effect",
-   "group": "Mascot sounds, new",
-   "file": "party/public/sounds/m-giggle.mp3",
-   "status": "made",
-   "versions": [
+   "replaces": "new",
+   "seconds": 2,
+   "options": [
     {
-     "v": 1,
-     "at": "2026-12-01",
-     "file": "m-giggle.mp3"
+     "k": "a",
+     "make": "Cute small cartoon creature, high-pitched squeaky voice, no real words: a mischievous giggle behind its hand, snickering",
+     "file": "party/public/sounds/m-giggle.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:25",
+       "make": "Cute small cartoon creature, high-pitched squeaky voice, no real words: a mischievous giggle behind its hand, snickering",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.04,
+       "credits": 20
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Tiny toy-like creature bursting into a cheeky laugh, hee hee hee, taunting",
+     "file": "party/public/sounds/m-giggle.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:25",
+       "make": "Tiny toy-like creature bursting into a cheeky laugh, hee hee hee, taunting",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.28,
+       "credits": 20
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Small fuzzy monster's wheezy belly laugh, rolling on the floor",
+     "file": "party/public/sounds/m-giggle.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:25",
+       "make": "Small fuzzy monster's wheezy belly laugh, rolling on the floor",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.62,
+       "credits": 20
+      }
+     ]
     }
-   ]
+   ],
+   "picked": null
   },
   {
    "id": "m-gasp",
    "name": "Mascot gasps",
-   "when": "A shock: a steal, the bang.",
-   "make": "Cartoon creature gasp, surprised",
-   "seconds": 0.6,
+   "when": "A shock: a steal, the bang, a lead change.",
+   "group": "The mascots",
    "kind": "effect",
-   "group": "Mascot sounds, new",
-   "file": "party/public/sounds/m-gasp.mp3",
-   "status": "made",
-   "versions": [
+   "replaces": "new",
+   "seconds": 1.5,
+   "options": [
     {
-     "v": 1,
-     "at": "2026-12-01",
-     "file": "m-gasp.mp3"
+     "k": "a",
+     "make": "Cute small cartoon creature, high-pitched squeaky voice, no real words: a sharp shocked gasp",
+     "file": "party/public/sounds/m-gasp.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:25",
+       "make": "Cute small cartoon creature, high-pitched squeaky voice, no real words: a sharp shocked gasp",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.36,
+       "credits": 15
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Tiny toy-like creature's startled squeak, eep",
+     "file": "party/public/sounds/m-gasp.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:26",
+       "make": "Tiny toy-like creature's startled squeak, eep",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.04,
+       "credits": 15
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Small fuzzy monster's dramatic 'whaaat?' in gibberish",
+     "file": "party/public/sounds/m-gasp.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:26",
+       "make": "Small fuzzy monster's dramatic 'whaaat?' in gibberish",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.52,
+       "credits": 15
+      }
+     ]
     }
-   ]
+   ],
+   "picked": null
+  },
+  {
+   "id": "m-cry",
+   "name": "Mascot cries",
+   "when": "The end of the night: the losers' mascots.",
+   "group": "The mascots",
+   "kind": "effect",
+   "replaces": "new",
+   "seconds": 2.5,
+   "options": [
+    {
+     "k": "a",
+     "make": "Cute small cartoon creature, high-pitched squeaky voice, no real words: bawling an exaggerated comedic 'waaah', cartoon crying",
+     "file": "party/public/sounds/m-cry.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:26",
+       "make": "Cute small cartoon creature, high-pitched squeaky voice, no real words: bawling an exaggerated comedic 'waaah', cartoon crying",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.51,
+       "credits": 25
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Tiny toy-like creature sniffling, then blowing its nose with a loud honk",
+     "file": "party/public/sounds/m-cry.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:26",
+       "make": "Tiny toy-like creature sniffling, then blowing its nose with a loud honk",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.01,
+       "credits": 25
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Small fuzzy monster wailing, fading into hiccup sobs",
+     "file": "party/public/sounds/m-cry.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:26",
+       "make": "Small fuzzy monster wailing, fading into hiccup sobs",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.3,
+       "credits": 25
+      }
+     ]
+    }
+   ],
+   "picked": null
+  },
+  {
+   "id": "m-dance",
+   "name": "Mascot dances",
+   "when": "A celebration: the twerk and the dances.",
+   "group": "The mascots",
+   "kind": "effect",
+   "replaces": "new",
+   "seconds": 2.5,
+   "options": [
+    {
+     "k": "a",
+     "make": "Small cartoon creature humming a cheeky funky tune, dum-da-dum, with rubbery wobble sounds",
+     "file": "party/public/sounds/m-dance.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:26",
+       "make": "Small cartoon creature humming a cheeky funky tune, dum-da-dum, with rubbery wobble sounds",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.75,
+       "credits": 25
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Tiny toy-like creature beatboxing a silly dance beat, squeaky",
+     "file": "party/public/sounds/m-dance.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:26",
+       "make": "Tiny toy-like creature beatboxing a silly dance beat, squeaky",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.69,
+       "credits": 25
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Bouncy jelly wobble rhythm with a small creature's proud 'uh-huh, uh-huh'",
+     "file": "party/public/sounds/m-dance.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:26",
+       "make": "Bouncy jelly wobble rhythm with a small creature's proud 'uh-huh, uh-huh'",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.19,
+       "credits": 25
+      }
+     ]
+    }
+   ],
+   "picked": null
+  },
+  {
+   "id": "m-snore",
+   "name": "Mascot dozes off",
+   "when": "The lobby or a long wait: a mascot falls asleep.",
+   "group": "The mascots",
+   "kind": "effect",
+   "replaces": "new",
+   "seconds": 3,
+   "options": [
+    {
+     "k": "a",
+     "make": "Cute small cartoon creature, high-pitched squeaky voice, no real words: snoring softly with a little whistle on the exhale, comedic sleeping",
+     "file": "party/public/sounds/m-snore.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:26",
+       "make": "Cute small cartoon creature, high-pitched squeaky voice, no real words: snoring softly with a little whistle on the exhale, comedic sleeping",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.59,
+       "credits": 30
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Tiny toy-like creature yawning widely, then mumbling sleepily",
+     "file": "party/public/sounds/m-snore.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:26",
+       "make": "Tiny toy-like creature yawning widely, then mumbling sleepily",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.49,
+       "credits": 30
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Small fuzzy monster snoring, then a startled snort awake",
+     "file": "party/public/sounds/m-snore.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:26",
+       "make": "Small fuzzy monster snoring, then a startled snort awake",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.51,
+       "credits": 30
+      }
+     ]
+    }
+   ],
+   "picked": null
+  },
+  {
+   "id": "m-crown",
+   "name": "Mascot takes the crown",
+   "when": "The winner's moment: the winning mascot.",
+   "group": "The mascots",
+   "kind": "effect",
+   "replaces": "new",
+   "seconds": 2,
+   "options": [
+    {
+     "k": "a",
+     "make": "Cute small cartoon creature, high-pitched squeaky voice, no real words: a triumphant 'ta-daaa', then a proud chuckle",
+     "file": "party/public/sounds/m-crown.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:26",
+       "make": "Cute small cartoon creature, high-pitched squeaky voice, no real words: a triumphant 'ta-daaa', then a proud chuckle",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.91,
+       "credits": 20
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Tiny toy-like creature's victory squeal, bouncing with joy",
+     "file": "party/public/sounds/m-crown.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:26",
+       "make": "Tiny toy-like creature's victory squeal, bouncing with joy",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.46,
+       "credits": 20
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Small fuzzy monster clearing its throat grandly, then humming a tiny royal fanfare",
+     "file": "party/public/sounds/m-crown.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:26",
+       "make": "Small fuzzy monster clearing its throat grandly, then humming a tiny royal fanfare",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.93,
+       "credits": 20
+      }
+     ]
+    }
+   ],
+   "picked": null
+  },
+  {
+   "id": "m-oops",
+   "name": "Mascot takes a tumble",
+   "when": "Russian Roulette's bang, or a team knocked out.",
+   "group": "The mascots",
+   "kind": "effect",
+   "replaces": "new",
+   "seconds": 2,
+   "options": [
+    {
+     "k": "a",
+     "make": "Cute small cartoon creature, high-pitched squeaky voice, no real words: saying 'uh-oh', then tumbling over with a bonk and a dizzy twinkle",
+     "file": "party/public/sounds/m-oops.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:26",
+       "make": "Cute small cartoon creature, high-pitched squeaky voice, no real words: saying 'uh-oh', then tumbling over with a bonk and a dizzy twinkle",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.83,
+       "credits": 20
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Tiny toy-like creature's yelp and a rubbery splat",
+     "file": "party/public/sounds/m-oops.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:26",
+       "make": "Tiny toy-like creature's yelp and a rubbery splat",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.78,
+       "credits": 20
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Small fuzzy monster's dramatic fainting 'ooooh' and a soft thud",
+     "file": "party/public/sounds/m-oops.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:26",
+       "make": "Small fuzzy monster's dramatic fainting 'ooooh' and a soft thud",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.96,
+       "credits": 20
+      }
+     ]
+    }
+   ],
+   "picked": null
   },
   {
    "id": "c-cheer",
-   "name": "Crowd cheers",
-   "when": "Everybody got it, the winner.",
-   "make": "Small studio audience cheering and clapping",
-   "seconds": 3,
+   "name": "The crowd cheers",
+   "when": "Everybody got it; the winner.",
+   "group": "The studio audience",
    "kind": "effect",
-   "group": "The studio audience, new",
-   "file": "party/public/sounds/c-cheer.mp3",
-   "status": "made",
-   "versions": [
+   "replaces": "new",
+   "seconds": 3,
+   "options": [
     {
-     "v": 1,
-     "at": "2026-12-01",
-     "file": "c-cheer.mp3"
+     "k": "a",
+     "make": "Small studio audience cheering and clapping",
+     "file": "party/public/sounds/c-cheer.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:26",
+       "make": "Small studio audience cheering and clapping",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.93,
+       "credits": 30
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Excited game show audience erupting in cheers, whistles and applause, medium crowd",
+     "file": "party/public/sounds/c-cheer.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:26",
+       "make": "Excited game show audience erupting in cheers, whistles and applause, medium crowd",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.77,
+       "credits": 30
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Crowd shouting 'woooo' with fast clapping, lively TV studio",
+     "file": "party/public/sounds/c-cheer.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:26",
+       "make": "Crowd shouting 'woooo' with fast clapping, lively TV studio",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 3.0,
+       "credits": 30
+      }
+     ]
     }
-   ]
+   ],
+   "picked": null
   },
   {
    "id": "c-aww",
-   "name": "Crowd awww",
-   "when": "Nobody got it, a big miss.",
-   "make": "Studio audience disappointed 'awww'",
-   "seconds": 2,
+   "name": "The crowd says awww",
+   "when": "Nobody got it; a big miss.",
+   "group": "The studio audience",
    "kind": "effect",
-   "group": "The studio audience, new",
-   "file": "party/public/sounds/c-aww.mp3",
-   "status": "made",
-   "versions": [
+   "replaces": "new",
+   "seconds": 2.5,
+   "options": [
     {
-     "v": 1,
-     "at": "2026-12-01",
-     "file": "c-aww.mp3"
+     "k": "a",
+     "make": "Studio audience disappointed 'awww'",
+     "file": "party/public/sounds/c-aww.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:26",
+       "make": "Studio audience disappointed 'awww'",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.14,
+       "credits": 25
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Game show audience letting out a sympathetic falling groan, 'ohhh'",
+     "file": "party/public/sounds/c-aww.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:26",
+       "make": "Game show audience letting out a sympathetic falling groan, 'ohhh'",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.38,
+       "credits": 25
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Crowd letting out a pained 'oof', then a few chuckles",
+     "file": "party/public/sounds/c-aww.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:26",
+       "make": "Crowd letting out a pained 'oof', then a few chuckles",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.46,
+       "credits": 25
+      }
+     ]
     }
-   ]
+   ],
+   "picked": null
   },
   {
    "id": "c-laugh",
-   "name": "Crowd laughs",
+   "name": "The crowd laughs",
    "when": "After a roast from the MC.",
-   "make": "Studio audience laughing, short burst",
-   "seconds": 2,
+   "group": "The studio audience",
    "kind": "effect",
-   "group": "The studio audience, new",
-   "file": "party/public/sounds/c-laugh.mp3",
-   "status": "made",
-   "versions": [
+   "replaces": "new",
+   "seconds": 2.5,
+   "options": [
     {
-     "v": 1,
-     "at": "2026-12-01",
-     "file": "c-laugh.mp3"
+     "k": "a",
+     "make": "Studio audience laughing, short burst",
+     "file": "party/public/sounds/c-laugh.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:26",
+       "make": "Studio audience laughing, short burst",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.22,
+       "credits": 25
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Sitcom audience big laugh with a few claps",
+     "file": "party/public/sounds/c-laugh.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:26",
+       "make": "Sitcom audience big laugh with a few claps",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.69,
+       "credits": 25
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Small crowd chuckling with one loud guffaw",
+     "file": "party/public/sounds/c-laugh.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:26",
+       "make": "Small crowd chuckling with one loud guffaw",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.38,
+       "credits": 25
+      }
+     ]
     }
-   ]
+   ],
+   "picked": null
   },
   {
    "id": "c-ooh",
-   "name": "Crowd oooh",
+   "name": "The crowd says oooh",
    "when": "A steal, a big bet, sudden death.",
-   "make": "Studio audience 'ooooh' reaction, impressed and tense",
-   "seconds": 2,
+   "group": "The studio audience",
    "kind": "effect",
-   "group": "The studio audience, new",
-   "file": "party/public/sounds/c-ooh.mp3",
-   "status": "made",
-   "versions": [
+   "replaces": "new",
+   "seconds": 2.5,
+   "options": [
     {
-     "v": 1,
-     "at": "2026-12-01",
-     "file": "c-ooh.mp3"
+     "k": "a",
+     "make": "Studio audience 'ooooh' reaction, impressed and tense",
+     "file": "party/public/sounds/c-ooh.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:26",
+       "make": "Studio audience 'ooooh' reaction, impressed and tense",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.14,
+       "credits": 25
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Crowd teasing with a rising 'ooooooh', someone is in trouble, playground taunt",
+     "file": "party/public/sounds/c-ooh.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:26",
+       "make": "Crowd teasing with a rising 'ooooooh', someone is in trouble, playground taunt",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.56,
+       "credits": 25
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Audience's sharp collective gasp, then murmuring",
+     "file": "party/public/sounds/c-ooh.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:26",
+       "make": "Audience's sharp collective gasp, then murmuring",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.72,
+       "credits": 25
+      }
+     ]
     }
-   ]
+   ],
+   "picked": null
+  },
+  {
+   "id": "c-applause",
+   "name": "Applause",
+   "when": "The end of a game; the awards.",
+   "group": "The studio audience",
+   "kind": "effect",
+   "replaces": "new",
+   "seconds": 4,
+   "options": [
+    {
+     "k": "a",
+     "make": "Warm studio audience applause, steady clapping from a medium crowd, tailing off naturally",
+     "file": "party/public/sounds/c-applause.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:26",
+       "make": "Warm studio audience applause, steady clapping from a medium crowd, tailing off naturally",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 3.6,
+       "credits": 40
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Polite sparse golf clap from a small audience, comedic",
+     "file": "party/public/sounds/c-applause.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:26",
+       "make": "Polite sparse golf clap from a small audience, comedic",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 3.92,
+       "credits": 40
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Standing ovation, loud applause with cheers and whistles",
+     "file": "party/public/sounds/c-applause.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:26",
+       "make": "Standing ovation, loud applause with cheers and whistles",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 3.79,
+       "credits": 40
+      }
+     ]
+    }
+   ],
+   "picked": null
+  },
+  {
+   "id": "c-boo",
+   "name": "A playful boo",
+   "when": "The team in last place, now and then.",
+   "group": "The studio audience",
+   "kind": "effect",
+   "replaces": "new",
+   "seconds": 2.5,
+   "options": [
+    {
+     "k": "a",
+     "make": "Game show audience booing playfully, good-natured",
+     "file": "party/public/sounds/c-boo.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:26",
+       "make": "Game show audience booing playfully, good-natured",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.53,
+       "credits": 25
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Crowd going 'boooo' with a few laughs, like a pantomime villain",
+     "file": "party/public/sounds/c-boo.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:27",
+       "make": "Crowd going 'boooo' with a few laughs, like a pantomime villain",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.3,
+       "credits": 25
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Audience hissing and jeering jokingly, short",
+     "file": "party/public/sounds/c-boo.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 14:27",
+       "make": "Audience hissing and jeering jokingly, short",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.64,
+       "credits": 25
+      }
+     ]
+    }
+   ],
+   "picked": null
   },
   {
    "id": "mu-home",
@@ -594,7 +4247,8 @@
      "at": "2026-12-01",
      "file": "mu-home.mp3"
     }
-   ]
+   ],
+   "note": "Made on the free plan, which includes the commercial licence for music; kept (the owner liked them)."
   },
   {
    "id": "mu-lobby",
@@ -612,7 +4266,8 @@
      "at": "2026-12-01",
      "file": "mu-lobby.mp3"
     }
-   ]
+   ],
+   "note": "Made on the free plan, which includes the commercial licence for music; kept (the owner liked them)."
   },
   {
    "id": "mu-losers",
@@ -630,7 +4285,8 @@
      "at": "2026-12-01",
      "file": "mu-losers.mp3"
     }
-   ]
+   ],
+   "note": "Made on the free plan, which includes the commercial licence for music; kept (the owner liked them)."
   },
   {
    "id": "mu-end",
@@ -648,7 +4304,8 @@
      "at": "2026-12-01",
      "file": "mu-end.mp3"
     }
-   ]
+   ],
+   "note": "Made on the free plan, which includes the commercial licence for music; kept (the owner liked them)."
   }
  ]
 }
