@@ -85,7 +85,7 @@ async function seat(name, team, want) {
     try {
       const { data } = await b.c.auth.getSession();
       if (data.session) b.c.realtime.setAuth(data.session.access_token);
-      b.ch = b.c.channel("here:" + CODE, { config: { presence: { key: b.id } } });
+      b.ch = b.c.channel("here:" + CODE, { config: { presence: { key: b.id, enabled: true } } });   // (enabled: as the phones, lib/room.ts)
       b.ch.subscribe((s) => { if (s === "SUBSCRIBED") void b.ch.track({ on: 1 }).catch(() => {}); });
     } catch { /* the log below still says hello */ }
     await b.c.from("actions").insert({ room: CODE, kind: "count", payload: { hello: 1 } });

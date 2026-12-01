@@ -116,7 +116,10 @@ export function usePresence(code: string, me: string | null, listen = false) {
     if (!me) return;
     note(code, { hello: 1 });
     let live = false;
-    const ch = sb().channel(presenceChannel(code), { config: { presence: { key: me } } });
+    /* (enabled: 2 Dec. Without it the realtime server drops this phone's track() unless the channel also listens for
+       presence, which only the phone running a no-TV game does: the TV then heard nobody, every captain looked away
+       and, with 3 to 8 teams, the night said the host had gone quiet 20 seconds into any quiet stretch) */
+    const ch = sb().channel(presenceChannel(code), { config: { presence: { key: me, enabled: true } } });
     if (listen) ch.on("presence", { event: "sync" }, () => {});
     const show = () => {
       if (!live) return;
