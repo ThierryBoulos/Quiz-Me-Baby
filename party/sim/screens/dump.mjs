@@ -18,6 +18,14 @@ await build({ entryPoints: [join(here, "many.ts")], outfile: manyFile, bundle: t
 const two = await dumpTwo(async (n) => (await import(pathToFileURL(nightFile).href + "?n=" + n)).night);
 const { dumpMany } = await import(pathToFileURL(manyFile).href);
 const pubs = { ...two, ...dumpMany(JSON.parse(readFileSync(join(party, "data/bank.json"), "utf8"))) };
+/* Fool Me Twice: every team found the truth (1 Dec, the owner: "8 of the teams picking the truth... do they fit in that
+   box?"): each setup's reveal again, every team on the truth's card, nobody on a lie */
+for (const [k, rec] of Object.entries({ ...pubs })) {
+  const R = rec?.pub?.fool?.rev; if (!R || !/\.(foolReveal|reveal)\.fool\.z$/.test(k)) continue;
+  const c = JSON.parse(JSON.stringify(rec)), r = c.pub.fool.rev, tk = r.opts.findIndex((o) => o.truth);
+  r.fooled = r.opts.map((_, i) => (i === tk ? c.pub.teams.map((_, t) => t) : [])); r.hits = [];
+  pubs[k.replace(/\.z$/, ".extra.alltruth.z")] = c;
+}
 /* the flags under their hidden names, as the game hands them out (scripts/hash-flags.mjs, app/api/bank): the nights
    have the country codes ("ca"), which public/fx doesn't have, so no flag was drawn in the pictures (24 Nov) */
 const KEY = process.env.QMB_FLAG_KEY || "qmb-fx-2026-wave2";

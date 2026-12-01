@@ -2,6 +2,9 @@
 
 Cleared each morning once the owner has the report.
 
+## 1 Dec
+- Fool Me Twice's reveal (the owner's comments): the truth's card has a ring of chasing marquee bulbs (TV and phones); on phones the LIE!/TRUE! stamps sit higher, clear of the answer and the question; every team on the truth fits its card (8 teams: TV six then two, phone two rows of four). The screen check has a new screen in every setup: every team on the truth (sim/screens/dump.mjs, .extra.alltruth)
+
 ## 30 Nov
 - The twerk redone: its back to the room, the bottom shaking (components/Mascot.tsx back view, components/cheers.ts); the reaction too
 - Music's celebration: a real electric guitar at the belly, the rock-out lean (components/gameCheers.tsx, cheers.ts)

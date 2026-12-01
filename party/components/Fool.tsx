@@ -344,6 +344,8 @@ function FoolCard({ rev, k, teams, tv, kind, sp = 1 }: { rev: FoolRev; k: number
   const size = tv ? (teams.length > 4 ? 100 : 130) : 50;
   return (
     <div className={"fc-card" + (o.truth ? " truth" : "") + (tv ? " tv" : "")} style={{ ["--n" as string]: fell.length } as React.CSSProperties}>
+      {/* the truth: a ring of light bulbs round its edge, chasing (1 Dec, the owner: "light bulbs all around its edges") */}
+      {o.truth && <svg className="fc-bulbs" aria-hidden><rect className="off" /><rect className="on" /></svg>}
       <b className="fc-text"><bdi>{o.text}</bdi></b>
       <span className="fc-whose">{whose}</span>
       {/* the teams that picked it, one after another: sad on a lie, cheering on the truth */}

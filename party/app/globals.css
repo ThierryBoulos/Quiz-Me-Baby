@@ -2629,7 +2629,7 @@ html[data-motion="off"] .aws-it { animation: none; }
 @keyframes fcHop { to { transform: translateY(-8px); } }
 .fc-m { position: relative; display: inline-block; }
 .fc-letter { position: absolute; right: -4px; bottom: 0; }
-.fc-stamp { position: absolute; right: 2px; top: -22px; font-family: var(--font-display, inherit); font-size: 26px; font-weight: 900; letter-spacing: .04em; color: var(--color-no);
+.fc-stamp { position: absolute; right: 2px; top: -32px; font-family: var(--font-display, inherit); font-size: 26px; font-weight: 900; letter-spacing: .04em; color: var(--color-no);
   border: 3px solid currentColor; border-radius: 10px; padding: 2px 10px; transform: rotate(-10deg); background: rgba(10,12,34,.85); animation: fcStamp .4s cubic-bezier(.2,1.6,.4,1) both; }
 .fc-stamp.true { color: var(--color-gold); }
 .fc-card.tv .fc-stamp { font-size: 46px; top: -52px; right: -18px; padding: 4px 18px; border-width: 4px; }
@@ -2702,3 +2702,14 @@ html[data-motion="off"] .ph-ride-plus, html[data-motion="off"] .ph-ride-m { disp
 .op-lights.ph .op-beam.l { left: 2%; animation-duration: 1.6s, .6s; animation-delay: 0s, 1.6s; }
 .op-lights.ph .op-beam.r { right: 2%; animation-duration: 1.6s, .6s; animation-delay: 0s, 1.6s; }
 html[data-motion="off"] .op-curtains.ph, html[data-motion="off"] .op-lights.ph { display: none; }
+
+/* FOOL ME TWICE, THE TRUTH'S CARD: a ring of marquee bulbs round its edge, every other one lit, chasing (1 Dec, the owner) */
+.fc-bulbs { position: absolute; left: -4px; top: -4px; width: calc(100% + 8px); height: calc(100% + 8px); overflow: visible; pointer-events: none; --g: 18px; --w: 7px; --r: 20px; }
+.fc-card.tv .fc-bulbs { --g: 30px; --w: 12px; --r: 30px; }
+.fc-bulbs rect { x: 4px; y: 4px; width: calc(100% - 8px); height: calc(100% - 8px); rx: var(--r); fill: none; stroke-linecap: round; stroke-width: var(--w); stroke-dasharray: 0 var(--g); }
+.fc-bulbs .off { stroke: #8a6a12; }
+.fc-bulbs .on { stroke: #fff3c4; stroke-dasharray: 0 calc(var(--g) * 2); filter: drop-shadow(0 0 5px #f5c518); animation: fcChase .7s steps(1, end) infinite; }
+@keyframes fcChase { 50% { stroke-dashoffset: calc(var(--g) * -1); } }
+html[data-motion="off"] .fc-bulbs .on { animation: none; }
+/* (phones: room above the card for its stamp, so it never reaches the question's last line: 1 Dec) */
+.fc-stage:not(.tv) { padding-top: 24px; }
