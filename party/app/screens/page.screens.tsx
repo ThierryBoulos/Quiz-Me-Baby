@@ -29,6 +29,7 @@ import { SetupMany } from "@/components/many/LineupMany";
 import { DEFAULTS } from "@/lib/settings";
 import { MyTeam } from "@/components/PhoneMascot";
 import { SkipCard, SoundCard } from "@/components/GameControls";
+import { Kickoff } from "@/components/Kickoff";
 import type { Pub } from "@/lib/game";
 import { AgreeCard } from "@/components/PhoneGame";
 
@@ -92,6 +93,11 @@ export default function Screens() {
         <SkipCard name={who === "many" ? "Majority Rules" : "Guess the Flag"} ask={who === "cap"} go={() => {}} />
         {who !== "cap" && <button className="btn btn-sm btn-ghost self-center">Stop hosting</button>}
       </section></main>);
+  }
+  /* (1 Dec) the kick-off show, at its end: kick:k on the TV, kickph:k on a phone with no TV; the widest names */
+  if (mode[0] === "kick" || mode[0] === "kickph") {
+    const k = Number(mode[1] || 2), teams = Array.from({ length: k }, (_, t) => ({ name: t % 2 ? "MMMMMMMMMMMMMM" : "WWWWWWWWWWWWWW", color: MANY_COLORS[t] }));
+    return mode[0] === "kick" ? <TvStage><div className="ko-tv"><Kickoff teams={teams} hold /></div></TvStage> : <div className="ko-ph"><Kickoff teams={teams} phone hold /></div>;
   }
   if (mode[0] === "lobby") {
     const k = Number(mode[1]);

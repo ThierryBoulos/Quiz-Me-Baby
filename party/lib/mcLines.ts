@@ -7,7 +7,8 @@ import { MC_MADE } from "./mcMade";
 
 const P = (...ids: string[]) => ids.map((x) => "mc-" + x);
 export const MC_POOLS: Record<string, string[]> = {
-  start: P("welcome-to-quiz-me-baby", "are-you-ready-to-quiz-me-baby", "welcome-welcome-welcome-phones-up-brains", "ladies-and-gentlemen-phones-charged-drin",
+  /* ("Are you ready to Quiz Me, Baby?!" is the kick-off show's, components/Kickoff.tsx: not one of the welcomes) */
+  start: P("welcome-to-quiz-me-baby", "welcome-welcome-welcome-phones-up-brains", "ladies-and-gentlemen-phones-charged-drin",
     "friendships-may-end-tonight-that-s-fine", "i-ve-seen-the-questions-some-of-you-are"),
   lobby: P("choose-your-team-wisely-sit-next-to-some", "find-yourself-a-nerd-trust-me-you-ll-nee", "get-on-the-team-with-the-geek-looks-don",
     "still-picking-teams-the-questions-aren-t", "grab-your-phone-and-join-a-team", "pick-your-mascot-it-might-be-the-only-th"),

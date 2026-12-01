@@ -38,7 +38,19 @@ function silence() {
   const a = track; track = null; trackName = null;
   if (a) fade(a, 0, 800, () => a.pause());
 }
-const duck = () => { if (track) fade(track, musicLevel(), 300); };
+const duck = () => { if (track) fade(track, musicLevel(), 300); if (cue) fade(cue, cueLevel(), 300); };
+
+/* ---- a piece played once over a moment (1 Dec: the kick-off show), louder than the background music, under the MC ---- */
+const CUES = { kickoff: "/sounds/mu-kickoff.a.mp3" } as const;   // (the owner picks a, b or c on the review page; a until then)
+let cue: HTMLAudioElement | null = null;
+const cueLevel = () => Math.min(1, getSettings().volume * 0.7 * (speaking ? 0.45 : 1));
+export function cuePlay(name: keyof typeof CUES) {
+  if (!ok() || !getSettings().music) return;
+  silence();
+  const a = new Audio(CUES[name]); a.volume = cueLevel(); cue = a;
+  a.onended = () => { if (cue === a) cue = null; };
+  a.play().catch(() => { if (cue === a) cue = null; });
+}
 
 /* ---- the MC ---- */
 let queue: string[] = [], cur: HTMLAudioElement | null = null;
@@ -87,9 +99,9 @@ if (typeof window !== "undefined") {
   const tap = () => { if (waiting) { const w = waiting; waiting = null; musicPlay(w); } };
   window.addEventListener("pointerdown", tap); window.addEventListener("keydown", tap);
   /* this phone stops running the game: its music and its MC stop */
-  window.addEventListener("qmb:here", () => { musicStop(); mcStop(); });
+  window.addEventListener("qmb:here", () => { musicStop(); mcStop(); if (cue) { cue.pause(); cue = null; } });
   /* a switch turned off in Settings stops it at once; the volume follows */
   window.addEventListener("qmb:settings", () => { const s = getSettings();
-    if (!s.music) silence(); else if (wanted && trackName !== wanted && waiting !== wanted) musicPlay(wanted); else duck();
+    if (!s.music) { silence(); if (cue) { cue.pause(); cue = null; } } else if (wanted && trackName !== wanted && waiting !== wanted) musicPlay(wanted); else duck();
     if (!s.mc) mcStop(); });
 }

@@ -4463,6 +4463,122 @@
    ]
   },
   {
+   "id": "mu-kickoff",
+   "name": "The kick-off show",
+   "group": "Music",
+   "kind": "music",
+   "seconds": 7.0,
+   "when": "Right after Start, before the night's plan: the kick-off show, 7 seconds (the roll call, one spotlight per team, until 4 s; at 4.4 s the Quiz Me Baby sign slams in and lights up; the confetti). Plays once, in place of the lobby music.",
+   "options": [
+    {
+     "k": "a",
+     "make": "Exciting TV game show opening, exactly 7 seconds: a fast snare drum roll building for 4 seconds with bright cymbal accents, then at 4.4 seconds a huge brass fanfare with crash cymbals as the show's logo appears, then a short triumphant ending. No vocals.",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 22:00",
+       "make": "Exciting TV game show opening, exactly 7 seconds: a fast snare drum roll building for 4 seconds with bright cymbal accents, then at 4.4 seconds a huge brass fanfare with crash cymbals as the show's logo appears, then a short triumphant ending. No vocals.",
+       "plan": "Starter",
+       "asked_ms": 8000,
+       "seconds": 7.03,
+       "credits": 0
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Party game show intro, 7 seconds: a funky slap bass and hand-clap groove with rising synth sweeps for 4 seconds, then a big disco brass hit with a whoosh at 4.4 seconds, then a joyful tag ending on a bright chord. No vocals.",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 22:00",
+       "make": "Party game show intro, 7 seconds: a funky slap bass and hand-clap groove with rising synth sweeps for 4 seconds, then a big disco brass hit with a whoosh at 4.4 seconds, then a joyful tag ending on a bright chord. No vocals.",
+       "plan": "Starter",
+       "asked_ms": 8000,
+       "seconds": 7.03,
+       "credits": 0
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Stadium walk-on music for a game show, 7 seconds: pounding tom drums and crowd stomps building for 4 seconds, then an epic orchestral and electric guitar hit at 4.4 seconds, ending on a big sustained chord. No vocals.",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 22:00",
+       "make": "Stadium walk-on music for a game show, 7 seconds: pounding tom drums and crowd stomps building for 4 seconds, then an epic orchestral and electric guitar hit at 4.4 seconds, ending on a big sustained chord. No vocals.",
+       "plan": "Starter",
+       "asked_ms": 8000,
+       "seconds": 7.03,
+       "credits": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mu-twerk",
+   "name": "The lead change twerk",
+   "group": "Music",
+   "kind": "music",
+   "seconds": 4.0,
+   "when": "After the leaderboard, whenever a new team has taken first place: its mascot twerks, huge, about 4 seconds. A mocking 'la la la' playground taunt.",
+   "options": [
+    {
+     "k": "a",
+     "make": "Silly cartoon twerk beat, 4 seconds: a bouncy booty bass beat with a goofy childish voice singing a mocking playground taunt, la la la la la la la, cheeky and very funny.",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 22:00",
+       "make": "Silly cartoon twerk beat, 4 seconds: a bouncy booty bass beat with a goofy childish voice singing a mocking playground taunt, la la la la la la la, cheeky and very funny.",
+       "plan": "Starter",
+       "asked_ms": 5000,
+       "seconds": 4.05,
+       "credits": 0
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "A mocking kids' playground chant, na na na na na na na, sung by a squeaky cartoon voice over a fast trap twerk beat with an 808 bass drop, 4 seconds, ridiculous and funny.",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 22:00",
+       "make": "A mocking kids' playground chant, na na na na na na na, sung by a squeaky cartoon voice over a fast trap twerk beat with an 808 bass drop, 4 seconds, ridiculous and funny.",
+       "plan": "Starter",
+       "asked_ms": 5000,
+       "seconds": 4.05,
+       "credits": 0
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Comedy twerk music, 4 seconds: a wobbly tuba and a kazoo play the teasing la la la la la taunt melody over a fast dance beat with a referee whistle, silly and memorable.",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 22:00",
+       "make": "Comedy twerk music, 4 seconds: a wobbly tuba and a kazoo play the teasing la la la la la taunt melody over a fast dance beat with a referee whistle, silly and memorable.",
+       "plan": "Starter",
+       "asked_ms": 5000,
+       "seconds": 4.05,
+       "credits": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "mu-home",
    "name": "Opening music",
    "when": "The home screen, the first time the game is opened, and until a game is created.",

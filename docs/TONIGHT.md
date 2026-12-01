@@ -3,6 +3,7 @@
 Cleared each morning once the owner has the report.
 
 ## 1 Dec
+- The kick-off show (the owner's pick: B, the roll call, with the Quiz Me Baby sign, a lively moving background): once a night right after Start, before "Tonight"; TV (2 teams, 3-8) and with no TV every phone; its music (mu-kickoff, a until the owner picks), the MC's "Are you ready to Quiz Me, Baby?!" and "Let's go!" (that line left the night's welcomes); components/Kickoff.tsx, lib/mcVoice.ts cuePlay; screens kick:2/3/8, kickph:2/8; saved nights 96/97 (welcome line only)
 - Skip game (the owner): behind your name, the host's Skip this game (2 teams, no host: a captain asks, the other agrees); the game's points taken back, straight to the next game; on the TV only one small line on the next game's opening ("The host: Guess the Flag skipped, no points."), nothing while it's asked. Both engines (engine/core.js night/skip; lib/many/logic.ts skipGame); saved nights 100-102, 3-8 cases in sim/many.mjs
 - The TV's four sound switches behind your name, the host's and Team A's captain's phones (components/GameControls.tsx); the screen check has panel:host/cap/many and agree:a/b
 - The MC's "Ten seconds!" no longer draws on Math.random where no sound plays (the simulator's bots share it: night 99 had moved)

@@ -1,7 +1,7 @@
 0.00 room lobby
 1.25 room playing
 1.25 roundIntro | 1 | 0-0 |  |  | 
-(MC: Friendships may end tonight. That's fine. That's the game. Round one!)
+(MC: I've seen the questions. Some of you are not ready. Round one!)
 5.00 roundIntro | 2 | 0-0 |  |  | 
 6.75 ask | 3 | 0-0 |  |  | 
 (MC: Correct! Mama would be proud.)

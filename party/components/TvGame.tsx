@@ -41,6 +41,7 @@ import { ReactLayer } from "./Reactions";
 import { LeaderboardTv, isResult2, useLeaderboard } from "./Leaderboard";
 import { LOSERS_SCREENS, LosersTv } from "./LosersPick";
 import { FinalShowTv, useFinalShow } from "./FinalShow";
+import { KickoffTv, useKickoff } from "./Kickoff";
 import { withThemes } from "./gameCheers";
 /* the buzzer games' questions, 2 teams: the team that buzzes peeks (not a lock-in) */
 export const BUZZ_TV = ["seeQ", "dishQ", "airportQ"];
@@ -127,6 +128,8 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
   const k0 = useMascot(0), k1 = useMascot(1);
   /* the leaderboard, as the next game's intro comes up (components/Leaderboard.tsx) */
   const lb = useLeaderboard(join?.code, pub.screen, isResult2(pub.screen), /Intro$/.test(pub.screen) || pub.screen === "losersPick", pub.teams.map((t, i) => ({ name: t.name, score: t.score, color: MANY_COLORS[i] })));
+  /* the kick-off show, once, as the night's plan first comes up right after Start (components/Kickoff.tsx, 1 Dec) */
+  const ko = useKickoff(join?.code, !!pub.intro);
   /* the winner's moment first (components/FinalShow.tsx, 30 Nov, the owner), then the final screen as it was */
   const fs = useFinalShow(join?.code ? `${join.code}:${pub.step}` : null, pub.screen === "final" && (pub.winner === 0 || pub.winner === 1), () => { setAfterFs(true); setRecap(true); });
   /* (after the moment: straight into the chart, no winner's sign again: the owner, 30 Nov) */
@@ -161,6 +164,7 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
           : pub.result.stolen ? { k: "steal", thief: { kind: pub.result.by ? k1 : k0, color: MANY_COLORS[pub.result.by] }, victim: { kind: pub.result.by ? k0 : k1, color: MANY_COLORS[1 - pub.result.by] } } : null)
         : /Reveal$/.test(pub.screen) && pub.screen !== "majorityReveal" && pub.screen !== "foolReveal" ? (pub.reveal?.w === "none" ? { k: "none" } : pub.reveal?.w === "tie" ? { k: "all" } : null) : null} />
       {/* the night's intro, before the first round: the plan, until Let's go */}
+      {ko && <KickoffTv teams={pub.teams.map((t, i) => ({ name: t.name, color: MANY_COLORS[i] }))} />}
       {pub.intro && <NightIntroTv intro={pub.intro} who={pub.intro.go != null ? `${pub.captains?.[pub.intro.go as 0 | 1] || "The captain"} starts the game` : `${host || "The host"} starts the game`} />}
 
       <FitBody className={"flex-1 flex flex-col items-center justify-center text-center enter " + (pub.screen === "ask" || pub.screen === "steal" ? "gap-4 spot rounded-[32px] relative isolate overflow-hidden " + (pub.turn === 1 ? "b" : "a") : pub.screen === "final" && recap ? "gap-3 recap-on" : "gap-6")} key={bodyKey}>

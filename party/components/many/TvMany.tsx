@@ -9,6 +9,7 @@ import { useEffect, useState } from "react";
 import { FitBody } from "../TvStage";
 import { LOSERS_SCREENS, LosersTv } from "../LosersPick";
 import { FinalShowTv, useFinalShow } from "../FinalShow";
+import { KickoffTv, useKickoff } from "../Kickoff";
 import { Bill } from "../Poster";
 import { topOf } from "@/lib/mascots";
 import { useToastOn } from "../Motion";
@@ -67,6 +68,8 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
   const toastOn = useToastOn(pub.toast);
   /* the end: celebrate the winner first, then the standings come up under it */
   const [recap, setRecap] = useState(false);
+  /* the kick-off show, once, as the night's plan first comes up right after Start (components/Kickoff.tsx, 1 Dec) */
+  const ko = useKickoff(join?.code, !!pub.intro);
   /* the winner's moment first (components/FinalShow.tsx, 30 Nov, the owner); tied at the top: as before */
   const fsOrder = pub.final ? [...pub.final.order].sort((a, b) => a.place - b.place) : [];
   const fs = useFinalShow(join?.code ? `${join.code}:${pub.step}` : null, pub.screen === "final" && fsOrder.filter((o) => o.place === 1).length === 1, () => { setAfterFs(true); setRecap(true); });
@@ -105,6 +108,7 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
       <MomentLayer id={"mo" + pub.screen + (g?.key ?? "") + (pub.qid ?? "")} m={pub.screen === "reveal" && R && !pub.paused && g && !["majority", "fool", "stakes"].includes(g.key) && R.winners
         ? (R.winners.length === 0 ? { k: "none" } : shownTeams(pub).length > 1 && shownTeams(pub).every((t) => R.winners!.includes(t.i)) ? { k: "all" } : null) : null} />
       {/* the night's intro, before the first game: the plan, until the host's Let's go */}
+      {ko && <KickoffTv teams={pub.teams.map((t) => ({ name: t.name, color: t.color }))} />}
       {pub.intro && <NightIntroTv intro={pub.intro} who={`${host || "The host"} starts the game`} />}
       {/* the host paused it: the question hides until the clock restarts, as with two teams */}
       {(pub.screen === "q" || pub.screen === "pick") && pub.paused && (

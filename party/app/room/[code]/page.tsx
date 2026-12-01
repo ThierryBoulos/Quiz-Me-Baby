@@ -4,7 +4,7 @@ import { McVoice } from "@/components/McVoice";
 import { Snd, soundHere } from "@/lib/sound";
 import { readDraft } from "@/lib/setupDraft";
 import { Zzz } from "@/components/Zzz";
-import { Mascot, MascotPick, mascotOf, takenBy } from "@/components/Mascot";
+import { Mascot, MascotPick, MascotPicks, mascotOf, takenBy } from "@/components/Mascot";
 import { storeTakenSave } from "@/lib/takeSave";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -23,6 +23,7 @@ import { friendly } from "@/lib/errors";
 import { LineupMany, PickMany, SetupMany } from "@/components/many/LineupMany";
 import { PhoneMany, ScoreFixMany } from "@/components/many/PhoneMany";
 import { SkipCard, SoundCard } from "@/components/GameControls";
+import { KickoffPhone } from "@/components/Kickoff";
 import { HostGone } from "@/components/HostGone";
 import { NightIntroPhone } from "@/components/NightIntro";
 import { HudMany, ScoresMany } from "@/components/many/PartsMany";
@@ -407,7 +408,9 @@ export default function PhoneRoom() {
       <button className="mq-pick" style={{ ["--c" as string]: "var(--color-b)" }} disabled={busy} onClick={() => pickTeam(1)}><Mascot kind={mascotOf(room.state?.teamMascots, 1)} color={MANY_COLORS[1]} size={56} delay={0.6} /><span className="tn"><bdi>{teamName(room, 1)}</bdi></span><small>{sideInfo(1)}</small></button>
     </>);
 
-  return (<NoTv.Provider value={noTv}><OnPhone.Provider value>
+  /* (the room's mascots for every phone's moments: the winner's moment, the celebrations, the peeks, the kick-off; the
+     TV's page hands them down the same way. 1 Dec: phones had none, so a picked mascot showed as its team's first) */
+  return (<NoTv.Provider value={noTv}><OnPhone.Provider value><MascotPicks value={room?.state?.teamMascots}>
     <main className={"screen split" + (lobby ? " mq mq-room" + lights : "")} data-soft={busyAny && !waitLong ? "" : undefined}>
       {lobby && <MqStage />}
       {busyAny && waitLong && <div className="sending" role="progressbar" aria-label="Sending" />}
@@ -643,6 +646,9 @@ export default function PhoneRoom() {
       {msg && <p className="field-error text-center">{msg}</p>}
 
       {/* the room code, tapped: the QR code to scan, the code, and Share; a tap outside or Close puts it away */}
+      {/* no TV: the kick-off show on every phone, once, as the night's plan first comes up (components/Kickoff.tsx) */}
+      {noTv && room.status === "playing" && <KickoffPhone id={code} on={!!(many ? pubM?.intro : pub?.intro)} picks={room.state?.teamMascots}
+        teams={many ? (pubM?.teams || []).map((t) => ({ name: t.name, color: t.color })) : (pub?.teams || []).map((t, i) => ({ name: t.name, color: MANY_COLORS[i] }))} />}
       {invite && (
         <div className="fixed inset-0 z-50 grid place-items-center p-4 enter" style={{ background: "rgba(3,4,10,.82)" }} role="dialog" aria-modal="true" aria-label="Join this game" onClick={() => setInvite(null)}>
           <div className="card w-full max-w-[360px] flex flex-col items-center gap-3 text-center" style={{ background: "#10142e" }} onClick={(e) => e.stopPropagation()}>
@@ -704,5 +710,5 @@ export default function PhoneRoom() {
       firstNames={Array.from({ length: teamCount }, (_, t) => (room.state?.teamNames as string[] | undefined)?.[t] || "Team " + "ABCDEFGH"[t]).some((x) => /^Team [A-H]$/.test(x))}
       allCaptains={Array.from({ length: teamCount }, (_, t) => members.some((m) => m.team === t && m.role === "captain")).every(Boolean)} />}
     {runs && room && room.status !== "lobby" && <McVoice mc={(many ? tvM.pub : two.pub)?.mc} screen={(many ? tvM.pub : two.pub)?.screen} />}
-  </OnPhone.Provider></NoTv.Provider>);
+  </MascotPicks></OnPhone.Provider></NoTv.Provider>);
 }
