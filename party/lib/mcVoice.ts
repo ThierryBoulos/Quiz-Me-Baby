@@ -5,10 +5,11 @@
    start waits for the first one. */
 import { getSettings, saveSettings } from "./settings";
 import { Snd, soundIsHere } from "./sound";
+import { SOUND_KEYS, type SoundSwitches } from "./game";
 
 const TRACKS = { home: "/sounds/mu-home.mp3", lobby: "/sounds/mu-lobby.mp3", losers: "/sounds/mu-losers.mp3", end: "/sounds/mu-end.mp3" } as const;
 export type Track = keyof typeof TRACKS;
-const ok = () => typeof window !== "undefined" && soundIsHere();
+const ok = () => typeof window !== "undefined" && typeof Audio !== "undefined" && soundIsHere();   // (no Audio: the simulator)
 
 /* ---- the music ---- */
 let track: HTMLAudioElement | null = null, trackName: Track | null = null, waiting: Track | null = null, speaking = false;
@@ -56,13 +57,19 @@ export function mcPlay(lines: string[], delay = 900) {
   setTimeout(() => { queue.push(...lines); if (queue.length > 4) queue = queue.slice(-4); if (!cur) next(); }, delay);
 }
 /* the clock reaches 10 seconds: "Ten seconds!", half the time (every question would be too much) */
-export function mcTen() { if (Math.random() < 0.5) mcPlay(["mc-ten-seconds"], 0); }
+export function mcTen() { if (ok() && getSettings().mc && Math.random() < 0.5) mcPlay(["mc-ten-seconds"], 0); }   // (the dice only here: the simulator's bots share Math.random)
 export function mcStop() { queue = []; const a = cur; cur = null; if (a) a.pause(); speaking = false; duck(); }
 
 /* the lobby's Sound button (1 Dec, the owner): all four together, the MC, the sounds and effects, the clock tick, the
    music; "on" while any of them is */
 export const soundAny = () => { const s = getSettings(); return s.mc || s.sound || s.tick || s.music; };
 export function soundAll(v: boolean) { Snd.set(v); saveSettings({ mc: v, sound: v, tick: v, music: v }); }
+/* some of the four, from a phone during the game (1 Dec, the owner: the host's and Team A's captain's) */
+export function soundSet(p: Partial<SoundSwitches>) { if (typeof p.sound === "boolean") Snd.set(p.sound); saveSettings(p); }
+export const cleanSound = (x: unknown): Partial<SoundSwitches> => {
+  const o = (x && typeof x === "object" ? x : {}) as Record<string, unknown>;
+  return Object.fromEntries(SOUND_KEYS.filter((k) => typeof o[k] === "boolean").map((k) => [k, o[k]])) as Partial<SoundSwitches>;
+};
 
 /* Settings' Test sound: each switch that's on, one after the other: the MC, a right answer, three ticks, a few seconds of
    music (none if music is already playing) */

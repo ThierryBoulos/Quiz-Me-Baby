@@ -1828,7 +1828,15 @@
    "batch": "2 (2 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-majority-rules.mp3",
-   "status": "to make"
+   "status": "to make",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 16:12",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels.: Majority Rules!",
+     "file": "mc-majority-rules.mp3"
+    }
+   ]
   },
   {
    "n": 92,
@@ -1852,7 +1860,15 @@
    "batch": "2 (2 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-fool-me-twice.mp3",
-   "status": "to make"
+   "status": "to make",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 16:13",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels.: Fool Me Twice!",
+     "file": "mc-fool-me-twice.mp3"
+    }
+   ]
   },
   {
    "n": 94,
@@ -2044,7 +2060,15 @@
    "batch": "2 (2 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-write-a-lie-good-enough-to-fool-them.mp3",
-   "status": "to make"
+   "status": "to make",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 16:13",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Smug and teasing, a cheeky grin, roasting someone in the audience, playful, not angry.: Write a lie good enough to fool them!",
+     "file": "mc-write-a-lie-good-enough-to-fool-them.mp3"
+    }
+   ]
   },
   {
    "n": 110,
@@ -2416,7 +2440,15 @@
    "batch": "2 (2 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-fooled-you.mp3",
-   "status": "to make"
+   "status": "to make",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 16:13",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Smug and teasing, a cheeky grin, roasting someone in the audience, playful, not angry.: Fooled you!",
+     "file": "mc-fooled-you.mp3"
+    }
+   ]
   },
   {
    "n": 141,
@@ -2440,7 +2472,8 @@
    "batch": "2 (2 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-the-majority-has-spoken.mp3",
-   "status": "to make"
+   "status": "to make",
+   "versions": []
   },
   {
    "n": 143,
@@ -2560,7 +2593,15 @@
    "batch": "2 (2 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-buzz.mp3",
-   "status": "to make"
+   "status": "to make",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-01 16:16",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels.: Buzz!",
+     "file": "mc-buzz.mp3"
+    }
+   ]
   },
   {
    "n": 153,
@@ -2572,7 +2613,8 @@
    "batch": "2 (2 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-too-slow-on-the-buzzer.mp3",
-   "status": "to make"
+   "status": "to make",
+   "versions": []
   },
   {
    "n": 154,
@@ -2668,7 +2710,8 @@
    "batch": "2 (2 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-double-points-brave-or-foolish.mp3",
-   "status": "to make"
+   "status": "to make",
+   "versions": []
   },
   {
    "n": 162,

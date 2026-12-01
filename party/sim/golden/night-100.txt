@@ -1,0 +1,88 @@
+0.00 room lobby
+1.25 room playing
+1.25 roundIntro | 1 | 0-0 |  |  | 
+5.00 roundIntro | 2 | 0-0 |  |  | 
+6.75 ask | 3 | 0-0 |  |  | 
+8.50 answer | 4 | 1-0 |  | Lions +1 point | 
+9.50 ask | 5 | 1-0 |  | Lions +1 point | 
+11.25 steal | 6 | 1-0 |  | Lions +1 point | 
+13.00 answer | 7 | 1-0 |  | Lions +1 point | 
+14.00 roundScore | 8 | 1-0 |  | Lions +1 point | 
+14.75 flagIntro | 9 | 1-0 | 0-0 | Lions +1 point | 
+15.75 flagQ | 10 | 1-0 | 0-0 | Lions +1 point | 
+16.50 flagReveal | 10 | 1-0 | 0-0 | Lions +1 point | 
+17.50 flagQ | 11 | 1-0 | 0-0 | Nobody got it. | 
+18.50 flagReveal | 11 | 1-0 | 0-1 | Nobody got it. | 
+19.25 flagQ | 12 | 1-0 | 0-1 | Owls take flag 2. | 
+(skip Guess the Flag, at 1-0)
+20.25 roundIntro | 13 | 1-0 |  | The host: Guess the Flag skipped, no points. | 
+21.00 ask | 14 | 1-0 |  | The host: Guess the Flag skipped, no points. | 
+23.00 steal | 15 | 1-0 |  | The host: Guess the Flag skipped, no points. | 
+24.75 answer | 16 | 1-0 |  | The host: Guess the Flag skipped, no points. | 
+(skip Round 2, at 1-0)
+25.50 miniIntro | 17 | 1-0 | 0-0 | The host: Round 2 skipped, no points. | 
+26.50 miniQ | 18 | 1-0 | 0-0 | The host: Round 2 skipped, no points. | 
+27.50 closestReveal | 18 | 1-0 | 1-0 | The host: Round 2 skipped, no points. | 
+28.25 miniQ | 19 | 1-0 | 1-0 | Lions take leg 1. | 
+29.25 closestReveal | 19 | 1-0 | 2-0 | Lions take leg 1. | 
+30.00 miniQ | 20 | 1-0 | 2-0 | Lions take leg 2. | 
+31.00 closestReveal | 20 | 1-0 | 3-0 | Lions take leg 2. | 
+32.00 decided | 21 | 1-0 | 3-0 |  | 
+32.75 miniQ | 22 | 3-0 | 3-0 |  | 
+33.75 closestReveal | 22 | 3-0 | 3-1 |  | 
+34.50 miniQ | 23 | 3-0 | 3-1 | Owls take leg 4. | 
+35.50 closestReveal | 23 | 3-0 | 3-2 | Owls take leg 4. | 
+36.50 miniSummary | 24 | 3-0 | 3-2 | Owls take leg 5. | 
+37.25 roundIntro | 25 | 3-0 |  | Owls take leg 5. | 
+38.25 ask | 26 | 3-0 |  | Owls take leg 5. | 
+40.00 steal | 27 | 3-0 |  | Owls take leg 5. | 
+41.75 answer | 28 | 3-1 |  | Owls +1 point — steal | 
+42.75 ask | 29 | 3-1 |  | Owls +1 point — steal | 
+44.50 steal | 30 | 3-1 |  | Owls +1 point — steal | 
+46.25 answer | 31 | 3-1 |  | Owls +1 point — steal | 
+47.25 roundScore | 32 | 3-1 |  | Owls +1 point — steal | 
+48.00 auctionIntro | 33 | 3-1 | 0-0 | Owls +1 point — steal | 
+49.00 auctionBid | 34 | 3-1 | 0-0 | Owls +1 point — steal | 
+50.00 auctionBid | 35 | 3-1 | 0-0 | Owls +1 point — steal | 
+50.75 auctionRun | 36 | 3-1 | 0-0 | Owls +1 point — steal | 
+53.50 auctionLeg | 36 | 3-1 | 1-0 | Owls +1 point — steal | 
+54.50 auctionBid | 37 | 3-1 | 1-0 | Owls +1 point — steal | 
+55.25 auctionBid | 38 | 3-1 | 1-0 | Owls +1 point — steal | 
+56.25 auctionRun | 39 | 3-1 | 1-0 | Owls +1 point — steal | 
+59.00 auctionLeg | 39 | 3-1 | 1-1 | Owls +1 point — steal | 
+59.75 auctionBid | 40 | 3-1 | 1-1 | Owls +1 point — steal | 
+60.75 auctionBid | 41 | 3-1 | 1-1 | Owls +1 point — steal | 
+61.50 auctionRun | 42 | 3-1 | 1-1 | Owls +1 point — steal | 
+65.25 auctionLeg | 42 | 3-1 | 2-1 | Owls +1 point — steal | 
+66.00 auctionResult | 43 | 5-1 | 2-1 | Owls +1 point — steal | 
+67.00 roundIntro | 44 | 5-1 |  | Owls +1 point — steal | 
+68.00 ask | 45 | 5-1 |  | Owls +1 point — steal | 
+69.75 answer | 46 | 6-1 |  | Lions +1 point | 
+70.50 ask | 47 | 6-1 |  | Lions +1 point | 
+72.50 answer | 48 | 6-2 |  | Owls +1 point | 
+73.25 roundScore | 49 | 6-2 |  | Owls +1 point | 
+74.25 battleIntro | 50 | 6-2 | 0-0 | Owls +1 point | 
+75.00 battleQ | 51 | 6-2 | 0-0 | Owls +1 point | 
+76.00 battleQ | 52 | 6-2 | 1-0 | Owls +1 point | 
+77.00 battleQ | 53 | 6-2 | 2-0 | Owls +1 point | 
+77.75 battleQ | 54 | 6-2 | 3-0 | Owls +1 point | 
+78.75 battleQ | 55 | 6-2 | 3-0 | Owls +1 point | 
+79.50 battleQ | 56 | 6-2 | 4-0 | Owls +1 point | 
+80.50 battleQ | 57 | 6-2 | 4-0 | Owls +1 point | 
+81.50 battleQ | 58 | 6-2 | 4-0 | Owls +1 point | 
+82.25 battleQ | 59 | 6-2 | 4-0 | Owls +1 point | 
+83.25 battleQ | 60 | 6-2 | 5-0 | Owls +1 point | 
+84.00 battleHandoff | 61 | 6-2 | 6-0 | Owls +1 point | 
+85.00 battleQ | 62 | 6-2 | 6-0 | Owls +1 point | 
+86.00 battleQ | 63 | 6-2 | 6-1 | Owls +1 point | 
+86.75 battleQ | 64 | 6-2 | 6-2 | Owls +1 point | 
+87.75 battleQ | 65 | 6-2 | 6-3 | Owls +1 point | 
+88.50 battleQ | 66 | 6-2 | 6-4 | Owls +1 point | 
+89.50 battleQ | 67 | 6-2 | 6-4 | Owls +1 point | 
+90.50 battleQ | 68 | 6-2 | 6-4 | Owls +1 point | 
+91.25 battleQ | 69 | 6-2 | 6-4 | Owls +1 point | 
+92.25 battleQ | 70 | 6-2 | 6-5 | Owls +1 point | 
+93.00 battleQ | 71 | 6-2 | 6-6 | Owls +1 point | 
+94.00 battleSummary | 72 | 6-4 | 6-7 | Owls +1 point | 
+95.00 final | 73 | 6-4 |  | Owls +1 point | 
+recap: {"margin":2,"sudden":false,"leadChanges":0,"steals":[0,1],"minis":[2,1],"chart":[[0,0],[0,0],[1,0],[3,0],[3,1],[5,1],[6,1],[6,2],[6,4]],"segs":[{"label":"R1","pts":[[1,0]]},{"label":"Guess the Flag","pts":[]},{"label":"R2","pts":[]},{"label":"Closest To Wins","pts":[[3,0]]},{"label":"R3","pts":[[3,1]]},{"label":"The Auction","pts":[[5,1]]},{"label":"R4","pts":[[6,1],[6,2]]},{"label":"Battle of the Captains","pts":[[6,4]]}],"awards":[{"t":"Bullseye, Closest To Wins","who":"Owls said 6, it was 6.175","team":1,"note":"How heavy is the FIFA World Cup trophy, in kilograms?"},{"t":"Best thief","who":"Owls, 1 steal","team":1},{"t":"Auction hero","who":"Lions, 2 lots","team":0},{"t":"Captain Fantastic","who":"Lea, 7 of 10 in the Battle of the Captains","team":1},{"spoon":true,"t":"Go Back to School, Closest To Wins","who":"Owls, 2 of 5","team":1}]}

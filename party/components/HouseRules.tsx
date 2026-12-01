@@ -44,7 +44,7 @@ const TIMER_KEYS = [...STANDARD_TIMERS, ...MINI_TIMERS].map(([k]) => k);
 export function Section({ title, children }: { title: string; children: ReactNode }) {
   return <section className="card flex flex-col gap-4"><h2 className="eyebrow" style={{ color: "var(--color-gold)" }}>{title}</h2>{children}</section>;
 }
-function Toggle({ on, set, title, help }: { on: boolean; set: (v: boolean) => void; title: string; help?: string }) {
+export function Toggle({ on, set, title, help }: { on: boolean; set: (v: boolean) => void; title: string; help?: string }) {
   return (
     <button type="button" role="switch" aria-checked={on} onClick={() => set(!on)} className="flex items-center justify-between gap-4 text-left min-h-[48px]">
       <span><span className="block font-bold text-16">{title}</span>{help && <span className="block text-13 text-[var(--color-ink-2)] mt-0.5">{help}</span>}</span>

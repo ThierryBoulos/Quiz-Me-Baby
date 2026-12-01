@@ -48,7 +48,12 @@ export const newState = () => ({
      new total scores (a, b; from: the scores when asked, so points won meanwhile aren't wiped out), or a new
      question on this screen (key: the one asked about; held: the clock was running, and stopped for it) */
   agree: null as null | ({ id: number; team: 0 | 1; until: number } & ({ kind: "score"; a: number; b: number; from: Two<number> }
-    | { kind: "swap"; screen: string; key: string; held: boolean; what: string })),
+    | { kind: "swap"; screen: string; key: string; held: boolean; what: string }
+    /* (1 Dec) skip the game on now: label, the part of the night asked about (it moved on meanwhile: nothing happens) */
+    | { kind: "skip"; label: string; what: string })),
+  /* Skip game (1 Dec, the owner): the part of the night on now (a round, a mini-game) and the scores when it began,
+     which a skip puts back */
+  skipFrom: null as null | { label: string; scores: Two<number> },
   ok: [null, null] as Two<boolean | null>,           // Flag / Map / Say verdicts, as they stand
   app: [null, null] as Two<boolean | null>,          // ...and what the app said first (the "App suggests" tag)
   sdBuzz: null as 0 | 1 | null, sdOut: [false, false] as Two<boolean>,

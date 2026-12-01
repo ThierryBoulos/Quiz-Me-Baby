@@ -1,5 +1,5 @@
 "use client";
-import { mcTen } from "./mcVoice";
+import { cleanSound, mcTen, soundSet } from "./mcVoice";
 import { MASCOT_COUNT, pickedOf, takenBy } from "@/lib/mascots";
 import { LIVE_LINES, actCount, usePubLine } from "./liveLines";
 import { serverOffset } from "@/components/Clock";
@@ -27,7 +27,7 @@ import { BEAT_MS, BEAT_SCREENS, DECIDED, FLY_MS, flyAt, iso, MAX_BID, MINI_TITLE
 import { CAPTAIN_MOVES, NEXT_MOVES, SD_CONTEST, DIFFS, cleanDiff, HOST_MOVES, PARTY_MINIS, PREFIX, SAME_SCREEN, T, TIES, WAITS_FOR_NEXT, asPin, dishTotal, inScreen, levels, miniOf, miniState,
   other, serverMs, SWAPS, swapWord, type Action, type G, type PKind, type W } from "./tv/rules";
 import { callsOf, closestW, currentQ, leadOf, matchQ, mrTally, okWin, sayWin, sayWords, turnOf } from "./tv/reads";
-import { buildView, qk, screenQid } from "./tv/view";
+import { buildView, qk, screenQid, skipKey, skipName } from "./tv/view";
 import { inboxMark, useInbox } from "./tv/useInbox";
 import { usePresent } from "./tv/usePresent";
 import { fireLeg, mcNarrate, mcOnToast, mcSay } from "./tv/mc";
@@ -293,7 +293,7 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
         else {
           const save = JSON.stringify({ build: BUILD_ID, shape: SAVE_SHAPE, g: s.g, nohost: s.nohost, step: s.step, screen: s.screen, deadline: s.deadline, left: s.left, timeUp: s.timeUp,
             noLl: !!s.g?.noLl, total: s.total, lifeline: s.lifeline, typed: s.typed, guesses: s.guesses, pins: s.pins, mrList: s.mrList, mrOut: s.mrOut, mrOff: s.mrOff, mrAway: s.mrAway, mrAsk: s.mrAsk, agree: s.agree, votes: s.votes, predict: s.predict, streak: s.streak, ok: s.ok, sdBuzz: s.sdBuzz, sdOut: s.sdOut, pending: s.pending, autoAt: s.autoAt, paused: s.paused, custom: s.custom, waitSince: s.waitSince, flags: s.flags, flagN: s.flagN, tvAway: s.tvAway, awayPaused: s.awayPaused, bids: s.bids,
-            app: s.app, buzzAt: s.buzzAt, late: s.late, typedLate: s.typedLate, lastAns: s.lastAns, decided: s.decided, contest: s.contest, contested: s.contested, changedIds: s.changedIds, legLog: s.legLog, drafts: s.drafts, sdCur: s.sdCur, sdQ: s.sdQ, sdLog: s.sdLog, offList: s.offList, seeAt: s.seeAt, seeOut: s.seeOut, seeBuzz: s.seeBuzz, seeBy: s.seeBy, qkeys: s.qkeys, scoreLog: s.scoreLog, segLog: s.segLog,
+            app: s.app, buzzAt: s.buzzAt, late: s.late, typedLate: s.typedLate, lastAns: s.lastAns, decided: s.decided, contest: s.contest, contested: s.contested, changedIds: s.changedIds, legLog: s.legLog, drafts: s.drafts, sdCur: s.sdCur, sdQ: s.sdQ, sdLog: s.sdLog, offList: s.offList, seeAt: s.seeAt, seeOut: s.seeOut, seeBuzz: s.seeBuzz, seeBy: s.seeBy, qkeys: s.qkeys, scoreLog: s.scoreLog, segLog: s.segLog, skipFrom: s.skipFrom,
             /* Fool Me Twice's lies, picks and answers, and the Roulette spin (19 Nov review: a refresh on the picks froze the night) */
             foolLies: s.foolLies, foolPicks: s.foolPicks, fool: s.fool, spinAt: s.spinAt });
           if (save !== lastSave.current) {
@@ -705,7 +705,7 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
   const againGame = () => {
     const s = st.current, room = ctx.current.room;
     Object.assign(s, { g: null, screen: "", step: 1, pending: null, lifeline: null, autoAt: null, deadline: null, left: 0, timeUp: false, paused: false,
-      typed: [null, null], guesses: [null, null], pins: [null, null], mrList: null, mrOut: [], mrAsk: null, agree: null, mrHere: [], votes: {}, predict: {}, streak: [0, 0], fireWas: [false, false], ok: [null, null], app: [null, null], decided: null, contest: null, contested: [], legLog: [], sdCur: [], sdQ: 0, sdLog: null, flags: [], toast: null, scoreLog: [], segLog: [] });
+      typed: [null, null], guesses: [null, null], pins: [null, null], mrList: null, mrOut: [], mrAsk: null, agree: null, mrHere: [], votes: {}, predict: {}, streak: [0, 0], fireWas: [false, false], ok: [null, null], app: [null, null], decided: null, contest: null, contested: [], legLog: [], sdCur: [], sdQ: 0, sdLog: null, flags: [], toast: null, scoreLog: [], segLog: [], skipFrom: null });
     try { localStorage.removeItem(saveKey); } catch { /* */ }
     lastSave.current = "";
     setPub(null);
@@ -739,6 +739,19 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
     return true;
   };
 
+  /* Skip game (1 Dec, the owner: "if the night is too long"): the game on now stops, its points are taken back, and
+     the night goes straight on to the next game (the host's tap; with no host, both captains agree) */
+  const skipGame = useCallback((by: string) => {
+    const s = st.current, k = skipKey(s), from = s.skipFrom;
+    if (!s.g || !k || !from) return false;
+    const name = skipName(s);
+    s.contest = null; s.agree = null; s.lifeline = null; s.pending = null; s.paused = false; s.skipHostQ = false;
+    applyFx([{ timer: "stop" }]);
+    play({ type: "night/skip", key: k, scores: from.scores });
+    s.toast = { id: ++s.toastN, text: `${by}: ${name} skipped, no points.` };
+    return true;
+  }, [applyFx, play]);
+
   /* the moves a host makes — from the host's phone, or a captain's with no host */
   const hostMove = useCallback((move: G) => {
     const s = st.current, g = s.g;
@@ -771,6 +784,7 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
       s.toast = { id: ++s.toastN, text: `The host set the scores: ${iso(g.teams[0].name)} ${g.teams[0].score}, ${iso(g.teams[1].name)} ${g.teams[1].score}.` };
     }
     else if (t === "ui/timeUp") { s.deadline = null; s.left = 0; s.timeUp = true; }
+    else if (t === "ui/skip") { if (!s.nohost) skipGame("The host"); }
     else if (t === "ui/pause") {
       /* while the TV is asleep its own pause holds the clock; a Pause or Resume tapped meanwhile waits for it */
       if (s.tvAway || s.lifeline || (!s.deadline && !s.paused)) return;
@@ -1207,6 +1221,13 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
       s.agree = { id: Date.now(), kind: "swap", team, until: Date.now() + T_AGREE * 1000, screen: sc, key: draftKey(), held, what: swapWord(sc, currentQ(s)) };
       return true;
     }
+    /* ...or to skip the game on now (1 Dec): its points are taken back, straight on to the next game */
+    else if (t === "ui/askSkip") {
+      if (s.agree) return `One at a time: ${poss(iso(g.teams[s.agree.team].name))} request is open.`;
+      if (!skipKey(s) || !s.skipFrom) return "There's no game to skip here.";
+      s.agree = { id: Date.now(), kind: "skip", team, until: Date.now() + T_AGREE * 1000, label: s.skipFrom.label, what: skipName(s) };
+      return true;
+    }
     /* (the clock stays stopped for the answer: no Resume meanwhile) */
     else if (t === "ui/pause" && s.agree?.kind === "swap") return `Waiting for ${poss(iso(g.teams[other(s.agree.team)].name))} captain: a new ${s.agree.what}, or not.`;
     /* ...and the other captain's answer (to that request: id), not the one who asked */
@@ -1215,6 +1236,12 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
       if (!A || team === A.team || typeof move.v !== "boolean" || move.id !== A.id) return false;
       s.agree = null;
       const by = iso(g.teams[team].name);
+      if (A.kind === "skip") {
+        if (!move.v) { s.toast = { id: ++s.toastN, text: `${by} said no: ${A.what} goes on.` }; return true; }
+        if (s.skipFrom?.label !== A.label) return true;                                  // moved on meanwhile: nothing to skip
+        skipGame("Both captains agreed");
+        return true;
+      }
       if (A.kind === "swap") {
         if (!move.v) { swapBack(A); s.toast = { id: ++s.toastN, text: `${by} said no: the ${A.what} stays.` }; return true; }
         if (s.screen !== A.screen || draftKey() !== A.key) return true;                 // moved on meanwhile: nothing to change
@@ -1420,7 +1447,7 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
       g.nightIntro = true;
       /* lifelines off for the night (Setup, the owner, 15 Nov): none left for either team from the start, and none shown */
       if (cfgIn.lifelines === false) { g.noLl = true; g.teams.forEach((t: { ll: Record<string, boolean> }) => { t.ll = { friend: false, dip: false, dbl: false }; }); }
-      s.g = g; s.screen = ""; s.lifeline = null; s.pending = null; s.autoAt = null; s.step = 1; s.scoreLog = []; s.segLog = []; s.agree = null;
+      s.g = g; s.screen = ""; s.lifeline = null; s.pending = null; s.autoAt = null; s.step = 1; s.scoreLog = []; s.segLog = []; s.skipFrom = null; s.agree = null;
       g.rounds.forEach((r: G) => r.q.forEach((q: G) => applyFx([{ used: q }])));
       play({ type: "game/start" });
       await sb().from("rooms").update({ status: "playing", mode: s.nohost ? "nohost" : "host" }).eq("code", code);
@@ -1451,6 +1478,11 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
       if (a.payload.forgetPlayed) resetPlayed();
       if (a.payload.draft) saveLobbyDraft(code, a.payload.draft);
       return;
+    }
+    /* the four sound switches during the game (1 Dec, the owner): the host's phone, and Team A's captain's; saved here,
+       on the screen playing the game's sound, as if changed in its Settings; the phones see them back with the game */
+    if (a.kind === "setup" && a.payload.sound && room.status !== "lobby" && (from?.role === "host" || (from?.role === "captain" && from.team === 0))) {
+      soundSet(cleanSound(a.payload.sound)); await publish(); return;
     }
     if (!s.g || !from) return;
     /* Majority Rules: every player answers, captains too (the host doesn't play) */

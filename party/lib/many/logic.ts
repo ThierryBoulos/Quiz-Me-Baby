@@ -76,6 +76,7 @@ export type TeamM = { name: string; captain: string; score: number };
 /* wins: legs taken (flag: legs right); pts: this game's place points so far; places: its final places */
 export type MiniM = { key: ManyKey; qs: Q[]; i: number; wins: number[]; right: number[]; of: number[]; pts: number[]; award?: number[]; places?: number[];
   only?: number[];                                // sudden death: the teams tied at the top, the only ones who answer
+  skipped?: boolean;                              // Skip game (1 Dec): stopped by the host, its points taken back
   fast?: number[];                                // What Do You See?: each team's right buzzes, their times added up (ms): tied teams, the faster first
   got?: string[][];                               // What Do You See?: the pictures each team took (their photo files), for its pile at the result
   foolLog?: FoolFactSum[];                        // Fool Me Twice: each fact's part in the result (the pens, the awards)
@@ -253,6 +254,27 @@ export function skipComeback(s: StateM): boolean {
   if (miniOf(s)?.key !== "comeback" || s.screen !== "intro") return false;
   s.minis.splice(s.mi, 1); s.toast = null;
   s.screen = s.mi < s.minis.length ? "intro" : "final"; s.step++; return true;
+}
+/* Skip game (1 Dec, the owner: "if the night is too long"): the game on now stops, its points are taken back (the
+   scores after the game before it: the night's log), and the night goes straight on, as after a game's result: the
+   comeback's look, the losers pick, sudden death if the top is tied at the end. Not on the night's intro, a pick, a
+   game's own result (it's over: Next goes on), sudden death or the end */
+export function canSkip(s: StateM): boolean {
+  const m = miniOf(s);
+  return !!m && !s.intro && m.key !== "sudden" && (s.screen === "intro" || s.screen === "q" || s.screen === "reveal" || s.screen === "pick");
+}
+export function skipGame(s: StateM, now: number, t: Timers): boolean {
+  if (!canSkip(s)) return false;
+  const m = miniOf(s)!, title = titleOf(s.minis, s.mi), was = s.log[s.log.length - 1];
+  /* (the comeback not started yet: it goes, as its own Skip does) */
+  if (m.key === "comeback" && s.screen === "intro") { skipComeback(s); toast(s, `The host: ${title} skipped.`); return true; }
+  if (was) s.teams.forEach((x, i) => { x.score = was[i] ?? x.score; });
+  s.contest = null; s.deadline = null; s.left = 0; s.paused = false; delete s.awayPaused;
+  m.skipped = true; m.award = s.teams.map(() => 0);
+  s.screen = "summary";
+  next(s, now, t);
+  toast(s, `The host: ${title} skipped, no points.`);
+  return true;
 }
 /* the night's order: the question rounds spread through it, one leading each run of the other games */
 export function lineup(rounds: number, games: ManyKey[]): ManyKey[] {

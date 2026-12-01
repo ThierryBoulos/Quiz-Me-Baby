@@ -1544,14 +1544,17 @@ const PAUSABLE = ["ask", "steal", "miniQ", "flagQ", "seeQ", "foolWrite", "foolPi
    suggestions. With no host, also the referee's buttons and Next. */
 /* No host: a captain's request (new total scores, or a new question) that the other captain agrees to, or not.
    No answer in time: nothing changes. The asking captain sees it waiting. */
-function AgreeCard({ pub, mine, busy, act }: { pub: Pub; mine: 0 | 1; busy: boolean; act: (move: Record<string, unknown>) => void }) {
+export function AgreeCard({ pub, mine, busy, act }: { pub: Pub; mine: 0 | 1; busy: boolean; act: (move: Record<string, unknown>) => void }) {
   const A = pub.agree, T = pub.teams, left = useSecondsLeft(A?.until);
   if (!A) return null;
-  if (A.team === mine) return <p className="text-center text-14 text-[var(--color-ink-2)]" role="status">Asking {poss(T[mine === 0 ? 1 : 0].name)} captain to agree to {A.kind === "swap" ? `a new ${A.what}` : "the new scores"}… ({left} s)</p>;
+  if (A.team === mine) return <p className="text-center text-14 text-[var(--color-ink-2)]" role="status">Asking {poss(T[mine === 0 ? 1 : 0].name)} captain to agree to {A.kind === "swap" ? `a new ${A.what}` : A.kind === "skip" ? `skip ${A.what}` : "the new scores"}… ({left} s)</p>;
   return (
     <div className="card flex flex-col gap-2 enter" style={{ borderColor: "var(--color-gold)" }} role="group" aria-label="Do you agree?">
       <div className="eyebrow" style={{ color: "var(--color-gold)" }}>Do you agree?</div>
-      {A.kind === "swap"
+      {A.kind === "skip"
+        ? <p className="text-15"><b style={{ color: tc(A.team) }}>{T[A.team].name}</b>{possEnd(T[A.team].name)} captain wants to skip {A.what}.
+          <span className="text-[var(--color-ink-2)]"> Its points are taken back, and the night goes straight to the next game.</span></p>
+        : A.kind === "swap"
         ? <p className="text-15"><b style={{ color: tc(A.team) }}>{T[A.team].name}</b>{possEnd(T[A.team].name)} captain wants a new {A.what}, just as hard.
           <span className="text-[var(--color-ink-2)]"> The clock is stopped meanwhile; a new one gets a fresh clock.</span></p>
         : <p className="text-15"><b style={{ color: tc(A.team) }}>{T[A.team].name}</b>{possEnd(T[A.team].name)} captain wants to set the scores to <b style={{ color: tc(0) }}>{T[0].name}</b> {A.a}, <b style={{ color: tc(1) }}>{T[1].name}</b> {A.b}.

@@ -47,6 +47,20 @@ const segOf = (s: TvState): string | null => {
   if (/^comeback/.test(sc)) return COMEBACK_TITLE;
   return ["roundIntro", "ask", "steal", "answer", "roundScore"].includes(sc) ? `R${s.g.r + 1}` : null;
 };
+/* Skip game (1 Dec, the owner): the game on now, as the engine's skip names it ('round', 'comeback', a mini-game's
+   key), or null where there's nothing to skip: the night's intro, the losers pick, sudden death, the end, and a
+   game's own result (it's over: Next goes on) */
+export function skipKey(s: TvState): string | null {
+  const g = s.g, sc = s.screen;
+  if (!g || g.nightIntro || !s.skipFrom || sc === "final" || sc === "sudden" || /^losers/.test(sc)) return null;
+  if (/Summary$/.test(sc) || sc === "roundScore" || sc === "auctionResult") return null;
+  if (/^comeback/.test(sc)) return "comeback";
+  const k = sc === DECIDED ? s.decided?.key ?? null : miniOf(sc);
+  if (k) return k;
+  return ["roundIntro", "ask", "steal", "answer"].includes(sc) ? "round" : null;
+}
+/* ...and its name, as the phones say it: "Guess the Flag", "Round 3" */
+export const skipName = (s: TvState) => { const L = s.skipFrom?.label || ""; return /^R\d+$/.test(L) ? `Round ${L.slice(1)}` : L; };
 /* THE LOSERS PICK, for the screens (every setup reads the same shape: lib/losers.ts) */
 export function losersPub(g: G, screen: string): LosersPub {
   const L = g.losers, O = QMB.losersOffer(g), P = L.picked || (screen === "losersPicked" ? L.log[L.log.length - 1] : null);
@@ -75,6 +89,8 @@ export function buildView(s: TvState, mem: Member[]): [Pub, Secret] | null {
   };
   if (s.hostGone) p.hostGone = s.hostGone;
   if (s.agree) { const A = s.agree; p.agree = { id: A.id, kind: A.kind, team: A.team, until: A.until, ...(A.kind === "score" ? { a: A.a, b: A.b } : { what: A.what }) }; }
+  /* (1 Dec, the owner) the TV's four sound switches, for the phones that may change them */
+  { const st = getSettings(); p.snd = { mc: st.mc, sound: st.sound, tick: st.tick, music: st.music }; }
   /* with a host: the typed answer rides with the screen (the host's phone shows it at once; the app's opinion follows with the secret) */
   if (!s.nohost && ["ask", "steal", "dishQ", "battleQ", "sudden", "battleTie"].includes(s.screen)) { p.said = [s.typed[0], s.typed[1]]; if (s.typedLate != null) p.saidLate = s.typedLate; }
   /* the next pictures, fetched ahead on every screen (the TV takes the whole deck at the intro) */
@@ -86,7 +102,10 @@ export function buildView(s: TvState, mem: Member[]): [Pub, Secret] | null {
      gives way to the next part's, and they're the mini-game's */
   { const L = s.scoreLog, now: Two<number> = [g.teams[0].score, g.teams[1].score], last = L[L.length - 1];
     if (!last || last[0] !== now[0] || last[1] !== now[1]) L.push(now); }
-  { const seg = segOf(s), S = (s.segLog ||= []); if (seg && S[S.length - 1]?.label !== seg) S.push({ label: seg, at: s.scoreLog.length }); }
+  { const seg = segOf(s), S = (s.segLog ||= []); if (seg && S[S.length - 1]?.label !== seg) { S.push({ label: seg, at: s.scoreLog.length });
+    /* (a new part of the night: the scores it began with, which Skip game puts back) */
+    if (seg !== "Sudden death") s.skipFrom = { label: seg, scores: [g.teams[0].score, g.teams[1].score] }; } }
+  if (skipKey(s)) p.skip = skipName(s);
   if (s.screen === "final") p.recap = recap(s);
   /* on fire (29 Oct), and the glow between questions in the leader's colour: intros, reveals, summaries, the
      answer card and the round score; never while a clock runs or a question is up */

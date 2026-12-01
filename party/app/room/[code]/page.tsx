@@ -22,6 +22,7 @@ import { ensureSession, rpc, sb, sendAction } from "@/lib/supabase";
 import { friendly } from "@/lib/errors";
 import { LineupMany, PickMany, SetupMany } from "@/components/many/LineupMany";
 import { PhoneMany, ScoreFixMany } from "@/components/many/PhoneMany";
+import { SkipCard, SoundCard } from "@/components/GameControls";
 import { HostGone } from "@/components/HostGone";
 import { NightIntroPhone } from "@/components/NightIntro";
 import { HudMany, ScoresMany } from "@/components/many/PartsMany";
@@ -514,6 +515,13 @@ export default function PhoneRoom() {
             <button className="btn btn-gold btn-block" onClick={() => setPanel(false)}>Back to the game</button>
             {mine.role === "host" && pub && !many && <ScoreFix pub={pub} send={sendMove} busy={busy || waiting} />}
             {mine.role === "host" && many && pubM?.many && <ScoreFixMany pub={pubM} code={code} />}
+            {/* (1 Dec, the owner) the TV's sound: the host and Team A's captain; skip the game on now: the host (no host,
+                2 teams: a captain asks, the other agrees) */}
+            {(mine.role === "host" || (mine.role === "captain" && mine.team === 0)) && <SoundCard code={code} snd={many ? pubM?.snd : pub?.snd} />}
+            {mine.role === "host" && <SkipCard name={many ? pubM?.skip : pub?.skip} busy={busy || waiting}
+              go={() => { void sendMove({ type: many ? "m/skip" : "ui/skip" }); setPanel(false); }} />}
+            {mine.role === "captain" && !many && pub?.mode === "nohost" && <SkipCard name={pub.skip} ask busy={busy || waiting} waiting={!!pub.agree}
+              go={() => { void tell(() => sendAction(code, "next", { move: { type: "ui/askSkip" }, step: pub.step, on: pub.screen })); setPanel(false); }} />}
             {/* the TV laptop died: the host gets the code; with no host, either captain (8 Nov: every kind of game) */}
             {(mine.role === "host" || (mine.role === "captain" && !host)) && pub && !noTv && <TvTakeover code={code} />}
             {/* (8 Nov) the host can step down mid-game too, and stays in the room as a player */}

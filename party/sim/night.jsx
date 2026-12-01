@@ -90,6 +90,9 @@ function pinNear(g, bot) {
    Scripted nights (sim/run.mjs, 29 Oct), the "something went wrong" paths, at the next screen that allows them:
      { at, type: "pause", for }       Pause (the host; a captain with no host), Resume after `for` seconds
      { at, type: "score", a, b }      the scores set by hand (the host sets them; with no host a captain asks, the other agrees)
+     { at, type: "skip", on, leg }    Skip game (1 Dec), on a screen matching on (a regex), from leg on: the host taps it;
+                                      with no host a captain asks, the other agrees. The trace says which, and the scores
+                                      the part began with: the next part must start on them
      { at, type: "swap" }             a new question before anyone answered (the host swaps; with no host a captain asks, the other agrees)
    tieMore: at that many ties, "one more" instead of "a point each"
    net: { dup, delay, stall, stallWrites }  pushes sent twice / up to delay ms late (out of order) / that share of reads, or of the TV's writes, held 5-28 s
@@ -221,7 +224,7 @@ export async function night({ seed, minis, rounds = 6, host = false, again = fal
     for (const e of events) {
       if (e.done || clock() - t0 < e.at * 1000) continue;
       e.done = true;
-      if (e.type === "pause" || e.type === "score" || e.type === "swap" || e.type === "levelEnd") { scripted.push(e); continue; }
+      if (e.type === "pause" || e.type === "score" || e.type === "swap" || e.type === "levelEnd" || e.type === "skip") { scripted.push(e); continue; }
       trace.push(`(${e.type}${e.for ? " " + e.for + " s" : ""}${e.team != null ? " team " + e.team : ""})`);
       if (e.type === "tvOff" || e.type === "offReload") {
         await act(async () => { setVisible(false); await flush(); });
@@ -358,6 +361,12 @@ export async function night({ seed, minis, rounds = 6, host = false, again = fal
         const m = Math.max(...pub.teams.map((x) => x.score)); scripted.shift(); trace.push(`(the scores set tied, ${m}-${m})`);
         if (hostHere) send("host", "judge", { move: { type: "ui/setScore", a: m, b: m }, step });
         else { agreeNext = true; send(w, "next", { move: { type: "ui/askScore", a: m, b: m }, step }); }
+        continue;
+      }
+      if (sp.type === "skip" && pub.skip && w && (!sp.on || new RegExp(sp.on).test(sc)) && (pub.mini?.leg ?? 1) >= (sp.leg || 1)) {
+        scripted.shift(); trace.push(`(skip ${pub.skip}, at ${pub.teams.map((x) => x.score).join("-")})`);
+        if (hostHere) send("host", "judge", { move: { type: "ui/skip" }, step });
+        else { agreeNext = true; send(w, "next", { move: { type: "ui/askSkip" }, step }); }
         continue;
       }
       if (sp.type === "swap" && SWAPS[sc] && pub.deadline && !(pub.sent || []).some(Boolean) && w) {

@@ -3,6 +3,9 @@
    row only the host can read (Supabase row-level security). */
 export type Team = { name: string; score: number; ll: { friend: boolean; dip: boolean; dbl: boolean } };
 export type Two<T> = [T, T];
+/* the four sound switches (Settings, Sound), as the screen playing the game's sound has them */
+export type SoundSwitches = { mc: boolean; sound: boolean; tick: boolean; music: boolean };
+export const SOUND_KEYS = ["mc", "sound", "tick", "music"] as const;
 export type MiniKey = "closest" | "flag" | "dish" | "map" | "auction" | "saysame" | "pin" | "airport" | "majority" | "roulette" | "battle" | "stakes" | "see" | "fool";
 /* a spot on the earth (Drop the Pin), in degrees */
 export type LatLon = { lat: number; lon: number };
@@ -49,7 +52,11 @@ export type Pub = {
   contest?: { id: string; by: 0 | 1; team: 0 | 1; text: string; ok: boolean; until: number } | null;
   /* no host: a captain's request (new total scores a–b, or a new question: what = "flag", "landmark"…) the other
      captain agrees to before `until`, or nothing changes */
-  agree?: { id: number; kind: "score" | "swap"; team: 0 | 1; until: number; a?: number; b?: number; what?: string } | null;
+  agree?: { id: number; kind: "score" | "swap" | "skip"; team: 0 | 1; until: number; a?: number; b?: number; what?: string } | null;
+  /* (1 Dec, the owner) the game on now can be skipped (its name: "Guess the Flag", "Round 3"); the TV's four sound
+     switches as they are, for the host's and Team A's captain's phones */
+  skip?: string;
+  snd?: SoundSwitches;
   /* with a host: what the captain typed (never the answer), so the host's phone shows it the moment it lands */
   said?: Two<string[] | null>;
   missed?: { said: string[] | null };   // the steal: what the first team said (null: no answer in time), every setup (30 Nov, option A)

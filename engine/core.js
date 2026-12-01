@@ -2600,6 +2600,17 @@
       fx.push({ sound:ok ? 'point' : 'wrong' }, { go:'comebackSummary' });
       return fx;
     },
+    /* Skip game (1 Dec, the owner: "if the night is too long"): the game on now, a mini-game or a round of questions,
+       stops there; its points are taken back (the scores as they were when it began: a.scores, kept by the screen
+       running it), and the night goes straight on to the next game, or to its end. key: the mini-game's, 'round',
+       or 'comeback' */
+    'night/skip'(g, a, env){
+      const k = a && a.key, sc = a && a.scores;
+      if(Array.isArray(sc) && sc.length === g.teams.length) g.teams.forEach((t, i) => { t.score = Math.max(0, Math.floor(Number(sc[i]) || 0)); });
+      if(k === 'comeback'){ if(g.comeback) g.comeback.done = true; }
+      else if(k && k !== 'round') g.done[k] = true;
+      return nextStep(g, env, []);
+    },
     'comeback/done'(g, a, env){
       const c = g.comeback;
       if(!c || c.done || c.made == null) return [];

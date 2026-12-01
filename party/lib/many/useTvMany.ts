@@ -1,5 +1,5 @@
 "use client";
-import { mcTen } from "../mcVoice";
+import { cleanSound, mcTen, soundSet } from "../mcVoice";
 import { MASCOT_COUNT, pickedOf, takenBy } from "@/lib/mascots";
 import { nextScreenAt, tapOnThisScreen, type ScreenAt } from "../tapOn";
 import { LIVE_LINES, actCount, usePubLine } from "../liveLines";
@@ -24,7 +24,7 @@ import { DISH_LAST, poss, T_AWAY, T_GRACE_MS, T_LOBBY_AWAY } from "../game";
 import { SEE_TYPE } from "../see";
 import type { Action, G } from "../tv/rules";
 import { playSound } from "../sound";
-import { MANY_LEGS, MANY_MAX, qidOf, quizGames, quizSizes, MANY_ROUNDS, MANY_THEMES, MANY_MINIS, MANY_PLAYERS, allIn, answered, titleOf, buzzSee, buzzOn, captainAnswer, seeMiss, contestCall, decideContest, setScores, toggleMrOut, showMapHint, defaultName, dishShown, flip, foolAllIn, foolOpen, foolReveal, legWinners, lockStakes, losersAsk, losersOfferM, losersShow, miniOf, newNight, nightOrder, next, pause, qOf, reveal, skipComeback, skQm, stakesBet, startMini, swapQ, vote, type LatLon, type ManyKey, type StateM, type Timers } from "./logic";
+import { MANY_LEGS, MANY_MAX, qidOf, quizGames, quizSizes, MANY_ROUNDS, MANY_THEMES, MANY_MINIS, MANY_PLAYERS, allIn, answered, titleOf, buzzSee, buzzOn, captainAnswer, seeMiss, contestCall, decideContest, setScores, toggleMrOut, showMapHint, defaultName, dishShown, flip, foolAllIn, foolOpen, foolReveal, legWinners, lockStakes, losersAsk, losersOfferM, losersShow, miniOf, newNight, nightOrder, next, pause, qOf, reveal, skipComeback, skipGame, skQm, stakesBet, startMini, swapQ, vote, type LatLon, type ManyKey, type StateM, type Timers } from "./logic";
 import { buildMany, type PubMany } from "./view";
 import { MAJ, mrBackOn } from "../minis/majority";
 import { SK_THEMES_CHANGED } from "../stakes";
@@ -539,6 +539,10 @@ export function useTvMany(code: string, isTv: boolean, room: Room | null, member
       if (phoneNote(s, awayAt.current, a.user_id, from.name, n, Date.now(), (qid, ms, kind) => flagIt(s, from, qid, ms, kind))) publish();
       return;
     }
+    /* the four sound switches during the game (1 Dec, the owner): the host's phone, and Team A's captain's, as with 2 teams */
+    if (a.kind === "setup" && a.payload.sound && (from.role === "host" || (from.role === "captain" && from.team === 0))) {
+      soundSet(cleanSound(a.payload.sound)); publish(); return;
+    }
     /* the host runs it */
     if (a.kind === "judge" && from.role === "host") {
       const mv = (a.payload.move || {}) as G, t = String(mv.type || "");
@@ -567,6 +571,7 @@ export function useTvMany(code: string, isTv: boolean, room: Room | null, member
       else if (t === "m/mrOut") ok = toggleMrOut(s, mv.name);
       else if (t === "m/pause") { ok = pause(s, Date.now()); if (ok && !s.paused) resumed(s); }
       else if (t === "m/cbSkip") ok = skipComeback(s);
+      else if (t === "m/skip") ok = skipGame(s, Date.now(), timers());
       else if (t === "m/swap") { const r = swapQ(s, Date.now(), timers()); ok = r === true; if (typeof r === "string") { reply(r); publish(); return; } }
       else if (t === "m/exit") { s.exit = true; ok = true; try { localStorage.removeItem(saveKey); } catch { /* fine */ } void sb().from("rooms").update({ status: "done" }).eq("code", code).then(() => {}); }   // (a query only goes out once something waits on it: Exit left the room "playing", 27 Nov, the big test)
       else if (t === "m/again") {

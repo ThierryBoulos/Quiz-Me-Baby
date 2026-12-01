@@ -4371,11 +4371,35 @@
     },
     {
      "k": "b",
-     "make": "Light ticking puzzle music for a TV quiz, soft pizzicato strings, marimba and a gentle steady pulse, playful and curious, quiet and unobtrusive, continuous with no intro and no ending, background music. No vocals."
+     "make": "Light ticking puzzle music for a TV quiz, soft pizzicato strings, marimba and a gentle steady pulse, playful and curious, quiet and unobtrusive, continuous with no intro and no ending, background music. No vocals.",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 16:12",
+       "make": "Light ticking puzzle music for a TV quiz, soft pizzicato strings, marimba and a gentle steady pulse, playful and curious, quiet and unobtrusive, continuous with no intro and no ending, background music. No vocals.",
+       "plan": "Starter",
+       "asked_ms": 66000,
+       "seconds": 60.03,
+       "credits": 0
+      }
+     ]
     },
     {
      "k": "c",
-     "make": "Chill lo-fi beat for thinking, soft warm keys, mellow bass, laid-back hip hop drums, relaxed and friendly, steady and even, continuous with no intro and no ending, background music. No vocals."
+     "make": "Chill lo-fi beat for thinking, soft warm keys, mellow bass, laid-back hip hop drums, relaxed and friendly, steady and even, continuous with no intro and no ending, background music. No vocals.",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 16:12",
+       "make": "Chill lo-fi beat for thinking, soft warm keys, mellow bass, laid-back hip hop drums, relaxed and friendly, steady and even, continuous with no intro and no ending, background music. No vocals.",
+       "plan": "Starter",
+       "asked_ms": 66000,
+       "seconds": 60.03,
+       "credits": 0
+      }
+     ]
     }
    ]
   },
@@ -4390,15 +4414,51 @@
    "options": [
     {
      "k": "a",
-     "make": "Tense game show suspense bed, a low pulsing synth, a steady heartbeat kick drum and soft high strings holding a nervous note, building tension but playful, not scary, continuous with no intro and no ending. No vocals."
+     "make": "Tense game show suspense bed, a low pulsing synth, a steady heartbeat kick drum and soft high strings holding a nervous note, building tension but playful, not scary, continuous with no intro and no ending. No vocals.",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 16:13",
+       "make": "Tense game show suspense bed, a low pulsing synth, a steady heartbeat kick drum and soft high strings holding a nervous note, building tension but playful, not scary, continuous with no intro and no ending. No vocals.",
+       "plan": "Starter",
+       "asked_ms": 36000,
+       "seconds": 30.04,
+       "credits": 0
+      }
+     ]
     },
     {
      "k": "b",
-     "make": "Dramatic TV quiz final-question music, quiet ticking clock percussion, low cellos and timpani rolls, suspenseful and exciting like a big money question, continuous with no intro and no ending. No vocals."
+     "make": "Dramatic TV quiz final-question music, quiet ticking clock percussion, low cellos and timpani rolls, suspenseful and exciting like a big money question, continuous with no intro and no ending. No vocals.",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 16:13",
+       "make": "Dramatic TV quiz final-question music, quiet ticking clock percussion, low cellos and timpani rolls, suspenseful and exciting like a big money question, continuous with no intro and no ending. No vocals.",
+       "plan": "Starter",
+       "asked_ms": 36000,
+       "seconds": 30.04,
+       "credits": 0
+      }
+     ]
     },
     {
      "k": "c",
-     "make": "Edge-of-your-seat sports showdown tension music, driving low toms, staccato strings and a rising synth swell, energetic and nervous but fun, continuous with no intro and no ending. No vocals."
+     "make": "Edge-of-your-seat sports showdown tension music, driving low toms, staccato strings and a rising synth swell, energetic and nervous but fun, continuous with no intro and no ending. No vocals.",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 16:13",
+       "make": "Edge-of-your-seat sports showdown tension music, driving low toms, staccato strings and a rising synth swell, energetic and nervous but fun, continuous with no intro and no ending. No vocals.",
+       "plan": "Starter",
+       "asked_ms": 36000,
+       "seconds": 30.04,
+       "credits": 0
+      }
+     ]
     }
    ]
   },

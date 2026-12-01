@@ -63,6 +63,8 @@ export const HOST_MOVES: Record<string, Where> = {
   "ui/next": ["closestReveal", "flagReveal", "mapReveal", "sayReveal", "pinReveal", "airportReveal", "majorityReveal", "rouletteReveal", "stakesReveal", "seeReveal", "foolReveal", "comebackReveal"],
   "ui/sdRight": ["sudden", "battleTie"], "ui/sdWrong": ["sudden", "battleTie"],
   "ui/exit": "final", "ui/again": "final",
+  /* Skip game (1 Dec): wherever there's a game on to skip (lib/tv/view.ts, skipKey) */
+  "ui/skip": "*",
   /* tied at the end of a mini-game: one more, or a point each */
   "tie/more": TIE_SCREENS, "tie/stop": TIE_SCREENS,
   /* won with legs to spare: keep playing for fun, or stop here */
@@ -108,6 +110,7 @@ export const CAPTAIN_MOVES: Record<string, { where: Where; who: Who; nohostOnly?
   "ui/mrOutOk": { where: ["majorityIntro", "majorityQ", "majorityReveal"], who: "any", nohostOnly: true },
   /* no host: either captain asks to set the total scores (something went wrong); the other captain agrees, or nothing changes */
   "ui/askScore": { where: "*", who: "any", nohostOnly: true },
+  "ui/askSkip": { where: "*", who: "any", nohostOnly: true },
   "ui/agree": { where: "*", who: "any", nohostOnly: true },
   /* ...or a new question (flag, landmark…), before anyone has answered it: the clock stops while the other captain decides */
   "ui/askSwap": { where: Object.keys(SWAPS), who: "any", nohostOnly: true },

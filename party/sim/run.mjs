@@ -166,6 +166,12 @@ const NIGHTS = [
     naps: ["ask", "flagQ", "miniQ", "dishQ", "sayQ", "mapQ", "pinQ", "airportQ"] },
   { seed: 99, minis: ["majority", "see", "fool", "roulette", "stakes"], rounds: 2, host: true, phone: true, crowd: 3,
     naps: ["ask", "majorityQ", "seeQ", "foolWrite", "foolPick", "rouletteQ", "stakesPick", "stakesQ"] },
+  /* 1 Dec: Skip game, the owner's: a mini-game halfway through and a round on its answer; with a host, with no host (a
+     captain asks, the other agrees), with no TV. The trace says the scores when it was tapped; the next part starts
+     on the scores the skipped one began with */
+  { seed: 100, minis: ["flag", "closest", "auction", "battle"], rounds: 4, host: true, events: [{ at: 0, type: "skip", on: "^flagQ$", leg: 3 }, { at: 0, type: "skip", on: "^answer$" }] },
+  { seed: 101, minis: ["flag", "closest", "auction", "battle"], rounds: 4, events: [{ at: 0, type: "skip", on: "^flagQ$", leg: 3 }, { at: 0, type: "skip", on: "^answer$" }] },
+  { seed: 102, minis: ["dish", "saysame", "map"], rounds: 2, phone: true, host: true, events: [{ at: 0, type: "skip", on: "^sayQ$", leg: 2 }] },
 ];
 
 const args = process.argv.slice(2), update = args.includes("--update"), only = args.filter((a) => /^\d+$/.test(a)).map(Number);

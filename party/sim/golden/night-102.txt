@@ -1,0 +1,58 @@
+0.00 room lobby
+1.25 room playing
+1.25 roundIntro | 1 | 0-0 |  |  | 
+5.00 roundIntro | 2 | 0-0 |  |  | 
+6.75 ask | 3 | 0-0 |  |  | 
+7.50 ask | 3 | 0-0 |  | Lions used Call a Friend. | 
+13.00 ask | 4 | 0-0 |  | Lions used Call a Friend. | 
+14.75 answer | 5 | 1-0 |  | Lions +1 point | 
+15.75 ask | 6 | 1-0 |  | Lions +1 point | 
+17.50 answer | 7 | 1-1 |  | Owls +1 point | 
+18.50 answer | 7 | 1-1 |  |  | 
+19.25 answer | 7 | 1-1 |  | The host keeps the call. | 
+20.25 roundScore | 8 | 1-1 |  | The host keeps the call. | 
+21.00 sayIntro | 9 | 1-1 | 0-0 | The host keeps the call. | 
+22.00 sayQ | 10 | 1-1 | 0-0 | The host keeps the call. | 
+23.00 sayReveal | 10 | 1-1 | 0-0 | The host keeps the call. | 
+23.75 sayReveal | 10 | 1-1 | 0-0 |  | 
+24.75 sayReveal | 10 | 1-1 | 0-1 | Call changed: ⁨Owls⁩ scores. | 
+25.50 sayQ | 11 | 1-1 | 0-1 | Owls take leg 1. | 
+(skip Don't Say the Same as Me, at 1-1)
+26.50 mapIntro | 12 | 1-1 | 0-0 | The host: Don't Say the Same as Me skipped, no points. | 
+27.50 mapQ | 13 | 1-1 | 0-0 | The host: Don't Say the Same as Me skipped, no points. | 
+28.25 mapReveal | 13 | 1-1 | 0-1 | The host: Don't Say the Same as Me skipped, no points. | 
+29.25 mapReveal | 13 | 1-1 | 0-1 |  | 
+30.00 mapReveal | 13 | 1-1 | 0-1 | The host keeps the call. | 
+31.00 mapQ | 14 | 1-1 | 0-1 | Owls take map 1. | 
+32.00 mapReveal | 14 | 1-1 | 1-1 | Owls take map 1. | 
+32.75 mapQ | 15 | 1-1 | 1-1 | Lions take map 2. | 
+33.75 mapReveal | 15 | 1-1 | 1-1 | Lions take map 2. | 
+34.50 mapTie | 16 | 1-1 | 1-1 | Nobody got it. | 
+35.50 mapSummary | 17 | 2-2 | 1-1 | Nobody got it. | 
+36.50 roundIntro | 18 | 2-2 |  | Nobody got it. | 
+37.25 ask | 19 | 2-2 |  | Nobody got it. | 
+39.00 steal | 20 | 2-2 |  | Nobody got it. | 
+41.00 answer | 21 | 2-3 |  | Owls +1 point — steal | 
+41.75 ask | 22 | 2-3 |  | Owls +1 point — steal | 
+43.50 steal | 23 | 2-3 |  | Owls +1 point — steal | 
+45.50 answer | 24 | 3-3 |  | Lions +1 point — steal | 
+46.25 roundScore | 25 | 3-3 |  | Lions +1 point — steal | 
+47.25 dishIntro | 26 | 3-3 | 0-0 | Lions +1 point — steal | 
+48.00 dishQ | 27 | 3-3 | 0-0 | Lions +1 point — steal | 
+50.75 dishQ | 28 | 3-3 | 0-0 | Lions are out of this one. Owls, it's yours to get. | 
+53.50 dishReveal | 29 | 3-3 | 0-0 | Nobody got it. | 
+54.50 dishQ | 30 | 3-3 | 0-0 | Nobody got it. | 
+57.00 dishQ | 31 | 3-3 | 0-0 | Lions are out of this one. Owls, it's yours to get. | 
+59.75 dishReveal | 32 | 3-3 | 0-0 | Nobody got it. | 
+60.75 dishQ | 33 | 3-3 | 0-0 | Nobody got it. | 
+63.50 dishReveal | 34 | 3-3 | 1-0 | Lions take number 3. | 
+64.25 dishQ | 35 | 3-3 | 1-0 | Lions take number 3. | 
+67.00 dishQ | 36 | 3-3 | 1-0 | Lions are out of this one. Owls, it's yours to get. | 
+69.75 dishReveal | 37 | 3-3 | 1-1 | Owls take number 4. | 
+70.50 dishReveal | 37 | 3-3 | 1-1 |  | 
+72.50 dishReveal | 37 | 3-3 | 1-0 | Call changed: nobody takes it. | 
+73.25 dishQ | 38 | 3-3 | 1-0 | Call changed: nobody takes it. | 
+76.00 dishReveal | 39 | 3-3 | 2-0 | Lions take number 5. | 
+77.00 dishSummary | 40 | 5-3 | 2-0 | Lions take number 5. | 
+77.75 final | 41 | 5-3 |  | Lions take number 5. | 
+recap: {"margin":2,"sudden":false,"leadChanges":2,"steals":[1,1],"minis":[1,0],"best":{"title":"Guess the Cocktail or Dish","team":0,"legs":[2,0]},"chart":[[0,0],[0,0],[1,0],[1,1],[2,2],[2,3],[3,3],[5,3]],"segs":[{"label":"R1","pts":[[1,0],[1,1]]},{"label":"Don't Say the Same as Me","pts":[]},{"label":"Guess the Map","pts":[[2,2]]},{"label":"R2","pts":[[2,3],[3,3]]},{"label":"Guess the Cocktail or Dish","pts":[[5,3]]}],"awards":[{"t":"Down to the wire","who":"Lions took the lead for good in Guess the Cocktail or Dish","team":0},{"t":"Master chef, Cocktail or Dish","who":"Lions, 2 dishes","team":0}]}

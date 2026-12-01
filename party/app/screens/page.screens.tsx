@@ -28,6 +28,9 @@ import { Setup } from "@/components/Setup";
 import { SetupMany } from "@/components/many/LineupMany";
 import { DEFAULTS } from "@/lib/settings";
 import { MyTeam } from "@/components/PhoneMascot";
+import { SkipCard, SoundCard } from "@/components/GameControls";
+import type { Pub } from "@/lib/game";
+import { AgreeCard } from "@/components/PhoneGame";
 
 const JOIN = { url: "https://quizmebaby.app/join/ABCD", code: "ABCD" };
 /* the night was played on a clock of its own: move its times to now, so clocks and animations run as they did */
@@ -67,6 +70,29 @@ export default function Screens() {
     return () => window.removeEventListener("screens:go", go);
   }, []);
 
+  /* (1 Dec, the owner) behind your name during the game: the TV's sound and Skip this game; panel:host, panel:cap (Team
+     A's captain, no host), panel:many (the host, 3-8 teams); agree:k, the other captain asked to agree (2 teams, no host) */
+  if (mode[0] === "panel" || mode[0] === "agree") {
+    const T2 = [{ name: "WWWWWWWWWWWW", score: 7, ll: { friend: true, dip: true, dbl: true } }, { name: "MMMMMMMMMMMM", score: 5, ll: { friend: true, dip: true, dbl: true } }];
+    const snd = { mc: true, sound: true, tick: false, music: true };
+    if (mode[0] === "agree") {
+      const pub = { screen: "flagQ", step: 9, r: 1, N: 6, mode: "nohost", teams: T2, deadline: null, left: 0, lifeline: null, toast: null, winner: null, autoAt: null, paused: false,
+        agree: { id: 1, kind: "skip", team: 0, until: Date.now() + 60000, what: "Guess the Flag" } } as unknown as Pub;
+      return <main className="screen"><AgreeCard pub={pub} mine={mode[1] === "a" ? 0 : 1} busy={false} act={() => {}} /></main>;
+    }
+    const who = mode[1] || "host";
+    return (
+      <main className="screen"><section className="flex flex-col gap-3">
+        {who === "cap" && <div className="card flex flex-col gap-2">
+          <div className="eyebrow" style={{ color: "var(--color-gold)" }}>You&rsquo;re the captain</div>
+          <p className="text-14 text-[var(--color-ink-2)]">Hand over to a teammate: step down, and they tap &ldquo;Make me captain&rdquo; on their phone.</p>
+          <button className="btn">Step down as captain</button></div>}
+        <button className="btn btn-gold btn-block">Back to the game</button>
+        <SoundCard code="ABCD" snd={snd} />
+        <SkipCard name={who === "many" ? "Majority Rules" : "Guess the Flag"} ask={who === "cap"} go={() => {}} />
+        {who !== "cap" && <button className="btn btn-sm btn-ghost self-center">Stop hosting</button>}
+      </section></main>);
+  }
   if (mode[0] === "lobby") {
     const k = Number(mode[1]);
     const names = ["The Quizzical Owls", "Lions", "Brainy Bunch", "Team D", "Smarty Pants", "Les Gros Malins", "Quizteama Aguilera", "Agatha Quiztie"].slice(0, k);

@@ -728,4 +728,33 @@ for (const [k, crowd, seed] of [[3, 9, 1], [5, 20, 2], [8, 40, 3]]) {
   console.log(`reactions: ${cases.length} cases — ${wrong.length ? "FAILED: " + wrong.map((c) => c[0]).join(", ") : "ok"}`);
   if (wrong.length) bad++;
 }
+/* Skip game (1 Dec, the owner), 3 to 8 teams: the host skips the game on now; its points are taken back (the scores
+   after the game before it), the night goes straight to the next game's intro (the last one: the end); not on a
+   game's result, nor at the end. 3 and 8 teams, on the intro, mid-game, on a reveal; the scores moved by hand meanwhile
+   go back too */
+{
+  const cases = [];
+  for (const k of [3, 8]) {
+    const teams = Array.from({ length: k }, (_, t) => ({ name: L.defaultName(t), captain: "" }));
+    const s = L.newNight(teams, { quiz: decks.quiz.slice(0, 4), flag: decks.flag, closest: decks.closest }, ["quiz", "flag", "closest"]);
+    const play = (until) => { for (let g = 0; g < 300 && !until(); g++) {
+      if (s.screen === "intro") L.startMini(s, 0, T, []);
+      else if (s.screen === "q") { const q = L.qOf(s), m = L.miniOf(s); for (let t = 0; t < k; t++) L.captainAnswer(s, t, m.key === "closest" ? { n: String(Number(q.answer) + t) } : { text: t === g % k ? q.answer : "Atlantis" }); L.reveal(s); }
+      else L.next(s, 0, T); } };
+    play(() => L.miniOf(s)?.key === "flag" && s.screen === "q" && L.miniOf(s).i === 2);
+    const before = s.teams.map((x) => x.score), logN = s.log.length;
+    s.teams[0].score += 7;
+    cases.push([`${k} teams: not on a game's result`, (() => { const c = { ...s, screen: "summary" }; return !L.canSkip(c); })()]);
+    cases.push([`${k} teams: mid-game, skipped`, L.skipGame(s, 0, T) === true]);
+    cases.push([`${k} teams: the scores as the game began`, s.teams.every((x, i) => x.score === before[i])]);
+    cases.push([`${k} teams: straight to the next game's intro`, s.screen === "intro" && L.miniOf(s)?.key === "closest" && s.log.length === logN + 1]);
+    cases.push([`${k} teams: the toast says it`, /Guess the Flag skipped, no points/.test(s.toast?.text || "")]);
+    /* the last game, on its intro: the end */
+    cases.push([`${k} teams: the last game on its intro, skipped`, L.skipGame(s, 0, T) === true && s.screen === "final"]);
+    cases.push([`${k} teams: nothing to skip at the end`, !L.canSkip(s) && L.skipGame(s, 0, T) === false]);
+  }
+  const wrong = cases.filter(([, ok]) => !ok);
+  console.log(`Skip game, 3-8 teams: ${cases.length} cases — ${wrong.length ? "FAILED: " + wrong.map((c) => c[0]).join(", ") : "ok"}`);
+  if (wrong.length) bad++;
+}
 process.exit(bad ? 1 : 0);
