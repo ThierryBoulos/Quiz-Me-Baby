@@ -75,7 +75,7 @@ export default function Screens() {
       role: (i === 0 ? "host" : i <= k ? "captain" : "player") as never, avatar: null, joined_at: "" }));
     /* (one captain and one player away, asleep: 28 Nov) */
     return <TvStage><TvLobby room={{ code: "ABCD", tv_id: "x", status: "lobby", mode: null, state: { teamNames: names, away: [mem[1]?.user_id, mem[k + 1]?.user_id].filter(Boolean) as string[] }, version: 1 }} members={mem} code="ABCD" k={k}
-      joinUrl={JOIN.url} site="quizmebaby.app" status={<span>Hosted by <b>Nour</b>. Ready: <b>Nour</b> starts the game.</span>}
+      joinUrl={JOIN.url} site="quizmebaby.app" status={<div className="min-w-0">Hosted by <b>Nour</b>. Ready: <b>Nour</b> starts the game.<br /><span className="text-14 text-[var(--color-ink-3)]">No sound? Use Cast tab, or pick your speaker in the laptop&rsquo;s sound settings.</span></div>}
       controls={<button type="button" className="btn btn-sm btn-ghost">Settings</button>} /></TvStage>;
   }
   /* the captain's phone in the lobby: the team's card with its mascot, and the mascot pick (28 Nov); pick:k, the widest name */

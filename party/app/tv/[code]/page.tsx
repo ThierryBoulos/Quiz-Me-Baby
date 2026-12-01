@@ -177,6 +177,8 @@ export default function TvRoom() {
               {noTvErr && <><br /><span className="font-bold" style={{ color: "var(--color-no)" }} role="alert">That didn&rsquo;t go through. Check the internet, then tap Play without TV again.</span></>}
               {lobbyNote && <><br /><span className="font-bold" style={{ color: "var(--color-no)" }} role="status">Start didn&rsquo;t go through: {lobbyNote}</span></>}
               {awake === false && <><br /><span className="text-14 text-[var(--color-no)]">This browser can&rsquo;t keep the screen awake: switch off sleep in the laptop&rsquo;s settings, or use Chrome.</span></>}
+              {/* (the lobby tip: the owner's yes, 1 Dec) */}
+              {isTv && <><br /><span className="text-14 text-[var(--color-ink-3)]">No sound? Use Cast tab, or pick your speaker in the laptop&rsquo;s sound settings.</span></>}
             </div></>}
           controls={<>
             {/* how many teams, 2 to 8: [−] 3 teams [+] */}

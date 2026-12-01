@@ -4232,6 +4232,62 @@
    "picked": null
   },
   {
+   "id": "mu-leaderboard",
+   "name": "The leaderboard",
+   "when": "After every mini-game and every round of questions: the leaderboard, 7.6 seconds (the bands sweep in, slide to their places at 2.2 s, the points run in, the crown drops on the leader, the bands sweep out).",
+   "group": "Music",
+   "kind": "music",
+   "seconds": 7.6,
+   "options": [
+    {
+     "k": "a",
+     "make": "Upbeat TV game show scoreboard music, under 8 seconds: a quick drum fill, a bouncy funky groove with brass while the standings reshuffle, a bright triumphant brass hit at about 5 seconds as the leader is crowned, then a short happy ending. No vocals.",
+     "file": "party/public/sounds/mu-leaderboard.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 15:02",
+       "make": "Upbeat TV game show scoreboard music, under 8 seconds: a quick drum fill, a bouncy funky groove with brass while the standings reshuffle, a bright triumphant brass hit at about 5 seconds as the leader is crowned, then a short happy ending. No vocals.",
+       "plan": "Starter",
+       "asked_ms": 8000
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Retro 1970s quiz show results jingle, under 8 seconds: ticking percussion and a rising synth line while the scores move, a bold horn stab with a cymbal for the winner's crown at about 5 seconds, then a quick clean button ending. No vocals.",
+     "file": "party/public/sounds/mu-leaderboard.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 15:02",
+       "make": "Retro 1970s quiz show results jingle, under 8 seconds: ticking percussion and a rising synth line while the scores move, a bold horn stab with a cymbal for the winner's crown at about 5 seconds, then a quick clean button ending. No vocals.",
+       "plan": "Starter",
+       "asked_ms": 8000
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Energetic sports broadcast standings theme, under 8 seconds: a snare roll and driving strings building, a big timpani and brass hit at about 5 seconds when the leader takes the crown, then a short resolving tail. No vocals.",
+     "file": "party/public/sounds/mu-leaderboard.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-01 15:02",
+       "make": "Energetic sports broadcast standings theme, under 8 seconds: a snare roll and driving strings building, a big timpani and brass hit at about 5 seconds when the leader takes the crown, then a short resolving tail. No vocals.",
+       "plan": "Starter",
+       "asked_ms": 8000
+      }
+     ]
+    }
+   ],
+   "picked": null
+  },
+  {
    "id": "mu-home",
    "name": "Opening music",
    "when": "The home screen, the first time the game is opened, and until a game is created.",

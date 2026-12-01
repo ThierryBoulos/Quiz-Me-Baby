@@ -3,6 +3,9 @@
 Cleared each morning once the owner has the report.
 
 ## 1 Dec
+- iPhone on silent: the game's tones play anyway on the TV or the no-TV game phone (lib/sound.ts unsilence: iOS 17 audioSession, older iPhones a silent loop). Check on a real iPhone
+- TV lobby tip under the status: "No sound? Use Cast tab, or pick your speaker in the laptop's sound settings." (TV only; the screen check's lobby has it too)
+- MC: 11 lines made again and "Time's up" cut (the owner's notes); Flat, Suspense and Let down restyled for every line; the leaderboard's music, 3 options for the owner (not wired yet)
 - The MC's voice in the game in place of Imad (every setup: TV, and the no-TV game phone), the music (home, lobby, losers pick, end of night), Settings' Sound box (MC lines, Sounds and effects, Clock tick, Music, Test sound); Imad, his photo and the jingle retired; nights 96 and 97 saved again (only their MC lines changed). Check: every screen with a TV and with none (the bubble's gone from the TV's top), the Settings page
 - The voice: 79 MC lines made (party/public/voice/mc) and 201 sound options (party/public/sounds, 67 effects x 3) plus 4 music tracks, for the owner's review; nothing in the game plays them yet
 - The voice: the MC's lines' database (party/data/voice/mc-lines.json) and docs/VOICE.md (no game change yet; nothing reads them yet)

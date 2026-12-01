@@ -112,6 +112,7 @@ On the free tier, Google gives this voice **10 lines a day**; with prepaid credi
   each batch). Played by `lib/mcVoice.ts` through `components/McVoice.tsx` (the game), `components/LobbyAudio.tsx`
   (the lobby: a line about every 40 seconds), the leaderboard (last place) and the clock ("Ten seconds!", half the
   time). Where the game's sounds play: the TV; with no TV, the phone running the game.
+- **The leaderboard's music** (1 Dec): three options of 7.6 seconds, the scene's own length (`mu-leaderboard.a/b/c`), for the owner to pick; then it plays with the leaderboard.
 - **The music**: the opening (home screen, on a TV or laptop, from the first tap), the lobby, the losers pick (in place
   of the old lounge tune), the end of the night (after the winner's moment and the awards). It dips while the MC speaks.
 - **Settings, Sound**: MC lines, Sounds and effects, Clock tick (last 10 seconds), Music (each on to start), the volume,

@@ -70,9 +70,24 @@ function noise(at: number, dur: number, opt: NOpt = {}) {
 const kick = (at: number, g = 0.35) => note(120, at, 0.35, { gain: g, att: 0.004, to: 40, glide: 0.25 });
 const snare = (at: number, g = 0.12) => { noise(at, 0.18, { type: "bandpass", f0: 1800, q: 0.7, gain: g, att: 0.003 }); note(190, at, 0.1, { type: "triangle", gain: g * 0.5, att: 0.003 }); };
 
+/* AN iPHONE ON SILENT (1 Dec, the owner): the silent switch mutes the sounds a page makes itself (these tones), not the
+   audio and video it plays. So, at the first tap: newer iPhones (iOS 17 on) are told this page plays media, which the
+   switch leaves alone; older ones get a second of silence playing on a loop, which keeps the phone in media mode. Only
+   where the game's sounds play (the TV; with no TV, the phone running the game) */
+let unsilenced = false;
+function unsilence() {
+  if (unsilenced || typeof navigator === "undefined" || !here) return; unsilenced = true;
+  const n = navigator as Navigator & { audioSession?: { type: string } };
+  try { if (n.audioSession) { n.audioSession.type = "playback"; return; } } catch { /* not this browser */ }
+  const apple = /iPad|iPhone|iPod/.test(n.userAgent) || (n.platform === "MacIntel" && n.maxTouchPoints > 1);
+  if (!apple) return;
+  const a = new Audio("/sounds/silence.mp3"); a.loop = true; a.volume = 0.01; a.setAttribute("playsinline", "");
+  a.play().catch(() => { unsilenced = false; });
+}
+
 export const Snd = {
   /* browsers only let sound start after a tap; the TV asks for one if needed */
-  resume() { init(); if (ctx && ctx.state === "suspended") void ctx.resume(); },
+  resume() { init(); unsilence(); if (ctx && ctx.state === "suspended") void ctx.resume(); },
   blocked() { init(); return !!ctx && ctx.state !== "running"; },
   get on() { return on; },
   set(v: boolean) { on = v; saveSettings({ sound: v }); },

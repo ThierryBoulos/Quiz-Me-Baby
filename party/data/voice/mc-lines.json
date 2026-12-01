@@ -10,11 +10,11 @@
   "Hype": "Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels.",
   "Booming": "A booming, triumphant announcer crowning a champion, over the top, every word big.",
   "Upbeat": "Bright and upbeat, quick, keeping the show moving, a smile in the voice.",
-  "Flat": "Flat and deadpan, completely unimpressed, no excitement at all, slow, almost bored.",
-  "Let down": "Mock disappointment, a sigh in the voice, like a let-down teacher shaking his head.",
+  "Flat": "Dry and playful, a raised eyebrow and a grin, quick, still warm and full of energy; never bored, never slow, never breathy.",
+  "Let down": "Mock disappointment, playful, like a teacher pretending to be upset; quick and light, never sad.",
   "Teasing": "Smug and teasing, a cheeky grin, roasting someone in the audience, playful, not angry.",
   "Shocked": "Gasping and scandalised, like he can't believe what he just saw.",
-  "Suspense": "Low and dramatic, slow, building suspense, leaning into the microphone.",
+  "Suspense": "Building excitement before a big reveal, like a game show host leaning towards the audience; bright and thrilling, never dark, never slow.",
   "Urgent": "Fast and urgent, the clock running out, pressing.",
   "Warm": "Warm and relaxed, smiling, a friendly goodbye."
  },
@@ -108,15 +108,22 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-captains-be-ready-your-team-is-counting.mp3",
-   "status": "made",
+   "status": "new version asked",
    "versions": [
     {
      "v": 1,
      "at": "2026-12-01 14:15",
      "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Smug and teasing, a cheeky grin, roasting someone in the audience, playful, not angry.: Captains, be ready. Your team is counting on you. Poor them.",
+     "file": "mc-captains-be-ready-your-team-is-counting.v1.mp3"
+    },
+    {
+     "v": 2,
+     "at": "2026-12-01 15:00",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Smug and teasing, a cheeky grin, roasting someone in the audience, playful, not angry. A little faster overall. Say 'Poor them' with mock pity, a sorrowful sigh.: Captains, be ready. Your team is counting on you. Poor them.",
      "file": "mc-captains-be-ready-your-team-is-counting.mp3"
     }
-   ]
+   ],
+   "also": "A little faster overall. Say 'Poor them' with mock pity, a sorrowful sigh."
   },
   {
    "n": 6,
@@ -544,12 +551,12 @@
    "line": "Ding ding ding!",
    "when": "A right answer (one of six).",
    "style": "Hype",
-   "also": "Three quick dings like a bell; hold only the last 'ding' a little longer. The whole line takes under 3 seconds.",
+   "also": "Bright, like a bell, the last word held a little longer.",
    "from": "Imad",
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-ding-ding-ding.mp3",
-   "status": "made",
+   "status": "new version asked",
    "versions": [
     {
      "v": 1,
@@ -561,6 +568,12 @@
      "v": 2,
      "at": "2026-12-01 14:27",
      "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels. Three quick dings like a bell; hold only the last 'ding' a little longer. The whole line takes under 3 seconds.: Ding ding ding!",
+     "file": "mc-ding-ding-ding.v2.mp3"
+    },
+    {
+     "v": 3,
+     "at": "2026-12-01 15:00",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels. Bright, like a bell, the last word held a little longer.: Ding ding ding!",
      "file": "mc-ding-ding-ding.mp3"
     }
    ]
@@ -733,20 +746,27 @@
    "id": "mc-hmm-no-hard-no",
    "line": "Hmm. No. Hard no.",
    "when": "A wrong answer (one of seven).",
-   "style": "Flat",
+   "style": "Teasing",
    "from": "Imad",
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-hmm-no-hard-no.mp3",
-   "status": "made",
+   "status": "new version asked",
    "versions": [
     {
      "v": 1,
      "at": "2026-12-01 14:19",
      "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Flat and deadpan, completely unimpressed, no excitement at all, slow, almost bored.: Hmm. No. Hard no.",
+     "file": "mc-hmm-no-hard-no.v1.mp3"
+    },
+    {
+     "v": 2,
+     "at": "2026-12-01 15:00",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Smug and teasing, a cheeky grin, roasting someone in the audience, playful, not angry. Quick and matter-of-fact, like a referee waving it off.: Hmm. No. Hard no.",
      "file": "mc-hmm-no-hard-no.mp3"
     }
-   ]
+   ],
+   "also": "Quick and matter-of-fact, like a referee waving it off."
   },
   {
    "n": 37,
@@ -793,25 +813,32 @@
    "id": "mc-too-slow",
    "line": "Too slow!",
    "when": "Time's up with no answer (one of three).",
-   "style": "Teasing",
+   "style": "Hype",
    "from": "your words",
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-too-slow.mp3",
-   "status": "made",
+   "status": "new version asked",
    "versions": [
     {
      "v": 1,
      "at": "2026-12-01 14:19",
      "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Smug and teasing, a cheeky grin, roasting someone in the audience, playful, not angry.: Too slow!",
+     "file": "mc-too-slow.v1.mp3"
+    },
+    {
+     "v": 2,
+     "at": "2026-12-01 15:00",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels. Quick and energetic, like a buzzer going off; not cheeky.: Too slow!",
      "file": "mc-too-slow.mp3"
     }
-   ]
+   ],
+   "also": "Quick and energetic, like a buzzer going off; not cheeky."
   },
   {
    "n": 40,
    "id": "mc-time-s-up-somewhere-a-snail-is-laughing",
-   "line": "Time's up. Somewhere, a snail is laughing.",
+   "line": "Time's up.",
    "when": "Time's up with no answer (one of three).",
    "style": "Flat",
    "from": "Imad",
@@ -824,29 +851,43 @@
      "v": 1,
      "at": "2026-12-01 14:19",
      "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Flat and deadpan, completely unimpressed, no excitement at all, slow, almost bored.: Time's up. Somewhere, a snail is laughing.",
+     "file": "mc-time-s-up-somewhere-a-snail-is-laughing.v1.mp3"
+    },
+    {
+     "v": 2,
+     "at": "2026-12-01 15:00",
+     "made": "version 1 cut after 'Time's up' (no new call)",
      "file": "mc-time-s-up-somewhere-a-snail-is-laughing.mp3"
     }
-   ]
+   ],
+   "note": "Cut after 'Time's up' (the owner, 1 Dec)."
   },
   {
    "n": 41,
    "id": "mc-nobody-not-one-the-question-wins",
    "line": "Nobody. Not one. The question wins.",
    "when": "Nobody got it, as the tumbleweed rolls (one of three).",
-   "style": "Flat",
+   "style": "Teasing",
    "from": "Imad",
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-nobody-not-one-the-question-wins.mp3",
-   "status": "made",
+   "status": "new version asked",
    "versions": [
     {
      "v": 1,
      "at": "2026-12-01 14:20",
      "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Flat and deadpan, completely unimpressed, no excitement at all, slow, almost bored.: Nobody. Not one. The question wins.",
+     "file": "mc-nobody-not-one-the-question-wins.v1.mp3"
+    },
+    {
+     "v": 2,
+     "at": "2026-12-01 15:01",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Smug and teasing, a cheeky grin, roasting someone in the audience, playful, not angry. Brisk and cheeky.: Nobody. Not one. The question wins.",
      "file": "mc-nobody-not-one-the-question-wins.mp3"
     }
-   ]
+   ],
+   "also": "Brisk and cheeky."
   },
   {
    "n": 42,
@@ -871,22 +912,29 @@
   {
    "n": 43,
    "id": "mc-wow-total-silence-beautiful",
-   "line": "Wow. Total silence. Beautiful.",
+   "line": "Wow. Total silence.",
    "when": "Nobody got it (one of three).",
-   "style": "Flat",
+   "style": "Teasing",
    "from": "new",
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-wow-total-silence-beautiful.mp3",
-   "status": "made",
+   "status": "new version asked",
    "versions": [
     {
      "v": 1,
      "at": "2026-12-01 14:22",
      "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Flat and deadpan, completely unimpressed, no excitement at all, slow, almost bored.: Wow. Total silence. Beautiful.",
+     "file": "mc-wow-total-silence-beautiful.v1.mp3"
+    },
+    {
+     "v": 2,
+     "at": "2026-12-01 15:01",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Smug and teasing, a cheeky grin, roasting someone in the audience, playful, not angry. Short and amused, clear and bright, not whispery.: Wow. Total silence.",
      "file": "mc-wow-total-silence-beautiful.mp3"
     }
-   ]
+   ],
+   "also": "Short and amused, clear and bright, not whispery."
   },
   {
    "n": 44,
@@ -1093,20 +1141,27 @@
    "id": "mc-neck-and-neck-my-heart-can-t-take-this",
    "line": "Neck and neck! My heart can't take this.",
    "when": "The scores after a round: very close (one of two).",
-   "style": "Suspense",
+   "style": "Hype",
    "from": "Imad",
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-neck-and-neck-my-heart-can-t-take-this.mp3",
-   "status": "made",
+   "status": "new version asked",
    "versions": [
     {
      "v": 1,
      "at": "2026-12-01 14:23",
      "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Low and dramatic, slow, building suspense, leaning into the microphone.: Neck and neck! My heart can't take this.",
+     "file": "mc-neck-and-neck-my-heart-can-t-take-this.v1.mp3"
+    },
+    {
+     "v": 2,
+     "at": "2026-12-01 15:01",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels. Like an excited sports commentator at a close finish.: Neck and neck! My heart can't take this.",
      "file": "mc-neck-and-neck-my-heart-can-t-take-this.mp3"
     }
-   ]
+   ],
+   "also": "Like an excited sports commentator at a close finish."
   },
   {
    "n": 55,
@@ -1193,20 +1248,27 @@
    "id": "mc-tied-points-for-everyone-glory-for-nobod",
    "line": "Tied! Points for everyone, glory for nobody.",
    "when": "A mini-game ends tied.",
-   "style": "Flat",
+   "style": "Teasing",
    "from": "new",
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-tied-points-for-everyone-glory-for-nobod.mp3",
-   "status": "made",
+   "status": "new version asked",
    "versions": [
     {
      "v": 1,
      "at": "2026-12-01 14:24",
      "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Flat and deadpan, completely unimpressed, no excitement at all, slow, almost bored.: Tied! Points for everyone, glory for nobody.",
+     "file": "mc-tied-points-for-everyone-glory-for-nobod.v1.mp3"
+    },
+    {
+     "v": 2,
+     "at": "2026-12-01 15:01",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Smug and teasing, a cheeky grin, roasting someone in the audience, playful, not angry. Upbeat and cheeky.: Tied! Points for everyone, glory for nobody.",
      "file": "mc-tied-points-for-everyone-glory-for-nobod.mp3"
     }
-   ]
+   ],
+   "also": "Upbeat and cheeky."
   },
   {
    "n": 60,
@@ -1293,40 +1355,54 @@
    "id": "mc-some-teams-are-climbing-some-teams-are-j",
    "line": "Some teams are climbing. Some teams are just… there.",
    "when": "The leaderboard, 3 teams or more (one of five).",
-   "style": "Flat",
+   "style": "Teasing",
    "from": "new",
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-some-teams-are-climbing-some-teams-are-j.mp3",
-   "status": "made",
+   "status": "new version asked",
    "versions": [
     {
      "v": 1,
      "at": "2026-12-01 14:25",
      "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Flat and deadpan, completely unimpressed, no excitement at all, slow, almost bored.: Some teams are climbing. Some teams are just… there.",
+     "file": "mc-some-teams-are-climbing-some-teams-are-j.v1.mp3"
+    },
+    {
+     "v": 2,
+     "at": "2026-12-01 15:01",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Smug and teasing, a cheeky grin, roasting someone in the audience, playful, not angry. Faster, with excitement.: Some teams are climbing. Some teams are just… there.",
      "file": "mc-some-teams-are-climbing-some-teams-are-j.mp3"
     }
-   ]
+   ],
+   "also": "Faster, with excitement."
   },
   {
    "n": 65,
    "id": "mc-sudden-death-one-question-one-winner-one",
    "line": "Sudden death! One question. One winner. One very sad team.",
    "when": "The night ends tied: sudden death opens (one of two).",
-   "style": "Suspense",
+   "style": "Booming",
    "from": "Imad",
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-sudden-death-one-question-one-winner-one.mp3",
-   "status": "made",
+   "status": "new version asked",
    "versions": [
     {
      "v": 1,
      "at": "2026-12-01 14:25",
      "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Low and dramatic, slow, building suspense, leaning into the microphone.: Sudden death! One question. One winner. One very sad team.",
+     "file": "mc-sudden-death-one-question-one-winner-one.v1.mp3"
+    },
+    {
+     "v": 2,
+     "at": "2026-12-01 15:01",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. A booming, triumphant announcer crowning a champion, over the top, every word big. A thrilling showdown announcement, excited and grand, not sinister.: Sudden death! One question. One winner. One very sad team.",
      "file": "mc-sudden-death-one-question-one-winner-one.mp3"
     }
-   ]
+   ],
+   "also": "A thrilling showdown announcement, excited and grand, not sinister."
   },
   {
    "n": 66,
@@ -1358,15 +1434,22 @@
    "batch": "1 (1 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-champions-unbearable-champions.mp3",
-   "status": "made",
+   "status": "new version asked",
    "versions": [
     {
      "v": 1,
      "at": "2026-12-01 14:25",
      "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. A booming, triumphant announcer crowning a champion, over the top, every word big.: Champions! Unbearable! Champions!",
+     "file": "mc-champions-unbearable-champions.v1.mp3"
+    },
+    {
+     "v": 2,
+     "at": "2026-12-01 15:01",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. A booming, triumphant announcer crowning a champion, over the top, every word big. Much more fun and excitement, a real party, almost laughing with joy.: Champions! Unbearable! Champions!",
      "file": "mc-champions-unbearable-champions.mp3"
     }
-   ]
+   ],
+   "also": "Much more fun and excitement, a real party, almost laughing with joy."
   },
   {
    "n": 68,
