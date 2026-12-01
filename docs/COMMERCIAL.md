@@ -387,8 +387,9 @@ own night.
 
 ## Sounds and voices (1 Dec)
 
-- **ElevenLabs sounds:** the free plan allows no commercial use and asks for credit to ElevenLabs; sounds made on it
-  may stay non-commercial even after paying. Make the final sounds on a paid plan (Starter, about $6 for a month,
-  with the commercial licence), and keep a note of which plan made each file.
+- **ElevenLabs sounds:** the free plan's commercial licence covers speech and music, not sound effects. The effects
+  are made on Starter (the owner subscribed on 1 Dec, $1 the first month, then $6; a reminder to cancel is set for
+  10 Jan); `party/data/voice/sounds.json` notes the plan that made each file. The 4 music tracks were made on the
+  free plan (music is covered); check ElevenLabs' terms once more before selling.
 - **Google voices (the MC's lines, the questions read aloud):** check Google's terms for using generated speech in a
   product that's sold before selling.

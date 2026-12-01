@@ -80,16 +80,27 @@ Rude team names are said like any other (the owner, 1 Dec). Names are sent to Go
 
 ## The sounds and the music (ElevenLabs, 1 Dec)
 
-`party/data/voice/sounds.json` holds every sound: its name (`s-correct`, `m-happy`, `mu-lobby`), when it plays, the
-description it's made from, its length and its file (`party/public/sounds/<id>.mp3`). `scripts/make-sounds.py`
-makes them (`effect`, `music`, or `redo` with names). Game sounds (today's tones, to replace), mascot sounds, a
-studio audience, and music: the opening, the lobby, the losers pick, the end of the night.
+`party/data/voice/sounds.json` holds every sound: its name (`s-correct`, `m-happy`, `c-cheer`, `mu-lobby`), when it
+plays, which of today's sounds it replaces (or new), and for an effect **three options (a, b, c), each made from its
+own description**, for the owner to pick from: `party/public/sounds/<id>.<a|b|c>.mp3`. Each option keeps its
+versions (when, the description, the model, the plan, the credits). `scripts/make-sounds.py` makes them
+(`effects`, `effects ID ...`, `redo ID.a ...`, `music`).
 
-ElevenLabs' free plan: 10,000 credits a month (a sound effect about 40 credits a second); no commercial use, so the
-ones the owner accepts are made again once on a paid month before the game is sold (docs/COMMERCIAL.md). The key is a
-network secret on the cloud environment (`api.elevenlabs.io`, header `xi-api-key`), restricted to sounds.
+How an effect is made (the first ones came out cut off: the owner, 1 Dec): the newer model
+(`eleven_text_to_sound_v3`), the description followed closely (`prompt_influence` 0.55), room asked for round the
+sound, then the script takes the silence off the front, keeps the natural tail (a single hit like a tick: only the
+first hit, the model repeats it to fill the time), evens the volume to one peak, and gives it 40 ms of quiet before, a
+soft fade and 120 ms after. Descriptions say what the sound is, what makes it, how it starts and how it ends.
+
+Plans: effects are made on Starter (the commercial licence for sound effects; about 10 credits a second). The free
+plan's licence covers speech and music only: the 32 effects first made on it were deleted (1 Dec); the 4 music
+tracks were made on it and stay. The key is a network secret on the cloud environment (`api.elevenlabs.io`, header
+`xi-api-key`).
+
+Not wired into the game yet: the owner picks first (the review page's Sounds tab), then the picked files replace
+today's tones in `party/lib/sound.ts`, in every setup.
 
 ## The MC's limit (1 Dec, later)
 
-On the free tier, Google gives this voice **10 lines a day**, not 100 (the 100 was the paid tier). The paid tier:
-about $10 a million audio tokens, 32 a second: all the lines for about 25 cents.
+On the free tier, Google gives this voice **10 lines a day**; with prepaid credit (the owner put $5 in, 1 Dec) it's
+100 a day, about $10 a million audio tokens, 32 a second: all the lines for about 25 cents.
