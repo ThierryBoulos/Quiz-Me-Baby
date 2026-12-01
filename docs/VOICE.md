@@ -1,0 +1,76 @@
+# The voice (1 Dec 2026)
+
+The game's spoken voice: the MC's lines, and the questions read aloud. Imad (the text MC in a bubble) retires; his
+switch becomes **MC lines** in Settings, under Sound.
+
+## Two voices, two Google services
+
+| | The MC's lines | The questions read aloud |
+|---|---|---|
+| What | Short host lines at set moments (`party/data/voice/mc-lines.json`) | Each question's text, as it goes up |
+| Google service | Gemini API, through AI Studio (`generativelanguage.googleapis.com`) | Cloud Text-to-Speech (`texttospeech.googleapis.com`) |
+| Voice | Gemini **Sadachbia**, with a description per line (below) | **en-US-Chirp3-HD-Sadachbia**, plain (this service takes no description) |
+| Free limit | 100 lines a day, 10 a minute (the owner's AI Studio page, 1 Dec) | 1 million characters a month ([pricing](https://cloud.google.com/text-to-speech/pricing)); $30 a million after that |
+| Key | A secret on the cloud environment, for its host only; a project with no billing | A secret on the cloud environment, for its host only; restricted to Text-to-Speech |
+
+Neither key is ever in the code, a file or a report. Players' phones never call Google: every line and question is
+made once, saved as a sound file, and the game plays the file.
+
+## The MC's lines: the database
+
+`party/data/voice/mc-lines.json` holds every line:
+
+- `id`: the line's fixed name (`mc-oh-no-no-no`): its file is `party/public/voice/mc/<id>.mp3`, and its note on the
+  review page is kept under it, so a line keeps its name when the numbers move;
+- `line`: the words said, exactly; `[team name]` where the game says a team's name first (or after);
+- `when`: the moment it plays, and which lines it takes turns with;
+- `style`: how it's voiced; `styles` gives each style's description. What Google is sent: the `voice.base`
+  description, the style's description, then the line;
+- `from`: Imad's (kept word for word or cut down) or new; `batch`: the day it's made; `status`: to review, made,
+  approved.
+
+Rules (the owner, 1 Dec): no doubled letters to stretch a word (Google reads "Welcomeeee" as "Welcome-y"): say it in the
+description instead. Lines that need a team name come last.
+
+The review page, with the owner's note boxes: https://claude.ai/artifact/WAAKBMuVDLxNkXhdhrVRHH
+
+### Making them
+
+Each day: up to 90 lines and 10 kept for retakes, 9 a minute. A day's count starts again at midnight California
+time (12 noon Dubai).
+
+## The questions read aloud: the budget
+
+Characters in the bank on 1 Dec (the question's text only):
+
+| | Questions | Characters |
+|---|---|---|
+| Standard questions | 1,355 | 86,600 |
+| Majority Rules (question and its 4 answers) | 185 | 18,100 |
+| Fool Me Twice facts | 100 | 9,100 |
+| Closest To Wins, Auction, Don't Say the Same, Map, Airport | 241 | 9,300 |
+| The owner's 600 new questions (at today's average, 64 each) | 600 | 38,400 |
+| **Total** | | **about 161,500** |
+
+That's about a sixth of the free million for one month. Reading the answers and facts too would add about as much
+again, still well inside.
+
+## The team names, said live (day 3)
+
+A team's name is only known on the night, so it can't be made in advance. The plan:
+
+1. At the start of each game, the TV asks the game's own server for each team's name (8 at most).
+2. The server checks the database for that name already said. If it's there, it's used; if not, the server asks
+   Google (the MC's voice: "Say the team's name like a game show host"), saves the sound file in Supabase's file
+   store, and notes it in a new table, so the same name is never made twice.
+3. The TV plays the name, then the line ("[team name] … take the lead!").
+
+What's needed, the owner's part:
+
+- **The key on Vercel**: the server runs on Vercel, so the AI Studio key goes in the Vercel project's settings
+  (Environment Variables, `GEMINI_API_KEY`), typed there by the owner, never in a chat.
+- **A yes for the database change**: a table of names said, and a file store for their sound files
+  (`supabase/migrations/` and a paste-ready copy in `docs/sql/`, as always).
+
+Things to settle then: rude team names (the name is said out loud), a short wait for a name not made yet, and names
+being sent to Google. The names count against the same 100 a day as the MC's lines.
