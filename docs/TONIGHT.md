@@ -3,6 +3,10 @@
 Cleared each morning once the owner has the report.
 
 ## 1 Dec
+- Home (TV and laptops): no line across the screen under the sign; the stage floor fades in (.mq-floor)
+- Majority Rules' reveal, TV and no-TV phones: the right answer starts in the same look as the others (no early give-away), then lights up green
+- No TV, a round's opening on phones: the spotlights slower (2.6 s sweep), kept in the game (the owner's yes)
+- The screen check's test night for Furthest pin: no landmark, as in the game
 - Fool Me Twice's reveal (the owner's comments): the truth's card has a ring of chasing marquee bulbs (TV and phones); on phones the LIE!/TRUE! stamps sit higher, clear of the answer and the question; every team on the truth fits its card (8 teams: TV six then two, phone two rows of four). The screen check has a new screen in every setup: every team on the truth (sim/screens/dump.mjs, .extra.alltruth)
 
 ## 30 Nov

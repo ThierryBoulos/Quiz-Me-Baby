@@ -148,7 +148,7 @@ export function PhoneOpening({ kind }: { kind: "curtains" | "lights" }) {
     if (!noTv || motionOff()) return;
     const side = document.querySelector(".screen .side")?.getBoundingClientRect(), hud = document.querySelector(".hud.phone")?.getBoundingClientRect();
     setTop(Math.round(side && side.height < window.innerHeight * 0.6 ? side.bottom : hud?.bottom ?? 0));
-    const t = window.setTimeout(() => setTop(null), kind === "curtains" ? 1800 : 2300); return () => clearTimeout(t);
+    const t = window.setTimeout(() => setTop(null), kind === "curtains" ? 1800 : 3500); return () => clearTimeout(t);
   }, []);   // eslint-disable-line react-hooks/exhaustive-deps
   if (top == null || typeof document === "undefined") return null;
   return createPortal(kind === "curtains"
