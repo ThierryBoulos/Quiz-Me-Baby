@@ -249,7 +249,8 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
           {(pub.flags?.length ?? 0) > 0 && <div className="text-20 text-[var(--color-ink-2)] max-w-[1000px]">Left the game screen during a question: {awayTotals(pub)}</div>}
         </>)}
         {pub.contest && <ContestBanner pub={pub} />}
-        {(pub.agree?.kind === "score" || pub.agree?.kind === "skip") && <AgreeBanner pub={pub} />}
+        {/* (a captain asking to skip the game: only on the phones, never on the TV: 1 Dec, the owner) */}
+        {pub.agree?.kind === "score" && <AgreeBanner pub={pub} />}
       </FitBody>
 
       {pub.lifeline && (
@@ -647,15 +648,13 @@ function ContestBanner({ pub }: { pub: Pub }) {
       <b style={{ color: tc(K.by) }}>{T[K.by].name}</b> say {K.team !== K.by ? <><b style={{ color: tc(K.team) }}>{T[K.team].name}</b>{possEnd(T[K.team].name)} </> : null}&ldquo;{K.text}&rdquo; {say ? <b>{K.ok ? "shouldn't score" : "should score"}</b> : <>was <b>{word(!K.ok)}</b></>}. <b>{decider}</b> decides{nohost ? <span className="text-[var(--color-ink-2)]"> · {left} s</span> : null}.
     </div>);
 }
-/* no host: a captain's request (new scores, or skip the game: 1 Dec) waiting for the other captain's yes or no */
+/* no host: a captain's request (new scores) waiting for the other captain's yes or no */
 function AgreeBanner({ pub }: { pub: Pub }) {
   const T = pub.teams, A = pub.agree!, left = useSecondsLeft(A.until), o = A.team === 0 ? 1 : 0;
   return (
     <div className="card enter text-24 max-w-[1300px]" style={{ borderColor: "var(--color-gold)", position: "relative", zIndex: 26 }} role="status">
-      <div className="eyebrow text-16 mb-1" style={{ color: "var(--color-gold)" }}>{A.kind === "skip" ? `Skip ${A.what}?` : "New scores?"}</div>
-      {/* (Skip game, 1 Dec: its points are taken back) */}
-      {A.kind === "skip" ? <><b style={{ color: tc(A.team) }}>{T[A.team].name}</b>{possEnd(T[A.team].name)} captain asks to skip it: no points, straight to the next game.</>
-        : <><b style={{ color: tc(A.team) }}>{T[A.team].name}</b>{possEnd(T[A.team].name)} captain asks for <b style={{ color: tc(0) }}>{T[0].name}</b> {A.a}, <b style={{ color: tc(1) }}>{T[1].name}</b> {A.b}.</>}
+      <div className="eyebrow text-16 mb-1" style={{ color: "var(--color-gold)" }}>New scores?</div>
+      <b style={{ color: tc(A.team) }}>{T[A.team].name}</b>{possEnd(T[A.team].name)} captain asks for <b style={{ color: tc(0) }}>{T[0].name}</b> {A.a}, <b style={{ color: tc(1) }}>{T[1].name}</b> {A.b}.
       {" "}<b style={{ color: tc(o) }}>{T[o].name}</b>{possEnd(T[o].name)} captain decides<span className="text-[var(--color-ink-2)]"> · {left} s</span>.
     </div>);
 }
