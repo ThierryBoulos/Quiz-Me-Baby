@@ -25,8 +25,9 @@ made once, saved as a sound file, and the game plays the file.
   review page is kept under it, so a line keeps its name when the numbers move;
 - `line`: the words said, exactly; `[team name]` where the game says a team's name first (or after);
 - `when`: the moment it plays, and which lines it takes turns with;
-- `style`: how it's voiced; `styles` gives each style's description. What Google is sent: the `voice.base`
-  description, the style's description, then the line;
+- `style`: how it's voiced; `styles` gives each style's description; `also`: anything more for that line alone (a
+  pause, which word to stretch). What Google is sent: the `voice.base` description, the style's description, the
+  `also`, then the line;
 - `from`: Imad's (kept word for word or cut down) or new; `batch`: the day it's made; `status`: to review, made,
   approved.
 

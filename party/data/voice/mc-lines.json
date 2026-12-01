@@ -4,7 +4,7 @@
   "service": "Gemini API (AI Studio), model gemini-2.5-flash-preview-tts",
   "voice": "Sadachbia",
   "base": "A male American TV game show host with a deep, warm, welcoming voice.",
-  "sent": "<base> <style's description>: <line>"
+  "sent": "<base> <style's description> <also, if any>: <line>"
  },
  "styles": {
   "Hype": "Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels.",
@@ -337,6 +337,7 @@
    "line": "Ding ding ding!",
    "when": "A right answer (one of six).",
    "style": "Hype",
+   "also": "Stretch only the last 'ding', long.",
    "from": "Imad",
    "batch": "1 (1 Dec)",
    "needsName": false,
@@ -349,6 +350,7 @@
    "line": "Correct! Mama would be proud.",
    "when": "A right answer (one of six).",
    "style": "Upbeat",
+   "also": "A short pause between 'Correct!' and 'Mama'.",
    "from": "Imad",
    "batch": "1 (1 Dec)",
    "needsName": false,
@@ -361,6 +363,7 @@
    "line": "That's the one! Smooth. Very smooth.",
    "when": "A right answer (one of six).",
    "style": "Upbeat",
+   "also": "A pause between 'Smooth.' and 'Very smooth.'",
    "from": "Imad",
    "batch": "1 (1 Dec)",
    "needsName": false,
@@ -397,6 +400,7 @@
    "line": "That's… a choice.",
    "when": "A wrong answer (one of seven).",
    "style": "Flat",
+   "also": "Stretch the 's' of 'That's', then a little pause before 'a choice'.",
    "from": "Imad",
    "batch": "1 (1 Dec)",
    "needsName": false,
@@ -419,7 +423,7 @@
    "n": 34,
    "id": "mc-not-quite-not-even-the-same-continent",
    "line": "Not quite. Not even the same continent.",
-   "when": "A wrong answer, best when it was far off (one of seven).",
+   "when": "Guess the Flag or Drop the Pin only: a guess on the wrong continent (one of the wrong-answer lines there).",
    "style": "Teasing",
    "from": "Imad",
    "batch": "1 (1 Dec)",
@@ -477,14 +481,14 @@
   },
   {
    "n": 39,
-   "id": "mc-too-slow-the-answer-left-without-you",
-   "line": "Too slow! The answer left without you.",
+   "id": "mc-too-slow",
+   "line": "Too slow!",
    "when": "Time's up with no answer (one of three).",
    "style": "Teasing",
-   "from": "Imad",
+   "from": "your words",
    "batch": "1 (1 Dec)",
    "needsName": false,
-   "file": "party/public/voice/mc/mc-too-slow-the-answer-left-without-you.mp3",
+   "file": "party/public/voice/mc/mc-too-slow.mp3",
    "status": "to review"
   },
   {
@@ -825,14 +829,14 @@
   },
   {
    "n": 68,
-   "id": "mc-congratulations-you-may-now-be-smug-for",
-   "line": "Congratulations! You may now be smug for one week.",
+   "id": "mc-congratulations-you-proud-geek",
+   "line": "Congratulations! You proud geek!",
    "when": "The winner's moment (one of four).",
    "style": "Booming",
-   "from": "Imad",
+   "from": "your words",
    "batch": "1 (1 Dec)",
    "needsName": false,
-   "file": "party/public/voice/mc/mc-congratulations-you-may-now-be-smug-for.mp3",
+   "file": "party/public/voice/mc/mc-congratulations-you-proud-geek.mp3",
    "status": "to review"
   },
   {
@@ -873,18 +877,6 @@
   },
   {
    "n": 72,
-   "id": "mc-better-luck-next-time-and-by-next-time-i",
-   "line": "Better luck next time. And by next time, I mean never.",
-   "when": "The end of the night, to the losers (one of two).",
-   "style": "Teasing",
-   "from": "new",
-   "batch": "1 (1 Dec)",
-   "needsName": false,
-   "file": "party/public/voice/mc/mc-better-luck-next-time-and-by-next-time-i.mp3",
-   "status": "to review"
-  },
-  {
-   "n": 73,
    "id": "mc-thank-you-for-playing-quiz-me-baby-good",
    "line": "Thank you for playing Quiz Me, Baby! Good night!",
    "when": "The end of the night, last of all.",
@@ -896,7 +888,7 @@
    "status": "to review"
   },
   {
-   "n": 74,
+   "n": 73,
    "id": "mc-oh-that-s-embarrassing",
    "line": "Oh, that's embarrassing.",
    "when": "Now and then after a wrong answer, any game.",
@@ -908,7 +900,7 @@
    "status": "to review"
   },
   {
-   "n": 75,
+   "n": 74,
    "id": "mc-somebody-call-their-parents",
    "line": "Somebody call their parents.",
    "when": "Now and then after a wrong answer.",
@@ -920,7 +912,7 @@
    "status": "to review"
   },
   {
-   "n": 76,
+   "n": 75,
    "id": "mc-i-m-not-angry-i-m-just-disappointed",
    "line": "I'm not angry. I'm just disappointed.",
    "when": "Now and then after a wrong answer.",
@@ -932,7 +924,7 @@
    "status": "to review"
   },
   {
-   "n": 77,
+   "n": 76,
    "id": "mc-who-taught-you-that-get-a-refund",
    "line": "Who taught you that? Get a refund.",
    "when": "Now and then after a wrong answer.",
@@ -944,7 +936,7 @@
    "status": "to review"
   },
   {
-   "n": 78,
+   "n": 77,
    "id": "mc-that-answer-should-be-illegal",
    "line": "That answer should be illegal.",
    "when": "Now and then after a very wrong answer.",
@@ -956,7 +948,7 @@
    "status": "to review"
   },
   {
-   "n": 79,
+   "n": 78,
    "id": "mc-pressure-can-you-feel-it",
    "line": "Pressure! Can you feel it?",
    "when": "Now and then as a big question starts (a steal, a high bet, sudden death).",
@@ -968,7 +960,7 @@
    "status": "to review"
   },
   {
-   "n": 80,
+   "n": 79,
    "id": "mc-let-s-go",
    "line": "Let's go!",
    "when": "Now and then as a game starts.",
@@ -980,7 +972,7 @@
    "status": "to review"
   },
   {
-   "n": 81,
+   "n": 80,
    "id": "mc-you-call-that-a-team",
    "line": "You call that a team?",
    "when": "Now and then, to the team in last place.",
@@ -992,7 +984,7 @@
    "status": "to review"
   },
   {
-   "n": 82,
+   "n": 81,
    "id": "mc-are-you-even-trying",
    "line": "Are you even trying?",
    "when": "Now and then, to the team in last place.",
@@ -1004,7 +996,7 @@
    "status": "to review"
   },
   {
-   "n": 83,
+   "n": 82,
    "id": "mc-guess-the-flag",
    "line": "Guess the Flag!",
    "when": "The Guess the Flag opens, as its curtains part.",
@@ -1016,7 +1008,7 @@
    "status": "to review"
   },
   {
-   "n": 84,
+   "n": 83,
    "id": "mc-closest-to-wins",
    "line": "Closest To Wins!",
    "when": "The Closest To Wins opens, as its curtains part.",
@@ -1028,7 +1020,7 @@
    "status": "to review"
   },
   {
-   "n": 85,
+   "n": 84,
    "id": "mc-the-auction",
    "line": "The Auction!",
    "when": "The The Auction opens, as its curtains part.",
@@ -1040,7 +1032,7 @@
    "status": "to review"
   },
   {
-   "n": 86,
+   "n": 85,
    "id": "mc-what-do-you-see",
    "line": "What Do You See?",
    "when": "The What Do You See opens, as its curtains part.",
@@ -1052,7 +1044,7 @@
    "status": "to review"
   },
   {
-   "n": 87,
+   "n": 86,
    "id": "mc-russian-roulette",
    "line": "Russian Roulette!",
    "when": "The Russian Roulette opens, as its curtains part.",
@@ -1064,7 +1056,7 @@
    "status": "to review"
   },
   {
-   "n": 88,
+   "n": 87,
    "id": "mc-battle-of-the-captains",
    "line": "Battle of the Captains!",
    "when": "The Battle of the Captains opens, as its curtains part.",
@@ -1076,7 +1068,7 @@
    "status": "to review"
   },
   {
-   "n": 89,
+   "n": 88,
    "id": "mc-secret-stakes",
    "line": "Secret Stakes!",
    "when": "The Secret Stakes opens, as its curtains part.",
@@ -1088,7 +1080,7 @@
    "status": "to review"
   },
   {
-   "n": 90,
+   "n": 89,
    "id": "mc-don-t-say-the-same-as-me",
    "line": "Don't Say the Same as Me!",
    "when": "The Don't Say the Same as Me opens, as its curtains part.",
@@ -1100,7 +1092,7 @@
    "status": "to review"
   },
   {
-   "n": 91,
+   "n": 90,
    "id": "mc-guess-the-map",
    "line": "Guess the Map!",
    "when": "The Guess the Map opens, as its curtains part.",
@@ -1112,7 +1104,7 @@
    "status": "to review"
   },
   {
-   "n": 92,
+   "n": 91,
    "id": "mc-drop-the-pin",
    "line": "Drop the Pin!",
    "when": "The Drop the Pin opens, as its curtains part.",
@@ -1124,7 +1116,7 @@
    "status": "to review"
   },
   {
-   "n": 93,
+   "n": 92,
    "id": "mc-guess-the-airport",
    "line": "Guess the Airport!",
    "when": "The Guess the Airport opens, as its curtains part.",
@@ -1136,7 +1128,7 @@
    "status": "to review"
   },
   {
-   "n": 94,
+   "n": 93,
    "id": "mc-majority-rules",
    "line": "Majority Rules!",
    "when": "The Majority Rules opens, as its curtains part.",
@@ -1148,7 +1140,7 @@
    "status": "to review"
   },
   {
-   "n": 95,
+   "n": 94,
    "id": "mc-guess-the-cocktail-or-dish",
    "line": "Guess the Cocktail or Dish!",
    "when": "The Guess the Cocktail or Dish opens, as its curtains part.",
@@ -1160,7 +1152,7 @@
    "status": "to review"
   },
   {
-   "n": 96,
+   "n": 95,
    "id": "mc-fool-me-twice",
    "line": "Fool Me Twice!",
    "when": "The Fool Me Twice opens, as its curtains part.",
@@ -1172,7 +1164,7 @@
    "status": "to review"
   },
   {
-   "n": 97,
+   "n": 96,
    "id": "mc-the-comeback",
    "line": "The Comeback!",
    "when": "The The Comeback opens, as its curtains part.",
@@ -1184,7 +1176,7 @@
    "status": "to review"
   },
   {
-   "n": 98,
+   "n": 97,
    "id": "mc-the-losers-pick",
    "line": "The losers pick!",
    "when": "The The losers pick opens, as its curtains part.",
@@ -1196,7 +1188,7 @@
    "status": "to review"
   },
   {
-   "n": 99,
+   "n": 98,
    "id": "mc-which-flag-is-this",
    "line": "Which flag is this?",
    "when": "Guess the Flag: once, as the game's first flag goes up.",
@@ -1208,7 +1200,7 @@
    "status": "to review"
   },
   {
-   "n": 100,
+   "n": 99,
    "id": "mc-what-does-this-map-show",
    "line": "What does this map show?",
    "when": "Guess the Map: once, as the game's first map goes up.",
@@ -1220,7 +1212,7 @@
    "status": "to review"
   },
   {
-   "n": 101,
+   "n": 100,
    "id": "mc-where-in-the-world-is-this-drop-your-pin",
    "line": "Where in the world is this? Drop your pin!",
    "when": "Drop the Pin: once, as the game's first photo goes up.",
@@ -1232,7 +1224,7 @@
    "status": "to review"
   },
   {
-   "n": 102,
+   "n": 101,
    "id": "mc-which-airport-is-this-board-from",
    "line": "Which airport is this board from?",
    "when": "Guess the Airport: once, as the game's first board goes up.",
@@ -1244,7 +1236,7 @@
    "status": "to review"
   },
   {
-   "n": 103,
+   "n": 102,
    "id": "mc-who-is-this",
    "line": "Who is this?",
    "when": "What Do You See?: once, the first time a face comes up.",
@@ -1256,7 +1248,7 @@
    "status": "to review"
   },
   {
-   "n": 104,
+   "n": 103,
    "id": "mc-which-logo-is-this",
    "line": "Which logo is this?",
    "when": "What Do You See?: once, the first time a logo comes up.",
@@ -1268,7 +1260,7 @@
    "status": "to review"
   },
   {
-   "n": 105,
+   "n": 104,
    "id": "mc-what-are-we-looking-at",
    "line": "What are we looking at?",
    "when": "What Do You See?: once, the first time a close-up comes up.",
@@ -1280,7 +1272,7 @@
    "status": "to review"
   },
   {
-   "n": 106,
+   "n": 105,
    "id": "mc-which-cocktail-is-this",
    "line": "Which cocktail is this?",
    "when": "Guess the Cocktail or Dish: once, the first time it's a cocktail.",
@@ -1292,7 +1284,7 @@
    "status": "to review"
   },
   {
-   "n": 107,
+   "n": 106,
    "id": "mc-which-dish-is-this",
    "line": "Which dish is this?",
    "when": "Guess the Cocktail or Dish: once, the first time it's a dish.",
@@ -1304,7 +1296,7 @@
    "status": "to review"
   },
   {
-   "n": 108,
+   "n": 107,
    "id": "mc-closest-guess-wins",
    "line": "Closest guess wins!",
    "when": "Closest To Wins: once, as the game's first question goes up.",
@@ -1316,7 +1308,7 @@
    "status": "to review"
   },
   {
-   "n": 109,
+   "n": 108,
    "id": "mc-how-many-can-you-name-place-your-bids",
    "line": "How many can you name? Place your bids!",
    "when": "The Auction: once, as the game's first question goes up.",
@@ -1328,7 +1320,7 @@
    "status": "to review"
   },
   {
-   "n": 110,
+   "n": 109,
    "id": "mc-say-something-nobody-else-will",
    "line": "Say something nobody else will!",
    "when": "Don't Say the Same as Me: once, as the game's first question goes up.",
@@ -1340,7 +1332,7 @@
    "status": "to review"
   },
   {
-   "n": 111,
+   "n": 110,
    "id": "mc-pick-what-most-people-will-pick",
    "line": "Pick what most people will pick!",
    "when": "Majority Rules: once, as the game's first question goes up.",
@@ -1352,7 +1344,7 @@
    "status": "to review"
   },
   {
-   "n": 112,
+   "n": 111,
    "id": "mc-write-a-lie-good-enough-to-fool-them",
    "line": "Write a lie good enough to fool them!",
    "when": "Fool Me Twice: once, as the game's first fact goes up for the lies.",
@@ -1364,7 +1356,7 @@
    "status": "to review"
   },
   {
-   "n": 113,
+   "n": 112,
    "id": "mc-which-one-is-the-truth",
    "line": "Which one is the truth?",
    "when": "Fool Me Twice: once, as the game's first list of answers goes up.",
@@ -1376,7 +1368,7 @@
    "status": "to review"
   },
   {
-   "n": 114,
+   "n": 113,
    "id": "mc-acronyms",
    "line": "Acronyms!",
    "when": "Straight after \"Round one!\" and the like, when the round's theme is Acronyms.",
@@ -1388,7 +1380,7 @@
    "status": "to review"
   },
   {
-   "n": 115,
+   "n": 114,
    "id": "mc-art-books",
    "line": "Art & Books!",
    "when": "Straight after \"Round one!\" and the like, when the round's theme is Art & Books.",
@@ -1400,7 +1392,7 @@
    "status": "to review"
   },
   {
-   "n": 116,
+   "n": 115,
    "id": "mc-celebrities",
    "line": "Celebrities!",
    "when": "Straight after \"Round one!\" and the like, when the round's theme is Celebrities.",
@@ -1412,7 +1404,7 @@
    "status": "to review"
   },
   {
-   "n": 117,
+   "n": 116,
    "id": "mc-disney-pixar",
    "line": "Disney & Pixar!",
    "when": "Straight after \"Round one!\" and the like, when the round's theme is Disney & Pixar.",
@@ -1424,7 +1416,7 @@
    "status": "to review"
   },
   {
-   "n": 118,
+   "n": 117,
    "id": "mc-food-drink",
    "line": "Food & Drink!",
    "when": "Straight after \"Round one!\" and the like, when the round's theme is Food & Drink.",
@@ -1436,7 +1428,7 @@
    "status": "to review"
   },
   {
-   "n": 119,
+   "n": 118,
    "id": "mc-friends",
    "line": "Friends!",
    "when": "Straight after \"Round one!\" and the like, when the round's theme is Friends.",
@@ -1448,7 +1440,7 @@
    "status": "to review"
   },
   {
-   "n": 120,
+   "n": 119,
    "id": "mc-geek-gamer",
    "line": "Geek & Gamer!",
    "when": "Straight after \"Round one!\" and the like, when the round's theme is Geek & Gamer.",
@@ -1460,7 +1452,7 @@
    "status": "to review"
   },
   {
-   "n": 121,
+   "n": 120,
    "id": "mc-geography",
    "line": "Geography!",
    "when": "Straight after \"Round one!\" and the like, when the round's theme is Geography.",
@@ -1472,7 +1464,7 @@
    "status": "to review"
   },
   {
-   "n": 122,
+   "n": 121,
    "id": "mc-history",
    "line": "History!",
    "when": "Straight after \"Round one!\" and the like, when the round's theme is History.",
@@ -1484,7 +1476,7 @@
    "status": "to review"
   },
   {
-   "n": 123,
+   "n": 122,
    "id": "mc-internet-memes",
    "line": "Internet & Memes!",
    "when": "Straight after \"Round one!\" and the like, when the round's theme is Internet & Memes.",
@@ -1496,7 +1488,7 @@
    "status": "to review"
   },
   {
-   "n": 124,
+   "n": 123,
    "id": "mc-know-the-host",
    "line": "Know the Host!",
    "when": "Straight after \"Round one!\" and the like, when the round's theme is Know the Host.",
@@ -1508,7 +1500,7 @@
    "status": "to review"
   },
   {
-   "n": 125,
+   "n": 124,
    "id": "mc-lebanon",
    "line": "Lebanon!",
    "when": "Straight after \"Round one!\" and the like, when the round's theme is Lebanon.",
@@ -1520,7 +1512,7 @@
    "status": "to review"
   },
   {
-   "n": 126,
+   "n": 125,
    "id": "mc-movies",
    "line": "Movies!",
    "when": "Straight after \"Round one!\" and the like, when the round's theme is Movies.",
@@ -1532,7 +1524,7 @@
    "status": "to review"
   },
   {
-   "n": 127,
+   "n": 126,
    "id": "mc-music",
    "line": "Music!",
    "when": "Straight after \"Round one!\" and the like, when the round's theme is Music.",
@@ -1544,7 +1536,7 @@
    "status": "to review"
   },
   {
-   "n": 128,
+   "n": 127,
    "id": "mc-mythology-folklore",
    "line": "Mythology & Folklore!",
    "when": "Straight after \"Round one!\" and the like, when the round's theme is Mythology & Folklore.",
@@ -1556,7 +1548,7 @@
    "status": "to review"
   },
   {
-   "n": 129,
+   "n": 128,
    "id": "mc-nature",
    "line": "Nature!",
    "when": "Straight after \"Round one!\" and the like, when the round's theme is Nature.",
@@ -1568,7 +1560,7 @@
    "status": "to review"
   },
   {
-   "n": 130,
+   "n": 129,
    "id": "mc-rave-culture",
    "line": "Rave Culture!",
    "when": "Straight after \"Round one!\" and the like, when the round's theme is Rave Culture.",
@@ -1580,7 +1572,7 @@
    "status": "to review"
   },
   {
-   "n": 131,
+   "n": 130,
    "id": "mc-science",
    "line": "Science!",
    "when": "Straight after \"Round one!\" and the like, when the round's theme is Science.",
@@ -1592,7 +1584,7 @@
    "status": "to review"
   },
   {
-   "n": 132,
+   "n": 131,
    "id": "mc-sexy-time",
    "line": "Sexy Time!",
    "when": "Straight after \"Round one!\" and the like, when the round's theme is Sexy Time.",
@@ -1604,7 +1596,7 @@
    "status": "to review"
   },
   {
-   "n": 133,
+   "n": 132,
    "id": "mc-sports",
    "line": "Sports!",
    "when": "Straight after \"Round one!\" and the like, when the round's theme is Sports.",
@@ -1616,7 +1608,7 @@
    "status": "to review"
   },
   {
-   "n": 134,
+   "n": 133,
    "id": "mc-tech-business",
    "line": "Tech & Business!",
    "when": "Straight after \"Round one!\" and the like, when the round's theme is Tech & Business.",
@@ -1628,7 +1620,7 @@
    "status": "to review"
   },
   {
-   "n": 135,
+   "n": 134,
    "id": "mc-tv-series",
    "line": "TV Series!",
    "when": "Straight after \"Round one!\" and the like, when the round's theme is TV Series.",
@@ -1640,7 +1632,7 @@
    "status": "to review"
   },
   {
-   "n": 136,
+   "n": 135,
    "id": "mc-90s-kids",
    "line": "90s Kids!",
    "when": "Straight after \"Round one!\" and the like, when the round's theme is 90s Kids.",
@@ -1652,7 +1644,7 @@
    "status": "to review"
   },
   {
-   "n": 137,
+   "n": 136,
    "id": "mc-general-knowledge",
    "line": "General Knowledge!",
    "when": "Straight after \"Round one!\" and the like, when the round's theme is General Knowledge.",
@@ -1664,7 +1656,7 @@
    "status": "to review"
   },
   {
-   "n": 138,
+   "n": 137,
    "id": "mc-quotes",
    "line": "Quotes!",
    "when": "Straight after \"Round one!\" and the like, when the round's theme is Quotes.",
@@ -1676,7 +1668,7 @@
    "status": "to review"
   },
   {
-   "n": 139,
+   "n": 138,
    "id": "mc-bang-you-re-out",
    "line": "Bang! You're out.",
    "when": "Russian Roulette: a team's chamber has the bullet.",
@@ -1688,7 +1680,7 @@
    "status": "to review"
   },
   {
-   "n": 140,
+   "n": 139,
    "id": "mc-click-safe-for-now",
    "line": "Click. Safe… for now.",
    "when": "Russian Roulette: an empty chamber.",
@@ -1700,7 +1692,7 @@
    "status": "to review"
   },
   {
-   "n": 141,
+   "n": 140,
    "id": "mc-spin-that-barrel",
    "line": "Spin that barrel!",
    "when": "Russian Roulette: the barrel starts spinning.",
@@ -1712,7 +1704,7 @@
    "status": "to review"
   },
   {
-   "n": 142,
+   "n": 141,
    "id": "mc-gotcha",
    "line": "Gotcha!",
    "when": "Fool Me Twice: a team fell for a lie.",
@@ -1724,7 +1716,7 @@
    "status": "to review"
   },
   {
-   "n": 143,
+   "n": 142,
    "id": "mc-fooled-you",
    "line": "Fooled you!",
    "when": "Fool Me Twice: a team fell for a lie (instead of the line above).",
@@ -1736,7 +1728,7 @@
    "status": "to review"
   },
   {
-   "n": 144,
+   "n": 143,
    "id": "mc-and-the-truth-is",
    "line": "And the truth is…",
    "when": "Fool Me Twice: just before the truth's card.",
@@ -1748,7 +1740,7 @@
    "status": "to review"
   },
   {
-   "n": 145,
+   "n": 144,
    "id": "mc-the-majority-has-spoken",
    "line": "The majority has spoken.",
    "when": "Majority Rules: the right answer lights up.",
@@ -1760,7 +1752,7 @@
    "status": "to review"
   },
   {
-   "n": 146,
+   "n": 145,
    "id": "mc-think-like-everyone-else-for-once",
    "line": "Think like everyone else. For once.",
    "when": "Majority Rules: a question opens.",
@@ -1772,7 +1764,7 @@
    "status": "to review"
   },
   {
-   "n": 147,
+   "n": 146,
    "id": "mc-bid-high-or-go-home",
    "line": "Bid high, or go home.",
    "when": "The Auction: the bidding opens.",
@@ -1784,7 +1776,7 @@
    "status": "to review"
   },
   {
-   "n": 148,
+   "n": 147,
    "id": "mc-big-talk-now-prove-it",
    "line": "Big talk. Now prove it.",
    "when": "The Auction: a team wins the bid.",
@@ -1796,7 +1788,7 @@
    "status": "to review"
   },
   {
-   "n": 149,
+   "n": 148,
    "id": "mc-not-right-just-less-wrong",
    "line": "Not right. Just less wrong.",
    "when": "Closest To Wins: the closest team takes it.",
@@ -1808,7 +1800,7 @@
    "status": "to review"
   },
   {
-   "n": 150,
+   "n": 149,
    "id": "mc-way-off-not-even-on-the-same-planet",
    "line": "Way off. Not even on the same planet.",
    "when": "Closest To Wins: a guess very far off.",
@@ -1820,7 +1812,7 @@
    "status": "to review"
   },
   {
-   "n": 151,
+   "n": 150,
    "id": "mc-thousands-of-kilometres-off-impressive-i",
    "line": "Thousands of kilometres off. Impressive, in a bad way.",
    "when": "Drop the Pin: a pin thousands of kilometres off.",
@@ -1832,7 +1824,7 @@
    "status": "to review"
   },
   {
-   "n": 152,
+   "n": 151,
    "id": "mc-is-it-chad-it-s-always-chad",
    "line": "Is it Chad? It's always Chad.",
    "when": "Guess the Flag: a flag goes up (now and then).",
@@ -1844,7 +1836,7 @@
    "status": "to review"
   },
   {
-   "n": 153,
+   "n": 152,
    "id": "mc-great-minds-think-alike-don-t-be-a-great",
    "line": "Great minds think alike. Don't be a great mind.",
    "when": "Don't Say the Same as Me: a question opens.",
@@ -1856,7 +1848,7 @@
    "status": "to review"
   },
   {
-   "n": 154,
+   "n": 153,
    "id": "mc-captains-only-everyone-else-zip-it",
    "line": "Captains only. Everyone else, zip it.",
    "when": "Battle of the Captains: it starts.",
@@ -1868,7 +1860,7 @@
    "status": "to review"
   },
   {
-   "n": 155,
+   "n": 154,
    "id": "mc-buzz",
    "line": "Buzz!",
    "when": "A buzzer game: a team buzzes.",
@@ -1880,7 +1872,7 @@
    "status": "to review"
   },
   {
-   "n": 156,
+   "n": 155,
    "id": "mc-too-slow-on-the-buzzer",
    "line": "Too slow on the buzzer!",
    "when": "A buzzer game: nobody buzzed in time.",
@@ -1892,7 +1884,7 @@
    "status": "to review"
   },
   {
-   "n": 157,
+   "n": 156,
    "id": "mc-bet-big-cry-big",
    "line": "Bet big, cry big.",
    "when": "Secret Stakes: the bets open.",
@@ -1904,7 +1896,7 @@
    "status": "to review"
   },
   {
-   "n": 158,
+   "n": 157,
    "id": "mc-it-s-comeback-time",
    "line": "It's comeback time!",
    "when": "The Comeback: it opens.",
@@ -1916,7 +1908,7 @@
    "status": "to review"
   },
   {
-   "n": 159,
+   "n": 158,
    "id": "mc-back-from-the-dead",
    "line": "Back from the dead!",
    "when": "The Comeback: a team makes it back.",
@@ -1928,7 +1920,7 @@
    "status": "to review"
   },
   {
-   "n": 160,
+   "n": 159,
    "id": "mc-i-hope-you-ate-before-this",
    "line": "I hope you ate before this.",
    "when": "Guess the Cocktail or Dish: it opens.",
@@ -1940,7 +1932,7 @@
    "status": "to review"
   },
   {
-   "n": 161,
+   "n": 160,
    "id": "mc-who-paid-attention-in-geography",
    "line": "Who paid attention in geography?",
    "when": "Guess the Map: it opens.",
@@ -1952,7 +1944,7 @@
    "status": "to review"
   },
   {
-   "n": 162,
+   "n": 161,
    "id": "mc-departures-where-are-we-flying-tonight",
    "line": "Departures! Where are we flying tonight?",
    "when": "Guess the Airport: it opens.",
@@ -1964,7 +1956,7 @@
    "status": "to review"
   },
   {
-   "n": 163,
+   "n": 162,
    "id": "mc-squint-harder",
    "line": "Squint harder!",
    "when": "What Do You See?: the picture is still blurry and nobody has it.",
@@ -1976,7 +1968,7 @@
    "status": "to review"
   },
   {
-   "n": 164,
+   "n": 163,
    "id": "mc-double-points-brave-or-foolish",
    "line": "Double points! Brave. Or foolish.",
    "when": "Lifelines on: a team plays Double.",
@@ -1988,7 +1980,7 @@
    "status": "to review"
   },
   {
-   "n": 165,
+   "n": 164,
    "id": "mc-two-answers-greedy-i-like-it",
    "line": "Two answers? Greedy. I like it.",
    "when": "Lifelines on: a team plays Double Dip.",
@@ -2000,7 +1992,7 @@
    "status": "to review"
   },
   {
-   "n": 166,
+   "n": 165,
    "id": "mc-calling-a-friend-hope-they-pick-up",
    "line": "Calling a friend! Hope they pick up.",
    "when": "Lifelines on: a team calls a friend.",
@@ -2012,7 +2004,7 @@
    "status": "to review"
   },
   {
-   "n": 167,
+   "n": 166,
    "id": "mc-the-referee-has-spoken-me-i-m-the-refere",
    "line": "The referee has spoken. Me. I'm the referee.",
    "when": "A contested answer is settled.",
@@ -2024,7 +2016,7 @@
    "status": "to review"
   },
   {
-   "n": 168,
+   "n": 167,
    "id": "mc-both-right-a-point-each-and-nothing-sett",
    "line": "Both right. A point each and nothing settled.",
    "when": "2 teams, a mini-game: both teams right.",
@@ -2036,11 +2028,12 @@
    "status": "to review"
   },
   {
-   "n": 169,
+   "n": 168,
    "id": "mc-don-t-panic-okay-panic-a-little",
    "line": "Don't panic. Okay, panic a little.",
    "when": "Now and then, to a team far behind.",
    "style": "Teasing",
+   "also": "A pause between 'panic' and 'Okay'.",
    "from": "Imad",
    "batch": "2 (2 Dec)",
    "needsName": false,
@@ -2048,7 +2041,7 @@
    "status": "to review"
   },
   {
-   "n": 170,
+   "n": 169,
    "id": "mc-oh-they-re-feeling-confident-now",
    "line": "Oh, they're feeling confident now.",
    "when": "Now and then, a team bets big or doubles.",
@@ -2060,7 +2053,7 @@
    "status": "to review"
   },
   {
-   "n": 171,
+   "n": 170,
    "id": "mc-ouch",
    "line": "Ouch!",
    "when": "Now and then after a painful wrong answer.",
@@ -2072,7 +2065,211 @@
    "status": "to review"
   },
   {
+   "n": 171,
+   "id": "mc-not-quite-not-even-close",
+   "line": "Not quite. Not even close.",
+   "when": "Closest To Wins: a guess far off.",
+   "style": "Teasing",
+   "from": "your words",
+   "batch": "2 (2 Dec)",
+   "needsName": false,
+   "file": "party/public/voice/mc/mc-not-quite-not-even-close.mp3",
+   "status": "to review"
+  },
+  {
    "n": 172,
+   "id": "mc-round-nine",
+   "line": "Round nine!",
+   "when": "Round 9 opens (a night has up to 14 rounds; 15 to 24 are spares).",
+   "style": "Hype",
+   "from": "new",
+   "batch": "3 (3 Dec), with the team names",
+   "needsName": false,
+   "file": "party/public/voice/mc/mc-round-nine.mp3",
+   "status": "to review"
+  },
+  {
+   "n": 173,
+   "id": "mc-round-ten",
+   "line": "Round ten!",
+   "when": "Round 10 opens (a night has up to 14 rounds; 15 to 24 are spares).",
+   "style": "Hype",
+   "from": "new",
+   "batch": "3 (3 Dec), with the team names",
+   "needsName": false,
+   "file": "party/public/voice/mc/mc-round-ten.mp3",
+   "status": "to review"
+  },
+  {
+   "n": 174,
+   "id": "mc-round-eleven",
+   "line": "Round eleven!",
+   "when": "Round 11 opens (a night has up to 14 rounds; 15 to 24 are spares).",
+   "style": "Hype",
+   "from": "new",
+   "batch": "3 (3 Dec), with the team names",
+   "needsName": false,
+   "file": "party/public/voice/mc/mc-round-eleven.mp3",
+   "status": "to review"
+  },
+  {
+   "n": 175,
+   "id": "mc-round-twelve",
+   "line": "Round twelve!",
+   "when": "Round 12 opens (a night has up to 14 rounds; 15 to 24 are spares).",
+   "style": "Hype",
+   "from": "new",
+   "batch": "3 (3 Dec), with the team names",
+   "needsName": false,
+   "file": "party/public/voice/mc/mc-round-twelve.mp3",
+   "status": "to review"
+  },
+  {
+   "n": 176,
+   "id": "mc-round-thirteen",
+   "line": "Round thirteen!",
+   "when": "Round 13 opens (a night has up to 14 rounds; 15 to 24 are spares).",
+   "style": "Hype",
+   "from": "new",
+   "batch": "3 (3 Dec), with the team names",
+   "needsName": false,
+   "file": "party/public/voice/mc/mc-round-thirteen.mp3",
+   "status": "to review"
+  },
+  {
+   "n": 177,
+   "id": "mc-round-fourteen",
+   "line": "Round fourteen!",
+   "when": "Round 14 opens (a night has up to 14 rounds; 15 to 24 are spares).",
+   "style": "Hype",
+   "from": "new",
+   "batch": "3 (3 Dec), with the team names",
+   "needsName": false,
+   "file": "party/public/voice/mc/mc-round-fourteen.mp3",
+   "status": "to review"
+  },
+  {
+   "n": 178,
+   "id": "mc-round-fifteen",
+   "line": "Round fifteen!",
+   "when": "Round 15 opens (a night has up to 14 rounds; 15 to 24 are spares).",
+   "style": "Hype",
+   "from": "new",
+   "batch": "3 (3 Dec), with the team names",
+   "needsName": false,
+   "file": "party/public/voice/mc/mc-round-fifteen.mp3",
+   "status": "to review"
+  },
+  {
+   "n": 179,
+   "id": "mc-round-sixteen",
+   "line": "Round sixteen!",
+   "when": "Round 16 opens (a night has up to 14 rounds; 15 to 24 are spares).",
+   "style": "Hype",
+   "from": "new",
+   "batch": "3 (3 Dec), with the team names",
+   "needsName": false,
+   "file": "party/public/voice/mc/mc-round-sixteen.mp3",
+   "status": "to review"
+  },
+  {
+   "n": 180,
+   "id": "mc-round-seventeen",
+   "line": "Round seventeen!",
+   "when": "Round 17 opens (a night has up to 14 rounds; 15 to 24 are spares).",
+   "style": "Hype",
+   "from": "new",
+   "batch": "3 (3 Dec), with the team names",
+   "needsName": false,
+   "file": "party/public/voice/mc/mc-round-seventeen.mp3",
+   "status": "to review"
+  },
+  {
+   "n": 181,
+   "id": "mc-round-eighteen",
+   "line": "Round eighteen!",
+   "when": "Round 18 opens (a night has up to 14 rounds; 15 to 24 are spares).",
+   "style": "Hype",
+   "from": "new",
+   "batch": "3 (3 Dec), with the team names",
+   "needsName": false,
+   "file": "party/public/voice/mc/mc-round-eighteen.mp3",
+   "status": "to review"
+  },
+  {
+   "n": 182,
+   "id": "mc-round-nineteen",
+   "line": "Round nineteen!",
+   "when": "Round 19 opens (a night has up to 14 rounds; 15 to 24 are spares).",
+   "style": "Hype",
+   "from": "new",
+   "batch": "3 (3 Dec), with the team names",
+   "needsName": false,
+   "file": "party/public/voice/mc/mc-round-nineteen.mp3",
+   "status": "to review"
+  },
+  {
+   "n": 183,
+   "id": "mc-round-twenty",
+   "line": "Round twenty!",
+   "when": "Round 20 opens (a night has up to 14 rounds; 15 to 24 are spares).",
+   "style": "Hype",
+   "from": "new",
+   "batch": "3 (3 Dec), with the team names",
+   "needsName": false,
+   "file": "party/public/voice/mc/mc-round-twenty.mp3",
+   "status": "to review"
+  },
+  {
+   "n": 184,
+   "id": "mc-round-twenty-one",
+   "line": "Round twenty-one!",
+   "when": "Round 21 opens (a night has up to 14 rounds; 15 to 24 are spares).",
+   "style": "Hype",
+   "from": "new",
+   "batch": "3 (3 Dec), with the team names",
+   "needsName": false,
+   "file": "party/public/voice/mc/mc-round-twenty-one.mp3",
+   "status": "to review"
+  },
+  {
+   "n": 185,
+   "id": "mc-round-twenty-two",
+   "line": "Round twenty-two!",
+   "when": "Round 22 opens (a night has up to 14 rounds; 15 to 24 are spares).",
+   "style": "Hype",
+   "from": "new",
+   "batch": "3 (3 Dec), with the team names",
+   "needsName": false,
+   "file": "party/public/voice/mc/mc-round-twenty-two.mp3",
+   "status": "to review"
+  },
+  {
+   "n": 186,
+   "id": "mc-round-twenty-three",
+   "line": "Round twenty-three!",
+   "when": "Round 23 opens (a night has up to 14 rounds; 15 to 24 are spares).",
+   "style": "Hype",
+   "from": "new",
+   "batch": "3 (3 Dec), with the team names",
+   "needsName": false,
+   "file": "party/public/voice/mc/mc-round-twenty-three.mp3",
+   "status": "to review"
+  },
+  {
+   "n": 187,
+   "id": "mc-round-twenty-four",
+   "line": "Round twenty-four!",
+   "when": "Round 24 opens (a night has up to 14 rounds; 15 to 24 are spares).",
+   "style": "Hype",
+   "from": "new",
+   "batch": "3 (3 Dec), with the team names",
+   "needsName": false,
+   "file": "party/public/voice/mc/mc-round-twenty-four.mp3",
+   "status": "to review"
+  },
+  {
+   "n": 188,
    "id": "mc-team-a",
    "line": "Team A!",
    "when": "A team still called Team A (its first name): said like any team's name, then the line.",
@@ -2084,7 +2281,7 @@
    "status": "to review"
   },
   {
-   "n": 173,
+   "n": 189,
    "id": "mc-team-b",
    "line": "Team B!",
    "when": "A team still called Team B (its first name): said like any team's name, then the line.",
@@ -2096,7 +2293,7 @@
    "status": "to review"
   },
   {
-   "n": 174,
+   "n": 190,
    "id": "mc-team-c",
    "line": "Team C!",
    "when": "A team still called Team C (its first name): said like any team's name, then the line.",
@@ -2108,7 +2305,7 @@
    "status": "to review"
   },
   {
-   "n": 175,
+   "n": 191,
    "id": "mc-team-d",
    "line": "Team D!",
    "when": "A team still called Team D (its first name): said like any team's name, then the line.",
@@ -2120,7 +2317,7 @@
    "status": "to review"
   },
   {
-   "n": 176,
+   "n": 192,
    "id": "mc-team-e",
    "line": "Team E!",
    "when": "A team still called Team E (its first name): said like any team's name, then the line.",
@@ -2132,7 +2329,7 @@
    "status": "to review"
   },
   {
-   "n": 177,
+   "n": 193,
    "id": "mc-team-f",
    "line": "Team F!",
    "when": "A team still called Team F (its first name): said like any team's name, then the line.",
@@ -2144,7 +2341,7 @@
    "status": "to review"
   },
   {
-   "n": 178,
+   "n": 194,
    "id": "mc-team-g",
    "line": "Team G!",
    "when": "A team still called Team G (its first name): said like any team's name, then the line.",
@@ -2156,7 +2353,7 @@
    "status": "to review"
   },
   {
-   "n": 179,
+   "n": 195,
    "id": "mc-team-h",
    "line": "Team H!",
    "when": "A team still called Team H (its first name): said like any team's name, then the line.",
@@ -2168,7 +2365,7 @@
    "status": "to review"
   },
   {
-   "n": 180,
+   "n": 196,
    "id": "mc-let-s-keep-it-moving",
    "line": "Let's keep it moving!",
    "when": "Now and then before the next question.",
@@ -2180,7 +2377,7 @@
    "status": "to review"
   },
   {
-   "n": 181,
+   "n": 197,
    "id": "mc-here-we-go",
    "line": "Here we go!",
    "when": "Now and then as a question starts.",
@@ -2192,7 +2389,7 @@
    "status": "to review"
   },
   {
-   "n": 182,
+   "n": 198,
    "id": "mc-next-question",
    "line": "Next question!",
    "when": "Now and then before the next question.",
@@ -2204,7 +2401,7 @@
    "status": "to review"
   },
   {
-   "n": 183,
+   "n": 199,
    "id": "mc-eyes-on-the-screen",
    "line": "Eyes on the screen!",
    "when": "With a TV: as a question goes up.",
@@ -2216,7 +2413,7 @@
    "status": "to review"
   },
   {
-   "n": 184,
+   "n": 200,
    "id": "mc-captains-lock-it-in",
    "line": "Captains, lock it in!",
    "when": "The last seconds, a captain hasn't sent an answer.",
@@ -2228,7 +2425,7 @@
    "status": "to review"
   },
   {
-   "n": 185,
+   "n": 201,
    "id": "mc-name-take-the-lead",
    "line": "[team name] … take the lead!",
    "when": "The leader changes: the new leader's name, then this.",
@@ -2240,7 +2437,7 @@
    "status": "to review"
   },
   {
-   "n": 186,
+   "n": 202,
    "id": "mc-name-are-running-away-with-this",
    "line": "[team name] … are running away with this.",
    "when": "The scores: the leader far ahead.",
@@ -2252,7 +2449,7 @@
    "status": "to review"
   },
   {
-   "n": 187,
+   "n": 203,
    "id": "mc-name-wake-up-you-re-getting-destroyed",
    "line": "[team name] … wake up! You're getting destroyed.",
    "when": "The scores: to the team far behind.",
@@ -2264,7 +2461,7 @@
    "status": "to review"
   },
   {
-   "n": 188,
+   "n": 204,
    "id": "mc-name-on-fire-somebody-get-water",
    "line": "[team name] … on fire! Somebody get water.",
    "when": "A team gets 3 right in a row.",
@@ -2276,7 +2473,7 @@
    "status": "to review"
   },
   {
-   "n": 189,
+   "n": 205,
    "id": "mc-name-take-the-game",
    "line": "[team name] … take the game!",
    "when": "A mini-game's winner.",
@@ -2288,7 +2485,7 @@
    "status": "to review"
   },
   {
-   "n": 190,
+   "n": 206,
    "id": "mc-and-in-last-place-name-oof",
    "line": "And in last place… [team name]. Oof.",
    "when": "The leaderboard: the last place's name.",
@@ -2300,7 +2497,7 @@
    "status": "to review"
   },
   {
-   "n": 191,
+   "n": 207,
    "id": "mc-and-the-winner-is-name",
    "line": "And the winner is… [team name]!",
    "when": "The winner's moment: the name.",
@@ -2312,7 +2509,7 @@
    "status": "to review"
   },
   {
-   "n": 192,
+   "n": 208,
    "id": "mc-this-is-painful-to-watch",
    "line": "This is painful to watch.",
    "when": "Now and then, a team keeps missing.",
@@ -2324,7 +2521,7 @@
    "status": "to review"
   },
   {
-   "n": 193,
+   "n": 209,
    "id": "mc-do-you-want-a-hint-too-bad",
    "line": "Do you want a hint? Too bad.",
    "when": "Now and then as a hard question starts.",
@@ -2336,7 +2533,7 @@
    "status": "to review"
   },
   {
-   "n": 194,
+   "n": 210,
    "id": "mc-wow-just-wow",
    "line": "Wow. Just wow.",
    "when": "Now and then after a very wrong answer.",
@@ -2348,7 +2545,7 @@
    "status": "to review"
   },
   {
-   "n": 195,
+   "n": 211,
    "id": "mc-somebody-s-going-home-sad-tonight",
    "line": "Somebody's going home sad tonight.",
    "when": "Now and then near the end of the night.",
@@ -2360,7 +2557,7 @@
    "status": "to review"
   },
   {
-   "n": 196,
+   "n": 212,
    "id": "mc-they-re-not-losing-they-re-just-winning",
    "line": "They're not losing. They're just winning backwards.",
    "when": "Now and then, to the team in last place.",
@@ -2372,7 +2569,7 @@
    "status": "to review"
   },
   {
-   "n": 197,
+   "n": 213,
    "id": "mc-i-ve-seen-better-answers-from-a-goldfish",
    "line": "I've seen better answers from a goldfish.",
    "when": "Now and then after a very wrong answer.",
@@ -2384,7 +2581,7 @@
    "status": "to review"
   },
   {
-   "n": 198,
+   "n": 214,
    "id": "mc-comeback-what-comeback",
    "line": "Comeback? What comeback?",
    "when": "Now and then, the team in last place falls further behind.",
@@ -2396,7 +2593,7 @@
    "status": "to review"
   },
   {
-   "n": 199,
+   "n": 215,
    "id": "mc-still-time-technically",
    "line": "Still time! Technically.",
    "when": "Now and then, to a team far behind.",
@@ -2405,6 +2602,263 @@
    "batch": "3 (3 Dec), with the team names",
    "needsName": false,
    "file": "party/public/voice/mc/mc-still-time-technically.mp3",
+   "status": "to review"
+  },
+  {
+   "n": 216,
+   "id": "mc-i-sure-did-mention-you-had-30-seconds-no",
+   "line": "I sure did mention you had 30 seconds… not a minute.",
+   "when": "The Auction: the bidder runs out of time before naming them all.",
+   "style": "Teasing",
+   "from": "your words",
+   "batch": "3 (3 Dec), with the team names",
+   "needsName": false,
+   "file": "party/public/voice/mc/mc-i-sure-did-mention-you-had-30-seconds-no.mp3",
+   "status": "to review"
+  },
+  {
+   "n": 217,
+   "id": "mc-maybe-next-time-bid-lower-you-re-not-tha",
+   "line": "Maybe next time, bid lower? You're not that smart.",
+   "when": "The Auction: the bidder falls short.",
+   "style": "Teasing",
+   "from": "your words",
+   "batch": "3 (3 Dec), with the team names",
+   "needsName": false,
+   "file": "party/public/voice/mc/mc-maybe-next-time-bid-lower-you-re-not-tha.mp3",
+   "status": "to review"
+  },
+  {
+   "n": 218,
+   "id": "mc-buzz-scream-your-answer-out-loud",
+   "line": "Buzz! Scream your answer out loud!",
+   "when": "A buzzer game: a team buzzes (instead of \"Buzz!\", one of two).",
+   "style": "Hype",
+   "from": "your words",
+   "batch": "3 (3 Dec), with the team names",
+   "needsName": false,
+   "file": "party/public/voice/mc/mc-buzz-scream-your-answer-out-loud.mp3",
+   "status": "to review"
+  },
+  {
+   "n": 219,
+   "id": "mc-beep",
+   "line": "Beep!",
+   "when": "A buzzer game: a team buzzes, now and then.",
+   "style": "Hype",
+   "also": "Stretch the 'ee' long, like a buzzer.",
+   "from": "your words",
+   "batch": "3 (3 Dec), with the team names",
+   "needsName": false,
+   "file": "party/public/voice/mc/mc-beep.mp3",
+   "status": "to review"
+  },
+  {
+   "n": 220,
+   "id": "mc-bamboozled",
+   "line": "Bamboozled!",
+   "when": "Fool Me Twice: a team fell for a lie (one of the eight fooled lines, taking turns).",
+   "style": "Teasing",
+   "from": "new",
+   "batch": "3 (3 Dec), with the team names",
+   "needsName": false,
+   "file": "party/public/voice/mc/mc-bamboozled.mp3",
+   "status": "to review"
+  },
+  {
+   "n": 221,
+   "id": "mc-hook-line-and-sinker",
+   "line": "Hook, line and sinker!",
+   "when": "Fool Me Twice: a team fell for a lie (one of eight).",
+   "style": "Teasing",
+   "from": "new",
+   "batch": "3 (3 Dec), with the team names",
+   "needsName": false,
+   "file": "party/public/voice/mc/mc-hook-line-and-sinker.mp3",
+   "status": "to review"
+  },
+  {
+   "n": 222,
+   "id": "mc-they-fell-for-it",
+   "line": "They fell for it!",
+   "when": "Fool Me Twice: a team fell for a lie (one of eight).",
+   "style": "Teasing",
+   "from": "new",
+   "batch": "3 (3 Dec), with the team names",
+   "needsName": false,
+   "file": "party/public/voice/mc/mc-they-fell-for-it.mp3",
+   "status": "to review"
+  },
+  {
+   "n": 223,
+   "id": "mc-oh-they-bought-it",
+   "line": "Oh, they bought it!",
+   "when": "Fool Me Twice: a team fell for a lie (one of eight).",
+   "style": "Teasing",
+   "from": "new",
+   "batch": "3 (3 Dec), with the team names",
+   "needsName": false,
+   "file": "party/public/voice/mc/mc-oh-they-bought-it.mp3",
+   "status": "to review"
+  },
+  {
+   "n": 224,
+   "id": "mc-swallowed-it-whole",
+   "line": "Swallowed it whole!",
+   "when": "Fool Me Twice: a team fell for a lie (one of eight).",
+   "style": "Teasing",
+   "from": "new",
+   "batch": "3 (3 Dec), with the team names",
+   "needsName": false,
+   "file": "party/public/voice/mc/mc-swallowed-it-whole.mp3",
+   "status": "to review"
+  },
+  {
+   "n": 225,
+   "id": "mc-tricked-you",
+   "line": "Tricked you!",
+   "when": "Fool Me Twice: a team fell for a lie (one of eight).",
+   "style": "Teasing",
+   "from": "new",
+   "batch": "3 (3 Dec), with the team names",
+   "needsName": false,
+   "file": "party/public/voice/mc/mc-tricked-you.mp3",
+   "status": "to review"
+  },
+  {
+   "n": 226,
+   "id": "mc-never-trust-a-liar",
+   "line": "Never trust a liar.",
+   "when": "Fool Me Twice: a team fell for a lie (one of eight).",
+   "style": "Teasing",
+   "from": "new",
+   "batch": "3 (3 Dec), with the team names",
+   "needsName": false,
+   "file": "party/public/voice/mc/mc-never-trust-a-liar.mp3",
+   "status": "to review"
+  },
+  {
+   "n": 227,
+   "id": "mc-the-people-have-spoken",
+   "line": "The people have spoken!",
+   "when": "Majority Rules: the right answer lights up (one of five, taking turns).",
+   "style": "Booming",
+   "from": "new",
+   "batch": "3 (3 Dec), with the team names",
+   "needsName": false,
+   "file": "party/public/voice/mc/mc-the-people-have-spoken.mp3",
+   "status": "to review"
+  },
+  {
+   "n": 228,
+   "id": "mc-most-of-you-agreed-congratulations-on-be",
+   "line": "Most of you agreed. Congratulations on being normal.",
+   "when": "Majority Rules: the right answer lights up (one of five).",
+   "style": "Teasing",
+   "from": "new",
+   "batch": "3 (3 Dec), with the team names",
+   "needsName": false,
+   "file": "party/public/voice/mc/mc-most-of-you-agreed-congratulations-on-be.mp3",
+   "status": "to review"
+  },
+  {
+   "n": 229,
+   "id": "mc-the-crowd-knows-best",
+   "line": "The crowd knows best.",
+   "when": "Majority Rules: the right answer lights up (one of five).",
+   "style": "Upbeat",
+   "from": "new",
+   "batch": "3 (3 Dec), with the team names",
+   "needsName": false,
+   "file": "party/public/voice/mc/mc-the-crowd-knows-best.mp3",
+   "status": "to review"
+  },
+  {
+   "n": 230,
+   "id": "mc-majority-wins-democracy",
+   "line": "Majority wins! Democracy!",
+   "when": "Majority Rules: the right answer lights up (one of five).",
+   "style": "Hype",
+   "from": "new",
+   "batch": "3 (3 Dec), with the team names",
+   "needsName": false,
+   "file": "party/public/voice/mc/mc-majority-wins-democracy.mp3",
+   "status": "to review"
+  },
+  {
+   "n": 231,
+   "id": "mc-you-must-have-been-there-cheeky",
+   "line": "You must have been there… cheeky.",
+   "when": "Drop the Pin: a pin very close to the place (one of the very-close lines).",
+   "style": "Teasing",
+   "also": "A knowing pause before 'cheeky'.",
+   "from": "your words",
+   "batch": "3 (3 Dec), with the team names",
+   "needsName": false,
+   "file": "party/public/voice/mc/mc-you-must-have-been-there-cheeky.mp3",
+   "status": "to review"
+  },
+  {
+   "n": 232,
+   "id": "mc-damn-that-s-close",
+   "line": "Damn… that's close.",
+   "when": "Closest To Wins or Drop the Pin: very close.",
+   "style": "Shocked",
+   "also": "A pause after 'Damn'.",
+   "from": "your words",
+   "batch": "3 (3 Dec), with the team names",
+   "needsName": false,
+   "file": "party/public/voice/mc/mc-damn-that-s-close.mp3",
+   "status": "to review"
+  },
+  {
+   "n": 233,
+   "id": "mc-on-point-for-this-one",
+   "line": "On point for this one!",
+   "when": "Closest To Wins or Drop the Pin: very close, or exact.",
+   "style": "Hype",
+   "from": "your words",
+   "batch": "3 (3 Dec), with the team names",
+   "needsName": false,
+   "file": "party/public/voice/mc/mc-on-point-for-this-one.mp3",
+   "status": "to review"
+  },
+  {
+   "n": 234,
+   "id": "mc-i-know-you-cheated-there-s-no-way-you-re",
+   "line": "I know you cheated… There's no way you're that smart.",
+   "when": "Closest To Wins or Drop the Pin: exact, or nearly.",
+   "style": "Teasing",
+   "also": "A pause after 'cheated'.",
+   "from": "your words",
+   "batch": "3 (3 Dec), with the team names",
+   "needsName": false,
+   "file": "party/public/voice/mc/mc-i-know-you-cheated-there-s-no-way-you-re.mp3",
+   "status": "to review"
+  },
+  {
+   "n": 235,
+   "id": "mc-how-did-you-guess-that-i-didn-t-even-kno",
+   "line": "How did you guess that? I didn't even know that was a place!",
+   "when": "Guess the Flag: a Hard or Expert flag guessed right.",
+   "style": "Shocked",
+   "from": "your words",
+   "batch": "3 (3 Dec), with the team names",
+   "needsName": false,
+   "file": "party/public/voice/mc/mc-how-did-you-guess-that-i-didn-t-even-kno.mp3",
+   "status": "to review"
+  },
+  {
+   "n": 236,
+   "id": "mc-i-just-saw-random-colours-on-a-map-well",
+   "line": "I just saw random colours on a map… well done!",
+   "when": "Guess the Map: guessed right.",
+   "style": "Teasing",
+   "also": "A pause before 'well done'.",
+   "from": "your words",
+   "batch": "3 (3 Dec), with the team names",
+   "needsName": false,
+   "file": "party/public/voice/mc/mc-i-just-saw-random-colours-on-a-map-well.mp3",
    "status": "to review"
   }
  ]
