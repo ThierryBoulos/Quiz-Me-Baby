@@ -23,7 +23,13 @@ let on = cfg().sound;
 let here = true;
 export const soundHere = (v: boolean) => { const was = here; here = v; if (was && !v && typeof window !== "undefined") window.dispatchEvent(new Event("qmb:here")); };
 export const soundIsHere = () => here;
-if (typeof window !== "undefined") window.addEventListener("qmb:settings", () => { const c = cfg(); on = c.sound; if (master && ctx) master.gain.setTargetAtTime(level(), ctx.currentTime, 0.05); });
+/* (changed here, or on the Settings page in another tab of this browser: its "storage" event, as the lobby's share
+   listens for; without it the TV's tab kept playing, at the old volume, till it was reloaded: the settings check, 1 Dec) */
+if (typeof window !== "undefined") {
+  const sync = () => { const c = cfg(); on = c.sound; if (master && ctx) master.gain.setTargetAtTime(level(), ctx.currentTime, 0.05); };
+  window.addEventListener("qmb:settings", sync);
+  window.addEventListener("storage", (e: StorageEvent) => { if (!e.key || e.key.startsWith("qmb.party.")) sync(); });
+}
 
 function init() {
   if (ctx || typeof window === "undefined") return;

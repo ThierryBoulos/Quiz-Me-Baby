@@ -106,8 +106,10 @@ function pinNear(g, bot) {
    mc: the MC's lines written into the trace, every line the game picks (27 Nov with Imad; 1 Dec, the MC's voice)
    naps: screens (e.g. "flagQ") where the TV's screen goes out of sight 30 s the first time each is up with its clock
      running: the game pauses, and picks up with the clock where it was (27 Nov, the owner: every game) */
-export async function night({ seed, minis, rounds = 6, host = false, again = false, slow = 0, reload = 0, reloadOn = null, sleep = 0, chaos = 0, events = [], net = null, simul = false, edge = false, check = null, crowd = 0, absent = null, tieMore = 0, battleLevel = false, themes = null, seeKinds = null, lifelines = true, phone = false, comeback = null, comebackSwap = false, takeoverOn = null, mrLeave = null, comebackPause = false, badBet = false, mc = false, naps = null, losers = null }) {
+export async function night({ seed, minis, rounds = 6, host = false, again = false, slow = 0, reload = 0, reloadOn = null, sleep = 0, chaos = 0, events = [], net = null, simul = false, edge = false, check = null, crowd = 0, absent = null, tieMore = 0, battleLevel = false, themes = null, seeKinds = null, lifelines = true, phone = false, comeback = null, comebackSwap = false, takeoverOn = null, mrLeave = null, comebackPause = false, badBet = false, mc = false, naps = null, losers = null, store = null, watch = null, lobby = null, cfgMore = null }) {
   fake.reset(); resetClock(); localStorage.clear(); seedRandom(seed); phoneMode = phone;
+  /* the settings check (sim/settings-check.jsx): what this TV has stored before the night (its Settings, what it has played) */
+  if (store) for (const [k, v] of Object.entries(store)) localStorage.setItem(k, typeof v === "string" ? v : JSON.stringify(v));
   const napped = new Set();
   const bot = rng(seed * 7919 + 1);
   const t0 = clock(), trace = [], seen = {}; let llShown = false;
@@ -142,6 +144,8 @@ export async function night({ seed, minis, rounds = 6, host = false, again = fal
   fake.onChange((t) => {
     if (t !== "rooms") return;
     const room = fake.db.rooms[0], p = room.state?.pub;
+    /* (the settings check: every screen as it goes out, at the moment it goes out) */
+    if (watch && p) watch(p, clock(), api.current);
     /* (the MC: each new line the game picks, with its words; a line with no sound file would say so) */
     if (mc && p?.mc && p.mc.id !== lastMc) { lastMc = p.mc.id;
       trace.push(`(MC: ${p.mc.lines.map((x) => mcText(x) || x + " — NO FILE").join(" ")})`); }
@@ -168,7 +172,9 @@ export async function night({ seed, minis, rounds = 6, host = false, again = fal
   };
   const tick = (ms) => act(async () => { await advance(ms); });
   await tick(1000);
-  send(host ? "host" : "capA", "setup", { start: true, cfg: { standard: true, rounds, difficulty: "mixed", themes: themes || THEMES.slice(0, rounds), minis, ...(seeKinds ? { seeKinds } : {}), ...(lifelines === false ? { lifelines: false } : {}), ...(comeback === "off" ? { comeback: false } : {}), ...(losers ? { losers } : {}) } });
+  /* (the settings check: what the host, or a captain, changes in the lobby first) */
+  if (lobby) await lobby({ send, tick });
+  send(host ? "host" : "capA", "setup", { start: true, cfg: { standard: true, rounds, difficulty: "mixed", themes: themes || THEMES.slice(0, rounds), minis, ...(seeKinds ? { seeKinds } : {}), ...(lifelines === false ? { lifelines: false } : {}), ...(comeback === "off" ? { comeback: false } : {}), ...(losers ? { losers } : {}), ...(cfgMore || {}) } });
 
   let reloaded = false, tookOver = false;
   /* the scripted things, waiting for a screen that allows them; a scripted Pause lasts its `for`; a scripted
@@ -564,5 +570,5 @@ export async function night({ seed, minis, rounds = 6, host = false, again = fal
   const G = api.current?.game, llUsed = !!G && (G.rounds || []).some((r) => (r.dbl || []).some(Boolean) || (r.llUsed || []).some((u) => u.length));
   /* The Comeback: whether it came up, how it went, the scores before and after */
   const cb = G?.comeback ? { made: G.comeback.made, skipped: !!G.comeback.skipped, before: G.comeback.before, after: G.comeback.after, team: G.comeback.teams[0], asked: G.comeback.log.length } : null;
-  return { behindSeen, cb, dealt, kinds, llUsed, llShown, noLl: !!G?.noLl, taps, outcome, stuckOn, trace, recap, screens: Object.keys(seen), score: score || fake.db.rooms[0].state?.pub?.teams?.map((x) => x.score).join("-"), minutes: (clock() - t0) / 60000, writes: fake.db.writes, actions: fake.db.actions.length, stalls: fake.db.stalls, behind };
+  return { game: G, behindSeen, cb, dealt, kinds, llUsed, llShown, noLl: !!G?.noLl, taps, outcome, stuckOn, trace, recap, screens: Object.keys(seen), score: score || fake.db.rooms[0].state?.pub?.teams?.map((x) => x.score).join("-"), minutes: (clock() - t0) / 60000, writes: fake.db.writes, actions: fake.db.actions.length, stalls: fake.db.stalls, behind };
 }

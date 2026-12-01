@@ -1565,8 +1565,11 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
       void sb().from("rooms").update({ state: { ...lobbyState(r), timers: tm } }).eq("code", code).then(() => {});
     };
     const t = setTimeout(put, 400);
-    window.addEventListener("qmb:settings", put);
-    return () => { clearTimeout(t); window.removeEventListener("qmb:settings", put); };
+    /* (changed on the Settings page in another tab of the TV too: its "storage" event, as the lobby share listens for:
+       the settings check, 1 Dec) */
+    const onStorage = (e: StorageEvent) => { if (!e.key || e.key.startsWith("qmb.party.")) put(); };
+    window.addEventListener("qmb:settings", put); window.addEventListener("storage", onStorage);
+    return () => { clearTimeout(t); window.removeEventListener("qmb:settings", put); window.removeEventListener("storage", onStorage); };
   }, [isTv, status, code]);
 
   /* fetch the questions while everyone's still joining, not when Start is tapped */
