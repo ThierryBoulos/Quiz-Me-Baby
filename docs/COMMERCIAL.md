@@ -384,3 +384,11 @@ Claude's read: **the middle is a realistic goal, the low is the most common outc
 marketing. What moves it is marketing more than features: wishlists before launch, a demo, and videos of real
 nights. Steam adds to the web, it doesn't replace it: the web keeps the guests who scan a QR and want to host their
 own night.
+
+## Sounds and voices (1 Dec)
+
+- **ElevenLabs sounds:** the free plan allows no commercial use and asks for credit to ElevenLabs; sounds made on it
+  may stay non-commercial even after paying. Make the final sounds on a paid plan (Starter, about $6 for a month,
+  with the commercial licence), and keep a note of which plan made each file.
+- **Google voices (the MC's lines, the questions read aloud):** check Google's terms for using generated speech in a
+  product that's sold before selling.
