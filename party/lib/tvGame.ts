@@ -35,6 +35,7 @@ import { newState, type TvState } from "./tv/state";
 import { setTeams } from "./many/useTvMany";
 import { saveLobbyDraft, useLobbyShare } from "./tv/lobbyShare";
 import { useFreshLeftShare, type FreshLeft } from "./freshLeft";
+import { useKeepNoTv } from "@/components/NoTv";
 import { MAJ, mrBackOn, mrEntry } from "./minis/majority";
 import { FOOL } from "./minis/fool";
 import { reactScreen2, takeReaction } from "./react";
@@ -219,7 +220,8 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
   /* The lobby's team names and who's away, as this TV last wrote them. Two writes a beat apart (both
      captains naming their teams in the same second) must each build on the other, not on a room the
      push hasn't brought back yet: on 20 Oct the second name overwrote the first. */
-  const lobbyMine = useRef<{ teamNames?: [string, string]; teamMascots?: (number | null)[]; away?: string[]; timers?: Partial<Settings>; left?: FreshLeft; lifelines?: boolean }>({});
+  const lobbyMine = useRef<{ teamNames?: [string, string]; teamMascots?: (number | null)[]; away?: string[]; timers?: Partial<Settings>; left?: FreshLeft; lifelines?: boolean; notv?: true }>({});
+  useKeepNoTv(lobbyMine);
   /* (and the newest stamp: a lobby write made before the TV has read back its own Play again must not carry the old one, which the phones would take for an old room) */
   const lobbyState = (room: Room) => ({ ...room.state, ...lobbyMine.current, pubAt: Math.max(Number(room.state?.pubAt) || 0, lastAt.current) || undefined });
   /* the TV's last errors (29 Oct): kept in the room with the next write, so a night that broke can be read

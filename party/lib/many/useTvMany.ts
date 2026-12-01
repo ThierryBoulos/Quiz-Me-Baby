@@ -8,7 +8,7 @@ import { serverOffset } from "@/components/Clock";
    key (qmb.tv.<code>.many), so a two-team save is never read here or the other way round. It shares only the
    inbox (lib/tv/useInbox.ts), the bank and the dealer's decks with the two-team game; none of the two-team
    reducer (lib/tvGame.ts) runs while this one does. */
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type MutableRefObject } from "react";
 import { QMB, HOST_ONLY_THEMES, hostOnly, loadBank, type Bank, type Q } from "../engine";
 import { sb } from "../supabase";
 import { hostGoneNow, passArmband, phoneNote, sameHostGone } from "../handover";
@@ -30,6 +30,7 @@ import { MAJ, mrBackOn } from "../minis/majority";
 import { SK_THEMES_CHANGED } from "../stakes";
 import { FOOL } from "../minis/fool";
 import { useFreshLeftShare } from "../freshLeft";
+import { useKeepNoTv } from "@/components/NoTv";
 import { mcMany } from "./mc";
 import { reactScreenMany, takeReaction } from "../react";
 
@@ -217,6 +218,7 @@ export function useTvMany(code: string, isTv: boolean, room: Room | null, member
   /* the lobby's own writes (team names, who's away, a note): each carries the others this TV wrote last, so two
      in the same moment never undo each other (this TV is the lobby's only writer) */
   const lobbyMine = useRef<Record<string, unknown>>({});
+  useKeepNoTv(lobbyMine as MutableRefObject<{ notv?: true }>);   // ("Play without TV": components/NoTv.tsx)
   const lobbyWrite = useCallback((patch: Record<string, unknown>) => {
     if (!("note" in patch)) lobbyMine.current = { ...lobbyMine.current, ...patch };
     return sb().from("rooms").update({ state: { ...(ctx.current.room?.state || {}), ...lobbyMine.current, ...patch } }).eq("code", code);

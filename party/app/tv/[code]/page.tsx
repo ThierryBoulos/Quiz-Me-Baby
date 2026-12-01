@@ -25,7 +25,7 @@ import { MascotPicks } from "@/components/Mascot";
 import { TvMany } from "@/components/many/TvMany";
 import { manyNotReady, teamCountOf, useTvMany } from "@/lib/many/useTvMany";
 import { MANY_MAX } from "@/lib/many/logic";
-import { isNoTv } from "@/components/NoTv";
+import { isNoTv, markNoTv } from "@/components/NoTv";
 import { useLiveRoom } from "@/lib/liveCount";
 import type { PubMany } from "@/lib/many/view";
 
@@ -76,8 +76,9 @@ export default function TvRoom() {
   const goNoTv = async () => {
     if (!room || leaving.current) return;
     leaving.current = true; setNoTvErr(false);
+    markNoTv(true);   // (this screen's own lobby writes keep the mark from now on: components/NoTv.tsx)
     const { error } = await sb().from("rooms").update({ state: { ...room.state, notv: true } }).eq("code", code);
-    if (error) { leaving.current = false; setNoTvErr(true); return; }
+    if (error) { leaving.current = false; markNoTv(false); setNoTvErr(true); return; }
     /* a first "still here" at once, so the other phones know whose game it is while its owner takes a seat; and if
        they never do, the host's or a captain's phone can take it over after a while (the 4 Nov audit, 1.1) */
     await sb().rpc("qmb_ref_beat", { r: code, away: true }).then(() => {}, () => {});
