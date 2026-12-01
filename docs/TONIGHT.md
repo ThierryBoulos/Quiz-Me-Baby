@@ -3,6 +3,9 @@
 Cleared each morning once the owner has the report.
 
 ## 1 Dec
+- Skip game (the owner): behind your name, the host's Skip this game (2 teams, no host: a captain asks, the other agrees); the game's points taken back, straight to the next game; on the TV only one small line on the next game's opening ("The host: Guess the Flag skipped, no points."), nothing while it's asked. Both engines (engine/core.js night/skip; lib/many/logic.ts skipGame); saved nights 100-102, 3-8 cases in sim/many.mjs
+- The TV's four sound switches behind your name, the host's and Team A's captain's phones (components/GameControls.tsx); the screen check has panel:host/cap/many and agree:a/b
+- The MC's "Ten seconds!" no longer draws on Math.random where no sound plays (the simulator's bots share it: night 99 had moved)
 - The lobby's Sound button switches all four (MC lines, sounds and effects, clock tick, music), the owner's yes; turning Music back on (there or in Settings) brings back the screen's music (lib/mcVoice.ts soundAll, wanted)
 - MC: "We have a new champion!" in place of "Champions! Unbearable! Champions!" (the old text and its files retired); the review page's New today keeps only what's still open; Dislike A/B/C on the Sounds tab
 - Music options: the winner's moment (3), thinking music (1 of 3 made), sudden death (none yet): the ElevenLabs key's own cap was reached
