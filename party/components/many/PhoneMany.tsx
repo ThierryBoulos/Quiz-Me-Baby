@@ -4,7 +4,7 @@
    of Majority Rules; a result as a headline, then the rows. No score strip: the scores sit behind the Scores
    button in the header, and the tracker lights your team. */
 import { motionOff } from "../Marquee";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Clock } from "../Clock";
 import { Board, FlagImg } from "../GameParts";
 import { MapView } from "../MapView";
@@ -113,11 +113,11 @@ function ContestMany({ pub, mine, host, busy, act }: { pub: PubMany; mine: numbe
 
 /* the host's Adjust the scores, in the teams sheet (8 Nov, the owner: as with two teams): every team's total, an
    "Are you sure?", and the TV and every phone show the new scores at once */
-export function ScoreFixMany({ pub, code }: { pub: PubMany; code: string }) {
+export function ScoreFixMany({ pub, code, trigger }: { pub: PubMany; code: string; trigger?: (open: () => void) => ReactNode }) {
   const noTv = useNoTv(), T = pub.teams;
   const [busy, setBusy] = useState(false), [err, setErr] = useState<string | null>(null);
   /* (the sheet: components/PhoneBits.tsx, every setup) */
-  return <ScoreSheet teams={T} busy={busy} err={err} about={<>Only if something went wrong. {noTv ? "Every phone shows" : "The TV and every phone show"} the new scores at once.</>}
+  return <ScoreSheet trigger={trigger} teams={T} busy={busy} err={err} about={<>Only if something went wrong. {noTv ? "Every phone shows" : "The TV and every phone show"} the new scores at once.</>}
     save={(v, close) => {
       const what = T.map((t, i) => (v[i] !== t.score ? `${t.name}: ${t.score} → ${v[i]}` : null)).filter(Boolean).join(". ");
       if (!window.confirm(`Are you sure? ${what}.`)) return;

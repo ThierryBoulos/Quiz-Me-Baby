@@ -23,6 +23,7 @@ import { friendly } from "@/lib/errors";
 import { LineupMany, PickMany, SetupMany } from "@/components/many/LineupMany";
 import { PhoneMany, ScoreFixMany } from "@/components/many/PhoneMany";
 import { SkipCard, SoundCard } from "@/components/GameControls";
+import { CaptainBar, FlaggedRow, HostRow, PanelTabs, SoundVolume, Teams2, type PanelTab } from "@/components/NamePanel";
 import { KickoffPhone } from "@/components/Kickoff";
 import { HostGone } from "@/components/HostGone";
 import { NightIntroPhone } from "@/components/NightIntro";
@@ -56,6 +57,8 @@ export default function PhoneRoom() {
   const [draft, setDraft] = useState<string | null>(null);        // the team name being typed (null: not touched)
   const [nameState, setNameState] = useState<null | "saving" | "saved" | "late">(null);
   const [panel, setPanel] = useState(false);          // mid-game, behind your name: the teams (and their scores), changing captain, leaving
+  const [tab, setTab] = useState<PanelTab>("teams");   // (its tab: Teams each time it opens, 2 Dec)
+  useEffect(() => { if (panel) setTab("teams"); }, [panel]);
   const [rules, setRules] = useState(false);          // the lobby: How to Play over the room, so nobody leaves it
   const [invite, setInvite] = useState<string | null>(null);   // the room code tapped: its QR code and Share, over the screen (the join link)
   useEffect(() => { if (!invite) return; const k = (e: KeyboardEvent) => { if (e.key === "Escape") setInvite(null); }; window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, [invite]);
@@ -443,8 +446,8 @@ export default function PhoneRoom() {
       {lobby && <div className="mq-room-sign" aria-hidden><Sign size={30}>Quiz Me Baby!</Sign></div>}
 
       {/* the tracker, as on the TV: scores, where we are, the night's progress */}
-      {/* (two teams: it stays over the teams sheet too, so the scores and the players are on one screen) */}
-      {room.status !== "lobby" && pub && !many && (mine.team != null || mine.role === "host") && <Hud pub={pub} size="phone" me={mine.team as number | null} />}
+      {/* (2 Dec, the owner's B: not over the panel behind the name; each team's card there has its score) */}
+      {room.status !== "lobby" && pub && !many && !panel && (mine.team != null || mine.role === "host") && <Hud pub={pub} size="phone" me={mine.team as number | null} />}
       {/* (3-8 teams: over the game, not over the teams sheet) */}
       {room.status !== "lobby" && many && !panel && pubM?.many && !pubM.intro && (mine.team != null || mine.role === "host")
         && <HudMany pub={pubM} size="phone" me={mine.team as number | null} host={mine.role === "host"} />}
@@ -488,54 +491,73 @@ export default function PhoneRoom() {
             <p className="text-center text-14 text-[var(--color-ink-2)]">The game&rsquo;s on. Join a team and help your captain.</p>
             {many ? <PickMany room={room} k={teamCount} busy={busy} pick={pickTeam} members={members} /> : twoSides}
           </section>
-        ) : panel ? (
-          /* mid-game, behind your name: the teams (many: in order, with their scores and players), a new captain when one is needed */
-          <section className="flex flex-col gap-3 enter">
-            {many && (room.state?.pub as PubMany | null)?.many && <ScoresMany pub={room.state.pub as PubMany} me={mine.team as number | null} members={members} />}
-            {mine.role === "captain" && (
-              <div className="card flex flex-col gap-2">
-                <div className="eyebrow" style={{ color: "var(--color-gold)" }}>You&rsquo;re the captain</div>
-                <p className="text-14 text-[var(--color-ink-2)]">Hand over to a teammate: step down, and they tap &ldquo;Make me captain&rdquo; on their phone.</p>
-                <button className="btn" disabled={busy} onClick={() => claim("player")}>Step down as captain</button>
-              </div>)}
-            {mine.role === "player" && !myCaptain && (
-              <button className="btn btn-gold btn-lg btn-block" disabled={busy} onClick={() => claim("captain")}>Make me captain</button>)}
-            {/* two teams, a night that started with a host: the host gone quiet, the captains carry on; anyone can take over (8 Nov) */}
-            {!many && pub?.hostGone && mine.role !== "host" && <HostGone info={pub.hostGone} many={false} onClaim={() => void claim("host")} busy={busy} onTeam={mine.team != null} />}
-            {/* 3-8 teams: only the host moves the night on, so with none, anyone can be it (the 4 Nov audit, 1.9) */}
-            {many && !host && !pubM?.hostGone && (
-              <div className="card flex flex-col gap-2 text-center">
-                <p className="text-14">The night has no host, and only the host can move it on.</p>
-                <button className="btn btn-gold btn-block" disabled={busy} onClick={() => claim("host")}>I&rsquo;m the host</button>
-              </div>)}
-            {mine.role === "player" && myCaptain && <div className="card text-center text-14">{myCaptain.name} is your captain. If they step down, you can take over here.</div>}
-            {mine.role === "host" && !many && <p className="text-14 text-[var(--color-ink-2)]">Tap an arrow to move a player across. A moved captain becomes a player, and their team picks a new one.</p>}
-            {many ? (!(room.state?.pub as PubMany | null)?.many && <LineupMany room={room} members={members} k={teamCount} />) : <Lineup room={room} members={members} onMove={mine.role === "host" ? move : undefined} onRemove={mine.role === "host" ? remove : undefined} />}
-            {/* who left the screen or pasted: the host's list; with no host (or the host gone quiet), both captains' (8 Nov) */}
-            {(mine.role === "host" || (mine.role === "captain" && (many ? !host || !!pubM?.hostGone : pub?.mode === "nohost"))) && (many
-              ? <AwayLog flags={pubM?.flags} color={(t) => (t == null ? "var(--color-ink)" : pubM?.teams[t]?.color || "var(--color-ink)")} />
-              : <AwayLog flags={pub?.flags} />)}
-            <button className="btn btn-gold btn-block" onClick={() => setPanel(false)}>Back to the game</button>
-            {mine.role === "host" && pub && !many && <ScoreFix pub={pub} send={sendMove} busy={busy || waiting} />}
-            {mine.role === "host" && many && pubM?.many && <ScoreFixMany pub={pubM} code={code} />}
-            {/* (1 Dec, the owner) the TV's sound: the host and Team A's captain; skip the game on now: the host (no host,
-                2 teams: a captain asks, the other agrees) */}
-            {(mine.role === "host" || (mine.role === "captain" && mine.team === 0)) && <SoundCard code={code} snd={many ? pubM?.snd : pub?.snd} />}
-            {mine.role === "host" && <SkipCard name={many ? pubM?.skip : pub?.skip} busy={busy || waiting}
-              go={() => { void sendMove({ type: many ? "m/skip" : "ui/skip" }); setPanel(false); }} />}
-            {mine.role === "captain" && !many && pub?.mode === "nohost" && <SkipCard name={pub.skip} ask busy={busy || waiting} waiting={!!pub.agree}
-              go={() => { void tell(() => sendAction(code, "next", { move: { type: "ui/askSkip" }, step: pub.step, on: pub.screen })); setPanel(false); }} />}
-            {/* the TV laptop died: the host gets the code; with no host, either captain (8 Nov: every kind of game) */}
-            {(mine.role === "host" || (mine.role === "captain" && !host)) && pub && !noTv && <TvTakeover code={code} />}
-            {/* (8 Nov) the host can step down mid-game too, and stays in the room as a player */}
-            {mine.role === "host" && <button className="btn btn-sm btn-ghost self-center" disabled={busy}
-              onClick={() => { if (window.confirm(`Stop hosting? The game goes on: ${hostGoes} You stay in the room as a player.`)) { void claim("player"); setPanel(false); } }}>Stop hosting</button>}
-            {/* no host: either captain asks for new scores; the other captain agrees, or not (back on the game screen) */}
-            {mine.role === "captain" && pub?.mode === "nohost" && <ScoreFix pub={pub} ask busy={busy || waiting}
-              send={(move) => { void tell(() => sendAction(code, "next", { move, step: pub.step, on: pub.screen })); setPanel(false); }} />}
-            {/* leaving is kept away from everyday buttons, and asks first */}
-            <button className="btn btn-sm btn-ghost self-center mt-6" style={{ color: "var(--color-no)", borderColor: "color-mix(in srgb, var(--color-no) 45%, transparent)" }} onClick={leave}>Leave the game</button>
-          </section>
+        ) : panel ? ((() => {
+          /* mid-game, behind your name: option B, the tabs (the owner's pick and comments, 1-2 Dec: components/NamePanel.tsx).
+             Who gets what is as before, except the sound: the host's; with 2 teams and no host, Team A's captain's. */
+          const isHost = mine.role === "host", cap = mine.role === "captain", nohost2 = !many && pub?.mode === "nohost";
+          const canSound = isHost || (nohost2 && cap && mine.team === 0);
+          const fixScores = (isHost && (many ? !!pubM?.many : !!pub)) || (cap && nohost2);
+          const skipOn = isHost ? !!(many ? pubM?.skip : pub?.skip) : cap && nohost2 && !!pub?.skip;
+          const tvDied = (isHost || (cap && !host)) && !!pub && !noTv;
+          const flagged = isHost || (cap && (many ? !host || !!pubM?.hostGone : pub?.mode === "nohost"));
+          const tabs: [PanelTab, string][] = [["teams", "Teams"]];
+          if (canSound) tabs.push(["sound", "Sound"]);
+          if (fixScores || skipOn || tvDied || isHost || flagged) tabs.push(["host", "Host"]);
+          const on: PanelTab = tabs.some(([k]) => k === tab) ? tab : "teams";
+          const flags = (many ? pubM?.flags : pub?.flags) || [];
+          const capBar = cap ? <CaptainBar busy={busy} stepDown={() => void claim("player")} /> : undefined;
+          return (
+          <section className="np flex flex-col gap-3 enter">
+            <PanelTabs tabs={tabs} on={on} set={setTab} />
+            {on === "teams" && <>
+              {/* 3-8 teams: only the host moves the night on, so with none, anyone can be it (the 4 Nov audit, 1.9) */}
+              {many && !host && !pubM?.hostGone && (
+                <div className="card flex flex-col gap-2 text-center">
+                  <p className="text-14">The night has no host, and only the host can move it on.</p>
+                  <button className="btn btn-gold btn-block" disabled={busy} onClick={() => claim("host")}>I&rsquo;m the host</button>
+                </div>)}
+              {mine.role === "player" && !myCaptain && (
+                <button className="btn btn-gold btn-lg btn-block" disabled={busy} onClick={() => claim("captain")}>Make me captain</button>)}
+              {/* two teams, a night that started with a host: the host gone quiet, the captains carry on; anyone can take over (8 Nov) */}
+              {!many && pub?.hostGone && mine.role !== "host" && <HostGone info={pub.hostGone} many={false} onClaim={() => void claim("host")} busy={busy} onTeam={mine.team != null} />}
+              {mine.role === "player" && myCaptain && <div className="card text-center text-14">{myCaptain.name} is your captain. If they step down, you can take over here.</div>}
+              {isHost && !many && <p className="text-14 text-[var(--color-ink-2)]">Tap an arrow to move a player across. A moved captain becomes a player, and their team picks a new one.</p>}
+              {many
+                ? (pubM?.many ? <ScoresMany pub={pubM} me={mine.team as number | null} members={members} meId={me} extra={capBar} onRemove={isHost ? remove : undefined} />
+                  : <LineupMany room={room} members={members} k={teamCount} />)
+                : <Teams2 room={room} members={members} scores={pub ? [pub.teams[0].score, pub.teams[1].score] : [0, 0]} me={me ?? null} mine={mine.team as number | null}
+                    extra={capBar} onMove={isHost ? move : undefined} onRemove={isHost ? remove : undefined} />}
+              {/* leaving is kept away from everyday buttons, and asks first */}
+              <button className="btn btn-sm btn-ghost self-center" style={{ color: "var(--color-no)", borderColor: "color-mix(in srgb, var(--color-no) 45%, transparent)" }} onClick={leave}>Leave the game</button>
+            </>}
+            {on === "sound" && <SoundCard code={code} snd={many ? pubM?.snd : pub?.snd} big extra={<SoundVolume code={code} snd={many ? pubM?.snd : pub?.snd} />} />}
+            {on === "host" && <div className="flex flex-col gap-2">
+              {isHost && pub && !many && <ScoreFix pub={pub} send={sendMove} busy={busy || waiting}
+                trigger={(open) => <HostRow icon="score" title="Adjust the scores" onClick={open} />} />}
+              {isHost && many && pubM?.many && <ScoreFixMany pub={pubM} code={code} trigger={(open) => <HostRow icon="score" title="Adjust the scores" onClick={open} />} />}
+              {/* no host: either captain asks for new scores; the other captain agrees, or not (back on the game screen) */}
+              {cap && nohost2 && pub && <ScoreFix pub={pub} ask busy={busy || waiting}
+                send={(move) => { void tell(() => sendAction(code, "next", { move, step: pub.step, on: pub.screen })); setPanel(false); }}
+                trigger={(open) => <HostRow icon="score" title="Adjust the scores" sub="The other captain has to agree." onClick={open} />} />}
+              {/* skip the game on now: the host; 2 teams and no host: a captain asks, the other agrees (1 Dec) */}
+              {isHost && <SkipCard name={many ? pubM?.skip : pub?.skip} busy={busy || waiting}
+                go={() => { void sendMove({ type: many ? "m/skip" : "ui/skip" }); setPanel(false); }}
+                trigger={(k) => <HostRow icon="skip" title={k.title} sub={k.sub} disabled={k.disabled} onClick={k.ask} />} />}
+              {cap && nohost2 && pub && <SkipCard name={pub.skip} ask busy={busy || waiting} waiting={!!pub.agree}
+                go={() => { void tell(() => sendAction(code, "next", { move: { type: "ui/askSkip" }, step: pub.step, on: pub.screen })); setPanel(false); }}
+                trigger={(k) => <HostRow icon="skip" title={k.title} sub={k.sub} disabled={k.disabled} onClick={k.ask} />} />}
+              {/* the TV laptop died: the host gets the code; with no host, either captain (8 Nov: every kind of game) */}
+              {tvDied && <TvTakeover code={code} trigger={(open) => <HostRow icon="tv" title="The TV died?" onClick={open} />} />}
+              {/* (8 Nov) the host can step down mid-game too, and stays in the room as a player */}
+              {isHost && <HostRow icon="host" title="Stop hosting" sub="The game goes on. You stay in the room as a player." disabled={busy}
+                onClick={() => { if (window.confirm(`Stop hosting? The game goes on: ${hostGoes} You stay in the room as a player.`)) { void claim("player"); setPanel(false); } }} />}
+              {/* who left the screen or pasted: the host's list; with no host (or the host gone quiet), both captains' (8 Nov) */}
+              {flagged && <FlaggedRow count={flags.length}>{many
+                ? <AwayLog flags={pubM?.flags} color={(t) => (t == null ? "var(--color-ink)" : pubM?.teams[t]?.color || "var(--color-ink)")} />
+                : <AwayLog flags={pub?.flags} />}</FlaggedRow>}
+            </div>}
+            <div className="np-back"><button className="btn btn-gold btn-block" onClick={() => setPanel(false)}>Back to the game</button></div>
+          </section>); })()
         ) : many ? ((room.state?.pub as PubMany | null)?.many ? ((room.state.pub as PubMany).intro
               ? <NightIntroPhone intro={(room.state.pub as PubMany).intro!} busy={busy || waiting} who="The host starts the game."
                   go={mine.role === "host" ? () => void sendMove({ type: "m/go" }) : undefined} />

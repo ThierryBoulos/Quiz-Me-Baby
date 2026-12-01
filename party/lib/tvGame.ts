@@ -1482,9 +1482,10 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
       if (a.payload.draft) saveLobbyDraft(code, a.payload.draft);
       return;
     }
-    /* the four sound switches during the game (1 Dec, the owner): the host's phone, and Team A's captain's; saved here,
-       on the screen playing the game's sound, as if changed in its Settings; the phones see them back with the game */
-    if (a.kind === "setup" && a.payload.sound && room.status !== "lobby" && (from?.role === "host" || (from?.role === "captain" && from.team === 0))) {
+    /* the four sound switches and the sounds-and-music slider during the game (1 Dec, the owner): the host's phone; with
+       no host, Team A's captain's (the owner: "Captain A should never have the sound option" when there's a host); saved
+       here, on the screen playing the game's sound, as if changed in its Settings; the phones see them back with the game */
+    if (a.kind === "setup" && a.payload.sound && room.status !== "lobby" && (from?.role === "host" || (from?.role === "captain" && from.team === 0 && s.nohost))) {
       soundSet(cleanSound(a.payload.sound)); await publish(); return;
     }
     if (!s.g || !from) return;

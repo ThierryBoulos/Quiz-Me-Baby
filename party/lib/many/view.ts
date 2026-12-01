@@ -2,7 +2,7 @@
    (the answer and every team's typed answer). Built from the night's state, never stored. */
 import { MANY_COLORS, canSkip, qidOf, allIn, answered, appCalls, dishRight, distances, fireOfMany, foolRes, legPlaces, legPoints, legWinners, miniOf, mrCount, mrLine, qOf, ranking, recapMany, share, titleOf, roundNumbers, typedKey, type AwardM, type FlagM, type LatLon, type ManyKey, type StateM } from "./logic";
 import { dishKind } from "../tv/rules";
-import { levelOf, preloadOf, type Preload, type SoundSwitches } from "../game";
+import { levelOf, preloadOf, type Preload, type SoundNow } from "../game";
 import { acceptFor, revOf } from "../engine";
 import type { IntroPub } from "../intro";
 import { LOSERS_LEVELS_ON, type LosersPub } from "../losers";
@@ -89,7 +89,7 @@ export type PubMany = {
   mrFire?: { name: string; n: number }[];         // ...a player right every question so far, at the reveal
   mc?: { id: number; lines: string[] };   // the MC's latest lines (lib/mcLines.ts), said by the TV or the phone running the game
   skip?: string;                                  // Skip game (1 Dec): the game on now can be skipped (its name), the host's phone
-  snd?: SoundSwitches;                            // the four sound switches as the TV has them, for the host's and Team A's captain's phones
+  snd?: SoundNow;                                 // the four sound switches and the sounds-and-music slider as the TV has them, for the host's phone
   flags?: FlagM[];                                // left the screen during a question, or pasted (the host's list; no host: the captains')
 };
 export type SecretMany = { answer?: string; notes?: string; typed?: (string | null)[]; nums?: (number | null)[];
@@ -104,7 +104,7 @@ export function buildMany(s: StateM, t?: { stakesPick: number; stakes: number; r
   const pub: PubMany = { many: true, step: s.step, screen: s.screen, deadline: s.deadline, left: s.left, sent: answered(s), toast: s.toast, exit: s.exit, ...(s.paused ? { paused: true } : {}), ...(s.paused && s.awayPaused ? { pausedAway: true } : {}),
     teams: s.teams.map((t, i) => ({ name: t.name, captain: t.captain, score: t.score, color: MANY_COLORS[i] })) };
   if (canSkip(s)) pub.skip = titleOf(s.minis, s.mi);
-  { const st = getSettings(); pub.snd = { mc: st.mc, sound: st.sound, tick: st.tick, music: st.music }; }
+  { const st = getSettings(); pub.snd = { mc: st.mc, sound: st.sound, tick: st.tick, music: st.music, fx: st.fx ?? 1 }; }
   const now = m && m.key !== "majority" && m.key !== "comeback" && s.screen === "reveal" ? legPoints(s) : null;
   if (m) pub.game = { key: m.key, title: titleOf(s.minis, s.mi), leg: Math.min(m.i + 1, m.qs.length), of: m.qs.length, wins: [...m.wins],
     pts: m.pts.map((p, t) => p + (now ? now[t] : 0)), /* (sudden death and the comeback aren't among the night's games: they don't count, and have no pip) */

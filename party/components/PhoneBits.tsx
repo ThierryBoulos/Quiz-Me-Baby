@@ -58,14 +58,15 @@ export const SeeAsk = ({ kind }: { kind: SeeKind }) =>
    − and +, 0 to 999; save(v, close) sends it (and asks first, in the setup's words). about: the line under the title;
    note: a line after it (one request at a time); err: a send that failed; saveLabel: the gold button; locked: it can't
    be sent now */
-export function ScoreSheet({ teams, about, note, err, saveLabel = "Save the scores", busy, locked, save }: {
+/* trigger: what opens it (the name panel's Host row, 2 Dec); else today's small button */
+export function ScoreSheet({ teams, about, note, err, saveLabel = "Save the scores", busy, locked, save, trigger }: {
   teams: { name: string; score: number; color: string }[]; about: ReactNode; note?: ReactNode; err?: string | null; saveLabel?: string; busy?: boolean; locked?: boolean;
-  save: (v: number[], close: () => void) => void;
+  save: (v: number[], close: () => void) => void; trigger?: (open: () => void) => ReactNode;
 }) {
   const [open, setOpen] = useState(false), [v, setV] = useState<number[]>(teams.map((t) => t.score));
   const now = teams.map((t) => t.score).join();
   useEffect(() => { if (!open) setV(teams.map((t) => t.score)); }, [open, now]);   // eslint-disable-line react-hooks/exhaustive-deps
-  if (!open) return <button className="btn btn-sm btn-ghost self-center" onClick={() => setOpen(true)}>Adjust the scores</button>;
+  if (!open) return trigger ? <>{trigger(() => setOpen(true))}</> : <button className="btn btn-sm btn-ghost self-center" onClick={() => setOpen(true)}>Adjust the scores</button>;
   const step = (t: number, d: number) => setV((x) => x.map((n, i) => (i === t ? Math.max(0, Math.min(999, n + d)) : n)));
   const changed = v.some((n, t) => n !== teams[t].score);
   return (

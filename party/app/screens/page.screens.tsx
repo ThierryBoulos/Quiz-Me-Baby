@@ -20,7 +20,9 @@ import { HostGame, CaptainGame, PlayerGame } from "@/components/PhoneGame";
 import { PhoneMany } from "@/components/many/PhoneMany";
 import { NightIntroPhone } from "@/components/NightIntro";
 import { Hud } from "@/components/GameParts";
-import { HudMany } from "@/components/many/PartsMany";
+import { HudMany, ScoresMany } from "@/components/many/PartsMany";
+import type { PubMany } from "@/lib/many/view";
+import type { Member, Room } from "@/lib/room";
 import { NoTv, OnPhone } from "@/components/NoTv";
 import { TvLobby } from "@/components/LobbyTv";
 import { SideSlot, useSideways } from "@/components/Side";
@@ -29,6 +31,7 @@ import { SetupMany } from "@/components/many/LineupMany";
 import { DEFAULTS } from "@/lib/settings";
 import { MyTeam } from "@/components/PhoneMascot";
 import { SkipCard, SoundCard } from "@/components/GameControls";
+import { CaptainBar, FlaggedRow, HostRow, PanelTabs, SoundVolume, Teams2, type PanelTab } from "@/components/NamePanel";
 import { Kickoff } from "@/components/Kickoff";
 import type { Pub } from "@/lib/game";
 import { AgreeCard } from "@/components/PhoneGame";
@@ -81,17 +84,33 @@ export default function Screens() {
         agree: { id: 1, kind: "skip", team: 0, until: Date.now() + 60000, what: "Guess the Flag" } } as unknown as Pub;
       return <main className="screen"><AgreeCard pub={pub} mine={mode[1] === "a" ? 0 : 1} busy={false} act={() => {}} /></main>;
     }
-    const who = mode[1] || "host";
+    /* (2 Dec) the panel as built, option B: panel:host / panel:cap / panel:many, then the tab: :teams (the default),
+       :sound, :host; the longest names, four players a team, the host's buttons */
+    const who = mode[1] || "host", tab = (mode[2] || "teams") as PanelTab, many = who === "many", K = many ? 8 : 2;
+    const W = "WWWWWWWWWWWW", M = "MMMMMMMMMMMM", w = "WWWWWWWWWWWW", m = "MMMMMMMMMMMM";   // (team names: 12 at most)
+    const tnames = Array.from({ length: K }, (_, t) => (t % 2 ? M : W));
+    const members = Array.from({ length: K }, (_, t) => [0, 1, 2, 3].map((i) => ({ user_id: `u${t}-${i}`, room: "ABCD", name: i === 0 ? (t % 2 ? m : w) : i === 1 ? "Maximilianoo" : ["Hadi", "Lea", "Omar"][(t + i) % 3], team: t, role: i === 0 ? "captain" : "player" }))).flat() as unknown as Member[];
+    const room = { code: "ABCD", status: "playing", state: { teamNames: tnames } } as unknown as Room;
+    const meId = who === "cap" ? "u0-0" : null;
+    const tabs: [PanelTab, string][] = who === "cap" ? [["teams", "Teams"], ["sound", "Sound"], ["host", "Host"]] : [["teams", "Teams"], ["sound", "Sound"], ["host", "Host"]];
+    const pubM = { teams: tnames.map((n, t) => ({ name: n, color: MANY_COLORS[t], score: [24, 21, 20, 17, 15, 12, 10, 8][t] })), screen: "q", game: null, final: null } as unknown as PubMany;
+    const row = (icon: "score" | "skip" | "tv" | "host", t: string, sub?: string) => <HostRow icon={icon} title={t} sub={sub} onClick={() => {}} />;
     return (
-      <main className="screen"><section className="flex flex-col gap-3">
-        {who === "cap" && <div className="card flex flex-col gap-2">
-          <div className="eyebrow" style={{ color: "var(--color-gold)" }}>You&rsquo;re the captain</div>
-          <p className="text-14 text-[var(--color-ink-2)]">Hand over to a teammate: step down, and they tap &ldquo;Make me captain&rdquo; on their phone.</p>
-          <button className="btn">Step down as captain</button></div>}
-        <button className="btn btn-gold btn-block">Back to the game</button>
-        <SoundCard code="ABCD" snd={snd} />
-        <SkipCard name={who === "many" ? "Majority Rules" : "Guess the Flag"} ask={who === "cap"} go={() => {}} />
-        {who !== "cap" && <button className="btn btn-sm btn-ghost self-center">Stop hosting</button>}
+      <main className="screen"><section className="np flex flex-col gap-3">
+        <PanelTabs tabs={tabs} on={tab} set={() => {}} />
+        {tab === "teams" && (many
+          ? <ScoresMany pub={pubM} me={null} members={members} onRemove={() => {}} />
+          : <Teams2 room={room} members={members} scores={[17, 15]} me={meId} mine={who === "cap" ? 0 : null}
+              extra={who === "cap" ? <CaptainBar busy={false} stepDown={() => {}} /> : undefined} onMove={who === "host" ? () => {} : undefined} onRemove={who === "host" ? () => {} : undefined} />)}
+        {tab === "sound" && <SoundCard code="ABCD" snd={snd} big extra={<SoundVolume code="ABCD" snd={{ ...snd, fx: 0.6 }} />} />}
+        {tab === "host" && <div className="flex flex-col gap-2">
+          {row("score", "Adjust the scores", who === "cap" ? "The other captain has to agree." : undefined)}
+          <SkipCard name={many ? "Majority Rules" : "Guess the Flag"} ask={who === "cap"} go={() => {}} trigger={(k) => <HostRow icon="skip" title={k.title} sub={k.sub} disabled={k.disabled} onClick={k.ask} />} />
+          {row("tv", "The TV died?")}
+          {who !== "cap" && row("host", "Stop hosting", "The game goes on. You stay in the room as a player.")}
+          <FlaggedRow count={0}><span /></FlaggedRow>
+        </div>}
+        <div className="np-back"><button className="btn btn-gold btn-block">Back to the game</button></div>
       </section></main>);
   }
   /* (1 Dec) the kick-off show, at its end: kick:k on the TV, kickph:k on a phone with no TV; the widest names */

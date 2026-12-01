@@ -14,14 +14,16 @@ let ctx: AudioContext | null = null, master: GainNode | null = null;
 const out: GainNode | null = null;
 const midi = (n: number) => 440 * Math.pow(2, (n - 69) / 12);
 /* sound, tick and volume come from Settings */
-const cfg = () => (typeof window === "undefined" ? { sound: true, tick: true, volume: 0.75 } : getSettings());
+const cfg = () => (typeof window === "undefined" ? { sound: true, tick: true, volume: 0.75, fx: 1 } : getSettings());
+/* (the sounds' loudness: Settings' Volume, and the sounds-and-music slider behind the name on top: 1 Dec) */
+const level = () => { const c = cfg(); return c.volume * (c.fx ?? 1); };
 let on = cfg().sound;
 /* which screen may play: the TV, and with no TV only the phone running the game (the owner, 30 Nov: "this for the phone
    running the game only"); every other phone stays quiet. The room page says which it is (soundHere) */
 let here = true;
 export const soundHere = (v: boolean) => { const was = here; here = v; if (was && !v && typeof window !== "undefined") window.dispatchEvent(new Event("qmb:here")); };
 export const soundIsHere = () => here;
-if (typeof window !== "undefined") window.addEventListener("qmb:settings", () => { const c = cfg(); on = c.sound; if (master && ctx) master.gain.setTargetAtTime(c.volume, ctx.currentTime, 0.05); });
+if (typeof window !== "undefined") window.addEventListener("qmb:settings", () => { const c = cfg(); on = c.sound; if (master && ctx) master.gain.setTargetAtTime(level(), ctx.currentTime, 0.05); });
 
 function init() {
   if (ctx || typeof window === "undefined") return;
@@ -29,7 +31,7 @@ function init() {
   if (!AC) return;
   ctx = new AC();
   master = ctx.createGain();
-  master.gain.value = cfg().volume;
+  master.gain.value = level();
   const lp = ctx.createBiquadFilter();
   lp.type = "lowpass"; lp.frequency.value = 5200; lp.Q.value = 0.6;   // nothing harsh, ever
   master.connect(lp); lp.connect(ctx.destination);

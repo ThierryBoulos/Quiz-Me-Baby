@@ -5,6 +5,8 @@ export type Team = { name: string; score: number; ll: { friend: boolean; dip: bo
 export type Two<T> = [T, T];
 /* the four sound switches (Settings, Sound), as the screen playing the game's sound has them */
 export type SoundSwitches = { mc: boolean; sound: boolean; tick: boolean; music: boolean };
+/* as the TV has them, for the phones' Sound tab: the four switches and the sounds-and-music slider (fx, 0 to 1) */
+export type SoundNow = SoundSwitches & { fx?: number };
 export const SOUND_KEYS = ["mc", "sound", "tick", "music"] as const;
 export type MiniKey = "closest" | "flag" | "dish" | "map" | "auction" | "saysame" | "pin" | "airport" | "majority" | "roulette" | "battle" | "stakes" | "see" | "fool";
 /* a spot on the earth (Drop the Pin), in degrees */
@@ -56,7 +58,7 @@ export type Pub = {
   /* (1 Dec, the owner) the game on now can be skipped (its name: "Guess the Flag", "Round 3"); the TV's four sound
      switches as they are, for the host's and Team A's captain's phones */
   skip?: string;
-  snd?: SoundSwitches;
+  snd?: SoundNow;
   /* with a host: what the captain typed (never the answer), so the host's phone shows it the moment it lands */
   said?: Two<string[] | null>;
   missed?: { said: string[] | null };   // the steal: what the first team said (null: no answer in time), every setup (30 Nov, option A)

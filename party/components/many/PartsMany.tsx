@@ -10,6 +10,7 @@ import { foolDone } from "@/lib/fool";
 import { CodeTiles, motionOff } from "../Marquee";
 import { createContext, Fragment, useContext, useEffect, useId, useState, type ReactNode } from "react";
 import { IntroFrame, Roll } from "../GameParts";
+import { FitLine } from "../Fit";
 import { showKm } from "@/lib/game";
 import { Mascot, mascotOf, useMascotPicks } from "../Mascot";
 import { AIRPORT } from "@/lib/minis/airport";
@@ -779,7 +780,9 @@ export const splitIng = (t: string) => { const i = t.indexOf(" — "); return i 
 /* ---- the phone's Teams sheet, behind the name at the top left (the owner, 31 Oct: one place for the scores and
    the players, instead of a Scores and a Team button): every team in order with its score, its players under its
    name, yours marked (a score strip for eight teams is too much on a phone) ---- */
-export function ScoresMany({ pub, me, members }: { pub: PubMany; me: number | null; members?: Member[] }) {
+/* (the name panel, option B, 2 Dec) meId: your own name boxed in gold; extra: under your team's row (your captaincy);
+   onRemove: the host's × after each player, to take someone out of the game (the owner: "at least remove someone") */
+export function ScoresMany({ pub, me, members, meId, extra, onRemove }: { pub: PubMany; me: number | null; members?: Member[]; meId?: string | null; extra?: ReactNode; onRemove?: (m: Member) => void }) {
   const T = pub.teams, g = pub.game, pc = g?.key === "majority";
   const order = pub.final ? pub.final.order.map((o) => o.team) : T.map((_, i) => i).sort((a, b) => T[b].score - T[a].score || a - b);
   const placeOf = (t: number) => pub.final ? pub.final.order.find((o) => o.team === t)!.place : order.findIndex((x) => T[x].score === T[t].score) + 1;
@@ -798,8 +801,10 @@ export function ScoresMany({ pub, me, members }: { pub: PubMany; me: number | nu
           <li key={t} className={"flex items-center gap-2 min-h-[44px] rounded-[14px] px-2 -mx-2" + (members ? " py-1.5" : "")} style={t === me ? { background: `color-mix(in srgb, ${T[t].color} 10%, transparent)`, border: `1px solid color-mix(in srgb, ${T[t].color} 40%, transparent)` } : undefined}>
             <span className="display text-16 w-7 text-right" style={{ color: placeOf(t) === 1 ? "var(--color-gold)" : "var(--color-ink-3)" }}>{placeOf(t)}</span>
             <Dot t={t} color={T[t].color} size={16} />
-            <span className="flex-1 min-w-0 flex flex-col"><span className="font-bold text-16 truncate" style={{ color: T[t].color }}><bdi>{T[t].name}</bdi></span>{t === me && <span className="cap self-start">Your team</span>}
-              {members && <Players list={members.filter((m) => (m.team as number) === t)} />}</span>
+            {/* (the longest names fit whole, a little smaller: the owner, 1 Dec) */}
+            <span className="flex-1 min-w-0 flex flex-col"><FitLine className="font-bold text-16" style={{ color: T[t].color }}><bdi>{T[t].name}</bdi></FitLine>{t === me && <span className="cap self-start">Your team</span>}
+              {members && <Players list={members.filter((m) => (m.team as number) === t)} meId={meId} onRemove={onRemove} />}
+              {t === me && extra}</span>
             {tally && <span className="w-14 shrink-0 text-13 text-[var(--color-ink-2)] tabular-nums text-right" aria-label={`${g!.title}: ${pc ? pct(tally[t]) : `${tally[t]} points`}`}>{pc ? pct(tally[t]) : `${tally[t]} pts`}</span>}
             <span className="display text-26 w-12 text-right" style={{ color: T[t].color }} aria-label={`Total ${T[t].score}`}>{T[t].score}</span>
           </li>))}
@@ -808,11 +813,12 @@ export function ScoresMany({ pub, me, members }: { pub: PubMany; me: number | nu
     </div>);
 }
 /* a team's players on one small wrapping line, the captain first and marked */
-function Players({ list }: { list: Member[] }) {
+function Players({ list, meId, onRemove }: { list: Member[]; meId?: string | null; onRemove?: (m: Member) => void }) {
   const L = [...list].sort((x, y) => (x.role === "captain" ? 0 : 1) - (y.role === "captain" ? 0 : 1));
   if (!L.length) return <span className="text-13 text-[var(--color-ink-3)]">Nobody yet</span>;
   return (
     <span className="text-13 leading-snug text-[var(--color-ink-2)] mt-0.5">
-      {L.map((m, i) => <span key={m.user_id}>{i > 0 && ", "}<span className="whitespace-nowrap"><bdi>{m.name}</bdi>{m.role === "captain" && <span className="cap ml-1">Captain</span>}</span></span>)}
+      {L.map((m, i) => <span key={m.user_id}>{i > 0 && ", "}<span className="whitespace-nowrap">{m.user_id === meId ? <span className="np-me"><bdi>{m.name}</bdi></span> : <bdi>{m.name}</bdi>}{m.role === "captain" && <span className="cap ml-1">Captain</span>}
+        {onRemove && <button type="button" className="np-x" aria-label={`Remove ${m.name}`} onClick={() => onRemove(m)}><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" aria-hidden><path d="M6 6l12 12M18 6 6 18" /></svg></button>}</span></span>)}
     </span>);
 }

@@ -23,7 +23,7 @@ import { DISH } from "@/lib/minis/dish";
 import { CLOSEST } from "@/lib/minis/closest";
 import { FLAG } from "@/lib/minis/flag";
 import { PIN } from "@/lib/minis/pin";
-import { Fragment, useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { DECIDED, iso, MAX_BID, offBy, showKm, showNum, T_AGREE, TIE_SCREENS, type LatLon, type Pub, type Secret, type Two, poss, possEnd } from "@/lib/game";
 import type { Member } from "@/lib/room";
 import { QMB } from "@/lib/engine";
@@ -829,9 +829,9 @@ export function AwayLog({ flags, color = (t) => tc(t === 0 || t === 1 ? t : null
    ask: a captain with no host, who asks for it instead: the other captain has to agree. */
 /* The host (with no host, either captain: 8 Nov): the TV laptop died? A 6-digit code for a new one (29 Oct, B9). The new laptop opens the site,
    taps "Take over as the TV", types the room and this code, and the night carries on from its last save. */
-export function TvTakeover({ code }: { code: string }) {
+export function TvTakeover({ code, trigger }: { code: string; trigger?: (open: () => void) => ReactNode }) {
   const [open, setOpen] = useState(false), [got, setGot] = useState<{ code: string; saved: number } | null>(null), [err, setErr] = useState<string | null>(null), [busy, setBusy] = useState(false);
-  if (!open) return <button className="btn btn-sm btn-ghost self-center" onClick={() => setOpen(true)}>The TV died?</button>;
+  if (!open) return trigger ? <>{trigger(() => setOpen(true))}</> : <button className="btn btn-sm btn-ghost self-center" onClick={() => setOpen(true)}>The TV died?</button>;
   const ask = async () => {
     setBusy(true); setErr(null);
     try { const r = await rpc<{ ok?: boolean; code?: string; saved?: number; error?: string }>("qmb_tv_code", { r: code }); if (r?.error) setErr(r.error === "not_host" ? "Only the host can get a code. With no host, either captain can." : friendly(new Error(r.error))); else if (r?.code) setGot({ code: r.code, saved: r.saved ?? 0 }); }
@@ -851,11 +851,11 @@ export function TvTakeover({ code }: { code: string }) {
     </div>);
 }
 
-export function ScoreFix({ pub, send, busy, ask }: { pub: Pub; send: Send; busy: boolean; ask?: boolean }) {
+export function ScoreFix({ pub, send, busy, ask, trigger }: { pub: Pub; send: Send; busy: boolean; ask?: boolean; trigger?: (open: () => void) => ReactNode }) {
   const noTv = useNoTv();
   const T = pub.teams;
   /* (the sheet: components/PhoneBits.tsx, every setup; with no host, the other captain has to agree) */
-  return <ScoreSheet teams={([0, 1] as const).map((t) => ({ name: T[t].name, score: T[t].score, color: tc(t) }))} busy={busy} locked={ask && !!pub.agree} saveLabel={ask ? "Ask the other captain" : undefined}
+  return <ScoreSheet trigger={trigger} teams={([0, 1] as const).map((t) => ({ name: T[t].name, score: T[t].score, color: tc(t) }))} busy={busy} locked={ask && !!pub.agree} saveLabel={ask ? "Ask the other captain" : undefined}
     about={ask ? <>Only if something went wrong. The other captain has to agree within {T_AGREE} seconds; if not, the scores stay as they are.</>
       : "Only if something went wrong. " + (noTv ? "Every phone shows" : "The TV and every phone show") + " the new scores at once."}
     note={ask && pub.agree ? <p className="text-13 font-bold" role="status" style={{ color: "var(--color-gold)" }}>One request at a time: wait for the open one first.</p> : undefined}

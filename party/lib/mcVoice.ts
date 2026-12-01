@@ -15,7 +15,8 @@ const ok = () => typeof window !== "undefined" && typeof Audio !== "undefined" &
 let track: HTMLAudioElement | null = null, trackName: Track | null = null, waiting: Track | null = null, speaking = false;
 /* the track the screen wants now, even while Music is off: turned back on, it starts again */
 let wanted: Track | null = null;
-const musicLevel = () => getSettings().volume * 0.4 * (speaking ? 0.3 : 1);
+const fx = () => getSettings().fx ?? 1;   // (the sounds-and-music slider: the music and the cue, not the MC)
+const musicLevel = () => getSettings().volume * fx() * 0.4 * (speaking ? 0.3 : 1);
 function fade(a: HTMLAudioElement, to: number, ms: number, done?: () => void) {
   const from = a.volume, t0 = performance.now();
   const step = () => { const k = Math.min(1, (performance.now() - t0) / ms); a.volume = Math.max(0, Math.min(1, from + (to - from) * k)); if (k < 1) requestAnimationFrame(step); else done?.(); };
@@ -43,7 +44,7 @@ const duck = () => { if (track) fade(track, musicLevel(), 300); if (cue) fade(cu
 /* ---- a piece played once over a moment (1 Dec: the kick-off show), louder than the background music, under the MC ---- */
 const CUES = { kickoff: "/sounds/mu-kickoff.a.mp3" } as const;   // (the owner picks a, b or c on the review page; a until then)
 let cue: HTMLAudioElement | null = null;
-const cueLevel = () => Math.min(1, getSettings().volume * 0.7 * (speaking ? 0.45 : 1));
+const cueLevel = () => Math.min(1, getSettings().volume * fx() * 0.7 * (speaking ? 0.45 : 1));
 export function cuePlay(name: keyof typeof CUES) {
   if (!ok() || !getSettings().music) return;
   silence();
@@ -77,10 +78,13 @@ export function mcStop() { queue = []; const a = cur; cur = null; if (a) a.pause
 export const soundAny = () => { const s = getSettings(); return s.mc || s.sound || s.tick || s.music; };
 export function soundAll(v: boolean) { Snd.set(v); saveSettings({ mc: v, sound: v, tick: v, music: v }); }
 /* some of the four, from a phone during the game (1 Dec, the owner: the host's and Team A's captain's) */
-export function soundSet(p: Partial<SoundSwitches>) { if (typeof p.sound === "boolean") Snd.set(p.sound); saveSettings(p); }
-export const cleanSound = (x: unknown): Partial<SoundSwitches> => {
+export function soundSet(p: Partial<SoundSwitches> & { fx?: number }) { if (typeof p.sound === "boolean") Snd.set(p.sound); saveSettings(p); }
+/* (fx: the sounds-and-music slider, 0 to 1) */
+export const cleanSound = (x: unknown): Partial<SoundSwitches> & { fx?: number } => {
   const o = (x && typeof x === "object" ? x : {}) as Record<string, unknown>;
-  return Object.fromEntries(SOUND_KEYS.filter((k) => typeof o[k] === "boolean").map((k) => [k, o[k]])) as Partial<SoundSwitches>;
+  const out = Object.fromEntries(SOUND_KEYS.filter((k) => typeof o[k] === "boolean").map((k) => [k, o[k]])) as Partial<SoundSwitches> & { fx?: number };
+  if (typeof o.fx === "number" && Number.isFinite(o.fx)) out.fx = Math.max(0, Math.min(1, Math.round(o.fx * 20) / 20));
+  return out;
 };
 
 /* Settings' Test sound: each switch that's on, one after the other: the MC, a right answer, three ticks, a few seconds of

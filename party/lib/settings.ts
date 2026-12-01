@@ -19,13 +19,14 @@ export type Settings = {
   tBattleHost: number; tBattleTyped: number;   // the Battle, per question: out loud with a host, typed with none
   /* the sound (1 Dec, the owner): the MC's voice, the sounds and effects, the clock's tick in the last 10 seconds, the music */
   mc: boolean; sound: boolean; tick: boolean; music: boolean; volume: number;   // volume 0..1
+  fx: number;                 // the sounds and effects, the tick and the music together, 0..1, on top of the volume; not the MC (1 Dec, the owner: the slider behind the name)
   noRepeat: boolean;          // never reuse a question this TV has already played
   alternateFirst: boolean;    // alternate which team answers first each round
   flagAway: boolean;          // flag a phone that leaves the game screen during a question
 };
 export const DEFAULTS: Settings = { tQuestion: 60, tSteal: 30, tFriend: 30, tContest: T_OVERRULE, tSudden: T_SUDDEN_BUZZ,
   tMini: T_CLOSEST, tFlag: T_FLAG, tMap: T_MAP, tSay: T_SAY, tAuction: T_AUCTION, tPin: T_PIN, tAirport: T_AIRPORT, tMajority: T_MAJORITY, tRoulette: 45, tSee: 20, tFoolWrite: 45, tFoolPick: 20, tStakesPick: 20, tStakesQ: 45, tDishStep: DISH_STEP, tDishType: T_DISH_TYPE,
-  tBattleHost: T_BATTLE_HOST, tBattleTyped: T_BATTLE_TYPED, mc: true, sound: true, tick: true, music: true, volume: 0.75, noRepeat: true, alternateFirst: false, flagAway: true };
+  tBattleHost: T_BATTLE_HOST, tBattleTyped: T_BATTLE_TYPED, mc: true, sound: true, tick: true, music: true, volume: 0.75, fx: 1, noRepeat: true, alternateFirst: false, flagAway: true };
 const KEY = "qmb.party.settings";
 /* Wave 2 changed the house timers (question 60→45, steal 30→20, overrule 15→8, Closest 90→60).
    A TV that saved its settings before keeps any timer it actually changed; one still on an old
@@ -70,7 +71,7 @@ export function cleanSettings(x: unknown): Partial<Settings> {
     if (!(k in DEFAULTS) || k === "v") continue;
     const d = DEFAULTS[k as keyof Settings];
     if (typeof d === "boolean" && typeof v === "boolean") out[k] = v;
-    else if (k === "volume" && typeof v === "number" && Number.isFinite(v)) out[k] = Math.max(0, Math.min(1, v));
+    else if ((k === "volume" || k === "fx") && typeof v === "number" && Number.isFinite(v)) out[k] = Math.max(0, Math.min(1, v));
     else if (typeof d === "number" && typeof v === "number" && Number.isFinite(v)) out[k] = Math.max(1, Math.min(600, Math.round(v)));
   }
   return out as Partial<Settings>;

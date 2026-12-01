@@ -542,7 +542,7 @@ export function useTvMany(code: string, isTv: boolean, room: Room | null, member
       return;
     }
     /* the four sound switches during the game (1 Dec, the owner): the host's phone, and Team A's captain's, as with 2 teams */
-    if (a.kind === "setup" && a.payload.sound && (from.role === "host" || (from.role === "captain" && from.team === 0))) {
+    if (a.kind === "setup" && a.payload.sound && from.role === "host") {   // (3-8 teams: the host's alone, 1 Dec)
       soundSet(cleanSound(a.payload.sound)); publish(); return;
     }
     /* the host runs it */
