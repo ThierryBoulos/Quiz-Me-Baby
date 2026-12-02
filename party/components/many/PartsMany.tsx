@@ -818,10 +818,11 @@ function Players({ list, meId, onRemove }: { list: Member[]; meId?: string | nul
   const L = [...list].sort((x, y) => (x.role === "captain" ? 0 : 1) - (y.role === "captain" ? 0 : 1));
   if (!L.length) return <span className="text-13 text-[var(--color-ink-3)]">Nobody yet</span>;
   return (
-    /* (the longest names: a name too wide for the column breaks rather than running into the scores, and Captain and the
-       host's × go on to the next line when there's no room: 2 Dec) */
+    /* (the longest names: a name too wide for the column breaks rather than running into the scores, your own (boxed in
+       gold) is drawn a little smaller instead, so it stays on one line; Captain and the host's × go on to the next line
+       when there's no room: 2 Dec) */
     <span className="text-13 leading-snug text-[var(--color-ink-2)] mt-0.5 [overflow-wrap:anywhere]">
-      {L.map((m, i) => <span key={m.user_id}>{i > 0 && ", "}<span>{m.user_id === meId ? <span className="np-me"><bdi>{m.name}</bdi></span> : <bdi>{m.name}</bdi>}{m.role === "captain" && <span className="cap ml-1 whitespace-nowrap">Captain</span>}
+      {L.map((m, i) => <span key={m.user_id}>{i > 0 && ", "}<span>{m.user_id === meId ? <span className="np-me"><FitLine min={0.6}><bdi>{m.name}</bdi></FitLine></span> : <bdi>{m.name}</bdi>}{m.role === "captain" && <span className="cap ml-1 whitespace-nowrap">Captain</span>}
         {onRemove && <button type="button" className="np-x" aria-label={`Remove ${m.name}`} onClick={() => onRemove(m)}><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" aria-hidden><path d="M6 6l12 12M18 6 6 18" /></svg></button>}</span></span>)}
     </span>);
 }
