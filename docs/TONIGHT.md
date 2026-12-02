@@ -123,3 +123,6 @@ Cleared each morning once the owner has the report.
 - 2-team host What Do You See? sideways: smaller picture
 - Celebrations a second sooner; the twerk; a celebration of its own for every mini-game and theme (components/gameCheers.tsx)
 - Reactions on results (components/Reactions.tsx, lib/react.ts), both setups, TV and no TV; the 'react' tap kind is live (the owner's yes, SQL run 30 Nov)
+
+## 2 Dec night
+- Fix, the losers pick (the owner couldn't start a night with it on: "Pick some rounds or a game first."): the 2-team TV (and the no-TV game phone) checked for rounds or games before it read the losers pick, so every 2-team losers night was turned down (3-8 teams were fine). It now asks only that the losers' counts add up to at least one (lib/tvGame.ts). The sims now send exactly what Setup sends for a losers night (sim/night.jsx), and sim/losers.mjs (about 3 s) is in npm test so it can't come back

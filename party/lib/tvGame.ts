@@ -1444,7 +1444,11 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
       let base: Bank;
       try { base = await loadBank(code); }
       catch (e) { console.error("bank at Start", e); sayLobby((phoneRef.current ? "The game phone couldn't load the questions. Check its internet, then tap Start again." : "The TV couldn't load the questions. Check its internet, then tap Start again.")); return; }
-      if (!(cfgIn.standard !== false && Number(cfgIn.rounds) > 0) && !(Array.isArray(cfgIn.minis) && cfgIn.minis.length)) { sayLobby("Pick some rounds or a game first."); return; }
+      /* (a losers-pick night has no plan, only the counts: it has rounds or games when either count is set; the 2 Dec bug:
+         this check came first and turned every losers night down) */
+      const losersIn = cfgIn.losers && typeof cfgIn.losers === "object" ? cfgIn.losers as G : null;
+      if (losersIn ? !((Number(losersIn.games) || 0) + (Number(losersIn.rounds) || 0) > 0)
+        : !(cfgIn.standard !== false && Number(cfgIn.rounds) > 0) && !(Array.isArray(cfgIn.minis) && cfgIn.minis.length)) { sayLobby("Pick some rounds or a game first."); return; }
       s.custom = cleanList(cfgIn.custom, base.themes);
       /* the host's own questions are kept on this TV too, for next time (and shown in its Settings) */
       if (members.find((m) => m.user_id === a.user_id)?.role === "host") mergeCustom(s.custom, base.themes);
