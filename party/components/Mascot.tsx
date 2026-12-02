@@ -40,6 +40,9 @@ const SHAPES: { body: string; top: string; cream?: boolean; one?: boolean }[] = 
   { body: "M50 24 C78 24 86 48 86 68 C86 92 70 100 50 100 C30 100 14 92 14 68 C14 48 22 24 50 24Z", top: "M14 56 Q-6 40 2 22 Q14 38 20 46Z M86 56 Q106 40 98 22 Q86 38 80 46Z" },
 ];
 
+/* a body's own outline (what it wears can be cut to it: the Comeback's sweatband, components/ComebackShow.tsx) */
+export const mascotBody = (kind: number) => SHAPES[((kind % MASCOT_COUNT) + MASCOT_COUNT) % MASCOT_COUNT].body;
+
 export function Mascot({ kind, color, mood = "idle", size = 80, delay = 0, className, style, label, wear }: {
   kind: number; color: string; mood?: Mood; size?: number; delay?: number; className?: string; style?: CSSProperties; label?: string;
   /* (what it wears, drawn in its own body so it sways, bobs and leans with it: 30 Nov, the owner, "the cap… needs to

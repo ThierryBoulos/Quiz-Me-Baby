@@ -7,7 +7,7 @@ import { mcPlay, musicPlay, musicStop } from "@/lib/mcVoice";
 
 export function McVoice({ mc, screen }: { mc?: { id: number; lines: string[] } | null; screen?: string | null }) {
   const id = mc?.id ?? null;
-  useEffect(() => { if (mc && mc.lines.length) mcPlay(mc.lines, screen === "final" ? 4500 : 900); }, [id]);   // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (mc && mc.lines.length) mcPlay(mc.lines, screen === "final" ? 4500 : 900, true); }, [id]);   // eslint-disable-line react-hooks/exhaustive-deps
   const final = screen === "final";
   useEffect(() => {
     if (!final) { musicStop("end"); return; }

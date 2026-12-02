@@ -26,6 +26,7 @@ import { PhoneMany, ScoreFixMany } from "@/components/many/PhoneMany";
 import { SkipCard, SoundCard } from "@/components/GameControls";
 import { CaptainBar, FlaggedRow, HostRow, PanelTabs, SoundVolume, Teams2, type PanelTab } from "@/components/NamePanel";
 import { KickoffPhone } from "@/components/Kickoff";
+import { ComebackShowPhone } from "@/components/ComebackShow";
 import { HostGone } from "@/components/HostGone";
 import { NightIntroPhone } from "@/components/NightIntro";
 import { HudMany, ScoresMany } from "@/components/many/PartsMany";
@@ -684,6 +685,11 @@ export default function PhoneRoom() {
       {/* the room code, tapped: the QR code to scan, the code, and Share; a tap outside or Close puts it away */}
       {/* no TV: the kick-off show on every phone, once, as the night's plan first comes up (components/Kickoff.tsx) */}
       {noTv && room.status === "playing" && <KickoffPhone id={code} on={!!(many ? pubM?.intro : pub?.intro)} picks={room.state?.teamMascots}
+        teams={many ? (pubM?.teams || []).map((t) => ({ name: t.name, color: t.color })) : (pub?.teams || []).map((t, i) => ({ name: t.name, color: MANY_COLORS[i] }))} />}
+      {/* no TV: the Comeback's montage on every phone, once, as its announcement first comes up (components/ComebackShow.tsx) */}
+      {noTv && room.status === "playing" && <ComebackShowPhone id={code} picks={room.state?.teamMascots}
+        on={many ? pubM?.screen === "intro" && pubM?.game?.key === "comeback" && !pubM?.intro : pub?.screen === "comebackIntro" && !pub?.intro}
+        inIt={(many ? pubM?.comeback : pub?.comeback)?.teams}
         teams={many ? (pubM?.teams || []).map((t) => ({ name: t.name, color: t.color })) : (pub?.teams || []).map((t, i) => ({ name: t.name, color: MANY_COLORS[i] }))} />}
       {invite && (
         <div className="fixed inset-0 z-50 grid place-items-center p-4 enter" style={{ background: "rgba(3,4,10,.82)" }} role="dialog" aria-modal="true" aria-label="Join this game" onClick={() => setInvite(null)}>

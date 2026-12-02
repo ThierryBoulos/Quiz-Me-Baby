@@ -1,0 +1,127 @@
+/* ===== THE COMEBACK'S MONTAGE (components/ComebackShow.tsx; 2 Dec, the owner's pick: option C, the training montage).
+   Sized from its frame (cqw): the TV's frame is 100 by 48.75 under the score bar, a phone's 100 by 204.67 ===== */
+.cbs-tv { position: absolute; left: 0; right: 0; bottom: 0; z-index: 95; container-type: size; overflow: hidden; pointer-events: none; }
+.cbs-ph { position: fixed; inset: 0; z-index: 96; container-type: size; overflow: hidden; }
+.cbs-tv, .cbs-ph { background: radial-gradient(ellipse at 50% 110%, #2a2f6a, #0a0c22 70%); animation: cbs_out .4s ease 4.8s forwards; }
+.cbs-ph.hold, .cbs-tv.hold { animation: none; }
+@keyframes cbs_out { to { opacity: 0; } }
+.cbs-fr { position: absolute; left: 50%; top: 50%; translate: -50% -50%; container-type: inline-size; }
+.cbs-tv .cbs-fr { top: auto; bottom: 0; translate: -50% 0; }
+.cbs-fr.tv { width: min(100cqw, calc(100cqh * 100 / 48.75)); aspect-ratio: 100 / 48.75; }
+.cbs-fr.phone { width: min(100cqw, calc(100cqh * 100 / 204.67)); aspect-ratio: 100 / 204.67; }
+.cbs { position: absolute; inset: 0; isolation: isolate; --lk: 3.5s; }
+.cbs .fg { position: absolute; }
+.cbs .fg > div { position: relative; }
+.cbs .msc { position: relative; display: block; width: 100%; }
+
+/* the title */
+.cbs .ttl { position: absolute; left: 0; right: 0; top: calc(var(--ty, 9cqw) - var(--off, 0cqw)); text-align: center; z-index: 12; pointer-events: none; opacity: 0; }
+.cbs .ttl b { display: block; font: 400 var(--tf, 10.5cqw)/.9 var(--font-display); text-transform: uppercase; color: var(--color-gold); white-space: nowrap;
+  text-shadow: 0 .45cqw 0 #7a5a06, 0 .9cqw 0 rgba(0,0,0,.45), 0 0 3cqw rgba(245,197,24,.55); }
+.cbs.phone .ttl { --ty: 27cqw; --tf: 21cqw; }
+.cbs.go .ttl { animation: cbs_slam .45s cubic-bezier(.2,1.4,.4,1) 3.3s forwards; }
+@keyframes cbs_slam { 0% { opacity: 0; transform: scale(2.4); } 55% { opacity: 1; } 100% { opacity: 1; transform: scale(1); } }
+@keyframes cbs_on { to { opacity: 1; } }
+@keyframes cbs_off { to { opacity: 0; } }
+.cbs .flash { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 14; pointer-events: none; }
+.cbs.go .flash { animation: cbs_flash .35s ease-out 2.9s; }
+@keyframes cbs_flash { 0% { opacity: .85; } 100% { opacity: 0; } }
+
+/* the leaders, nervous: they look at the team(s) in it, the smile goes, sweat, a tremble */
+.cbs .nerv { transform-origin: 50% 100%; }
+.cbs .cbs-pk .msc .mo.fl { display: inline; opacity: 0; }
+.cbs.go .cbs-pk .msc .mo.sm { animation: cbs_off .1s linear var(--lk) forwards; }
+.cbs.go .cbs-pk .msc .mo.fl { animation: cbs_on .1s linear var(--lk) forwards; }
+.cbs.go .nerv { animation: cbs_tremble .07s linear calc(var(--lk) + .2s) infinite alternate; }
+@keyframes cbs_tremble { from { translate: -1.5% 0; } to { translate: 1.5% 0; } }
+.cbs .swt path { opacity: 0; transform-box: fill-box; transform-origin: 50% 50%; }
+.cbs.go .swt .sw1 { animation: cbs_sw1 .8s ease-in calc(var(--lk) + .1s) infinite; } .cbs.go .swt .sw2 { animation: cbs_sw2 .8s ease-in calc(var(--lk) + .5s) infinite; }
+@keyframes cbs_sw1 { 0% { opacity: 0; transform: translate(0, 0); } 12% { opacity: 1; } 100% { opacity: 0; transform: translate(-9px, 16px); } }
+@keyframes cbs_sw2 { 0% { opacity: 0; transform: translate(0, 0); } 12% { opacity: 1; } 100% { opacity: 0; transform: translate(9px, 16px); } }
+
+/* the three panels: they slam in one after the other, then fly off */
+.cbs .pan { position: absolute; z-index: 3; overflow: hidden; border: .55cqw solid #fbf3dc; border-radius: .6cqw; box-shadow: 0 .8cqw 2cqw rgba(0,0,0,.5);
+  background: radial-gradient(circle, rgba(255,255,255,.08) 22%, transparent 24%) 0 0 / 1.5cqw 1.5cqw, radial-gradient(ellipse at 50% 100%, color-mix(in srgb, var(--c) 62%, #0b0d22), #0b0d22 78%);
+  rotate: var(--rot); opacity: 0; scale: 1.3; }
+.cbs.phone .pan { border-width: 1.2cqw; border-radius: 1.4cqw; background-size: 3.4cqw 3.4cqw, auto; }
+.cbs .pan::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 8%; background: rgba(0,0,0,.35); }
+.cbs .pan0 { --ox: -30cqw; } .cbs .pan2 { --ox: 30cqw; }
+.cbs.go .pan { animation: cbs_in .35s cubic-bezier(.2,1.4,.4,1) var(--pd) forwards, cbs_away .45s cubic-bezier(.6,0,.8,.4) 2.85s forwards; }
+.cbs.still .pan { display: none; }
+@keyframes cbs_in { to { opacity: 1; scale: 1; } }
+@keyframes cbs_away { from { opacity: 1; scale: 1; } to { opacity: 0; scale: .6; translate: var(--ox, 0) -60cqw; rotate: calc(var(--rot) * 10); } }
+.cbs .lines { position: absolute; inset: 0; z-index: 0; background: repeating-linear-gradient(115deg, transparent 0 3cqw, rgba(255,255,255,.07) 3cqw 3.5cqw); }
+.cbs.go .lines { animation: cbs_lines .5s linear infinite; }
+@keyframes cbs_lines { to { background-position: 6cqw 0; } }
+.cbs .pan .in { position: absolute; bottom: 6%; z-index: 1; display: flex; align-items: flex-end; }
+.cbs .pan .msc .mo.sm { display: none; }
+/* 1, the barbell: squat and lift, eyes shut tight, teeth gritted */
+.cbs .lift .lid { animation: none; transform: scaleY(1); }
+.cbs.go .lift .bod { animation: cbs_lift .5s ease-in-out calc(var(--pd) + .2s) infinite alternate; }
+@keyframes cbs_lift { from { transform: scale(1.1, .84); } to { transform: scale(.97, 1.05) translateY(-3%); } }
+/* 2, the skipping rope: it swings over the head and under the feet, a hop each time */
+.cbs .skip .msc .mo.big { display: inline; }
+.cbs.go .skip .jr { animation: cbs_rope .4s linear var(--pd) infinite; }
+@keyframes cbs_rope { 0%, 100% { d: path("M11 82 C-4 -30 104 -30 89 82"); } 50% { d: path("M11 82 C-4 150 104 150 89 82"); } }
+.cbs.go .skip .bod { animation: cbs_hop .4s ease-in-out var(--pd) infinite; }
+@keyframes cbs_hop { 0%, 100% { transform: none; } 50% { transform: translateY(-15%); } }
+/* 3, the punching bag: the right arm (a glove on it) punches, the bag swings */
+.cbs .box .arm.r { opacity: 0; }
+.cbs .box .msc .mo.big { display: inline; }
+.cbs .box .lid:nth-of-type(1) { transform: rotate(14deg) scaleY(.4); } .cbs .box .lid:nth-of-type(2) { transform: rotate(-14deg) scaleY(.4); } .cbs .box .lid { animation: none; }
+.cbs .box .pu { transform: translate(3px, 0); }
+.cbs .garm { transform-box: fill-box; transform-origin: 16.67% 14.71%; transform: rotate(-30deg); }
+.cbs.go .box .garm { animation: cbs_punch .32s cubic-bezier(.3,0,.4,1) calc(var(--pd) + .1s) infinite; }
+@keyframes cbs_punch { 0%, 100% { transform: rotate(-30deg); } 35% { transform: rotate(-100deg); } }
+.cbs .hang { position: absolute; top: 0; right: 11%; width: 16%; height: 86%; z-index: 1; transform-origin: 50% 0; }
+.cbs.phone .hang { width: 11%; right: 26%; }
+.cbs .chain { position: absolute; left: 50%; top: 0; height: 46%; border-left: .35cqw dashed #9aa3c7; }
+.cbs.phone .chain { border-left-width: .8cqw; }
+.cbs .sack { position: absolute; left: 0; right: 0; top: 46%; bottom: 0; border-radius: 40% / 18%; background: linear-gradient(90deg, #8e1f16, #e04a3d 38%, #a52a20);
+  box-shadow: inset 0 1.2cqw 0 #2a2d44, inset 0 -1.2cqw 0 #2a2d44, 0 .6cqw 1cqw rgba(0,0,0,.4); }
+.cbs.phone .sack { box-shadow: inset 0 2.6cqw 0 #2a2d44, inset 0 -2.6cqw 0 #2a2d44, 0 1.2cqw 2cqw rgba(0,0,0,.4); }
+.cbs.go .hang { animation: cbs_swing .32s ease-out calc(var(--pd) + .2s) infinite; }
+@keyframes cbs_swing { 0%, 100% { rotate: 0deg; } 35% { rotate: -12deg; } }
+
+/* the last shot: the steps at sunrise */
+.cbs .fin { position: absolute; inset: 0; z-index: 2; opacity: 0; }
+.cbs.go .fin { animation: cbs_on .2s ease 2.95s forwards; }
+.cbs.still .fin { opacity: 1; }
+.cbs .sun { position: absolute; left: 50%; bottom: 10cqw; width: 120cqw; aspect-ratio: 1; translate: -50% 50%;
+  background: radial-gradient(circle, rgba(255,233,160,.9) 0 6%, rgba(245,197,24,.35) 14%, transparent 40%), repeating-conic-gradient(from 0deg, rgba(245,197,24,.22) 0 7deg, transparent 7deg 18deg);
+  -webkit-mask: radial-gradient(circle, #000 20%, transparent 62%); mask: radial-gradient(circle, #000 20%, transparent 62%); }
+.cbs.phone .sun { bottom: 60cqw; width: 260cqw; }
+.cbs.go .sun { animation: cbs_spin 16s linear 2.95s infinite; }
+@keyframes cbs_spin { to { rotate: 360deg; } }
+.cbs .step { position: absolute; z-index: 1; background: linear-gradient(#efe6cc, #cbbf9a); border-top: .3cqw solid #fff6df; box-shadow: inset 0 -.4cqw 0 rgba(0,0,0,.18); translate: 0 150%; }
+.cbs.phone .step { border-top-width: .8cqw; }
+.cbs.go .step { animation: cbs_step .45s cubic-bezier(.3,1.3,.5,1) 2.95s forwards; }
+.cbs.still .step { translate: 0 0; }
+@keyframes cbs_step { to { translate: 0 0; } }
+/* the floor in front of the steps, and each champ's shadow on whatever is under it */
+.cbs .floor { position: absolute; left: -50cqw; right: -50cqw; bottom: 0; z-index: 2; background: linear-gradient(#2b2c55, #15163a); border-top: .25cqw solid rgba(255,246,223,.25); }
+.cbs.phone .floor { border-top-width: .6cqw; }
+.cbs .csh { position: absolute; left: 0; bottom: 0; z-index: 2; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.55), rgba(0,0,0,.35) 60%, transparent); transform-origin: 50% 50%; }
+/* the champs: they stand on the floor, crouch, and bound up the steps; on top the arms go up and the sparks come on */
+.cbs .champ { z-index: 3; }
+.cbs .champ .jmp { transform-origin: 50% 94.5%; will-change: transform; }
+.cbs .champ .msc svg > ellipse { display: none; }
+.cbs .champ .bod { animation: none; }
+.cbs .champ .vup { opacity: 0; }
+.cbs .champ.won .vup { opacity: 1; }
+.cbs .champ.won .arm { opacity: 0; }
+.cbs .champ .msc .mo.big { display: inline; }
+.cbs .champ .msc .mo.sm { display: none; }
+.cbs .champ .fx.spark { opacity: 0; }
+.cbs .champ.won .fx.spark { opacity: 1; animation: mscSpark .9s ease-out infinite; }
+/* the leaders peek up from the bottom corners */
+.cbs .cbs-pk { z-index: 5; opacity: 0; }
+.cbs.go .cbs-pk { animation: cbs_pkup .4s ease-out var(--dl) forwards; }
+@keyframes cbs_pkup { from { opacity: 1; translate: 0 70%; } to { opacity: 1; translate: 0 0; } }
+.cbs .cbs-pk .pu { transform: translate(calc(var(--dir) * 3px), -3px); }
+/* still (Motion off): the last picture, the leaders already nervous */
+.cbs.still .cbs-pk { opacity: 1; }
+.cbs.still .cbs-pk .msc .mo.sm { display: none; }
+.cbs.still .cbs-pk .msc .mo.fl { opacity: 1; }
+.cbs.still .swt .sw1 { opacity: 1; }
+.cbs.still .ttl { opacity: 1; }

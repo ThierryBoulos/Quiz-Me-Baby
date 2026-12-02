@@ -42,6 +42,7 @@ import { LeaderboardTv, isResult2, useLeaderboard } from "./Leaderboard";
 import { LOSERS_SCREENS, LosersTv } from "./LosersPick";
 import { FinalShowTv, useFinalShow } from "./FinalShow";
 import { KickoffTv, useKickoff } from "./Kickoff";
+import { ComebackShowTv, useComebackShow } from "./ComebackShow";
 import { OpeningHold } from "./Opening";
 import { withThemes } from "./gameCheers";
 /* the buzzer games' questions, 2 teams: the team that buzzes peeks (not a lock-in) */
@@ -131,6 +132,8 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
   const lb = useLeaderboard(join?.code, pub.screen, isResult2(pub.screen), /Intro$/.test(pub.screen) || pub.screen === "losersPick", pub.teams.map((t, i) => ({ name: t.name, score: t.score, color: MANY_COLORS[i] })));
   /* the kick-off show, once, as the night's plan first comes up right after Start (components/Kickoff.tsx, 1 Dec) */
   const ko = useKickoff(join?.code, !!pub.intro);
+  /* the Comeback's montage, once, as its announcement first comes up (components/ComebackShow.tsx, 2 Dec) */
+  const cbs = useComebackShow(join?.code, pub.screen === "comebackIntro" && !!pub.comeback?.teams.length && !pub.intro);
   /* the winner's moment first (components/FinalShow.tsx, 30 Nov, the owner), then the final screen as it was */
   const fs = useFinalShow(join?.code ? `${join.code}:${pub.step}` : null, pub.screen === "final" && (pub.winner === 0 || pub.winner === 1), () => { setAfterFs(true); setRecap(true); });
   /* (after the moment: straight into the chart, no winner's sign again: the owner, 30 Nov) */
@@ -167,6 +170,7 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
         : /Reveal$/.test(pub.screen) && pub.screen !== "majorityReveal" && pub.screen !== "foolReveal" ? (pub.reveal?.w === "none" ? { k: "none" } : pub.reveal?.w === "tie" ? { k: "all" } : null) : null} />
       {/* the night's intro, before the first round: the plan, until Let's go */}
       {ko && <KickoffTv teams={pub.teams.map((t, i) => ({ name: t.name, color: MANY_COLORS[i] }))} />}
+      {cbs && pub.comeback && <ComebackShowTv teams={pub.teams.map((t, i) => ({ name: t.name, color: MANY_COLORS[i] }))} inIt={pub.comeback.teams} />}
       {pub.intro && <NightIntroTv intro={pub.intro} who={pub.intro.go != null ? `${pub.captains?.[pub.intro.go as 0 | 1] || "The captain"} starts the game` : `${host || "The host"} starts the game`} />}
 
       <FitBody className={"flex-1 flex flex-col items-center justify-center text-center enter " + (pub.screen === "ask" || pub.screen === "steal" ? "gap-4 spot rounded-[32px] relative isolate overflow-hidden " + (pub.turn === 1 ? "b" : "a") : pub.screen === "final" && recap ? "gap-3 recap-on" : "gap-6")} key={bodyKey}>
@@ -233,7 +237,8 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
           <SdCalls pub={pub} />
         </>))}
 
-        <TvComeback pub={pub} />
+        {/* (after the montage, the announcement comes up afresh, as it is) */}
+        <TvComeback pub={pub} key={cbs ? "cbs" : "cb"} />
         {/* the losers pick (30 Nov, the owner): who's picking, then what they picked (components/LosersPick.tsx) */}
         {pub.losers && LOSERS_SCREENS.includes(pub.screen) && <LosersTv L={pub.losers} teams={pub.teams} deadline={pub.deadline} left={pub.left} timeUp={pub.timeUp} />}
         <TvMini pub={pub} join={join} sound={sound} />
