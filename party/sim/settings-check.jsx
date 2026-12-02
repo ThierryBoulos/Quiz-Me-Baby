@@ -25,7 +25,7 @@ import { QMB } from "../lib/engine";
 import { playSound, Snd, soundHere } from "../lib/sound";
 import { estimateTwo, estimateMany } from "../lib/estimate";
 import { Rules, FixingACall } from "../components/Rules";
-import { Secs } from "../components/Secs";
+import { Secs, RoomTimers } from "../components/Secs";
 import { FLAG } from "../lib/minis/flag";
 import { CLOSEST } from "../lib/minis/closest";
 import { PIN } from "../lib/minis/pin";
@@ -332,7 +332,7 @@ async function twoTeamLobby() {
   check("2 teams, host: the lifelines switch reaches the room (for How to Play in the lobby); a captain's doesn't", JSON.stringify(ll) === "[false,false,true]", JSON.stringify(ll));
   check("2 teams, host: settings sent during the game are not taken", getSettings().tQuestion === 23, `${getSettings().tQuestion}`);
   for (const phone of [false, true]) {
-    let s2 = null; const l2 = [], tm = [];
+    let s2 = null; const l2 = [], tm = [], cb2 = [];
     const W2 = clockWatch({ ...S, tQuestion: 21 }, false);
     const r2 = await night({ seed: 792, minis: [], rounds: 2, phone, watch: W2.watch, lobby: async ({ send, tick }) => {
       send("capA", "setup", { timers: { tQuestion: 21, noRepeat: false, mc: false, volume: 0 } });
@@ -346,8 +346,10 @@ async function twoTeamLobby() {
       otherTab({ tQuestion: 26 }); await tick(800); tm.push(fake.db.rooms[0].state?.timers?.tQuestion);
       otherTab({ tQuestion: 21 }); await tick(800); tm.push(fake.db.rooms[0].state?.timers?.tQuestion);
       send("capA", "setup", { lifelines: false }); await tick(800); l2.push(fake.db.rooms[0].state?.lifelines);
-      send("capB", "setup", { lifelines: true }); await tick(800); l2.push(fake.db.rooms[0].state?.lifelines); } });
+      send("capB", "setup", { lifelines: true }); await tick(800); l2.push(fake.db.rooms[0].state?.lifelines);
+      send("capA", "setup", { comeback: false }); await tick(800); cb2.push(fake.db.rooms[0].state?.comeback, fake.db.rooms[0].state?.flagAway); } });
     const tag = `2 teams, no host, ${phone ? "no TV" : "TV"}`;
+    check(`${tag}: The Comeback's switch and flagging reach the room (How to Play)`, cb2[0] === false && typeof cb2[1] === "boolean", JSON.stringify(cb2));
     check(`${tag}: Captain A's lifelines switch reaches the room; Captain B's doesn't`, JSON.stringify(l2) === "[false,false]", JSON.stringify(l2));
     check(`${tag}: the TV's timers in the room follow Captain A's change`, tm[0] === 21, JSON.stringify(tm));
     check(`${tag}: ...and a change made on the TV's Settings page in another tab`, tm[1] === 26 && tm[2] === 21, [JSON.stringify(tm), `the room's timers: ${JSON.stringify(tm)} (want [21,26,21]): the phones keep showing the old seconds`]);
@@ -606,13 +608,14 @@ async function rules() {
   check("How to Play: a timer changed while it's open shows the new number", before === "77" && after === "78", `${before} then ${after}`);
   /* the sentences that only hold with a setting on */
   saveSettings({ flagAway: false });
-  const fa = await render(<><Rules /><FixingACall standalone /></>);
-  check("How to Play: Flag phones that leave off", !fa.includes("the game flags it on the main screen"), "it still says \"If a phone leaves the game screen during a question, the game flags it on the main screen.\" and \"If a player leaves the game screen during a question or pastes an answer, the activity is flagged on the TV.\"");
-  const cbOff = await render(<Rules />);
+  /* (the room page passes what the TV shares in the room: flagAway, comeback, its timers: 2 Dec) */
+  const fa = await render(<><Rules flag={false} /><FixingACall standalone flag={false} /></>);
+  check("How to Play: Flag phones that leave off", !fa.includes("the game flags it on the main screen") && !fa.includes("the activity is flagged"), "it still says \"If a phone leaves the game screen during a question, the game flags it on the main screen.\" and \"If a player leaves the game screen during a question or pastes an answer, the activity is flagged on the TV.\"");
+  const cbOff = await render(<Rules comeback={false} />);
   check("How to Play: The Comeback switched off in Setup", !cbOff.includes("Once a night, halfway through"), "How to Play isn't told (no switch reaches it, as the lifelines' does): it always says \"Once a night, halfway through, the teams too far behind to catch up get 3 easy questions...\"");
   /* How to Play on a player's phone in the lobby: the phone's own settings, not the TV's */
   localStorage.clear();
-  const phone = await render(<Rules />);
+  const phone = await render(<RoomTimers.Provider value={timersOf(R)}><Rules /></RoomTimers.Provider>);
   check("How to Play on a player's phone in the lobby: the TV's timers", phone.includes(`gets ${R.tSteal} seconds`),
     phone.includes(`gets ${DEFAULTS.tSteal} seconds`) ? `a phone shows its own settings (here the defaults: "gets ${DEFAULTS.tSteal} seconds to steal"), not the TV's ${R.tSteal}; the lobby page says "Times below are the defaults"` : "neither");
   localStorage.clear();

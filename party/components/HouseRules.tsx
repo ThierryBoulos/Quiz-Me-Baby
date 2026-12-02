@@ -10,16 +10,19 @@ import { getMotionPref, setMotionPref } from "./Marquee";
    page shows them for this device; the host's "Settings" (Setup, Advanced)
    shows the very same controls for the TV, where each change is sent to the TV
    and saved there (remote: no test sounds, as they would play on the phone). */
-/* every clock in the game, on its own tab: the standard rounds, then the mini-games */
+/* every clock in the game, on its own tab (2 Dec, the owner: as Setup has it now, one list of games, Standard Trivia one
+   of them): first the clocks of every game (a contest, typing after a buzz, sudden death), then each game's own, in
+   Setup's order */
 type Timer = [keyof Settings, string, number[], string?];
 const STANDARD_TIMERS: Timer[] = [
-  ["tQuestion", "Main question", [15, 30, 45, 60, 75, 90, 120]],
-  ["tSteal", "Steal", [10, 15, 20, 30, 45, 60]],
-  ["tFriend", "Call a Friend", [20, 30, 45, 60, 90]],
-  ["tContest", "Answering a contest", [10, 15, 20, 30], "No host: how long a captain has to answer the other captain's contest before the app's call stands."],
+  ["tContest", "Answering a contest", [10, 15, 20, 30], "No host: how long a captain has to answer the other captain's contest before the game's call stands."],
+  ["tDishType", "Time to type after a buzz", [5, 10, 15, 20], "Guess the Cocktail or Dish and Guess the Airport."],
   ["tSudden", "Sudden death: time to answer", [15, 20, 30, 45, 60], "No host: also the Battle's tie-breaker question."],
 ];
 const MINI_TIMERS: Timer[] = [
+  ["tQuestion", "Standard Trivia: main question", [15, 30, 45, 60, 75, 90, 120]],
+  ["tSteal", "Standard Trivia: steal", [10, 15, 20, 30, 45, 60]],
+  ["tFriend", "Standard Trivia: Call a Friend", [20, 30, 45, 60, 90]],
   ["tMini", "Closest To Wins", [30, 45, 60, 75, 90, 120]],
   ["tAuction", "The Auction: naming time", [20, 30, 45, 60, 90]],
   ["tSay", "Don't Say the Same as Me", [10, 15, 20, 30, 45]],
@@ -28,16 +31,15 @@ const MINI_TIMERS: Timer[] = [
   ["tPin", "Drop the Pin", [30, 45, 60, 90]],
   ["tAirport", "Guess the Airport", [20, 30, 45, 60]],
   ["tMajority", "Majority Rules: per question", [10, 15, 20, 30]],
-  ["tRoulette", "Russian Roulette", [30, 45, 60, 75, 90]],
+  ["tDishStep", "Guess the Cocktail or Dish: a new ingredient every", [2, 3, 4, 5]],
   ["tSee", "What Do You See?: per picture", [15, 20, 25, 30]],
   ["tFoolWrite", "Fool Me Twice: writing a lie", [30, 45, 60, 75, 90]],
   ["tFoolPick", "Fool Me Twice: picking the truth", [15, 20, 30, 45]],
-  ["tStakesPick", "Secret Stakes: placing a bet", [10, 15, 20, 30, 45]],
-  ["tStakesQ", "Secret Stakes: answering", [30, 45, 60, 75, 90]],
-  ["tDishStep", "Guess the Cocktail or Dish: a new ingredient every", [2, 3, 4, 5]],
-  ["tDishType", "Time to type after a buzz (Cocktail or Dish)", [5, 10, 15, 20]],
+  ["tRoulette", "Russian Roulette", [30, 45, 60, 75, 90]],
   ["tBattleHost", "Battle, with a host: per question (out loud)", [5, 7, 10, 15]],
   ["tBattleTyped", "Battle, no host: per question (typed)", [10, 15, 20, 30]],
+  ["tStakesPick", "Secret Stakes: placing a bet", [10, 15, 20, 30, 45]],
+  ["tStakesQ", "Secret Stakes: answering", [30, 45, 60, 75, 90]],
 ];
 const TIMER_KEYS = [...STANDARD_TIMERS, ...MINI_TIMERS].map(([k]) => k);
 
@@ -82,8 +84,8 @@ function Timers({ list, s, set }: { list: Timer[]; s: Settings; set: (p: Partial
 export function TimersOnly({ s, set }: { s: Settings; set: (p: Partial<Settings>) => void }) {
   const changed = TIMER_KEYS.some((k) => s[k] !== DEFAULTS[k]);
   return (<>
-    <Section title="Standard trivia"><Timers list={STANDARD_TIMERS} s={s} set={set} /></Section>
-    <Section title="Mini-games"><Timers list={MINI_TIMERS} s={s} set={set} /></Section>
+    <Section title="Every game"><Timers list={STANDARD_TIMERS} s={s} set={set} /></Section>
+    <Section title="The games"><Timers list={MINI_TIMERS} s={s} set={set} /></Section>
     <button type="button" className="btn btn-sm btn-ghost self-center" disabled={!changed}
       onClick={() => set(Object.fromEntries(TIMER_KEYS.map((k) => [k, DEFAULTS[k]])) as Partial<Settings>)}>Back to the default timers</button>
   </>);
@@ -101,10 +103,10 @@ export function HouseRules({ s, set, tab, pick, played, onForget, addQuestion, r
       </div>
 
       {tab === "timers" ? (<>
-        <Section title="Standard trivia">
+        <Section title="Every game">
           <Timers list={STANDARD_TIMERS} s={s} set={set} />
         </Section>
-        <Section title="Mini-games">
+        <Section title="The games">
           <Timers list={MINI_TIMERS} s={s} set={set} />
         </Section>
         <button type="button" className="btn btn-sm btn-ghost self-center" disabled={!changed}
