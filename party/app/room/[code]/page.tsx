@@ -520,7 +520,7 @@ export default function PhoneRoom() {
                 <button className="btn btn-gold btn-lg btn-block" disabled={busy} onClick={() => claim("captain")}>Make me captain</button>)}
               {/* two teams, a night that started with a host: the host gone quiet, the captains carry on; anyone can take over (8 Nov) */}
               {!many && pub?.hostGone && mine.role !== "host" && <HostGone info={pub.hostGone} many={false} onClaim={() => void claim("host")} busy={busy} onTeam={mine.team != null} />}
-              {mine.role === "player" && myCaptain && <div className="card text-center text-14">{myCaptain.name} is your captain. If they step down, you can take over here.</div>}
+              {/* (no "X is your captain" box for players here: their captain is marked in the list; the owner, 2 Dec) */}
               {isHost && !many && <p className="text-14 text-[var(--color-ink-2)]">Tap an arrow to move a player across. A moved captain becomes a player, and their team picks a new one.</p>}
               {many
                 ? (pubM?.many ? <ScoresMany pub={pubM} me={mine.team as number | null} members={members} meId={me} extra={capBar} onRemove={isHost ? remove : undefined} />

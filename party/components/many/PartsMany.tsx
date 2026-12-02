@@ -844,7 +844,7 @@ function Players({ list, meId, onRemove }: { list: Member[]; meId?: string | nul
       {L.map((m, i) => <Fragment key={m.user_id}>{i > 0 && " "}<span className="np-pn">
         {m.user_id === meId ? <span className="np-me"><OneLine pad={14}>{m.name}</OneLine></span> : <OneLine>{m.name}</OneLine>}
         {m.role === "captain" && <span className="cap ml-1 whitespace-nowrap">Captain</span>}
-        {onRemove && <button type="button" className="np-x" aria-label={`Remove ${m.name}`} onClick={() => onRemove(m)}><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" aria-hidden><path d="M6 6l12 12M18 6 6 18" /></svg></button>}
+        {onRemove && <button type="button" className="np-x" aria-label={`Remove ${m.name}`} onClick={() => onRemove(m)}><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" aria-hidden><path d="M6 6l12 12M18 6 6 18" /></svg></button>}
         {i < L.length - 1 && ","}</span></Fragment>)}
     </span>);
 }
