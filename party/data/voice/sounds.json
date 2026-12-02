@@ -4526,6 +4526,54 @@
        "credits": 0
       }
      ]
+    },
+    {
+     "k": "d",
+     "make": "Party game show intro, 8.5 seconds, no vocals. Starts instantly at full energy on the first beat: a funky slap bass and hand-clap disco groove with rising synth sweeps. At 4.4 seconds a big disco brass hit with a whoosh. Then a joyful brass riff, and a clear final ending: a last brass and drum hit at 7.5 seconds that rings out naturally and fades to silence by 8.5 seconds.",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 08:42",
+       "make": "Party game show intro, 8.5 seconds, no vocals. Starts instantly at full energy on the first beat: a funky slap bass and hand-clap disco groove with rising synth sweeps. At 4.4 seconds a big disco brass hit with a whoosh. Then a joyful brass riff, and a clear final ending: a last brass and drum hit at 7.5 seconds that rings out naturally and fades to silence by 8.5 seconds.",
+       "plan": "Starter",
+       "asked_ms": 9000,
+       "seconds": 8.65,
+       "credits": 0
+      }
+     ]
+    },
+    {
+     "k": "e",
+     "make": "Funky game show opener, 8.5 seconds, no vocals. Opens with a quick drum fill and a bright brass stab, straight into a slap bass, hand-clap and synth groove that builds. At 4.4 seconds a huge disco brass hit with cymbals. Then a short celebratory brass tag that finishes on a big held final chord with a cymbal swell, decaying naturally to silence by 8.5 seconds.",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 08:42",
+       "make": "Funky game show opener, 8.5 seconds, no vocals. Opens with a quick drum fill and a bright brass stab, straight into a slap bass, hand-clap and synth groove that builds. At 4.4 seconds a huge disco brass hit with cymbals. Then a short celebratory brass tag that finishes on a big held final chord with a cymbal swell, decaying naturally to silence by 8.5 seconds.",
+       "plan": "Starter",
+       "asked_ms": 9000,
+       "seconds": 8.65,
+       "credits": 0
+      }
+     ]
+    },
+    {
+     "k": "f",
+     "make": "Upbeat disco party show intro, 8.5 seconds, no vocals. Hits the ground running with a punchy kick, slap bass and hand claps from the very first second, a rising synth sweep. At 4.4 seconds a big brass hit and whoosh. The groove then winds down into a classic big-band ending: three short brass hits and a final sustained chord that rings out and fades away by 8.5 seconds.",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 08:42",
+       "make": "Upbeat disco party show intro, 8.5 seconds, no vocals. Hits the ground running with a punchy kick, slap bass and hand claps from the very first second, a rising synth sweep. At 4.4 seconds a big brass hit and whoosh. The groove then winds down into a classic big-band ending: three short brass hits and a final sustained chord that rings out and fades away by 8.5 seconds.",
+       "plan": "Starter",
+       "asked_ms": 9000,
+       "seconds": 8.65,
+       "credits": 0
+      }
+     ]
     }
    ],
    "picked": "b"

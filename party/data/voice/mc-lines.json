@@ -3625,6 +3625,42 @@
    "needsName": true,
    "file": "party/public/voice/mc/mc-name-still-time-technically.mp3",
    "status": "to make"
+  },
+  {
+   "n": 237,
+   "id": "mc-town-both",
+   "line": "This town ain't big enough for the both of you.",
+   "when": "Sudden death (the standoff, the owner's pick B, 2 Dec): two teams tied at the top, as the two face off.",
+   "style": "Suspense",
+   "from": "new",
+   "batch": "3 (3 Dec), with the team names",
+   "needsName": false,
+   "file": "party/public/voice/mc/mc-town-both.mp3",
+   "status": "to make"
+  },
+  {
+   "n": 238,
+   "id": "mc-town-three",
+   "line": "This town ain't big enough for the three of you.",
+   "when": "Sudden death (the standoff): three teams tied at the top.",
+   "style": "Suspense",
+   "from": "new",
+   "batch": "3 (3 Dec), with the team names",
+   "needsName": false,
+   "file": "party/public/voice/mc/mc-town-three.mp3",
+   "status": "to make"
+  },
+  {
+   "n": 239,
+   "id": "mc-town-all",
+   "line": "This town ain't big enough for all of you.",
+   "when": "Sudden death (the standoff): four or more teams tied at the top.",
+   "style": "Suspense",
+   "from": "new",
+   "batch": "3 (3 Dec), with the team names",
+   "needsName": false,
+   "file": "party/public/voice/mc/mc-town-all.mp3",
+   "status": "to make"
   }
  ]
 }
