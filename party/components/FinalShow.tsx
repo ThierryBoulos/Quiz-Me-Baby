@@ -2,7 +2,7 @@
 /* THE WINNER'S MOMENT (30 Nov, the owner's pick from the final-screen options): before the night's last screen, a few
    seconds where the winning team's mascot takes the whole screen; then today's final screen, as it was.
    - 2 teams: the close-up (option C): rays spinning in the winner's colour, the camera dives in on the winner until it
-     fills the screen, then pulls back out; the crown (option A's) is worn, so it moves with the head as it jumps; the
+     fills the screen, then pulls back out; the crown (option A's) is worn, so it moves with the head as it jumps (fitted to each mascot's head: 2 Dec); the
      two teams' scores on the left and the right, as on today's final; the loser, sad, by its score.
    - 3 to 8 teams: the podium (option B) on the close-up's rays: the winner big on the top step with the crown, 2nd and
      3rd on the low steps, the rest along the bottom, each with its name and points.
@@ -36,7 +36,6 @@ export function useFinalShow(id: string | null | undefined, on: boolean, onDone?
   return show;
 }
 
-const crownOf = (color: string, kind: number) => { const gc = gameCheerOf("sudden"); return gc ? wornOf(gc, color, kind) : null; };
 const Conf = ({ c }: { c: string }) => (
   <div className="fs-conf" aria-hidden>{Array.from({ length: 34 }, (_, i) => (
     <i key={i} style={{ left: `${(i * 37) % 100}%`, background: [c, "#f5c518", "#fff6df", c][i % 4], ["--d" as string]: `${2.4 + (i % 5) * 0.45}s`, ["--w" as string]: `${0.8 + (i % 9) * 0.3}s` } as CSSProperties} />))}</div>);
@@ -46,7 +45,7 @@ export function FinalShow({ teams, order, phone }: { teams: ShowTeam[]; order: {
   const picks = useMascotPicks();
   const w = order[0]?.team ?? 0, W = teams[w], kind = (t: number) => mascotOf(picks, t);
   const two = teams.length === 2;
-  const win = <Mascot kind={kind(w)} color={W.color} mood="right" size={0} className="fs-win" wear={crownOf(W.color, kind(w))} />;
+  const win = <Mascot kind={kind(w)} color={W.color} mood="right" size={0} className="fs-win" crown />;
   const sign = <div className="fs-sign" style={{ color: W.color }}><small>Tonight&rsquo;s winner</small><bdi>{W.name}</bdi></div>;
   const tag = (t: number) => <span className="fs-tag" style={{ borderColor: teams[t].color }}><bdi>{teams[t].name}</bdi><b>{teams[t].score}</b></span>;
   return (

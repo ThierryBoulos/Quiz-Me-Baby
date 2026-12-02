@@ -11,7 +11,7 @@
    <key> is a screen kept by sim/screens/two.mjs or many.ts (sim/.out/screens/pubs.json, served by ./pubs). */
 import { PickMany } from "@/components/many/LineupMany";
 import { MANY_COLORS } from "@/lib/many/logic";
-import { Mascot, MascotPick } from "@/components/Mascot";
+import { Mascot, MascotPick, MascotPicks } from "@/components/Mascot";
 import { useEffect, useState } from "react";
 import { TvGame } from "@/components/TvGame";
 import { TvMany } from "@/components/many/TvMany";
@@ -41,6 +41,8 @@ import { LastRoundPhone, LastRoundTv } from "@/components/LastRound";
 import { DishBar, DishBarPhone, type DishBarData } from "@/components/DishBar";
 import type { Pub } from "@/lib/game";
 import { AgreeCard } from "@/components/PhoneGame";
+import { LeaderboardBoard } from "@/components/Leaderboard";
+import { FinalShow, FinalShowPhone } from "@/components/FinalShow";
 
 const JOIN = { url: "https://quizmebaby.app/join/ABCD", code: "ABCD" };
 /* the night was played on a clock of its own: move its times to now, so clocks and animations run as they did */
@@ -61,7 +63,7 @@ export default function Screens() {
   useEffect(() => {
     const h = decodeURIComponent(location.hash.slice(1)).split(":");
     setMode(h);
-    if (h[0] === "lobby" || h[0] === "setup") return;
+    if (h[0] === "lobby" || h[0] === "setup" || h[0] === "crowns") return;
     void fetch("/screens/pubs").then((r) => r.json()).then((d) => {
       const r = d[h[h.length - 1]];
       if (r) setRec({ pub: shift(r.pub, Date.now() - r.now, r.now), secret: r.secret ? shift(r.secret, Date.now() - r.now, r.now) : {} });
@@ -118,6 +120,31 @@ export default function Screens() {
         </div>}
         <div className="np-back"><button className="btn btn-gold btn-block">Back to the game</button></div>
       </section></main>);
+  }
+  /* (2 Dec) the crown, worn (components/Crown.tsx): crowns, every mascot side by side (each at the sizes the game uses, standing, cheering,
+     jumping) */
+  /* (and each place a crown is worn, the crowned team wearing mascot k: crowns:<lb|final|last|twerk>:<k>:<teams>, :ph on
+     a phone with no TV, :play as it plays (the last round and the twerk are held at their end otherwise)) */
+  if (mode[0] === "crowns" && ["lb", "final", "last", "twerk"].includes(mode[1])) {
+    const where = mode[1], k = Number(mode[2] || 0), n = Number(mode[3] || 2), ph = mode.includes("ph"), play = mode.includes("play");
+    const teams = Array.from({ length: n }, (_, t) => ({ name: t % 2 ? "MMMMMMMMMMMM" : "WWWWWWWWWWWW", color: MANY_COLORS[t], score: [24, 21, 20, 18, 16, 13, 11, 8][t] }));
+    /* (the crowned team: the leader, the winner; the twerk's new leader, the last team, taking first place from the first) */
+    const who = where === "twerk" ? n - 1 : 0, picks = Array.from({ length: n }, (_, t) => (t === who ? k : null));
+    const rows = teams.map((t, i) => ({ ...t, team: i, before: where === "twerk" ? (i === 0 ? 20 : i === n - 1 ? 18 : 10 - i) : t.score - 3 + i,
+      score: where === "twerk" ? (i === 0 ? 21 : i === n - 1 ? 24 : 12 - i) : t.score }));
+    const order = teams.map((_, t) => ({ team: t, place: t + 1 }));
+    const body = where === "lb" ? (ph ? <div className="lb-ph"><div className="lb-ph-card"><LeaderboardBoard rows={rows} phone /></div></div> : <TvStage><div className="lb-tv"><LeaderboardBoard rows={rows} /></div></TvStage>)
+      : where === "final" ? (ph ? <FinalShowPhone teams={teams} order={order} /> : <TvStage><div className="fs-tv"><FinalShow teams={teams} order={order} /></div></TvStage>)
+      : where === "last" ? (ph ? <LastRoundPhone teams={teams} hold={!play} /> : <TvStage><div className="hud tv" style={{ height: 120 }} /><LastRoundTv teams={teams} hold={!play} /></TvStage>)
+      : ph ? <main className="screen"><div className="tw-ph"><LeadTwerk rows={rows} fit hold={!play} /></div></main> : <TvStage><div className="tw-tv"><LeadTwerk rows={rows} hold={!play} /></div></TvStage>;
+    return <MascotPicks value={picks}>{body}</MascotPicks>;
+  }
+  if (mode[0] === "crowns") {
+    return (<main style={{ background: "#1b1e3a", padding: 16, display: "grid", gap: 18, minHeight: "100vh" }}>
+      {[46, 80, 150].map((sz) => (["idle", "yay", "right"] as const).map((md) => (
+        <div key={sz + md} style={{ display: "flex", gap: 14, alignItems: "flex-end", paddingTop: sz * 0.35 }}>{Array.from({ length: 8 }, (_, k) => (
+          <Mascot key={k} kind={k} color={MANY_COLORS[k]} mood={md} size={sz} delay={k * 0.2} crown />))}</div>)))}
+    </main>);
   }
   /* (1 Dec) the kick-off show, at its end: kick:k on the TV, kickph:k on a phone with no TV; the widest names */
   if (mode[0] === "kick" || mode[0] === "kickph") {

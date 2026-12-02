@@ -63,9 +63,6 @@ function useLastRoundSound(on = true) {
 }
 
 /* ---- the drawing (the owner's, option A: sizes in cqw, the stage 100 wide) ---- */
-const CROWN = (<svg viewBox="0 0 48 30" aria-hidden><path d="M4 26 L2 7 L13 16 L24 2 L35 16 L46 7 L44 26 Z" fill="#f5c518" stroke="#8a5a0a" strokeWidth="1.6" strokeLinejoin="round" />
-  <path d="M7 23 L6 13 L13.5 19.5 L24 8 L34.5 19.5 L42 13 L41 23 Z" fill="#ffe98a" opacity=".5" /><rect x="4" y="22" width="40" height="6" rx="2" fill="#f5c518" stroke="#8a5a0a" strokeWidth="1.4" />
-  <circle cx="24" cy="15" r="2.6" fill="#ff4d82" /><circle cx="13.5" cy="19" r="2" fill="#31c9f7" /><circle cx="34.5" cy="19" r="2" fill="#3ddc84" /><circle cx="2" cy="7" r="2" fill="#ffe98a" /><circle cx="24" cy="2" r="2" fill="#ffe98a" /><circle cx="46" cy="7" r="2" fill="#ffe98a" /></svg>);
 const FUSE = { tv: "M 3 24 C 8 14, 15 14, 18 21 S 25 31, 31 24 S 38 13, 44 19 S 51 29, 56 22 S 61 15, 64.4 18.4",
   ph: "M 95 104 C 84 94, 74 112, 62 102 S 42 92, 32 102 S 10 110, 7 94 S 10 66, 22 60 S 38 57, 49 53.5" };
 /* how far the spark has burnt along the fuse at t seconds (0 to 1), speeding up a little */
@@ -107,8 +104,8 @@ function Biter({ i, kind, color, x, y, w, crown }: { i: number; kind: number; co
     <path className="a-swt" d="M81 26 C84 31 86 34 86 36.5 A5 5 0 0 1 76 36.5 C76 34 78 31 81 26 Z" fill="#a8e8ff" stroke="#15172a" strokeWidth="1.2" /></g>);
   return (
     <div className="lr-m" data-x={x} data-y={y} data-w={w} style={{ left: (x - w / 2).toFixed(2) + "cqw", bottom: y + "cqw", width: w + "cqw", ["--c" as string]: color, ["--c2" as string]: D, ["--bd" as string]: ((i * 7) % 5) * 0.04 + "s", ["--ex" as string]: EX[k] + "px" } as CSSProperties}>
-      <Mascot kind={kind} color={color} size={0} delay={i * 0.15} wear={wear} />
-      {crown && <i className="crn">{CROWN}</i>}
+      {/* (the leaders' crown, worn: fitted to the head, it moves with it, components/Crown.tsx: 2 Dec) */}
+      <Mascot kind={kind} color={color} size={0} delay={i * 0.15} wear={wear} crown={crown} />
     </div>);
 }
 
