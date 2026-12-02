@@ -7,7 +7,10 @@
    - as each team finishes (in place order, the last place first, the winner last): its place and points under it;
    - the winner: the spotlight, the cherry, the confetti; its mascot comes in at the bottom with its shaker;
    - the line ("Brainiac Beast +10"); then each team's points fly up into its total, its mascot riding them, the
-     winner's first and biggest; the totals count up as they land; the winner's mascot leaves; about 6 s in all. */
+     winner's first and biggest, into the game's own header on top (the TV's, or with no TV the phone's), whose totals
+     roll up as they land; the winner's mascot leaves; about 6 s in all. */
+import { useEffect, useState, useSyncExternalStore } from "react";
+
 export type DishFacts = { got: number[]; places: number[]; award: number[] };
 
 export function dishPlan(d: DishFacts) {
@@ -30,3 +33,25 @@ export function dishPlan(d: DishFacts) {
   return { k, beat, start, done, win, line, fly, flyOf, land, winLand, counted, out, end: Math.max(counted, out + 0.6) };
 }
 export type DishPlan = ReturnType<typeof dishPlan>;
+
+/* THE GAME'S OWN HEADER WHILE THE BAR PLAYS (2 Dec, the owner: "Use the headers we currently have during the games. Don't
+   create something new"): the bar sits under the header (the TV's, 2 teams or 3 to 8; with no TV, the phone's own) and
+   its points fly into that header's totals. Meanwhile each total waits at what it was until its team's points land, then
+   rolls up there (components/GameParts.tsx Hud, components/many/PartsMany.tsx HudMany). Set by the bar while it plays
+   on this screen (components/DishBar.tsx); nothing set (motion off, no bar on this screen): the header as always. */
+type DishHold = { award: number[]; until: number[] };
+let hold: DishHold | null = null;
+const subs = new Set<() => void>();
+export function setDishHold(h: DishHold | null) { hold = h; subs.forEach((f) => f()); }
+const sub = (f: () => void) => { subs.add(f); return () => { subs.delete(f); }; };
+/* on: the bar is holding the header's totals; held(t): team t's still is; of(t, v): what to show for its total v */
+export function useDishHold() {
+  const h = useSyncExternalStore(sub, () => hold, () => null), [, tick] = useState(0);
+  useEffect(() => {
+    if (!h) return;
+    const now = Date.now(), ts = h.until.filter((u) => u > now).map((u) => window.setTimeout(() => tick((x) => x + 1), u - now + 5));
+    return () => ts.forEach(clearTimeout);
+  }, [h]);
+  const held = (t: number) => !!h && Date.now() < (h.until[t] ?? 0);
+  return { on: !!h, held, of: (t: number, v: number) => (held(t) ? v - (h!.award[t] ?? 0) : v) };
+}

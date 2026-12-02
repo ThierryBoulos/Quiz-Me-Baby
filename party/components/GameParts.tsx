@@ -27,6 +27,7 @@ import { Fragment, useEffect, useLayoutEffect, useRef, useState, type ReactNode 
 import { createPortal } from "react-dom";
 import { preloadMap } from "./MapView";
 import { COMEBACK_TITLE } from "@/lib/comeback";
+import { useDishHold } from "@/lib/dishBar";
 import { preloadWorld, type Mark } from "./PinMap";
 import { showKm, T_AUCTION, T_BATTLE_HOST, T_BATTLE_TYPED, T_DISH_TYPE, type MiniKey, type Pub, type Two, poss } from "@/lib/game";
 
@@ -87,7 +88,10 @@ export function Roll({ v }: { v: number }) {
 /* code: the room's code, tiny in the TV's top-right corner, so someone signed out can find their way back in */
 export function Hud({ pub, size, shown, code, me }: { pub: Pub; size: "tv" | "phone"; shown?: Two<number>; code?: string; me?: number | null }) {
   const T = pub.teams, w = pub.mini?.wins, u = pub.mini?.pct ? "%" : "";
-  const sc = (t: 0 | 1) => shown?.[t] ?? T[t].score;
+  /* (the Cocktail or Dish's cocktail bar, under this header: each total waits until the bar's points land in it, then
+     rolls up: lib/dishBar.ts, 2 Dec) */
+  const dh = useDishHold();
+  const sc = (t: 0 | 1) => (dh.held(t) ? dh.of(t, T[t].score) : shown?.[t] ?? T[t].score);
   /* the TV: the label on one line, or, where two long team names leave it too little room, on two (the game's name,
      then the rest, no "·"), never under the score plates (27 Nov, the big test: "Battle of the Captains · Quizzical
      Owls 10/17" ran under both) */
