@@ -42,6 +42,7 @@ import { LeaderboardTv, isResult2, useLeaderboard } from "./Leaderboard";
 import { LOSERS_SCREENS, LosersTv } from "./LosersPick";
 import { FinalShowTv, useFinalShow } from "./FinalShow";
 import { KickoffTv, useKickoff } from "./Kickoff";
+import { OpeningHold } from "./Opening";
 import { withThemes } from "./gameCheers";
 /* the buzzer games' questions, 2 teams: the team that buzzes peeks (not a lock-in) */
 export const BUZZ_TV = ["seeQ", "dishQ", "airportQ"];
@@ -140,6 +141,7 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
   return (
     /* nothing on the TV can be selected or copied */
     <TwoTeamTv.Provider value={true}>
+    <OpeningHold.Provider value={!!pub.intro || ko}>
     <div ref={root} className="relative flex flex-col h-full noselect" onCopy={(e) => e.preventDefault()} onContextMenu={(e) => e.preventDefault()}>
       {/* the tracker, always: Classic's HUD */}
       <Hud pub={pub} size="tv" shown={shown} code={join?.code} />
@@ -292,6 +294,7 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
         {pub.nextBy && !pub.contest && <NextHint pub={pub} />}
       </div>
     </div>
+    </OpeningHold.Provider>
     </TwoTeamTv.Provider>
   );
 }

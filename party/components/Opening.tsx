@@ -5,7 +5,7 @@
    One copy for every setup (the 2-team TV and 3 to 8 teams), on the TV only. The score bar at the top is never
    covered: the curtains and the dark start under it. Everything else on the screen is as it was; with Motion off in
    Settings, nothing plays and the title shows as before. */
-import { Fragment, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { createContext, Fragment, useContext, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { motionOff } from "./Marquee";
 
@@ -22,13 +22,17 @@ function useUnderBar(on: boolean) {
 }
 /* the marquee's corner, as in the styles (.op-marquee border-radius) */
 const R = 22;
-/* plays once, from when the screen comes up; gone when it's done */
+/* true while something covers the screen (the night's plan, the kick-off show): the first game's opening waits until
+   it's seen, rather than playing underneath and showing a frame of curtain between the lobby and the kick-off (2 Dec,
+   the owner) */
+export const OpeningHold = createContext(false);
+/* plays once, from when the screen comes up (and nothing covers it); gone when it's done */
 function useOnce(ms: number) {
-  const [on, setOn] = useState(false);
+  const [on, setOn] = useState(false), hold = useContext(OpeningHold), done = useRef(false);
   useEffect(() => {
-    if (motionOff()) return;
-    setOn(true); const t = window.setTimeout(() => setOn(false), ms); return () => clearTimeout(t);
-  }, [ms]);
+    if (motionOff() || hold || done.current) return;
+    done.current = true; setOn(true); const t = window.setTimeout(() => setOn(false), ms); return () => clearTimeout(t);
+  }, [ms, hold]);
   return on;
 }
 

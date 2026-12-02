@@ -10,6 +10,7 @@ import { FitBody } from "../TvStage";
 import { LOSERS_SCREENS, LosersTv } from "../LosersPick";
 import { FinalShowTv, useFinalShow } from "../FinalShow";
 import { KickoffTv, useKickoff } from "../Kickoff";
+import { OpeningHold } from "../Opening";
 import { Bill } from "../Poster";
 import { topOf } from "@/lib/mascots";
 import { useToastOn } from "../Motion";
@@ -83,6 +84,7 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
   const picks = useMascotPicks();
   return (
     /* nothing on the TV can be selected or copied */
+    <OpeningHold.Provider value={!!pub.intro || ko}>
     <div className="relative flex flex-col h-full noselect" onCopy={(e) => e.preventDefault()} onContextMenu={(e) => e.preventDefault()}>
       <HudMany pub={pub} size="tv" code={join?.code} sound={sound} />
       {/* at every game's answer, the teams that take it walk out together, holding hands, and celebrate (28 Nov, the owner) */}
@@ -307,7 +309,8 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
           /* (the host, not their name: 22 Nov, the owner, every setup) */
           : next && <span className="next-hint">Waiting for <b>the host</b> to tap {next}</span>}
       </div>
-    </div>);
+    </div>
+    </OpeningHold.Provider>);
 }
 
 /* sudden death: the fastest right answer, the night's winner */
