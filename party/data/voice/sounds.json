@@ -5640,7 +5640,7 @@
    "kind": "music",
    "seconds": 5.2,
    "when": "The teams far behind train and jump onto the podium, THE COMEBACK slams in at about 3.3 s, the leaders peek nervously. About 5 seconds, before the Comeback's announcement.",
-   "open": "none picked yet; the owner asked whether the moment is longer than 5 s (2 Dec)",
+   "open": "A picked for now (the owner, 2 Dec: 'pick those and go'); the owner can change it",
    "options": [
     {
      "k": "a",
@@ -5691,7 +5691,8 @@
      ]
     }
    ],
-   "owner_note": "i think the video is longer than just 5 seconds? (2 Dec)"
+   "owner_note": "i think the video is longer than just 5 seconds? (2 Dec)",
+   "picked": "a"
   },
   {
    "id": "mu-lastround",
