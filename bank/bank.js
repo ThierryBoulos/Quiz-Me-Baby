@@ -21,7 +21,7 @@ function hash(str){ let h = 5381; for(let i=0;i<str.length;i++) h = ((h<<5)+h+st
    trap: copying the file to another laptop resets the timestamp, so a build
    from months ago would announce itself as updated today.
    ========================================================================== */
-const BUILD = { v:'3.77', date:'26 Nov 2026', author:'Thierry Boulos', year:2026 };
+const BUILD = { v:'3.78', date:'2 Dec 2026', author:'Thierry Boulos', year:2026 };
 
 /* ==========================================================================
    1. SEED QUESTION BANK
@@ -840,7 +840,7 @@ const SEED = [
 ['Science','easy','material-record','What is the hardest natural substance on Earth?','Diamond','It\'s pure carbon, just like the graphite in a pencil.'],
 ['Science','easy','material-record','Which is the only metal that is liquid at room temperature?','Mercury','The only other liquid element is bromine, which is not a metal.'],
 ['Science','medium','cell-part','Which part of a cell is nicknamed \'the powerhouse of the cell\'?','The mitochondria','Popularised by a 1957 Scientific American article, and by every biology meme since.'],
-['Science','medium','instrument','What does a seismograph record?','Earthquakes','Also accept seismic waves or ground shaking.'],
+['Science','medium','instrument','What does a seismograph record?','Earthquakes',"It records the ground's movement (seismic waves); an earthquake's magnitude is worked out from that record afterwards."],
 ['Science','medium','instrument','What does a barometer measure?','Air pressure','Falling pressure often means bad weather is on the way.'],
 ['Science','hard','body-record','What is the smallest bone in the human body?','The stapes','Just 2 to 3 mm long, deep inside the ear. Its Latin name means \'stirrup\'.'],
 ['Science','hard','body-record','What is the largest muscle in the human body?','The gluteus maximus','Your main buttock muscle. Its size is what lets humans hold the trunk upright.'],
@@ -2237,12 +2237,12 @@ const SEED_MAPS = [
     topic:'Politics',
     level:'medium',
     title:'The death penalty around the world',
-    answer:'The death penalty — where it is still carried out, abolished in practice, kept only for exceptional crimes, or abolished',
-    notes:'54 countries still execute, in law and in practice: among them the USA, China, Iran, Saudi Arabia, India and Japan. 23 keep it in law but have executed nobody for at least ten years (Russia, South Korea, Morocco…); 8 keep it only for crimes such as wartime treason (Brazil, Chile, Peru…); 112 have abolished it entirely, Lebanon among them since August 2026. Amnesty International\'s categories. Source: Wikipedia, Capital punishment by country (November 2026).',
+    answer:'The death penalty — where it is still carried out, and where it is abolished in law or in practice',
+    notes:'54 countries still execute, in law and in practice: among them the USA, China, Iran, Saudi Arabia, India and Japan. The other 143 have abolished it in law or in practice: 23 keep it in law but have executed nobody for at least ten years (Russia, South Korea, Morocco…); 8 keep it only for crimes such as wartime treason (Brazil, Chile, Peru…); 112 have abolished it entirely, Lebanon among them since August 2026. Amnesty International\'s categories. Source: Wikipedia, Capital punishment by country (November 2026).',
+    /* two colours only (the owner, 2 Dec: four were almost impossible to guess): Amnesty's own split, still carried out
+       or abolished in law or in practice (abolished in practice, exceptional crimes only and abolished, together) */
     cls:[{ c:MC.coral, label:'Still carried out', codes:'BWA COM COD EGY ETH GMB LSO LBY NGA SOM SSD SDN UGA ATG BHS BRB BLZ CUB DMA GUY JAM KNA LCA VCT TTO USA AFG BHR BGD MMR CHN IND IDN IRN IRQ ISR JPN JOR KWT MYS PRK OMN PAK PSE QAT SAU SGP SYR TWN THA ARE VNM YEM BLR' },
-      { c:MC.vio, label:'Abolished in practice', codes:'DZA CMR ERI SWZ GHA KEN LBR MWI MLI MRT MAR NER TZA TUN GRD BRN LAO MDV KOR LKA TJK RUS TON' },
-      { c:MC.gold, label:'Exceptional crimes only', codes:'BFA GNQ ZWE BRA CHL SLV GTM PER' },
-      { c:MC.sky, label:'Abolished for all crimes', codes:'AGO BEN BDI CPV CAF TCD COG DJI GAB GIN GNB CIV MDG MUS MOZ NAM RWA STP SEN SYC SLE ZAF TGO ZMB ARG BOL CAN COL CRI DOM ECU HTI HND MEX NIC PAN PRY SUR URY VEN ARM AZE BTN KHM CYP TLS GEO KAZ KGZ LBN MNG NPL PHL TUR TKM UZB ALB AND AUT BEL BIH BGR HRV CZE DNK EST FIN FRA DEU GRC HUN ISL IRL ITA XKX LVA LIE LTU LUX MLT MDA MCO MNE NLD MKD NOR POL PRT ROU SMR SRB SVK SVN ESP SWE CHE UKR GBR VAT AUS FJI KIR MHL FSM NRU NZL PLW PNG WSM SLB TUV VUT' }] }
+      { c:MC.sky, label:'Abolished in law or in practice', codes:'DZA CMR ERI SWZ GHA KEN LBR MWI MLI MRT MAR NER TZA TUN GRD BRN LAO MDV KOR LKA TJK RUS TON BFA GNQ ZWE BRA CHL SLV GTM PER AGO BEN BDI CPV CAF TCD COG DJI GAB GIN GNB CIV MDG MUS MOZ NAM RWA STP SEN SYC SLE ZAF TGO ZMB ARG BOL CAN COL CRI DOM ECU HTI HND MEX NIC PAN PRY SUR URY VEN ARM AZE BTN KHM CYP TLS GEO KAZ KGZ LBN MNG NPL PHL TUR TKM UZB ALB AND AUT BEL BIH BGR HRV CZE DNK EST FIN FRA DEU GRC HUN ISL IRL ITA XKX LVA LIE LTU LUX MLT MDA MCO MNE NLD MKD NOR POL PRT ROU SMR SRB SVK SVN ESP SWE CHE UKR GBR VAT AUS FJI KIR MHL FSM NRU NZL PLW PNG WSM SLB TUV VUT' }] }
 ];
 
 /* Left out on purpose: flags with the answer written on them (Paraguay,
@@ -3463,7 +3463,7 @@ function buildSeedBank(party){
    this browser has never seen get merged in — without touching anything the
    host imported or wrote themselves, and without resurrecting ones they deleted.
    -------------------------------------------------------------------------- */
-const SEED_VERSION = 74;   // bumped when the built-in bank changes
+const SEED_VERSION = 75;   // bumped when the built-in bank changes
 
 /* Never on the same night (the owner's picks, 5 Nov content review 2.6): one gives another away, or both ask the
    same fact, or the same answer comes up too often. By id (a question's id is its wording: change a question here and
