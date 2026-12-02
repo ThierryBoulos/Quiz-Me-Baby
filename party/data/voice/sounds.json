@@ -1632,7 +1632,7 @@
    ],
    "picked": null,
    "owner_note": "This doesnt work... when are you going to show this. we need to pick either the winner sound or the looser sound. cant have both.... its played at the same time... (2 Dec)",
-   "open": "the owner: winner sound or loser sound, not both at once (2 Dec)"
+   "use": "Never at the same moment as the winner's sound (the owner, 2 Dec): where both would play, only the winner's plays and the losing team gets an MC line instead."
   },
   {
    "id": "s-shuffle",

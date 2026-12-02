@@ -255,7 +255,7 @@ export function Setup({ onStart, busy, ready, why, isHost = false, code, tv, tim
             ...(isHost ? { ...picks, picks: Object.fromEntries(Object.entries(picks.picks).filter(([t]) => picked.includes(t))) } : {}) })}>Start the game</button>
         {/* how long it should take, from what's picked and the TV's timers (the owner, 14 Nov) */}
         {losers ? <p className="text-center text-12 text-[var(--color-ink-3)] -mt-1">{timeLine(estimateLosers({ teams: 2, games: lGames, rounds: lRounds, host: isHost, timers }))}</p>
-          : (standard || miniKeys.length > 0) && <p className="text-center text-12 text-[var(--color-ink-3)] -mt-1">{timeLine(estimateTwo({ standard, rounds, minis: miniKeys, host: isHost, timers }))}</p>}
+          : (standard || miniKeys.length > 0) && <p className="text-center text-12 text-[var(--color-ink-3)] -mt-1">{timeLine(estimateTwo({ standard, rounds, minis: miniKeys, host: isHost, lifelines, timers }))}</p>}
       </div>
     </section>
   );

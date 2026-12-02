@@ -30,7 +30,9 @@ const TWO: Record<string, Leg> = {
   closest: timed(5, (s) => s.tMini),
   /* (from the owner's game of 28 Nov, 2 teams of 6 with a host, 54 minutes: the Auction took 8 minutes, about 2 a
      lot; a flag and a picture went by in about 20 seconds each, reveal and all; the rest came out right) */
-  auction: { n: 3, t: () => 125 },                                   // bids back and forth, then naming them, and the count
+  /* (2 Dec, the owner: "when they're bidding they take a lot of time to think… it's not as fast as you imagine": the
+     bidding about a minute and a half, then the naming clock in full, then the count) */
+  auction: { n: 3, t: (s) => 90 + s.tAuction + 20 },
   saysame: timed(7, (s) => s.tSay),
   map: timed(3, (s) => s.tMap),
   flag: timed(10, (s) => s.tFlag, 0.7),
@@ -63,10 +65,14 @@ const game = (L: Leg, s: Settings, part: number, over: number) => INTRO + VISUAL
 const legMany = (k: string, teams: number): Leg => (k === "fool" ? { n: MANY.fool.n, t: (s, p, o) => MANY.fool.t(s, p, o) + foolCards(teams) } : MANY[k]);
 
 /* two teams: the standard rounds (a question each, and a steal now and then), the mini-games, the Battle */
-export function estimateTwo(o: { standard: boolean; rounds: number; minis: string[]; host: boolean; timers?: Partial<Settings> }): number {
+/* Call a Friend, with the lifelines on (2 Dec, the owner: "consider one call a friend, or two"): one call for each team,
+   its clock and the handing over. Sudden death is rare: not counted */
+const FRIEND_CALLS = 2;
+export function estimateTwo(o: { standard: boolean; rounds: number; minis: string[]; host: boolean; lifelines?: boolean; timers?: Partial<Settings> }): number {
   const s = { ...DEFAULTS, ...(o.timers || {}) }, over = 20 + (o.host ? 0 : 8);     // with no host, a moment for the other captain's say
   const question = s.tQuestion * PART_TWO + over + 0.4 * (s.tSteal * PART_TWO + 12);
   let t = NIGHT + (o.standard ? o.rounds * (15 + 2 * question + 15 + VISUALS_ROUND) : 0);
+  if (o.lifelines && o.standard) t += FRIEND_CALLS * (s.tFriend + 20);
   for (const k of o.minis) {
     if (k === "battle") t += INTRO + 20 * ((o.host ? s.tBattleHost : s.tBattleTyped) * 0.75 + 3) + 100 + RESULT;   // ten each, the handoff, the review
     else if (TWO[k]) t += game(TWO[k], s, PART_TWO, over);

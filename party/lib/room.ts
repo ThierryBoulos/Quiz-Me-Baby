@@ -14,7 +14,10 @@ export const cleanCode = (s: string) => s.toUpperCase().split("").filter((c) => 
 /* a team's name: 12 characters at most, every setup (28 Nov, the owner: two fewer than the 14 it was, so names fit
    better across the screens) */
 export const TEAM_MAX = 12;
-export const cap1 = (s: string) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
+/* (2 Dec, the owner: only a word typed all in capitals is fixed, players and teams: "NOUR" shows as "Nour", "TEAM
+   SPIRIT" as "Team Spirit"; "LeBron", "McKenzie" and short ones like "DJ" or "AJ" stay as typed) */
+const unshout = (s: string) => s.replace(/\p{L}{3,}/gu, (w) => (w === w.toUpperCase() && w !== w.toLowerCase() ? w.charAt(0) + w.slice(1).toLowerCase() : w));
+export const cap1 = (s: string) => { if (!s) return s; const t = unshout(s); return t.charAt(0).toUpperCase() + t.slice(1); };
 export const teamName = (room: Room | null, t: number) => cap1(((room?.state?.teamNames as string[] | undefined) || [])[t] || "Team " + "ABCDEFGH"[t]);
 
 /* The room and its line-up, kept live: Supabase pushes every change and the
