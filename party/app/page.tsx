@@ -2,7 +2,6 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { musicPlay, musicStop } from "@/lib/mcVoice";
 import { ensureSession, rpc } from "@/lib/supabase";
 import { BUILD } from "@/lib/build";
 import { friendly } from "@/lib/errors";
@@ -18,7 +17,7 @@ export default function Home() {
   const [err, setErr] = useState<string | null>(null);
   /* the opening music (1 Dec, the owner): on a TV or a laptop (the screen that will run the game), not on the phones
      coming to join; it starts with the first tap or key, as browsers want, and goes when the page does */
-  useEffect(() => { if (window.innerWidth < 900) return; musicPlay("home"); return () => musicStop("home"); }, []);
+  /* (no music on the home screen: the owner, 2 Dec; its music is the lobby's now) */
 
   async function play() {
     setBusy(true); setErr(null);

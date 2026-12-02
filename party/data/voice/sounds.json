@@ -63,7 +63,13 @@
      ]
     }
    ],
-   "picked": null
+   "picked": "a",
+   "owner_note": "This should come directly before an MC LINE welcoming the game! Overlapping by milliseconds. Remember this. (2 Dec)",
+   "disliked": [
+    "b",
+    "c"
+   ],
+   "use": "right before the MC line welcoming the game, overlapping by milliseconds (the owner, 2 Dec)"
   },
   {
    "id": "s-stab",
@@ -72,7 +78,7 @@
    "group": "The show and its titles",
    "kind": "effect",
    "replaces": "stab",
-   "seconds": 2.5,
+   "seconds": 3.5,
    "options": [
     {
      "k": "a",
@@ -124,9 +130,63 @@
        "credits": 25
       }
      ]
+    },
+    {
+     "k": "d",
+     "make": "Short punchy big band hit, a snare roll into a big 'ta-da' brass chord that rings out a little longer, showbiz, natural room reverb",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 11:19",
+       "make": "Short punchy big band hit, a snare roll into a big 'ta-da' brass chord that rings out a little longer, showbiz, natural room reverb",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.56,
+       "credits": 35
+      }
+     ]
+    },
+    {
+     "k": "e",
+     "make": "Big band snare roll into a bright brass 'ta-da' chord with a cymbal swell, full and a bit longer, game show title",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 11:19",
+       "make": "Big band snare roll into a bright brass 'ta-da' chord with a cymbal swell, full and a bit longer, game show title",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.93,
+       "credits": 35
+      }
+     ]
+    },
+    {
+     "k": "f",
+     "make": "Snare fill and a bold brass stinger chord, held and ringing with room reverb, classic TV quiz title",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 11:19",
+       "make": "Snare fill and a bold brass stinger chord, held and ringing with room reverb, classic TV quiz title",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.82,
+       "credits": 35
+      }
+     ]
     }
    ],
-   "picked": null
+   "picked": null,
+   "owner_note": "A bit short…. (2 Dec)",
+   "disliked": [
+    "a",
+    "c"
+   ],
+   "open": "new options d, e, f on the owner's note (2 Dec)"
   },
   {
    "id": "s-curtain",
@@ -189,7 +249,10 @@
      ]
     }
    ],
-   "picked": null
+   "picked": null,
+   "owner_note": "Clashes with S3? No need for this sound at all (2 Dec)",
+   "status": "removed",
+   "removed": "clashes with the game-title sting; no need at all (the owner, 2 Dec)"
   },
   {
    "id": "s-spotlight",
@@ -252,7 +315,8 @@
      ]
     }
    ],
-   "picked": null
+   "picked": "a",
+   "owner_note": "this will come before S2? (2 Dec)"
   },
   {
    "id": "s-start",
@@ -315,7 +379,10 @@
      ]
     }
    ],
-   "picked": null
+   "picked": null,
+   "owner_note": "I dont think we need this sound anymore since we have the kick-off show music. so remove (2 Dec)",
+   "status": "removed",
+   "removed": "the kick-off show has its own music (the owner, 2 Dec)"
   },
   {
    "id": "s-correct",
@@ -378,7 +445,10 @@
      ]
     }
    ],
-   "picked": null
+   "picked": "b",
+   "disliked": [
+    "c"
+   ]
   },
   {
    "id": "s-wrong",
@@ -439,9 +509,61 @@
        "credits": 20
       }
      ]
+    },
+    {
+     "k": "d",
+     "make": "Classic game show wrong buzzer, a short low double buzz, clean, not too harsh",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 11:19",
+       "make": "Classic game show wrong buzzer, a short low double buzz, clean, not too harsh",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 0.65,
+       "credits": 20
+      }
+     ]
+    },
+    {
+     "k": "e",
+     "make": "Comedy fail, two descending muted trumpet wah-wah notes, playful, short",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 11:19",
+       "make": "Comedy fail, two descending muted trumpet wah-wah notes, playful, short",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.59,
+       "credits": 20
+      }
+     ]
+    },
+    {
+     "k": "f",
+     "make": "Short low game show 'nope' buzz, one quick tone, clear and studio clean",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 11:19",
+       "make": "Short low game show 'nope' buzz, one quick tone, clear and studio clean",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 0.73,
+       "credits": 20
+      }
+     ]
     }
    ],
-   "picked": null
+   "picked": null,
+   "disliked": [
+    "c"
+   ],
+   "open": "new options d, e, f on the owner's note (2 Dec)"
   },
   {
    "id": "s-nobody",
@@ -502,9 +624,62 @@
        "credits": 40
       }
      ]
+    },
+    {
+     "k": "d",
+     "make": "Lonely desert wind with a single dry tumbleweed rolling past, soft, empty, a little comedic, fading out, no music",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 11:19",
+       "make": "Lonely desert wind with a single dry tumbleweed rolling past, soft, empty, a little comedic, fading out, no music",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 4.18,
+       "credits": 40
+      }
+     ]
+    },
+    {
+     "k": "e",
+     "make": "A short soft desert wind gust and a tumbleweed rustle, quiet and empty, then silence",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 11:19",
+       "make": "A short soft desert wind gust and a tumbleweed rustle, quiet and empty, then silence",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 3.87,
+       "credits": 40
+      }
+     ]
+    },
+    {
+     "k": "f",
+     "make": "Comedic empty silence: a faint wind and one tumbleweed bounce, very short and light",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 11:19",
+       "make": "Comedic empty silence: a faint wind and one tumbleweed bounce, very short and light",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 0.91,
+       "credits": 40
+      }
+     ]
     }
    ],
-   "picked": null
+   "picked": null,
+   "disliked": [
+    "b",
+    "c"
+   ],
+   "open": "new options d, e, f on the owner's note (2 Dec)"
   },
   {
    "id": "s-everybody",
@@ -567,7 +742,7 @@
      ]
     }
    ],
-   "picked": null
+   "picked": "c"
   },
   {
    "id": "s-tick",
@@ -631,7 +806,7 @@
      ]
     }
    ],
-   "picked": null
+   "picked": "a"
   },
   {
    "id": "s-tick-last",
@@ -695,7 +870,11 @@
      ]
     }
    ],
-   "picked": null
+   "picked": "c",
+   "disliked": [
+    "a",
+    "b"
+   ]
   },
   {
    "id": "s-timesup",
@@ -758,7 +937,11 @@
      ]
     }
    ],
-   "picked": null
+   "picked": "b",
+   "disliked": [
+    "a",
+    "c"
+   ]
   },
   {
    "id": "s-drumroll",
@@ -821,7 +1004,7 @@
      ]
     }
    ],
-   "picked": null
+   "picked": "b"
   },
   {
    "id": "s-reveal",
@@ -885,7 +1068,7 @@
      ]
     }
    ],
-   "picked": null
+   "picked": "c"
   },
   {
    "id": "s-dropaway",
@@ -948,7 +1131,11 @@
      ]
     }
    ],
-   "picked": null
+   "picked": "b",
+   "disliked": [
+    "a",
+    "c"
+   ]
   },
   {
    "id": "s-lead",
@@ -1011,7 +1198,8 @@
      ]
     }
    ],
-   "picked": null
+   "picked": "a",
+   "owner_note": "check if it classhes with the leaderboard music. show me later (2 Dec)"
   },
   {
    "id": "s-sudden",
@@ -1074,7 +1262,10 @@
      ]
     }
    ],
-   "picked": null
+   "picked": null,
+   "owner_note": "Dont think we need this anymore since we have the new sudden death video with its own music supposedly. so remove if we have the music (2 Dec)",
+   "status": "removed",
+   "removed": "sudden death gets the standoff with its own music (the owner, 2 Dec)"
   },
   {
    "id": "s-rimshot",
@@ -1135,9 +1326,58 @@
        "credits": 18
       }
      ]
+    },
+    {
+     "k": "d",
+     "make": "Classic comedy rimshot, ba-dum-tss, tight snare, tom and crash cymbal, clean studio",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 11:19",
+       "make": "Classic comedy rimshot, ba-dum-tss, tight snare, tom and crash cymbal, clean studio",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.96,
+       "credits": 18
+      }
+     ]
+    },
+    {
+     "k": "e",
+     "make": "Quick sitcom rimshot, snappy ba-dum-ching, short and dry",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 11:19",
+       "make": "Quick sitcom rimshot, snappy ba-dum-ching, short and dry",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.36,
+       "credits": 18
+      }
+     ]
+    },
+    {
+     "k": "f",
+     "make": "Late-night show drum sting, a punchy rimshot with a short cymbal splash",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 11:19",
+       "make": "Late-night show drum sting, a punchy rimshot with a short cymbal splash",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.7,
+       "credits": 18
+      }
+     ]
     }
    ],
-   "picked": null
+   "picked": null,
+   "open": "new options d, e, f on the owner's note (2 Dec)"
   },
   {
    "id": "s-point",
@@ -1200,7 +1440,7 @@
      ]
     }
    ],
-   "picked": null
+   "picked": "a"
   },
   {
    "id": "s-coin",
@@ -1264,7 +1504,7 @@
      ]
     }
    ],
-   "picked": null
+   "picked": "b"
   },
   {
    "id": "s-win",
@@ -1327,7 +1567,7 @@
      ]
     }
    ],
-   "picked": null
+   "picked": "b"
   },
   {
    "id": "s-lose",
@@ -1390,7 +1630,9 @@
      ]
     }
    ],
-   "picked": null
+   "picked": null,
+   "owner_note": "This doesnt work... when are you going to show this. we need to pick either the winner sound or the looser sound. cant have both.... its played at the same time... (2 Dec)",
+   "open": "the owner: winner sound or loser sound, not both at once (2 Dec)"
   },
   {
    "id": "s-shuffle",
@@ -1453,7 +1695,7 @@
      ]
     }
    ],
-   "picked": null
+   "picked": "b"
   },
   {
    "id": "s-climb",
@@ -1516,7 +1758,8 @@
      ]
     }
    ],
-   "picked": null
+   "picked": "c",
+   "owner_note": "make sure it doesnt clash with the other sound... we need to look at this carefully (2 Dec)"
   },
   {
    "id": "s-fanfare",
@@ -1579,7 +1822,10 @@
      ]
     }
    ],
-   "picked": null
+   "picked": null,
+   "owner_note": "i think we need to remove this... since it now clashes witht he video (2 Dec)",
+   "status": "removed",
+   "removed": "clashes with the kick-off show (the owner, 2 Dec)"
   },
   {
    "id": "s-award",
@@ -1640,9 +1886,59 @@
        "credits": 20
       }
      ]
+    },
+    {
+     "k": "d",
+     "make": "Soft, gentle award chime, a small warm bell and a light shimmer, quiet and classy, short",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 11:19",
+       "make": "Soft, gentle award chime, a small warm bell and a light shimmer, quiet and classy, short",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.19,
+       "credits": 20
+      }
+     ]
+    },
+    {
+     "k": "e",
+     "make": "Quiet trophy set down on a soft cloth with a muted clunk and a faint sparkle, gentle",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 11:19",
+       "make": "Quiet trophy set down on a soft cloth with a muted clunk and a faint sparkle, gentle",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.04,
+       "credits": 20
+      }
+     ]
+    },
+    {
+     "k": "f",
+     "make": "Delicate music-box ping with a soft glow, a small happy moment, very gentle",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 11:19",
+       "make": "Delicate music-box ping with a soft glow, a small happy moment, very gentle",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.17,
+       "credits": 20
+      }
+     ]
     }
    ],
-   "picked": null
+   "picked": null,
+   "owner_note": "softer (2 Dec)",
+   "open": "new options d, e, f on the owner's note (2 Dec)"
   },
   {
    "id": "s-buzzer",
@@ -1705,7 +2001,7 @@
      ]
     }
    ],
-   "picked": null
+   "picked": "c"
   },
   {
    "id": "s-trumpet",
@@ -1768,7 +2064,7 @@
      ]
     }
    ],
-   "picked": null
+   "picked": "b"
   },
   {
    "id": "s-lie",
@@ -1832,7 +2128,7 @@
      ]
     }
    ],
-   "picked": null
+   "picked": "c"
   },
   {
    "id": "s-gotcha",
@@ -1895,7 +2191,10 @@
      ]
     }
    ],
-   "picked": null
+   "picked": null,
+   "owner_note": "no need.. to many sounds... (2 Dec)",
+   "status": "removed",
+   "removed": "too many sounds (the owner, 2 Dec)"
   },
   {
    "id": "s-sneaky",
@@ -1958,7 +2257,7 @@
      ]
     }
    ],
-   "picked": null
+   "picked": "c"
   },
   {
    "id": "s-spin",
@@ -2019,9 +2318,59 @@
        "credits": 35
       }
      ]
+    },
+    {
+     "k": "d",
+     "make": "Revolver cylinder spun by hand very fast, rapid metallic ratcheting clicks, a quick slowdown to a stop, close-miked, dry",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 11:19",
+       "make": "Revolver cylinder spun by hand very fast, rapid metallic ratcheting clicks, a quick slowdown to a stop, close-miked, dry",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 3.32,
+       "credits": 35
+      }
+     ]
+    },
+    {
+     "k": "e",
+     "make": "Fast spinning revolver cylinder, a blur of quick clicks for most of it, then three last clicks and stop",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 11:19",
+       "make": "Fast spinning revolver cylinder, a blur of quick clicks for most of it, then three last clicks and stop",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.72,
+       "credits": 35
+      }
+     ]
+    },
+    {
+     "k": "f",
+     "make": "Quick hard spin of a metal cylinder, fast ratchet clicks slowing briskly to a final click",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 11:19",
+       "make": "Quick hard spin of a metal cylinder, fast ratchet clicks slowing briskly to a final click",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 3.19,
+       "credits": 35
+      }
+     ]
     }
    ],
-   "picked": null
+   "picked": null,
+   "owner_note": "A but faster spinning (2 Dec)",
+   "open": "new options d, e, f on the owner's note (2 Dec)"
   },
   {
    "id": "s-click",
@@ -2085,7 +2434,7 @@
      ]
     }
    ],
-   "picked": null
+   "picked": "a"
   },
   {
    "id": "s-bang",
@@ -2148,7 +2497,7 @@
      ]
     }
    ],
-   "picked": null
+   "picked": "a"
   },
   {
    "id": "s-pour",
@@ -2211,7 +2560,8 @@
      ]
     }
    ],
-   "picked": null
+   "picked": "a",
+   "owner_note": "could be used with the new animation (2 Dec)"
   },
   {
    "id": "s-gavel",
@@ -2274,7 +2624,7 @@
      ]
     }
    ],
-   "picked": null
+   "picked": "a"
   },
   {
    "id": "s-flaps",
@@ -2335,9 +2685,59 @@
        "credits": 30
       }
      ]
+    },
+    {
+     "k": "d",
+     "make": "Airport split-flap departure board flipping, rapid mechanical clattering flaps settling one by one to a stop, isolated, no crowd, no voices, no background noise",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 11:20",
+       "make": "Airport split-flap departure board flipping, rapid mechanical clattering flaps settling one by one to a stop, isolated, no crowd, no voices, no background noise",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.64,
+       "credits": 30
+      }
+     ]
+    },
+    {
+     "k": "e",
+     "make": "Close-up split-flap display letters clattering and clicking into place, dry, isolated mechanism only, no ambience",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 11:20",
+       "make": "Close-up split-flap display letters clattering and clicking into place, dry, isolated mechanism only, no ambience",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.82,
+       "credits": 30
+      }
+     ]
+    },
+    {
+     "k": "f",
+     "make": "Mechanical flip board, a burst of fast plastic flaps flicking then a final click, studio clean, no people",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 11:20",
+       "make": "Mechanical flip board, a burst of fast plastic flaps flicking then a final click, studio clean, no people",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.7,
+       "credits": 30
+      }
+     ]
     }
    ],
-   "picked": null
+   "picked": null,
+   "owner_note": "option A but without the background audience noise just the falps (2 Dec)",
+   "open": "new options d, e, f on the owner's note (2 Dec)"
   },
   {
    "id": "s-pin",
@@ -2401,7 +2801,7 @@
      ]
     }
    ],
-   "picked": null
+   "picked": "a"
   },
   {
    "id": "s-picture",
@@ -2464,7 +2864,10 @@
      ]
     }
    ],
-   "picked": null
+   "picked": null,
+   "owner_note": "no need (2 Dec)",
+   "status": "removed",
+   "removed": "no need (the owner, 2 Dec)"
   },
   {
    "id": "s-bet",
@@ -2527,7 +2930,7 @@
      ]
     }
    ],
-   "picked": null
+   "picked": "b"
   },
   {
    "id": "s-boxing",
@@ -2590,7 +2993,10 @@
      ]
     }
    ],
-   "picked": null
+   "picked": "b",
+   "disliked": [
+    "c"
+   ]
   },
   {
    "id": "s-jinx",
@@ -2651,9 +3057,63 @@
        "credits": 15
       }
      ]
+    },
+    {
+     "k": "d",
+     "make": "Two bright cartoon chimes ringing at the very same time, a playful jinx ding-ding, short",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 11:20",
+       "make": "Two bright cartoon chimes ringing at the very same time, a playful jinx ding-ding, short",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.36,
+       "credits": 15
+      }
+     ]
+    },
+    {
+     "k": "e",
+     "make": "Quick comedic double boing, two springs bouncing in unison, silly and light",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 11:20",
+       "make": "Quick comedic double boing, two springs bouncing in unison, silly and light",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.41,
+       "credits": 15
+      }
+     ]
+    },
+    {
+     "k": "f",
+     "make": "Short sparkly 'snap!' sting, two notes landing together like a card match, playful",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 11:20",
+       "make": "Short sparkly 'snap!' sting, two notes landing together like a card match, playful",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.67,
+       "credits": 15
+      }
+     ]
     }
    ],
-   "picked": null
+   "picked": null,
+   "disliked": [
+    "a",
+    "b",
+    "c"
+   ],
+   "open": "new options d, e, f on the owner's note (2 Dec)"
   },
   {
    "id": "s-comeback",
@@ -2716,7 +3176,11 @@
      ]
     }
    ],
-   "picked": null
+   "picked": "a",
+   "disliked": [
+    "b",
+    "c"
+   ]
   },
   {
    "id": "s-phone",
@@ -2777,9 +3241,63 @@
        "credits": 25
       }
      ]
+    },
+    {
+     "k": "d",
+     "make": "Modern smartphone ringing, a friendly bright marimba ringtone, two short rings, clean",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 11:20",
+       "make": "Modern smartphone ringing, a friendly bright marimba ringtone, two short rings, clean",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.09,
+       "credits": 25
+      }
+     ]
+    },
+    {
+     "k": "e",
+     "make": "Retro desk phone with a cheerful double ring, clean and short, comedic game show feel",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 11:20",
+       "make": "Retro desk phone with a cheerful double ring, clean and short, comedic game show feel",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.65,
+       "credits": 25
+      }
+     ]
+    },
+    {
+     "k": "f",
+     "make": "Quick upbeat phone call sting: two bright ring tones and a pick-up click",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 11:20",
+       "make": "Quick upbeat phone call sting: two bright ring tones and a pick-up click",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.91,
+       "credits": 25
+      }
+     ]
     }
    ],
-   "picked": null
+   "picked": null,
+   "disliked": [
+    "a",
+    "b",
+    "c"
+   ],
+   "open": "new options d, e, f on the owner's note (2 Dec)"
   },
   {
    "id": "s-double",
@@ -2842,7 +3360,10 @@
      ]
     }
    ],
-   "picked": null
+   "picked": "b",
+   "disliked": [
+    "c"
+   ]
   },
   {
    "id": "s-soft",
@@ -2904,9 +3425,59 @@
        "credits": 6
       }
      ]
+    },
+    {
+     "k": "d",
+     "make": "Very soft gentle interface pop, a rounded bloop, quiet, almost a whisper, friendly",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 11:20",
+       "make": "Very soft gentle interface pop, a rounded bloop, quiet, almost a whisper, friendly",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 0.37,
+       "credits": 6
+      }
+     ]
+    },
+    {
+     "k": "e",
+     "make": "Very quiet soft bubble pop, short and round, low volume, calm",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 11:20",
+       "make": "Very quiet soft bubble pop, short and round, low volume, calm",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 0.37,
+       "credits": 6
+      }
+     ]
+    },
+    {
+     "k": "f",
+     "make": "Tiny gentle tap like a fingertip on glass, very soft and short",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 11:20",
+       "make": "Tiny gentle tap like a fingertip on glass, very soft and short",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 0.37,
+       "credits": 6
+      }
+     ]
     }
    ],
-   "picked": null
+   "picked": null,
+   "owner_note": "A but softer... (2 Dec)",
+   "open": "new options d, e, f on the owner's note (2 Dec)"
   },
   {
    "id": "s-join",
@@ -2969,7 +3540,10 @@
      ]
     }
    ],
-   "picked": null
+   "picked": null,
+   "owner_note": "No need.., for this sound (2 Dec)",
+   "status": "removed",
+   "removed": "no need (the owner, 2 Dec)"
   },
   {
    "id": "m-hello",
@@ -3032,7 +3606,9 @@
      ]
     }
    ],
-   "picked": null
+   "picked": "c",
+   "owner_note": "play it once in the lobby... when the second teamjoins only (2 Dec)",
+   "use": "once in the lobby, when the second team joins (the owner, 2 Dec)"
   },
   {
    "id": "m-happy",
@@ -3095,7 +3671,12 @@
      ]
     }
    ],
-   "picked": null
+   "picked": "b",
+   "owner_note": "rarely play this sound! (2 Dec)",
+   "disliked": [
+    "c"
+   ],
+   "use": "rarely (the owner, 2 Dec)"
   },
   {
    "id": "m-sad",
@@ -3158,7 +3739,9 @@
      ]
     }
    ],
-   "picked": null
+   "picked": "a",
+   "owner_note": "use it very rarely (2 Dec)",
+   "use": "very rarely (the owner, 2 Dec)"
   },
   {
    "id": "m-peek",
@@ -3221,7 +3804,10 @@
      ]
     }
    ],
-   "picked": null
+   "picked": null,
+   "owner_note": "No need for this sound... (2 Dec)",
+   "status": "removed",
+   "removed": "no need for this sound (the owner, 2 Dec)"
   },
   {
    "id": "m-ride",
@@ -3284,7 +3870,9 @@
      ]
     }
    ],
-   "picked": null
+   "picked": "a",
+   "owner_note": "use it rarely/ along side option C as well (2 Dec)",
+   "use": "rarely, alongside C (the owner, 2 Dec)"
   },
   {
    "id": "m-jump",
@@ -3410,7 +3998,9 @@
      ]
     }
    ],
-   "picked": null
+   "picked": "b",
+   "owner_note": "us eit rsrely,,,, (2 Dec)",
+   "use": "rarely (the owner, 2 Dec)"
   },
   {
    "id": "m-giggle",
@@ -3473,7 +4063,9 @@
      ]
     }
    ],
-   "picked": null
+   "picked": "a",
+   "owner_note": "use it rarely (2 Dec)",
+   "use": "rarely (the owner, 2 Dec)"
   },
   {
    "id": "m-gasp",
@@ -3536,7 +4128,10 @@
      ]
     }
    ],
-   "picked": null
+   "picked": null,
+   "owner_note": "no need (2 Dec)",
+   "status": "removed",
+   "removed": "no need (the owner, 2 Dec)"
   },
   {
    "id": "m-cry",
@@ -3599,7 +4194,10 @@
      ]
     }
    ],
-   "picked": null
+   "picked": null,
+   "owner_note": "NOne no need (2 Dec)",
+   "status": "removed",
+   "removed": "no need (the owner, 2 Dec)"
   },
   {
    "id": "m-dance",
@@ -3662,7 +4260,8 @@
      ]
     }
    ],
-   "picked": null
+   "picked": "c",
+   "owner_note": "overlayed with the animation? (2 Dec)"
   },
   {
    "id": "m-snore",
@@ -3725,7 +4324,7 @@
      ]
     }
    ],
-   "picked": null
+   "picked": "b"
   },
   {
    "id": "m-crown",
@@ -3788,7 +4387,7 @@
      ]
     }
    ],
-   "picked": null
+   "picked": "a"
   },
   {
    "id": "m-oops",
@@ -3851,7 +4450,7 @@
      ]
     }
    ],
-   "picked": null
+   "picked": "a"
   },
   {
    "id": "c-cheer",
@@ -3914,7 +4513,7 @@
      ]
     }
    ],
-   "picked": null
+   "picked": "c"
   },
   {
    "id": "c-aww",
@@ -3977,7 +4576,7 @@
      ]
     }
    ],
-   "picked": null
+   "picked": "a"
   },
   {
    "id": "c-laugh",
@@ -4040,7 +4639,7 @@
      ]
     }
    ],
-   "picked": null
+   "picked": "a"
   },
   {
    "id": "c-ooh",
@@ -4103,7 +4702,7 @@
      ]
     }
    ],
-   "picked": null
+   "picked": "b"
   },
   {
    "id": "c-applause",
@@ -4166,7 +4765,7 @@
      ]
     }
    ],
-   "picked": null
+   "picked": "b"
   },
   {
    "id": "c-boo",
@@ -4229,7 +4828,10 @@
      ]
     }
    ],
-   "picked": null
+   "picked": null,
+   "owner_note": "no need (2 Dec)",
+   "status": "removed",
+   "removed": "no need (the owner, 2 Dec)"
   },
   {
    "id": "mu-leaderboard",
@@ -4285,7 +4887,7 @@
      ]
     }
    ],
-   "picked": null
+   "picked": "a"
   },
   {
    "id": "mu-winner",
@@ -4343,7 +4945,8 @@
       }
      ]
     }
-   ]
+   ],
+   "picked": "c"
   },
   {
    "id": "mu-think",
@@ -4401,7 +5004,10 @@
       }
      ]
     }
-   ]
+   ],
+   "owner_note": "But really muchhhhhh lower.... (2 Dec)",
+   "picked": "a",
+   "use": "much lower volume (the owner, 2 Dec)"
   },
   {
    "id": "mu-sudden",
@@ -4460,7 +5066,8 @@
       }
      ]
     }
-   ]
+   ],
+   "picked": "a"
   },
   {
    "id": "mu-kickoff",
@@ -4576,7 +5183,7 @@
      ]
     }
    ],
-   "picked": "b"
+   "picked": "d"
   },
   {
    "id": "mu-twerk",
@@ -4634,18 +5241,19 @@
       }
      ]
     }
-   ]
+   ],
+   "picked": "b"
   },
   {
    "id": "mu-home",
    "name": "Opening music",
-   "when": "The home screen, the first time the game is opened, and until a game is created.",
+   "when": "No longer on the home screen (the owner, 2 Dec): its music is the lobby's now (mu-lobby).",
    "make": "Smooth upbeat lounge music for a classy TV game show, jazzy electric piano, soft bass and brushed drums, warm and inviting, loops seamlessly, no vocals",
    "seconds": 30,
    "kind": "music",
    "group": "Music, new (ElevenLabs Music)",
    "file": "party/public/sounds/mu-home.mp3",
-   "status": "made",
+   "status": "moved",
    "versions": [
     {
      "v": 1,
@@ -4653,12 +5261,14 @@
      "file": "mu-home.mp3"
     }
    ],
-   "note": "Made on the free plan, which includes the commercial licence for music; kept (the owner liked them)."
+   "note": "Made on the free plan, which includes the commercial licence for music; kept (the owner liked them).",
+   "owner_note": "USE THis for the lobby, no need need for a muisc on the home scree. only lobby. make it much lower than the average sound. also make it longer. so 2min. But same music! just make it loop properly (2 Dec)",
+   "verdict": "redo"
   },
   {
    "id": "mu-lobby",
    "name": "Lobby music",
-   "when": "The lobby, while players join and teams form (under the MC's lobby lines, quieter when he speaks).",
+   "when": "The lobby, while teams join (the opening music: the owner, 2 Dec). Much lower than the other music.",
    "make": "Playful pre-show lounge groove, light funk beat, vibraphone and muted guitar, building anticipation, loops seamlessly, no vocals",
    "seconds": 30,
    "kind": "music",
@@ -4669,10 +5279,19 @@
     {
      "v": 1,
      "at": "2026-12-01",
-     "file": "mu-lobby.mp3"
+     "file": "mu-lobby.v1.mp3"
+    },
+    {
+     "v": 2,
+     "at": "2026-12-02 11:22",
+     "file": "mu-lobby.mp3",
+     "from": "mu-home",
+     "made": "the opening music, looped to 2 min 15 s (crossfaded, seamless), 6 dB lower; played at 0.45 of the music level (the owner, 2 Dec)"
     }
    ],
-   "note": "Made on the free plan, which includes the commercial licence for music; kept (the owner liked them)."
+   "note": "Made on the free plan, which includes the commercial licence for music; kept (the owner liked them).",
+   "owner_note": "replace with the one above (2 Dec)",
+   "verdict": ""
   },
   {
    "id": "mu-losers",
@@ -4691,7 +5310,8 @@
      "file": "mu-losers.mp3"
     }
    ],
-   "note": "Made on the free plan, which includes the commercial licence for music; kept (the owner liked them)."
+   "note": "Made on the free plan, which includes the commercial licence for music; kept (the owner liked them).",
+   "verdict": "ok"
   },
   {
    "id": "mu-end",
@@ -4710,7 +5330,10 @@
      "file": "mu-end.mp3"
     }
    ],
-   "note": "Made on the free plan, which includes the commercial licence for music; kept (the owner liked them)."
+   "note": "Made on the free plan, which includes the commercial licence for music; kept (the owner liked them).",
+   "owner_note": "yes but make it low volume! (2 Dec)",
+   "verdict": "ok",
+   "use": "low volume (the owner, 2 Dec)"
   }
  ]
 }

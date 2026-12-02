@@ -1751,7 +1751,7 @@
    "id": "mc-what-do-you-see",
    "line": "What Do You See?",
    "when": "The What Do You See opens, as its curtains part.",
-   "style": "Hype",
+   "style": "Upbeat",
    "from": "the game's title",
    "batch": "2 (2 Dec)",
    "needsName": false,
@@ -1762,9 +1762,16 @@
      "v": 1,
      "at": "2026-12-02 10:44",
      "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels.: What Do You See?",
+     "file": "mc-what-do-you-see.v1.mp3"
+    },
+    {
+     "v": 2,
+     "at": "2026-12-02 11:18",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Bright and upbeat, quick, keeping the show moving, a smile in the voice. Say it quicker. (the owner, 2 Dec): What Do You See?",
      "file": "mc-what-do-you-see.mp3"
     }
-   ]
+   ],
+   "also": "Say it quicker. (the owner, 2 Dec)"
   },
   {
    "n": 84,
@@ -1811,7 +1818,7 @@
    "id": "mc-secret-stakes",
    "line": "Secret Stakes!",
    "when": "The Secret Stakes opens, as its curtains part.",
-   "style": "Hype",
+   "style": "Upbeat",
    "from": "the game's title",
    "batch": "2 (2 Dec)",
    "needsName": false,
@@ -1822,21 +1829,28 @@
      "v": 1,
      "at": "2026-12-02 10:44",
      "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels.: Secret Stakes!",
+     "file": "mc-secret-stakes.v1.mp3"
+    },
+    {
+     "v": 2,
+     "at": "2026-12-02 11:18",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Bright and upbeat, quick, keeping the show moving, a smile in the voice. Short last vowel, no stretching. (the owner, 2 Dec): Secret Stakes!",
      "file": "mc-secret-stakes.mp3"
     }
-   ]
+   ],
+   "also": "Short last vowel, no stretching. (the owner, 2 Dec)"
   },
   {
    "n": 87,
    "id": "mc-don-t-say-the-same-as-me",
    "line": "Don't Say the Same as Me!",
    "when": "The Don't Say the Same as Me opens, as its curtains part.",
-   "style": "Hype",
+   "style": "Upbeat",
    "from": "the game's title",
    "batch": "2 (2 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-don-t-say-the-same-as-me.mp3",
-   "status": "made",
+   "status": "redo tomorrow",
    "versions": [
     {
      "v": 1,
@@ -1844,7 +1858,8 @@
      "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels.: Don't Say the Same as Me!",
      "file": "mc-don-t-say-the-same-as-me.mp3"
     }
-   ]
+   ],
+   "also": "Quick and punchy, no stretched words. (the owner, 2 Dec: too stretched)"
   },
   {
    "n": 88,
@@ -1951,12 +1966,12 @@
    "id": "mc-fool-me-twice",
    "line": "Fool Me Twice!",
    "when": "The Fool Me Twice opens, as its curtains part.",
-   "style": "Hype",
+   "style": "Upbeat",
    "from": "the game's title",
    "batch": "2 (2 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-fool-me-twice.mp3",
-   "status": "made",
+   "status": "redo tomorrow",
    "versions": [
     {
      "v": 1,
@@ -1971,7 +1986,7 @@
      "file": "mc-fool-me-twice.mp3"
     }
    ],
-   "also": "Excited, but stretch the words only a little, quick. (the owner, 2 Dec: way too stretched, a bit less)"
+   "also": "Quick and punchy, say every word short, no stretching at all. (the owner, 2 Dec: still too stretched)"
   },
   {
    "n": 94,
@@ -1996,14 +2011,14 @@
   {
    "n": 95,
    "id": "mc-the-losers-pick",
-   "line": "The losers pick!",
+   "line": "Losers, pick your next game!",
    "when": "The The losers pick opens, as its curtains part.",
-   "style": "Hype",
+   "style": "Teasing",
    "from": "the game's title",
    "batch": "2 (2 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-the-losers-pick.mp3",
-   "status": "made",
+   "status": "redo tomorrow",
    "versions": [
     {
      "v": 1,
@@ -2011,7 +2026,8 @@
      "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels.: The losers pick!",
      "file": "mc-the-losers-pick.mp3"
     }
-   ]
+   ],
+   "also": "Normal excitement, cheeky and quick. (the owner, 2 Dec: \"Losers, pick your next game!\")"
   },
   {
    "n": 96,
@@ -2223,7 +2239,7 @@
    "batch": "2 (2 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-how-many-can-you-name-place-your-bids.mp3",
-   "status": "made",
+   "status": "redo tomorrow",
    "versions": [
     {
      "v": 1,
@@ -2231,7 +2247,8 @@
      "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels.: How many can you name? Place your bids!",
      "file": "mc-how-many-can-you-name-place-your-bids.mp3"
     }
-   ]
+   ],
+   "also": "Say \"Place your bids!\" quick and short, no stretching. (the owner, 2 Dec)"
   },
   {
    "n": 107,
@@ -2358,12 +2375,12 @@
    "id": "mc-celebrities",
    "line": "Celebrities!",
    "when": "Straight after \"Round one!\" and the like, when the round's theme is Celebrities.",
-   "style": "Hype",
+   "style": "Upbeat",
    "from": "the theme's name",
    "batch": "2 (2 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-celebrities.mp3",
-   "status": "made",
+   "status": "redo tomorrow",
    "versions": [
     {
      "v": 1,
@@ -2371,19 +2388,20 @@
      "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels.: Celebrities!",
      "file": "mc-celebrities.mp3"
     }
-   ]
+   ],
+   "also": "Bright, quick; no stretching. (the owner, 2 Dec: too stretched)"
   },
   {
    "n": 114,
    "id": "mc-disney-pixar",
    "line": "Disney & Pixar!",
    "when": "Straight after \"Round one!\" and the like, when the round's theme is Disney & Pixar.",
-   "style": "Hype",
+   "style": "Upbeat",
    "from": "the theme's name",
    "batch": "2 (2 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-disney-pixar.mp3",
-   "status": "made",
+   "status": "redo tomorrow",
    "versions": [
     {
      "v": 1,
@@ -2391,7 +2409,8 @@
      "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels.: Disney & Pixar!",
      "file": "mc-disney-pixar.mp3"
     }
-   ]
+   ],
+   "also": "Friendly and bright, not over the top. (the owner, 2 Dec: no need for that much excitement)"
   },
   {
    "n": 115,
@@ -2438,12 +2457,12 @@
    "id": "mc-geek-gamer",
    "line": "Geek & Gamer!",
    "when": "Straight after \"Round one!\" and the like, when the round's theme is Geek & Gamer.",
-   "style": "Hype",
+   "style": "Upbeat",
    "from": "the theme's name",
    "batch": "2 (2 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-geek-gamer.mp3",
-   "status": "made",
+   "status": "redo tomorrow",
    "versions": [
     {
      "v": 1,
@@ -2451,7 +2470,8 @@
      "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels.: Geek & Gamer!",
      "file": "mc-geek-gamer.mp3"
     }
-   ]
+   ],
+   "also": "Friendly and bright, not over the top; just the words. (the owner, 2 Dec: he said \"huge excitement\" out loud; less excited)"
   },
   {
    "n": 118,
@@ -2478,12 +2498,12 @@
    "id": "mc-history",
    "line": "History!",
    "when": "Straight after \"Round one!\" and the like, when the round's theme is History.",
-   "style": "Hype",
+   "style": "Upbeat",
    "from": "the theme's name",
    "batch": "2 (2 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-history.mp3",
-   "status": "made",
+   "status": "redo tomorrow",
    "versions": [
     {
      "v": 1,
@@ -2491,7 +2511,8 @@
      "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels.: History!",
      "file": "mc-history.mp3"
     }
-   ]
+   ],
+   "also": "Short vowels, say \"History\" crisply, no stretching. (the owner, 2 Dec)"
   },
   {
    "n": 120,
@@ -2518,12 +2539,12 @@
    "id": "mc-know-the-host",
    "line": "Know the Host!",
    "when": "Straight after \"Round one!\" and the like, when the round's theme is Know the Host.",
-   "style": "Hype",
+   "style": "Upbeat",
    "from": "the theme's name",
    "batch": "2 (2 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-know-the-host.mp3",
-   "status": "made",
+   "status": "redo tomorrow",
    "versions": [
     {
      "v": 1,
@@ -2531,7 +2552,8 @@
      "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels.: Know the Host!",
      "file": "mc-know-the-host.mp3"
     }
-   ]
+   ],
+   "also": "Faster. (the owner, 2 Dec)"
   },
   {
    "n": 122,
@@ -2678,12 +2700,12 @@
    "id": "mc-sexy-time",
    "line": "Sexy Time!",
    "when": "Straight after \"Round one!\" and the like, when the round's theme is Sexy Time.",
-   "style": "Hype",
+   "style": "Teasing",
    "from": "the theme's name",
    "batch": "2 (2 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-sexy-time.mp3",
-   "status": "made",
+   "status": "redo tomorrow",
    "versions": [
     {
      "v": 1,
@@ -2691,7 +2713,8 @@
      "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels.: Sexy Time!",
      "file": "mc-sexy-time.mp3"
     }
-   ]
+   ],
+   "also": "Cheeky and flirty, a sexy wink in the voice, playful. (the owner, 2 Dec)"
   },
   {
    "n": 130,
@@ -2798,12 +2821,12 @@
    "id": "mc-quotes",
    "line": "Quotes!",
    "when": "Straight after \"Round one!\" and the like, when the round's theme is Quotes.",
-   "style": "Hype",
+   "style": "Upbeat",
    "from": "the theme's name",
    "batch": "2 (2 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-quotes.mp3",
-   "status": "made",
+   "status": "redo tomorrow",
    "versions": [
     {
      "v": 1,
@@ -2811,7 +2834,8 @@
      "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels.: Quotes!",
      "file": "mc-quotes.mp3"
     }
-   ]
+   ],
+   "also": "Pronounce it clearly: \"kwohts\". (the owner, 2 Dec: it sounded off)"
   },
   {
    "n": 136,
@@ -2836,14 +2860,14 @@
   {
    "n": 137,
    "id": "mc-click-safe-for-now",
-   "line": "Click. Safe… for now.",
+   "line": "Safe… for now.",
    "when": "Russian Roulette: an empty chamber.",
    "style": "Suspense",
    "from": "new",
    "batch": "2 (2 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-click-safe-for-now.mp3",
-   "status": "made",
+   "status": "redo tomorrow",
    "versions": [
     {
      "v": 1,
@@ -2851,7 +2875,8 @@
      "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Building excitement before a big reveal, like a game show host leaning towards the audience; bright and thrilling, never dark, never slow.: Click. Safe… for now.",
      "file": "mc-click-safe-for-now.mp3"
     }
-   ]
+   ],
+   "also": "(the owner, 2 Dec: no \"Click\")"
   },
   {
    "n": 138,

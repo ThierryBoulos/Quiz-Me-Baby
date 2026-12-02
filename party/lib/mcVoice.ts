@@ -16,7 +16,9 @@ let track: HTMLAudioElement | null = null, trackName: Track | null = null, waiti
 /* the track the screen wants now, even while Music is off: turned back on, it starts again */
 let wanted: Track | null = null;
 const fx = () => getSettings().fx ?? 1;   // (the sounds-and-music slider: the music and the cue, not the MC)
-const musicLevel = () => getSettings().volume * fx() * 0.4 * (speaking ? 0.3 : 1);
+/* each track's own level (the owner, 2 Dec: the lobby's much lower than the rest, the end of the night low) */
+const LEVEL: Partial<Record<Track, number>> = { lobby: 0.45, end: 0.6 };
+const musicLevel = () => getSettings().volume * fx() * 0.4 * (trackName ? LEVEL[trackName] ?? 1 : 1) * (speaking ? 0.3 : 1);
 function fade(a: HTMLAudioElement, to: number, ms: number, done?: () => void) {
   const from = a.volume, t0 = performance.now();
   const step = () => { const k = Math.min(1, (performance.now() - t0) / ms); a.volume = Math.max(0, Math.min(1, from + (to - from) * k)); if (k < 1) requestAnimationFrame(step); else done?.(); };
@@ -42,7 +44,7 @@ function silence() {
 const duck = () => { if (track) fade(track, musicLevel(), 300); if (cue) fade(cue, cueLevel(), 300); };
 
 /* ---- a piece played once over a moment (1 Dec: the kick-off show), louder than the background music, under the MC ---- */
-const CUES = { kickoff: "/sounds/mu-kickoff.b.mp3" } as const;   // (the owner's pick, B, made again at 8.5 s to match the longer show: 2 Dec)
+const CUES = { kickoff: "/sounds/mu-kickoff.d.mp3" } as const;   // (the owner's pick, D: B's style with a quick start and a real ending, 8.5 s: 2 Dec)
 let cue: HTMLAudioElement | null = null;
 const cueLevel = () => Math.min(1, getSettings().volume * fx() * 0.7 * (speaking ? 0.45 : 1));
 export function cuePlay(name: keyof typeof CUES) {
