@@ -38,7 +38,7 @@ function JoinPeek() {
       <span style={{ display: "block", transform: m.flip ? "scaleX(-1)" : undefined }}><Mascot kind={m.kind} color={m.color} size={54} /></span></span>))}</div>);
 }
 
-export function JoinForm({ initial }: { initial: string }) {
+export function JoinForm({ initial, removed }: { initial: string; removed?: boolean }) {
   const router = useRouter();
   const [code, setCode] = useState(cleanCode(initial));
   const [name, setName] = useState("");
@@ -123,6 +123,8 @@ export function JoinForm({ initial }: { initial: string }) {
       <section className="card">
         <JoinPeek />
         <h1>Join a game</h1>
+        {/* the host took this phone out of the game (the owner's words, 2 Dec); it can join again */}
+        {removed && <p className="text-14 text-center" role="status">The host has decided to remove you from the game. We hope to see you soon!</p>}
         <div>
           <div className="flex items-baseline justify-between min-h-[18px]">
             <label className="field-label !mb-0" htmlFor="room-code">Room code</label>

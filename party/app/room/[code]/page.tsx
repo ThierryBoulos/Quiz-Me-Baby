@@ -143,6 +143,8 @@ export default function PhoneRoom() {
      empty or gone (28 Oct: a player was sent to the join screen mid-game). So it renews the sign-in, reads
      the room again, and goes only if it still isn't there. */
   const gone = !!missing || !!(room && me && members.length && !mine);
+  const wasIn = useRef(false);
+  if (mine) wasIn.current = room?.status !== "done";
   const goneRef = useRef(gone);
   goneRef.current = gone;
   useEffect(() => {
@@ -161,7 +163,9 @@ export default function PhoneRoom() {
         await new Promise((r) => setTimeout(r, 2500));
         if (!goneRef.current) return;
       }
-      if (live && goneRef.current && document.visibilityState === "visible") router.replace("/join?code=" + code);
+      /* (in the room before, the night not over: the host took me out (the room then hides from me too); the join
+         screen says so: 2 Dec) */
+      if (live && goneRef.current && document.visibilityState === "visible") router.replace("/join?code=" + code + (wasIn.current ? "&removed=1" : ""));
     }, 2500);
     return () => { live = false; clearTimeout(t); };
   }, [gone, code, router]);
@@ -282,9 +286,17 @@ export default function PhoneRoom() {
     if (error) throw new Error(error.message);
   });
   /* the host: a ghost or a prankster off the line-up (they can join again with the code) */
+  /* a removed captain's armband goes to the teammate who joined first after them; with nobody else on the team, it
+     stays with no captain (the owner, 2 Dec) */
   const remove = (m: Member) => window.confirm(`Remove ${m.name} from the game?`) && act(async () => {
     const { error } = await sb().from("members").delete().eq("room", code).eq("user_id", m.user_id);
     if (error) throw new Error(error.message);
+    if (m.role !== "captain" || m.team == null) return;
+    const next = members.filter((x) => x.team === m.team && x.user_id !== m.user_id && x.role === "player")
+      .sort((x, y) => x.joined_at.localeCompare(y.joined_at))[0];
+    if (!next) return;
+    const { error: e2 } = await sb().from("members").update({ role: "captain" }).eq("room", code).eq("user_id", next.user_id);
+    if (e2) throw new Error(e2.message);
   });
   /* (8 Nov) mid-game, a host is told what happens to the night without them */
   const hostGoes = (many ? "The night waits until someone taps Be the host." : "The captains carry on, and the game checks the answers, until someone takes over as the host.");
@@ -294,16 +306,17 @@ export default function PhoneRoom() {
 
   /* the armband moved without me asking (a captain's phone was away): say so, once */
   const [note, setNote] = useState<string | null>(null);
-  const was = useRef<{ role?: string; team?: number | null }>({});
+  const was = useRef<{ role?: string; team?: number | null; cap?: string }>({});
   useEffect(() => {
     if (!mine) return;
     const w = was.current, mid = room?.status === "playing", mineSelf = Date.now() - self.current < 8000;
     if (mid && w.role && w.team === mine.team && w.role !== mine.role && !mineSelf) {
       const cap = members.find((m) => m.team === mine.team && m.role === "captain");
-      if (mine.role === "captain") setNote("You're your team's captain now: their phone was away. You type the answers.");
+      const outCap = !!w.cap && w.cap !== me && !members.some((m) => m.user_id === w.cap);   // (the host took the captain out)
+      if (mine.role === "captain") setNote(outCap ? "You're your team's captain now. You type the answers." : "You're your team's captain now: their phone was away. You type the answers.");
       else if (w.role === "captain" && cap) setNote(`Your phone was away, so ${iso(cap.name)} took over as captain. They can step down to hand it back.`);
     }
-    was.current = { role: mine.role, team: mine.team };
+    was.current = { role: mine.role, team: mine.team, cap: members.find((m) => m.team === mine.team && m.role === "captain")?.user_id };
   }, [mine, members, room?.status]);
   useEffect(() => { if (!note) return; const t = setTimeout(() => setNote(null), 9000); return () => clearTimeout(t); }, [note]);
 
