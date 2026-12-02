@@ -9,7 +9,7 @@
    hearts, "Do not disturb". */
 import { cloneElement, type ReactNode, type SVGProps } from "react";
 import type React from "react";
-import { Crown } from "./Crown";
+import { CROWN_VB, Crown, CrownArt } from "./Crown";
 
 /* where the thing sits on the mascot: in its hand, on its head, over its face, above it, in front of it */
 export type Slot = "hand" | "head" | "face" | "eyes" | "above" | "front";
@@ -52,7 +52,8 @@ export const GAME_CHEERS: GameCheer[] = [
   { key: "stakes", name: "All in", slot: "hand", move: "throw", fx: "cash", say: "All in!", draw: () => <S>{[0, 1, 2, 3].map((i) => <g key={i}><ellipse cx="20" cy={32 - i * 6} rx="12" ry="4" fill={["#ff4d82", "#31c9f7", "#3ddc84", GOLD][i]} stroke={INK} strokeWidth="1" /><ellipse cx="20" cy={32 - i * 6} rx="5" ry="1.6" fill="none" stroke="#fff" strokeWidth="1" strokeDasharray="1.5 1.5" /></g>)}</S> },
   { key: "battle", name: "Boxing gloves", slot: "hand", move: "throw", say: "K.O.!", draw: (c) => <S><path d="M10 10 Q10 2 20 2 Q32 2 32 14 Q32 24 22 26 L12 26 Q8 26 8 20 Z" fill={c} stroke={INK} strokeWidth="1.4" /><rect x="10" y="26" width="14" height="10" rx="2" fill={IVORY} stroke={INK} strokeWidth="1.2" /></S> },
   { key: "comeback", name: "The cape", slot: "above", move: "spin", say: "We're back!", draw: (c) => <S><path d="M8 4 H32 L36 38 Q20 32 4 38 Z" fill={c} stroke={INK} strokeWidth="1.2" opacity=".95" /><path d="M14 4 Q20 10 26 4" fill="none" stroke={GOLD} strokeWidth="2" /></S> },
-  { key: "sudden", name: "The crown", slot: "head", move: "pose", fx: "sparkle", draw: () => <S vb="0 0 40 24"><path d="M3 22 L5 6 L13 14 L20 3 L27 14 L35 6 L37 22 Z" fill={GOLD} stroke="#8a6a0a" strokeWidth="1.2" /><circle cx="20" cy="16" r="2.4" fill="#ff4d82" /><circle cx="11" cy="18" r="1.8" fill="#31c9f7" /><circle cx="29" cy="18" r="1.8" fill="#3ddc84" /></S> },
+  /* (the one crown, components/Crown.tsx: worn, wornOf fits it to each head; this drawing only where it's drawn on its own) */
+  { key: "sudden", name: "The crown", slot: "head", move: "pose", fx: "sparkle", draw: () => <S vb={CROWN_VB}><CrownArt id="gcCrown" /></S> },
   /* ---- the themes (a question round's) ---- */
   { key: "t:90s Kids", name: "Boombox", slot: "hand", move: "bob", fx: "notes", draw: () => <S><rect x="2" y="12" width="36" height="22" rx="3" fill="#b18cff" stroke={INK} strokeWidth="1.2" /><circle cx="11" cy="24" r="6" fill={INK} /><circle cx="29" cy="24" r="6" fill={INK} /><circle cx="11" cy="24" r="2.4" fill={GOLD} /><circle cx="29" cy="24" r="2.4" fill={GOLD} /><path d="M10 12 V6 H30 V12" fill="none" stroke={INK} strokeWidth="2" /></S> },
   { key: "t:Acronyms", name: "LOL", slot: "above", move: "hop", draw: () => <S vb="0 0 60 22">{["L", "O", "L"].map((l, i) => <g key={i}><rect x={2 + i * 19} y="2" width="17" height="18" rx="2" fill={["#ff4d82", GOLD, "#31c9f7"][i]} stroke={INK} strokeWidth="1" /><text x={10.5 + i * 19} y="16" textAnchor="middle" fontSize="13" fontWeight="900" fill={INK} fontFamily="Arial Black, sans-serif">{l}</text></g>)}</S> },

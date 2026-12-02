@@ -2107,6 +2107,10 @@ html[data-motion="off"] .moment { display: none; }
    --tw-d, how far it goes, to just off its left (components/Moments.tsx across), in the stage's px; so it isn't cut
    at the stage's edge: 2 Dec, the owner, "across the entire screen… not half of it") */
 .moment.mo-none { overflow: visible; }
+/* (the screen moving on while it rolls: the tumbleweed, its dust and its gust fade out at once, 0.2 s, components/Moments.tsx
+   LEAVE_MS: never over the next screen, 2 Dec, the owner) */
+.moment.mo-leave { animation: moLeave .2s ease-out forwards; }
+@keyframes moLeave { to { opacity: 0; } }
 @keyframes moRoll {
   0% { transform: translate(var(--tw-a, 1340px), 0); animation-timing-function: cubic-bezier(.2,.6,.4,1); }
   12% { transform: translate(calc(var(--tw-a, 1340px) + var(--tw-d, -1510px) * .1192), -34px); animation-timing-function: cubic-bezier(.6,0,.8,.4); }
