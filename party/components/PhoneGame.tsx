@@ -1,7 +1,7 @@
 "use client";
 import { motionOff } from "./Marquee";
 import { twoDone } from "./TwoResults";
-import { DishBarPhone, dishOfTwo, useDishBarShow } from "./DishBar";
+import { DishBarPhone, dishOfTwo, useDishBarShow, useDishNextHold } from "./DishBar";
 import { dishPlan } from "@/lib/dishBar";
 import { useRevealHold, WatchTv } from "./WatchTv";
 import { useNoTv } from "./NoTv";
@@ -322,13 +322,13 @@ function HostGameBody({ pub, secret: raw, send, busy, fire = send }: { pub: Pub;
         onPick: (nv: boolean) => { const id = type === "ui/flip" ? (pub.calls || []).find((c) => c.team === t)?.id : null; if (type === "ui/flip" && id == null) return;
           setPicked((c) => ({ ...c, [k]: nv })); setTimeout(() => setPicked((c) => { if (!(k in c)) return c; const n = { ...c }; delete n[k]; return n; }), 8000); fire(type === "ui/flip" ? { type, id, v: nv } : { type, t, v: nv }); } }; })} />;
   /* a results screen: exactly what the players see, and the host's button */
-  const resultHeld = useTwoHold(pub);
+  const resultHeld = useTwoHold(pub), dishHeld = useDishNext2(pub);
   const Results = ({ children, act }: { children: React.ReactNode; act?: Send }) => (
     <div className="flex flex-col gap-4 flex-1">
       <OnScreen pub={pub} />
       <Result pub={pub} host act={act} />
       {/* (the host sees the result at once; Next waits until the TV has shown it, so it can't be skipped by mistake) */}
-      {resultHeld ? <p className="text-center text-13 text-[var(--color-ink-3)]" role="status">Next comes up once the TV has shown it.</p> : children}
+      {resultHeld ? NEXT_WAITS : children}
     </div>);
   /* (short, small and gold, side by side: the owner, 11 Nov) */
   const Exit = () => (
@@ -716,7 +716,7 @@ function HostGameBody({ pub, secret: raw, send, busy, fire = send }: { pub: Pub;
             </div>
             <button className="btn" disabled={busy} onClick={() => send({ type: mk + "/award", w: "split" })}>A point each</button>
           </div>
-        </>) : <Main label="Next" move={{ type: mk + "/done" }} />}
+        </>) : dishHeld ? NEXT_WAITS : <Main label="Next" move={{ type: mk + "/done" }} />}
       </div>);
     /* (as with 3 to 8 teams: the map with its key, the clock under it, the answer card with what's accepted, who has
        answered and what they sent; Pause, Change map, Show hint, Reveal now: 24 Nov, the owner. Held sideways: the
@@ -995,6 +995,14 @@ function useTwoHold(pub: Pub) {
   const dish = sc === "dishSummary" ? dishOfTwo(pub) : null, dishAt = dish ? dishPlan(dish).winLand - 1.5 : null;
   return useRevealHold(holdKey, (foolAt ?? dishAt ?? twoDone(won)) + 0.3);
 }
+
+/* the Cocktail or Dish's result, with a TV: Next waits until the cocktail bar's points have landed (components/DishBar.tsx) */
+function useDishNext2(pub: Pub) {
+  const d = pub.screen === "dishSummary" ? dishOfTwo(pub) : null;
+  return useDishNextHold(d ? `${pub.screen}:${pub.r}` : null, d);
+}
+/* (in Next's place meanwhile) */
+const NEXT_WAITS = <p className="text-center text-13 text-[var(--color-ink-3)]" role="status">Next comes up once the TV has shown it.</p>;
 
 /* part: "pill" is only how your team did (it goes at the top of the phone, above the question), "rest" the result without it */
 /* host: the host's phone sees the result at once; everyone else gets "Eyes on the TV" while the TV reveals it (the owner,
@@ -1676,7 +1684,9 @@ function CaptainGameBody({ pub, me, members, code, hold = false }: { pub: Pub; m
   /* (Russian Roulette: Next on a reveal spins the barrel again, so it says Spin) */
   const spinNext = sc === "rouletteReveal" && (pub.mini?.leg ?? 0) < (pub.mini?.of ?? 0);
   const next = nohost && (mayNext || sc === "battleReview") && pub.nextBy ? (spinNext ? ["Spin", "ui/next"] as [string, string] : NEXT_LABEL[sc]) : undefined;
-  const showNext = !!next && sc !== "sudden";
+  /* (the Cocktail or Dish's result: Next waits until the TV's cocktail bar has shown it, as the host's does) */
+  const dishHeld = useDishNext2(pub);
+  const showNext = !!next && sc !== "sudden" && !dishHeld;
   /* no host: a new question (flag, landmark…) if both captains agree, while nobody has answered this one */
   const swapWord = sc === "dishQ" ? (pub.dish?.kind || "dish").toLowerCase() : SWAP_WORDS[sc];
   /* (an answer already in no longer stops it, every game: 23 Nov, the owner; only while a team that buzzed is answering) */
@@ -1887,6 +1897,7 @@ function CaptainGameBody({ pub, me, members, code, hold = false }: { pub: Pub; m
       {showNext && next && sc !== "majorityIntro" && (
         <button className="btn btn-gold btn-lg btn-block mt-auto dock" disabled={busy || (next[0] === "Spin" && spinTap.pending)}
           onClick={() => { if (next[0] === "Spin") spinTap.press(); void nxt({ type: next[1] }); }}>{next[0] === "Spin" && spinTap.pending ? SPINNING : next[0]}</button>)}
+      {next && dishHeld && NEXT_WAITS}
       {nohost && mayNext && pub.nextBy && sc === "sudden" && !pub.sudden?.ready && <button className="btn btn-gold btn-lg btn-block mt-auto dock" disabled={busy} onClick={() => void nxt({ type: "sudden/go" })}>Start</button>}
       {pub.nextBy && !lead && open && <p className="text-center text-13 text-[var(--color-ink-3)]">{pub.nextBy} hasn&rsquo;t tapped it, so you can.</p>}
       {pub.nextBy && !lead && !open && sc !== DECIDED && !TIE_SCREENS.includes(sc) && sc !== "battleReview" && <WaitingFor pub={pub} />}

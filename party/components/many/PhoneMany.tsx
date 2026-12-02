@@ -61,7 +61,7 @@ import { lastGameM, lastId } from "@/lib/lastRound";
 import { LOSERS_SCREENS, LosersPhone } from "../LosersPick";
 import { FinalShowPhone, useFinalShow } from "../FinalShow";
 import { StandoffPhoneShow, useStandoff } from "../Standoff";
-import { DishBarPhone, dishOfMany, useDishBarShow } from "../DishBar";
+import { DishBarPhone, dishOfMany, useDishBarShow, useDishNextHold } from "../DishBar";
 import { PhoneMomentsMany, PhonePeeks } from "../PhoneStage";
 import { AwardShelf } from "../AwardShelf";
 import { reactScreenMany } from "@/lib/react";
@@ -273,6 +273,9 @@ function PhoneManyBody({ pub, me, code, members = [] }: { pub: PubMany; me: Memb
   const cbLine = cb ? cbTopWatch(listNames(cb.teams.filter((t) => !cb.out[t]).map((t) => T[t].name))) : "";
   /* a game's result waits on the phones while the TV reveals it, last place first (the owner, 31 Oct) */
   const held = useRevealHold(sc === "summary" && g && pub.summary ? `${g.key}:${g.index}` : null, pub.summary ? resultDone(pub) + 0.3 : 0);
+  /* (the Cocktail or Dish's result: the host's Next waits a little longer, until the TV's cocktail bar has its points in
+     the totals: components/DishBar.tsx, 2 Dec) */
+  const dishD = g?.key === "dish" ? dishOfMany(pub) : null, dishHeld = useDishNextHold(dishD && g ? `${g.key}:${g.index}` : null, dishD);
 
   /* what's on screen, close up: the flag, the photo, the question, and the clock. It can't be selected or copied */
   const OnScreen = ({ small }: { small?: boolean }) => sc !== "q" || !g ? null : (
@@ -501,7 +504,7 @@ function PhoneManyBody({ pub, me, code, members = [] }: { pub: PubMany; me: Memb
         {pub.contest ? <p className="text-center text-13 text-[var(--color-ink-3)] mt-auto" role="status">Next comes back once you&rsquo;ve ruled on the contest.</p>
           : <Main label={g.key === "roulette" && g.leg < g.of ? "Spin" : "Next"} on={() => move("m/next")} flat={g.key === "stakes"} />}
       </>)}
-      {host && sc === "summary" && (<><Summary />{g?.key === "majority" && <WhoSaidWhat log={pub.mrLog} teams={T} />}{/* the host's Next waits with the result, so a tap can't skip the TV's reveal (the owner, 1 Nov) */}{!held && <Main label="Next" on={() => move("m/next")} />}</>)}
+      {host && sc === "summary" && (<><Summary />{g?.key === "majority" && <WhoSaidWhat log={pub.mrLog} teams={T} />}{/* the host's Next waits with the result, so a tap can't skip the TV's reveal (the owner, 1 Nov) */}{!held && (dishHeld ? <p className="text-center text-13 text-[var(--color-ink-3)]" role="status">Next comes up once the TV has shown it.</p> : <Main label="Next" on={() => move("m/next")} />)}</>)}
       {host && sc === "final" && (<>
         <Final />
         <div className="mt-auto flex flex-col gap-2">

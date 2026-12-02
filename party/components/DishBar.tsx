@@ -23,6 +23,7 @@ import { MANY_COLORS } from "@/lib/many/logic";
 import type { PubMany } from "@/lib/many/view";
 import type { Pub } from "@/lib/game";
 import { playSound } from "@/lib/sound";
+import { useRevealHold } from "./WatchTv";
 
 export type DishBarData = {
   teams: { name: string; color: string; total: number }[];   // total: the night's, with this game's points in
@@ -252,6 +253,13 @@ export function useDishBarShow(id: string | null, on: boolean, d: DishBarData | 
     return () => clearTimeout(t);
   }, [on, id]);   // eslint-disable-line react-hooks/exhaustive-deps
   return show;
+}
+/* with a TV, the Next on the result (the host's; with no host, the captain's) waits until the bar's points have landed
+   in the totals, so a tap can't cut the winner's moment short (2 Dec: a Next 2 s in had the TV move on with the
+   glasses still pouring). With no TV nothing waits here: the bar covers every phone, Next and all, for its length.
+   key: this result (a new key, a new wait); d null: nothing to wait for */
+export function useDishNextHold(key: string | null, d: DishBarData | null) {
+  return useRevealHold(d ? key : null, d ? dishPlan(d).counted + 0.3 : 0);
 }
 export function DishBarPhone({ d, me, hold }: { d: DishBarData; me?: number | null; hold?: boolean }) {
   const wide = useWide();
