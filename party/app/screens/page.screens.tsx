@@ -33,6 +33,7 @@ import { MyTeam } from "@/components/PhoneMascot";
 import { SkipCard, SoundCard } from "@/components/GameControls";
 import { CaptainBar, FlaggedRow, HostRow, PanelTabs, SoundVolume, Teams2, type PanelTab } from "@/components/NamePanel";
 import { Kickoff } from "@/components/Kickoff";
+import { LeadTwerk } from "@/components/LeadTwerk";
 import type { Pub } from "@/lib/game";
 import { AgreeCard } from "@/components/PhoneGame";
 
@@ -117,6 +118,14 @@ export default function Screens() {
   if (mode[0] === "kick" || mode[0] === "kickph") {
     const k = Number(mode[1] || 2), teams = Array.from({ length: k }, (_, t) => ({ name: t % 2 ? "MMMMMMMMMMMMMM" : "WWWWWWWWWWWWWW", color: MANY_COLORS[t] }));
     return mode[0] === "kick" ? <TvStage><div className="ko-tv"><Kickoff teams={teams} hold /></div></TvStage> : <div className="ko-ph"><Kickoff teams={teams} phone hold /></div>;
+  }
+  /* (2 Dec) the lead change's twerk, its last picture: twerk:k on the TV, twerkph:k on a phone with no TV (twerk:k:play:
+     as it plays); the widest names (12 letters at most), the last team taking first place from the first */
+  if (mode[0] === "twerk" || mode[0] === "twerkph") {
+    const k = Number(mode[1] || 2), rows = Array.from({ length: k }, (_, t) => ({ team: t, name: t % 2 ? "MMMMMMMMMMMM" : "WWWWWWWWWWWW", color: MANY_COLORS[t],
+      before: t === 0 ? 20 : t === k - 1 ? 18 : 10 - t, score: t === 0 ? 21 : t === k - 1 ? 24 : 12 - t }));
+    return mode[0] === "twerk" ? <TvStage><div className="tw-tv"><LeadTwerk rows={rows} hold={mode[2] !== "play"} /></div></TvStage>
+      : <main className="screen"><div className="tw-ph"><LeadTwerk rows={rows} fit hold={mode[2] !== "play"} /></div></main>;
   }
   if (mode[0] === "lobby") {
     const k = Number(mode[1]);

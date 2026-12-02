@@ -2,6 +2,9 @@
 
 Cleared each morning once the owner has the report.
 
+## 2 Dec
+- The lead change twerk (the owner's pick: B, the crown juggle; components/LeadTwerk.tsx, played by components/Leaderboard.tsx): right after the leaderboard, when one team alone has taken first place from another, the new leader's mascot drops onto the podium and twerks (the bottom part of its body), the crown juggled onto its head, NEW LEADER and its name, the others reacting along the bottom, a bright moving background, 4.3 s; on the TV (phones: "Look at the TV"), with no TV on every phone (sideways: the TV's picture); its music mu-twerk B and a lead change line unless the MC said one in the last minute (lib/mcVoice.ts); motion off: its last picture for 2 s. Screen check: twerk:2/3/8 (TV), twerkph:2/3/8 (phones)
+
 ## 1 Dec
 - The kick-off show (the owner's pick: B, the roll call, with the Quiz Me Baby sign, a lively moving background): once a night right after Start, before "Tonight"; TV (2 teams, 3-8) and with no TV every phone; its music (mu-kickoff, a until the owner picks), the MC's "Are you ready to Quiz Me, Baby?!" and "Let's go!" (that line left the night's welcomes); components/Kickoff.tsx, lib/mcVoice.ts cuePlay; screens kick:2/3/8, kickph:2/8; saved nights 96/97 (welcome line only)
 - Fix, no TV: "Play without TV" tapped right after the room opens kept its no-TV mark only by luck: the TV's count of questions left could land just after and wipe it, and the phone running the game then waited for a TV ("The TV hasn't answered"). The TV's lobby writes now keep the mark (components/NoTv.tsx markNoTv, useKeepNoTv, both engines). Found recording the kick-off with no TV; checked in a real game after.

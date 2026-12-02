@@ -1,0 +1,193 @@
+/* ==== THE LEAD CHANGE TWERK (components/LeadTwerk.tsx; 2 Dec, the owner's pick: option B, the crown juggle) ====
+   As drawn on the ideas page (its twerk.css: the parts every option shares and B's own), with the game's mascots: the
+   eyes are "g.eyes" here. Sizes in cqw of the picture's width (the TV's 16:9; the phone's 100 by 216.67). */
+.tw-tv { position: absolute; inset: 0; z-index: 84; animation: twFade var(--tw, 4.3s) linear both; }
+.tw-ph { position: fixed; inset: 0; z-index: 70; animation: twFade var(--tw, 4.3s) linear both; }
+@keyframes twFade { 0% { opacity: 0; } 4%, 94% { opacity: 1; } 100% { opacity: 0; } }
+.twerk { --display: var(--font-display); --body: var(--font-body); --gold: #f5c518; position: absolute; inset: 0; overflow: hidden; isolation: isolate; container-type: inline-size; color: #fff; line-height: 1.5; }
+.twerk .tw-box { position: absolute; inset: 0; container-type: inline-size; z-index: 1; }
+/* a phone with no TV: the whole screen; the picture as big as fits, standing on the bottom (held sideways: the TV's) */
+.twerk.tw-fit .tw-box { inset: auto; left: 50%; bottom: 0; width: min(100%, 177.78dvh); aspect-ratio: 16 / 9; transform: translateX(-50%); }
+.twerk.tw-fit.phone .tw-box { width: min(100%, 46.15dvh); aspect-ratio: 100 / 216.67; }
+.twerk.tw-fit .floor { left: -100vw; right: -100vw; }
+.twerk .tw-o > .msc { position: relative; display: block; }
+.twerk .msc .mo.sm { display: inline; }
+/* its last picture, still (motion off, the screen check) */
+.twerk.hold *, .twerk.hold *::before, .twerk.hold *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; }
+html[data-motion="off"] .tw-tv, html[data-motion="off"] .tw-ph { animation: none; }
+.twerk .twk { position: absolute; z-index: 3; }
+.twerk .twk > svg { display: block; width: 100%; height: auto; overflow: visible; transform-origin: 50% 100%; }
+.twerk .tw-bum, .twerk .tw-wob, .twerk .tw-ck, .twerk .tw-top, .twerk .tw-legs, .twerk .tw-arm, .twerk .tw-ml, .twerk .tw-sh { transform-box: fill-box; }
+.twerk .tw-bum, .twerk .tw-wob, .twerk .tw-ck { transform-origin: 50% 8%; }
+.twerk .tw-top, .twerk .tw-legs { transform-origin: 50% 100%; }
+.twerk .tw-arm.l { transform-origin: 70% 5%; } .twerk .tw-arm.r { transform-origin: 30% 5%; }
+.twerk .tw-sh { transform-origin: 50% 50%; }
+.twerk .tw-ml { opacity: 0; }
+.go.twerk .tw-bum { animation: twPop .25s ease-in-out var(--t0) var(--n); }
+.go.twerk .tw-wob { animation: twWob .5s ease-in-out var(--t0) var(--n2); }
+.go.twerk .tw-ck.l { animation: twCk .25s ease-in-out var(--t0) var(--n); }
+.go.twerk .tw-ck.r { animation: twCk .25s ease-in-out calc(var(--t0) + .125s) var(--n); }
+.go.twerk .tw-top { animation: twTop .5s ease-in-out var(--t0) var(--n2); }
+.go.twerk .tw-legs { animation: twKnee .25s ease-in-out var(--t0) var(--n); }
+.go.twerk .tw-arm.l { animation: twRoofL .25s ease-in-out var(--t0) var(--n); }
+.go.twerk .tw-arm.r { animation: twRoofR .25s ease-in-out var(--t0) var(--n); }
+.go.twerk .tw-ml { animation: twMl .25s linear var(--t0) var(--n); }
+.go.twerk .tw-sh { animation: twShadow .25s ease-in-out var(--t0) var(--n); }
+@keyframes twPop { 0%, 100% { transform: translateY(0) scale(1.05, .95); } 50% { transform: translateY(-17%) scale(.97, 1.05); } }
+@keyframes twWob { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
+@keyframes twCk { 0%, 100% { transform: translateY(0) scale(1, 1); } 50% { transform: translateY(-11%) scale(1.04, .93); } }
+@keyframes twTop { 0%, 100% { transform: rotate(3deg); } 50% { transform: rotate(-3deg); } }
+@keyframes twKnee { 0%, 100% { transform: scaleY(.93); } 50% { transform: scaleY(1.03); } }
+@keyframes twRoofL { 0%, 100% { transform: rotate(6deg); } 50% { transform: translateY(-7%) rotate(-9deg); } }
+@keyframes twRoofR { 0%, 100% { transform: rotate(-6deg); } 50% { transform: translateY(-7%) rotate(9deg); } }
+@keyframes twMl { 0%, 100% { opacity: 0; } 50% { opacity: .95; } }
+@keyframes twShadow { 0%, 100% { transform: scaleX(1.06); } 50% { transform: scaleX(.9); } }
+
+/* the others: their reactions, each at its own --rt (sad at --st) */
+.twerk .tw-o { position: absolute; z-index: 4; }
+.twerk .tw-o > .msc { width: 100%; transform-origin: 50% 100%; }
+.twerk .tw-o .hd { position: absolute; top: 43%; width: 15%; height: 17%; border-radius: 50%; background: var(--c2); box-shadow: inset -.15cqw -.15cqw 0 rgba(0,0,0,.25); opacity: 0; z-index: 2; }
+.twerk .tw-o .hd.l { left: 31.8%; --hx: -190%; } .twerk .tw-o .hd.r { left: 53.2%; --hx: 190%; }
+.twerk .tw-o .mo.big, .twerk .tw-o .mo.fr, .twerk .tw-o .mo.op { display: inline; opacity: 0; }
+.twerk .tw-o .mo.big { transform-box: fill-box; transform-origin: 50% 0; }
+.twerk .tw-o .bod > g:not([class]), .twerk .tw-o .bod > g.eyes { transform-box: fill-box; transform-origin: 50% 55%; }
+.twerk .tw-crn { position: absolute; left: 31%; top: 7%; width: 38%; z-index: 3; line-height: 0; }
+.twerk .tw-crn svg { display: block; width: 100%; height: auto; overflow: visible; }
+/* the jaw drops (literally), the eyes pop */
+.go.twerk .rx-jaw .mo.sm { animation: twOff .01s linear var(--rt) both; }
+.go.twerk .rx-jaw .mo.big { animation: twJaw .45s cubic-bezier(.3,1.6,.5,1) var(--rt) both; }
+.go.twerk .rx-jaw .bod > g:not([class]), .go.twerk .rx-jaw .bod > g.eyes { animation: twEyes .3s cubic-bezier(.3,1.6,.5,1) var(--rt) both; }
+/* hands over the eyes, then peeking */
+.go.twerk .rx-eyes .hd { animation: twCover .35s ease-out var(--rt) both, twPeek .35s ease-in-out calc(var(--rt) + .9s) 4 alternate; }
+.go.twerk .rx-eyes .mo.sm { animation: twOff .01s linear var(--rt) both; }
+.go.twerk .rx-eyes .mo.op { animation: twOn .01s linear var(--rt) both; }
+/* fainting: over backwards, eyes shut */
+.go.twerk .rx-faint > .msc { animation: twFaint .6s cubic-bezier(.5,0,.8,.6) var(--rt) both; }
+.go.twerk .rx-faint .lid { animation: twShut .01s linear var(--rt) both; }
+.go.twerk .rx-faint .mo.sm { animation: twOff .01s linear var(--rt) both; }
+.go.twerk .rx-faint .mo.op { animation: twOn .01s linear var(--rt) both; }
+/* sad (the old leader): a frown, half-shut eyes, its rain cloud */
+.go.twerk .rx-sad .fx.cloud { animation: twPopIn .35s cubic-bezier(.3,1.6,.5,1) var(--st) both; }
+.go.twerk .rx-sad .drop { animation: mscRain .7s linear infinite; }
+.go.twerk .rx-sad .mo.sm { animation: twOff .01s linear var(--st) both; }
+.go.twerk .rx-sad .mo.fr { animation: twOn .01s linear var(--st) both; }
+.go.twerk .rx-sad .lid { animation: twHalf .2s ease var(--st) both; }
+/* (jaw first, then sad) */
+.go.twerk .rx-jaw.rx-sad .mo.big { animation: twJaw .45s cubic-bezier(.3,1.6,.5,1) var(--rt) both, twOff .01s linear var(--st) forwards; }
+.go.twerk .rx-jaw.rx-sad .bod > g:not([class]), .go.twerk .rx-jaw.rx-sad .bod > g.eyes { animation: twEyes .3s cubic-bezier(.3,1.6,.5,1) var(--rt) both, twUnEyes .25s ease var(--st) forwards; }
+@keyframes twOff { to { opacity: 0; } }
+@keyframes twOn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes twFadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes twJaw { 0% { opacity: 0; transform: scaleY(.3); } 1% { opacity: 1; } 100% { opacity: 1; transform: scaleY(2.1); } }
+@keyframes twEyes { to { transform: scale(1.3); } }
+@keyframes twUnEyes { to { transform: none; } }
+@keyframes twCover { 0% { opacity: 0; transform: translate(var(--hx), 130%); } 30% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+@keyframes twPeek { from { opacity: 1; transform: none; } to { opacity: 1; transform: translate(calc(var(--hx) * .22), 25%); } }
+@keyframes twFaint { 0% { transform: none; } 35% { transform: rotate(calc(var(--fr, -88deg) * -.12)); } 100% { transform: translateY(6%) rotate(var(--fr, -88deg)); } }
+@keyframes twShut { to { transform: scaleY(1); } }
+@keyframes twHalf { to { transform: scaleY(.55); } }
+@keyframes twPopIn { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
+.twerk .flash { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 30; pointer-events: none; }
+@keyframes twFlash { 0% { opacity: .8; } 100% { opacity: 0; } }
+.twerk .tag { display: inline-block; font: 800 1.5cqw/1 var(--body); letter-spacing: .16em; text-transform: uppercase; color: #15172a; background: var(--gold); padding: .6cqw 1.2cqw; border-radius: 99cqw; white-space: nowrap; }
+.twerk.phone .tag { font-size: 3.6cqw; padding: 1.4cqw 2.8cqw; }
+.twerk .floor { position: absolute; left: 0; right: 0; bottom: 0; height: 9cqw; background: linear-gradient(#1a2152, #0c1030); border-top: .3cqw solid rgba(245,197,24,.22); }
+.twerk.phone .floor { height: 44cqw; }
+
+/* (from A: the landing, the squash and the lettering, a letter at a time, each letter rattling) */
+@keyframes twLand { 0% { transform: translateY(1.6cqw) scale(1.02); } 100% { transform: none; } }
+@keyframes twSquash { 0% { transform: scale(1.12, .82); } 60% { transform: scale(.96, 1.05); } 100% { transform: none; } }
+.twerk-B .nm .big .w { display: inline-block; white-space: nowrap; }
+.twerk-B .nm .big .l { display: inline-block; opacity: 0; }
+@keyframes twLetIn { from { opacity: 0; transform: translateY(-140%); } to { opacity: 1; transform: none; } }
+@keyframes twRattle { 0%, 100% { transform: none; } 30% { transform: translateY(-10%) rotate(-6deg); } 65% { transform: translateY(5%) rotate(5deg); } }
+/* B · the crown juggle: the old leader on the podium; the new leader drops out of the sky and sits on it; the crown
+   shoots up, comes down on the twerking bottom, three bounces, onto its head */
+/* (the background: bright, always moving: a wheel of the game's colours turning slowly, light rays turning the other way,
+   a drifting pattern of dots, soft shapes floating and changing shape; a little darker round the edges) */
+.twerk-B { background: #ff4d82; }
+.twerk-B .bgx { position: absolute; inset: 0; overflow: hidden; z-index: 0; }
+.twerk-B .bgx .hue, .twerk-B .bgx .rays { position: absolute; left: 50%; top: 50%; width: 260cqw; height: 260cqw; margin: -130cqw 0 0 -130cqw; border-radius: 50%; }
+.twerk-B .bgx .hue { background: conic-gradient(#ff4d82, #ff9a3c, #ffd23f, #2dd4bf, #a97cff, #ff4d82); animation: twSpin 9s linear infinite; }
+.twerk-B .bgx .rays { background: repeating-conic-gradient(rgba(255,255,255,.24) 0 6deg, transparent 6deg 18deg); animation: twSpin 16s linear infinite reverse; }
+.twerk-B .bgx .dots { position: absolute; left: -5cqw; top: -5cqw; right: -5cqw; bottom: -5cqw; opacity: .5;
+  background: radial-gradient(circle, rgba(255,255,255,.75) 0 .4cqw, transparent .5cqw) 0 0 / 5cqw 5cqw; animation: twDots 2s linear infinite; }
+.twerk-B .bgx .blob { position: absolute; width: var(--s); aspect-ratio: 1; margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2); background: var(--bc); opacity: .5;
+  border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; animation: twBlob var(--d) ease-in-out var(--dl) infinite alternate; }
+.twerk-B .bgx::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(255,255,255,.18), transparent 45%, rgba(40,8,70,.38) 100%); }
+@keyframes twSpin { to { transform: rotate(360deg); } }
+@keyframes twDots { to { transform: translate(5cqw, 5cqw); } }
+@keyframes twBlob { 0% { transform: translate(0, 0) rotate(0) scale(1); border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; }
+  50% { transform: translate(3cqw, -2cqw) rotate(60deg) scale(1.15, .9); border-radius: 64% 36% 41% 59% / 58% 63% 37% 42%; }
+  100% { transform: translate(-2cqw, 3cqw) rotate(130deg) scale(.9, 1.12); border-radius: 37% 63% 52% 48% / 36% 47% 53% 64%; } }
+.twerk-B .qk { position: absolute; inset: 0; }
+/* (the one who faints lands lying on the floor, not through it) */
+.go.twerk-B .rx-faint > .msc { animation-name: twFaintB; }
+@keyframes twFaintB { 0% { transform: none; } 35% { transform: rotate(calc(var(--fr, -88deg) * -.12)); } 100% { transform: translateY(-30%) rotate(var(--fr, -88deg)); } }
+.go.twerk-B .qk { animation: twLand .35s ease-out .6s; }
+.twerk-B .pod { position: absolute; bottom: 0; z-index: 2; display: grid; place-items: center; border-radius: 1cqw 1cqw 0 0; background: linear-gradient(#ffe27a, #f5c518 55%, #c99a0c); box-shadow: inset 0 .5cqw 0 rgba(255,255,255,.4), 0 0 4cqw rgba(245,197,24,.25); font: 400 6cqw/1 var(--display); color: #15172a; }
+.twerk-B.phone .pod { font-size: 13cqw; border-radius: 2cqw 2cqw 0 0; }
+.twerk-B .shad { position: absolute; width: 0; height: 0; z-index: 2; }
+.twerk-B .shad::before { content: ""; position: absolute; left: -15cqw; bottom: -1.2cqw; width: 30cqw; height: 2.4cqw; border-radius: 50%; background: rgba(0,0,0,.6); opacity: 0; }
+.twerk-B.phone .shad::before { left: -34cqw; width: 68cqw; height: 5cqw; bottom: -2.5cqw; }
+.go.twerk-B .shad::before { animation: twShad .6s ease-in both, twOff .1s linear .6s forwards; }
+@keyframes twShad { 0% { opacity: 0; transform: scale(.1); } 100% { opacity: 1; transform: scale(1); } }
+.go.twerk-B .twk { animation: twFall .26s cubic-bezier(.6,0,1,.6) .34s both; }
+@keyframes twFall { from { transform: translateY(-62cqw); } to { transform: none; } }
+.go.twerk-B.phone .twk { animation-name: twFallP; }
+@keyframes twFallP { from { transform: translateY(-140cqw); } to { transform: none; } }
+.go.twerk-B .twk > svg { animation: twSquash .3s ease-out .6s; }
+.twerk-B .old { transform: translate(var(--dx), var(--dy)); }
+.go.twerk-B .old { animation: twSlide 2s ease-in-out both; }
+@keyframes twSlide { 0%, 60% { transform: translate(var(--dx), var(--dy)); } 72% { transform: translate(calc(var(--dx) * .45), calc(var(--dy) - 2cqw)); } 84%, 100% { transform: none; } }
+.go.twerk-B .old > .msc { animation: twFlat 2.1s linear both; }
+@keyframes twFlat { 0%, 27% { transform: none; } 29%, 83% { transform: scale(1.55, .16); } 89% { transform: scale(.85, 1.25); } 94% { transform: scale(1.08, .92); } 100% { transform: none; } }
+.go.twerk-B .old .arm.l { animation: mscWaveL .3s ease-in-out 0s 2 alternate; }
+.go.twerk-B .old .pu { animation: twLookUp .2s ease .2s both, twLookDown .2s ease 1.9s forwards; }
+@keyframes twLookUp { to { transform: translateY(-3.5px); } }
+@keyframes twLookDown { to { transform: translateY(2.5px); } }
+.go.twerk-B .old .mo.sm { animation: twOff .01s linear .3s both; }
+.go.twerk-B .old .mo.op { animation: twOn .01s linear .3s both, twOff .01s linear 1.95s forwards; }
+.go.twerk-B .old .tw-crn.c1 { animation: twLaunch .45s cubic-bezier(.2,.7,.4,1) .6s both; }
+@keyframes twLaunch { 85% { opacity: 1; } to { transform: translateY(-60cqw) rotate(400deg); opacity: 0; } }
+.go.twerk-B.phone .old .tw-crn.c1 { animation-name: twLaunchP; }
+@keyframes twLaunchP { 85% { opacity: 1; } to { transform: translateY(-160cqw) rotate(400deg); opacity: 0; } }
+.twerk-B .twk .tw-crn.c2 { left: 39%; width: 22%; top: -170%; z-index: 4; }
+.go.twerk-B .twk .tw-crn.c2 { animation: twJuggle 2.25s linear 1s both; }
+@keyframes twJuggle {
+  0% { top: -170%; transform: rotate(-20deg); animation-timing-function: ease-in; }
+  15.6% { top: 46%; transform: rotate(-8deg); animation-timing-function: ease-out; }
+  27.6% { top: 17%; transform: rotate(12deg); animation-timing-function: ease-in; }
+  40% { top: 46%; transform: rotate(-6deg); animation-timing-function: ease-out; }
+  54.2% { top: 0%; transform: rotate(-14deg); animation-timing-function: ease-in; }
+  68.9% { top: 46%; transform: rotate(0deg); animation-timing-function: ease-out; }
+  84.4% { top: -40%; transform: rotate(400deg); animation-timing-function: ease-in; }
+  100% { top: 5.5%; transform: rotate(720deg); } }
+.twerk-B .ding { position: absolute; left: 50%; top: 11%; width: 34%; aspect-ratio: 1; margin-left: -17%; border-radius: 50%; opacity: 0; z-index: 3; pointer-events: none;
+  background: repeating-conic-gradient(rgba(255,229,138,.95) 0 6deg, transparent 6deg 30deg); -webkit-mask: radial-gradient(circle, transparent 30%, #000 32% 62%, transparent 64%); mask: radial-gradient(circle, transparent 30%, #000 32% 62%, transparent 64%); }
+.go.twerk-B .ding { animation: twDing .65s ease-out 3.25s both; }
+/* (a boing each time the crown lands on its bottom) */
+.twerk-B .bnc { position: absolute; left: 50%; top: 50%; width: 30%; aspect-ratio: 2 / 1; margin-left: -15%; opacity: 0; z-index: 3; pointer-events: none;
+  background: repeating-conic-gradient(from -90deg at 50% 100%, rgba(255,255,255,.95) 0 5deg, transparent 5deg 22deg); -webkit-mask: radial-gradient(circle at 50% 100%, transparent 38%, #000 40% 68%, transparent 70%); mask: radial-gradient(circle at 50% 100%, transparent 38%, #000 40% 68%, transparent 70%); }
+.go.twerk-B .bnc { animation: twBnc .3s ease-out 1.35s, twBnc .3s ease-out 1.9s, twBnc .3s ease-out 2.55s; }
+@keyframes twBnc { 0% { opacity: 1; transform: translateY(-60%) scale(.5); } 100% { opacity: 0; transform: translateY(-60%) scale(1.3); } }
+@keyframes twDing { 0% { opacity: 0; transform: translateY(-50%) scale(.3); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-50%) scale(1.6); } }
+.twerk-B .boof { position: absolute; width: 0; height: 0; z-index: 5; }
+.twerk-B .boof::before { content: ""; position: absolute; left: -27cqw; top: -10cqw; width: 54cqw; height: 20cqw; opacity: 0;
+  background: repeating-conic-gradient(rgba(255,255,255,.9) 0 3deg, transparent 3deg 18deg); -webkit-mask: radial-gradient(closest-side, transparent 62%, #000 65% 88%, transparent 92%); mask: radial-gradient(closest-side, transparent 62%, #000 65% 88%, transparent 92%); }
+.twerk-B.phone .boof::before { left: -50cqw; top: -20cqw; width: 100cqw; height: 40cqw; }
+.go.twerk-B .boof::before { animation: twBoof .45s ease-out .6s both; }
+@keyframes twBoof { 0% { opacity: 0; transform: scale(.4); } 15% { opacity: 1; } 100% { opacity: 0; transform: scale(1.25); } }
+.twerk-B .nm { position: absolute; left: 59cqw; right: 2cqw; top: 7cqw; text-align: center; z-index: 6; }
+.go.twerk-B .nm .tag { animation: twPopIn .45s cubic-bezier(.3,1.5,.5,1) 1s both; }
+.twerk-B .nm .big { margin-top: 1.6cqw; font: 400 calc(7.6cqw * var(--k, 1))/1 var(--display); text-transform: uppercase; color: #fff; text-shadow: .45cqw .45cqw 0 #2083a1; }
+/* (on the bright ground: a dark outline round the letters and the tag) */
+.twerk-B .nm .big { text-shadow: .22cqw 0 0 #15172a, -.22cqw 0 0 #15172a, 0 .22cqw 0 #15172a, 0 -.22cqw 0 #15172a, .16cqw .16cqw 0 #15172a, -.16cqw -.16cqw 0 #15172a, .16cqw -.16cqw 0 #15172a, -.16cqw .16cqw 0 #15172a, .6cqw .6cqw 0 #2083a1, .8cqw .8cqw 0 #15172a; }
+.twerk-B .nm .tag { box-shadow: 0 0 0 .25cqw #15172a; }
+.twerk-B.phone .nm .tag { box-shadow: 0 0 0 .5cqw #15172a; }
+/* (the name as in A: a letter at a time, each letter rattling) */
+.go.twerk-B .nm .big .l { animation: twLetIn .3s cubic-bezier(.3,1.6,.5,1) calc(1.2s + var(--j) * .05s) both, twRattle .25s linear calc(1.5s + var(--j) * .03s) 7; }
+.twerk-B.phone .nm { left: 3cqw; right: 3cqw; top: 5cqw; }
+.twerk-B.phone .nm .big { font-size: calc(16.5cqw * var(--k, 1)); margin-top: 2.5cqw; text-shadow: .45cqw 0 0 #15172a, -.45cqw 0 0 #15172a, 0 .45cqw 0 #15172a, 0 -.45cqw 0 #15172a, .32cqw .32cqw 0 #15172a, -.32cqw -.32cqw 0 #15172a, .32cqw -.32cqw 0 #15172a, -.32cqw .32cqw 0 #15172a, 1.2cqw 1.2cqw 0 #2083a1, 1.6cqw 1.6cqw 0 #15172a; }
+/* (its last picture: what has flown off and faded is gone) */
+.twerk.hold .boof, .twerk.hold .old .tw-crn.c1, .twerk.hold .ding, .twerk.hold .bnc { display: none; }

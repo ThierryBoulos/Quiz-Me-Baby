@@ -44,7 +44,9 @@ function silence() {
 const duck = () => { if (track) fade(track, musicLevel(), 300); if (cue) fade(cue, cueLevel(), 300); };
 
 /* ---- a piece played once over a moment (1 Dec: the kick-off show), louder than the background music, under the MC ---- */
-const CUES = { kickoff: "/sounds/mu-kickoff.d.mp3" } as const;   // (the owner's pick, D: B's style with a quick start and a real ending, 8.5 s: 2 Dec)
+/* (the kick-off: the owner's pick, D: B's style with a quick start and a real ending, 8.5 s: 2 Dec; the lead change's
+   twerk: the owner's pick, B, the playground chant over a trap beat, 4 s: data/voice/sounds.json, 2 Dec) */
+const CUES = { kickoff: "/sounds/mu-kickoff.d.mp3", twerk: "/sounds/mu-twerk.b.mp3" } as const;
 let cue: HTMLAudioElement | null = null;
 const cueLevel = () => Math.min(1, getSettings().volume * fx() * 0.7 * (speaking ? 0.45 : 1));
 export function cuePlay(name: keyof typeof CUES) {
@@ -57,9 +59,13 @@ export function cuePlay(name: keyof typeof CUES) {
 
 /* ---- the MC ---- */
 let queue: string[] = [], cur: HTMLAudioElement | null = null;
+/* the lines said lately, and when (the lead change's twerk stays quiet when the MC has just said a new leader) */
+const said: { id: string; at: number }[] = [];
+export const mcSaidLately = (ids: string[], ms: number) => said.some((x) => ids.includes(x.id) && Date.now() - x.at < ms);
 function next() {
   const id = queue.shift();
   if (!id) { cur = null; speaking = false; duck(); return; }
+  said.push({ id, at: Date.now() }); if (said.length > 20) said.shift();
   const a = new Audio(`/voice/mc/${id}.mp3`); a.volume = Math.min(1, getSettings().volume * 1.15); cur = a;
   if (!speaking) { speaking = true; duck(); }
   const after = () => { if (cur === a) { cur = null; setTimeout(next, 250); } };

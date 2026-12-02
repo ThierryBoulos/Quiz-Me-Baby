@@ -21,7 +21,7 @@ export const MascotPicks = Picks.Provider;
 export const useMascot = (t: number) => mascotOf(useContext(Picks), t);
 
 /* shade a team's colour: f < 0 darker, f > 0 lighter */
-function shade(hex: string, f: number) {
+export function shade(hex: string, f: number) {
   const h = hex.replace("#", ""), n = parseInt(h.length === 3 ? h.split("").map((c) => c + c).join("") : h, 16);
   if (!Number.isFinite(n)) return hex;
   const m = (c: number) => Math.round(f < 0 ? c * (1 + f) : c + (255 - c) * f);
@@ -39,6 +39,9 @@ const SHAPES: { body: string; top: string; cream?: boolean; one?: boolean }[] = 
   { body: "M50 22 C80 22 90 48 90 68 C90 92 72 100 50 100 C28 100 10 92 10 68 C10 48 20 22 50 22Z", top: "", one: true },
   { body: "M50 24 C78 24 86 48 86 68 C86 92 70 100 50 100 C30 100 14 92 14 68 C14 48 22 24 50 24Z", top: "M14 56 Q-6 40 2 22 Q14 38 20 46Z M86 56 Q106 40 98 22 Q86 38 80 46Z" },
 ];
+
+/* a mascot's own outline and what sits on its top (the lead change's twerk draws it from behind: components/LeadTwerk.tsx) */
+export const mascotShape = (kind: number) => SHAPES[((kind % MASCOT_COUNT) + MASCOT_COUNT) % MASCOT_COUNT];
 
 export function Mascot({ kind, color, mood = "idle", size = 80, delay = 0, className, style, label, wear }: {
   kind: number; color: string; mood?: Mood; size?: number; delay?: number; className?: string; style?: CSSProperties; label?: string;
