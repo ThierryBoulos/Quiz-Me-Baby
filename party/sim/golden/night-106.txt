@@ -1,0 +1,46 @@
+0.00 room lobby
+1.25 room playing
+1.25 roundIntro | 1 | 0-0 |  |  | 
+5.00 roundIntro | 2 | 0-0 |  |  | 
+6.75 ask | 3 | 0-0 |  |  | 
+8.50 steal | 4 | 0-0 |  |  | 
+10.25 answer | 5 | 0-0 |  |  | 
+12.00 answer | 5 | 1-0 |  | Call changed: Lions +1 point. | 
+13.00 ask | 6 | 1-0 |  | Call changed: Lions +1 point. | 
+14.75 answer | 7 | 1-1 |  | Owls +1 point | 
+15.75 answer | 7 | 1-1 |  |  | 
+16.50 answer | 7 | 1-1 |  | The host keeps the call. | 
+17.50 roundScore | 8 | 1-1 |  | The host keeps the call. | 
+18.50 roundIntro | 9 | 1-1 |  | The host keeps the call. | 
+19.25 ask | 10 | 1-1 |  | The host keeps the call. | 
+21.00 answer | 11 | 2-1 |  | Lions +1 point | 
+22.00 ask | 12 | 2-1 |  | Lions +1 point | 
+23.75 answer | 13 | 2-2 |  | Owls +1 point | 
+24.75 roundScore | 14 | 2-2 |  | Owls +1 point | 
+25.50 roundIntro | 15 | 2-2 |  | Owls +1 point | 
+27.50 ask | 16 | 2-2 |  | Owls +1 point | 
+29.25 steal | 17 | 2-2 |  | Owls +1 point | 
+31.00 answer | 18 | 2-3 |  | Owls +1 point — steal | 
+32.00 answer | 18 | 2-3 |  |  | 
+32.75 answer | 18 | 3-2 |  | Call changed: Lions +1 point. | 
+33.75 ask | 19 | 3-2 |  | Call changed: Lions +1 point. | 
+35.50 answer | 20 | 3-4 |  | Owls +2 points | 
+36.50 roundScore | 21 | 3-4 |  | Owls +2 points | 
+37.25 roundIntro | 22 | 3-4 |  | Owls +2 points | 
+38.25 ask | 23 | 3-4 |  | Owls +2 points | 
+40.00 steal | 24 | 3-4 |  | Owls +2 points | 
+41.75 answer | 25 | 3-4 |  | Owls +2 points | 
+42.75 answer | 25 | 3-4 |  |  | 
+43.50 answer | 25 | 4-4 |  | Call changed: Lions +1 point. | 
+44.50 ask | 26 | 4-4 |  | Call changed: Lions +1 point. | 
+46.25 answer | 27 | 4-5 |  | Owls +1 point | 
+47.25 answer | 27 | 4-5 |  |  | 
+49.00 roundScore | 28 | 4-5 |  |  | 
+(the scores set tied, 5-5)
+50.00 roundScore | 28 | 5-5 |  | The host set the scores: ⁨Lions⁩ 5, ⁨Owls⁩ 5. | 
+50.75 sudden | 29 | 5-5 |  | The host set the scores: ⁨Lions⁩ 5, ⁨Owls⁩ 5. | 
+51.75 sudden | 30 | 5-5 |  | The host set the scores: ⁨Lions⁩ 5, ⁨Owls⁩ 5. | 
+(said out loud: the host agrees with Lions)
+53.50 final | 31 | 6-5 |  | The host set the scores: ⁨Lions⁩ 5, ⁨Owls⁩ 5. | 
+(…final: ok)
+recap: {"margin":1,"sudden":true,"leadChanges":4,"steals":[0,0],"minis":[0,0],"chart":[[0,0],[0,0],[1,0],[1,1],[2,1],[2,2],[2,3],[3,2],[3,4],[4,4],[4,5],[5,5],[6,5]],"segs":[{"label":"R1","pts":[[1,0],[1,1]]},{"label":"R2","pts":[[2,1],[2,2]]},{"label":"R3","pts":[[2,3],[3,2],[3,4]]},{"label":"R4","pts":[[4,4],[4,5],[5,5]]},{"label":"Sudden death","pts":[[6,5]]}],"awards":[{"t":"Down to the wire","who":"Settled in sudden death","team":0}]}

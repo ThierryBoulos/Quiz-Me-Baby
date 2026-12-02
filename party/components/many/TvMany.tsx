@@ -354,7 +354,7 @@ function Sent({ pub, column, mascots, roomy }: { pub: PubMany; column?: boolean;
 function FlagRowsMany({ pub, size, delay, callsAt, mascots }: { pub: PubMany; size: "tv" | "phone"; delay?: (i: number) => React.CSSProperties; callsAt?: number; mascots?: boolean }) {
   const R = pub.reveal!, say = pub.game?.key === "say";
   return <TeamCalls teams={shownTeams(pub)} size={size} delay={delay} callsAt={callsAt} ok={(i) => R.ok?.[i]} typed={(i) => R.typed?.[i]} pts={(i) => R.pts?.[i]} places={(i) => (say ? null : R.places?.[i])}
-    word={say ? (i) => sayWord(R.ok?.[i], R.typed?.[i], R.why?.[i]) : undefined} mascots={mascots} />;
+    word={say ? (i) => sayWord(R.ok?.[i], R.typed?.[i], R.why?.[i]) : undefined} mascots={mascots} aloud={(i) => pub.heard?.[i] === false} />;
 }
 
 /* a game's name in lines that fit its stretch of the chart (a capital about 0.7 of the size wide, with the spacing) */

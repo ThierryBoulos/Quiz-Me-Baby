@@ -6,11 +6,12 @@
 import { motionOff } from "../Marquee";
 import { useEffect, useState, type ReactNode } from "react";
 import { Clock } from "../Clock";
-import { Board, FlagImg } from "../GameParts";
+import { Board, FlagImg, RulingPicker } from "../GameParts";
+import { WrongAloud } from "../TeamCalls";
 import { MapView } from "../MapView";
 import { PinMap } from "../PinMap";
 import { sendAction, sendDraft, sb } from "@/lib/supabase";
-import { possEnd, showKm, showNum, type LatLon } from "@/lib/game";
+import { poss, possEnd, showKm, showNum, type LatLon } from "@/lib/game";
 import { QMB } from "@/lib/engine";
 import type { Member } from "@/lib/room";
 import type { PubMany, SecretMany } from "@/lib/many/view";
@@ -50,7 +51,7 @@ import { SkSub, StakesBet, StakesHostBets, StakesPhone } from "../Stakes";
 import { FoolFact, FoolHostCard, FoolOptions, FoolPredict, FoolRevealAll, FoolStatus, foolAwardList, foolVotes, ownIndex } from "../Fool";
 import { FOOL_MAX } from "@/lib/fool";
 import { SeeCredit, SeePicture, SeeTicks, seeWho } from "../See";
-import { outOf } from "@/lib/see";
+import { HEARD_HOST, outOf } from "@/lib/see";
 import { SK_TOP_CAP, SK_TOP_PLAYER, SK_TOP_REVEAL, skBetLine, skLevelWord, skRevealPill, skSumPill } from "@/lib/stakes";
 import { WaitMascot } from "../PhoneMascot";
 import { GameEndReact } from "../Reactions";
@@ -362,7 +363,7 @@ function PhoneManyBody({ pub, me, code, members = [] }: { pub: PubMany; me: Memb
       return skRevealPill(!!R.ok?.[mine], !!R.typed?.[mine], lv, d); }
     const v = R.pts?.[mine] ?? 0, p = R.places?.[mine];
     if (v > 0) return { text: `Your team: ${p ? place(p) + " · " : ""}+${v}`, tone: "ok" };
-    if (typedKey(g.key)) { const x = R.typed?.[mine]; if (!x) return { text: "Your team: no answer", tone: "mid" };
+    if (typedKey(g.key)) { const x = R.typed?.[mine]; if (!x) return pub.heard?.[mine] === false ? { text: "Your team: wrong", tone: "no" } : { text: "Your team: no answer", tone: "mid" };
       if (R.ok?.[mine] === false) return { text: g.key === "say" ? `Your team: ${sayWord(false, x, R.why?.[mine]).toLowerCase()}` : "Your team: wrong", tone: "no" }; }
     if (g.key === "pin" && !R.pins?.[mine]) return { text: "Your team: no pin", tone: "mid" };
     if (g.key === "closest" && R.nums?.[mine] == null) return { text: "Your team: no answer", tone: "mid" };
@@ -375,7 +376,7 @@ function PhoneManyBody({ pub, me, code, members = [] }: { pub: PubMany; me: Memb
       .sort((a, b) => (pl(a) ?? 99) - (pl(b) ?? 99) || far(a) - far(b) || (R.ok?.[a] ? 0 : 1) - (R.ok?.[b] ? 0 : 1) || a - b);
     const rows: RRow[] = idx.map((i) => {
       const base = { team: i, name: T[i].name, color: T[i].color, letter: LETTERS[i], place: pl(i), me: i === mine, end: <Pts n={R.pts?.[i]} /> };
-      if (typedKey(g.key)) { const x = R.typed?.[i]; return { ...base, val: x ?? "No answer", ok: x ? R.ok?.[i] ?? null : null,
+      if (typedKey(g.key)) { const x = R.typed?.[i], said = !x && pub.heard?.[i] === false; return { ...base, val: x ?? (said ? <WrongAloud /> : "No answer"), ok: x || said ? R.ok?.[i] ?? null : null,
         sub: g.key === "say" && x && R.ok?.[i] === false ? sayWord(false, x, R.why?.[i]) : g.key === "roulette" && rr?.rev ? rrRowSub(rr.draw[i]?.theme, rrLevelWord(rr.rev.level[i]), R.ok?.[i], rr.rev.answer[i]) : undefined }; }
       if (g.key === "closest") { const n = R.nums?.[i], off = R.off?.[i]; return { ...base, val: n == null ? "No answer" : showNum(n), sub: n == null ? undefined : off === 0 ? "Spot on!" : `Off by ${showNum(off ?? 0)}` }; }
       if (g.key === "pin") return { ...base, val: R.pins?.[i] ? showKm(R.off?.[i] ?? 0) : "No pin" };
@@ -475,8 +476,14 @@ function PhoneManyBody({ pub, me, code, members = [] }: { pub: PubMany; me: Memb
               /* (what each team sent, under its name, the moment it's in, as with 2 teams: 23 Nov, the owner) */
               const x = typedKey(g.key) ? secret.typed?.[i] : g.key === "closest" && secret.nums?.[i] != null ? showNum(secret.nums[i]!) : null;
               return { key: i, name: t.name, color: t.color, dot: <Dot t={i} color={t.color} size={14} />, lit: !!(pub.sent[i] || bz),
-                typed: x ? <div className="text-14 font-bold leading-snug pl-[22px] break-words"><bdi>{x}</bdi></div> : null,
+                typed: x ? <div className="text-14 font-bold leading-snug pl-[22px] break-words"><bdi>{x}</bdi></div>
+                  : pub.heard?.[i] === false ? <div className="text-14 leading-snug pl-[22px]"><WrongAloud /></div> : null,
                 statusColor: out ? "var(--color-no)" : on ? "var(--color-ok)" : "var(--color-ink-3)", status: g.key === "majority" ? MAJ.count(pub.mrAnswered?.[i]?.[0] ?? 0, pub.mrAnswered?.[i]?.[1] ?? 0) : out ? "✗ out" : bz ? "buzzed!" : BZ ? "can buzz" : on ? "✓ in" : "waiting" }; })} />); })()}
+        {/* (said out loud: the host's Right or Wrong from the buzz, no need to type; once it's typed, the game checks it,
+           as with 2 teams: 2 Dec, the owner) */}
+        {BZ && BZ.buzz != null && !secret.typed?.[BZ.buzz] && !pub.sent[BZ.buzz] && (() => { const b = BZ.buzz; return (<>
+          <p className="text-center text-13 text-[var(--color-ink-2)]">{HEARD_HOST}</p>
+          <RulingPicker value={null} busy={busy} label={`Rule on ${poss(T[b]?.name ?? "")} answer`} onPick={(v) => move("m/heard", { t: b, v })} /></>); })()}
         {/* the same controls as with two teams: Pause, Change question, Reveal now (the 4 Nov audit, 3.11) */}
         {/* (after the answer and the list, not docked over them: the band covered the answer card and the list of who's
            in, the owner, 12 Nov; as with two teams, where these were never docked) */}
@@ -499,7 +506,7 @@ function PhoneManyBody({ pub, me, code, members = [] }: { pub: PubMany; me: Memb
               (components/HostCalls.tsx) */}
           <HostCalls say={g.key === "say"} calls={T.map((t, i) => ({ i, t })).filter(({ i }) => !(g.only && !g.only.includes(i)) && !cb?.out[i]).map(({ i, t }) => {
             const v = flips[`${pub.qid}|${i}`] ?? R.ok?.[i];
-            return { t: i, name: t.name, color: t.color, typed: R.typed?.[i], value: v, app: R.app?.[i], neg: g.key === "say" ? SAY.why[R.why?.[i] || ""] : undefined,
+            return { t: i, name: t.name, color: t.color, typed: R.typed?.[i], value: v, app: R.app?.[i], aloud: pub.heard?.[i] === false, neg: g.key === "say" ? SAY.why[R.why?.[i] || ""] : undefined,
               sub: g.key === "roulette" && rr?.rev ? <div className="text-13 text-[var(--color-ink-2)] leading-snug">{rr.draw[i]?.theme} · {rrLevelWord(rr.rev.level[i])} · Answer: <b><bdi>{rr.rev.answer[i]}</bdi></b></div>
                 : g.key === "stakes" && sk?.rev ? <SkSub rev={sk.rev} t={i} /> : undefined,
               onPick: (nv: boolean) => { setFlips((f) => ({ ...f, [`${pub.qid}|${i}`]: nv })); move("m/flip", { t: i, v: nv }); } }; })} /></>
@@ -575,7 +582,7 @@ function PhoneManyBody({ pub, me, code, members = [] }: { pub: PubMany; me: Memb
           const go = () => { const t = text.trim(); if (!t || early) return; void send("answer", { text: t, k: `${pub.qid}|q` }).then((ok) => { if (ok) setSentTxt(t); }); };
           return (<>
           <p className="text-center font-bold text-18 text-balance" role="status" style={{ color: out ? "var(--color-no)" : me2 ? "var(--color-gold)" : bz != null ? "var(--color-ink-3)" : undefined }}>
-            {out ? (sentMine ? `Wrong. You’re ${oo}.` : `Time’s up. You’re ${oo}.`) : me2 ? (sentMine || sentTxt ? "Answer sent. The game checks it." : <>{S.by && S.by !== me.name ? "Your team" : "You"} buzzed! Say it out loud and type it.</>)
+            {out ? (sentMine || (mine != null && pub.heard?.[mine] === false) ? `Wrong. You’re ${oo}.` : `Time’s up. You’re ${oo}.`) : me2 ? (sentMine || sentTxt ? "Answer sent. The game checks it." : <>{S.by && S.by !== me.name ? "Your team" : "You"} buzzed! Say it out loud and type it.</>)
               : bz != null ? <><bdi>{T[bz]?.name}</bdi> buzzed</> : "Know it? BUZZ!"}</p>
           {!out && bz == null && !typing && <BuzzPad color={col} buzzed={buzzed} disabled={busy} buzz={() => { setBuzzed(true); void send("buzz", {}).then((ok) => { if (!ok) setBuzzed(false); }); }} />}
           {typing && (
@@ -634,7 +641,7 @@ function PhoneManyBody({ pub, me, code, members = [] }: { pub: PubMany; me: Memb
         {BZ && mine != null && !notIn && (() => { const S = BZ, out = bzOut(mine), bz = S.buzz ?? null, col = T[mine]?.color, oo = outOf(g.key); return (<>
           <p className="text-center font-bold text-18 text-balance" role="status" style={{ color: out ? "var(--color-no)" : bz === mine ? "var(--color-gold)" : bz != null ? "var(--color-ink-3)" : undefined }}>
             {/* (the 2-team words: 23 Nov, the owner) */}
-            {out ? (sentMine ? `Your team guessed wrong: ${oo}.` : `Time’s up. You’re ${oo}.`) : bz === mine ? <>{S.by && S.by !== me.name ? "Your team" : "You"} buzzed! Say it out loud: your captain types it.</>
+            {out ? (sentMine || pub.heard?.[mine] === false ? `Your team guessed wrong: ${oo}.` : `Time’s up. You’re ${oo}.`) : bz === mine ? <>{S.by && S.by !== me.name ? "Your team" : "You"} buzzed! Say it out loud: your captain types it.</>
               : bz != null ? <><bdi>{T[bz]?.name}</bdi> buzzed</> : "Know it? BUZZ!"}</p>
           {!out && bz == null && <BuzzPad color={col} buzzed={buzzed} disabled={busy} buzz={() => { setBuzzed(true); void send("buzz", {}).then((ok) => { if (!ok) setBuzzed(false); }); }} />}
         </>); })()}

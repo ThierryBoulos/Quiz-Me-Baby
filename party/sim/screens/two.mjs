@@ -42,6 +42,8 @@ export async function dumpTwo(load) {
       if (pub.screen === "seeQ" && pub.buzz != null) k = k.replace(".paused", "") + ".buzz";
       /* (the Cocktail or Dish too: a team has buzzed, 2 Dec, the buzz peek) */
       else if (pub.screen === "dishQ" && pub.buzz != null) k = k.replace(".paused", "") + ".buzz";
+      /* (and the Airport: the host's Right or Wrong for what's said out loud, 2 Dec) */
+      else if (pub.screen === "airportQ" && pub.buzz != null) k = k.replace(".paused", "") + ".buzz";
       else if (pub.screen === "seeQ" && pub.out?.some(Boolean)) k += ".out";
       /* ...and its reveal both ways: a team got it, nobody did */
       if (pub.screen === "seeReveal" && pub.see?.rev) k += pub.see.rev.who != null ? ".won" : ".none";
@@ -90,5 +92,25 @@ export async function dumpTwo(load) {
     if (fin) { const sc = Math.max(...fin.pub.teams.map((t) => t.score)); fin.pub.teams.forEach((t) => { t.score = sc; }); fin.pub.winner = null;
       got[`${tag}.final.extra.tied.a`] = fin; }
   }
+  /* said out loud (2 Dec, the owner): with a host, the team that buzzed said it and the host turned it down, nothing
+     typed: "Wrong answer" in italic grey where the typed answer would be. Lions' (the phones' team): out of the picture
+     or board while the question's still up, then at each buzzer game's reveal; sudden death's last question too */
+  for (const [k, kind] of [["h.seeQ.see.out", "q"], ["h.airportQ.airport", "q"], ["h.seeReveal.see.won", "rev"], ["h.seeReveal.see.none", "rev"], ["h.airportReveal.airport", "rev"]]) {
+    const c = copy(k + ".z") || copy(k + ".a"); if (!c) continue;
+    const t = kind === "q" ? (c.pub.out?.[0] ? 0 : c.pub.out?.[1] ? 1 : 0) : (c.pub.reveal?.ok?.[0] ? 1 : 0);
+    c.pub.heard = [null, null]; c.pub.heard[t] = false;
+    if (kind === "q") { c.pub.out = [...(c.pub.out || [false, false])]; c.pub.out[t] = true; if (c.pub.see) c.pub.see.out = [...c.pub.out]; c.pub.sent = [...(c.pub.sent || [false, false])]; c.pub.sent[t] = false; if (c.pub.buzz === t) c.pub.buzz = null; }
+    else if (c.pub.reveal) { c.pub.reveal.typed = [...(c.pub.reveal.typed || [null, null])]; c.pub.reveal.typed[t] = null; c.pub.reveal.ok = [...(c.pub.reveal.ok || [null, null])]; c.pub.reveal.ok[t] = false;
+      if (c.pub.reveal.app) { c.pub.reveal.app = [...c.pub.reveal.app]; c.pub.reveal.app[t] = false; } }
+    if (c.secret?.typed) { c.secret.typed = [...c.secret.typed]; c.secret.typed[t] = null; }
+    got[`${k.replace(/\.(won|none|out)$/, "")}.extra.aloud${/\.won$/.test(k) ? "" : /\.none$/.test(k) ? "2" : ""}.a`] = c;
+  }
+  const dr = copy("h.dishReveal.dish.z") || copy("h.dishReveal.dish.a");
+  if (dr) { const w = dr.pub.reveal?.w, t = w === 0 ? 1 : 0;
+    dr.pub.calls = [...(dr.pub.calls || []).filter((c) => c.team !== t), { id: "d9", team: t, text: "", ok: false, aloud: true, done: true }];
+    got["h.dishReveal.dish.extra.aloud.a"] = dr; }
+  const sd = copy("hsd.sudden.q.z") || copy("hsd.sudden.q.a") || copy("hsd.sudden.out.a");
+  if (sd) { sd.pub.calls = [{ id: "s0", team: 0, text: "", ok: false, aloud: true, note: "last question", done: true }, { id: "s1", team: 1, text: "", ok: false, aloud: true, note: "last question", done: true }];
+    got["hsd.sudden.extra.aloud.a"] = sd; }
   return got;
 }

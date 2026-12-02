@@ -1,0 +1,6 @@
+dish 1: C turned down, B agreed | - right said, wrong | pts 0,3,0
+dish 2: B turned down, C agreed | - said, wrong right | pts 0,0,3
+dish 3: C turned down, B typed | - right said, wrong | pts 0,3,0
+dish 4: B turned down, A agreed | right said, wrong - | pts 3,0,0
+dish 5: C turned down, B agreed | - right said, wrong | pts 0,3,0
+summary award 8,10,8

@@ -1,0 +1,6 @@
+airport 1: B turned down, A agreed | right said, wrong - - | pts 4,0,0,0
+airport 2: B turned down, D agreed | - said, wrong - right | pts 0,0,0,4
+airport 3: C turned down, B agreed | - right said, wrong - | pts 0,4,0,0
+airport 4: D turned down, A agreed | right - - said, wrong | pts 4,0,0,0
+airport 5: D turned down, C agreed | - - right said, wrong | pts 0,0,4,0
+summary award 10,8,8,8

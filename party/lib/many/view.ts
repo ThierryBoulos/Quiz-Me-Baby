@@ -49,6 +49,7 @@ export type PubMany = {
   /* the buzzer, up to 4 teams (What Do You See?, the Cocktail or Dish, the Airport: 29 Nov, the owner): who buzzed, who on
      it hit BUZZ, when its seconds to type run out; out: the teams out of this one */
   bz?: { buzz: number | null; by: string | null; typeBy: number | null };
+  heard?: (boolean | null)[];                     // ...and the host's call on what a team said out loud, nothing typed (false: "Wrong answer", 2 Dec)
   reacts?: Reaction[];                            // the room's reactions on a game's result, while they're up (lib/react.ts)
   roulette?: RrPub;                               // Russian Roulette: the barrel, each team's chamber and question (what's behind them at the reveal)
   see?: SePub;                                    // What Do You See?: the picture and how it clears; at the reveal what it was, the fastest right guess
@@ -178,6 +179,7 @@ export function buildMany(s: StateM, t?: { stakesPick: number; stakes: number; r
     if (buzzOn(s) && !rev) { const T = m.key === "see" ? SEE_TYPE : getSettings().tDishType;
       pub.bz = { buzz: s.buzz ?? null, by: s.buzz != null ? s.buzzBy ?? null : null, typeBy: s.buzz != null && s.buzzAt && s.typed[s.buzz] == null ? s.buzzAt + T * 1000 : null };
       pub.out = s.teams.map((_, t) => !!s.out?.[t]); }
+    if (buzzOn(s) && s.heard?.some((x) => x != null)) pub.heard = [...s.heard];
     if (m.key === "quiz" && q.theme) pub.theme = q.theme;
     /* its level: the poster's rating (tonight's bill, 28 Nov) */
     if (m.key === "quiz" && levelOf(q.difficulty)) pub.level = q.difficulty;
