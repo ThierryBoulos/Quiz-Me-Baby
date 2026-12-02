@@ -43,11 +43,13 @@ const SHAPES: { body: string; top: string; cream?: boolean; one?: boolean }[] = 
 /* a mascot's own outline and what sits on its top (the lead change's twerk draws it from behind: components/LeadTwerk.tsx) */
 export const mascotShape = (kind: number) => SHAPES[((kind % MASCOT_COUNT) + MASCOT_COUNT) % MASCOT_COUNT];
 
-export function Mascot({ kind, color, mood = "idle", size = 80, delay = 0, className, style, label, wear }: {
+export function Mascot({ kind, color, mood = "idle", size = 80, delay = 0, className, style, label, wear, under }: {
   kind: number; color: string; mood?: Mood; size?: number; delay?: number; className?: string; style?: CSSProperties; label?: string;
   /* (what it wears, drawn in its own body so it sways, bobs and leans with it: 30 Nov, the owner, "the cap… needs to
      move WITH the mascot's head") */
   wear?: ReactNode;
+  /* (and what sits behind its body, moving with it: half-time's ring, its back half, 2 Dec) */
+  under?: ReactNode;
 }) {
   const id = useId().replace(/:/g, ""), s = SHAPES[((kind % MASCOT_COUNT) + MASCOT_COUNT) % MASCOT_COUNT];
   const [still, setStill] = useState(false);
@@ -66,6 +68,7 @@ export function Mascot({ kind, color, mood = "idle", size = 80, delay = 0, class
         <g className="fx qm"><circle cx="82" cy="4" r="12" fill="#fff6df" /><text x="82" y="10" textAnchor="middle" fontFamily="Anton, Impact, sans-serif" fontSize="18" fill="#15172a">?</text></g>
         <g className="fx tick"><circle cx="84" cy="6" r="11" fill="#3ddc84" /><path d="M78 6 l4 4 l8 -9" fill="none" stroke="#05200f" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" /></g>
         <g className="bod">
+          {under}
           <ellipse cx="36" cy="102" rx="10" ry="5" fill={dark} /><ellipse cx="64" cy="102" rx="10" ry="5" fill={dark} />
           <g className="arm l"><ellipse cx="11" cy="70" rx="6" ry="11" fill={dark} /></g><g className="arm r"><ellipse cx="89" cy="70" rx="6" ry="11" fill={dark} /></g>
           {s.top && <path d={s.top} fill={s.cream ? "#fff1d6" : fill} />}

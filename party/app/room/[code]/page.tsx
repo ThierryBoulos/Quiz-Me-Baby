@@ -26,6 +26,8 @@ import { PhoneMany, ScoreFixMany } from "@/components/many/PhoneMany";
 import { SkipCard, SoundCard } from "@/components/GameControls";
 import { CaptainBar, FlaggedRow, HostRow, PanelTabs, SoundVolume, Teams2, type PanelTab } from "@/components/NamePanel";
 import { KickoffPhone } from "@/components/Kickoff";
+import { HalftimePhone } from "@/components/Halftime";
+import { halftime2, halftimeMany } from "@/lib/halftime";
 import { HostGone } from "@/components/HostGone";
 import { NightIntroPhone } from "@/components/NightIntro";
 import { HudMany, ScoresMany } from "@/components/many/PartsMany";
@@ -685,6 +687,8 @@ export default function PhoneRoom() {
       {/* no TV: the kick-off show on every phone, once, as the night's plan first comes up (components/Kickoff.tsx) */}
       {noTv && room.status === "playing" && <KickoffPhone id={code} on={!!(many ? pubM?.intro : pub?.intro)} picks={room.state?.teamMascots}
         teams={many ? (pubM?.teams || []).map((t) => ({ name: t.name, color: t.color })) : (pub?.teams || []).map((t, i) => ({ name: t.name, color: MANY_COLORS[i] }))} />}
+      {/* no TV: half-time on every phone, once, at the night's halfway point (components/Halftime.tsx) */}
+      {noTv && room.status === "playing" && <HalftimePhone code={code} picks={room.state?.teamMascots} when={many ? halftimeMany(pubM) : halftime2(pub, MANY_COLORS)} />}
       {invite && (
         <div className="fixed inset-0 z-50 grid place-items-center p-4 enter" style={{ background: "rgba(3,4,10,.82)" }} role="dialog" aria-modal="true" aria-label="Join this game" onClick={() => setInvite(null)}>
           <div className="card w-full max-w-[360px] flex flex-col items-center gap-3 text-center" style={{ background: "#10142e" }} onClick={(e) => e.stopPropagation()}>
