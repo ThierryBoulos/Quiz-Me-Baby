@@ -7,8 +7,9 @@
      mask, takes the gold star from the other team's mascot and runs off with it in a sack (option B);
    - the lead changing hands: nothing here (it goes with the leaderboard screen, still to come).
    It plays on the stage itself (1280 by 720), over everything, touching nothing; the corner mascots step aside while the
-   thief is on. The tumbleweed rolls across the whole screen, edge to edge, and once it's rolling it rolls on to the far
-   side even if the screen moves on (2 Dec, the owner). Motion off: no moments. */
+   thief is on. The tumbleweed rolls across the whole screen, edge to edge; if the screen moves on while it rolls, it
+   fades out at once, with its dust and its gust, so nothing of it is left over the next screen (2 Dec, the owner).
+   Motion off: no moments. */
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import { Mascot } from "./Mascot";
@@ -32,6 +33,8 @@ function Tumbleweed() {
 const CONF = ["#31c9f7", "#ff4d82", "#3ddc84", "#f5c518", "#b18cff", "#ff9f43", "#ffffff"];
 /* the tumbleweed's roll (3.6 s, app/globals.css moRoll) and a breath after it */
 const ROLL_MS = 3800;
+/* (the screen moving on while it rolls: how long it takes to fade out, app/globals.css .mo-leave) */
+const LEAVE_MS = 200;
 /* its way across the whole screen, right to left, whatever shape the screen is (2 Dec, the owner: "make the tumbleweed go
    across the entire screen from right to left, not half of it"): from just off the screen's right edge to just off its
    left, in the stage's own px. The TV's stage is the whole screen on a 16:9 TV, narrower in a wide laptop window; a
@@ -51,20 +54,23 @@ export function MomentLayer({ m, id, at = 0.9, fast }: { m: Moment | null; id: s
   const [anchor, setAnchor] = useState<HTMLSpanElement | null>(null), [gone, setGone] = useState(false);
   /* (the moment playing: it can outlive its screen, the tumbleweed's; and the tumbleweed's way across the screen) */
   const [shown, setShown] = useState<Moment | null>(null), [path, setPath] = useState<CSSProperties>({});
-  const rolling = useRef(0), stageRef = useRef<HTMLElement | null>(null), [n, setN] = useState(0);
+  const rolling = useRef(0), leave = useRef(0), [leaving, setLeaving] = useState(false), stageRef = useRef<HTMLElement | null>(null), [n, setN] = useState(0);
   stageRef.current = stage;
   useEffect(() => { setStage((anchor?.closest(".tv-stage") as HTMLElement | null) ?? null); }, [anchor]);
   useEffect(() => {
-    /* (a tumbleweed already rolling rolls on to the far side: the host tapping Next doesn't cut it off half way, 2 Dec,
-       the owner) */
-    if (!rolling.current) setOn(false);
+    /* (the screen moving on: a tumbleweed still rolling, its dust and its gust fade out at once, in a fifth of a
+       second, never carrying on over the next screen: 2 Dec, the owner, "speed up, or just stop. Don't overlay on the
+       next screen") */
+    clearTimeout(leave.current); leave.current = 0;
+    if (rolling.current) { clearTimeout(rolling.current); rolling.current = 0; setLeaving(true); leave.current = window.setTimeout(() => { leave.current = 0; setOn(false); setLeaving(false); }, LEAVE_MS); }
+    else { setOn(false); setLeaving(false); }
     setGone(false);
     /* (a steal's sound, "Sneaky": the owner's pick, 30 Nov; with the thief, or on its own with motion off) */
     const snd = m?.k === "steal" ? window.setTimeout(() => playSound("sneaky"), at * 1000) : 0;
     if (!m || motionOff()) return () => clearTimeout(snd);
     /* (the thief: the other mascot's face falls the moment its star goes, a little under half way) */
     const a = window.setTimeout(() => {
-      clearTimeout(rolling.current); rolling.current = 0;
+      clearTimeout(rolling.current); rolling.current = 0; clearTimeout(leave.current); leave.current = 0; setLeaving(false);
       if (m.k === "none") { setPath(across(stageRef.current)); rolling.current = window.setTimeout(() => { rolling.current = 0; setOn(false); }, ROLL_MS); }
       setShown(m); setN((x) => x + 1); setOn(true);
     }, at * 1000);
@@ -72,7 +78,7 @@ export function MomentLayer({ m, id, at = 0.9, fast }: { m: Moment | null; id: s
       c = window.setTimeout(() => setGone(true), at * 1000 + 2100 / rate);
     return () => { clearTimeout(a); clearTimeout(b); clearTimeout(c); clearTimeout(snd); };
   }, [id, m?.k, at]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => () => clearTimeout(rolling.current), []);
+  useEffect(() => () => { clearTimeout(rolling.current); clearTimeout(leave.current); }, []);
   /* (the steal is the whole show: the corner mascots step aside when the thief comes in and stay out of sight till the
      next screen, so no sad one and no cheering one after it: 29 Nov, the owner) */
   const [thief, setThief] = useState(false);
@@ -81,7 +87,7 @@ export function MomentLayer({ m, id, at = 0.9, fast }: { m: Moment | null; id: s
   useEffect(() => { if (!on || rate === 1 || !stage) return; const r = requestAnimationFrame(() => stage.querySelectorAll(".moment, .moment *").forEach((e) => e.getAnimations().forEach((a) => { a.playbackRate = rate; }))); return () => cancelAnimationFrame(r); }, [on, rate, stage]);
   useEffect(() => { if (!stage) return; stage.classList.toggle("moment-thief", thief); return () => stage.classList.remove("moment-thief"); }, [thief, stage]);
   return (<span ref={setAnchor} hidden>{stage && on && shown && createPortal(
-    <div key={n} className={"moment mo-" + shown.k} style={shown.k === "none" ? path : undefined} aria-hidden>
+    <div key={n} className={"moment mo-" + shown.k + (leaving ? " mo-leave" : "")} style={shown.k === "none" ? path : undefined} aria-hidden>
       {shown.k === "none" && <><div className="mo-gust"><i /><i /><i /></div><div className="mo-roll"><div className="mo-spin"><Tumbleweed /></div></div><div className="mo-dust"><i /><i /><i /></div></>}
       {shown.k === "all" && <>
         <div className="mo-beams"><b className="l" /><b className="r" /></div>
