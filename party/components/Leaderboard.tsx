@@ -14,6 +14,7 @@ import { createPortal } from "react-dom";
 import { Mascot, mascotOf, useMascotPicks } from "./Mascot";
 import { useNoTv } from "./NoTv";
 import { Snd } from "@/lib/sound";
+import { LeadTwerk, leadChange, twerkMs, useTwerkNow, useTwerkSound } from "./LeadTwerk";
 
 export type LbTeam = { name: string; score: number; color: string };
 export type LbRow = LbTeam & { team: number; before: number };
@@ -50,7 +51,8 @@ export function useLeaderboard(code: string | undefined, screen: string, result:
   /* (then it goes by itself) */
   useEffect(() => {
     if (!rows || typeof window === "undefined" || (window as unknown as { __qmbLb?: number[] }).__qmbLb) return;
-    const t = window.setTimeout(() => setRows(null), LB_MS);
+    /* (a lead change: the twerk after the board, components/LeadTwerk.tsx: 2 Dec, the owner) */
+    const t = window.setTimeout(() => setRows(null), LB_MS + (leadChange(rows) ? twerkMs() : 0));
     return () => clearTimeout(t);
   }, [rows]);
   return rows;
@@ -129,7 +131,12 @@ export function LeaderboardTv({ rows }: { rows: LbRow[] | null }) {
   const playing = !!rows;
   useEffect(() => { if (playing) { try { Snd.shuffle(2.2); } catch { /* no audio */ } } }, [playing]);
   useLastPlaceLine(playing, rows?.length ?? 0);
-  return <span ref={anchor} hidden>{stage && rows && createPortal(<div className="lb-tv" aria-live="polite"><LeaderboardBoard rows={rows} /></div>, stage)}</span>;
+  /* (then, when a new team has taken first place, the twerk: components/LeadTwerk.tsx) */
+  const tw = useTwerkNow(rows, LB_MS);
+  useTwerkSound(tw);
+  return <span ref={anchor} hidden>{stage && rows && createPortal(tw
+    ? <div className="tw-tv" aria-live="polite" style={{ ["--tw" as string]: twerkMs() + "ms" } as CSSProperties}><LeadTwerk rows={rows} /></div>
+    : <div className="lb-tv" aria-live="polite"><LeaderboardBoard rows={rows} /></div>, stage)}</span>;
 }
 
 /* a phone: "Look at the TV" while the TV plays it; with no TV, the board itself, smaller */
@@ -139,7 +146,14 @@ export function LeaderboardPhone({ rows }: { rows: LbRow[] | null }) {
   const playing = noTv && !!rows;
   useEffect(() => { if (playing) { try { Snd.shuffle(2.2); } catch { /* no audio */ } } }, [playing]);
   useLastPlaceLine(playing, rows?.length ?? 0);
+  /* (then the twerk on a lead change: with no TV, the whole screen, its sound on the phone running the game; with a TV,
+     still "Look at the TV") */
+  const tw = useTwerkNow(rows, LB_MS);
+  useTwerkSound(noTv && tw);
   if (!rows) return null;
+  if (tw && noTv) return <div className="tw-ph" role="status" style={{ ["--tw" as string]: twerkMs() + "ms" } as CSSProperties}><LeadTwerk rows={rows} fit /></div>;
+  if (tw) return (<div key="tw" className="lb-ph" role="status" style={{ animationDuration: twerkMs() + "ms" }}><div className="lb-look"><svg viewBox="0 0 48 40" aria-hidden><rect x="3" y="3" width="42" height="27" rx="4" fill="none" stroke="currentColor" strokeWidth="3" /><path d="M16 37 H32 M24 30 V37" stroke="currentColor" strokeWidth="3" strokeLinecap="round" /></svg>
+      <span>Look at the TV</span></div></div>);
   return (<div className="lb-ph" role="status">{noTv ? <div className="lb-ph-card"><LeaderboardBoard rows={rows} phone /></div>
     : <div className="lb-look"><svg viewBox="0 0 48 40" aria-hidden><rect x="3" y="3" width="42" height="27" rx="4" fill="none" stroke="currentColor" strokeWidth="3" /><path d="M16 37 H32 M24 30 V37" stroke="currentColor" strokeWidth="3" strokeLinecap="round" /></svg>
       <span>Look at the TV</span></div>}</div>);
