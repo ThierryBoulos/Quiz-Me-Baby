@@ -2,6 +2,9 @@
 
 Cleared each morning once the owner has the report.
 
+## 2 Dec
+- Sudden death's standoff (the owner's pick B): about 5 s before today's "Sudden death" card, once a night; the tied teams' mascots as cowboys with revolvers at sunset, their eyes in strips, the draw, the SUDDEN DEATH / "Tied at N each" sign; the others peek over a ranch fence (any 2 to 8 tied: pairs, the further ones further back, an odd one in front of the sun); the MC's "This town ain't big enough…" (both / three / all, by how many tied; skipped until made). TV (2 teams with or without a host, 3-8 after the leaderboard) and with no TV every phone; the card's opening waits for it (OpeningHold); motion off: the last picture, still (components/Standoff.tsx, both TVs, PhoneMany, the room page, a marked block in globals.css); screens sd:n:k, sdph:n:k, sudden cards waited 9.5 s
+
 ## 1 Dec
 - The kick-off show (the owner's pick: B, the roll call, with the Quiz Me Baby sign, a lively moving background): once a night right after Start, before "Tonight"; TV (2 teams, 3-8) and with no TV every phone; its music (mu-kickoff, a until the owner picks), the MC's "Are you ready to Quiz Me, Baby?!" and "Let's go!" (that line left the night's welcomes); components/Kickoff.tsx, lib/mcVoice.ts cuePlay; screens kick:2/3/8, kickph:2/8; saved nights 96/97 (welcome line only)
 - Fix, no TV: "Play without TV" tapped right after the room opens kept its no-TV mark only by luck: the TV's count of questions left could land just after and wipe it, and the phone running the game then waited for a TV ("The TV hasn't answered"). The TV's lobby writes now keep the mark (components/NoTv.tsx markNoTv, useKeepNoTv, both engines). Found recording the kick-off with no TV; checked in a real game after.

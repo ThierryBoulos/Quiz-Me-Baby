@@ -33,6 +33,7 @@ import { MyTeam } from "@/components/PhoneMascot";
 import { SkipCard, SoundCard } from "@/components/GameControls";
 import { CaptainBar, FlaggedRow, HostRow, PanelTabs, SoundVolume, Teams2, type PanelTab } from "@/components/NamePanel";
 import { Kickoff } from "@/components/Kickoff";
+import { Standoff, StandoffPhoneShow } from "@/components/Standoff";
 import type { Pub } from "@/lib/game";
 import { AgreeCard } from "@/components/PhoneGame";
 
@@ -117,6 +118,14 @@ export default function Screens() {
   if (mode[0] === "kick" || mode[0] === "kickph") {
     const k = Number(mode[1] || 2), teams = Array.from({ length: k }, (_, t) => ({ name: t % 2 ? "MMMMMMMMMMMMMM" : "WWWWWWWWWWWWWW", color: MANY_COLORS[t] }));
     return mode[0] === "kick" ? <TvStage><div className="ko-tv"><Kickoff teams={teams} hold /></div></TvStage> : <div className="ko-ph"><Kickoff teams={teams} phone hold /></div>;
+  }
+  /* (2 Dec) sudden death's standoff, at its end: sd:n:k on the TV, sdph:n:k on a phone with no TV (n teams, the first k
+     tied at the top); the widest names */
+  if (mode[0] === "sd" || mode[0] === "sdph") {
+    const n = Number(mode[1] || 2), k = Math.min(n, Number(mode[2] || 2)), top = 40;
+    const teams = Array.from({ length: n }, (_, t) => ({ name: t % 2 ? "MMMMMMMMMMMM" : "WWWWWWWWWWWW", color: MANY_COLORS[t], score: t < k ? top : top - 3 - t * 2 }));
+    const tied = Array.from({ length: k }, (_, t) => t);
+    return mode[0] === "sd" ? <TvStage><div className="sdo-tv"><Standoff teams={teams} tied={tied} hold /></div></TvStage> : <StandoffPhoneShow teams={teams} tied={tied} hold />;
   }
   if (mode[0] === "lobby") {
     const k = Number(mode[1]);

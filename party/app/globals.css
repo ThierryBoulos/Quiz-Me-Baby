@@ -2808,3 +2808,96 @@ html[data-motion="off"] .ko-conf, .ko.hold .ko-conf { display: none; }
 .np-flag b { color: var(--color-no); font-size: var(--text-10); font-weight: 800; letter-spacing: .14em; text-transform: uppercase; margin-right: 8px; }
 /* Back to the game: always under your thumb */
 .np-back { position: sticky; bottom: 0; z-index: 2; margin-top: auto; padding: 12px 0 calc(8px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(to top, var(--color-bg, #04050e) 65%, transparent); }
+
+/* ==== SUDDEN DEATH: THE STANDOFF (components/Standoff.tsx, 2 Dec, the owner's pick B): a western street at sunset, the
+   eyes, the draw, the swinging sign; about 5 s before today's card. Sizes in cqw of the screen it fills ==== */
+.sdo-tv { position: absolute; inset: 0; z-index: 96; }
+.sdo-ph { position: fixed; inset: 0; z-index: 96; }
+.sdo { position: absolute; inset: 0; overflow: hidden; container-type: size; isolation: isolate; background: #2b1720; font-family: var(--font-body); animation: sdoOut .3s ease 4.7s forwards; }
+@keyframes sdoOut { to { opacity: 0; } }
+.sdo .fg { position: absolute; left: calc(var(--x) - var(--w) / 2); bottom: var(--y); width: var(--w); }
+.sdo .fg > div { position: relative; }
+.sdo .mir { transform: scaleX(-1); }
+.sdo .msc { display: block; width: 100%; }
+.sdo .sky { position: absolute; left: 0; right: 0; top: 0; z-index: 0; background: linear-gradient(to bottom, #120f33 0%, #34184a 32%, #8f3558 62%, #f0803c 92%, #ffb04a 100%); }
+.sdo .sun { position: absolute; z-index: 0; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #fff1b8 0 42%, #ffc04a 56%, rgba(255,150,60,.5) 63%, rgba(255,140,60,0) 71%); animation: sdoSink 5s linear forwards; }
+@keyframes sdoSink { to { translate: 0 6%; } }
+.sdo .mesa { position: absolute; left: 0; right: 0; z-index: 1; } .sdo .mesa svg { width: 100%; height: 100%; display: block; }
+.sdo .ground { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; background: linear-gradient(to bottom, #7a4128 0%, #55301f 30%, #2d1a22 100%); }
+.sdo .cac { position: absolute; z-index: 2; } .sdo .cac svg { width: 100%; display: block; }
+/* the tumbleweed rolls across, and back the other way at the end */
+.sdo .weed { position: absolute; left: 0; z-index: 4; translate: -30cqw 0; animation: sdoRoll 2.1s linear .1s, sdoBack 1.3s linear 3.85s forwards; }
+.sdo .weed svg { width: 100%; display: block; }
+@keyframes sdoRoll { 0% { translate: 108cqw 0; rotate: 0deg; } 25% { translate: 80cqw -28%; } 50% { translate: 52cqw 0; } 75% { translate: 24cqw -22%; } 100% { translate: -20cqw 0; rotate: -900deg; } }
+@keyframes sdoBack { 0% { translate: -20cqw 0; rotate: 0deg; } 50% { translate: 44cqw -25%; } 100% { translate: 108cqw 0; rotate: 600deg; } }
+.sdo .sway { animation: sdoBreathe 1.6s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+@keyframes sdoBreathe { to { scale: 1.015 .985; } }
+/* squinting, a flat mouth, eyes on the other one; the far one's eyes go from one to the other */
+.sdo .duel .lid, .sdo .strip .lid { animation: none; transform: scaleY(.45); }
+.sdo .duel .msc .mo.sm, .sdo .strip .msc .mo.sm { display: none; } .sdo .duel .msc .mo.fl, .sdo .strip .msc .mo.fl { display: inline; }
+.sdo .duel .pu { transform: translate(3px, 1px); }
+.sdo .duel.far .pu { animation: sdoDart .8s steps(1) .3s infinite; }
+@keyframes sdoDart { 0% { transform: translate(-3.5px, 1px); } 50% { transform: translate(3.5px, 1px); } }
+/* the right arm, redrawn: the revolver at the hip, the fingers twitch, the draw (all at the same moment) */
+.sdo .duel .arm.r { opacity: 0; }
+.sdo .garm { transform-box: view-box; transform-origin: 84px 64px; animation: sdoTwitch .09s ease-in-out 2.4s 5 alternate, sdoDraw .18s cubic-bezier(.3,1.6,.5,1) 2.9s forwards; }
+@keyframes sdoTwitch { from { transform: rotate(-4deg); } to { transform: rotate(7deg); } }
+@keyframes sdoDraw { to { transform: rotate(-80deg); } }
+.sdo .cyl { animation: sdoCap .12s steps(1) 2.98s 9; }
+@keyframes sdoCap { 50% { fill: #fff3c4; } }
+.sdo .bzt { opacity: 0; transform-box: fill-box; transform-origin: 0% 50%; animation: sdoBzt .36s ease-out 2.98s 3; }
+@keyframes sdoBzt { 0% { opacity: 1; transform: scale(.5); } 100% { opacity: 0; transform: scale(1.35); } }
+/* the fence in front, the others peeking over it: they follow the tumbleweed, then duck when they draw */
+.sdo .fence { position: absolute; bottom: 0; z-index: 10; filter: drop-shadow(0 .3cqw .4cqw rgba(0,0,0,.35)); }
+.sdo .fence svg { width: 100%; height: 100%; display: block; }
+.sdo .pk { z-index: 9; animation: sdoDuck 1s cubic-bezier(.4,0,.3,1) both; animation-delay: calc(2.95s + var(--dl)); }
+@keyframes sdoDuck { 0% { translate: 0 0; } 15%, 70% { translate: 0 75%; } 100% { translate: 0 0; } }
+.sdo .pk .pu { animation: sdoFollow 2.1s linear .1s both, sdoDart .7s steps(1) 2.3s 1; }
+@keyframes sdoFollow { from { transform: translate(4px, 0); } to { transform: translate(-4px, 0); } }
+/* the close-up: black bars, each one's eyes in a strip */
+.sdo .bar { position: absolute; left: 0; right: 0; background: #000; z-index: 13; animation: sdoBars 1.35s cubic-bezier(.5,0,.3,1) 1.1s; }
+.sdo .bar.t { top: 0; translate: 0 -100%; } .sdo .bar.b { bottom: 0; translate: 0 100%; --off: 100%; }
+@keyframes sdoBars { 0% { translate: 0 var(--off, -100%); } 12%, 88% { translate: 0 0; } 100% { translate: 0 var(--off, -100%); } }
+.sdo .strip { position: absolute; z-index: 13; overflow: hidden; clip-path: inset(0 100% 0 0); background: #f0803c; animation: sdoWipe 1.25s cubic-bezier(.5,0,.3,1) var(--dl) both; }
+@keyframes sdoWipe { 0% { clip-path: inset(0 100% 0 0); } 14%, 86% { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(0 0 0 100%); } }
+.sdo .big { position: absolute; }
+.sdo .strip .pu { animation: sdoEyes 1.2s ease-in-out var(--dl) both; }
+@keyframes sdoEyes { 0% { transform: translate(0, 1px); } 25%, 45% { transform: translate(3.5px, 1px); } 60% { transform: translate(-2px, 1px); } 75%, 100% { transform: translate(3.5px, 1px); } }
+.sdo .strip .lid { animation: sdoLid 1.2s ease var(--dl) both; }
+@keyframes sdoLid { 0%, 50% { transform: scaleY(.45); } 56% { transform: scaleY(.7); } 62%, 100% { transform: scaleY(.45); } }
+.sdo .strip .bod { animation: sdoZoom 1.3s linear var(--dl) both; transform-origin: 50% 44%; }
+@keyframes sdoZoom { from { scale: 1; } to { scale: 1.08; } }
+/* the scores along the top: the tied teams glow, the others go dim */
+.sdo .sdo-hud { position: absolute; left: 3cqw; right: 3cqw; top: 2.2cqw; display: flex; gap: 1cqw; justify-content: center; z-index: 12; }
+.sdo .sdo-hud b { flex: 1 1 0; min-width: 0; max-width: 20cqw; border: .25cqw solid var(--c); border-radius: 1.2cqw; padding: .5cqw .8cqw; font: 800 1.25cqw/1.3 var(--font-body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--color-ink); background: rgba(4,5,14,.55); }
+.sdo .sdo-hud b bdi { display: block; overflow: hidden; text-overflow: ellipsis; }
+.sdo .sdo-hud b i { font-style: normal; font-family: var(--font-display); font-weight: 400; display: block; font-size: 2.4cqw; line-height: 1.1; }
+.sdo .sdo-hud b.dim { animation: sdoDim .6s ease .2s forwards; } .sdo .sdo-hud b.hot { animation: sdoHot .8s ease .2s forwards; }
+@keyframes sdoDim { to { opacity: .32; filter: saturate(.35); } }
+@keyframes sdoHot { to { box-shadow: 0 0 1.4cqw var(--c), inset 0 0 .8cqw color-mix(in srgb, var(--c) 40%, transparent); } }
+.sdo.tall .sdo-hud { top: 4cqw; flex-wrap: wrap; } .sdo.tall .sdo-hud b { font-size: 3.4cqw; max-width: 44cqw; } .sdo.tall .sdo-hud b i { font-size: 5.6cqw; }
+.sdo.tall .sdo-hud.many b { max-width: 22cqw; font-size: 2.4cqw; padding: .6cqw; } .sdo.tall .sdo-hud.many b i { font-size: 4.2cqw; }
+/* the sign, dropping in on two ropes and swinging */
+.sdo .sign { --up: -70cqw; position: absolute; left: 50%; z-index: 11; translate: -50% var(--up); transform-origin: 50% -14cqw; text-align: center; animation: sdoSwing 1.4s ease-out 3.25s forwards;
+  background: linear-gradient(#fbf3dc, #efe2bd); border: .55cqw solid #7a4a22; border-radius: .9cqw; padding: calc(1cqw * var(--s, 1)) calc(3.2cqw * var(--s, 1)) calc(1.2cqw * var(--s, 1)); box-shadow: 0 1cqw 2.5cqw rgba(0,0,0,.5), inset 0 0 0 .3cqw #fff8e6; }
+.sdo .sign b { display: block; font: 400 calc(9cqw * var(--s, 1))/.95 var(--font-display); text-transform: uppercase; color: #2b170c; white-space: nowrap; }
+.sdo .sign small { display: block; margin-top: .6cqw; font: 800 max(1.2cqw, calc(1.7cqw * var(--s, 1)))/1.1 var(--font-body); color: #7a4a22; letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; }
+.sdo .rope { position: absolute; bottom: 100%; width: .35cqw; height: 16cqw; background: #c9a06a; }
+.sdo .rope.l { left: 6%; } .sdo .rope.r { right: 6%; }
+.sdo.tall .sign { --up: -130cqw; transform-origin: 50% -30cqw; padding: 2.4cqw 6cqw 3cqw; border-width: 1.2cqw; border-radius: 2cqw; }
+.sdo.tall .sign b { font-size: 21cqw; line-height: .88; } .sdo.tall .sign small { font-size: 4cqw; margin-top: 1.6cqw; }
+.sdo.tall .rope { height: 34cqw; width: .8cqw; }
+@keyframes sdoSwing { 0% { translate: -50% var(--up); rotate: 0deg; } 22% { translate: -50% 0; rotate: -7deg; } 42% { rotate: 5deg; } 60% { rotate: -3deg; } 78% { rotate: 1.5deg; } 100% { translate: -50% 0; rotate: 0deg; } }
+/* the draw: a flash, the duelists shake */
+.sdo .flash { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 15; pointer-events: none; animation: sdoFlash .3s ease-out 2.96s; }
+@keyframes sdoFlash { 0% { opacity: .9; } 100% { opacity: 0; } }
+.sdo .duel { animation: sdoShake .3s linear 2.96s; }
+@keyframes sdoShake { 0%, 100% { translate: 0 0; } 20% { translate: -.9cqw .4cqw; } 40% { translate: .8cqw -.5cqw; } 60% { translate: -.5cqw .3cqw; } 80% { translate: .3cqw -.2cqw; } }
+/* motion off (and the screen check's hold): the last picture, still: guns drawn, the sign hanging, the chips lit */
+html[data-motion="off"] .sdo, html[data-motion="off"] .sdo *, .sdo.hold, .sdo.hold * { animation: none !important; }
+html[data-motion="off"] .sdo .weed, .sdo.hold .weed, html[data-motion="off"] .sdo .bar, .sdo.hold .bar, html[data-motion="off"] .sdo .strip, .sdo.hold .strip { display: none; }
+html[data-motion="off"] .sdo .garm, .sdo.hold .garm { transform: rotate(-80deg); }
+html[data-motion="off"] .sdo .sign, .sdo.hold .sign { translate: -50% 0; }
+html[data-motion="off"] .sdo .sdo-hud b.dim, .sdo.hold .sdo-hud b.dim { opacity: .32; filter: saturate(.35); }
+html[data-motion="off"] .sdo .sdo-hud b.hot, .sdo.hold .sdo-hud b.hot { box-shadow: 0 0 1.4cqw var(--c), inset 0 0 .8cqw color-mix(in srgb, var(--c) 40%, transparent); }
+/* ==== (end of the standoff) ==== */

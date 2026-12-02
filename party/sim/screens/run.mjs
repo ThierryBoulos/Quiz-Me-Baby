@@ -92,7 +92,7 @@ const TV_MEASURE = () => {
   /* (What Do You See?'s picture is enlarged inside its frame on purpose, the frame cropping it: the frame is checked, not the picture) */
   /* (and the points flying up into the totals: they pass over whatever lies between, as in every game) */
   /* (and the openings: the curtains slide off the stage and the spotlights reach past it, on purpose, then go: 28 Nov) */
-  const skip = (el) => el.closest(".op-curtains,.op-lights,.msc-walk,.moment,.rider,.rider-tpl,.fly-many,.peek,.hud-plus,.fly,.tv-glow,.confetti,.confetti-late,.win-flash,.win-ring,.lead-banner,.tv-cover,[aria-hidden=\"true\"] svg,.mq-beam,.mq-world,.mq-dust,.mq-floor,.ko-deco,.ko-m .cone,.ko-conf,.plane-ico,.lectern-spot,.see-frame img,.fool-flap-b")
+  const skip = (el) => el.closest(".op-curtains,.op-lights,.msc-walk,.moment,.rider,.rider-tpl,.fly-many,.peek,.hud-plus,.fly,.tv-glow,.confetti,.confetti-late,.win-flash,.win-ring,.lead-banner,.tv-cover,[aria-hidden=\"true\"] svg,.mq-beam,.mq-world,.mq-dust,.mq-floor,.ko-deco,.ko-m .cone,.ko-conf,.sdo .rope,.sdo .bar,.sdo .strip,.sdo:not(.hold),.plane-ico,.lectern-spot,.see-frame img,.fool-flap-b")
     || (el.tagName === "svg" && el.closest("svg") !== el);
   const name = (el) => (el.className && typeof el.className === "string" ? "." + el.className.trim().split(/\s+/).slice(0, 3).join(".") : el.tagName.toLowerCase()) + ' "' + (el.textContent || "").trim().slice(0, 40) + '"';
   for (const el of scope.querySelectorAll("*")) {
@@ -158,7 +158,7 @@ const PHONE_MEASURE = () => {
   const name = (el) => (el.className && typeof el.className === "string" ? "." + el.className.trim().split(/\s+/).slice(0, 3).join(".") : el.tagName.toLowerCase()) + ' "' + (el.textContent || "").trim().slice(0, 40) + '"';
   /* (the night's intro, or a window over the setup (Timers, Repeat a theme): only it shows, so only it counts) */
   const cover = document.querySelector(".night-intro, [role=dialog][aria-modal=true]");
-  const skip = (el) => el.closest(".confetti,.confetti-back,.win-flash,.win-ring,.ko-deco,.ko-m .cone,.ko-conf,svg *,canvas,.face.back,.plane-ico,.lectern-spot,.see-frame img,.fool-flap-b") || (cover && !cover.contains(el)) || [...(function* () { for (let e = el; e; e = e.parentElement) yield e; })()].some((e) => getComputedStyle(e).position === "sticky");
+  const skip = (el) => el.closest(".confetti,.confetti-back,.win-flash,.win-ring,.ko-deco,.ko-m .cone,.ko-conf,.sdo .rope,.sdo .bar,.sdo .strip,.sdo:not(.hold),svg *,canvas,.face.back,.plane-ico,.lectern-spot,.see-frame img,.fool-flap-b") || (cover && !cover.contains(el)) || [...(function* () { for (let e = el; e; e = e.parentElement) yield e; })()].some((e) => getComputedStyle(e).position === "sticky");
   const scroller = (el) => { for (let e = el.parentElement; e; e = e.parentElement) { const cs = getComputedStyle(e); if (/(auto|scroll|hidden|clip)/.test(cs.overflowX)) return e; } return null; };
   for (const el of document.querySelectorAll("main *")) {
     if (skip(el)) continue; const cs = getComputedStyle(el); if (cs.visibility === "hidden" || cs.display === "none" || +cs.opacity === 0 || cs.position === "fixed") continue;
@@ -218,7 +218,9 @@ const PHONE_MEASURE = () => {
 /* (Secret Stakes' reveal brings its rows in one by one: with 8 teams the last lands at about 7 s) */
 /* (Fool Me Twice's reveal plays its cards one at a time first, up to about 16 s with 8 teams: 30 Nov) */
 /* (the end of a night: the recap at about 7 s, then up to 8 awards, 1.7 s apart, onto their shelf: 30 Nov) */
-const waitFor = (k) => (/\.final/.test(k) ? 26000 : /foolReveal|reveal\.fool/.test(k) ? 45000 : /[Rr]eveal\.(stakes|roulette)/.test(k) ? 8000 : /Reveal|reveal|Result|Summary|summary|roundScore|Review|decided|\.intro/.test(k) ? 6000 : /^lobby/.test(k) ? 3500 : 2500);
+/* (sudden death's card: after the standoff's 5 s and the card's opening, 2 Dec; the standoff playing is never measured, its held
+   pictures sd:n:k and sdph:n:k are) */
+const waitFor = (k) => (/\.final/.test(k) ? 26000 : /^[a-z]+\d*w?\.(sudden|intro\.sudden)\./.test(k) ? 9500 : /foolReveal|reveal\.fool/.test(k) ? 45000 : /[Rr]eveal\.(stakes|roulette)/.test(k) ? 8000 : /Reveal|reveal|Result|Summary|summary|roundScore|Review|decided|\.intro/.test(k) ? 6000 : /^lobby/.test(k) ? 3500 : 2500);
 const file = (s) => s.replace(/[^a-z0-9]+/gi, "_");
 /* FASTER (28 Nov, the owner: "make the checks faster", motion still on): a screen is measured as soon as everything on
    it has finished moving (every animation with an end has ended, twice in a row), not after a fixed wait; never sooner
@@ -261,7 +263,9 @@ const page = async (j, opt) => {
 if (want("tv")) {
   /* (the lobby: a filter matching one team count runs them all) */
   const lobbies = [2, 3, 4, 5, 8].map((t) => `lobby:${t}`), kicks = [2, 3, 8].map((t) => `kick:${t}`);
-  const jobs = [...(lobbies.some(match) ? lobbies : []), ...(kicks.some(match) ? kicks : []), ...inPlay.map((k) => `tv:${k}`)].map((h) => ({ id: "tv " + h, hash: h, key: h.replace(/^tv:/, "") }));
+  /* (2 Dec) sudden death's standoff, at its end: n teams, the first k tied */
+  const sds = ["sd:2:2", "sd:3:3", "sd:8:2", "sd:8:3", "sd:8:4", "sd:8:8"];
+  const jobs = [...(lobbies.some(match) ? lobbies : []), ...(kicks.some(match) ? kicks : []), ...(sds.some(match) ? sds : []), ...inPlay.map((k) => `tv:${k}`)].map((h) => ({ id: "tv " + h, hash: h, key: h.replace(/^tv:/, "") }));
   mkdirSync(join(out, "tv"), { recursive: true });
   await pool(jobs, 5, async (j) => {
     const { ctx, p } = await page(j, { viewport: { width: 1440, height: 900 } });
@@ -294,7 +298,7 @@ if (want("phones")) {
   for (const [dev, w, h] of PHONES) for (const s of setupJobs)
     jobs.push({ id: `${dev} ${s}`, hash: s, key: s, dev, w, h });
   /* the lobby's new phone screens (28 Nov): the captain's mascot pick, and Pick a side, with 2 and 8 teams */
-  for (const [dev, w, h] of PHONES) for (const s of ["pick:2", "pick:4", "pick:8", "side:2", "side:4", "side:8", "panel:host", "panel:host:sound", "panel:host:host", "panel:cap", "panel:cap:host", "panel:many", "panel:many:host", "agree:a", "agree:b", "kickph:2", "kickph:8"].filter((x) => !filter || match(x)))
+  for (const [dev, w, h] of PHONES) for (const s of ["pick:2", "pick:4", "pick:8", "side:2", "side:4", "side:8", "panel:host", "panel:host:sound", "panel:host:host", "panel:cap", "panel:cap:host", "panel:many", "panel:many:host", "agree:a", "agree:b", "kickph:2", "kickph:8", "sdph:2:2", "sdph:3:3", "sdph:8:2", "sdph:8:3", "sdph:8:4", "sdph:8:8"].filter((x) => !filter || match(x)))
     jobs.push({ id: `${dev} ${s}`, hash: s, key: s, dev, w, h });
   for (const [dev] of PHONES) mkdirSync(join(out, dev), { recursive: true });
   await pool(jobs, 7, async (j) => {
