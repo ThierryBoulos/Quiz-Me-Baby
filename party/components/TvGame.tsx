@@ -39,6 +39,8 @@ import { PeekLayer } from "./Peek";
 import { motionOff } from "./Marquee";
 import { ReactLayer } from "./Reactions";
 import { LeaderboardTv, isResult2, useLeaderboard } from "./Leaderboard";
+import { HalftimeTv } from "./Halftime";
+import { halftime2 } from "@/lib/halftime";
 import { LOSERS_SCREENS, LosersTv } from "./LosersPick";
 import { FinalShowTv, useFinalShow } from "./FinalShow";
 import { KickoffTv, useKickoff } from "./Kickoff";
@@ -162,6 +164,8 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
       {/* the room's reactions, rising (29 Nov, the owner: components/Reactions.tsx) */}
       <ReactLayer reacts={pub.reacts} />
       <LeaderboardTv rows={lb} />
+      {/* half-time, once a night, straight after the leaderboard at the night's halfway point (components/Halftime.tsx) */}
+      <HalftimeTv code={join?.code} when={halftime2(pub, MANY_COLORS)} />
       <MomentLayer id={"mo" + key + (pub.qid ?? "")} m={pub.screen === "answer" && pub.result ? (pub.result.by == null ? { k: "none" }
           : pub.result.stolen ? { k: "steal", thief: { kind: pub.result.by ? k1 : k0, color: MANY_COLORS[pub.result.by] }, victim: { kind: pub.result.by ? k0 : k1, color: MANY_COLORS[1 - pub.result.by] } } : null)
         : /Reveal$/.test(pub.screen) && pub.screen !== "majorityReveal" && pub.screen !== "foolReveal" ? (pub.reveal?.w === "none" ? { k: "none" } : pub.reveal?.w === "tie" ? { k: "all" } : null) : null} />

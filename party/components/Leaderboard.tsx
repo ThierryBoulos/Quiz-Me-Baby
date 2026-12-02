@@ -40,6 +40,7 @@ export function useLeaderboard(code: string | undefined, screen: string, result:
     else if (intro) {
       if (m.saw && m.start && m.start.length === now.length) {
         const before = m.start;
+        lbEnd = Date.now() + LB_MS;
         setRows(teams.map((x, i) => ({ ...x, team: i, before: before[i] })));
       }
       m.saw = false; m.start = now;
@@ -55,6 +56,10 @@ export function useLeaderboard(code: string | undefined, screen: string, result:
   }, [rows]);
   return rows;
 }
+
+/* when the board playing now on this screen goes (half-time comes straight after it: components/Halftime.tsx) */
+let lbEnd = 0;
+export const lbLeft = () => Math.max(0, lbEnd - Date.now());
 
 /* places, tied teams sharing one (1, 1, 3…) */
 const placesOf = (v: number[]) => v.map((x) => 1 + v.filter((y) => y > x).length);

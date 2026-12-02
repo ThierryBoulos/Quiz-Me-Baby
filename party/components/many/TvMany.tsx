@@ -44,6 +44,8 @@ import { PeekLayer } from "../Peek";
 import { RideChips } from "../RideChips";
 import { ReactLayer } from "../Reactions";
 import { LeaderboardTv, useLeaderboard } from "../Leaderboard";
+import { HalftimeTv } from "../Halftime";
+import { halftimeMany } from "@/lib/halftime";
 import { withThemes } from "../gameCheers";
 
 /* a mini-game's reveal: no drumroll, so its pieces land straight away (the same moves, a shorter beat) */
@@ -107,6 +109,8 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
       {/* the room's reactions, rising (29 Nov, the owner: components/Reactions.tsx) */}
       <ReactLayer reacts={pub.reacts} />
       <LeaderboardTv rows={lb} />
+      {/* half-time, once a night, straight after the leaderboard at the night's halfway point (components/Halftime.tsx) */}
+      <HalftimeTv code={join?.code} when={halftimeMany(pub)} />
       <MomentLayer id={"mo" + pub.screen + (g?.key ?? "") + (pub.qid ?? "")} m={pub.screen === "reveal" && R && !pub.paused && g && !["majority", "fool", "stakes"].includes(g.key) && R.winners
         ? (R.winners.length === 0 ? { k: "none" } : shownTeams(pub).length > 1 && shownTeams(pub).every((t) => R.winners!.includes(t.i)) ? { k: "all" } : null) : null} />
       {/* the night's intro, before the first game: the plan, until the host's Let's go */}

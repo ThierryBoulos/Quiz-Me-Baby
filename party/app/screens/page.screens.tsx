@@ -33,6 +33,7 @@ import { MyTeam } from "@/components/PhoneMascot";
 import { SkipCard, SoundCard } from "@/components/GameControls";
 import { CaptainBar, FlaggedRow, HostRow, PanelTabs, SoundVolume, Teams2, type PanelTab } from "@/components/NamePanel";
 import { Kickoff } from "@/components/Kickoff";
+import { Halftime } from "@/components/Halftime";
 import type { Pub } from "@/lib/game";
 import { AgreeCard } from "@/components/PhoneGame";
 
@@ -117,6 +118,13 @@ export default function Screens() {
   if (mode[0] === "kick" || mode[0] === "kickph") {
     const k = Number(mode[1] || 2), teams = Array.from({ length: k }, (_, t) => ({ name: t % 2 ? "MMMMMMMMMMMMMM" : "WWWWWWWWWWWWWW", color: MANY_COLORS[t] }));
     return mode[0] === "kick" ? <TvStage><div className="ko-tv"><Kickoff teams={teams} hold /></div></TvStage> : <div className="ko-ph"><Kickoff teams={teams} phone hold /></div>;
+  }
+  /* (2 Dec) half-time, held at a moment (ms; the pool with HALF-TIME. at 6000, the end card at 9000): half:k:ms on the
+     TV, halfph:k:ms on a phone with no TV; the widest names; half:k:ms:t, the top three tied */
+  if (mode[0] === "half" || mode[0] === "halfph") {
+    const k = Number(mode[1] || 2), ms = Number(mode[2] || 6000), tie = mode[3] === "t";
+    const teams = Array.from({ length: k }, (_, t) => ({ name: t % 2 ? "MMMMMMMMMMMMMM" : "WWWWWWWWWWWWWW", color: MANY_COLORS[t], score: tie && t < 3 ? 20 : 20 - t * 2 }));
+    return mode[0] === "half" ? <TvStage><div className="ht-tv"><Halftime teams={teams} at={ms} /></div></TvStage> : <PhoneHalf teams={teams} ms={ms} />;
   }
   if (mode[0] === "lobby") {
     const k = Number(mode[1]);
@@ -235,4 +243,11 @@ export default function Screens() {
       </main>
     </OnPhone.Provider></NoTv.Provider>
   );
+}
+
+/* a phone with no TV at half-time: upright; held sideways, the TV's drawing */
+function PhoneHalf({ teams, ms }: { teams: { name: string; score: number; color: string }[]; ms: number }) {
+  const [up, setUp] = useState(true);
+  useEffect(() => setUp(window.innerHeight >= window.innerWidth), []);
+  return <main><div className="ht-ph"><Halftime teams={teams} phone={up} at={ms} /></div></main>;
 }

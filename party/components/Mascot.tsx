@@ -40,11 +40,13 @@ const SHAPES: { body: string; top: string; cream?: boolean; one?: boolean }[] = 
   { body: "M50 24 C78 24 86 48 86 68 C86 92 70 100 50 100 C30 100 14 92 14 68 C14 48 22 24 50 24Z", top: "M14 56 Q-6 40 2 22 Q14 38 20 46Z M86 56 Q106 40 98 22 Q86 38 80 46Z" },
 ];
 
-export function Mascot({ kind, color, mood = "idle", size = 80, delay = 0, className, style, label, wear }: {
+export function Mascot({ kind, color, mood = "idle", size = 80, delay = 0, className, style, label, wear, under }: {
   kind: number; color: string; mood?: Mood; size?: number; delay?: number; className?: string; style?: CSSProperties; label?: string;
   /* (what it wears, drawn in its own body so it sways, bobs and leans with it: 30 Nov, the owner, "the cap… needs to
      move WITH the mascot's head") */
   wear?: ReactNode;
+  /* (and what sits behind its body, moving with it: half-time's ring, its back half, 2 Dec) */
+  under?: ReactNode;
 }) {
   const id = useId().replace(/:/g, ""), s = SHAPES[((kind % MASCOT_COUNT) + MASCOT_COUNT) % MASCOT_COUNT];
   const [still, setStill] = useState(false);
@@ -63,6 +65,7 @@ export function Mascot({ kind, color, mood = "idle", size = 80, delay = 0, class
         <g className="fx qm"><circle cx="82" cy="4" r="12" fill="#fff6df" /><text x="82" y="10" textAnchor="middle" fontFamily="Anton, Impact, sans-serif" fontSize="18" fill="#15172a">?</text></g>
         <g className="fx tick"><circle cx="84" cy="6" r="11" fill="#3ddc84" /><path d="M78 6 l4 4 l8 -9" fill="none" stroke="#05200f" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" /></g>
         <g className="bod">
+          {under}
           <ellipse cx="36" cy="102" rx="10" ry="5" fill={dark} /><ellipse cx="64" cy="102" rx="10" ry="5" fill={dark} />
           <g className="arm l"><ellipse cx="11" cy="70" rx="6" ry="11" fill={dark} /></g><g className="arm r"><ellipse cx="89" cy="70" rx="6" ry="11" fill={dark} /></g>
           {s.top && <path d={s.top} fill={s.cream ? "#fff1d6" : fill} />}

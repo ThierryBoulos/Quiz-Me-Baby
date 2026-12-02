@@ -2,6 +2,9 @@
 
 Cleared each morning once the owner has the report.
 
+## 2 Dec
+- Half-time (the owner's pick AB): new, once a night at its halfway point (where The Comeback looks: half the night's games played, rounded up; not on a night of fewer than 4), straight after the leaderboard at the next intro (the comeback's, if there is one): the golden-hour villa and pool advert (the leader on a gold ring with sunglasses, a cocktail and a cigarette; tied at the top, up to three side by side; the others round the pool), HALF-TIME. / Take a breather., then the blue QUIZ ME BABY Holidays / Relax. card; about 9.5 s; the screen moving on ends it; TV (2 teams, 3-8) and with no TV every phone (upright; sideways, the TV's drawing); motion off: the end card, still; MC lines mc-half-time-take-a-breather, mc-quiz-me-baby-relax once made (components/Halftime.tsx, components/halftimeArt.js, app/halftime.css, lib/halftime.ts; Mascot's `under`, Leaderboard's lbLeft); screens half:2/3/5/8, halfph:2/3/8
+
 ## 1 Dec
 - The kick-off show (the owner's pick: B, the roll call, with the Quiz Me Baby sign, a lively moving background): once a night right after Start, before "Tonight"; TV (2 teams, 3-8) and with no TV every phone; its music (mu-kickoff, a until the owner picks), the MC's "Are you ready to Quiz Me, Baby?!" and "Let's go!" (that line left the night's welcomes); components/Kickoff.tsx, lib/mcVoice.ts cuePlay; screens kick:2/3/8, kickph:2/8; saved nights 96/97 (welcome line only)
 - Fix, no TV: "Play without TV" tapped right after the room opens kept its no-TV mark only by luck: the TV's count of questions left could land just after and wipe it, and the phone running the game then waited for a TV ("The TV hasn't answered"). The TV's lobby writes now keep the mark (components/NoTv.tsx markNoTv, useKeepNoTv, both engines). Found recording the kick-off with no TV; checked in a real game after.
