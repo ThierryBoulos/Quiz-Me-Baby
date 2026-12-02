@@ -5571,6 +5571,242 @@
    "owner_note": "yes but make it low volume! (2 Dec)",
    "verdict": "ok",
    "use": "low volume (the owner, 2 Dec)"
+  },
+  {
+   "id": "mu-standoff",
+   "name": "Sudden death's standoff",
+   "group": "Music",
+   "kind": "music",
+   "seconds": 5.2,
+   "when": "Before sudden death's card: the tied teams face off as cowboys at sunset, the draw at about 3.8 s, then today's card. About 5 seconds.",
+   "open": "three options for the standoff (the owner, 2 Dec: 'yes please')",
+   "options": [
+    {
+     "k": "a",
+     "make": "Spaghetti western standoff, 5 seconds: a lonely whistled melody over a twangy reverb electric guitar, a slow tense build, a sharp crack at 3.8 seconds then one big dramatic guitar chord ringing out. No vocals.",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 16:50",
+       "make": "Spaghetti western standoff, 5 seconds: a lonely whistled melody over a twangy reverb electric guitar, a slow tense build, a sharp crack at 3.8 seconds then one big dramatic guitar chord ringing out. No vocals.",
+       "plan": "Starter",
+       "asked_ms": 6200,
+       "seconds": 5.25,
+       "credits": 0
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Tense western duel cue, 5 seconds: a ticking pocket watch, a low trumpet call, a slow drum heartbeat getting faster, a sudden orchestral hit at 3.8 seconds, then a short echo. No vocals.",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 16:50",
+       "make": "Tense western duel cue, 5 seconds: a ticking pocket watch, a low trumpet call, a slow drum heartbeat getting faster, a sudden orchestral hit at 3.8 seconds, then a short echo. No vocals.",
+       "plan": "Starter",
+       "asked_ms": 6200,
+       "seconds": 5.25,
+       "credits": 0
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Comedy western showdown, 5 seconds: a twangy banjo and harmonica, a jaw harp boing, suspense strings rising, a cartoon gunshot crack at 3.8 seconds and a big brass sting. Funny, no vocals.",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 16:50",
+       "make": "Comedy western showdown, 5 seconds: a twangy banjo and harmonica, a jaw harp boing, suspense strings rising, a cartoon gunshot crack at 3.8 seconds and a big brass sting. Funny, no vocals.",
+       "plan": "Starter",
+       "asked_ms": 6200,
+       "seconds": 5.25,
+       "credits": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mu-comeback",
+   "name": "The Comeback's montage",
+   "group": "Music",
+   "kind": "music",
+   "seconds": 5.2,
+   "when": "The teams far behind train and jump onto the podium, THE COMEBACK slams in at about 3.3 s, the leaders peek nervously. About 5 seconds, before the Comeback's announcement.",
+   "open": "three options for the montage (the owner, 2 Dec: 'yes please')",
+   "options": [
+    {
+     "k": "a",
+     "make": "80s training montage music, 5 seconds: pumping synth bass and gated drums, a heroic rising synth brass riff, a big triumphant hit at 3.3 seconds then an anthem chord. Like a boxing movie training scene. No vocals.",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 16:50",
+       "make": "80s training montage music, 5 seconds: pumping synth bass and gated drums, a heroic rising synth brass riff, a big triumphant hit at 3.3 seconds then an anthem chord. Like a boxing movie training scene. No vocals.",
+       "plan": "Starter",
+       "asked_ms": 6200,
+       "seconds": 5.25,
+       "credits": 0
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Epic sports comeback cue, 5 seconds: stomping drums and claps building fast, an electric guitar power riff, a huge cymbal and brass hit at 3.3 seconds, then a heroic held chord. No vocals.",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 16:50",
+       "make": "Epic sports comeback cue, 5 seconds: stomping drums and claps building fast, an electric guitar power riff, a huge cymbal and brass hit at 3.3 seconds, then a heroic held chord. No vocals.",
+       "plan": "Starter",
+       "asked_ms": 6200,
+       "seconds": 5.25,
+       "credits": 0
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Funny underdog training montage, 5 seconds: a cheesy 80s synth fanfare, a cowbell, a quick drum fill, a triumphant shout-like synth stab at 3.3 seconds, then a goofy victorious tail. No vocals.",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 16:51",
+       "make": "Funny underdog training montage, 5 seconds: a cheesy 80s synth fanfare, a cowbell, a quick drum fill, a triumphant shout-like synth stab at 3.3 seconds, then a goofy victorious tail. No vocals.",
+       "plan": "Starter",
+       "asked_ms": 6200,
+       "seconds": 5.25,
+       "credits": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mu-lastround",
+   "name": "The last round",
+   "group": "Music",
+   "kind": "music",
+   "seconds": 4.6,
+   "when": "Before the night's last game: a fuse burns down to a bomb, BOOM at about 3.3 s, then THE LAST ROUND. About 4.6 seconds.",
+   "open": "three options for the last round (the owner, 2 Dec: 'yes please')",
+   "options": [
+    {
+     "k": "a",
+     "make": "Tense countdown cue, 4.6 seconds: a fizzing fuse over a ticking clock and a rising synth tension, getting faster, a deep cinematic boom at 3.3 seconds, then a bold drum hit and a short ringing tail. No vocals.",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 16:51",
+       "make": "Tense countdown cue, 4.6 seconds: a fizzing fuse over a ticking clock and a rising synth tension, getting faster, a deep cinematic boom at 3.3 seconds, then a bold drum hit and a short ringing tail. No vocals.",
+       "plan": "Starter",
+       "asked_ms": 5600,
+       "seconds": 4.65,
+       "credits": 0
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Action movie last stand cue, 4.6 seconds: fast pulsing strings and taiko drums building, a heartbeat, a huge explosion-like impact at 3.3 seconds, then an epic brass chord. No vocals.",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 16:51",
+       "make": "Action movie last stand cue, 4.6 seconds: fast pulsing strings and taiko drums building, a heartbeat, a huge explosion-like impact at 3.3 seconds, then an epic brass chord. No vocals.",
+       "plan": "Starter",
+       "asked_ms": 5600,
+       "seconds": 4.65,
+       "credits": 0
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Cartoon bomb countdown, 4.6 seconds: a sizzling fuse, a nervous pizzicato tiptoe melody speeding up, a big comic kaboom at 3.3 seconds, then a funky drum break and a horn stab. Funny, no vocals.",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 16:51",
+       "make": "Cartoon bomb countdown, 4.6 seconds: a sizzling fuse, a nervous pizzicato tiptoe melody speeding up, a big comic kaboom at 3.3 seconds, then a funky drum break and a horn stab. Funny, no vocals.",
+       "plan": "Starter",
+       "asked_ms": 5600,
+       "seconds": 4.65,
+       "credits": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mu-halftime",
+   "name": "Half-time",
+   "group": "Music",
+   "kind": "music",
+   "seconds": 9.5,
+   "when": "Half-time, about 9.5 seconds: a slow-motion close-up of a glass (0 to 3 s), the pool at golden hour with HALF-TIME. Take a breather. (3.6 s), then the blue Quiz Me Baby Holidays card with Relax. (from 6.9 s).",
+   "open": "three options for half-time (the owner, 2 Dec: 'yes please')",
+   "options": [
+    {
+     "k": "a",
+     "make": "Luxury holiday advert music, 9.5 seconds: a dreamy slow-motion shimmer for 3 seconds, then a smooth chilled lounge groove with soft electric piano, light bossa guitar and a warm bass, and at 7 seconds a short bright retro jingle ending with a happy chime. No vocals.",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 16:51",
+       "make": "Luxury holiday advert music, 9.5 seconds: a dreamy slow-motion shimmer for 3 seconds, then a smooth chilled lounge groove with soft electric piano, light bossa guitar and a warm bass, and at 7 seconds a short bright retro jingle ending with a happy chime. No vocals.",
+       "plan": "Starter",
+       "asked_ms": 10500,
+       "seconds": 9.53,
+       "credits": 0
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Tropical pool party advert, 9.5 seconds: a soft dreamy pad, then at 3 seconds a relaxed tropical house beat with steel drums and a marimba melody, ending at 7 seconds with a cheesy 90s holiday jingle sting. No vocals.",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 16:51",
+       "make": "Tropical pool party advert, 9.5 seconds: a soft dreamy pad, then at 3 seconds a relaxed tropical house beat with steel drums and a marimba melody, ending at 7 seconds with a cheesy 90s holiday jingle sting. No vocals.",
+       "plan": "Starter",
+       "asked_ms": 10500,
+       "seconds": 9.53,
+       "credits": 0
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Sunset yacht rock advert, 9.5 seconds: a gentle slow-motion swell, then a laid-back 80s yacht rock groove with saxophone and soft synth, closing at 7 seconds on a big friendly retro TV advert chord. No vocals.",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 16:51",
+       "make": "Sunset yacht rock advert, 9.5 seconds: a gentle slow-motion swell, then a laid-back 80s yacht rock groove with saxophone and soft synth, closing at 7 seconds on a big friendly retro TV advert chord. No vocals.",
+       "plan": "Starter",
+       "asked_ms": 10500,
+       "seconds": 9.53,
+       "credits": 0
+      }
+     ]
+    }
+   ]
   }
  ]
 }
