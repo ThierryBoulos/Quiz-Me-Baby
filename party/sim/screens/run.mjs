@@ -259,6 +259,9 @@ const pool = async (jobs, n, work) => {
 };
 const page = async (j, opt) => {
   const ctx = await browser.newContext({ deviceScaleFactor: 1, ...opt }); await offline(ctx);
+  /* no sound files fetched (2 Dec night): a moment's music or the MC, fetched as a page closes, crashed Playwright
+     ("Invalid InterceptionId", the Comeback's montage); a silent Audio in their place: the screens are what's checked */
+  await ctx.addInitScript(() => { window.Audio = class { constructor() { this.volume = 1; this.loop = false; this.paused = true; } setAttribute() {} play() { this.paused = false; return Promise.resolve(); } pause() { this.paused = true; } }; });
   /* SCREENS_MOTION=off: the screens with Settings' motion switch off (19 Nov: the Gotcha with motion off) */
   if (process.env.SCREENS_MOTION === "off") await ctx.addInitScript(() => { try { localStorage.setItem("qmb.motion", "off"); } catch { /* */ } });
   /* SCREENS_FLAP=a: Fool Me Twice's flip board held on the label side with motion off, so that side gets checked too */
