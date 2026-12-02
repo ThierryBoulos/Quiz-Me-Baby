@@ -36,7 +36,7 @@ export function mcNarrate(s: TvState) {
   const sc = s.screen, rd = g.rounds[g.r];
   const opener = () => (g.hostHello ? [] : ((g.hostHello = true), ["start"]));
   if (sc === "roundIntro" && rd && !g.hostOnce?.["r" + g.r]) { const line = roundLine(g.r + 1, g.rounds.length); mcOnce(s, "r" + g.r, [...opener(), ...(line ? [line] : [])]); }
-  if (/Intro$/.test(sc) && sc !== "roundIntro" && !g.hostOnce?.["mi:" + sc]) mcOnce(s, "mi:" + sc, opener());
+  if (/Intro$/.test(sc) && sc !== "roundIntro" && !g.hostOnce?.["mi:" + sc]) mcOnce(s, "mi:" + sc, [...opener(), ...(sc === "comebackIntro" ? ["comeback"] : [])]);
   if (/Summary$|^auctionResult$/.test(sc)) {
     const m = sc === "auctionResult" ? g.auction : sc === "battleSummary" ? g.battle : miniState(g, miniOf(sc));
     if (m?.award) { const [a, b] = m.award, w = a > b ? 0 : b > a ? 1 : null;

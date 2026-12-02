@@ -26,6 +26,7 @@ export function mcMany(s: StateM) {
       const n = s.minis.slice(0, s.mi + 1).filter((x) => x.key === "quiz").length, N = s.minis.filter((x) => x.key === "quiz").length;
       const line = roundLine(n, N); if (line) moments.push(line);
     } else if (m.key === "sudden") moments.push("sudden");
+    else if (m.key === "comeback") moments.push("comeback");
   }
   /* a reveal: nobody right, or every team right (not the games scored by points or bets) */
   if (s.screen === "reveal" && m && !["majority", "fool", "stakes", "comeback", "closest", "pin"].includes(m.key) && !once["r" + s.mi + ":" + m.i]) {

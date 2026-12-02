@@ -24,7 +24,8 @@ export const listNames = (xs: string[]) => (xs.length > 2 ? `${xs.slice(0, -1).j
    them (the screen colours each name), and what it takes */
 export const CB_SAYS1 = "Okay, we can now call this a massacre… Someone in this room actually went to school.";
 export const CB_SAYS2 = ["We\u2019re all for equity.", "get a chance for a comeback… Miss it and, well, you deserve that last place."] as const;
-export const comebackSays = (names: string[]) => `${CB_SAYS1} ${CB_SAYS2[0]} ${listNames(names)} ${CB_SAYS2[1]}`;
+/* (the first sentence, CB_SAYS1, is the MC's now, not on the screen: too much text there; the owner, 2 Dec) */
+export const comebackSays = (names: string[]) => `${CB_SAYS2[0]} ${listNames(names)} ${CB_SAYS2[1]}`;
 export const cbTakes = (n: number, secs: number) => `${n} easy questions · ${secs} seconds each · All ${n} right, or nothing`;
 
 /* the headlines, the same on the TV and every phone, every setup (25 Nov, the owner). At a reveal: who is still in it

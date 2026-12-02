@@ -33,6 +33,8 @@ export const MC_POOLS: Record<string, string[]> = {
   big: P("that-s-not-a-gap-that-s-a-canyon"),
   miniwin: P("game-over-did-that-hurt-it-looked-like-i"),
   massacre: P("that-s-a-massacre"),
+  /* the comeback's announcement opens with it (it left the screen: the owner, 2 Dec) */
+  comeback: P("okay-we-can-now-call-this-a-massacre-som"),
   minitie: P("tied-points-for-everyone-glory-for-nobod"),
   lastPlace: P("last-place-somebody-bring-them-a-tissue", "at-the-bottom-of-the-table-enjoying-the", "don-t-look-at-the-scores-seriously-don-t", "last-place-but-first-place-in-our-hearts"),
   lastPlaceMany: P("some-teams-are-climbing-some-teams-are-j"),

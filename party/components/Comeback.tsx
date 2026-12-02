@@ -5,7 +5,7 @@
 import { answerLast } from "./TeamCalls";
 import { Fragment, type ReactNode } from "react";
 import { Dot } from "./many/PartsMany";
-import { CB_SAYS1, CB_SAYS2, cbTakes, type ComebackPub } from "@/lib/comeback";
+import { CB_SAYS2, cbTakes, type ComebackPub } from "@/lib/comeback";
 import { QMB } from "@/lib/engine";
 import { wholeSentences } from "@/lib/sentences";
 
@@ -19,9 +19,7 @@ const Arrow = () => <span aria-hidden="true" style={{ color: "var(--color-ink-3)
 export function ComebackIntro({ teams, c, tv }: { teams: CbTeam[]; c: ComebackPub; tv?: boolean }) {
   return (
     <div className="flex flex-col items-center w-full mx-auto" style={{ gap: tv ? 22 : 12, maxWidth: tv ? 1060 : undefined }}>
-      <p className="text-center font-bold leading-snug" style={{ fontSize: tv ? 30 : 16, textWrap: "balance" }}>
-        {CB_SAYS1}
-      </p>
+      {/* ("Okay, we can now call this a massacre…" is the MC's now: the owner, 2 Dec) */}
       <p className="text-center font-bold leading-snug" style={{ fontSize: tv ? 30 : 16, textWrap: "balance" }}>
         {CB_SAYS2[0]} {named(c.teams, teams)} {CB_SAYS2[1]}
       </p>

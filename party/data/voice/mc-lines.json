@@ -3661,6 +3661,18 @@
    "needsName": false,
    "file": "party/public/voice/mc/mc-town-all.mp3",
    "status": "to make"
+  },
+  {
+   "n": 240,
+   "id": "mc-okay-we-can-now-call-this-a-massacre-som",
+   "line": "Okay, we can now call this a massacre… Someone in this room actually went to school.",
+   "when": "The Comeback's announcement, as it opens (every setup); it left the screen, which keeps the rest (the owner, 2 Dec).",
+   "style": "Teasing",
+   "from": "new",
+   "batch": "3 (3 Dec), with the team names",
+   "needsName": false,
+   "file": "party/public/voice/mc/mc-okay-we-can-now-call-this-a-massacre-som.mp3",
+   "status": "to make"
   }
  ]
 }
