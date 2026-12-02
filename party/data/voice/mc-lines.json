@@ -1756,7 +1756,7 @@
    "batch": "2 (2 Dec)",
    "needsName": false,
    "file": "party/public/voice/mc/mc-what-do-you-see.mp3",
-   "status": "made",
+   "status": "redo tomorrow",
    "versions": [
     {
      "v": 1,
@@ -1771,7 +1771,7 @@
      "file": "mc-what-do-you-see.mp3"
     }
    ],
-   "also": "Say it quicker. (the owner, 2 Dec)"
+   "also": "Say it as a quick, natural game title, one breath, no odd stress on any word. (the owner, 2 Dec: \"weird one... fix it\")"
   },
   {
    "n": 84,
@@ -1838,7 +1838,8 @@
      "file": "mc-secret-stakes.mp3"
     }
    ],
-   "also": "Short last vowel, no stretching. (the owner, 2 Dec)"
+   "also": "Short last vowel, no stretching. (the owner, 2 Dec)",
+   "accepted": "2 Dec"
   },
   {
    "n": 87,

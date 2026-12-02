@@ -178,15 +178,66 @@
        "credits": 35
       }
      ]
+    },
+    {
+     "k": "g",
+     "make": "Cinema marquee lights switching on one by one, quick electric clicks and a hum, then a warm bright organ chord, no drums",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 13:45",
+       "make": "Cinema marquee lights switching on one by one, quick electric clicks and a hum, then a warm bright organ chord, no drums",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 3.19,
+       "credits": 35
+      }
+     ],
+     "status": "made"
+    },
+    {
+     "k": "h",
+     "make": "Fast whoosh rising into a deep boom and a bright sparkling synth hit, modern TV title reveal, no drums",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 13:45",
+       "make": "Fast whoosh rising into a deep boom and a bright sparkling synth hit, modern TV title reveal, no drums",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 3.19,
+       "credits": 35
+      }
+     ],
+     "status": "made"
+    },
+    {
+     "k": "i",
+     "make": "Cheeky funk riff, a slap bass slide and three tight horn notes, playful party title sting, no drums",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 13:45",
+       "make": "Cheeky funk riff, a slap bass slide and three tight horn notes, playful party title sting, no drums",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.72,
+       "credits": 35
+      }
+     ],
+     "status": "made"
     }
    ],
    "picked": null,
-   "owner_note": "A bit short…. (2 Dec)",
+   "owner_note": "be more creative, dont think we need drumrolls... (2 Dec)",
    "disliked": [
     "a",
-    "c"
+    "c",
+    "d",
+    "e",
+    "f"
    ],
-   "open": "new options d, e, f on the owner's note (2 Dec)"
+   "open": "new options G, H, I, no drumrolls (2 Dec)"
   },
   {
    "id": "s-curtain",
@@ -557,13 +608,32 @@
        "credits": 20
       }
      ]
+    },
+    {
+     "k": "g",
+     "make": "Cartoon slide whistle going down then a soft comic bonk, playful wrong answer, short, not harsh",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 13:45",
+       "make": "Cartoon slide whistle going down then a soft comic bonk, playful wrong answer, short, not harsh",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.14,
+       "credits": 20
+      }
+     ],
+     "status": "made"
     }
    ],
-   "picked": null,
+   "picked": "e",
    "disliked": [
-    "c"
+    "c",
+    "d"
    ],
-   "open": "new options d, e, f on the owner's note (2 Dec)"
+   "use": "E and F take turns, with a third one for the cycle (the owner, 2 Dec: wrong answer 1, 2 and 3)",
+   "owner_note": "can we keep both E and F and alternate? can you also come up with an additional one? so wrong answer 1, 2 and 3 (2 Dec)",
+   "open": "option G: the third in the cycle with E and F (2 Dec)"
   },
   {
    "id": "s-nobody",
@@ -674,12 +744,11 @@
      ]
     }
    ],
-   "picked": null,
+   "picked": "e",
    "disliked": [
     "b",
     "c"
-   ],
-   "open": "new options d, e, f on the owner's note (2 Dec)"
+   ]
   },
   {
    "id": "s-everybody",
@@ -1376,8 +1445,7 @@
      ]
     }
    ],
-   "picked": null,
-   "open": "new options d, e, f on the owner's note (2 Dec)"
+   "picked": "e"
   },
   {
    "id": "s-point",
@@ -1632,7 +1700,9 @@
    ],
    "picked": null,
    "owner_note": "This doesnt work... when are you going to show this. we need to pick either the winner sound or the looser sound. cant have both.... its played at the same time... (2 Dec)",
-   "use": "Never at the same moment as the winner's sound (the owner, 2 Dec): where both would play, only the winner's plays and the losing team gets an MC line instead."
+   "use": "Never at the same moment as the winner's sound (the owner, 2 Dec): where both would play, only the winner's plays and the losing team gets an MC line instead.",
+   "status": "removed",
+   "removed": "Deleted on the owner's note (2 Dec): only the winner's sound plays."
   },
   {
    "id": "s-shuffle",
@@ -1934,11 +2004,63 @@
        "credits": 20
       }
      ]
+    },
+    {
+     "k": "g",
+     "make": "Two soft wooden marimba notes rising, warm and round, a gentle little 'well done', quiet",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 13:45",
+       "make": "Two soft wooden marimba notes rising, warm and round, a gentle little 'well done', quiet",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.65,
+       "credits": 20
+      }
+     ],
+     "status": "made"
+    },
+    {
+     "k": "h",
+     "make": "Two champagne glasses touching lightly, one clear soft clink with a warm ring, elegant and quiet",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 13:45",
+       "make": "Two champagne glasses touching lightly, one clear soft clink with a warm ring, elegant and quiet",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.88,
+       "credits": 20
+      }
+     ],
+     "status": "made"
+    },
+    {
+     "k": "i",
+     "make": "A velvet whoosh and a soft padded thump, like a framed certificate placed on a felt table, warm, no bells",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 13:45",
+       "make": "A velvet whoosh and a soft padded thump, like a framed certificate placed on a felt table, warm, no bells",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.41,
+       "credits": 20
+      }
+     ],
+     "status": "made"
     }
    ],
    "picked": null,
-   "owner_note": "softer (2 Dec)",
-   "open": "new options d, e, f on the owner's note (2 Dec)"
+   "owner_note": "something soft, but not this (2 Dec, on D and F)",
+   "open": "new soft options G, H, I (2 Dec)",
+   "disliked": [
+    "d",
+    "f"
+   ]
   },
   {
    "id": "s-buzzer",
@@ -2368,9 +2490,8 @@
      ]
     }
    ],
-   "picked": null,
-   "owner_note": "A but faster spinning (2 Dec)",
-   "open": "new options d, e, f on the owner's note (2 Dec)"
+   "picked": "d",
+   "owner_note": "A but faster spinning (2 Dec)"
   },
   {
    "id": "s-click",
@@ -2733,11 +2854,48 @@
        "credits": 30
       }
      ]
+    },
+    {
+     "k": "g",
+     "make": "Option D, cleaned here: the low murmur of people behind the flaps filtered out (no new sound made)",
+     "status": "made"
+    },
+    {
+     "k": "h",
+     "make": "Close-up foley of a single split-flap display module, small plastic flaps flicking rapidly and clicking to a stop, recorded in a silent studio, mechanism only",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 13:45",
+       "make": "Close-up foley of a single split-flap display module, small plastic flaps flicking rapidly and clicking to a stop, recorded in a silent studio, mechanism only",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.99,
+       "credits": 30
+      }
+     ],
+     "status": "made"
+    },
+    {
+     "k": "i",
+     "make": "Split-flap board letters turning, crisp mechanical rattle settling with a final click, dry studio recording, silence around it, no ambience, no voices",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 13:45",
+       "make": "Split-flap board letters turning, crisp mechanical rattle settling with a final click, dry studio recording, silence around it, no ambience, no voices",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.19,
+       "credits": 30
+      }
+     ],
+     "status": "made"
     }
    ],
    "picked": null,
-   "owner_note": "option A but without the background audience noise just the falps (2 Dec)",
-   "open": "new options d, e, f on the owner's note (2 Dec)"
+   "owner_note": "Option D, but it still has sounds of people in the background, without those... (2 Dec)",
+   "open": "D cleaned (G) and two new ones, mechanism only (H, I) (2 Dec)"
   },
   {
    "id": "s-pin",
@@ -3107,13 +3265,12 @@
      ]
     }
    ],
-   "picked": null,
+   "picked": "e",
    "disliked": [
     "a",
     "b",
     "c"
-   ],
-   "open": "new options d, e, f on the owner's note (2 Dec)"
+   ]
   },
   {
    "id": "s-comeback",
@@ -3291,13 +3448,12 @@
      ]
     }
    ],
-   "picked": null,
+   "picked": "d",
    "disliked": [
     "a",
     "b",
     "c"
-   ],
-   "open": "new options d, e, f on the owner's note (2 Dec)"
+   ]
   },
   {
    "id": "s-double",
@@ -3475,9 +3631,11 @@
      ]
     }
    ],
-   "picked": null,
+   "picked": "d",
    "owner_note": "A but softer... (2 Dec)",
-   "open": "new options d, e, f on the owner's note (2 Dec)"
+   "disliked": [
+    "f"
+   ]
   },
   {
    "id": "s-join",
@@ -3935,7 +4093,7 @@
      ]
     }
    ],
-   "picked": null
+   "picked": "a"
   },
   {
    "id": "m-march",
