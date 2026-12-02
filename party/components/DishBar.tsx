@@ -97,10 +97,12 @@ function BackBar({ upright }: { upright: boolean }) {
       })}
     </svg>);
 }
-/* a cocktail glass, filling in the team's colour; the winner's last one with a cherry */
-const Coupe = ({ c, cherry }: { c: string; cherry: boolean }) => (
+/* a cocktail glass, filling with a lemon-yellow drink with a dark edge, never the team's colour (2 Dec, the owner: blue on the
+   blue mascot behind it, red on red, the filling couldn't be seen; no team colour is yellow); the winner's last one with a cherry */
+const DRINK = "#FFE14A", DRINK_EDGE = "#3a2410";
+const Coupe = ({ cherry }: { cherry: boolean }) => (
   <svg viewBox="0 0 40 54" aria-hidden>
-    <path className="db-lq" d="M7 9 L33 9 L21.6 23 L18.4 23 Z" fill={c} />
+    <path className="db-lq" d="M7 9 L33 9 L21.6 23 L18.4 23 Z" fill={DRINK} stroke={DRINK_EDGE} strokeWidth="1.2" strokeLinejoin="round" />
     <path d="M3 6 L37 6 L22 24 L18 24 Z" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.9)" strokeWidth="1.6" strokeLinejoin="round" />
     <path d="M20 24 L20 46 M12 47 L28 47" stroke="rgba(255,255,255,.9)" strokeWidth="1.6" strokeLinecap="round" />
     <path d="M8 8.5 L14 8.5" stroke="#fff" strokeWidth="1.4" opacity=".7" />
@@ -176,7 +178,7 @@ export function DishBar({ d, upright, me, hold, sound, sky, aim: aimAt }: { d: D
   /* (the recipes it got, "3 of 5", in every setup: the owner, 2 Dec) */
   const chalkNum = (t: number) => <b className="db-num"><Count from={0} to={d.got[t]} at={P.start} dur={Math.max(1, d.got[t]) * P.beat} still={still} /><small> of {d.of}</small></b>;
   const glasses = (t: number) => Array.from({ length: slots }, (_, j) => j < d.got[t]
-    ? <i key={j} className="db-g on" style={{ ["--d" as string]: S(P.start + j * P.beat) }}><Coupe c={T[t].color} cherry={lit(t) && j === d.got[t] - 1} /></i>
+    ? <i key={j} className="db-g on" style={{ ["--d" as string]: S(P.start + j * P.beat) }}><Coupe cherry={lit(t) && j === d.got[t] - 1} /></i>
     : <i key={j} className="db-g off"><b /></i>);
   const bartender = (t: number, shaker: boolean) => (
     <div className="db-bt"><Mascot kind={mascotOf(picks, t)} color={T[t].color} size={0} delay={t * 0.3} wear={BOW} />{shaker && <div className="db-shk"><Shaker /></div>}</div>);

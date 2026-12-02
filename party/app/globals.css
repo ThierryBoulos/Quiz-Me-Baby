@@ -2177,6 +2177,20 @@ html[data-motion="off"] .fly-many { display: none; }
 .peek .peek-one.r.down .peek-dn { transform: translateX(0) rotate(0); animation: none; }
 @keyframes peekL { from { transform: translateX(0) rotate(0); } to { transform: translateX(-65%) rotate(-14deg); } }
 @keyframes peekR { from { transform: translateX(0) rotate(0); } to { transform: translateX(65%) rotate(14deg); } }
+/* (open: beside the clock's ring or the recipe's words, nothing solid to hide behind: never clipped, the whole mascot
+   beside it, sliding out and fading in, and back the same way: 2 Dec, the owner, a peek cut off by an invisible line) */
+.peek.open { overflow: visible; }
+.peek.open .peek-one, .peek.open .peek-one.l, .peek.open .peek-one.r { top: 0; left: 0; right: auto; animation: none; }
+.peek.open .peek-dn { transition: transform .45s cubic-bezier(.4,0,.3,1), opacity .35s ease-in .1s; }
+.peek.open .peek-one .peek-dn { transform: none; animation: peekOpenUp .6s cubic-bezier(.3,1.3,.5,1) both; animation-delay: var(--d); }
+.peek.open .peek-one.l .peek-dn { transform: rotate(-10deg); animation-name: peekOpenL; }
+.peek.open .peek-one.r .peek-dn { transform: rotate(10deg); animation-name: peekOpenR; }
+.peek.open .peek-one.down .peek-dn { animation: none; opacity: 0; transform: translateY(35%); }
+.peek.open .peek-one.l.down .peek-dn { animation: none; opacity: 0; transform: translateX(45%); }
+.peek.open .peek-one.r.down .peek-dn { animation: none; opacity: 0; transform: translateX(-45%); }
+@keyframes peekOpenUp { from { opacity: 0; transform: translateY(35%); } 40% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes peekOpenL { from { opacity: 0; transform: translateX(45%) rotate(0); } 40% { opacity: 1; } to { opacity: 1; transform: rotate(-10deg); } }
+@keyframes peekOpenR { from { opacity: 0; transform: translateX(-45%) rotate(0); } 40% { opacity: 1; } to { opacity: 1; transform: rotate(10deg); } }
 
 /* ---- the twerk, and a game's own celebration (29 Nov, the owner: components/gameCheers.tsx) ---- */
 /* the twerk (30 Nov, the owner: "shaking his ass"): its back to the room, bent over, hands down, the bottom bouncing and

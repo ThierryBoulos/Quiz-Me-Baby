@@ -39,7 +39,7 @@ import { SeeCredit, SeePicture, seeWho } from "./See";
 import { FoolFact, FoolHostCard, FoolOptions, FoolRevealAll, FoolStatus, foolAwardList, foolVotes, ownIndex } from "./Fool";
 import { FOOL_MAX, foolDone } from "@/lib/fool";
 import { BuzzPad, buzzHand, Line, noCopy, PinBeside, ScoreSheet, SeeAsk, SuggestBox } from "./PhoneBits";
-import { splitIng } from "./DishGame";
+import { ING_ROW_PH, splitIng } from "./DishGame";
 import { SK_TOP_CAP, SK_TOP_PLAYER, SK_TOP_REVEAL, skBetCount, skBetLine, skLevelWord, skRevealPill, skSumPill } from "@/lib/stakes";
 import { MapView } from "./MapView";
 import { PinMap } from "./PinMap";
@@ -128,7 +128,7 @@ export function useSuggestions(code: string, qid: string | undefined, members: M
 function Ings({ ings, small }: { ings: string[]; small?: boolean }) {
   return (
     <ol className="grid gap-1" style={{ fontSize: small || ings.length > 7 ? 14 : 16 }}>
-      {ings.map((t, i) => { const [q, n] = splitIng(t); return <li key={i} className="flex gap-2 items-baseline"><b>{n}</b><span className="text-[var(--color-ink-3)] text-[0.85em]">{q}</span></li>; })}
+      {ings.map((t, i) => { const [q, n] = splitIng(t); return <li key={i} style={ING_ROW_PH}><b className="break-words">{n}</b><span className="text-[var(--color-ink-3)] text-[0.85em] break-words">{q}</span></li>; })}
     </ol>);
 }
 /* No pasting into an answer: typed by hand or not at all. A paste (or a
