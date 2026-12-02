@@ -303,7 +303,7 @@ export const htCloseup = (id, ph) => closeup(id, ph);
 export const htWords = () => `<div class="sup s1"><span>Some moments</span><span>are worth slowing down for.</span></div>
       <div class="ttl"><div class="h">${"HALF-TIME.".split("").map((c, k) => `<b style="--k:${k}">${c}</b>`).join("")}</div><div class="rule"></div><div class="sub">Take a breather.</div></div>
       <div class="band"></div>`;
-/* the sun's glow swelling, then the end card opening out of it: QUIZ ME BABY Holidays, the striped sun, Relax. (the small
-   line under it, "Book now: from your sofa. Drinks not included.", waits for the owner's yes: left out) */
+/* the sun's glow swelling, then the end card opening out of it: QUIZ ME BABY Holidays, the striped sun, Relax., and the
+   small line under it (the owner, 2 Dec: "you can keep that line") */
 export const htSunb = (sun) => `<div class="sunb" style="${sun}"></div>`;
-export const htEnd = (sun) => holidays("Relax.", "", "endb", sun).replace('<div class="fine"></div>', "");
+export const htEnd = (sun) => holidays("Relax.", "Book now: from your sofa. Drinks not included.", "endb", sun);
