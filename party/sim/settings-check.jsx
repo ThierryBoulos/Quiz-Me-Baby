@@ -83,7 +83,9 @@ function cleanUp() {
   /* (behind the name during a game, not on the Settings page: the sounds-and-music slider, 2 Dec) */
   const inGame = ["fx"];
   check("MC lines off: the voice says nothing (lib/mcVoice.ts mcPlay checks the switch first)", /export function mcPlay[^{]*\{\s*if \(!ok\(\) \|\| !getSettings\(\)\.mc/.test(readFileSync(here + "../lib/mcVoice.ts", "utf8")));
-  check("Settings page: a control for every switch and the volume", sw.every((k) => new RegExp(`\\bs\\.${k}\\b`).test(hr)), sw.filter((k) => !new RegExp(`\\bs\\.${k}\\b`).test(hr)).join(","));
+  /* (the sound switches are one list, each with its Test beside it: 2 Dec) */
+  const hasCtl = (k) => new RegExp(`\\bs\\.${k}\\b`).test(hr) || hr.includes(`["${k}", "`);
+  check("Settings page: a control for every switch and the volume", sw.every(hasCtl), sw.filter((k) => !hasCtl(k)).join(","));
   check("every setting is one of those", Object.keys(DEFAULTS).every((k) => TIMER_SETTINGS.includes(k) || sw.includes(k) || inGame.includes(k)), Object.keys(DEFAULTS).filter((k) => !TIMER_SETTINGS.includes(k) && !sw.includes(k) && !inGame.includes(k)).join(","));
   /* Setup's lines with the seconds (the TV's timers, as the room shares them) */
   const lines = [[FLAG.setupLine(101), "101"], [CLOSEST.setupLine(102), "102"], [PIN.setupLine(103), "103"], [AIRPORT.setupLine(104), "104"], [MAP.setupLine(105), "105"], [SAY.setupLine(106), "106"], [DISH.setupLine(107), "107"], [MAJ.setupLine(108), "108"]];

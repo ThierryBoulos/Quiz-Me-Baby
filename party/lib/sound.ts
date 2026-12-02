@@ -93,6 +93,25 @@ function unsilence() {
   a.play().catch(() => { unsilenced = false; });
 }
 
+/* AN iPHONE'S VOLUME (2 Dec, the owner: "on the phone the volume is way too high, and the volume change doesn't affect
+   it"): iPhones and iPads ignore a page's volume for the audio files it plays (the music, the MC), so they played at
+   full whatever the slider said. There, each one goes through this page's own mixer, where a level does work: the
+   setter it gets back sets its level (0 to 1). Everywhere else the browser's own volume is used, as before. */
+const appleTouch = () => typeof navigator !== "undefined" && (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1));
+export function mediaLevel(a: HTMLAudioElement): (v: number) => void {
+  if (appleTouch()) {
+    try {
+      init();
+      if (ctx) {
+        const src = ctx.createMediaElementSource(a), g = ctx.createGain(); g.gain.value = 0; src.connect(g); g.connect(ctx.destination);
+        a.volume = 1;
+        return (v) => { g.gain.value = Math.max(0, Math.min(1, v)); };
+      }
+    } catch { /* not this browser: its own volume */ }
+  }
+  return (v) => { a.volume = Math.max(0, Math.min(1, v)); };
+}
+
 export const Snd = {
   /* browsers only let sound start after a tap; the TV asks for one if needed */
   resume() { init(); unsilence(); if (ctx && ctx.state === "suspended") void ctx.resume(); },

@@ -4,7 +4,7 @@
    Settings volume. The music dips while the MC speaks. Phones only allow sound after a tap: a track that couldn't
    start waits for the first one. */
 import { getSettings, saveSettings } from "./settings";
-import { Snd, soundIsHere } from "./sound";
+import { Snd, mediaLevel, soundIsHere } from "./sound";
 import { SOUND_KEYS, type SoundSwitches } from "./game";
 
 const TRACKS = { home: "/sounds/mu-home.mp3", lobby: "/sounds/mu-lobby.mp3", losers: "/sounds/mu-losers.mp3", end: "/sounds/mu-end.mp3" } as const;
@@ -19,16 +19,22 @@ const fx = () => getSettings().fx ?? 1;   // (the sounds-and-music slider: the m
 /* each track's own level (the owner, 2 Dec: the lobby's much lower than the rest, the end of the night low) */
 const LEVEL: Partial<Record<Track, number>> = { lobby: 0.45, end: 0.6 };
 const musicLevel = () => getSettings().volume * fx() * 0.4 * (trackName ? LEVEL[trackName] ?? 1 : 1) * (speaking ? 0.3 : 1);
+/* an audio file and its level (an iPhone's goes through the page's mixer: lib/sound.ts mediaLevel) */
+const levels = new WeakMap<HTMLAudioElement, { set: (v: number) => void; v: number }>();
+function audio(src: string, v: number) { const a = new Audio(src); a.setAttribute("playsinline", ""); const L = { set: mediaLevel(a), v }; L.set(v); levels.set(a, L); return a; }
+const vol = (a: HTMLAudioElement) => levels.get(a)?.v ?? a.volume;
+const setVol = (a: HTMLAudioElement, v: number) => { const L = levels.get(a); if (L) { L.v = v; L.set(v); } else a.volume = v; };
 function fade(a: HTMLAudioElement, to: number, ms: number, done?: () => void) {
-  const from = a.volume, t0 = performance.now();
-  const step = () => { const k = Math.min(1, (performance.now() - t0) / ms); a.volume = Math.max(0, Math.min(1, from + (to - from) * k)); if (k < 1) requestAnimationFrame(step); else done?.(); };
+  const from = vol(a), t0 = performance.now();
+  const step = () => { const k = Math.min(1, (performance.now() - t0) / ms); setVol(a, Math.max(0, Math.min(1, from + (to - from) * k))); if (k < 1) requestAnimationFrame(step); else done?.(); };
   requestAnimationFrame(step);
 }
 export function musicPlay(name: Track) {
   wanted = name;
   if (!ok() || !getSettings().music) { silence(); return; }
   if (trackName === name && track && !track.paused) return;
-  musicStop(); const a = new Audio(TRACKS[name]); a.loop = true; a.volume = 0; track = a; trackName = name;
+  /* (silence, not musicStop: that forgot the track wanted, so Sound turned back on in the lobby stayed quiet: 2 Dec) */
+  silence(); const a = audio(TRACKS[name], 0); a.loop = true; track = a; trackName = name;
   a.play().then(() => fade(a, musicLevel(), 1500)).catch(() => { if (track === a) { track = null; trackName = null; waiting = name; } });
 }
 export function musicStop(name?: Track) {
@@ -52,7 +58,7 @@ const cueLevel = () => Math.min(1, getSettings().volume * fx() * 0.7 * (speaking
 export function cuePlay(name: keyof typeof CUES) {
   if (!ok() || !getSettings().music) return;
   silence();
-  const a = new Audio(CUES[name]); a.volume = cueLevel(); cue = a;
+  const a = audio(CUES[name], cueLevel()); cue = a;
   a.onended = () => { if (cue === a) cue = null; };
   a.play().catch(() => { if (cue === a) cue = null; });
 }
@@ -66,7 +72,7 @@ function next() {
   const id = queue.shift();
   if (!id) { cur = null; speaking = false; duck(); return; }
   said.push({ id, at: Date.now() }); if (said.length > 20) said.shift();
-  const a = new Audio(`/voice/mc/${id}.mp3`); a.volume = Math.min(1, getSettings().volume * 1.15); cur = a;
+  const a = audio(`/voice/mc/${id}.mp3`, Math.min(1, getSettings().volume * 1.15)); cur = a;
   if (!speaking) { speaking = true; duck(); }
   const after = () => { if (cur === a) { cur = null; setTimeout(next, 250); } };
   a.onended = after; a.onerror = after;
@@ -102,20 +108,20 @@ export const cleanSound = (x: unknown): Partial<SoundSwitches> & { fx?: number }
   return out;
 };
 
-/* Settings' Test sound: each switch that's on, one after the other: the MC, a right answer, three ticks, a few seconds of
-   music (none if music is already playing) */
-export function soundTest() {
-  const s = getSettings(); let t = 0;
+/* Settings' Test (2 Dec, the owner: "pick one… and just test one of them, not all of them combined"): a Test beside each
+   switch plays only that one: the MC, a right answer, three ticks, a few seconds of the lobby music */
+export type SoundKind = "mc" | "sound" | "tick" | "music";
+export function soundTest(kind: SoundKind) {
   try { Snd.resume(); } catch { /* no audio */ }
-  if (s.mc) { mcPlay(["mc-welcome-to-quiz-me-baby"], 0); t += 2600; }
-  if (s.sound) { setTimeout(() => { try { Snd.correct(); } catch { /* no audio */ } }, t); t += 1300; }
-  if (s.tick) { for (let i = 0; i < 3; i++) setTimeout(() => { try { Snd.tick(); } catch { /* no audio */ } }, t + i * 1000); t += 3000; }
-  if (s.music && !trackName) setTimeout(() => { musicPlay("lobby"); setTimeout(() => musicStop("lobby"), 6000); }, t);
+  if (kind === "mc") mcPlay(["mc-welcome-to-quiz-me-baby"], 0);
+  if (kind === "sound") { try { Snd.correct(); } catch { /* no audio */ } }
+  if (kind === "tick") for (let i = 0; i < 3; i++) setTimeout(() => { try { Snd.tick(); } catch { /* no audio */ } }, i * 1000);
+  if (kind === "music" && !trackName) { musicPlay("lobby"); setTimeout(() => musicStop("lobby"), 6000); }
 }
 
 if (typeof window !== "undefined") {
   /* a track that couldn't start (no tap yet) starts at the first one */
-  const tap = () => { if (waiting) { const w = waiting; waiting = null; musicPlay(w); } };
+  const tap = () => { if (soundIsHere()) { try { Snd.resume(); } catch { /* no audio */ } } if (waiting) { const w = waiting; waiting = null; musicPlay(w); } };
   window.addEventListener("pointerdown", tap); window.addEventListener("keydown", tap);
   /* this phone stops running the game: its music and its MC stop */
   window.addEventListener("qmb:here", () => { musicStop(); mcStop(); if (cue) { cue.pause(); cue = null; } });

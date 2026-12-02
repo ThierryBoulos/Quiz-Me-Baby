@@ -126,15 +126,16 @@ export function HouseRules({ s, set, tab, pick, played, onForget, addQuestion, r
       {/* (1 Dec, the owner: one switch each, as compact as possible; Imad's switch retired, the MC is a voice now) */}
       <Section title="Sound">
         <p className="text-13 text-[var(--color-ink-2)] -mt-2">{noTv ? "On the phone running the game." : "On the TV."}</p>
-        <Toggle on={s.mc} set={(v) => set({ mc: v })} title="MC lines" />
-        <Toggle on={s.sound} set={(v) => set({ sound: v })} title="Sounds and effects" />
-        <Toggle on={s.tick} set={(v) => set({ tick: v })} title="Clock tick, last 10 seconds" />
-        <Toggle on={s.music} set={(v) => set({ music: v })} title="Music" />
+        {/* (a Test beside each, for that one only: 2 Dec, the owner) */}
+        {([["mc", "MC lines"], ["sound", "Sounds and effects"], ["tick", "Clock tick, last 10 seconds"], ["music", "Music"]] as const).map(([k, title]) => (
+          <div key={k} className="flex items-center gap-3">
+            <div className="flex-1 min-w-0 flex flex-col"><Toggle on={s[k]} set={(v) => set({ [k]: v })} title={title} /></div>
+            {!remote && <button type="button" className="btn btn-sm btn-ghost shrink-0" disabled={!s[k]} onClick={() => soundTest(k)}>Test</button>}
+          </div>))}
         <div className="flex flex-col gap-2">
           <label className="field-label !mb-0" htmlFor="vol">Volume: {Math.round(s.volume * 100)}%</label>
           <input id="vol" type="range" min={0} max={1} step={0.05} value={s.volume} onChange={(e) => set({ volume: Number(e.target.value) })} className="w-full h-11 accent-[var(--color-gold)]" />
         </div>
-        {!remote && <div><button type="button" className="btn btn-sm" onClick={() => soundTest()}>Test sound</button></div>}
       </Section>
 
       {!remote && <Section title="This screen"><MotionToggle /></Section>}
