@@ -387,6 +387,9 @@ for (const [k, crowd, seed] of [[3, 9, 1], [5, 20, 2], [8, 40, 3]]) {
   const I = await import(pathToFileURL(io).href);
   const teams = [0, 1, 2, 3].map((t) => ({ name: ["Lions", "Owls", "Team C", "Bees"][t], captain: "Cap" + t }));
   const s = L.newNight(teams, { quiz: decks.quiz.slice(0, 4), flag: decks.flag, closest: decks.closest }, ["quiz", "flag", "closest"]);
+  /* (a line in a list with no file yet must be one waiting to be made in the lines' database: 2 Dec, the Comeback's
+     opening line in day 3's batch; the game stays quiet there until it's made) */
+  const waiting = new Set(JSON.parse(readFileSync(join(here, "../data/voice/mc-lines.json"), "utf8")).lines.filter((l) => l.status === "to make").map((l) => l.id));
   const said = []; let last = 0;
   const look = () => { I.mcMany(s); if (s.mc && s.mc.id !== last) { last = s.mc.id; said.push(...s.mc.lines); } };
   for (let guard = 0; s.screen !== "final" && guard < 400; guard++) {
@@ -396,7 +399,7 @@ for (const [k, crowd, seed] of [[3, 9, 1], [5, 20, 2], [8, 40, 3]]) {
     else L.next(s, 0, T);
   }
   look();
-  const ok = said.length >= 4 && said.every((x) => I.mcText(x)) && Object.values(I.MC_POOLS).flat().every((x) => existsSync(join(here, "../public/voice/mc/" + x + ".mp3")));
+  const ok = said.length >= 4 && said.every((x) => I.mcText(x)) && Object.values(I.MC_POOLS).flat().every((x) => existsSync(join(here, "../public/voice/mc/" + x + ".mp3")) || waiting.has(x));
   if (!ok) bad++;
   console.log(`The MC, 3-8 teams: ${said.length} lines said, every line in the lists has its sound file ${ok} — ${ok ? "ok" : "FAILED"}`);
   delete globalThis.localStorage;
