@@ -1,5 +1,5 @@
 {
- "about": "The night, moment by moment, and what plays on each layer: music, effects, the clock tick and the MC. 'today' is what the game does now, read from the code; 'picked' is what the owner has picked (data/voice/sounds.json) or what's written for the MC (data/voice/mc-lines.json) that belongs to the moment and is not wired in yet. Times (t) are seconds from the moment's start; null means it happens when something else does (said in 'when'). Where it plays: with a TV, every sound is on the TV; with no TV, on the phone running the game only, every other phone stays quiet. Since the evening of 2 Dec the owner's picked sounds are in: every effect with a pick plays its file (party/public/sounds/<id>.<option>.mp3, lib/sfxPicks.ts), through the same mixer as the rest; a built-in tone only where nothing is picked; a removed sound plays nothing. 'fixed' lists the clashes put right that evening. The MC never talks over himself: his lines queue, a quarter of a second apart (at most 4 waiting), so a late line is pushed later rather than overlapping. Each MC line is said a beat after its screen is seen (0.9 s, later where the screen has its own sound: the times are in each moment), and never under one of the night's moments (the leaderboard, half-time...): it waits for it to go. The music dips to 30% (a one-off piece to 45%) while the MC speaks. Levels: the MC at 115% of the volume; the music at 40% (the lobby 45% of that, the end 60%); a one-off piece at 70%. 'made' says whether the line's sound file exists (party/public/voice/mc/<id>.mp3); a line from a list that isn't made is skipped. Built by hand from the code on 2 Dec 2026 (docs/SOUND-MAP.md says how to read it).",
+ "about": "The night, moment by moment, and what plays on each layer: music, effects, the clock tick and the MC. 'today' is what the game does now, read from the code; 'picked' is what the owner has picked (data/voice/sounds.json) or what's written for the MC (data/voice/mc-lines.json) that belongs to the moment and is not wired in yet. Times (t) are seconds from the moment's start; null means it happens when something else does (said in 'when'). Where it plays: with a TV, every sound is on the TV; with no TV, on the phone running the game only, every other phone stays quiet. Since the evening of 2 Dec the owner's picked sounds are in: every effect with a pick plays its file (party/public/sounds/<id>.<option>.mp3, lib/sfxPicks.ts), through the same mixer as the rest; a built-in tone only where nothing is picked; a removed sound plays nothing. 'fixed' lists the clashes put right that evening. The MC never talks over himself, and never too often (2 Dec night): at most one line in any 4 seconds and two in any 10; of lines that come together, the one that matters most is said and the rest left out, never said late (the welcome, a round's number, a game won, sudden death, the night's end and a moment's own line wait for their turn instead). Each MC line is said a beat after its screen is seen (0.9 s, later where the screen has its own sound: the times are in each moment), and never under one of the night's moments (the leaderboard, the last round...): it waits for it to go. The music dips to 30% (a one-off piece to 45%) while the MC speaks. Levels: the MC at 115% of the volume; the music at 40% (the lobby 45% of that, the end 60%, the thinking music 40%, sudden death 30%); a one-off piece at 70%. 'made' says whether the line's sound file exists (party/public/voice/mc/<id>.mp3); a line from a list that isn't made is skipped. Built by hand from the code on 2 Dec 2026 (docs/SOUND-MAP.md says how to read it).",
  "built": "2026-12-02",
  "moments": [
   {
@@ -1074,7 +1074,7 @@
      "today": [
       {
        "t": 0.0,
-       "what": "The thinking music (the owner's pick mu-think A, 60 s, loops), very quiet (12% of the music level, a quarter of the lobby's), fading in over 1.5 s while the clock runs; it fades out as 11 seconds are left (gone before the tick at 10), when the clock is paused, and at the reveal; it dips while the MC speaks.",
+       "what": "The thinking music (the owner's pick mu-think A, 60 s, loops), at 40% of the music level (raised from 12%: the owner, 2 Dec night, \"far too low\"; just under the MC and the sounds), fading in over 1.5 s while the clock runs; it fades out as 11 seconds are left (gone before the tick at 10), when the clock is paused, and at the reveal; it dips while the MC speaks.",
        "file": "party/public/sounds/mu-think.a.mp3",
        "secs": 60.03
       }
@@ -1089,7 +1089,7 @@
        "file": "party/public/sounds/mu-think.a.mp3",
        "secs": 60.03,
        "status": "wired in",
-       "use": "much lower volume (the owner, 2 Dec)",
+       "use": "40% of the music level, just under the MC and the sounds (the owner, 2 Dec night: 12% was far too low)",
        "owner_note": "But really muchhhhhh lower.... (2 Dec)"
       }
      ]
@@ -1124,7 +1124,7 @@
       {
        "t": null,
        "sound": "tick",
-       "what": "A short high tick (the owner's pick, its own switch in Settings: Clock tick) on each of the last 10 seconds: 10, 9 … 1.",
+       "what": "The clock's tick (the owner's pick s-tick-last C, its own switch in Settings: Clock tick) on each of the last 10 seconds: 10, 9 … 1.",
        "when": "each whole second from 10 left to 1 left, while the clock runs (not while it's paused)"
       }
      ],
@@ -1178,7 +1178,10 @@
    },
    "clashes": [],
    "notes": "The thinking music plays under every running clock of the game, in every setup (not the losers pick, which has its own; sudden death has its own, below).",
-   "order": 7
+   "order": 7,
+   "fixed": [
+    "(2 Dec night) The thinking music raised to 40% of the music level (it was 12%)."
+   ]
   },
   {
    "id": "clock",
@@ -1242,14 +1245,8 @@
       {
        "t": null,
        "sound": "tick",
-       "what": "The tick (the owner's pick s-tick A) on each second from 10 to 4 left, the last three (3, 2, 1) the owner's s-tick-last C. Its own switch in Settings: Clock tick.",
+       "what": "The last seconds' tick (the owner's pick s-tick-last C) on each second from 10 left to 1 left. The old tick (s-tick A) is gone: too annoying (the owner, 2 Dec night). Its own switch in Settings: Clock tick.",
        "when": "each whole second from 10 left to 1 left, while the clock runs",
-       "file": "party/public/sounds/s-tick.a.mp3"
-      },
-      {
-       "t": null,
-       "sound": "tick-last",
-       "what": "The last 3 seconds: s-tick-last C.",
        "file": "party/public/sounds/s-tick-last.c.mp3"
       }
      ],
@@ -1262,14 +1259,14 @@
        "option": "a",
        "file": "party/public/sounds/s-tick.a.mp3",
        "secs": 0.5,
-       "status": "wired in",
+       "status": "removed by the owner (2 Dec night: too annoying; the last seconds' tick plays from 10 instead)",
        "replaces": "tick"
       },
       {
        "id": "s-tick-last",
-       "name": "The last 3 seconds",
+       "name": "The clock's tick (from 10)",
        "kind": "effect",
-       "when": "Each of the last 3 seconds, in place of the tick.",
+       "when": "Each of the last 10 seconds.",
        "option": "c",
        "file": "party/public/sounds/s-tick-last.c.mp3",
        "secs": 0.6,
@@ -1283,7 +1280,7 @@
       {
        "t": 0.0,
        "pool": "ten",
-       "conditions": "Half the time, at random, as the clock passes from 11 to 10. When he says it, the tick at 10 is left out: the ticks start after his line, at 9.",
+       "conditions": "Half the time, at random, as the clock passes from 11 to 10, and only when the MC is free (nothing said in the last 4 s, at most one other line in the last 10 s). When he says it, the tick at 10 is left out: the ticks start after his line, at 9.",
        "lines": [
         {
          "id": "mc-ten-seconds",
@@ -1310,7 +1307,8 @@
    "notes": "The tick has its own switch (Settings: Clock tick); the bells go with the sounds switch.",
    "order": 8,
    "fixed": [
-    "\"Ten seconds!\" and the first tick no longer start together: when he says it, the ticks start at 9, after the line (0.9 s)."
+    "\"Ten seconds!\" and the first tick no longer start together: when he says it, the ticks start at 9, after the line (0.9 s).",
+    "(2 Dec night) One tick for all ten seconds: the last seconds' tick (s-tick-last C) from 10; the other tick is gone."
    ]
   },
   {
@@ -1905,7 +1903,7 @@
       {
        "t": null,
        "pool": "lead",
-       "conditions": "2 teams: whenever the team ahead changes, after the moment's own line (a right answer, a steal, a result). 3 to 8 teams: whenever one team alone is now first and it's a different team from before (scores above 0), after the screen's own line.",
+       "conditions": "2 teams: when the team ahead changes as points are won (a right answer, a steal, a result), not on a game's opening, its leaderboard or the final, and not when the host or the captains set the scores or a game is skipped. 3 to 8 teams: when one team alone is now first and it's a different team from before (scores above 0), as points are won, not on a game's opening (the twerk says it there) nor for scores set by hand or a skipped game. With a right answer it's said in place of \"Correct!\" (one line).",
        "lines": [
         {
          "id": "mc-plot-twist-new-leaders",
@@ -1941,7 +1939,8 @@
    "notes": "The big lead-change moment is the twerk after the leaderboard (its own moment).",
    "order": 12,
    "fixed": [
-    "The banner's sound and the points' chime no longer start at the same instant."
+    "The banner's sound and the points' chime no longer start at the same instant.",
+    "(2 Dec night) \"Plot twist, new leaders!\" on the night's first screen: the MC's last lines (the night before, or before a reload) were said again as the screen came up; lines are now only said when they're new (at most 4 s old), the lines are cleared at a new night, and a lead change is only said where points are won."
    ]
   },
   {
@@ -2027,7 +2026,7 @@
       {
        "t": null,
        "sound": "tick",
-       "what": "A short high tick (the owner's pick, its own switch in Settings: Clock tick) on each of the last 10 seconds: 10, 9 … 1.",
+       "what": "The clock's tick (the owner's pick s-tick-last C, its own switch in Settings: Clock tick) on each of the last 10 seconds: 10, 9 … 1.",
        "when": "each whole second from 10 left to 1 left, while the clock runs (not while it's paused)"
       }
      ],
@@ -2037,100 +2036,18 @@
      "today": [
       {
        "t": 0.9,
-       "pool": "wrong",
-       "conditions": "Every wrong answer in a round of questions (2 teams).",
-       "lines": [
-        {
-         "id": "mc-oh-no-no-no-no",
-         "line": "Oh no. No, no, no.",
-         "made": true,
-         "secs": 4.18
-        },
-        {
-         "id": "mc-wrong-but-said-with-such-confidence",
-         "line": "Wrong! But said with such confidence.",
-         "made": true,
-         "secs": 4.01
-        },
-        {
-         "id": "mc-that-s-a-choice",
-         "line": "That's… a choice.",
-         "made": true,
-         "secs": 2.81
-        },
-        {
-         "id": "mc-incorrect-somebody-s-teacher-is-crying-s",
-         "line": "Incorrect. Somebody's teacher is crying somewhere.",
-         "made": true,
-         "secs": 5.21
-        },
-        {
-         "id": "mc-wrong-you-need-to-go-back-to-school",
-         "line": "Wrong! You need to go back to school.",
-         "made": true,
-         "secs": 3.96
-        },
-        {
-         "id": "mc-hmm-no-hard-no",
-         "line": "Hmm. No. Hard no.",
-         "made": true,
-         "secs": 3.12
-        }
-       ]
-      },
-      {
-       "t": null,
-       "pool": "roast",
-       "conditions": "Now and then (1 in 4), straight after the wrong line; as it ends, the owner's rimshot (s-rimshot E), and the next line waits for it.",
-       "lines": [
-        {
-         "id": "mc-oh-that-s-embarrassing",
-         "line": "Oh, that's embarrassing.",
-         "made": true,
-         "secs": 2.33
-        },
-        {
-         "id": "mc-somebody-call-their-parents",
-         "line": "Somebody call their parents.",
-         "made": true,
-         "secs": 2.28
-        },
-        {
-         "id": "mc-i-m-not-angry-i-m-just-disappointed",
-         "line": "I'm not angry. I'm just disappointed.",
-         "made": true,
-         "secs": 4.03
-        },
-        {
-         "id": "mc-who-taught-you-that-get-a-refund",
-         "line": "Who taught you that? Get a refund.",
-         "made": true,
-         "secs": 3.17
-        },
-        {
-         "id": "mc-that-answer-should-be-illegal",
-         "line": "That answer should be illegal.",
-         "made": true,
-         "secs": 2.45
-        }
-       ]
-      },
-      {
-       "t": null,
        "pool": "steal",
-       "conditions": "With a host: after those, the steal is open.",
+       "conditions": "A wrong answer that opens a steal: only \"Steal time!\" (or \"The door is open...\"); the wrong answer's line and the roast are left out (the owner, 2 Dec night: at most one line on a steal, or two well apart).",
        "lines": [
         {
          "id": "mc-steal-time",
          "line": "Steal time!",
-         "made": true,
-         "secs": 2.28
+         "made": true
         },
         {
          "id": "mc-the-door-is-open-walk-right-in",
-         "line": "The door is open. Walk right in!",
-         "made": true,
-         "secs": 3.48
+         "line": "The door is open. Walk right in.",
+         "made": true
         }
        ]
       }
@@ -2175,7 +2092,10 @@
     "Two or three lines back to back (wrong, sometimes a roast, the steal line): about 4 to 10 s of talking over the first seconds of the steal's clock, while the stealing team is reading the question."
    ],
    "notes": "With no host there is no steal: the answer card comes straight up (next moment).",
-   "order": 13
+   "order": 13,
+   "fixed": [
+    "(2 Dec night) On a steal the MC says one line, \"Steal time!\", not the wrong answer's line, a roast and \"Steal time!\" one after the other."
+   ]
   },
   {
    "id": "wrong-nobody",
@@ -2593,11 +2513,14 @@
      ]
     }
    },
-   "clashes": [],
+   "clashes": [
+    "(2 Dec night) The steal's outcome (\"Stolen!\" or \"Missed the steal\") is said only if it comes at least 4 s after \"Steal time!\" (and it's not a third line in 10 s); a steal answered at once has no outcome line."
+   ],
    "notes": "No steals with 3 to 8 teams, or with no host.",
    "order": 15,
    "fixed": [
-    "Stolen: the MC waits for the thief's sound (3.7 s) and the points' chime is left out; missed: the stamp, then the MC at 1.9 s, the tumbleweed silent."
+    "Stolen: the MC waits for the thief's sound (3.7 s) and the points' chime is left out; missed: the stamp, then the MC at 1.9 s, the tumbleweed silent.",
+    "(2 Dec night) Two lines at most on a steal, at least 4 s apart: \"Steal time!\", then the outcome."
    ]
   },
   {
@@ -2796,7 +2719,7 @@
      "today": [
       {
        "t": 0.0,
-       "what": "The thinking music (the owner's pick mu-think A, 60 s, loops), very quiet (12% of the music level, a quarter of the lobby's), fading in over 1.5 s while the clock runs; it fades out as 11 seconds are left (gone before the tick at 10), when the clock is paused, and at the reveal; it dips while the MC speaks.",
+       "what": "The thinking music (the owner's pick mu-think A, 60 s, loops), at 40% of the music level (raised from 12%: the owner, 2 Dec night, \"far too low\"; just under the MC and the sounds), fading in over 1.5 s while the clock runs; it fades out as 11 seconds are left (gone before the tick at 10), when the clock is paused, and at the reveal; it dips while the MC speaks.",
        "file": "party/public/sounds/mu-think.a.mp3",
        "secs": 60.03
       }
@@ -2899,7 +2822,7 @@
       {
        "t": null,
        "sound": "tick",
-       "what": "A short high tick (the owner's pick, its own switch in Settings: Clock tick) on each of the last 10 seconds: 10, 9 … 1.",
+       "what": "The clock's tick (the owner's pick s-tick-last C, its own switch in Settings: Clock tick) on each of the last 10 seconds: 10, 9 … 1.",
        "when": "each whole second from 10 left to 1 left, while the clock runs (not while it's paused)"
       }
      ],
@@ -3808,7 +3731,7 @@
       {
        "t": null,
        "sound": "tick",
-       "what": "A short high tick (the owner's pick, its own switch in Settings: Clock tick) on each of the last 10 seconds: 10, 9 … 1.",
+       "what": "The clock's tick (the owner's pick s-tick-last C, its own switch in Settings: Clock tick) on each of the last 10 seconds: 10, 9 … 1.",
        "when": "each whole second from 10 left to 1 left, while the clock runs (not while it's paused)"
       }
      ],
@@ -3952,7 +3875,7 @@
       {
        "t": null,
        "sound": "tick",
-       "what": "A short high tick (the owner's pick, its own switch in Settings: Clock tick) on each of the last 10 seconds: 10, 9 … 1.",
+       "what": "The clock's tick (the owner's pick s-tick-last C, its own switch in Settings: Clock tick) on each of the last 10 seconds: 10, 9 … 1.",
        "when": "each whole second from 10 left to 1 left, while the clock runs (not while it's paused)"
       }
      ],
@@ -4145,7 +4068,7 @@
       {
        "t": null,
        "sound": "tick",
-       "what": "A short high tick (the owner's pick, its own switch in Settings: Clock tick) on each of the last 10 seconds: 10, 9 … 1.",
+       "what": "The clock's tick (the owner's pick s-tick-last C, its own switch in Settings: Clock tick) on each of the last 10 seconds: 10, 9 … 1.",
        "when": "each whole second from 10 left to 1 left, while the clock runs (not while it's paused)"
       }
      ],
@@ -4264,7 +4187,7 @@
       {
        "t": null,
        "sound": "tick",
-       "what": "A short high tick (the owner's pick, its own switch in Settings: Clock tick) on each of the last 10 seconds: 10, 9 … 1.",
+       "what": "The clock's tick (the owner's pick s-tick-last C, its own switch in Settings: Clock tick) on each of the last 10 seconds: 10, 9 … 1.",
        "when": "each whole second from 10 left to 1 left, while the clock runs (not while it's paused)"
       }
      ],
@@ -4362,7 +4285,7 @@
       {
        "t": null,
        "sound": "tick",
-       "what": "A short high tick (the owner's pick, its own switch in Settings: Clock tick) on each of the last 10 seconds: 10, 9 … 1.",
+       "what": "The clock's tick (the owner's pick s-tick-last C, its own switch in Settings: Clock tick) on each of the last 10 seconds: 10, 9 … 1.",
        "when": "each whole second from 10 left to 1 left, while the clock runs (not while it's paused)"
       }
      ],
@@ -4967,7 +4890,7 @@
    "beats": [
     {
      "t": 0.0,
-     "what": "The next game's title screen comes up under the leaderboard (7.6 s; 11.9 s with a lead change) and whatever follows it (half-time, the last round, the Comeback's montage); its opening waits."
+     "what": "The next game's title screen comes up under the leaderboard (7.6 s; 11.9 s with a lead change) and whatever follows it (the last round, the Comeback's montage); its opening waits."
     },
     {
      "t": 0.0,
@@ -4984,7 +4907,7 @@
       {
        "t": 0.0,
        "sound": "spotlight",
-       "what": "A round of questions: the owner's pick s-spotlight A as the spotlights sweep in, then the title's sting, s-stab I, 0.4 s on (its hit at about 2.2 s, as the title lights up). A mini-game: s-stab I as the curtains part (their own sound was removed by the owner). All of it as the opening is seen: after the leaderboard, the twerk, half-time, the last round or the Comeback's montage, never under them.",
+       "what": "A round of questions: the owner's pick s-spotlight A as the spotlights sweep in, then the title's sting, s-stab I, 0.4 s on (its hit at about 2.2 s, as the title lights up). A mini-game: s-stab I as the curtains part (their own sound was removed by the owner). All of it as the opening is seen: after the leaderboard, the twerk, the last round or the Comeback's montage, never under them.",
        "file": "party/public/sounds/s-spotlight.a.mp3"
       },
       {
@@ -5593,7 +5516,7 @@
     },
     {
      "t": 4.3,
-     "what": "It ends; the next game's title (or half-time, or the last round)."
+     "what": "It ends; the next game's title (or the last round)."
     }
    ],
    "layers": {
@@ -5725,130 +5648,9 @@
    ]
   },
   {
-   "id": "halftime",
-   "name": "Half-time",
-   "when": "Once a night, at the night's halfway point (half its games played, rounded up; not on a night of fewer than 4 games), straight after that title's leaderboard (and twerk).",
-   "length_s": 9.5,
-   "setups": "Every setup: 2 teams with a host, 2 teams with no host, 3 to 8 teams; with a TV and with no TV.",
-   "beats": [
-    {
-     "t": 0.0,
-     "what": "From black, the slow-motion close-up: a cocktail on the pool's edge, an ice cube, a golden splash; \"Some moments / are worth slowing down for.\""
-    },
-    {
-     "t": 3.0,
-     "what": "A warm flash: the pool wide; the leader floats on a gold ring; the camera pulls back to everyone."
-    },
-    {
-     "t": 3.6,
-     "what": "HALF-TIME. letter by letter in gold; Take a breather."
-    },
-    {
-     "t": 6.9,
-     "what": "The sun swells: the blue Quiz Me Baby Holidays card, Relax."
-    },
-    {
-     "t": 9.5,
-     "what": "It ends."
-    }
-   ],
-   "layers": {
-    "music": {
-     "today": [
-      {
-       "t": 0.0,
-       "what": "Half-time's music (the owner's pick mu-halftime C, 9.5 s), once at 70%; it comes in at about 2.2 s with the splash and has ended by 9 s; it dips under the MC.",
-       "file": "party/public/sounds/mu-halftime.c.mp3",
-       "secs": 9.53
-      }
-     ],
-     "picked": [
-      {
-       "id": "mu-halftime",
-       "name": "Half-time",
-       "kind": "music",
-       "when": "Half-time, about 9.5 seconds: a slow-motion close-up of a glass (0 to 3 s), the pool at golden hour with HALF-TIME. Take a breather. (3.6 s), then the blue Quiz Me Baby Holidays card with Relax. (from 6.9 s).",
-       "status": "wired in",
-       "options": [
-        {
-         "option": "a",
-         "file": "party/public/sounds/mu-halftime.a.mp3",
-         "secs": 9.53,
-         "description": "Luxury holiday advert music, 9.5 seconds: a dreamy slow-motion shimmer for 3 seconds, then a smooth chilled lounge groove with soft electric piano, light bossa guitar and a warm bass, and at 7 seconds a short bright retro jingle ending with a happy chime. No vocals."
-        },
-        {
-         "option": "b",
-         "file": "party/public/sounds/mu-halftime.b.mp3",
-         "secs": 9.53,
-         "description": "Tropical pool party advert, 9.5 seconds: a soft dreamy pad, then at 3 seconds a relaxed tropical house beat with steel drums and a marimba melody, ending at 7 seconds with a cheesy 90s holiday jingle sting. No vocals."
-        },
-        {
-         "option": "c",
-         "file": "party/public/sounds/mu-halftime.c.mp3",
-         "secs": 9.53,
-         "description": "Sunset yacht rock advert, 9.5 seconds: a gentle slow-motion swell, then a laid-back 80s yacht rock groove with saxophone and soft synth, closing at 7 seconds on a big friendly retro TV advert chord. No vocals."
-        }
-       ],
-       "open": "three options for half-time (the owner, 2 Dec: 'yes please')",
-       "option": "c",
-       "secs": 9.53,
-       "file": "party/public/sounds/mu-halftime.c.mp3"
-      }
-     ]
-    },
-    "effects": {
-     "today": [],
-     "picked": []
-    },
-    "tick": {
-     "today": [],
-     "picked": []
-    },
-    "mc": {
-     "today": [
-      {
-       "t": 3.6,
-       "pool": "(half-time's own line)",
-       "conditions": "Said once its file is made: not made yet, so silent today.",
-       "lines": [
-        {
-         "id": "mc-half-time-take-a-breather",
-         "line": "Half-time. Take a breather.",
-         "made": false,
-         "status": "to make"
-        }
-       ]
-      },
-      {
-       "t": 7.4,
-       "pool": "(half-time's own line)",
-       "conditions": "Said once its file is made: not made yet, so silent today.",
-       "lines": [
-        {
-         "id": "mc-quiz-me-baby-relax",
-         "line": "Quiz Me Baby. Relax.",
-         "made": false,
-         "status": "to make"
-        }
-       ]
-      }
-     ],
-     "picked": []
-    }
-   },
-   "clashes": [
-    "Once made, \"Quiz Me Baby. Relax.\" (7.4 s) is half a second after the end card opens (6.9 s); the picked music (C) has their ending jingle at about 7 s, right under that line."
-   ],
-   "notes": "Starts about 0.3 s before the leaderboard (or the twerk) has faded. The title's stab and round line played at the start of the leaderboard, about 8 to 12 s earlier.",
-   "order": 33,
-   "fixed": [
-    "Half-time has its music (the owner's pick C)."
-   ]
-  },
-  {
    "id": "comeback-montage",
    "name": "The Comeback's montage",
-   "when": "Once a night, as the Comeback's announcement first comes up (it waits for half-time when half-time plays at this same title).",
+   "when": "Once a night, as the Comeback's announcement first comes up, the moment the leaderboard there (and the twerk) has gone: where half-time was, at the night's halfway point.",
    "length_s": 5.2,
    "setups": "Every setup: 2 teams with a host, 2 teams with no host, 3 to 8 teams; with a TV and with no TV.",
    "beats": [
@@ -5976,14 +5778,13 @@
      ]
     }
    },
-   "clashes": [
-    "Unsure, worth checking on a recording: from the code, the montage looks like it can start the moment the Comeback's title comes up, under the leaderboard and before half-time, because the half-time's start time is set a moment after the montage checks it. If so, \"It's comeback time!\" and the leaderboard's last-place line (3.6 s) would come back to back."
-   ],
+   "clashes": [],
    "notes": "With a TV: on the TV, under its score bar. With no TV: on every phone; the sound on the phone running the game.",
-   "order": 34,
+   "order": 33,
    "fixed": [
     "The montage has its music (the owner's pick A, \"pick and go\"); it ends before the MC's line, so the line isn't over it.",
-    "The announcement's title sound waits for the montage."
+    "The announcement's title sound waits for the montage.",
+    "(2 Dec night) Half-time is gone (the owner): the montage starts the moment the leaderboard there goes, so the announcement under it isn't seen first."
    ]
   },
   {
@@ -6047,7 +5848,7 @@
       {
        "t": null,
        "sound": "tick",
-       "what": "A short high tick (the owner's pick, its own switch in Settings: Clock tick) on each of the last 10 seconds: 10, 9 … 1.",
+       "what": "The clock's tick (the owner's pick s-tick-last C, its own switch in Settings: Clock tick) on each of the last 10 seconds: 10, 9 … 1.",
        "when": "each whole second from 10 left to 1 left, while the clock runs (not while it's paused)"
       }
      ],
@@ -6076,7 +5877,7 @@
    },
    "notes": "",
    "clashes": [],
-   "order": 35
+   "order": 34
   },
   {
    "id": "losers-pick",
@@ -6139,7 +5940,7 @@
       {
        "t": null,
        "sound": "tick",
-       "what": "A short high tick (the owner's pick, its own switch in Settings: Clock tick) on each of the last 10 seconds: 10, 9 … 1.",
+       "what": "The clock's tick (the owner's pick s-tick-last C, its own switch in Settings: Clock tick) on each of the last 10 seconds: 10, 9 … 1.",
        "when": "each whole second from 10 left to 1 left, while the clock runs (not while it's paused)"
       }
      ],
@@ -6177,7 +5978,7 @@
     "The clock's ticks play over the music for the last 10 seconds."
    ],
    "notes": "The night's first pick: its 30 s start at Let's go. With no TV: the music on the phone running the game.",
-   "order": 36,
+   "order": 35,
    "fixed": [
     "The losers music waits for the leaderboard to go: the board's music and line no longer play over it."
    ]
@@ -6185,10 +5986,14 @@
   {
    "id": "last-round",
    "name": "The last round",
-   "when": "As the night's last game is about to open: after the leaderboard (and twerk), before the game's own opening.",
+   "when": "As the night's last game is about to open: 1 s before the leaderboard there (or the twerk) goes, over it, so the game's title is never seen first; then the game's own opening.",
    "length_s": 4.6,
    "setups": "Every setup: 2 teams with a host, 2 teams with no host, 3 to 8 teams; with a TV and with no TV.",
    "beats": [
+    {
+     "t": -1.0,
+     "what": "The leaderboard's last second (or the twerk's): the last round starts over it (2 Dec night, the owner: the last round first, then the title)."
+    },
     {
      "t": 0.0,
      "what": "A cartoon bomb, its long fuse lit; the spark runs along it; every mascot bites its nails."
@@ -6295,10 +6100,11 @@
    },
    "clashes": [],
    "notes": "With no TV: on every phone; the sound on the phone running the game.",
-   "order": 37,
+   "order": 36,
    "fixed": [
     "\"The last round!\" comes 0.6 s after the bang, not under it; the music is over before the boom.",
-    "After it, the last game's opening plays its own sound (it no longer used it up under the leaderboard)."
+    "After it, the last game's opening plays its own sound (it no longer used it up under the leaderboard).",
+    "(2 Dec night) It starts 1 s before the leaderboard goes, over it: the last round first, then the title (it used to start after the board had gone, the title showing first)."
    ]
   },
   {
@@ -6313,8 +6119,8 @@
      "what": "A western at sunset: a tumbleweed rolls; the tied teams' mascots at either end of the street (unsure of the exact times inside)."
     },
     {
-     "t": 3.8,
-     "what": "They draw, at the very same moment (tied again)."
+     "t": 2.98,
+     "what": "They draw and fire, all at the very same moment (tied again): the muzzle flashes."
     },
     {
      "t": null,
@@ -6398,6 +6204,13 @@
        "t": null,
        "sound": "(none)",
        "what": "No title sound: the standoff's music is sudden death's opening (2 teams and 3 to 8)."
+      },
+      {
+       "t": 2.98,
+       "sound": "shot",
+       "what": "The shot as they fire: a cartoon western revolver, s-shot A (made with ElevenLabs, 2 Dec night; options a, b, c on the sounds page; A picked for its sharp crack and short tail). With none picked, a built-in crack and boom.",
+       "file": "party/public/sounds/s-shot.a.mp3",
+       "secs": 1.15
       }
      ],
      "picked": [
@@ -6420,6 +6233,17 @@
        "secs": 2.56,
        "status": "picked, not wired in yet: a mascot's or the crowd's sound lands on a moment that already has its sound and the MC; where each goes, and how rarely, is for the owner to pick (one idea at a time)",
        "replaces": "new"
+      },
+      {
+       "id": "s-shot",
+       "name": "The standoff's shot",
+       "kind": "effect",
+       "when": "Sudden death's standoff: the mascots fire.",
+       "option": "a",
+       "file": "party/public/sounds/s-shot.a.mp3",
+       "secs": 1.15,
+       "status": "wired in",
+       "replaces": "new"
       }
      ]
     },
@@ -6428,7 +6252,7 @@
       {
        "t": null,
        "sound": "tick",
-       "what": "A short high tick (the owner's pick, its own switch in Settings: Clock tick) on each of the last 10 seconds: 10, 9 … 1.",
+       "what": "The clock's tick (the owner's pick s-tick-last C, its own switch in Settings: Clock tick) on each of the last 10 seconds: 10, 9 … 1.",
        "when": "each whole second from 10 left to 1 left, while the clock runs (not while it's paused)"
       }
      ],
@@ -6495,13 +6319,15 @@
     }
    },
    "clashes": [
-    "Once the town lines are made (0.2 s), they'll be under the standoff's music (it dips for them)."
+    "Once the town lines are made (0.2 s), they'll be under the standoff's music (it dips for them).",
+    "(2 Dec night) The standoff's music (mu-standoff A) has its own crack at about 3.8 s, 0.8 s after the shot: worth a listen; the music's crack could be the shot's echo, or the owner may want option B or C."
    ],
    "notes": "2 teams: no leaderboard before sudden death. 3 to 8 teams: the standoff waits for the leaderboard to go.",
-   "order": 38,
+   "order": 37,
    "fixed": [
     "The sudden death line is said after the standoff, not over it (and no longer under the leaderboard with 3 to 8 teams).",
-    "No title sting at the standoff's start: the standoff has its music."
+    "No title sting at the standoff's start: the standoff has its music.",
+    "(2 Dec night) The shot at the exact moment they fire (2.98 s), the owner's ask."
    ]
   },
   {
@@ -6682,7 +6508,7 @@
     "The three lines run from about 7.7 s to 20 s, over the chart and the awards."
    ],
    "notes": "With no TV: on every phone; the sound on the phone running the game.",
-   "order": 39,
+   "order": 38,
    "fixed": [
     "The fanfare the owner removed no longer plays; the winner's music in its place.",
     "The MC no longer starts under the moment: his lines come after it."
@@ -6859,7 +6685,7 @@
    },
    "clashes": [],
    "notes": "Play again or Exit closes it.",
-   "order": 40,
+   "order": 39,
    "fixed": [
     "The end music comes in after the winner's lines, not under them."
    ]

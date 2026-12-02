@@ -31,7 +31,7 @@ import { SK_THEMES_CHANGED } from "../stakes";
 import { FOOL } from "../minis/fool";
 import { useFreshLeftShare } from "../freshLeft";
 import { useKeepNoTv } from "@/components/NoTv";
-import { mcMany } from "./mc";
+import { mcLeaderSyncM, mcMany } from "./mc";
 import { reactScreenMany, takeReaction } from "../react";
 import { movesOn, SHOW_GAP, SHOW_WAIT, showing } from "../showHold";
 
@@ -42,7 +42,7 @@ function flagIt(s: StateM, m: Member, qid: string | undefined, ms: number | null
   const id = (s.flagN = (s.flagN || 0) + 1);
   s.flags = [...(s.flags || []), { id, name: m.name, team: m.team, label: titleOf(s.minis, s.mi) || "A question", qid, ms, kind }].slice(-60);
   s.toast = { id: ++s.toastN, text: kind === "paste" ? `${m.name} tried to paste an answer.` : `${m.name} left the game screen during the question.` };
-  playSound("wrong");
+  playSound("soft");   // (a soft tap: never the wrong answer's "nope", the owner, 2 Dec night)
   return id;
 }
 
@@ -605,11 +605,11 @@ export function useTvMany(code: string, isTv: boolean, room: Room | null, member
       else if (t === "m/flip") ok = flip(s, Number(mv.t), typeof mv.v === "boolean" ? mv.v : undefined);
       else if (t === "m/contestOk") { ok = decideContest(s, !!mv.v); }
       else if (t === "m/hint") ok = showMapHint(s);
-      else if (t === "m/setScores") ok = setScores(s, mv.scores);
+      else if (t === "m/setScores") { ok = setScores(s, mv.scores); if (ok) mcLeaderSyncM(s); }   // (no "new leader" for it, 2 Dec night)
       else if (t === "m/mrOut") ok = toggleMrOut(s, mv.name);
       else if (t === "m/pause") { ok = pause(s, Date.now()); if (ok && !s.paused) resumed(s); }
       else if (t === "m/cbSkip") ok = skipComeback(s);
-      else if (t === "m/skip") ok = skipGame(s, Date.now(), timers());
+      else if (t === "m/skip") { ok = skipGame(s, Date.now(), timers()); if (ok) mcLeaderSyncM(s); }
       else if (t === "m/swap") { const r = swapQ(s, Date.now(), timers()); ok = r === true; if (typeof r === "string") { reply(r); publish(); return; } }
       else if (t === "m/exit") { s.exit = true; ok = true; try { localStorage.removeItem(saveKey); } catch { /* fine */ } void sb().from("rooms").update({ status: "done" }).eq("code", code).then(() => {}); }   // (a query only goes out once something waits on it: Exit left the room "playing", 27 Nov, the big test)
       else if (t === "m/again") {

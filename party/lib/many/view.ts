@@ -88,7 +88,7 @@ export type PubMany = {
   mrNot?: { name: string; why: "off" | "back" }[];
   foolSecs?: [number, number];                    // Fool Me Twice's intro: seconds to write a lie, and to pick   // ...after Start: on the list but not counted on this question, and why
   mrFire?: { name: string; n: number }[];         // ...a player right every question so far, at the reveal
-  mc?: { id: number; lines: string[] };   // the MC's latest lines (lib/mcLines.ts), said by the TV or the phone running the game
+  mc?: { id: number; lines: string[]; at?: number };   // (at: when they were picked) the MC's latest lines (lib/mcLines.ts), said by the TV or the phone running the game
   skip?: string;                                  // Skip game (1 Dec): the game on now can be skipped (its name), the host's phone
   snd?: SoundNow;                                 // the four sound switches and the sounds-and-music slider as the TV has them, for the host's phone
   flags?: FlagM[];                                // left the screen during a question, or pasted (the host's list; no host: the captains')

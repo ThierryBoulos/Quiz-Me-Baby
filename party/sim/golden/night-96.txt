@@ -55,9 +55,9 @@
 46.25 answer | 21 | 3-1 |  |  | 
 47.25 answer | 21 | 3-1 |  | ⁨Rami⁩ doesn't agree: the call stands. | 
 48.00 ask | 22 | 3-1 |  | ⁨Rami⁩ doesn't agree: the call stands. | 
-(MC: Wrong! But said with such confidence. The door is open. Walk right in!)
+(MC: Steal time!)
 49.00 steal | 22 | 3-1 |  | ⁨Rami⁩ doesn't agree: the call stands. | 
-(MC: Stolen! Daylight robbery!)
+(MC: Thief! Brilliant, brilliant thief.)
 50.00 answer | 22 | 4-1 |  | Lions +1 point — steal | 
 50.75 roundScore | 23 | 4-1 |  | Lions +1 point — steal | 
 51.75 miniIntro | 24 | 4-1 | 0-0 | Lions +1 point — steal | 
@@ -78,12 +78,12 @@
 64.25 ask | 32 | 6-1 |  | Lions take leg 5. | 
 65.25 ask | 32 | 6-1 |  | Lions used Call a Friend. | 
 68.00 ask | 33 | 6-1 |  | Lions used Call a Friend. | 
-(MC: That's… a choice. Steal time!)
+(MC: The door is open. Walk right in!)
 68.75 steal | 33 | 6-1 |  | Lions used Call a Friend. | 
 (MC: Missed the steal. The point floats away into the night.)
 69.75 answer | 33 | 6-1 |  | Lions used Call a Friend. | 
 70.50 ask | 34 | 6-1 |  | Lions used Call a Friend. | 
-(MC: That's the one! Smooth. Very smooth.)
+(MC: Nailed it. Frame that answer.)
 71.50 answer | 34 | 6-3 |  | Owls +2 points | 
 72.50 answer | 34 | 6-3 |  |  | 
 73.25 answer | 34 | 6-3 |  | ⁨Lea⁩ doesn't agree: the call stands. | 
@@ -111,7 +111,7 @@
 98.50 answer | 48 | 9-3 |  |  | 
 113.50 answer | 48 | 9-3 |  | No answer in time: the call stands. | 
 113.75 ask | 49 | 9-3 |  | No answer in time: the call stands. | 
-(MC: Nailed it. Frame that answer.)
+(MC: That's the one! Smooth. Very smooth.)
 114.75 answer | 49 | 9-4 |  | Owls +1 point | 
 (MC: That's not a gap. That's a canyon.)
 115.50 roundScore | 50 | 9-4 |  | Owls +1 point | 
@@ -149,17 +149,19 @@
 206.50 seeReveal | 60 | 9-4 | 3-4 | Call changed: ⁨Lions⁩ WRONG. | 
 207.50 seeQ | 61 | 9-4 | 3-4 | The call changed: a new picture for both teams. | 
 213.75 seeQ | 61 | 9-4 | 3-4 | ⁨Owls⁩ guessed wrong: out of this picture. ⁨Lions⁩ can still buzz. | 
-(MC: Wow. Total silence.)
+(MC: Nobody got it! Everybody loses! Wonderful!)
 218.25 seeReveal | 61 | 9-4 | 3-4 | ⁨Owls⁩ guessed wrong: out of this picture. ⁨Lions⁩ can still buzz. | 
 219.00 seeQ | 62 | 9-4 | 3-4 | Nobody got it. | 
 224.50 seeQ | 62 | 9-4 | 3-4 | ⁨Lions⁩ guessed wrong: out of this picture. ⁨Owls⁩ can still buzz. | 
-(MC: Nobody got it! Everybody loses! Wonderful!)
+(MC: Wow. Total silence.)
 226.25 seeReveal | 62 | 9-4 | 3-4 | ⁨Lions⁩ guessed wrong: out of this picture. ⁨Owls⁩ can still buzz. | 
 227.25 seeQ | 63 | 9-4 | 3-4 | Nobody got it. | 
 234.50 seeQ | 63 | 9-4 | 3-4 | ⁨Lions⁩ guessed wrong: out of this picture. ⁨Owls⁩ can still buzz. | 
+(MC: Nobody got it! Everybody loses! Wonderful!)
 237.00 seeReveal | 63 | 9-4 | 3-4 | ⁨Lions⁩ guessed wrong: out of this picture. ⁨Owls⁩ can still buzz. | 
 238.00 seeQ | 64 | 9-4 | 3-4 | Nobody got it. | 
 239.75 seeQ | 64 | 9-4 | 3-4 | ⁨Lions⁩ guessed wrong: out of this picture. ⁨Owls⁩ can still buzz. | 
+(MC: Nobody. Not one. The question wins.)
 241.50 seeReveal | 64 | 9-4 | 3-4 | ⁨Lions⁩ guessed wrong: out of this picture. ⁨Owls⁩ can still buzz. | 
 242.50 seeReveal | 64 | 9-4 | 3-4 |  | 
 244.25 seeReveal | 64 | 9-4 | 4-4 | Call changed: ⁨Lions⁩ RIGHT. | 
@@ -171,12 +173,12 @@
 (MC: Round five!)
 257.75 roundIntro | 67 | 9-6 |  | Owls take picture 12. | 
 258.75 ask | 68 | 9-6 |  | Owls take picture 12. | 
-(MC: Oh no. No, no, no. Steal time!)
+(MC: The door is open. Walk right in!)
 259.50 steal | 68 | 9-6 |  | Owls take picture 12. | 
-(MC: Thief! Brilliant, brilliant thief.)
+(MC: Stolen! Daylight robbery!)
 260.50 answer | 68 | 9-7 |  | Owls +1 point — steal | 
 261.50 ask | 69 | 9-7 |  | Owls +1 point — steal | 
-(MC: Hmm. No. Hard no. The door is open. Walk right in!)
+(MC: Steal time!)
 262.25 steal | 69 | 9-7 |  | Owls +1 point — steal | 
 (MC: Missed the steal. The point floats away into the night.)
 263.25 answer | 69 | 9-7 |  | Owls +1 point — steal | 
@@ -197,12 +199,12 @@
 (MC: Round six!)
 302.75 roundIntro | 76 | 11-7 |  | No answer in time: the call stands. | 
 303.75 ask | 77 | 11-7 |  | No answer in time: the call stands. | 
-(MC: Wrong! You need to go back to school. Steal time!)
+(MC: The door is open. Walk right in!)
 304.50 steal | 77 | 11-7 |  | No answer in time: the call stands. | 
 (MC: Thief! Brilliant, brilliant thief.)
 305.50 answer | 77 | 11-8 |  | Owls +1 point — steal | 
 306.50 ask | 78 | 11-8 |  | Owls +1 point — steal | 
-(MC: Incorrect. Somebody's teacher is crying somewhere. Who taught you that? Get a refund. The door is open. Walk right in!)
+(MC: Steal time!)
 307.25 steal | 78 | 11-8 |  | Owls +1 point — steal | 
 (MC: Stolen! Daylight robbery!)
 308.25 answer | 78 | 12-8 |  | Lions +1 point — steal | 

@@ -61,4 +61,4 @@ TV and on no-TV phones.
 themselves (open it in a browser; A, C and D are as the owner saw them on 2 Dec).
 
 ## The picked moments, when they're built (the owner, 2 Dec)
-- Half-time (AB, with "Relax."): no tagline under it. "Aged five minutes. Best served chilled." is dropped (the owner: "This we don't need").
+- Half-time: deleted (the owner, 2 Dec night), so its tagline question is gone with it.

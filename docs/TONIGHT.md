@@ -2,6 +2,17 @@
 
 Cleared each morning once the owner has the report.
 
+## 2 Dec night
+- Sounds, the owner's notes: the thinking music under a clock at 40% of the music level, up from 12% (lib/mcVoice.ts LEVEL)
+- Sounds: one clock tick for the last 10 seconds, the last seconds' one (s-tick-last C); the other tick (s-tick A) removed (lib/sound.ts tick, data/voice/sounds.json, lib/sfxPicks.ts)
+- The MC: at most one line in 4 s and two in 10; of lines that come together the one that matters most, the rest left out, never late; the must-hear lines wait their turn (lib/mcVoice.ts MC_GAP, mcPick); a steal is one line, "Steal time!", the roast takes the wrong line's place (lib/tv/mc.ts mcSay)
+- The MC: no wrong-answer line while a call is contested (mcContest, components/McVoice.tsx); a flagged phone gets the soft tap, not the wrong answer's "nope" (lib/tvGame.ts flag, lib/many/useTvMany.ts flagIt)
+- Fix, "Plot twist, new leaders!" on the night's first screen: a screen coming up said the last lines again (a new night, a reload, a phone taking over); lines carry when they were picked and are said only when new (McVoice MC_STALE_MS), a new night starts with none; a new leader only where points are won, not on a game's opening, the final, scores set by hand or a skipped game (lib/tv/mc.ts mcLeaderSync, lib/many/mc.ts mcLeaderSyncM)
+- Half-time deleted (the owner): its screen, drawing, styles, music (mu-halftime, its 3 files and its sounds-page entry), its 2 MC lines' hook, its screen checks; the Comeback's montage starts the moment the leaderboard at its intro goes (lib/showHold.ts afterShowsNow)
+- The last round starts 1 s before the leaderboard (or the twerk) goes, over it: the last round first, then the title (components/LastRound.tsx LR_LEAD, Leaderboard lbLeft)
+- Sudden death's standoff: the shot as the mascots fire, 2.98 s (s-shot, made with ElevenLabs, A/B/C on the sounds page, A picked; built-in crack if none: lib/sound.ts shot)
+- docs/SOUND-MAP.md and data/voice/soundmap.json brought up to date; sim/settings-check.jsx checks the new tick's file
+
 ## 2 Dec
 - Sound (the owner, 2 Dec): Music switched back on in the lobby plays again (lib/mcVoice.ts musicPlay kept the track wanted); on iPhones and iPads the music, the MC and the cues go through the page's mixer so the volume works there (lib/sound.ts mediaLevel); Settings has a Test beside each sound switch, for that one only (components/HouseRules.tsx; the settings check knows the list)
 - Guess the Cocktail or Dish, the result: the cocktail bar, full screen (the owner's pick A2, with the owner's change: no rows of little mascots, only the winner's mascot comes in at the bottom, shakes its shaker and leaves; components/DishBar.tsx, lib/dishBar.ts, app/dish-bar.css): on the TV over the whole stage while the result is up (2 teams and 3-8); with no TV on every phone for about 7 s, then the phone's result (the winner on top; held sideways the TV's picture); the phones' wait and the totals' "point" follow its timing (PartsMany resultDone, PhoneGame useTwoHold); the no-TV game-end march is off for this game; screen cases dish:2/3/5/8, dishph:2/3/8

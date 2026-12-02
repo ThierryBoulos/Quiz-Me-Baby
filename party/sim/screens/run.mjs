@@ -95,7 +95,7 @@ const TV_MEASURE = () => {
   /* (and the openings: the curtains slide off the stage and the spotlights reach past it, on purpose, then go: 28 Nov) */
   /* (and the last round's background, fuse and bomb, and its title while it slams in from big: last:k and lastph:k
      check the title at rest: 2 Dec) */
-  const skip = (el) => el.closest(".db-fly,.db-conf,.db-champw,.lr .bgA,.lr .lr-up,.lr .flash,.lr:not(.still) .ttl,.op-curtains,.op-lights,.msc-walk,.moment,.rider,.rider-tpl,.fly-many,.peek,.hud-plus,.fly,.tv-glow,.confetti,.confetti-late,.win-flash,.win-ring,.lead-banner,.tv-cover,[aria-hidden=\"true\"] svg,.mq-beam,.mq-world,.mq-dust,.mq-floor,.ko-deco,.ko-m .cone,.ko-conf,.plane-ico,.lectern-spot,.see-frame img,.fool-flap-b,.bgx,.ht-sc,.ht-sun,.halftime .shot1,.ht-end .pat,.ht-end .rsun,.cbs .sun,.cbs .floor,.cbs-pk,.sdo .rope,.sdo .bar,.sdo .strip,.sdo:not(.hold)")
+  const skip = (el) => el.closest(".db-fly,.db-conf,.db-champw,.lr .bgA,.lr .lr-up,.lr .flash,.lr:not(.still) .ttl,.op-curtains,.op-lights,.msc-walk,.moment,.rider,.rider-tpl,.fly-many,.peek,.hud-plus,.fly,.tv-glow,.confetti,.confetti-late,.win-flash,.win-ring,.lead-banner,.tv-cover,[aria-hidden=\"true\"] svg,.mq-beam,.mq-world,.mq-dust,.mq-floor,.ko-deco,.ko-m .cone,.ko-conf,.plane-ico,.lectern-spot,.see-frame img,.fool-flap-b,.bgx,.cbs .sun,.cbs .floor,.cbs-pk,.sdo .rope,.sdo .bar,.sdo .strip,.sdo:not(.hold)")
     || (el.tagName === "svg" && el.closest("svg") !== el);
   const name = (el) => (el.className && typeof el.className === "string" ? "." + el.className.trim().split(/\s+/).slice(0, 3).join(".") : el.tagName.toLowerCase()) + ' "' + (el.textContent || "").trim().slice(0, 40) + '"';
   for (const el of scope.querySelectorAll("*")) {
@@ -111,7 +111,7 @@ const TV_MEASURE = () => {
     /* (an ellipsis or a line clamp is meant: a long name ends in "…") */
     if (/(hidden|clip)/.test(cs.overflow + cs.overflowX + cs.overflowY) && el.children.length + (el.textContent || "").length > 0 && cs.textOverflow !== "ellipsis" && !(cs.webkitLineClamp > 0)
       && !/line-clamp|flap-|roll-win/.test(el.className || "") && (el.scrollHeight > el.clientHeight + 3 || el.scrollWidth > el.clientWidth + 3)
-      && !el.matches(".tv-stage,.tv-wrap,.spot,.picker,.see-frame,.halftime,.twerk") && el.clientHeight > 0
+      && !el.matches(".tv-stage,.tv-wrap,.spot,.picker,.see-frame,.twerk") && el.clientHeight > 0
       /* (the display font's letters stand a few pixels taller than their line: not a cut) */
       && !(el.matches(".display, .display *") && el.scrollWidth <= el.clientWidth + 3 && el.scrollHeight - el.clientHeight <= 10))
       bad.push("CLIP " + (el.scrollWidth - el.clientWidth) + "x" + (el.scrollHeight - el.clientHeight) + " " + name(el));
@@ -161,14 +161,14 @@ const PHONE_MEASURE = () => {
   const name = (el) => (el.className && typeof el.className === "string" ? "." + el.className.trim().split(/\s+/).slice(0, 3).join(".") : el.tagName.toLowerCase()) + ' "' + (el.textContent || "").trim().slice(0, 40) + '"';
   /* (the night's intro, or a window over the setup (Timers, Repeat a theme): only it shows, so only it counts) */
   const cover = document.querySelector(".db-ph, .night-intro, [role=dialog][aria-modal=true], .cbs-ph, .lr-ph");
-  const skip = (el) => el.closest(".db-fly,.db-conf,.db-champw,.lr .bgA,.lr .lr-up,.lr .flash,.lr:not(.still) .ttl,.confetti,.confetti-back,.win-flash,.win-ring,.ko-deco,.ko-m .cone,.ko-conf,svg *,canvas,.face.back,.plane-ico,.lectern-spot,.see-frame img,.fool-flap-b,.bgx,.ht-sc,.ht-sun,.halftime .shot1,.ht-end .pat,.ht-end .rsun,.cbs .sun,.cbs .floor,.cbs-pk,.sdo .rope,.sdo .bar,.sdo .strip,.sdo:not(.hold)") || (cover && !cover.contains(el)) || [...(function* () { for (let e = el; e; e = e.parentElement) yield e; })()].some((e) => getComputedStyle(e).position === "sticky");
+  const skip = (el) => el.closest(".db-fly,.db-conf,.db-champw,.lr .bgA,.lr .lr-up,.lr .flash,.lr:not(.still) .ttl,.confetti,.confetti-back,.win-flash,.win-ring,.ko-deco,.ko-m .cone,.ko-conf,svg *,canvas,.face.back,.plane-ico,.lectern-spot,.see-frame img,.fool-flap-b,.bgx,.cbs .sun,.cbs .floor,.cbs-pk,.sdo .rope,.sdo .bar,.sdo .strip,.sdo:not(.hold)") || (cover && !cover.contains(el)) || [...(function* () { for (let e = el; e; e = e.parentElement) yield e; })()].some((e) => getComputedStyle(e).position === "sticky");
   const scroller = (el) => { for (let e = el.parentElement; e; e = e.parentElement) { const cs = getComputedStyle(e); if (/(auto|scroll|hidden|clip)/.test(cs.overflowX)) return e; } return null; };
   for (const el of document.querySelectorAll("main *")) {
     if (skip(el)) continue; const cs = getComputedStyle(el); if (cs.visibility === "hidden" || cs.display === "none" || +cs.opacity === 0 || cs.position === "fixed") continue;
     const r = el.getBoundingClientRect(); if (r.width < 2 || r.height < 2) continue;
     if ((r.right > W + 2 || r.left < -2) && !scroller(el)) bad.push("OFF " + Math.round(Math.max(r.right - W, -r.left)) + "px " + name(el));
     /* (the lead change's twerk: a whole-screen picture that crops what moves past its edges, on purpose: 2 Dec) */
-    if (/(hidden|clip)/.test(cs.overflow + cs.overflowX + cs.overflowY) && (el.textContent || "").trim() && cs.textOverflow !== "ellipsis" && !(cs.webkitLineClamp > 0) && !/clamp|truncate|line-clamp|roll-win|flap-|pk-body|\btwerk\b|halftime/.test(el.className || "")
+    if (/(hidden|clip)/.test(cs.overflow + cs.overflowX + cs.overflowY) && (el.textContent || "").trim() && cs.textOverflow !== "ellipsis" && !(cs.webkitLineClamp > 0) && !/clamp|truncate|line-clamp|roll-win|flap-|pk-body|\btwerk\b/.test(el.className || "")
       && el.clientHeight > 0 && (el.scrollHeight > el.clientHeight + 3 || el.scrollWidth > el.clientWidth + 3)) bad.push("CLIP " + (el.scrollWidth - el.clientWidth) + "x" + (el.scrollHeight - el.clientHeight) + " " + name(el));
   }
   /* a word spilling over the edge of its button or chip (28 Nov, the owner: "Medium" ran over its level chip's
@@ -271,11 +271,9 @@ const page = async (j, opt) => {
 if (want("tv")) {
   /* (the lobby: a filter matching one team count runs them all) */
   const lobbies = [2, 3, 4, 5, 8].map((t) => `lobby:${t}`), kicks = [2, 3, 8].map((t) => `kick:${t}`), twerks = [2, 3, 8].map((t) => `twerk:${t}`), lasts = [2, 3, 5, 8].map((t) => `last:${t}`), dishes = [2, 3, 5, 8].map((t) => `dish:${t}`);
-  /* (half-time, 2 Dec: the pool with HALF-TIME. and the end card, 2 to 8 teams, the top three tied too) */
-  const halfs = ["half:2:2000", "half:2:6000", "half:2:9000", "half:3:6000:t", "half:5:6000", "half:8:6000", "half:8:9000", "half:8:6000:t"];
   /* (2 Dec) sudden death's standoff, at its end: n teams, the first k tied */
   const sds = ["sd:2:2", "sd:3:3", "sd:8:2", "sd:8:3", "sd:8:4", "sd:8:8"];
-  const jobs = [...(lobbies.some(match) ? lobbies : []), ...(kicks.some(match) ? kicks : []), ...(twerks.some(match) ? twerks : []), ...(halfs.some(match) ? halfs : []), ...(sds.some(match) ? sds : []), ...(lasts.some(match) ? lasts : []), ...(dishes.some(match) ? dishes : []), ...inPlay.map((k) => `tv:${k}`), ...cbsJobs("cbs")].map((h) => ({ id: "tv " + h, hash: h, key: h.replace(/^tv:/, "") }));
+  const jobs = [...(lobbies.some(match) ? lobbies : []), ...(kicks.some(match) ? kicks : []), ...(twerks.some(match) ? twerks : []), ...(sds.some(match) ? sds : []), ...(lasts.some(match) ? lasts : []), ...(dishes.some(match) ? dishes : []), ...inPlay.map((k) => `tv:${k}`), ...cbsJobs("cbs")].map((h) => ({ id: "tv " + h, hash: h, key: h.replace(/^tv:/, "") }));
   mkdirSync(join(out, "tv"), { recursive: true });
   await pool(jobs, 5, async (j) => {
     const { ctx, p } = await page(j, { viewport: { width: 1440, height: 900 } });
@@ -309,7 +307,7 @@ if (want("phones")) {
   for (const [dev, w, h] of PHONES) for (const s of setupJobs)
     jobs.push({ id: `${dev} ${s}`, hash: s, key: s, dev, w, h });
   /* the lobby's new phone screens (28 Nov): the captain's mascot pick, and Pick a side, with 2 and 8 teams */
-  for (const [dev, w, h] of PHONES) for (const s of ["pick:2", "pick:4", "pick:8", "side:2", "side:4", "side:8", "panel:host", "panel:host:sound", "panel:host:host", "panel:cap", "panel:cap:host", "panel:many", "panel:many:host", "agree:a", "agree:b", "kickph:2", "kickph:8", "twerkph:2", "twerkph:3", "twerkph:8", "halfph:2:2000", "halfph:2:6000", "halfph:2:9000", "halfph:8:6000", "halfph:8:9000", "halfph:3:6000:t", "sdph:2:2", "sdph:3:3", "sdph:8:2", "sdph:8:3", "sdph:8:4", "sdph:8:8", "lastph:2", "lastph:3", "lastph:5", "lastph:8", "dishph:2", "dishph:3", "dishph:8"].filter((x) => !filter || match(x)))
+  for (const [dev, w, h] of PHONES) for (const s of ["pick:2", "pick:4", "pick:8", "side:2", "side:4", "side:8", "panel:host", "panel:host:sound", "panel:host:host", "panel:cap", "panel:cap:host", "panel:many", "panel:many:host", "agree:a", "agree:b", "kickph:2", "kickph:8", "twerkph:2", "twerkph:3", "twerkph:8", "sdph:2:2", "sdph:3:3", "sdph:8:2", "sdph:8:3", "sdph:8:4", "sdph:8:8", "lastph:2", "lastph:3", "lastph:5", "lastph:8", "dishph:2", "dishph:3", "dishph:8"].filter((x) => !filter || match(x)))
     jobs.push({ id: `${dev} ${s}`, hash: s, key: s, dev, w, h });
   for (const [dev, w, h] of PHONES) for (const s of cbsJobs("cbsph")) jobs.push({ id: `${dev} no-tv ${s}`, hash: s, key: s, dev, w, h });
   for (const [dev] of PHONES) mkdirSync(join(out, dev), { recursive: true });

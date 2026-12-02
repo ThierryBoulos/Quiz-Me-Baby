@@ -30,7 +30,7 @@ import { callsOf, closestW, currentQ, leadOf, matchQ, mrTally, okWin, sayWin, sa
 import { buildView, qk, screenQid, skipKey, skipName } from "./tv/view";
 import { inboxMark, useInbox } from "./tv/useInbox";
 import { usePresent } from "./tv/usePresent";
-import { fireLeg, mcNarrate, mcOnToast, mcSay } from "./tv/mc";
+import { fireLeg, mcLeaderSync, mcNarrate, mcOnToast, mcSay } from "./tv/mc";
 import { newState, type TvState } from "./tv/state";
 import { setTeams } from "./many/useTvMany";
 import { saveLobbyDraft, useLobbyShare } from "./tv/lobbyShare";
@@ -775,7 +775,8 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
     const name = skipName(s);
     s.contest = null; s.agree = null; s.lifeline = null; s.pending = null; s.paused = false; s.skipHostQ = false;
     applyFx([{ timer: "stop" }]);
-    play({ type: "night/skip", key: k, scores: from.scores });
+    s.g.mcQuiet = true;   // (the scores put back: no "new leader" for it, 2 Dec night)
+    play({ type: "night/skip", key: k, scores: from.scores }); mcLeaderSync(s);
     /* (the one small line on the TV, on the next game's opening: 1 Dec, the owner; no request shown while it's asked) */
     s.toast = { id: ++s.toastN, text: `${by}: ${name} skipped, no points.` };
     return true;
@@ -809,7 +810,7 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
     else if (t === "ui/setScore") {
       const n = (x: unknown) => Math.max(0, Math.min(999, Math.floor(Number(x))));
       if (!Number.isFinite(Number(move.a)) || !Number.isFinite(Number(move.b))) return;
-      g.teams[0].score = n(move.a); g.teams[1].score = n(move.b); reStake();
+      g.teams[0].score = n(move.a); g.teams[1].score = n(move.b); reStake(); mcLeaderSync(s);
       s.toast = { id: ++s.toastN, text: `The host set the scores: ${iso(g.teams[0].name)} ${g.teams[0].score}, ${iso(g.teams[1].name)} ${g.teams[1].score}.` };
     }
     else if (t === "ui/timeUp") { s.deadline = null; s.left = 0; s.timeUp = true; }
@@ -1311,7 +1312,7 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
       /* points won since the request was made would be wiped out: nothing changes, ask again */
       else if (g.teams[0].score !== A.from[0] || g.teams[1].score !== A.from[1]) s.toast = { id: ++s.toastN, text: "The scores changed meanwhile, so they stay as they are. Ask again if they're still wrong." };
       else {
-        g.teams[0].score = A.a; g.teams[1].score = A.b; reStake();
+        g.teams[0].score = A.a; g.teams[1].score = A.b; reStake(); mcLeaderSync(s);
         s.toast = { id: ++s.toastN, text: `Both captains agreed: ${iso(g.teams[0].name)} ${A.a}, ${iso(g.teams[1].name)} ${A.b}.` };
       }
       return true;
@@ -1499,7 +1500,7 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
       g.nightIntro = true;
       /* lifelines off for the night (Setup, the owner, 15 Nov): none left for either team from the start, and none shown */
       if (cfgIn.lifelines === false) { g.noLl = true; g.teams.forEach((t: { ll: Record<string, boolean> }) => { t.ll = { friend: false, dip: false, dbl: false }; }); }
-      s.g = g; s.screen = ""; s.lifeline = null; s.pending = null; s.autoAt = null; s.step = 1; s.scoreLog = []; s.segLog = []; s.skipFrom = null; s.agree = null;
+      s.g = g; s.screen = ""; s.lifeline = null; s.pending = null; s.mc = null; s.mcQ = []; s.autoAt = null; s.step = 1; s.scoreLog = []; s.segLog = []; s.skipFrom = null; s.agree = null;
       g.rounds.forEach((r: G) => r.q.forEach((q: G) => applyFx([{ used: q }])));
       play({ type: "game/start" });
       await sb().from("rooms").update({ status: "playing", mode: s.nohost ? "nohost" : "host" }).eq("code", code);
@@ -1755,7 +1756,7 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
     const label = s.screen === "sudden" ? "Sudden death" : mk ? MINI_TITLES[mk] : rd ? `Round ${g.r + 1} · ${rd.theme}` : "A question";
     const f = { id: ++s.flagN, name: m.name, team: m.team, label, qid, ms, kind };
     s.flags = [...s.flags, f].slice(-60);
-    playSound("wrong");                              // the red flag, bottom left, says who
+    playSound("soft");                               // the red flag, bottom left, says who (a soft tap: never the wrong answer's "nope", the owner, 2 Dec night)
     return f.id;
   };
   /* a phone's note: "I left the screen", "I'm back" (and for how long, by

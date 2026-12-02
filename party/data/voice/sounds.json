@@ -907,12 +907,14 @@
      ]
     }
    ],
-   "picked": "a"
+   "picked": null,
+   "status": "removed",
+   "removed": "too annoying: the last seconds' tick (s-tick-last) now plays for each of the last 10 seconds (the owner, 2 Dec night)"
   },
   {
    "id": "s-tick-last",
    "name": "The last 3 seconds",
-   "when": "Each of the last 3 seconds, in place of the tick.",
+   "when": "Each of the last 10 seconds of a clock (the owner, 2 Dec night: in place of the old tick, from 10).",
    "group": "The clock",
    "kind": "effect",
    "replaces": "new",
@@ -2700,6 +2702,70 @@
     }
    ],
    "picked": "a"
+  },
+  {
+   "id": "s-shot",
+   "name": "The standoff's shot",
+   "when": "Sudden death's standoff: the mascots draw and fire, about 3 s in (the muzzle flash).",
+   "group": "The night's moments",
+   "kind": "effect",
+   "replaces": "new",
+   "seconds": 1.5,
+   "options": [
+    {
+     "k": "a",
+     "make": "Single cartoon western revolver gunshot, a sharp bright crack with a short boomy tail, punchy and comic, not realistic",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 22:15",
+       "make": "Single cartoon western revolver gunshot, a sharp bright crack with a short boomy tail, punchy and comic, not realistic",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.2,
+       "credits": 15
+      }
+     ],
+     "file": "party/public/sounds/s-shot.a.mp3"
+    },
+    {
+     "k": "b",
+     "make": "Cartoon cowboy six-shooter firing once, a snappy bang followed by a quick zingy ricochet, slapstick western",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 22:15",
+       "make": "Cartoon cowboy six-shooter firing once, a snappy bang followed by a quick zingy ricochet, slapstick western",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.12,
+       "credits": 15
+      }
+     ],
+     "file": "party/public/sounds/s-shot.b.mp3"
+    },
+    {
+     "k": "c",
+     "make": "Short comic western pistol shot, a big boom with a little echo off canyon walls, playful cartoon style",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 22:15",
+       "make": "Short comic western pistol shot, a big boom with a little echo off canyon walls, playful cartoon style",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.28,
+       "credits": 15
+      }
+     ],
+     "file": "party/public/sounds/s-shot.c.mp3"
+    }
+   ],
+   "picked": "a",
+   "why": "a: the sharpest crack (no lead-in), one shot, the shortest tail; b has a ricochet after it, c a slower start and an echo (picked by Claude, 2 Dec night, for the owner to check)"
   },
   {
    "id": "s-pour",
@@ -5746,66 +5812,6 @@
        "plan": "Starter",
        "asked_ms": 5600,
        "seconds": 4.65,
-       "credits": 0
-      }
-     ]
-    }
-   ],
-   "picked": "c",
-   "owner_note": "i think the video is longer than just 5 seconds? (2 Dec)"
-  },
-  {
-   "id": "mu-halftime",
-   "name": "Half-time",
-   "group": "Music",
-   "kind": "music",
-   "seconds": 9.5,
-   "when": "Half-time, about 9.5 seconds: a slow-motion close-up of a glass (0 to 3 s), the pool at golden hour with HALF-TIME. Take a breather. (3.6 s), then the blue Quiz Me Baby Holidays card with Relax. (from 6.9 s).",
-   "options": [
-    {
-     "k": "a",
-     "make": "Luxury holiday advert music, 9.5 seconds: a dreamy slow-motion shimmer for 3 seconds, then a smooth chilled lounge groove with soft electric piano, light bossa guitar and a warm bass, and at 7 seconds a short bright retro jingle ending with a happy chime. No vocals.",
-     "status": "made",
-     "versions": [
-      {
-       "v": 1,
-       "at": "2026-12-02 16:51",
-       "make": "Luxury holiday advert music, 9.5 seconds: a dreamy slow-motion shimmer for 3 seconds, then a smooth chilled lounge groove with soft electric piano, light bossa guitar and a warm bass, and at 7 seconds a short bright retro jingle ending with a happy chime. No vocals.",
-       "plan": "Starter",
-       "asked_ms": 10500,
-       "seconds": 9.53,
-       "credits": 0
-      }
-     ]
-    },
-    {
-     "k": "b",
-     "make": "Tropical pool party advert, 9.5 seconds: a soft dreamy pad, then at 3 seconds a relaxed tropical house beat with steel drums and a marimba melody, ending at 7 seconds with a cheesy 90s holiday jingle sting. No vocals.",
-     "status": "made",
-     "versions": [
-      {
-       "v": 1,
-       "at": "2026-12-02 16:51",
-       "make": "Tropical pool party advert, 9.5 seconds: a soft dreamy pad, then at 3 seconds a relaxed tropical house beat with steel drums and a marimba melody, ending at 7 seconds with a cheesy 90s holiday jingle sting. No vocals.",
-       "plan": "Starter",
-       "asked_ms": 10500,
-       "seconds": 9.53,
-       "credits": 0
-      }
-     ]
-    },
-    {
-     "k": "c",
-     "make": "Sunset yacht rock advert, 9.5 seconds: a gentle slow-motion swell, then a laid-back 80s yacht rock groove with saxophone and soft synth, closing at 7 seconds on a big friendly retro TV advert chord. No vocals.",
-     "status": "made",
-     "versions": [
-      {
-       "v": 1,
-       "at": "2026-12-02 16:51",
-       "make": "Sunset yacht rock advert, 9.5 seconds: a gentle slow-motion swell, then a laid-back 80s yacht rock groove with saxophone and soft synth, closing at 7 seconds on a big friendly retro TV advert chord. No vocals.",
-       "plan": "Starter",
-       "asked_ms": 10500,
-       "seconds": 9.53,
        "credits": 0
       }
      ]

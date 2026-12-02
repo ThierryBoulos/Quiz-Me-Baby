@@ -41,8 +41,6 @@ import { PeekLayer } from "./Peek";
 import { motionOff } from "./Marquee";
 import { ReactLayer } from "./Reactions";
 import { LeaderboardTv, isResult2, useLeaderboard } from "./Leaderboard";
-import { HalftimeTv } from "./Halftime";
-import { halftime2 } from "@/lib/halftime";
 import { LOSERS_SCREENS, LosersTv } from "./LosersPick";
 import { FinalShowTv, useFinalShow } from "./FinalShow";
 import { KickoffTv, useKickoff } from "./Kickoff";
@@ -145,7 +143,7 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
   /* sudden death: the standoff, once, before the card (components/Standoff.tsx, 2 Dec) */
   const sd = useStandoff(join?.code ? join.code + ":sd" + (pub.sudden?.n ?? 1) : null, pub.screen === "sudden" && !!pub.sudden && !pub.sudden.ready && !pub.intro);
   /* the last round, once, as the night's last game opens: after the leaderboard, before its opening (components/LastRound.tsx, 2 Dec) */
-  const lr = useLastRound(lastId(join?.code, pub.screen + pub.r, pub.teams.map((t) => t.score)), lastGame2(pub), !!lb || !!pub.intro || ko);
+  const lr = useLastRound(lastId(join?.code, pub.screen + pub.r, pub.teams.map((t) => t.score)), lastGame2(pub), !!pub.intro || ko, !!lb);
   /* the winner's moment first (components/FinalShow.tsx, 30 Nov, the owner), then the final screen as it was */
   const fs = useFinalShow(join?.code ? `${join.code}:${pub.step}` : null, pub.screen === "final" && (pub.winner === 0 || pub.winner === 1), () => { setAfterFs(true); setRecap(true); });
   /* (after the moment: straight into the chart, no winner's sign again: the owner, 30 Nov) */
@@ -177,8 +175,6 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
       {/* the room's reactions, rising (29 Nov, the owner: components/Reactions.tsx) */}
       <ReactLayer reacts={pub.reacts} />
       <LeaderboardTv rows={lb} />
-      {/* half-time, once a night, straight after the leaderboard at the night's halfway point (components/Halftime.tsx) */}
-      <HalftimeTv code={join?.code} when={halftime2(pub, MANY_COLORS)} />
       <MomentLayer id={"mo" + key + (pub.qid ?? "")} m={pub.screen === "answer" && pub.result ? (pub.result.by == null ? { k: "none" }
           : pub.result.stolen ? { k: "steal", thief: { kind: pub.result.by ? k1 : k0, color: MANY_COLORS[pub.result.by] }, victim: { kind: pub.result.by ? k0 : k1, color: MANY_COLORS[1 - pub.result.by] } } : null)
         : /Reveal$/.test(pub.screen) && pub.screen !== "majorityReveal" && pub.screen !== "foolReveal" ? (pub.reveal?.w === "none" ? { k: "none" } : pub.reveal?.w === "tie" ? { k: "all" } : null) : null} />

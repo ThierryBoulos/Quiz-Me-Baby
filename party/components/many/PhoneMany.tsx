@@ -161,7 +161,7 @@ export function PhoneMany(p: { pub: PubMany; me: Member; code: string; members?:
   const lb = useLeaderboard(p.code, p.pub.screen, p.pub.screen === "summary", p.pub.screen === "intro", p.pub.teams);
   /* with no TV, the last round after the leaderboard, as the night's last game opens; the game's opening waits for it
      (components/LastRound.tsx, 2 Dec) */
-  const noTv = useNoTv(), g = p.pub.game, lr = useLastRound(lastId(p.code, (g?.key ?? "") + (g?.index ?? ""), p.pub.teams.map((t) => t.score)), noTv && lastGameM(p.pub), !!lb);
+  const noTv = useNoTv(), g = p.pub.game, lr = useLastRound(lastId(p.code, (g?.key ?? "") + (g?.index ?? ""), p.pub.teams.map((t) => t.score)), noTv && lastGameM(p.pub), false, !!lb);
   return <OpeningHold.Provider value={lr.hold}>{p.pub.losers && !p.pub.intro && LOSERS_SCREENS.includes(p.pub.screen)
     ? <LosersPhone L={p.pub.losers} teams={p.pub.teams} mine={p.me.team as number | null} captain={p.me.role === "captain"} deadline={p.pub.deadline} left={p.pub.left}
         send={(move) => sendAction(p.code, "next", { move, step: p.pub.step, on: p.pub.screen })} />

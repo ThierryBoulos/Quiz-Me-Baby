@@ -34,7 +34,6 @@ import { SkipCard, SoundCard } from "@/components/GameControls";
 import { CaptainBar, FlaggedRow, HostRow, PanelTabs, SoundVolume, Teams2, type PanelTab } from "@/components/NamePanel";
 import { Kickoff } from "@/components/Kickoff";
 import { LeadTwerk } from "@/components/LeadTwerk";
-import { Halftime } from "@/components/Halftime";
 import { ComebackShowScreen, ComebackShowTv } from "@/components/ComebackShow";
 import { StandoffPhoneShow, StandoffTv } from "@/components/Standoff";
 import { LastRoundPhone, LastRoundTv } from "@/components/LastRound";
@@ -158,13 +157,6 @@ export default function Screens() {
       before: t === 0 ? 20 : t === k - 1 ? 18 : 10 - t, score: t === 0 ? 21 : t === k - 1 ? 24 : 12 - t }));
     return mode[0] === "twerk" ? <TvStage><div className="tw-tv"><LeadTwerk rows={rows} hold={mode[2] !== "play"} /></div></TvStage>
       : <main className="screen"><div className="tw-ph"><LeadTwerk rows={rows} fit hold={mode[2] !== "play"} /></div></main>;
-  }
-  /* (2 Dec) half-time, held at a moment (ms; the pool with HALF-TIME. at 6000, the end card at 9000): half:k:ms on the
-     TV, halfph:k:ms on a phone with no TV; the widest names; half:k:ms:t, the top three tied */
-  if (mode[0] === "half" || mode[0] === "halfph") {
-    const k = Number(mode[1] || 2), ms = Number(mode[2] || 6000), tie = mode[3] === "t";
-    const teams = Array.from({ length: k }, (_, t) => ({ name: t % 2 ? "MMMMMMMMMMMMMM" : "WWWWWWWWWWWWWW", color: MANY_COLORS[t], score: tie && t < 3 ? 20 : 20 - t * 2 }));
-    return mode[0] === "half" ? <TvStage><div className="ht-tv"><Halftime teams={teams} at={ms} /></div></TvStage> : <PhoneHalf teams={teams} ms={ms} />;
   }
   /* (2 Dec) sudden death's standoff, at its end: sd:n:k on the TV, sdph:n:k on a phone with no TV (n teams, the first k
      tied at the top); the widest names */
@@ -367,9 +359,3 @@ function PhoneHead({ pub, children }: { pub: Pub | PubMany; children: React.Reac
     </MyTeam.Provider></OnPhone.Provider></NoTv.Provider>);
 }
 
-/* a phone with no TV at half-time: upright; held sideways, the TV's drawing */
-function PhoneHalf({ teams, ms }: { teams: { name: string; score: number; color: string }[]; ms: number }) {
-  const [up, setUp] = useState(true);
-  useEffect(() => setUp(window.innerHeight >= window.innerWidth), []);
-  return <main><div className="ht-ph"><Halftime teams={teams} phone={up} at={ms} /></div></main>;
-}

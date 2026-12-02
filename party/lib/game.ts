@@ -139,7 +139,7 @@ export type Pub = {
   nextOpenAt?: number;       // ...and from when the other captain may tap it too
   nextOther?: string | null; // that other captain
   intro?: import("./intro").IntroPub;   // the night's intro, before the first round (until Let's go)
-  mc?: { id: number; lines: string[] };   // the MC's latest lines (lib/mcLines.ts), said by the TV or the phone running the game
+  mc?: { id: number; lines: string[]; at?: number };   // (at: when they were picked) the MC's latest lines (lib/mcLines.ts), said by the TV or the phone running the game
   fire?: Two<boolean>;
   mrFire?: { name: string; n: number }[];   // Majority Rules: players right ten (or more) in a row            // on fire: three right in a row in the rounds, four legs in a row in a mini-game (29 Oct)
   glow?: 0 | 1 | null;            // between questions: a soft glow in the leader's colour; never during a question

@@ -217,7 +217,7 @@ function MajorityList({ pub, me, act, during }: { pub: Pub; me: Member; act?: (m
    components/LastRound.tsx, 2 Dec) */
 function Lb2({ pub, code, children }: { pub: Pub; code?: string; children?: ReactNode }) {
   const rows = useLeaderboard(code, pub.screen, isResult2(pub.screen), /Intro$/.test(pub.screen), pub.teams.map((t, i) => ({ name: t.name, score: t.score, color: MANY_COLORS[i] })));
-  const noTv = useNoTv(), lr = useLastRound(lastId(code, pub.screen + pub.r, pub.teams.map((t) => t.score)), noTv && lastGame2(pub), !!rows);
+  const noTv = useNoTv(), lr = useLastRound(lastId(code, pub.screen + pub.r, pub.teams.map((t) => t.score)), noTv && lastGame2(pub), false, !!rows);
   return <OpeningHold.Provider value={lr.hold}><LeaderboardPhone rows={rows} />{lr.show && <LastRoundPhoneShow teams={pub.teams.map((t, i) => ({ name: t.name, score: t.score, color: MANY_COLORS[i] }))} />}{children}</OpeningHold.Provider>;
 }
 /* the losers pick (30 Nov, the owner): the picking captain's menu; everyone else the line (components/LosersPick.tsx) */

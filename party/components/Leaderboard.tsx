@@ -42,10 +42,7 @@ export function useLeaderboard(code: string | undefined, screen: string, result:
     else if (intro) {
       if (m.saw && m.start && m.start.length === now.length) {
         const before = m.start;
-        const lbRows = teams.map((x, i) => ({ ...x, team: i, before: before[i] }));
-        /* (half-time waits for the twerk too, when the lead changed at that board: 2 Dec) */
-        lbEnd = Date.now() + LB_MS + (leadChange(lbRows) ? twerkMs() : 0);
-        setRows(lbRows);
+        setRows(teams.map((x, i) => ({ ...x, team: i, before: before[i] })));
       }
       m.saw = false; m.start = now;
     } else if (screen === "final") m.saw = false;
@@ -56,14 +53,16 @@ export function useLeaderboard(code: string | undefined, screen: string, result:
   useEffect(() => {
     if (!rows || typeof window === "undefined" || (window as unknown as { __qmbLb?: number[] }).__qmbLb) return;
     /* (a lead change: the twerk after the board, components/LeadTwerk.tsx: 2 Dec, the owner) */
-    const t = window.setTimeout(() => setRows(null), LB_MS + (leadChange(rows) ? twerkMs() : 0));
+    const ms = LB_MS + (leadChange(rows) ? twerkMs() : 0);
+    lbEnd = Date.now() + ms;
+    const t = window.setTimeout(() => setRows(null), ms);
     return () => clearTimeout(t);
   }, [rows]);
   useShowOn("leaderboard", !!rows);   // (and the twerk after it; never cut short: lib/showHold.ts)
   return rows;
 }
-
-/* when the board playing now on this screen goes (half-time comes straight after it: components/Halftime.tsx) */
+/* how long the board playing now on this screen has left (the last round starts a second before it goes, over it, so
+   the game's title isn't seen first: the owner, 2 Dec night) */
 let lbEnd = 0;
 export const lbLeft = () => Math.max(0, lbEnd - Date.now());
 

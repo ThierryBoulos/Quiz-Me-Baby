@@ -19,10 +19,9 @@ import { createPortal } from "react-dom";
 import { Mascot, MascotPicks, mascotBody, mascotOf, useMascotPicks } from "./Mascot";
 import { motionOff } from "./Marquee";
 import { OpeningHold } from "./Opening";
-import { htUntil } from "./Halftime";
 import { COMEBACK_TITLE } from "@/lib/comeback";
 import { cuePlay, mcHold, mcPlay } from "@/lib/mcVoice";
-import { useShowOn } from "@/lib/showHold";
+import { afterShowsNow, useShowOn } from "@/lib/showHold";
 
 export const CB_SHOW_MS = 5200;
 const TITLE_AT = 3300;
@@ -37,11 +36,11 @@ export function useComebackShow(id: string | null | undefined, on: boolean) {
     let seen = false;
     try { seen = sessionStorage.getItem("qmb-cb:" + id) === "1"; } catch { /* fine: it plays */ }
     if (seen) return;
-    /* (half-time first, when it plays at this same intro: 2 Dec) */
-    const wait = Math.max(0, htUntil - Date.now());
-    let t = 0;
-    const t0 = window.setTimeout(() => { try { sessionStorage.setItem("qmb-cb:" + id, "1"); } catch { /* fine */ } setShow(true); mcHold(CB_SHOW_MS); t = window.setTimeout(() => setShow(false), CB_SHOW_MS); }, wait);
-    return () => { clearTimeout(t0); clearTimeout(t); };
+    /* (once the leaderboard at this intro, and the twerk after it, have gone: where half-time was, the night's halfway
+       point, without it: the owner, 2 Dec night) */
+    let t = 0, live = true;
+    afterShowsNow(() => { if (!live) return; try { sessionStorage.setItem("qmb-cb:" + id, "1"); } catch { /* fine */ } setShow(true); mcHold(CB_SHOW_MS); t = window.setTimeout(() => setShow(false), CB_SHOW_MS); });
+    return () => { live = false; clearTimeout(t); };
   }, [on, id, hold]);
   useShowOn("comeback", show);   // (never cut short: lib/showHold.ts)
   return show;

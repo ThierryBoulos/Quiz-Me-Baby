@@ -10,7 +10,6 @@ export const SFX: Record<string, { f: string; g: number; s: number }> = {
   "s-wrong.f": {"f": "/sounds/s-wrong.f.mp3", "g": 0.352, "s": 0.69},
   "s-nobody": {"f": "/sounds/s-nobody.e.mp3", "g": 0.643, "s": 3.83},
   "s-everybody": {"f": "/sounds/s-everybody.c.mp3", "g": 1.298, "s": 2.69},
-  "s-tick": {"f": "/sounds/s-tick.a.mp3", "g": 7.139, "s": 0.47},
   "s-tick-last": {"f": "/sounds/s-tick-last.c.mp3", "g": 0.351, "s": 0.56},
   "s-timesup": {"f": "/sounds/s-timesup.b.mp3", "g": 0.673, "s": 1.8},
   "s-drumroll": {"f": "/sounds/s-drumroll.b.mp3", "g": 0.498, "s": 2.72},
@@ -30,6 +29,7 @@ export const SFX: Record<string, { f: string; g: number; s: number }> = {
   "s-spin": {"f": "/sounds/s-spin.d.mp3", "g": 4.052, "s": 3.29},
   "s-click": {"f": "/sounds/s-click.a.mp3", "g": 1.799, "s": 0.39},
   "s-bang": {"f": "/sounds/s-bang.a.mp3", "g": 0.497, "s": 1.29},
+  "s-shot": {"f": "/sounds/s-shot.a.mp3", "g": 0.55, "s": 1.15},
   "s-pour": {"f": "/sounds/s-pour.a.mp3", "g": 0.962, "s": 2.41},
   "s-gavel": {"f": "/sounds/s-gavel.a.mp3", "g": 0.601, "s": 1.0},
   "s-flaps": {"f": "/sounds/s-flaps.h.mp3", "g": 2.758, "s": 1.93},
@@ -69,7 +69,6 @@ export const MUSIC_PICK: Record<string, string> = {
   "mu-standoff": "/sounds/mu-standoff.a.mp3",
   "mu-comeback": "/sounds/mu-comeback.a.mp3",
   "mu-lastround": "/sounds/mu-lastround.c.mp3",
-  "mu-halftime": "/sounds/mu-halftime.c.mp3",
 };
 /* removed by the owner: nothing plays */
-export const SFX_REMOVED: string[] = ["s-curtain", "s-start", "s-sudden", "s-lose", "s-fanfare", "s-award", "s-gotcha", "s-picture", "s-join", "m-peek", "m-gasp", "m-cry", "c-boo"];
+export const SFX_REMOVED: string[] = ["s-curtain", "s-start", "s-tick", "s-sudden", "s-lose", "s-fanfare", "s-award", "s-gotcha", "s-picture", "s-join", "m-peek", "m-gasp", "m-cry", "c-boo"];

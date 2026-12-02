@@ -17,12 +17,23 @@ const seen = (g: G) => () => (g.mcUsed = g.mcUsed || []);
 export function mcSay(s: TvState, moments: string[] | string) {
   const g = s.g;
   if (!g || !getSettings().mc) return;
-  for (const m of ([] as string[]).concat(moments)) {
-    const id = m.startsWith("mc-") ? m : nextMc(m, seen(g), rnd);
+  const ms = ([] as string[]).concat(moments);
+  /* (a wrong answer that opens a steal: only "Steal time!", the wrong answer's line left out; the steal's outcome comes
+     later, on its own: the owner, 2 Dec night, "at most one line, or two well apart") */
+  const steal = ms.includes("steal");
+  for (const m of ms) {
+    if (steal && m === "wrong") continue;
+    /* a wrong answer: now and then a roast in its place (one line, not two: 2 Dec night) */
+    const id = m.startsWith("mc-") ? m : m === "wrong" && rnd() < 0.25 ? nextMc("roast", seen(g), rnd) ?? nextMc(m, seen(g), rnd) : nextMc(m, seen(g), rnd);
     if (id) s.mcQ.push(id);
-    /* a wrong answer: now and then a roast on top */
-    if (m === "wrong" && rnd() < 0.25) { const r = nextMc("roast", seen(g), rnd); if (r) s.mcQ.push(r); }
   }
+}
+/* the leader as the scores stand now, without a word (the host or the captains set the scores, a game skipped: not a
+   lead change anyone won, 2 Dec night) */
+export function mcLeaderSync(s: TvState) {
+  const g = s.g; if (!g) return;
+  const d = g.teams[0].score - g.teams[1].score;
+  if (d) g.hostLeader = d > 0 ? 0 : 1;
 }
 /* once per game, keyed: a screen shown again stays quiet */
 export function mcOnce(s: TvState, key: string, moments: string[] | string) {
@@ -75,14 +86,17 @@ export function mcNarrate(s: TvState) {
   if (sc === "sudden") mcOnce(s, "sd" + (g.sdRounds || 1), "sudden");
   if (sc === "final") mcOnce(s, "final", g.winner == null ? ["finaltie", "goodnight"] : ["final", "losers", "goodnight"]);
   const d = g.teams[0].score - g.teams[1].score, lead = d > 0 ? 0 : d < 0 ? 1 : null;
-  if (lead != null) { if (g.hostLeader != null && g.hostLeader !== lead) mcSay(s, "lead"); g.hostLeader = lead; }
+  /* (a new leader, as points are won: never on a game's opening, its leaderboard or the final, where a change of leader
+     would be old news or a score set by hand; the leaderboard's twerk says it there: 2 Dec night) */
+  const quiet = !!g.mcQuiet; delete g.mcQuiet;
+  if (lead != null) { if (g.hostLeader != null && g.hostLeader !== lead && !quiet && !/Intro$/.test(sc) && sc !== "final" && sc !== "") mcSay(s, "lead"); g.hostLeader = lead; }
   /* on fire: three in a row (its lines, with the team's name, come later) */
   if (/Intro$/.test(sc)) s.streak = [0, 0];
   s.fireWas = fireOf(s);
   mcFlush(s);
 }
 export function mcFlush(s: TvState) {
-  if (s.mcQ.length) { s.mc = { id: ++s.mcN, lines: s.mcQ.slice(0, 3) }; s.mcQ = []; }
+  if (s.mcQ.length) { s.mc = { id: ++s.mcN, lines: s.mcQ.slice(0, 3), at: Date.now() }; s.mcQ = []; }
 }
 /* the legs taken in a row, from the engine's own words; a new mini-game starts cold (29 Oct) */
 export function fireLeg(s: TvState, text: string) {

@@ -16,6 +16,7 @@ import { createElement, useLayoutEffect, useState, type CSSProperties, type Reac
 import { createPortal } from "react-dom";
 import { Mascot, MascotPicks, mascotOf, useMascotPicks } from "./Mascot";
 import { cuePlay, mcPlay } from "@/lib/mcVoice";
+import { playSound } from "@/lib/sound";
 import { MC_MADE } from "@/lib/mcMade";
 import { useShowOn } from "@/lib/showHold";
 
@@ -43,10 +44,12 @@ export function useStandoff(id: string | null | undefined, on: boolean) {
 
 /* the MC's line, by how many are tied (a line not made yet is skipped) */
 const townLine = (k: number) => (k <= 2 ? "mc-town-both" : k === 3 ? "mc-town-three" : "mc-town-all");
+/* the moment they fire: the muzzle flashes (app/globals.css, .sdo .bzt and .cyl, 2.98 s) */
+export const SD_FIRE = 2.98;
 function useStandoffSound(k: number, on = true) {
   /* (its music, the owner's pick A, 2 Dec, from the start; the game's sudden-death line waits for the standoff to end,
-     components/McVoice.tsx) */
-  useLayoutEffect(() => { if (!on) return; cuePlay("standoff"); const id = townLine(k); if (MC_MADE[id]) mcPlay([id], 200); }, []);   // eslint-disable-line react-hooks/exhaustive-deps
+     components/McVoice.tsx; the shot as they fire, the cartoon revolver, s-shot: the owner, 2 Dec night) */
+  useLayoutEffect(() => { if (!on) return; cuePlay("standoff"); playSound("shot", SD_FIRE); const id = townLine(k); if (MC_MADE[id]) mcPlay([id], 200); }, []);   // eslint-disable-line react-hooks/exhaustive-deps
 }
 
 /* ---- the drawing: sizes in cqw of the screen it fills (a TV is 56.25cqw tall); every spot worked out here ---- */

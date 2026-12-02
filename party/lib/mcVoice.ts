@@ -22,9 +22,10 @@ let track: HTMLAudioElement | null = null, trackName: Track | null = null, waiti
 /* the track the screen wants now, even while Music is off: turned back on, it starts again */
 let wanted: Track | null = null;
 const fx = () => getSettings().fx ?? 1;   // (the sounds-and-music slider: the music and the cue, not the MC)
-/* each track's own level (the owner, 2 Dec: the lobby's much lower than the rest, the end of the night low; the thinking
-   music "really muchhhhhh lower", under everything; sudden death's tense and quiet) */
-const LEVEL: Partial<Record<Track, number>> = { lobby: 0.45, end: 0.6, think: 0.12, sudden: 0.3 };
+/* each track's own level (the owner, 2 Dec: the lobby's much lower than the rest, the end of the night low; sudden
+   death's tense and quiet; the thinking music under a clock, first "really muchhhhhh lower" at 12%, then far too low:
+   40%, just under the MC and the sounds, 2 Dec night; it still dips under the MC and fades at the reveal) */
+const LEVEL: Partial<Record<Track, number>> = { lobby: 0.45, end: 0.6, think: 0.4, sudden: 0.3 };
 const musicLevel = () => getSettings().volume * fx() * 0.4 * (trackName ? LEVEL[trackName] ?? 1 : 1) * (speaking ? 0.3 : 1);
 /* an audio file and its level (an iPhone's goes through the page's mixer: lib/sound.ts mediaLevel) */
 const levels = new WeakMap<HTMLAudioElement, { set: (v: number) => void; v: number }>();
@@ -61,9 +62,9 @@ const duck = () => { if (track) fade(track, musicLevel(), 300); if (cue) fade(cu
 /* (the kick-off: the owner's pick, D: B's style with a quick start and a real ending, 8.5 s: 2 Dec; the lead change's
    twerk: the owner's pick, B, the playground chant over a trap beat, 4 s: data/voice/sounds.json, 2 Dec) */
 /* (and the night's moments, the owner's picks of 2 Dec: the leaderboard's, the winner's moment's, the standoff's,
-   half-time's, the last round's, the Comeback's montage's; each once, with its moment) */
+   the last round's, the Comeback's montage's; each once, with its moment) */
 const CUES = { kickoff: MUSIC_PICK["mu-kickoff"], twerk: MUSIC_PICK["mu-twerk"], leaderboard: MUSIC_PICK["mu-leaderboard"], winner: MUSIC_PICK["mu-winner"],
-  standoff: MUSIC_PICK["mu-standoff"], halftime: MUSIC_PICK["mu-halftime"], lastround: MUSIC_PICK["mu-lastround"], comeback: MUSIC_PICK["mu-comeback"] };
+  standoff: MUSIC_PICK["mu-standoff"], lastround: MUSIC_PICK["mu-lastround"], comeback: MUSIC_PICK["mu-comeback"] };
 export type Cue = keyof typeof CUES;
 let cue: HTMLAudioElement | null = null;
 const cueLevel = () => Math.min(1, getSettings().volume * fx() * 0.7 * (speaking ? 0.45 : 1));
@@ -81,13 +82,45 @@ export function cuePlay(name: Cue) {
 }
 
 /* ---- the MC ---- */
-let queue: string[] = [], cur: HTMLAudioElement | null = null;
+/* NOT TOO MANY, NOT TOO CLOSE (the owner, 2 Dec night: "too many and too close"; on a steal he said "nope", wrong, the
+   points, steal time, missed the steal, all within 5 s): at most one line in any 4 seconds, and two in any 10. A line
+   that would come later than that isn't said late: it's left out, and of two lines that come together the one that
+   matters more is said. Each line has a rank (its moment, lib/mcLines.ts): the ones that must be heard (the welcome,
+   a round's number, a game won, sudden death, the night's end, a moment's own line) wait for their turn; the rest
+   (a lead change, a steal, right, wrong, time's up, a roast...) are said at their turn or not at all. */
+export const MC_GAP = 4000, MC_WINDOW = 10000, MC_IN_WINDOW = 2;
+const RANK: Record<string, number> = { lead: 4, stolen: 4, correct: 3, nosteal: 3, steal: 3, timeup: 3, nobody: 3, everybody: 3, big: 3, close: 3, level: 3,
+  lastPlace: 3, lastPlaceMany: 3, wrong: 2, ten: 2, roast: 1, lobby: 1, lobbyName: 1, lobbyCaptains: 1 };
+const KEEP = 9;
+const rankOf = (id: string) => { for (const k in RANK) if ((MC_POOLS[k] || []).includes(id)) return RANK[k]; return KEEP; };
+/* a wrong answer's lines, never said over a contest (the owner, 2 Dec night) */
+const WRONG_POOLS = ["wrong", "roast", "nosteal"];
+const isWrong = (id: string) => WRONG_POOLS.some((k) => (MC_POOLS[k] || []).includes(id));
+let queue: string[] = [], cur: HTMLAudioElement | null = null, waitT = 0;
 /* the lines said lately, and when (the lead change's twerk stays quiet when the MC has just said a new leader) */
 const said: { id: string; at: number }[] = [];
 export const mcSaidLately = (ids: string[], ms: number) => said.some((x) => ids.includes(x.id) && Date.now() - x.at < ms);
+/* when the next line may start: 4 s after the last one started, 10 s after the one before it */
+const slot = () => {
+  const n = said.length; let t = Date.now();
+  if (n) t = Math.max(t, said[n - 1].at + MC_GAP);
+  if (n >= MC_IN_WINDOW) t = Math.max(t, said[n - MC_IN_WINDOW].at + MC_WINDOW);
+  return t;
+};
+/* (a beat of leeway: a line due now that waits a moment for its turn is still on time) */
+const LEEWAY = 400;
+/* the MC could say a line now (the clock's "Ten seconds!" asks first, so the tick isn't left out for nothing) */
+const canSayNow = () => !cur && !queue.length && !waitT && slot() <= Date.now() + LEEWAY;
+/* a contest open: a wrong answer's lines aren't said (McVoice says when one opens and closes) */
+let contest = false;
+export function mcContest(on: boolean) { contest = on; if (on) queue = queue.filter((x) => !isWrong(x)); }
 function next() {
-  const id = queue.shift();
+  let id = queue.shift();
+  /* (a line that can't be said in its turn: a rank that must be heard waits for it; any other is left out) */
+  while (id && slot() > Date.now() + LEEWAY && rankOf(id) < KEEP) id = queue.shift();
   if (!id) { cur = null; speaking = false; duck(); return; }
+  const w = slot() - Date.now();
+  if (w > 0) { const line = id; cur = null; if (speaking) { speaking = false; duck(); } waitT = window.setTimeout(() => { waitT = 0; queue.unshift(line); next(); }, w); return; }
   said.push({ id, at: Date.now() }); if (said.length > 20) said.shift();
   const a = audio(`/voice/mc/${id}.mp3`, Math.min(1, getSettings().volume * 1.15)); cur = a;
   if (!speaking) { speaking = true; duck(); }
@@ -103,34 +136,43 @@ let heldUntil = 0;
 export const mcHold = (ms: number) => { heldUntil = Date.now() + ms; };
 /* say these lines, one after another, a beat after the moment (the moment's own sound first); wait: the screen's own
    lines, which wait for a show over it (2 Dec: any of the night's moments playing on this screen, lib/showHold.ts: the
-   leaderboard and the twerk, half-time, the last round, the Comeback's montage, the standoff, the Cocktail or Dish bar,
+   leaderboard and the twerk, the last round, the Comeback's montage, the standoff, the Cocktail or Dish bar,
    the winner's moment), and then come afterShow after it's gone, so a line is said when its screen is seen, never under
    a moment it isn't about */
+/* (lines that come together: those that must be heard, and of the rest only the one that matters most, the first of
+   equals; a wrong answer's, none while a contest is open) */
+export function mcPick(lines: string[], open = false) {
+  const ls = lines.filter((x) => !(open && isWrong(x)));
+  const rest = ls.filter((x) => rankOf(x) < KEEP), best = rest.reduce<string | null>((b, x) => (b == null || rankOf(x) > rankOf(b) ? x : b), null);
+  return ls.filter((x) => rankOf(x) >= KEEP || x === best);
+}
 export function mcPlay(lines: string[], delay = 900, wait = false, afterShow = delay) {
   if (!ok() || !getSettings().mc || !lines.length) return;
-  const say = () => { queue.push(...lines); if (queue.length > 4) queue = queue.slice(-4); if (!cur) next(); };
+  const say = () => { const ls = mcPick(lines, contest); if (!ls.length) return; queue.push(...ls); if (queue.length > 4) queue = queue.slice(-4); if (!cur && !waitT) next(); };
   const go = () => { const w = heldUntil - Date.now(); if (w > 0) { setTimeout(go, w + 300); return; } say(); };
   if (!wait) { setTimeout(say, delay); return; }
   const t0 = Date.now();
   afterShows((saw) => setTimeout(go, saw ? afterShow : Math.max(0, delay - (Date.now() - t0))));
 }
-/* the clock reaches 10 seconds: "Ten seconds!", half the time (every question would be too much); true when he says it */
-export function mcTen() { if (ok() && getSettings().mc && Math.random() < 0.5) { mcPlay(["mc-ten-seconds"], 0); return true; } return false; }   // (the dice only here: the simulator's bots share Math.random)
+/* the clock reaches 10 seconds: "Ten seconds!", half the time (every question would be too much), when he's free to say
+   it; true when he says it */
+export function mcTen() { if (ok() && getSettings().mc && canSayNow() && Math.random() < 0.5) { mcPlay(["mc-ten-seconds"], 0); return true; } return false; }   // (the dice only here: the simulator's bots share Math.random)
 /* the clock's last seconds, on the screen running the game (every setup): each whole second from 10 left, the tick
-   (the last 3, their own); "Ten seconds!" half the time as it passes 10, and then the ticks start after it, at 9 (2 Dec:
-   the line and the first tick landed at the same instant); the thinking music (bed: "think", or sudden death's) while
-   more than 11 seconds are left, gone before the tick takes over, at the reveal, and while the clock is paused */
+   (the last seconds' tick, from 10: the owner, 2 Dec night); "Ten seconds!" half the time as it passes 10, and then the
+   ticks start after it, at 9 (2 Dec: the line and the first tick landed at the same instant); the thinking music (bed:
+   "think", or sudden death's) while more than 11 seconds are left, gone before the tick takes over, at the reveal, and
+   while the clock is paused */
 export function clockBeat(whole: number | null, last: number | null, bed: Track | null) {
   if (whole === last) return;
   const said = whole === 10 && last === 11 && mcTen();
-  if (whole != null && whole <= 10 && whole > 0 && !said) { try { Snd.tick(whole); } catch { /* no audio */ } }
+  if (whole != null && whole <= 10 && whole > 0 && !said) { try { Snd.tick(); } catch { /* no audio */ } }
   const want = whole != null && whole > 11 ? bed : null;
   if (want) { if (trackName !== want && wanted !== want) musicPlay(want); }
   else if (wanted === "think" || wanted === "sudden" || trackName === "think" || trackName === "sudden") musicStop();
 }
 /* the MC has nothing left to say (the end music waits for his last line) */
-export const mcIdle = () => !cur && !queue.length;
-export function mcStop() { queue = []; const a = cur; cur = null; if (a) a.pause(); speaking = false; duck(); }
+export const mcIdle = () => !cur && !queue.length && !waitT;
+export function mcStop() { queue = []; if (waitT) { clearTimeout(waitT); waitT = 0; } const a = cur; cur = null; if (a) a.pause(); speaking = false; duck(); }
 
 /* the lobby's Sound button (1 Dec, the owner): all four together, the MC, the sounds and effects, the clock tick, the
    music; "on" while any of them is */
