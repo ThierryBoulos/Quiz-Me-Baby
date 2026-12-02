@@ -101,3 +101,10 @@ export const BUZZ_RULE = (typeSecs: number) => `Know it? Hit BUZZ: anyone on the
 export const buzzPts = (key: string, k: number) => `Right, and you score ${k} points. Wrong, and you're ${outOf(key)}: the clock goes on and another team can buzz.`;
 /* What Do You See? typed, 5 to 8 teams: one guess each (as the Cocktail or Dish) */
 export const SEE_TYPED = "Know it? Captains have one guess to type what it is.";
+/* SAID OUT LOUD (2 Dec, the owner: "allow for both options… they can type it OR shout and the host press agree. Once the
+   host agrees, just move on… no need to type"): with a host, the team that buzzed types its answer as before, or says it
+   out loud and the host taps Right or Wrong. Right: the right answer goes in as theirs. Wrong with nothing typed: this,
+   in italic grey, where the typed answer would be (every screen, every setup: components/TeamCalls.tsx, WrongAloud) */
+export const SAID_WRONG = "Wrong answer";
+/* ...and the host's line over the buttons while nothing is typed */
+export const HEARD_HOST = "Said it out loud? Tap one to rule: no need to type.";

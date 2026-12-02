@@ -66,9 +66,15 @@ export function dumpMany(bank: { bank: Q[]; never?: unknown[] }) {
           /* (the first to buzz is the team the phones in these pictures are on, Maya its player: its captain's phone
              shows the answer box, then "out of this picture") */
           const can = m.only ?? Array.from({ length: k }, (_, t) => t), a = can[0], b = can[1 + Math.floor(rng() * (can.length - 1))];
+          /* (said out loud, 2 Dec, the owner: on the second picture, the host turns down what the first team said and
+             agrees with the second, nothing typed: "Wrong answer" while it's up and at the reveal; sudden death's first) */
+          const aloud = m.key === "sudden" ? m.i === 0 : m.i === 1;
           now += 3000; L.buzzSee(s, a, now, "Maya"); now += 2000; snap(".buzz");
-          L.captainAnswer(s, a, { text: "Atlantis" }, undefined, now); now += 1000; snap(".out");
-          if (s.screen === "q" && b != null) { now += 1000; L.buzzSee(s, b, now, "Karim"); now += 2000; L.captainAnswer(s, b, { text: m.i % 3 !== 1 ? String(q.answer) : "Atlantis" }, undefined, now); }   // (two pictures in three are got, the first and the last among them)
+          if (aloud) { L.heardIt(s, a, false, now); now += 1000; snap(".out.aloud"); }
+          else { L.captainAnswer(s, a, { text: "Atlantis" }, undefined, now); now += 1000; snap(".out"); }
+          if (s.screen === "q" && b != null) { now += 1000; L.buzzSee(s, b, now, "Karim"); now += 2000;
+            if (aloud) { L.heardIt(s, b, true, now); snap(".aloud"); }
+            else L.captainAnswer(s, b, { text: m.i % 3 !== 1 ? String(q.answer) : "Atlantis" }, undefined, now); }   // (two pictures in three are got, the first and the last among them)
         }
         else if (m.key === "dish") { for (let t = 0; t < k && s.screen === "q"; t++) L.captainAnswer(s, t, { text: rng() < 0.4 ? String(q.answer) : "Atlantis" }); }
         else for (let t = 0; t < k; t++) {

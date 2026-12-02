@@ -62,6 +62,8 @@ export const HOST_MOVES: Record<string, Where> = {
   "ui/reveal": ["miniQ", "flagQ", "dishQ", "mapQ", "sayQ", "pinQ", "airportQ", "majorityQ", "rouletteQ", "stakesQ", "seeQ", "foolWrite", "foolPick", "comebackQ"], "ui/flagOk": "flagReveal", "ui/mapOk": "mapReveal", "ui/airportOk": "airportReveal",
   "ui/next": ["closestReveal", "flagReveal", "mapReveal", "sayReveal", "pinReveal", "airportReveal", "majorityReveal", "rouletteReveal", "stakesReveal", "seeReveal", "foolReveal", "comebackReveal"],
   "ui/sdRight": ["sudden", "battleTie"], "ui/sdWrong": ["sudden", "battleTie"],
+  /* the buzzer with a host: the host's Right or Wrong on an answer said out loud (2 Dec, the owner) */
+  "ui/heard": ["dishQ", "seeQ", "airportQ", "sudden"],
   "ui/exit": "final", "ui/again": "final",
   /* Skip game (1 Dec): wherever there's a game on to skip (lib/tv/view.ts, skipKey) */
   "ui/skip": "*",

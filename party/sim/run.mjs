@@ -172,6 +172,14 @@ const NIGHTS = [
   { seed: 100, minis: ["flag", "closest", "auction", "battle"], rounds: 4, host: true, events: [{ at: 0, type: "skip", on: "^flagQ$", leg: 3 }, { at: 0, type: "skip", on: "^answer$" }] },
   { seed: 101, minis: ["flag", "closest", "auction", "battle"], rounds: 4, events: [{ at: 0, type: "skip", on: "^flagQ$", leg: 3 }, { at: 0, type: "skip", on: "^answer$" }] },
   { seed: 102, minis: ["dish", "saysame", "map"], rounds: 2, phone: true, host: true, events: [{ at: 0, type: "skip", on: "^sayQ$", leg: 2 }] },
+  /* 2 Dec: said out loud (the owner: "they can type it OR shout and the host press agree"): with a host, the team that
+     buzzed says it and the host taps Right or Wrong, nothing typed, agreed and turned down in turn; What Do You See?, the
+     Cocktail or Dish, the Airport and sudden death, on a TV and with no TV. The trace says each call and that the next
+     screen shows it */
+  { seed: 103, minis: ["see", "dish", "airport"], rounds: 2, host: true, aloud: true, tieMore: 1 },
+  { seed: 104, minis: ["airport", "see", "dish"], rounds: 2, host: true, phone: true, aloud: "no", tieMore: 1 },
+  { seed: 105, minis: [], rounds: 4, host: true, aloud: "no", events: [{ at: 0, type: "levelEnd" }] },
+  { seed: 106, minis: [], rounds: 4, host: true, phone: true, aloud: true, events: [{ at: 0, type: "levelEnd" }] },
 ];
 
 const args = process.argv.slice(2), update = args.includes("--update"), only = args.filter((a) => /^\d+$/.test(a)).map(Number);

@@ -24,7 +24,7 @@ import { FlagTv } from "./Flag";
 import { MapRevealTv, MapTv } from "./MapGame";
 import { SayRevealTv, SayTv, sayWord } from "./SayGame";
 import { DishTv } from "./DishGame";
-import { answerLast, SentLine, TeamCalls, type CallTeam } from "./TeamCalls";
+import { answerLast, SentLine, TeamCalls, WrongAloud, type CallTeam } from "./TeamCalls";
 import { BEAT_MS, DECIDED, FLY_MS, flyAt, poss, possEnd, showKm, TIE_SCREENS } from "@/lib/game";
 import { dishPlan } from "@/lib/dishBar";
 import { AuctionPaddles, BattleShields, RoundLecterns, TWO_LOOKS, TwoResult, twoDone } from "./TwoResults";
@@ -495,7 +495,7 @@ function TvMini({ pub, join, sound = false }: { pub: Pub; join?: Join; sound?: b
     under={<><Buzzed pub={pub} />{pub.dish.typeBy && pub.buzz != null && <div className="flex items-center gap-4 text-24"><Clock deadline={pub.dish.typeBy} size={80} /><span>to type it</span></div>}</>} />;
   if (sc === "dishReveal" && pub.dish && pub.reveal) { const R = pub.reveal, C = pub.calls || [], c = (t: number) => C.find((x) => x.team === t);
     return <DishTv dish={pub.dish} rev={{ answer: R.answer || "",
-      rows: <TeamCalls teams={both(pub)} empty="No answer" callsAt={answerLast(2).calls} delay={(t) => d(t * 0.12)} ok={(t) => !!c(t)?.ok} typed={(t) => c(t)?.text || null} pts={(t) => (R.w === t ? 1 : 0)} mascots />,
+      rows: <TeamCalls teams={both(pub)} empty="No answer" callsAt={answerLast(2).calls} delay={(t) => d(t * 0.12)} ok={(t) => !!c(t)?.ok} typed={(t) => c(t)?.text || null} pts={(t) => (R.w === t ? 1 : 0)} mascots aloud={(t) => !!c(t)?.aloud} />,
       head: takeText(R.w === 0 || R.w === 1 ? [R.w] : [], ([0, 1] as const).map((t) => ({ name: T[t].name, color: tc(t) }))) }} />; }
   /* Guess the Map: one copy for every setup (components/MapGame.tsx): the map with its key, the question, the clock and
      who has answered; at the reveal the 3-to-8 design, the title on its tile, the fact, the calls, who takes it (24 Nov,
@@ -652,7 +652,7 @@ function MiniTitle({ title }: { title?: string }) {
 function TeamRows({ pub, say, empty, small, callsAt }: { pub: Pub; say?: boolean; empty: string; small?: boolean; callsAt?: number }) {
   const R = pub.reveal, x = (t: number) => R?.typed?.[t]?.[0];
   /* small: a side column, so one team above the other */
-  return <TeamCalls teams={both(pub)} column={small} empty={empty} callsAt={callsAt} delay={(t) => d(t * 0.12)} ok={(t) => R?.ok?.[t]} typed={x} mascots
+  return <TeamCalls teams={both(pub)} column={small} empty={empty} callsAt={callsAt} delay={(t) => d(t * 0.12)} ok={(t) => R?.ok?.[t]} typed={x} mascots aloud={(t) => pub.heard?.[t] === false}
     pts={say ? (t) => (R?.w === t || R?.w === "tie" ? 1 : 0) : undefined}
     word={(t) => (say ? sayWord(R?.ok?.[t], x(t), R?.offList?.[t] ? "off" : R?.ok?.[t] === R?.app?.[t] ? "said" : null) : R?.ok?.[t] ? undefined : !x(t) ? "No answer" : undefined)} />;
 }
@@ -666,7 +666,7 @@ function SdCalls({ pub }: { pub: Pub }) {
   return (
     <div className="text-22 flex flex-wrap gap-x-8 gap-y-1 justify-center items-baseline max-w-[1300px]">
       <span className="eyebrow text-16">{C[0].note === "last question" ? "Last question" : "How it was won"}</span>
-      {C.map((c) => <span key={c.id} className="flex items-baseline gap-2"><b style={{ color: tc(c.team) }}>{T[c.team].name}:</b> {c.text || "no answer"} <Verdict v={c.ok} size={16} /></span>)}
+      {C.map((c) => <span key={c.id} className="flex items-baseline gap-2"><b style={{ color: tc(c.team) }}>{T[c.team].name}:</b> {c.text || (c.aloud ? <WrongAloud /> : "no answer")} <Verdict v={c.ok} size={16} /></span>)}
     </div>);
 }
 

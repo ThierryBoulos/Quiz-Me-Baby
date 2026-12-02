@@ -24,7 +24,7 @@ import { DISH_LAST, poss, T_AWAY, T_GRACE_MS, T_LOBBY_AWAY } from "../game";
 import { SEE_TYPE } from "../see";
 import type { Action, G } from "../tv/rules";
 import { playSound } from "../sound";
-import { MANY_LEGS, MANY_MAX, qidOf, quizGames, quizSizes, MANY_ROUNDS, MANY_THEMES, MANY_MINIS, MANY_PLAYERS, allIn, answered, titleOf, buzzSee, buzzOn, captainAnswer, seeMiss, contestCall, decideContest, setScores, toggleMrOut, showMapHint, defaultName, dishShown, flip, foolAllIn, foolOpen, foolReveal, legWinners, lockStakes, losersAsk, losersOfferM, losersShow, miniOf, newNight, nightOrder, next, pause, qOf, reveal, skipComeback, skipGame, skQm, stakesBet, startMini, swapQ, vote, type LatLon, type ManyKey, type StateM, type Timers } from "./logic";
+import { MANY_LEGS, MANY_MAX, qidOf, quizGames, quizSizes, MANY_ROUNDS, MANY_THEMES, MANY_MINIS, MANY_PLAYERS, allIn, answered, titleOf, buzzSee, buzzOn, captainAnswer, heardIt, seeMiss, contestCall, decideContest, setScores, toggleMrOut, showMapHint, defaultName, dishShown, flip, foolAllIn, foolOpen, foolReveal, legWinners, lockStakes, losersAsk, losersOfferM, losersShow, miniOf, newNight, nightOrder, next, pause, qOf, reveal, skipComeback, skipGame, skQm, stakesBet, startMini, swapQ, vote, type LatLon, type ManyKey, type StateM, type Timers } from "./logic";
 import { buildMany, type PubMany } from "./view";
 import { MAJ, mrBackOn } from "../minis/majority";
 import { SK_THEMES_CHANGED } from "../stakes";
@@ -603,6 +603,9 @@ export function useTvMany(code: string, isTv: boolean, room: Room | null, member
       else if (t === "m/reveal" && s.screen === "q") ok = reveal(s);
       else if (t === "m/next") ok = next(s, Date.now(), timers());
       else if (t === "m/flip") ok = flip(s, Number(mv.t), typeof mv.v === "boolean" ? mv.v : undefined);
+      /* (the buzzer: the host's Right or Wrong on what the team that buzzed said out loud, no need to type: 2 Dec, the owner;
+         its sounds as a typed answer's) */
+      else if (t === "m/heard") { ok = heardIt(s, Number(mv.t), mv.v === true); if (ok && s.screen === "q") playSound("wrong"); }
       else if (t === "m/contestOk") { ok = decideContest(s, !!mv.v); }
       else if (t === "m/hint") ok = showMapHint(s);
       else if (t === "m/setScores") { ok = setScores(s, mv.scores); if (ok) mcLeaderSyncM(s); }   // (no "new leader" for it, 2 Dec night)

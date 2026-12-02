@@ -18,11 +18,11 @@ export const newState = () => ({
   /* a call being contested (an answer card, a reveal, the Battle review): the other captain (or the host) decides */
   contest: null as null | { id: string; by: 0 | 1; team: 0 | 1; text: string; ok: boolean; until: number; hold?: number },   // hold: a clock stopped meanwhile (ms left)
   contested: [] as string[],                       // calls on this screen already looked at (once each)
-  legLog: [] as { team: 0 | 1; text: string; ok: boolean }[],   // Guess the Cocktail or Dish: this leg's answers, in order, with their calls
+  legLog: [] as { team: 0 | 1; text: string; ok: boolean; aloud?: boolean }[],   // Guess the Cocktail or Dish: this leg's answers, in order, with their calls (aloud: said out loud, the host's call)
   /* sudden death / the Battle tie-breaker: this question's answers so far, and the last question decided
      (its calls can be contested on the next screen: the final, the Battle's summary, or the next question) */
-  sdCur: [] as { team: 0 | 1; text: string; ok: boolean }[], sdQ: 0,         // (sdQ: which question sdCur is for)
-  sdLog: null as null | { kind: "sudden" | "battleTie"; calls: { team: 0 | 1; text: string; ok: boolean }[] },
+  sdCur: [] as { team: 0 | 1; text: string; ok: boolean; aloud?: boolean }[], sdQ: 0,         // (sdQ: which question sdCur is for)
+  sdLog: null as null | { kind: "sudden" | "battleTie"; calls: { team: 0 | 1; text: string; ok: boolean; aloud?: boolean }[] },
   offList: [false, false] as Two<boolean>,                                   // Say the Same: not a real answer to the prompt
   qkeys: {} as Record<string, number>,                                        // real question id → the number the phones see
   scoreLog: [] as Two<number>[],
@@ -74,6 +74,9 @@ export const newState = () => ({
   seeOut: [false, false] as Two<boolean>,            // ...and a team whose guess was wrong: out of this picture
   seeBuzz: null as 0 | 1 | null,                     // ...and the team that buzzed, while it answers (buzzAt: when; 10 s to say it and type it)
   seeBy: null as string | null,                      // ...and who on it hit BUZZ (12 Nov, the owner: any player can; the captain types)
+  /* the buzzer with a host (2 Dec, the owner): the host's call on what the team that buzzed said out loud, nothing typed
+     (true: agreed, and the right answer went in as theirs; false: disagreed, "Wrong answer" where the typed one would be) */
+  heard: [null, null] as Two<boolean | null>,
   /* Fool Me Twice (16 Nov): each team's lie (null: none yet), its pick (an answer's number) and the answers to pick from */
   foolLies: [null, null] as Two<string | null>, foolPicks: [null, null] as Two<number | null>,
   fool: null as null | { opts: import("../fool").FoolOpt[]; lost: number[] },
