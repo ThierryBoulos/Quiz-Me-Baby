@@ -109,8 +109,8 @@ export async function dumpTwo(load) {
   if (dr) { const w = dr.pub.reveal?.w, t = w === 0 ? 1 : 0;
     dr.pub.calls = [...(dr.pub.calls || []).filter((c) => c.team !== t), { id: "d9", team: t, text: "", ok: false, aloud: true, done: true }];
     got["h.dishReveal.dish.extra.aloud.a"] = dr; }
-  const sd = copy("hsd.sudden.q.z") || copy("hsd.sudden.q.a") || copy("hsd.sudden.out.a");
-  if (sd) { sd.pub.calls = [{ id: "s0", team: 0, text: "", ok: false, aloud: true, note: "last question", done: true }, { id: "s1", team: 1, text: "", ok: false, aloud: true, note: "last question", done: true }];
+  const sd = copy("hsd.sudden.buzz.z") || copy("hsd.sudden.buzz.a");
+  if (sd) { sd.pub.buzz = null; sd.pub.by = null; if (sd.pub.sudden) sd.pub.sudden.typeBy = null; sd.pub.calls = [{ id: "s0", team: 0, text: "", ok: false, aloud: true, note: "last question", done: true }, { id: "s1", team: 1, text: "", ok: false, aloud: true, note: "last question", done: true }];
     got["hsd.sudden.extra.aloud.a"] = sd; }
   return got;
 }
