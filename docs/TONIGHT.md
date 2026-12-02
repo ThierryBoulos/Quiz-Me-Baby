@@ -97,3 +97,6 @@ Cleared each morning once the owner has the report.
 - 2-team host What Do You See? sideways: smaller picture
 - Celebrations a second sooner; the twerk; a celebration of its own for every mini-game and theme (components/gameCheers.tsx)
 - Reactions on results (components/Reactions.tsx, lib/react.ts), both setups, TV and no TV; the 'react' tap kind is live (the owner's yes, SQL run 30 Nov)
+
+## 2 Dec
+- Guess the Cocktail or Dish, the result: the cocktail bar, full screen (the owner's pick A2, with the owner's change: no rows of little mascots, only the winner's mascot comes in at the bottom, shakes its shaker and leaves; components/DishBar.tsx, lib/dishBar.ts, app/dish-bar.css): on the TV over the whole stage while the result is up (2 teams and 3-8); with no TV on every phone for about 7 s, then the phone's result (the winner on top; held sideways the TV's picture); the phones' wait and the totals' "point" follow its timing (PartsMany resultDone, PhoneGame useTwoHold); the no-TV game-end march is off for this game; screen cases dish:2/3/5/8, dishph:2/3/8

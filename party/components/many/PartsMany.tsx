@@ -7,6 +7,7 @@ import { RR_RULE3, rrRule1, rrRule2 } from "@/lib/roulette";
 import { cbResultDone, cbResultHead, cbRevealHead, comebackSays } from "@/lib/comeback";
 import { QMB } from "@/lib/engine";
 import { foolDone } from "@/lib/fool";
+import { dishPlan } from "@/lib/dishBar";
 import { CodeTiles, motionOff } from "../Marquee";
 import { createContext, Fragment, useContext, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { IntroFrame, Roll } from "../GameParts";
@@ -337,7 +338,10 @@ export function revealOf(S: { places: number[] }, k: number) {
 }
 /* ...and when the whole result is in, for the line under it, the points flying up and the phones' wait: Fool Me Twice's
    lie detector draws its pens first (lib/fool.ts) */
-export const resultDone = (pub: PubMany) => (pub.game?.key === "comeback" && pub.comeback ? cbResultDone(pub.comeback) : pub.game?.key === "fool" && pub.summary ? foolDone(pub.summary.places, pub.teams.length) : revealOf(pub.summary!, pub.teams.length).done);
+/* (the Cocktail or Dish's cocktail bar, components/DishBar.tsx: its winner's points land 1.5 s after this, as the
+   totals' do after every other result; the phones' result comes up once its winner is in) */
+export const resultDone = (pub: PubMany) => (pub.game?.key === "comeback" && pub.comeback ? cbResultDone(pub.comeback) : pub.game?.key === "fool" && pub.summary ? foolDone(pub.summary.places, pub.teams.length)
+  : pub.game?.key === "dish" && pub.summary ? Math.max(0, dishPlan({ got: pub.summary.wins, places: pub.summary.places, award: pub.summary.award }).winLand - 1.5) : revealOf(pub.summary!, pub.teams.length).done);
 /* under each one: its place, its name, what the place pays the night */
 export function Caption({ pub, t, dense }: { pub: PubMany; t: number; dense: boolean }) {
   const S = pub.summary!, T = pub.teams, paid = S.award[t] > 0, lit = paid && S.places[t] === 1, picks = useMascotPicks(), two = T.length === 2;

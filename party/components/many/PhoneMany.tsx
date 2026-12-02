@@ -57,6 +57,7 @@ import { GameEndReact } from "../Reactions";
 import { LeaderboardPhone, useLeaderboard } from "../Leaderboard";
 import { LOSERS_SCREENS, LosersPhone } from "../LosersPick";
 import { FinalShowPhone, useFinalShow } from "../FinalShow";
+import { DishBarPhone, dishOfMany, useDishBarShow } from "../DishBar";
 import { PhoneMomentsMany, PhonePeeks } from "../PhoneStage";
 import { AwardShelf } from "../AwardShelf";
 import { reactScreenMany } from "@/lib/react";
@@ -139,12 +140,18 @@ function FinalMany({ pub, code }: { pub: PubMany; code: string }) {
   if (!on) return null;
   return <FinalShowPhone teams={pub.teams.map((t) => ({ name: t.name, score: t.score, color: t.color }))} order={order} />;
 }
+/* the Cocktail or Dish's result, with no TV, on every phone, the whole screen (components/DishBar.tsx, 2 Dec) */
+function DishMany({ pub, code, me }: { pub: PubMany; code: string; me: number | null }) {
+  const noTv = useNoTv(), d = noTv ? dishOfMany(pub) : null;
+  const on = useDishBarShow(`${code}:${pub.step}`, !!d && !pub.paused, d);
+  return on && d ? <DishBarPhone d={d} me={me} /> : null;
+}
 export function PhoneMany(p: { pub: PubMany; me: Member; code: string; members?: Member[] }) {
   const lb = useLeaderboard(p.code, p.pub.screen, p.pub.screen === "summary", p.pub.screen === "intro", p.pub.teams);
   return <>{p.pub.losers && !p.pub.intro && LOSERS_SCREENS.includes(p.pub.screen)
     ? <LosersPhone L={p.pub.losers} teams={p.pub.teams} mine={p.me.team as number | null} captain={p.me.role === "captain"} deadline={p.pub.deadline} left={p.pub.left}
         send={(move) => sendAction(p.code, "next", { move, step: p.pub.step, on: p.pub.screen })} />
-    : <PhoneManyBody {...p} />}<GameEndReact on={reactScreenMany(p.pub.screen) && p.me.role !== "host"} k={p.pub.screen + ":" + p.pub.step} code={p.code} reacts={p.pub.reacts} /><LeaderboardPhone rows={lb} /><FinalMany pub={p.pub} code={p.code} /><PhoneMomentsMany pub={p.pub} /></>;
+    : <PhoneManyBody {...p} />}<GameEndReact on={reactScreenMany(p.pub.screen) && p.me.role !== "host"} k={p.pub.screen + ":" + p.pub.step} code={p.code} reacts={p.pub.reacts} /><LeaderboardPhone rows={lb} /><FinalMany pub={p.pub} code={p.code} /><DishMany pub={p.pub} code={p.code} me={p.me.team as number | null} /><PhoneMomentsMany pub={p.pub} /></>;
 }
 function PhoneManyBody({ pub, me, code, members = [] }: { pub: PubMany; me: Member; code: string; members?: Member[] }) {
   const host = me.role === "host", cap = me.role === "captain", mine = me.team as number | null;

@@ -33,6 +33,7 @@ import { MyTeam } from "@/components/PhoneMascot";
 import { SkipCard, SoundCard } from "@/components/GameControls";
 import { CaptainBar, FlaggedRow, HostRow, PanelTabs, SoundVolume, Teams2, type PanelTab } from "@/components/NamePanel";
 import { Kickoff } from "@/components/Kickoff";
+import { DishBar, DishBarPhone, type DishBarData } from "@/components/DishBar";
 import type { Pub } from "@/lib/game";
 import { AgreeCard } from "@/components/PhoneGame";
 
@@ -117,6 +118,18 @@ export default function Screens() {
   if (mode[0] === "kick" || mode[0] === "kickph") {
     const k = Number(mode[1] || 2), teams = Array.from({ length: k }, (_, t) => ({ name: t % 2 ? "MMMMMMMMMMMMMM" : "WWWWWWWWWWWWWW", color: MANY_COLORS[t] }));
     return mode[0] === "kick" ? <TvStage><div className="ko-tv"><Kickoff teams={teams} hold /></div></TvStage> : <div className="ko-ph"><Kickoff teams={teams} phone hold /></div>;
+  }
+  /* (2 Dec) the Cocktail or Dish's cocktail bar, at its end: dish:k on the TV, dishph:k on a phone with no TV (Team A's);
+     the widest names; :run, played */
+  if (mode[0] === "dish" || mode[0] === "dishph") {
+    const k = Number(mode[1] || 2), E = { got: [5, 4, 4, 3, 3, 2, 1, 0], pts: [35, 28, 24, 19, 16, 10, 5, 0], award: [10, 8, 6, 5, 4, 3, 3, 3], before: [48, 52, 41, 44, 37, 39, 30, 27] };
+    const got = k === 2 ? [3, 1] : E.got.slice(0, k), award = k === 2 ? [2, 0] : E.award.slice(0, k), before = k === 2 ? [9, 7] : E.before.slice(0, k);
+    const teams = Array.from({ length: k }, (_, t) => ({ name: t % 2 ? "MMMMMMMMMMMM" : "WWWWWWWWWWWW", color: MANY_COLORS[t], total: before[t] + award[t] }));
+    const d: DishBarData = { teams, got, of: 5, pts: k === 2 ? got : E.pts.slice(0, k), places: got.map((_, t) => t + 1), award, two: k === 2, line: { text: `${teams[0].name} +${award[0]}`, color: teams[0].color } };
+    /* (dish:k:run, dishph:k:run: played, not held, for a recording) */
+    const run = mode[2] === "run";
+    if (mode[0] === "dishph") return <main className="screen"><DishBarPhone d={d} me={0} hold={!run} /></main>;
+    return <TvStage><div className="db-tvw"><DishBar d={d} hold={!run} sound={run} /></div></TvStage>;
   }
   if (mode[0] === "lobby") {
     const k = Number(mode[1]);

@@ -1,6 +1,8 @@
 "use client";
 import { motionOff } from "./Marquee";
 import { twoDone } from "./TwoResults";
+import { DishBarPhone, dishOfTwo, useDishBarShow } from "./DishBar";
+import { dishPlan } from "@/lib/dishBar";
 import { useRevealHold, WatchTv } from "./WatchTv";
 import { useNoTv } from "./NoTv";
 import { MajorityPad as MajorityPadAll, MajorityRevealPhone, MajorityStart, WhoPlaysDuring, WhoPlaysPhone, WhoSaidWhat } from "./MajorityGame";
@@ -217,12 +219,18 @@ function Final2({ pub, code }: { pub: Pub; code?: string }) {
   if (!on) return null;
   return <FinalShowPhone teams={pub.teams.map((t, i) => ({ name: t.name, score: t.score, color: MANY_COLORS[i] }))} order={w === 1 ? [{ team: 1, place: 1 }, { team: 0, place: 2 }] : [{ team: 0, place: 1 }, { team: 1, place: 2 }]} />;
 }
+/* the Cocktail or Dish's result, with no TV, on every phone, the whole screen (components/DishBar.tsx, 2 Dec) */
+function Dish2({ pub, code, me }: { pub: Pub; code?: string; me?: number | null }) {
+  const noTv = useNoTv(), d = noTv ? dishOfTwo(pub) : null;
+  const on = useDishBarShow(code ? `${code}:${pub.step}` : null, !!d && !pub.paused, d);
+  return on && d ? <DishBarPhone d={d} me={me} /> : null;
+}
 function Losers2({ pub, me, code }: { pub: Pub; me?: Member; code?: string }) {
   return <LosersPhone L={pub.losers!} teams={pub.teams} mine={me?.team ?? null} captain={me?.role === "captain"} deadline={pub.deadline} left={pub.left} timeUp={pub.timeUp}
     send={(move) => (code ? sendAction(code, "next", { move, step: pub.step, on: pub.screen, tap: newTap() }) : undefined)} />;
 }
 export function HostGame(p: { pub: Pub; secret: Secret; send: Send; busy: boolean; fire?: Send }) {
-  return <>{losersOn(p.pub) ? <Losers2 pub={p.pub} /> : <HostGameBody {...p} />}<Lb2 pub={p.pub} /><Final2 pub={p.pub} /><PhoneMoments2 pub={p.pub} /></>;
+  return <>{losersOn(p.pub) ? <Losers2 pub={p.pub} /> : <HostGameBody {...p} />}<Lb2 pub={p.pub} /><Final2 pub={p.pub} /><Dish2 pub={p.pub} /><PhoneMoments2 pub={p.pub} /></>;
 }
 function HostGameBody({ pub, secret: raw, send, busy, fire = send }: { pub: Pub; secret: Secret; send: Send; busy: boolean; fire?: Send }) {
   const noTv = useNoTv(), sideways = useSideways();
@@ -977,7 +985,9 @@ function useTwoHold(pub: Pub) {
     : sc === "roundScore" ? (pub.roundPts && pub.roundPts[0] !== pub.roundPts[1] ? (pub.roundPts[0] > pub.roundPts[1] ? 0 : 1) : null) : pub.summary?.winner;
   /* (not The Comeback's result: the reveal before it has already said how it went) */
   const holdKey = /Summary$|^auctionResult$|^roundScore$/.test(sc) && sc !== "comebackSummary" ? `${sc}:${m?.key ?? ""}:${pub.r}` : null;
-  return useRevealHold(holdKey, (foolAt ?? twoDone(won)) + 0.3);
+  /* (the Cocktail or Dish's cocktail bar on the TV: once its winner's points have flown, components/DishBar.tsx) */
+  const dish = sc === "dishSummary" ? dishOfTwo(pub) : null, dishAt = dish ? dishPlan(dish).winLand - 1.5 : null;
+  return useRevealHold(holdKey, (foolAt ?? dishAt ?? twoDone(won)) + 0.3);
 }
 
 /* part: "pill" is only how your team did (it goes at the top of the phone, above the question), "rest" the result without it */
@@ -1404,7 +1414,7 @@ function status(pub: Pub, me: Member, noTv = false) {
    answer to the captain. Players never answer directly. */
 /* (the room's reactions on a game's result, under everything: components/Reactions.tsx) */
 export function PlayerGame(p: { pub: Pub; me: Member; members: Member[]; code: string }) {
-  return <>{losersOn(p.pub) ? <Losers2 pub={p.pub} me={p.me} code={p.code} /> : <PlayerGameBody {...p} />}<GameEndReact on={reactScreen2(p.pub.screen)} k={rxKey2Pub(p.pub)} code={p.code} reacts={p.pub.reacts} /><Lb2 pub={p.pub} code={p.code} /><Final2 pub={p.pub} code={p.code} /><PhoneMoments2 pub={p.pub} /></>;
+  return <>{losersOn(p.pub) ? <Losers2 pub={p.pub} me={p.me} code={p.code} /> : <PlayerGameBody {...p} />}<GameEndReact on={reactScreen2(p.pub.screen)} k={rxKey2Pub(p.pub)} code={p.code} reacts={p.pub.reacts} /><Lb2 pub={p.pub} code={p.code} /><Final2 pub={p.pub} code={p.code} /><Dish2 pub={p.pub} code={p.code} me={p.me.team as number | null} /><PhoneMoments2 pub={p.pub} /></>;
 }
 function PlayerGameBody({ pub, me, members, code }: { pub: Pub; me: Member; members: Member[]; code: string }) {
   const noTv = useNoTv();
@@ -1568,7 +1578,7 @@ export function AgreeCard({ pub, mine, busy, act }: { pub: Pub; mine: 0 | 1; bus
 }
 
 export function CaptainGame(p: { pub: Pub; me: Member; members: Member[]; code: string; hold?: boolean }) {
-  return <>{losersOn(p.pub) ? <Losers2 pub={p.pub} me={p.me} code={p.code} /> : <CaptainGameBody {...p} />}<GameEndReact on={reactScreen2(p.pub.screen)} k={rxKey2Pub(p.pub)} code={p.code} reacts={p.pub.reacts} /><Lb2 pub={p.pub} code={p.code} /><Final2 pub={p.pub} code={p.code} /><PhoneMoments2 pub={p.pub} /></>;
+  return <>{losersOn(p.pub) ? <Losers2 pub={p.pub} me={p.me} code={p.code} /> : <CaptainGameBody {...p} />}<GameEndReact on={reactScreen2(p.pub.screen)} k={rxKey2Pub(p.pub)} code={p.code} reacts={p.pub.reacts} /><Lb2 pub={p.pub} code={p.code} /><Final2 pub={p.pub} code={p.code} /><Dish2 pub={p.pub} code={p.code} me={p.me.team as number | null} /><PhoneMoments2 pub={p.pub} /></>;
 }
 function CaptainGameBody({ pub, me, members, code, hold = false }: { pub: Pub; me: Member; members: Member[]; code: string; hold?: boolean }) {
   const noTv = useNoTv();

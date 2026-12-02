@@ -1,0 +1,160 @@
+/* ---- GUESS THE COCKTAIL OR DISH'S RESULT: THE COCKTAIL BAR, FULL SCREEN (components/DishBar.tsx, 2 Dec, the owner's
+   pick A2). Drawn in the width of its own frame (cqw): the TV's 1280 by 720 stage, or the phone's screen ---- */
+.db-tvw { position: absolute; inset: 0; z-index: 83; }   /* over the game's own riders and walkers, under the leaderboard and the reactions */
+.tv-stage.db-on > :not(.db-tvw) { visibility: hidden; }
+.tv-stage.db-on .rx-layer, .tv-stage.db-on .lb-tv { visibility: visible; }
+.db-ph { position: fixed; inset: 0; z-index: 97; background: #140a16; display: grid; place-items: center; overflow: hidden; }
+.db { position: relative; container-type: inline-size; overflow: hidden; isolation: isolate; background: #140a16; color: var(--color-ink);
+  --db-gold: var(--color-gold); --db-ok: var(--color-ok); --db-ink3: var(--color-ink-3); --db-disp: var(--font-display); --db-body: var(--font-body); }
+.db-tvw > .db { position: absolute; inset: 0; }
+.db-ph > .db.tv { width: min(100vw, 177.78dvh); aspect-ratio: 16 / 9; }
+.db-ph > .db.up { width: min(100vw, calc(100dvh / 2.2)); height: 100dvh; }
+.db .msc { display: block; width: 100%; }
+.db-bb { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+.db::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(ellipse at 50% 30%, transparent 40%, rgba(0,0,0,.55)); }
+
+/* the slim scores bar: each team's name and its total */
+.db-bar { position: absolute; left: 2cqw; right: 2cqw; top: .7cqw; z-index: 7; display: flex; gap: .7cqw; justify-content: center; }
+.db-bar > b { flex: 1 1 0; min-width: 0; max-width: 20cqw; display: flex; flex-direction: column; border: .2cqw solid var(--c); border-radius: .9cqw; padding: .3cqw .5cqw .25cqw; background: rgba(4,5,14,.62); font-weight: 400; }
+.db-bn { font: 800 1.2cqw/1.2 var(--db-body); overflow-wrap: anywhere; }
+.db.many .db-bn { font-size: calc(.82cqw * var(--u)); letter-spacing: -.01em; }
+.db-tt { font: 400 2.1cqw/1 var(--db-disp); font-style: normal; font-variant-numeric: tabular-nums; }
+.db.many .db-tt { font-size: calc(1.8cqw * min(var(--u), 1.2)); }
+.db-bar > b.up { animation: dbBump .5s ease var(--at) both; }
+@keyframes dbBump { 0% { transform: none; } 40% { transform: scale(1.12); box-shadow: 0 0 1.4cqw var(--c); } 100% { transform: none; } }
+
+/* the bar's scene: as drawn, up 3cqw, the bottom edge left to the winner's mascot */
+.db-scn { position: absolute; inset: 0; }
+.db-counter { position: absolute; left: 0; right: 0; top: 34cqw; bottom: 0; z-index: 4; background: linear-gradient(#e7b56a 0, #b8793a .7cqw, #6a3a1c .8cqw, #4a2512 40%, #2a1309); box-shadow: 0 -.4cqw 1.6cqw rgba(0,0,0,.4); }
+.db-counter::before { content: ""; position: absolute; left: 0; right: 0; top: 1.6cqw; height: .5cqw; background: linear-gradient(#ffe09a, #b8862a); opacity: .85; }
+.db-stn { position: absolute; top: 0; bottom: 0; left: calc(var(--x) - var(--w) / 2); width: var(--w); }
+.db-spot { position: absolute; left: 0; right: 0; top: 0; bottom: 17cqw; background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--c) 38%, transparent)); clip-path: polygon(37% 0, 63% 0, 100% 100%, 0 100%); opacity: 0; z-index: 1; }
+.db-stn.win .db-spot { animation: dbOn .4s ease var(--win) both; }
+@keyframes dbOn { from { opacity: 0; } to { opacity: 1; } }
+
+/* the bartender, its shaker going a beat a glass */
+.db-stn .db-bt { position: absolute; left: 50%; bottom: 21.9cqw; translate: -50% 0; z-index: 2; width: var(--mw); }
+.db.two .db-stn .db-bt { left: 36%; bottom: 21cqw; }
+.db-shk { position: absolute; right: -14%; top: 42%; width: 24%; transform-origin: 50% 90%; }
+.db-shk svg { width: 100%; display: block; }
+.db-stn .db-shk { animation: dbShake calc(var(--b) / 2) ease-in-out calc(var(--s0) - var(--b) / 2) calc(var(--n) * 2) alternate both; }
+@keyframes dbShake { from { transform: translateY(0) rotate(-12deg); } to { transform: translateY(-35%) rotate(14deg); } }
+.db-stn.win .db-shk { animation: dbShake calc(var(--b) / 2) ease-in-out calc(var(--s0) - var(--b) / 2) calc(var(--n) * 2) alternate both, dbFlip .6s ease-in-out var(--win) both; }
+@keyframes dbFlip { 0% { transform: none; } 50% { transform: translateY(-160%) rotate(360deg); } 100% { transform: rotate(720deg); } }
+.db-stn.win .db-bt .msc .bod, .db-row.win .db-bt .msc .bod { animation: mscJump .55s cubic-bezier(.3,0,.5,1) var(--win) 6 alternate; }
+
+/* the glasses: one a recipe got, poured and filled; a coaster for each missed */
+.db-stn .db-gls { position: absolute; left: 50%; top: calc(34.2cqw - var(--gw) * 1.35); translate: -50% 0; z-index: 5; display: flex; gap: calc(var(--gw) * .14); }
+.db-g { display: block; width: var(--gw); position: relative; }
+.db-g svg { width: 100%; display: block; overflow: visible; }
+.db-g.on { animation: dbPour .4s cubic-bezier(.2,1.3,.4,1) var(--d) both; }
+@keyframes dbPour { from { opacity: 0; transform: translate(-40%, -60%) rotate(-12deg) scale(.6); } to { opacity: 1; transform: none; } }
+.db-g .db-lq { transform-box: fill-box; transform-origin: 50% 100%; animation: dbFill .35s ease-out calc(var(--d) + .15s) both; }
+@keyframes dbFill { from { transform: scaleY(0); } to { transform: none; } }
+.db-g .db-chy { animation: dbCherry .5s cubic-bezier(.3,1.5,.5,1) var(--win) both; }
+@keyframes dbCherry { from { opacity: 0; transform: translateY(-40px); } to { opacity: 1; transform: none; } }
+.db-stn.win .db-g.on, .db-row.win .db-g.on { animation: dbPour .4s cubic-bezier(.2,1.3,.4,1) var(--d) both, dbGlow .6s ease-in-out var(--win) 4 alternate; }
+@keyframes dbGlow { to { filter: drop-shadow(0 0 .8cqw var(--c)) brightness(1.3); } }
+.db-g.off { aspect-ratio: 40 / 54; }
+.db-g.off b { position: absolute; left: 10%; right: 10%; bottom: 0; height: 13%; border-radius: 50%; background: rgba(255,230,190,.18); border: .1cqw dashed rgba(255,230,190,.45); }
+
+/* the chalkboard: the recipes (2 teams) or the game's points, counting up with the pours */
+.db-chalk { position: absolute; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #1d2a24; border: .35cqw solid #7a4a28; border-radius: .4cqw; box-shadow: 0 .4cqw 1cqw rgba(0,0,0,.5); color: #f4f1e6; }
+.db.two .db-chalk { left: 62%; top: 14cqw; width: 12cqw; height: 9cqw; }
+.db.many .db-chalk { left: 50%; translate: -50% 0; width: calc(6.6cqw * var(--u)); height: var(--ch); top: calc(34.35cqw - var(--mw) * 1.143 - var(--ch) - .5cqw); }
+.db-chalk .db-num { font: 400 5cqw/1 var(--db-disp); text-shadow: 0 0 .3cqw rgba(255,255,255,.6); font-variant-numeric: tabular-nums; }
+.db-chalk .db-num small { font-size: 2cqw; color: #cfd8c8; }
+.db.many .db-chalk .db-num { font-size: calc(2.6cqw * var(--u)); }
+.db-chalk > small { font: 700 calc(.75cqw * var(--u))/1 var(--db-body); letter-spacing: .12em; text-transform: uppercase; color: #cfd8c8; margin-top: .2cqw; }
+
+/* under each: its place, its name, its points to the night (as soon as it's done) */
+.db-cap { position: absolute; left: 3%; right: 3%; top: 36.6cqw; z-index: 5; display: flex; flex-direction: column; align-items: center; gap: .25cqw; text-align: center; animation: dbUp .45s cubic-bezier(.2,1.4,.4,1) var(--at) both; }
+@keyframes dbUp { from { opacity: 0; transform: translateY(1.2cqw) scale(.9); } to { opacity: 1; transform: none; } }
+.db-cap .db-plc { font: 400 calc(1.6cqw * var(--u))/1 var(--db-disp); color: var(--db-ink3); }
+.db-plc.gold { color: var(--db-gold) !important; }
+.db-cap .db-nm { font: 800 calc(.95cqw * var(--u))/1.2 var(--db-body); letter-spacing: .06em; text-transform: uppercase; color: var(--c); overflow-wrap: anywhere; min-height: 2.4em; display: flex; align-items: center; justify-content: center; }
+.db-cap .db-aw { font: 400 calc(1.9cqw * var(--u))/1 var(--db-disp); color: var(--db-ok); }
+.db-aw.zero { color: var(--db-ink3) !important; }
+.db.two .db-cap { top: 36.4cqw; gap: .45cqw; }
+.db.two .db-cap .db-plc { font-size: 2.6cqw; } .db.two .db-cap .db-nm { font-size: 1.6cqw; min-height: 0; } .db.two .db-cap .db-aw { font-size: 3cqw; }
+
+/* who won it */
+.db-line { position: absolute; left: 2cqw; right: 2cqw; top: 47cqw; z-index: 6; text-align: center; font: 400 3.6cqw/1 var(--db-disp); text-transform: uppercase; color: var(--c); text-shadow: 0 0 1.6cqw color-mix(in srgb, var(--c) 60%, transparent); text-wrap: balance; animation: dbLine .5s cubic-bezier(.2,1.5,.4,1) var(--at) both; }
+.db.two .db-line { top: 47.4cqw; font-size: 4.1cqw; }
+@keyframes dbLine { from { opacity: 0; transform: scale(2); } to { opacity: 1; transform: none; } }
+
+/* ride the points: the "+N" arcs up to its total, its mascot on it, diving into the number as it lands */
+.db-fly { position: absolute; left: var(--x0); top: var(--y0); z-index: 8; translate: -50% -50%; font: 400 3cqw/1 var(--db-disp); color: #04050e; background: var(--c); border-radius: 99px; padding: .5cqw 1.2cqw; box-shadow: 0 0 1.6cqw var(--c); white-space: nowrap;
+  animation: dbRide .9s cubic-bezier(.4,0,.6,1) var(--at) both; }
+.db-fly.wait { visibility: hidden; --x0: 50cqw; --y0: 30cqw; --x1: 50cqw; --y1: 3cqw; --mx: 50cqw; --my: 10cqw; }
+.db-fly.sm { font-size: 1.7cqw; padding: .3cqw .7cqw; }
+@keyframes dbRide { 0% { opacity: 0; left: var(--x0); top: var(--y0); transform: scale(.8); } 15% { opacity: 1; left: var(--x0); top: calc(var(--y0) - 1cqw); transform: scale(1.1); }
+  60% { opacity: 1; left: var(--mx); top: var(--my); transform: scale(1); } 100% { opacity: 0; left: var(--x1); top: var(--y1); transform: scale(.4); } }
+.db-rd { position: absolute; left: 50%; bottom: 82%; width: 2.6cqw; translate: -50% 0; }
+.db-fly.sm .db-rd { width: 2cqw; }
+
+/* the winner's mascot: in at the bottom with its shaker, shaking it, then off again (2 Dec, the owner) */
+/* (in a frame of its own, which keeps it in the picture as it walks in and out) */
+.db-champw { position: absolute; inset: 0; z-index: 7; contain: paint; pointer-events: none; }
+.db-champ { position: absolute; right: 4cqw; bottom: .3cqw; z-index: 7; display: flex; gap: 1cqw; align-items: flex-end; pointer-events: none;
+  animation: dbChIn .6s cubic-bezier(.2,1.2,.4,1) var(--at) both, dbChOut .6s ease-in var(--out) forwards; }
+@keyframes dbChIn { from { transform: translateX(calc(100% + 4cqw)); } to { transform: none; } }
+@keyframes dbChOut { 90% { opacity: 1; } to { transform: translateX(calc(100% + 4cqw)); opacity: 0; } }
+.db-ch { position: relative; width: 7.4cqw; }
+.db.two .db-ch { width: 8.6cqw; }
+.db-ch .db-shk { right: -20%; top: 30%; width: 26%; animation: dbShake .2s ease-in-out calc(var(--at) + .5s) 14 alternate both; }
+.db-ch .msc .bod { animation-iteration-count: 6; }
+
+/* confetti for the winner */
+.db-conf { position: absolute; inset: 0; pointer-events: none; z-index: 9; overflow: hidden; }
+.db-conf i { position: absolute; top: -4%; width: 1.1cqw; height: 1.8cqw; border-radius: .2cqw; opacity: 0; animation: dbConf var(--d) linear var(--w) forwards; }
+@keyframes dbConf { 0% { opacity: 1; transform: translateY(0) rotate(0); } 100% { opacity: 1; transform: translateY(70cqw) rotate(720deg); } }
+.db.up .db-conf i { width: 2.4cqw; height: 3.8cqw; animation-name: dbConfP; }
+@keyframes dbConfP { 0% { opacity: 1; transform: translateY(0) rotate(0); } 100% { opacity: 1; transform: translateY(230cqw) rotate(720deg); } }
+
+/* ---- a phone held upright: the scores bar in rows of four, a shelf a team (the winner on top), the line and your team's pill ---- */
+.db.up { display: flex; flex-direction: column; }
+.db.up .db-bar { position: relative; left: auto; right: auto; top: auto; margin: 3cqw 3cqw 0; gap: 1.4cqw; flex-wrap: wrap; flex: none; }
+.db.up .db-bar > b { flex: 0 0 calc((100% - 4.2cqw) / 4); max-width: none; border-width: .4cqw; border-radius: 1.8cqw; padding: .7cqw 1cqw .5cqw; }
+.db.up.two .db-bar > b { flex-basis: calc((100% - 1.4cqw) / 2); }
+.db.up .db-bn { font-size: 2.15cqw; letter-spacing: -.01em; }
+.db.up.two .db-bn { font-size: 3.2cqw; }
+.db.up .db-tt { font-size: 4.2cqw; }
+.db.up.two .db-tt { font-size: 5.6cqw; }
+.db-rows { position: relative; z-index: 3; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 1.4cqw; padding: 2.4cqw 3cqw; }
+.db-row { position: relative; flex: none; height: 17.4cqw; border-radius: 2.4cqw; background: rgba(255,255,255,.06); border: .4cqw solid transparent; }
+.db.two .db-row { height: 24cqw; }
+.db.many .db-rows { gap: 1.2cqw; } .db.many .db-row { height: 16.6cqw; }
+.db-row.me { border-color: rgba(255,255,255,.35); }
+.db-row.win { animation: dbRowWin .5s ease var(--win) both; }
+@keyframes dbRowWin { to { background: color-mix(in srgb, var(--c) 22%, rgba(10,10,30,.6)); border-color: var(--c); box-shadow: 0 0 3cqw color-mix(in srgb, var(--c) 50%, transparent); } }
+.db-row::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3.2cqw; border-radius: 0 0 2cqw 2cqw; background: linear-gradient(#e7b56a, #6a3a1c 30%, #3a1c0c); }
+.db-row .db-bt { position: absolute; left: 2cqw; bottom: 1.4cqw; width: 12.5cqw; z-index: 1; }
+.db.two .db-row .db-bt { width: 16cqw; }
+.db-row .db-gls { position: absolute; left: 16.5cqw; bottom: 3cqw; display: flex; align-items: flex-end; gap: .6cqw; z-index: 1; }
+.db.two .db-row .db-gls { left: 20cqw; }
+.db-row .db-g { width: min(6.4cqw, calc(36cqw / var(--gn))); }
+.db-row .db-rt { position: absolute; right: 2.4cqw; top: 1cqw; bottom: 3.6cqw; width: 38cqw; z-index: 1; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: .6cqw; text-align: right; }
+.db-row .db-num { font: 400 5.2cqw/1 var(--db-disp); color: var(--c); }
+.db-row .db-num small { font-size: 3cqw; }
+.db-row .db-nm { font: 800 2.6cqw/1.1 var(--db-body); letter-spacing: .04em; text-transform: uppercase; color: var(--c); overflow-wrap: anywhere; }
+.db.two .db-row .db-num { font-size: 7cqw; } .db.two .db-row .db-nm { font-size: 2.9cqw; }
+.db.two .db-row .db-rt { width: 46cqw; }
+.db.two .db-row .db-g { width: 5.6cqw; }
+.db-row .db-pa { font: 400 3.8cqw/1 var(--db-disp); animation: dbUp .45s cubic-bezier(.2,1.4,.4,1) var(--at) both; }
+.db-row .db-plc { color: var(--db-ink3); } .db-row.win .db-plc { color: var(--db-gold); } .db-row .db-aw { color: var(--db-ok); }
+.db-foot { position: relative; z-index: 5; flex: none; display: flex; flex-direction: column; align-items: center; gap: 3cqw; padding: 0 4cqw 18cqw; }
+.db.up .db-line { position: relative; left: auto; right: auto; top: auto; font-size: 7.4cqw; }
+.db-you { align-self: stretch; margin: 0 4cqw; text-align: center; font: 700 3.4cqw/1.2 var(--db-body); color: #04050e; background: var(--db-ok); border-radius: 99px; padding: 2.2cqw 2cqw; animation: dbUp .45s cubic-bezier(.2,1.4,.4,1) var(--at) both; }
+.db.up .db-fly { font-size: 6cqw; padding: 1cqw 2.6cqw; } .db.up .db-fly.sm { font-size: 3.6cqw; padding: .6cqw 1.6cqw; }
+.db.up .db-rd { width: 7cqw; } .db.up .db-fly.sm .db-rd { width: 5.4cqw; }
+.db.up .db-champ { right: auto; left: 50%; bottom: 1cqw; translate: -50% 0; gap: 3cqw; }
+@keyframes dbChInUp { from { transform: translateX(80cqw); } to { transform: none; } }
+@keyframes dbChOutUp { 90% { opacity: 1; } to { transform: translateX(80cqw); opacity: 0; } }
+.db.up .db-champ { animation-name: dbChInUp, dbChOutUp; }
+.db.up .db-ch { width: 15cqw; }
+
+/* motion off, or held still (the screen check): the last picture, at once */
+.db.still *, .db.still::after, html[data-motion="off"] .db * { animation-delay: 0s !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+.db.still .db-conf, html[data-motion="off"] .db .db-conf { display: none; }
+.db.still .msc .bod, .db.still .msc .lid { animation: none !important; }

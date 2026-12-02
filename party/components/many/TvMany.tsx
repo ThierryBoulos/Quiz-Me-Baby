@@ -40,6 +40,7 @@ import { answerLast, SentLine, TeamCalls } from "../TeamCalls";
 import { ComebackIntro, ComebackQTv, ComebackResult, ComebackRevealTv } from "../Comeback";
 import { BallotsMany, BarrelsMany, BarsMany, PilesMany, WordsMany, BoardMany, BubblesMany, byDistance, DartboardMany, FlapsMany, GlassesMany, LecternsMany, FlagPoleMany, PinsMapMany, finalCols, HudMany, IntroMany, kmOf, leader, paid, RowsMany, takes, resultDone } from "./PartsMany";
 import { MomentLayer } from "../Moments";
+import { DishBarTv, dishOfMany } from "../DishBar";
 import { PeekLayer } from "../Peek";
 import { RideChips } from "../RideChips";
 import { ReactLayer } from "../Reactions";
@@ -265,6 +266,8 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
             : g.key === "pin" ? <DartboardMany pub={pub} />
             : g.key === "map" ? <PinsMapMany pub={pub} map={<PinMap marks={[]} interactive={false} height="100%" label="The world" bare />} />
             : g.key === "airport" ? <FlapsMany pub={pub} />
+            /* (the Cocktail or Dish: the cocktail bar, over the whole screen while the result is up: components/DishBar.tsx, 2 Dec) */
+            : g.key === "dish" && dishOfMany(pub) ? <DishBarTv d={dishOfMany(pub)!} sound={sound} />
             : g.key === "dish" ? <GlassesMany pub={pub} sound={sound} />
             : g.key === "say" ? (pub.summary.words ? <WordsMany pub={pub} /> : <BubblesMany pub={pub} />)
             : g.key === "quiz" ? <LecternsMany pub={pub} />

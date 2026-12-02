@@ -35,6 +35,7 @@ import { AwardShelf } from "./AwardShelf";
 import { NightIntroTv } from "./NightIntro";
 import { useLiveCount } from "@/lib/liveCount";
 import { MomentLayer } from "./Moments";
+import { DishBarTv, dishOfTwo } from "./DishBar";
 import { PeekLayer } from "./Peek";
 import { motionOff } from "./Marquee";
 import { ReactLayer } from "./Reactions";
@@ -605,6 +606,8 @@ function TvMini({ pub, join, sound = false }: { pub: Pub; join?: Join; sound?: b
       <MiniTitle title={m.title} />
       {/* the game's own look (the 3-8 team night's), or the board for Auction and Battle */}
       {fool ? <FoolResult two teams={([0, 1] as const).map((t) => ({ name: T[t].name, color: tc(t) }))} sum={S.fool!} pts={[...S.wins]} places={places} award={[S.award?.[0] ?? 0, S.award?.[1] ?? 0]} />
+        /* (the Cocktail or Dish: the cocktail bar, over the whole screen while the result is up: components/DishBar.tsx, 2 Dec) */
+        : m.key === "dish" && dishOfTwo(pub) ? <DishBarTv d={dishOfTwo(pub)!} sound={sound} />
         : TWO_LOOKS.includes(m.key) ? <TwoResult pub={pub} sound={sound} /> : <ScoreBoard pub={pub} w={S.wins} win={S.winner} size="tv" />}
       <div className="rv display text-52" style={{ color: tc(S.winner), animationDelay: lineAt + "s" }}>
         {S.needsHost ? "Still tied: the host decides" : S.winner == null ? <span data-fly-src={(S.award?.[0] ?? 0) > 0 ? "0 1" : undefined} data-fly-at={flyAt2}>{(S.award?.[0] ?? 0) > 0 ? pointsEach(S.award![0]) : "Nobody scores"}</span>
