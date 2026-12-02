@@ -59,3 +59,6 @@ TV and on no-TV phones.
 
 **Where the drawings are.** `docs/ideas/2026-12-02-sudden-death.html`, the four drawn options that play by
 themselves (open it in a browser; A, C and D are as the owner saw them on 2 Dec).
+
+## The picked moments, when they're built (the owner, 2 Dec)
+- Half-time (AB, with "Relax."): no tagline under it. "Aged five minutes. Best served chilled." is dropped (the owner: "This we don't need").
