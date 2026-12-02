@@ -4,7 +4,7 @@
    the game) says them: components/McVoice.tsx. */
 import { getSettings } from "../settings";
 import { nextMc, roundLine } from "../mcLines";
-import { miniOf, type StateM } from "./logic";
+import { extraGame, losersOfferM, miniOf, type StateM } from "./logic";
 
 let dice = (Date.now() ^ 0x5bd1e995) >>> 0;
 const rnd = () => { dice = (Math.imul(dice, 1664525) + 1013904223) >>> 0; return dice / 4294967296; };
@@ -23,8 +23,10 @@ export function mcMany(s: StateM) {
     once["i" + s.mi] = true;
     if (!once.hello) { once.hello = true; moments.push("start"); }
     if (m.key === "quiz") {
-      const n = s.minis.slice(0, s.mi + 1).filter((x) => x.key === "quiz").length, N = s.minis.filter((x) => x.key === "quiz").length;
-      const line = roundLine(n, N); if (line) moments.push(line);
+      const n = s.minis.slice(0, s.mi + 1).filter((x) => x.key === "quiz").length;
+      /* (the night's last game: its "The last round!" is the last round's moment's, components/LastRound.tsx) */
+      const games = s.minis.filter((x) => !extraGame(x.key)), last = games.length > 1 && games[games.length - 1] === m && (!s.losers || (() => { const O = losersOfferM(s); return O.left.games + O.left.rounds === 0; })());
+      const line = roundLine(n, last); if (line) moments.push(line);
     } else if (m.key === "sudden") moments.push("sudden");
     else if (m.key === "comeback") moments.push("comeback");
   }

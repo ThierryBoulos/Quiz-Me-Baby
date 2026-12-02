@@ -2,6 +2,9 @@
 
 Cleared each morning once the owner has the report.
 
+## 2 Dec
+- The last round (the owner's pick: A, the fuse): as the night's last game opens (a round or a mini-game; the losers pick: once every pick is made), after the leaderboard and before its curtains or spotlights, 4.6 s: the bomb, the fuse burning, every team's mascot biting its nails (the leaders crowned), BOOM, THE LAST ROUND; the scores bar on top. TV (2 teams, 3-8) and with no TV every phone; motion off: still, 2 s. The bang, and the MC's "The last round!" said here now (a last round of questions with a game still after it says its number: lib/mcLines.ts roundLine); the openings wait for it (OpeningHold; the no-TV phone's PhoneOpening too). components/LastRound.tsx, app/lastround.css, lib/lastRound.ts; screens last:2/3/5/8, lastph:2/3/5/8; saved nights 96/97 (the MC line only)
+
 ## 1 Dec
 - The kick-off show (the owner's pick: B, the roll call, with the Quiz Me Baby sign, a lively moving background): once a night right after Start, before "Tonight"; TV (2 teams, 3-8) and with no TV every phone; its music (mu-kickoff, a until the owner picks), the MC's "Are you ready to Quiz Me, Baby?!" and "Let's go!" (that line left the night's welcomes); components/Kickoff.tsx, lib/mcVoice.ts cuePlay; screens kick:2/3/8, kickph:2/8; saved nights 96/97 (welcome line only)
 - Fix, no TV: "Play without TV" tapped right after the room opens kept its no-TV mark only by luck: the TV's count of questions left could land just after and wipe it, and the phone running the game then waited for a TV ("The TV hasn't answered"). The TV's lobby writes now keep the mark (components/NoTv.tsx markNoTv, useKeepNoTv, both engines). Found recording the kick-off with no TV; checked in a real game after.

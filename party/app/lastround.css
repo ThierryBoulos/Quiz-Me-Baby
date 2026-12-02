@@ -1,0 +1,174 @@
+/* ==== THE LAST ROUND (2 Dec, the owner's pick: option A, the fuse): components/LastRound.tsx ====
+   The drawing's own sizes, in cqw of a stage 100 wide (a TV 56.25 tall, a phone 216.67): on the TV the whole
+   1280x720 stage, shown from under the scores bar; on a phone with no TV a 9:19.5 stage (held sideways, 16:9) as big
+   as fits, the background running on past it to the screen's edges. */
+.lr-tv { position: absolute; left: 0; right: 0; bottom: 0; z-index: 94; overflow: hidden; pointer-events: none; }
+.lr-tv .lr-box { position: absolute; left: 0; width: 1280px; height: 720px; container-type: inline-size; }
+.lr-ph { position: fixed; inset: 0; z-index: 94; overflow: hidden; display: grid; place-items: center; background: #1c0a40; }
+.lr-ph .lr-box { position: relative; width: min(100vw, calc(100dvh * 9 / 19.5)); aspect-ratio: 9 / 19.5; container-type: inline-size; }
+.lr-ph.side .lr-box { width: min(100vw, calc(100dvh * 16 / 9)); aspect-ratio: 16 / 9; }
+.lr { position: absolute; inset: 0; isolation: isolate; font-family: var(--font-body, Sora, system-ui, sans-serif); }
+.lr-ph .lr .bgA { overflow: visible; }
+.lr-ph .lr .bgA .pat { left: -70cqw; right: -70cqw; top: -70cqw; bottom: -70cqw; }
+.lr-ph .lr .bgA .dim { inset: -70cqw; }
+/* the scores bar on a phone (the TV keeps its own) */
+.lr .lr-hud { position: absolute; left: 3cqw; right: 3cqw; top: 2.2cqw; display: flex; gap: 1cqw; justify-content: center; z-index: 30; }
+.lr .lr-hud b { flex: 1 1 0; min-width: 0; max-width: 20cqw; border: .25cqw solid var(--c); border-radius: 1.2cqw; padding: .5cqw .8cqw; font: 800 1.9cqw var(--font-body, Sora, sans-serif); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #f4f6ff; background: rgba(4,5,14,.55); }
+.lr .lr-hud b bdi { display: block; overflow: hidden; text-overflow: ellipsis; }
+.lr .lr-hud b i { font-style: normal; font-family: var(--font-display); font-weight: 400; display: block; font-size: 3cqw; line-height: 1.1; }
+.lr.ph .lr-hud { top: 4cqw; flex-wrap: wrap; } .lr.ph .lr-hud b { font-size: 3.4cqw; max-width: 44cqw; } .lr.ph .lr-hud b i { font-size: 5.6cqw; }
+.lr.ph.n5 .lr-hud b, .lr.ph.n6 .lr-hud b, .lr.ph.n7 .lr-hud b, .lr.ph.n8 .lr-hud b { max-width: 22cqw; font-size: 2.6cqw; padding: .6cqw; } .lr.ph.n5 .lr-hud b i, .lr.ph.n6 .lr-hud b i, .lr.ph.n7 .lr-hud b i, .lr.ph.n8 .lr-hud b i { font-size: 4.2cqw; }
+.lr.ph.n5 .lr-hud, .lr.ph.n6 .lr-hud, .lr.ph.n7 .lr-hud, .lr.ph.n8 .lr-hud { left: 2cqw; right: 2cqw; gap: 1cqw; } .lr.ph.n5 .lr-hud b, .lr.ph.n6 .lr-hud b, .lr.ph.n7 .lr-hud b, .lr.ph.n8 .lr-hud b { flex: 0 0 calc(25% - .75cqw); max-width: none; }
+.lr .lr-up { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+/* (the eyes: the game's mascots name their group) */
+.lr .lr-m .bod > .eyes { transform-box: fill-box; transform-origin: 50% 55%; }
+.lr .lr-m .bod > .eyes { animation: lrEyes .25s cubic-bezier(.3,1.6,.5,1) 3.3s both; }
+.lr .lr-m .msc .arm.l, .lr .lr-m .msc .arm.r { transform-origin: 50% 6%; }
+/* Motion off: the last picture, still: THE LAST ROUND and the scores, the teams; no bomb, no fuse */
+.lr.still *, .lr.still *::before, .lr.still *::after { animation: none !important; transition: none !important; }
+.lr.still .fz, .lr.still .bomb, .lr.still .halo, .lr.still .kab, .lr.still .smoke, .lr.still .flash { display: none; }
+.lr.still .ttl { opacity: 1; }
+.lr.still .bgA .burst { opacity: 1; }
+.lr.still .lr-m .a-paws { opacity: 0; }
+.lr.still .lr-m .msc .arm.l, .lr.still .lr-m .msc .arm.r { opacity: 1; }
+.lr.still .lr-m .msc .mo.op { opacity: 0; } .lr.still .lr-m .msc .mo.sm { display: inline; }
+.lr .lr-m { position: absolute; z-index: 5; }
+.lr .lr-m > .msc { width: 100%; transform-origin: 50% 100%; }
+.lr .crn { position: absolute; left: 31%; top: 7%; width: 38%; z-index: 3; line-height: 0; }
+.lr .crn svg { display: block; width: 100%; height: auto; overflow: visible; }
+.lr .lr-m .mo.op, .lr .lr-m .mo.big, .lr .lr-m .mo.fl { display: inline; opacity: 0; }
+.lr .lr-m .mo.big { transform-box: fill-box; transform-origin: 50% 0; }
+.lr .lr-m .bod > g:not([class]) { transform-box: fill-box; transform-origin: 50% 55%; }
+.lr .ttl { position: absolute; left: 0; right: 0; z-index: 25; text-align: center; font: 400 11cqw/1 var(--font-display); text-transform: uppercase; color: var(--color-gold); white-space: nowrap; opacity: 0;
+  text-shadow: 0 .55cqw 0 #8a6a0a, 0 0 .2cqw #3a2a00, 0 0 4cqw rgba(245,197,24,.55); }
+.lr .ttl span { display: inline-block; }
+.lr.ph .ttl { font-size: 19cqw; line-height: 1.02; white-space: normal; text-shadow: 0 1cqw 0 #8a6a0a, 0 0 6cqw rgba(245,197,24,.55); }
+.lr.ph .ttl span { display: block; }
+.lr .flash { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 28; pointer-events: none; }
+@keyframes lrOn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes lrOff { to { opacity: 0; } }
+@keyframes lrFlash { 0% { opacity: .85; } 100% { opacity: 0; } }
+@keyframes lrSlam { 0% { opacity: 0; transform: scale(2.6) rotate(-6deg); } 60% { opacity: 1; transform: scale(.94) rotate(1deg); } 100% { opacity: 1; transform: none; } }
+@keyframes lrShake { 0%, 100% { transform: none; } 25% { transform: translate(-.6cqw, .3cqw) rotate(-1deg); } 50% { transform: translate(.5cqw, -.3cqw) rotate(1deg); } 75% { transform: translate(-.3cqw, .2cqw); } }
+@keyframes lrEyes { to { transform: scale(1.3); } }
+@keyframes lrJaw { 0% { opacity: 0; transform: scaleY(.3); } 1% { opacity: 1; } 100% { opacity: 1; transform: scaleY(1.5); } }
+
+/* A · the fuse: the spark runs along it (lastround.js draws it); everyone bites their nails, eyes on the spark;
+   the bomb trembles and they cover their ears; then BOOM: smoke, the title, everyone jumps */
+/* the background, always moving: deep shifting colours, rays turning round the bomb, a drifting pattern, floating
+   shapes that change shape, the heat of the bomb pulsing faster; only transforms and opacity move */
+.lr .bgA { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.lr .bgA > i { position: absolute; display: block; }
+.lr .bgA .sky { left: 50%; top: 50%; width: 260cqw; height: 260cqw; margin: -130cqw 0 0 -130cqw; animation: lrSpin 16s linear infinite;
+  background: radial-gradient(circle at 38% 40%, #b31f78, rgba(179,31,120,0) 19%), radial-gradient(circle at 63% 38%, #d4541c, rgba(212,84,28,0) 17%),
+    radial-gradient(circle at 60% 63%, #3340c8, rgba(51,64,200,0) 19%), radial-gradient(circle at 37% 62%, #0e8a8a, rgba(14,138,138,0) 17%),
+    radial-gradient(circle at 50% 50%, #6a1fae, rgba(106,31,174,0) 24%), radial-gradient(circle at 50% 22%, #2a7bd0, rgba(42,123,208,0) 16%), radial-gradient(circle at 50% 78%, #c2177a, rgba(194,23,122,0) 16%), #1c0a40; }
+.lr .bgA .dim { inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 45%, rgba(8,6,26,.18), rgba(6,4,20,.62)); }
+.lr .bgA .ray { left: var(--bx); top: var(--by); width: 240cqw; height: 240cqw; margin: -120cqw 0 0 -120cqw; opacity: .75; animation: lrSpin 22s linear infinite reverse;
+  background: repeating-conic-gradient(from 0deg, rgba(255,214,120,.16) 0 7deg, rgba(255,214,120,0) 7deg 20deg);
+  -webkit-mask-image: radial-gradient(circle, #000 4%, rgba(0,0,0,.6) 22%, transparent 48%); mask-image: radial-gradient(circle, #000 4%, rgba(0,0,0,.6) 22%, transparent 48%); }
+.lr .bgA .pat { left: -8cqw; top: -8cqw; right: -8cqw; bottom: -8cqw; opacity: .55; animation: lrDrift 4s linear infinite;
+  background: radial-gradient(circle, rgba(255,255,255,.2) 0 .32cqw, transparent .42cqw) 0 0 / 4cqw 4cqw, radial-gradient(circle, rgba(255,214,120,.16) 0 .22cqw, transparent .3cqw) 2cqw 2cqw / 4cqw 4cqw; }
+.lr.ph .bgA .pat { background-size: 8cqw 8cqw; background-image: radial-gradient(circle, rgba(255,255,255,.2) 0 .64cqw, transparent .84cqw), radial-gradient(circle, rgba(255,214,120,.16) 0 .44cqw, transparent .6cqw); background-position: 0 0, 4cqw 4cqw; animation-name: lrDriftP; }
+@keyframes lrSpin { to { transform: rotate(360deg); } }
+@keyframes lrDrift { to { transform: translate(4cqw, 4cqw); } }
+@keyframes lrDriftP { to { transform: translate(8cqw, 8cqw); } }
+.lr .bgA .sh { aspect-ratio: 1; margin: -5cqw 0 0 -5cqw; opacity: .5; background: linear-gradient(135deg, var(--g1), var(--g2)); animation: lrFloat var(--du) ease-in-out var(--dl) infinite alternate; }
+.lr .bgA .sh.b { animation-name: lrMorph; opacity: .38; border-radius: 42% 58% 63% 37% / 45% 38% 62% 55%; }
+.lr .bgA .sh.s { clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+.lr .bgA .sh.z { aspect-ratio: .7; clip-path: polygon(45% 0, 90% 0, 62% 40%, 100% 40%, 22% 100%, 42% 55%, 6% 55%); }
+@keyframes lrMorph { 0% { border-radius: 42% 58% 63% 37% / 45% 38% 62% 55%; transform: translate(0, 0) rotate(0) scale(1); }
+  50% { border-radius: 64% 36% 38% 62% / 58% 64% 36% 42%; transform: translate(2.5cqw, -2cqw) rotate(110deg) scale(1.2); }
+  100% { border-radius: 30% 70% 52% 48% / 36% 58% 42% 64%; transform: translate(-2cqw, 1.5cqw) rotate(220deg) scale(.85); } }
+@keyframes lrFloat { 0% { transform: translate(0, 0) rotate(-20deg) scale(.8); } 50% { transform: translate(1.5cqw, -2.5cqw) rotate(25deg) scale(1.25); } 100% { transform: translate(-1.5cqw, -1cqw) rotate(70deg) scale(.95); } }
+.lr .bgA .heat { left: var(--bx); top: var(--by); width: 90cqw; aspect-ratio: 1; margin: -45cqw 0 0 -45cqw; opacity: .3;
+  background: radial-gradient(circle, rgba(255,110,40,.55), rgba(255,60,60,.18) 40%, rgba(255,60,60,0) 68%); animation: lrHeat 1s ease-in-out infinite alternate; }
+.lr.ph .bgA .heat { width: 150cqw; margin: -75cqw 0 0 -75cqw; }
+.lr .bgA .heat { animation: lrHeat .6s ease-in-out 0s 4 alternate, lrHeat .3s ease-in-out 2.2s 4 alternate, lrHeat .14s ease-in-out 2.9s 3 alternate, lrHeatOff .9s ease-out 3.3s forwards; }
+@keyframes lrHeat { from { opacity: .22; transform: scale(.92); } to { opacity: .7; transform: scale(1.08); } }
+@keyframes lrHeatOff { 0% { opacity: 1; transform: scale(1.6); } 100% { opacity: .25; transform: scale(1); } }
+/* the boom: gold rays bursting from behind the title, turning */
+.lr .bgA .burst { left: 50%; top: 26cqw; width: 200cqw; aspect-ratio: 1; margin: -100cqw 0 0 -100cqw; opacity: 0;
+  background: repeating-conic-gradient(from 0deg, rgba(255,217,90,.34) 0 6deg, rgba(255,217,90,0) 6deg 15deg);
+  -webkit-mask-image: radial-gradient(circle, #000 6%, transparent 45%); mask-image: radial-gradient(circle, #000 6%, transparent 45%); }
+.lr.ph .bgA .burst { top: 72cqw; width: 400cqw; margin: -200cqw 0 0 -200cqw; }
+.lr .bgA .burst { animation: lrBurst .5s ease-out 3.3s both, lrSpin 12s linear 3.3s infinite; }
+@keyframes lrBurst { from { opacity: 0; } to { opacity: 1; } }
+/* the fuse: a twisted cord (it burns away from the far end), the charred line it leaves, the spark */
+.lr .fz { position: absolute; left: 0; top: 0; width: 100%; z-index: 3; overflow: visible; }
+.lr .fz .ash { fill: none; stroke: #1b1424; stroke-opacity: .75; stroke-width: .34; stroke-dasharray: .5 .45; stroke-linecap: round; }
+.lr .fz .cord { fill: none; stroke: #d8ab62; stroke-width: 1.05; stroke-linecap: round; }
+.lr .fz .twist { fill: none; stroke: #7d5422; stroke-width: 1.05; stroke-dasharray: .22 .42; }
+.lr.ph .fz .cord, .lr.ph .fz .twist { stroke-width: 2.1; } .lr.ph .fz .twist { stroke-dasharray: .44 .84; }
+.lr.ph .fz .ash { stroke-width: .68; stroke-dasharray: 1 .9; }
+.lr .spk .glow { transform-box: fill-box; transform-origin: 50% 50%; animation: lrGlowF .09s steps(2) infinite alternate; }
+@keyframes lrGlowF { from { transform: scale(.85); opacity: .85; } to { transform: scale(1.15); opacity: 1; } }
+.lr .spk .rays { stroke: #fff6c8; stroke-width: .3; stroke-linecap: round; transform-box: fill-box; transform-origin: 50% 50%; animation: lrFizz .12s linear infinite; }
+.lr.ph .spk .rays { stroke-width: .6; }
+@keyframes lrFizz { 0% { transform: rotate(0) scale(1); } 50% { transform: rotate(22deg) scale(1.35); } 100% { transform: rotate(45deg) scale(1); } }
+.lr .spk .emb circle { animation: lrEmber var(--du) ease-out var(--dl) infinite; }
+@keyframes lrEmber { 0% { transform: translate(0, 0) scale(1); opacity: 1; } 100% { transform: translate(var(--x), var(--y)) scale(.3); opacity: 0; } }
+/* the bomb, its warm glow growing as the spark gets close */
+.lr .halo { position: absolute; z-index: 2; aspect-ratio: 1; transform: translate(-50%, -50%) scale(.8); opacity: .35; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,170,80,.6), rgba(255,90,40,.25) 45%, rgba(255,90,40,0) 70%); }
+.lr .halo { animation: lrHalo 3.3s ease-in both, lrOff .2s linear 3.3s forwards; }
+@keyframes lrHalo { from { opacity: .3; transform: translate(-50%, -50%) scale(.8); } to { opacity: 1; transform: translate(-50%, -50%) scale(1.15); } }
+.lr .bomb { position: absolute; z-index: 4; }
+.lr .bomb svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 .8cqw .6cqw rgba(0,0,0,.45)); }
+.lr .bomb { animation: lrTremble .1s linear 2.2s 6, lrTremble2 .06s linear 2.8s 8, lrBoomOut .2s ease-out 3.3s forwards; }
+@keyframes lrTremble { 0%, 100% { transform: none; } 25% { transform: translate(.25cqw, -.15cqw) rotate(2deg); } 75% { transform: translate(-.25cqw, .15cqw) rotate(-2deg); } }
+@keyframes lrTremble2 { 0%, 100% { transform: scale(1.03); } 25% { transform: translate(.5cqw, -.3cqw) rotate(5deg) scale(1.06); } 75% { transform: translate(-.5cqw, .3cqw) rotate(-5deg) scale(1.06); } }
+@keyframes lrBoomOut { 0% { opacity: 1; transform: scale(1.25); } 100% { opacity: 0; transform: scale(1.9); } }
+/* BOOM: a fiery star, dark smoke, the flash */
+.lr .kab { position: absolute; z-index: 6; aspect-ratio: 1; opacity: 0; transform: translate(-50%, -50%) scale(.2);
+  clip-path: polygon(50% 0, 59% 30%, 85% 10%, 72% 38%, 100% 42%, 74% 56%, 94% 82%, 63% 70%, 56% 100%, 45% 72%, 18% 92%, 30% 62%, 0 58%, 26% 44%, 8% 18%, 38% 30%);
+  background: radial-gradient(circle, #fff 0, #fff3a0 16%, #ff9a2e 38%, #ff4a1f 62%, #d81b3c 80%); }
+.lr .kab { animation: lrKab .7s cubic-bezier(.2,.9,.3,1) 3.3s forwards; }
+@keyframes lrKab { 0% { opacity: 1; transform: translate(-50%, -50%) scale(.2) rotate(0); } 30% { opacity: 1; transform: translate(-50%, -50%) scale(.95) rotate(12deg); } 70% { opacity: 0; transform: translate(-50%, -50%) scale(1.15) rotate(20deg); } 100% { opacity: 0; } }
+.lr .smoke { position: absolute; width: 0; height: 0; z-index: 6; }
+.lr .smoke i { position: absolute; left: -6cqw; top: -6cqw; width: 12cqw; height: 12cqw; border-radius: 50%; opacity: 0; background: radial-gradient(circle at 40% 35%, #8f88a8, #4a4462 58%, rgba(60,54,82,0) 72%); }
+.lr.ph .smoke i { left: -12cqw; top: -12cqw; width: 24cqw; height: 24cqw; }
+.lr .smoke i { animation: lrPuff 1.3s ease-out 3.3s forwards; }
+@keyframes lrPuff { 0% { opacity: 1; transform: translate(0, 0) scale(.3); } 30% { opacity: .95; } 100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(calc(var(--s) * 1.7)); } }
+.lr .ttl { top: 20cqw; text-shadow: 0 .55cqw 0 #8a6a0a, 0 0 .2cqw #3a2a00, 0 .4cqw 2.4cqw rgba(10,4,20,.85), 0 0 4cqw rgba(245,197,24,.5); }
+.lr.ph .ttl { top: 52cqw; text-shadow: 0 1cqw 0 #8a6a0a, 0 .8cqw 4cqw rgba(10,4,20,.85), 0 0 6cqw rgba(245,197,24,.5); }
+.lr .ttl { animation: lrSlam .45s cubic-bezier(.2,1.2,.4,1) 3.32s both, lrShake .3s linear 3.8s; }
+.lr .flash { animation: lrFlash .5s ease-out 3.3s; }
+/* the mascots (the game's own drawings): biting their nails with their front paws, nibbling, shivering, eyes on the
+   spark; from 2.2 s, as the bomb trembles: hands over their ears, eyes screwed up, teeth gritted, sweating;
+   the boom: they jump, arms flung up, eyes and mouth wide */
+.lr .lr-m { z-index: 5; }
+.lr .lr-m .mo.sm { display: none; }
+.lr .lr-m .mo.op { opacity: 1; }
+.lr .lr-m .arm { opacity: 0; transform-box: fill-box; }
+.lr .lr-m .arm { transform-origin: 50% 6%; }
+.lr .lr-m .a-tips { transform-box: fill-box; transform-origin: 50% 100%; }
+.lr .lr-m .a-gri { opacity: 0; transform-box: fill-box; transform-origin: 50% 50%; }
+.lr .lr-m .a-swt { opacity: 0; transform-box: fill-box; transform-origin: 50% 0; }
+.lr .lr-m .a-tips { animation: lrNibble .16s ease-in-out var(--bd) 13; }
+@keyframes lrNibble { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14%) scale(1.04, .96); } }
+.lr .lr-m .a-paws { animation: lrPawsOff .16s ease-in calc(2.2s + var(--bd)) forwards; }
+@keyframes lrPawsOff { to { opacity: 0; transform: translateY(6px); } }
+.lr .lr-m .arm.l { animation: lrEarL .24s cubic-bezier(.3,1.4,.5,1) calc(2.2s + var(--bd)) forwards, lrFlingL .3s cubic-bezier(.3,1.5,.5,1) 3.3s forwards; }
+.lr .lr-m .arm.r { animation: lrEarR .24s cubic-bezier(.3,1.4,.5,1) calc(2.2s + var(--bd)) forwards, lrFlingR .3s cubic-bezier(.3,1.5,.5,1) 3.3s forwards; }
+@keyframes lrEarL { from { opacity: 1; transform: rotate(40deg); } to { opacity: 1; transform: translateX(var(--ex)) rotate(166deg); } }
+@keyframes lrEarR { from { opacity: 1; transform: rotate(-40deg); } to { opacity: 1; transform: translateX(calc(-1 * var(--ex))) rotate(-166deg); } }
+@keyframes lrFlingL { from { opacity: 1; transform: translateX(var(--ex)) rotate(166deg); } to { opacity: 1; transform: rotate(125deg); } }
+@keyframes lrFlingR { from { opacity: 1; transform: translateX(calc(-1 * var(--ex))) rotate(-166deg); } to { opacity: 1; transform: rotate(-125deg); } }
+.lr .lr-m .lid { animation: mscBlink 4s var(--bl, 0s) infinite, lrSquint .14s ease-out calc(2.2s + var(--bd)) forwards, lrLidUp .08s linear 3.3s forwards; }
+@keyframes lrSquint { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes lrLidUp { from { transform: scaleY(1); } to { transform: scaleY(0); } }
+.lr .lr-m .a-shut { opacity: 0; }
+.lr .lr-m .a-shut { animation: lrOn .01s linear calc(2.3s + var(--bd)) forwards, lrOff .01s linear 3.3s forwards; }
+.lr .lr-m .a-gri { animation: lrGri .14s ease-out calc(2.2s + var(--bd)) forwards, lrOff .01s linear 3.3s forwards; }
+@keyframes lrGri { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+.lr .lr-m .a-swt { animation: lrSweat .55s ease-in calc(1.1s + var(--bd)) 4, lrOff .01s linear 3.3s forwards; }
+@keyframes lrSweat { 0% { opacity: 0; transform: translateY(0) scale(.5); } 25% { opacity: 1; transform: translateY(0) scale(1); } 100% { opacity: 0; transform: translateY(14px) scale(.9); } }
+.lr .lr-m > .msc .bod { animation: lrShiver .1s linear var(--bd) 32; }
+@keyframes lrShiver { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(1.6%); } }
+.lr .lr-m { animation: lrJump .55s cubic-bezier(.2,.8,.4,1) 3.3s; }
+@keyframes lrJump { 0% { transform: none; } 40% { transform: translateY(-38%) scale(1.04, .96); } 100% { transform: none; } }
+.lr .lr-m .mo.op { animation: lrOff .01s linear calc(2.2s + var(--bd)) forwards; }
+.lr .lr-m .mo.big { animation: lrJaw .3s cubic-bezier(.3,1.6,.5,1) 3.3s both; }
+.lr .lr-m .bod > g:not([class]) { animation: lrEyes .25s cubic-bezier(.3,1.6,.5,1) 3.3s both; }
+

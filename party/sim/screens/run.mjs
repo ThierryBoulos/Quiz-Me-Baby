@@ -85,14 +85,16 @@ for (let t = 0; ; t++) {
 const TV_MEASURE = () => {
   const st = document.querySelector(".tv-stage"); if (!st) return ["no stage"];
   const S = st.getBoundingClientRect(), k = S.width / 1280, bad = [];
-  /* the night's intro covers the whole stage: what's behind it doesn't show */
-  const scope = st.querySelector(".night-intro") || st;
+  /* the night's intro covers the whole stage: what's behind it doesn't show (and the last round, under the scores bar: 2 Dec) */
+  const scope = st.querySelector(".night-intro, .lr-tv") || st;
   /* not part of the layout: lights, effects, celebrations, the plane that flies off the
      airport board, the split-flap letters' halves */
   /* (What Do You See?'s picture is enlarged inside its frame on purpose, the frame cropping it: the frame is checked, not the picture) */
   /* (and the points flying up into the totals: they pass over whatever lies between, as in every game) */
   /* (and the openings: the curtains slide off the stage and the spotlights reach past it, on purpose, then go: 28 Nov) */
-  const skip = (el) => el.closest(".op-curtains,.op-lights,.msc-walk,.moment,.rider,.rider-tpl,.fly-many,.peek,.hud-plus,.fly,.tv-glow,.confetti,.confetti-late,.win-flash,.win-ring,.lead-banner,.tv-cover,[aria-hidden=\"true\"] svg,.mq-beam,.mq-world,.mq-dust,.mq-floor,.ko-deco,.ko-m .cone,.ko-conf,.plane-ico,.lectern-spot,.see-frame img,.fool-flap-b")
+  /* (and the last round's background, fuse and bomb, and its title while it slams in from big: last:k and lastph:k
+     check the title at rest: 2 Dec) */
+  const skip = (el) => el.closest(".lr .bgA,.lr .lr-up,.lr .flash,.lr:not(.still) .ttl,.op-curtains,.op-lights,.msc-walk,.moment,.rider,.rider-tpl,.fly-many,.peek,.hud-plus,.fly,.tv-glow,.confetti,.confetti-late,.win-flash,.win-ring,.lead-banner,.tv-cover,[aria-hidden=\"true\"] svg,.mq-beam,.mq-world,.mq-dust,.mq-floor,.ko-deco,.ko-m .cone,.ko-conf,.plane-ico,.lectern-spot,.see-frame img,.fool-flap-b")
     || (el.tagName === "svg" && el.closest("svg") !== el);
   const name = (el) => (el.className && typeof el.className === "string" ? "." + el.className.trim().split(/\s+/).slice(0, 3).join(".") : el.tagName.toLowerCase()) + ' "' + (el.textContent || "").trim().slice(0, 40) + '"';
   for (const el of scope.querySelectorAll("*")) {
@@ -156,9 +158,9 @@ const PHONE_MEASURE = () => {
   const side = document.querySelector(".screen.split > .side");
   if (side && getComputedStyle(side).display !== "contents" && side.scrollHeight > side.clientHeight + 3) bad.push("SIDE " + (side.scrollHeight - side.clientHeight) + "px below the left column");
   const name = (el) => (el.className && typeof el.className === "string" ? "." + el.className.trim().split(/\s+/).slice(0, 3).join(".") : el.tagName.toLowerCase()) + ' "' + (el.textContent || "").trim().slice(0, 40) + '"';
-  /* (the night's intro, or a window over the setup (Timers, Repeat a theme): only it shows, so only it counts) */
-  const cover = document.querySelector(".night-intro, [role=dialog][aria-modal=true]");
-  const skip = (el) => el.closest(".confetti,.confetti-back,.win-flash,.win-ring,.ko-deco,.ko-m .cone,.ko-conf,svg *,canvas,.face.back,.plane-ico,.lectern-spot,.see-frame img,.fool-flap-b") || (cover && !cover.contains(el)) || [...(function* () { for (let e = el; e; e = e.parentElement) yield e; })()].some((e) => getComputedStyle(e).position === "sticky");
+  /* (the night's intro, a window over the setup (Timers, Repeat a theme), or the last round with no TV (2 Dec): only it shows, so only it counts) */
+  const cover = document.querySelector(".night-intro, .lr-ph, [role=dialog][aria-modal=true]");
+  const skip = (el) => el.closest(".lr .bgA,.lr .lr-up,.lr .flash,.lr:not(.still) .ttl,.confetti,.confetti-back,.win-flash,.win-ring,.ko-deco,.ko-m .cone,.ko-conf,svg *,canvas,.face.back,.plane-ico,.lectern-spot,.see-frame img,.fool-flap-b") || (cover && !cover.contains(el)) || [...(function* () { for (let e = el; e; e = e.parentElement) yield e; })()].some((e) => getComputedStyle(e).position === "sticky");
   const scroller = (el) => { for (let e = el.parentElement; e; e = e.parentElement) { const cs = getComputedStyle(e); if (/(auto|scroll|hidden|clip)/.test(cs.overflowX)) return e; } return null; };
   for (const el of document.querySelectorAll("main *")) {
     if (skip(el)) continue; const cs = getComputedStyle(el); if (cs.visibility === "hidden" || cs.display === "none" || +cs.opacity === 0 || cs.position === "fixed") continue;
@@ -260,8 +262,8 @@ const page = async (j, opt) => {
 
 if (want("tv")) {
   /* (the lobby: a filter matching one team count runs them all) */
-  const lobbies = [2, 3, 4, 5, 8].map((t) => `lobby:${t}`), kicks = [2, 3, 8].map((t) => `kick:${t}`);
-  const jobs = [...(lobbies.some(match) ? lobbies : []), ...(kicks.some(match) ? kicks : []), ...inPlay.map((k) => `tv:${k}`)].map((h) => ({ id: "tv " + h, hash: h, key: h.replace(/^tv:/, "") }));
+  const lobbies = [2, 3, 4, 5, 8].map((t) => `lobby:${t}`), kicks = [2, 3, 8].map((t) => `kick:${t}`), lasts = [2, 3, 5, 8].map((t) => `last:${t}`);
+  const jobs = [...(lobbies.some(match) ? lobbies : []), ...(kicks.some(match) ? kicks : []), ...(lasts.some(match) ? lasts : []), ...inPlay.map((k) => `tv:${k}`)].map((h) => ({ id: "tv " + h, hash: h, key: h.replace(/^tv:/, "") }));
   mkdirSync(join(out, "tv"), { recursive: true });
   await pool(jobs, 5, async (j) => {
     const { ctx, p } = await page(j, { viewport: { width: 1440, height: 900 } });
@@ -294,7 +296,7 @@ if (want("phones")) {
   for (const [dev, w, h] of PHONES) for (const s of setupJobs)
     jobs.push({ id: `${dev} ${s}`, hash: s, key: s, dev, w, h });
   /* the lobby's new phone screens (28 Nov): the captain's mascot pick, and Pick a side, with 2 and 8 teams */
-  for (const [dev, w, h] of PHONES) for (const s of ["pick:2", "pick:4", "pick:8", "side:2", "side:4", "side:8", "panel:host", "panel:host:sound", "panel:host:host", "panel:cap", "panel:cap:host", "panel:many", "panel:many:host", "agree:a", "agree:b", "kickph:2", "kickph:8"].filter((x) => !filter || match(x)))
+  for (const [dev, w, h] of PHONES) for (const s of ["pick:2", "pick:4", "pick:8", "side:2", "side:4", "side:8", "panel:host", "panel:host:sound", "panel:host:host", "panel:cap", "panel:cap:host", "panel:many", "panel:many:host", "agree:a", "agree:b", "kickph:2", "kickph:8", "lastph:2", "lastph:3", "lastph:5", "lastph:8"].filter((x) => !filter || match(x)))
     jobs.push({ id: `${dev} ${s}`, hash: s, key: s, dev, w, h });
   for (const [dev] of PHONES) mkdirSync(join(out, dev), { recursive: true });
   await pool(jobs, 7, async (j) => {

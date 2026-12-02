@@ -43,6 +43,8 @@ import { LOSERS_SCREENS, LosersTv } from "./LosersPick";
 import { FinalShowTv, useFinalShow } from "./FinalShow";
 import { KickoffTv, useKickoff } from "./Kickoff";
 import { OpeningHold } from "./Opening";
+import { LastRoundTv, useLastRound } from "./LastRound";
+import { lastGame2, lastId } from "@/lib/lastRound";
 import { withThemes } from "./gameCheers";
 /* the buzzer games' questions, 2 teams: the team that buzzes peeks (not a lock-in) */
 export const BUZZ_TV = ["seeQ", "dishQ", "airportQ"];
@@ -131,6 +133,8 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
   const lb = useLeaderboard(join?.code, pub.screen, isResult2(pub.screen), /Intro$/.test(pub.screen) || pub.screen === "losersPick", pub.teams.map((t, i) => ({ name: t.name, score: t.score, color: MANY_COLORS[i] })));
   /* the kick-off show, once, as the night's plan first comes up right after Start (components/Kickoff.tsx, 1 Dec) */
   const ko = useKickoff(join?.code, !!pub.intro);
+  /* the last round, once, as the night's last game opens: after the leaderboard, before its opening (components/LastRound.tsx, 2 Dec) */
+  const lr = useLastRound(lastId(join?.code, pub.screen + pub.r, pub.teams.map((t) => t.score)), lastGame2(pub), !!lb || !!pub.intro || ko);
   /* the winner's moment first (components/FinalShow.tsx, 30 Nov, the owner), then the final screen as it was */
   const fs = useFinalShow(join?.code ? `${join.code}:${pub.step}` : null, pub.screen === "final" && (pub.winner === 0 || pub.winner === 1), () => { setAfterFs(true); setRecap(true); });
   /* (after the moment: straight into the chart, no winner's sign again: the owner, 30 Nov) */
@@ -141,7 +145,7 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
   return (
     /* nothing on the TV can be selected or copied */
     <TwoTeamTv.Provider value={true}>
-    <OpeningHold.Provider value={!!pub.intro || ko}>
+    <OpeningHold.Provider value={!!pub.intro || ko || lr.hold}>
     <div ref={root} className="relative flex flex-col h-full noselect" onCopy={(e) => e.preventDefault()} onContextMenu={(e) => e.preventDefault()}>
       {/* the tracker, always: Classic's HUD */}
       <Hud pub={pub} size="tv" shown={shown} code={join?.code} />
@@ -167,6 +171,7 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
         : /Reveal$/.test(pub.screen) && pub.screen !== "majorityReveal" && pub.screen !== "foolReveal" ? (pub.reveal?.w === "none" ? { k: "none" } : pub.reveal?.w === "tie" ? { k: "all" } : null) : null} />
       {/* the night's intro, before the first round: the plan, until Let's go */}
       {ko && <KickoffTv teams={pub.teams.map((t, i) => ({ name: t.name, color: MANY_COLORS[i] }))} />}
+      {lr.show && <LastRoundTv teams={pub.teams.map((t, i) => ({ name: t.name, score: t.score, color: MANY_COLORS[i] }))} />}
       {pub.intro && <NightIntroTv intro={pub.intro} who={pub.intro.go != null ? `${pub.captains?.[pub.intro.go as 0 | 1] || "The captain"} starts the game` : `${host || "The host"} starts the game`} />}
 
       <FitBody className={"flex-1 flex flex-col items-center justify-center text-center enter " + (pub.screen === "ask" || pub.screen === "steal" ? "gap-4 spot rounded-[32px] relative isolate overflow-hidden " + (pub.turn === 1 ? "b" : "a") : pub.screen === "final" && recap ? "gap-3 recap-on" : "gap-6")} key={bodyKey}>
