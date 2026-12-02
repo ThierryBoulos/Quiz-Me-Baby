@@ -228,7 +228,7 @@
      "status": "made"
     }
    ],
-   "picked": null,
+   "picked": "i",
    "owner_note": "be more creative, dont think we need drumrolls... (2 Dec)",
    "disliked": [
     "a",
@@ -236,8 +236,7 @@
     "d",
     "e",
     "f"
-   ],
-   "open": "new options G, H, I, no drumrolls (2 Dec)"
+   ]
   },
   {
    "id": "s-curtain",
@@ -624,16 +623,49 @@
       }
      ],
      "status": "made"
+    },
+    {
+     "k": "h",
+     "make": "A short comic 'boing' of a loose spring going down, cartoon wrong answer, playful, dry studio",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 14:58",
+       "make": "A short comic 'boing' of a loose spring going down, cartoon wrong answer, playful, dry studio",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.67,
+       "credits": 20
+      }
+     ],
+     "status": "made"
+    },
+    {
+     "k": "i",
+     "make": "Two quick descending xylophone notes, a cheeky 'uh-oh', light and playful, short",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 14:58",
+       "make": "Two quick descending xylophone notes, a cheeky 'uh-oh', light and playful, short",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.23,
+       "credits": 20
+      }
+     ],
+     "status": "made"
     }
    ],
    "picked": "e",
    "disliked": [
     "c",
-    "d"
+    "d",
+    "g"
    ],
    "use": "E and F take turns, with a third one for the cycle (the owner, 2 Dec: wrong answer 1, 2 and 3)",
    "owner_note": "can we keep both E and F and alternate? can you also come up with an additional one? so wrong answer 1, 2 and 3 (2 Dec)",
-   "open": "option G: the third in the cycle with E and F (2 Dec)"
+   "open": "the third one for the cycle with E and F: H or I (2 Dec, G out)"
   },
   {
    "id": "s-nobody",
@@ -2052,11 +2084,59 @@
       }
      ],
      "status": "made"
+    },
+    {
+     "k": "j",
+     "make": "A single crisp sheet of paper given a quick shake, a short dry rattle, close, nothing else",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 14:58",
+       "make": "A single crisp sheet of paper given a quick shake, a short dry rattle, close, nothing else",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.93,
+       "credits": 20
+      }
+     ],
+     "status": "made"
+    },
+    {
+     "k": "k",
+     "make": "A certificate on thick paper flicked once, a soft paper snap and rustle, short and simple",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 14:58",
+       "make": "A certificate on thick paper flicked once, a soft paper snap and rustle, short and simple",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.85,
+       "credits": 20
+      }
+     ],
+     "status": "made"
+    },
+    {
+     "k": "l",
+     "make": "Paper confetti tossed from a hand, a light dry rattle falling for a second, simple, no music",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-02 14:58",
+       "make": "Paper confetti tossed from a hand, a light dry rattle falling for a second, simple, no music",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.04,
+       "credits": 20
+      }
+     ],
+     "status": "made"
     }
    ],
    "picked": null,
-   "owner_note": "something soft, but not this (2 Dec, on D and F)",
-   "open": "new soft options G, H, I (2 Dec)",
+   "owner_note": "something simple.... like a paper rattle (2 Dec)",
+   "open": "J, K, L: a paper rattle, simple (2 Dec)",
    "disliked": [
     "d",
     "f"
@@ -2893,9 +2973,8 @@
      "status": "made"
     }
    ],
-   "picked": null,
-   "owner_note": "Option D, but it still has sounds of people in the background, without those... (2 Dec)",
-   "open": "D cleaned (G) and two new ones, mechanism only (H, I) (2 Dec)"
+   "picked": "h",
+   "owner_note": "Option D, but it still has sounds of people in the background, without those... (2 Dec)"
   },
   {
    "id": "s-pin",
