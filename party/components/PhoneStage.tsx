@@ -60,7 +60,8 @@ export function PhoneMoments2({ pub }: { pub: Pub }) {
   const k0 = useMascot(0), k1 = useMascot(1), key = pub.screen + pub.r + (pub.turn ?? "") + (pub.qid ?? "");
   const m = pub.paused ? null : moment2(pub, k0, k1);
   /* a game's result: its winner marches (both, tied) */
-  const w = SUMMARY2(pub.screen) && !pub.paused ? (pub.summary?.winner === 0 || pub.summary?.winner === 1 ? [pub.summary.winner] : [0, 1]) as (0 | 1)[] : [];
+  /* (not the Cocktail or Dish's: its winner's mascot has its own moment, components/DishBar.tsx, 2 Dec) */
+  const w = SUMMARY2(pub.screen) && !pub.paused && pub.screen !== "dishSummary" ? (pub.summary?.winner === 0 || pub.summary?.winner === 1 ? [pub.summary.winner] : [0, 1]) as (0 | 1)[] : [];
   const mine = useContext(MyTeam);
   /* a game's opening: a round's intro (the spotlights), a mini-game's (the curtains) */
   const open = pub.paused ? null : pub.screen === "roundIntro" ? "lights" : /Intro$/.test(pub.screen) && pub.mini ? "curtains" : null;
@@ -80,7 +81,7 @@ export function momentMany(pub: PubMany): Moment | null {
 }
 export function PhoneMomentsMany({ pub }: { pub: PubMany }) {
   const picks = useMascotPicks(), g = pub.game, key = pub.screen + (g?.key ?? "") + (g?.leg ?? "") + (pub.qid ?? "");
-  const w = pub.screen === "summary" && pub.summary && !pub.paused ? shown(pub).filter((t) => pub.summary!.places?.[t.i] === 1) : [];
+  const w = pub.screen === "summary" && pub.summary && !pub.paused && g?.key !== "dish" ? shown(pub).filter((t) => pub.summary!.places?.[t.i] === 1) : [];
   /* (the number your top bar shows: this game's points during a game (not a share or Sudden Death), else the night's) */
   const mine = useContext(MyTeam), inGame = !!g && g.key !== "sudden" && g.key !== "comeback" && !!g.pts && !g.shares && pub.screen !== "summary";
   const v = mine == null ? null : inGame ? g!.pts[mine] : pub.teams[mine]?.score;
