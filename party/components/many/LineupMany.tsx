@@ -9,6 +9,7 @@ import type { FreshLeft } from "@/lib/freshLeft";
    four games that work for any number of teams). */
 import { useEffect, useMemo, useState } from "react";
 import { adoptDraft, useDraft, useDraftHost } from "@/lib/setupDraft";
+import { sendQuiet } from "@/lib/supabase";
 import type { TvShare } from "@/lib/game";
 import { NO_PICKS, Picker, pickSummary, type Picks } from "../Picker";
 import { TvSettings } from "../TvSettings";
@@ -121,6 +122,8 @@ export function SetupMany({ busy, why, k, onStart, code, tv, left, repeatOpen: o
   /* standard rounds: one theme each, 1 to 14, played two at a time (the default night is the same as before: six) */
   const [rounds, setRounds] = useDraft(code, "many.rounds", 6);
   const [comeback, setComeback] = useDraft(code, "many.comeback", true);
+  /* the switch goes to the TV, for How to Play on every phone in the lobby (2 Dec, as with two teams) */
+  useEffect(() => { const t = setTimeout(() => { void sendQuiet(code, "setup", { comeback }).catch(() => {}); }, 600); return () => clearTimeout(t); }, [code, comeback]);
   /* the losers pick (30 Nov, the owner): on, only the counts; the losing team picks each game */
   const [losers, setLosers] = useDraft(code, "many.losers", false);
   const [lGames, setLGames] = useDraft(code, "many.lGames", 6), [lRounds, setLRounds] = useDraft(code, "many.lRounds", 4);

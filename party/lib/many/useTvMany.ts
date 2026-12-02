@@ -12,7 +12,7 @@ import { useCallback, useEffect, useRef, useState, type MutableRefObject } from 
 import { QMB, HOST_ONLY_THEMES, hostOnly, loadBank, type Bank, type Q } from "../engine";
 import { sb } from "../supabase";
 import { hostGoneNow, passArmband, phoneNote, sameHostGone } from "../handover";
-import { cleanSettings, forgetUsed, getSettings, saveSettings, USED_KEY } from "../settings";
+import { cleanSettings, forgetUsed, getSettings, saveSettings, timersOf, USED_KEY } from "../settings";
 import { cleanList, mergeCustom } from "../custom";
 import { withCustom } from "../engine";
 import { saveLobbyDraft, useLobbyShare } from "../tv/lobbyShare";
@@ -234,6 +234,21 @@ export function useTvMany(code: string, isTv: boolean, room: Room | null, member
   /* in the lobby, the TV's settings, its own questions and the host's setup go to the host's phone, as with two teams */
   useLobbyShare(code, isTv, room?.status, { lastSecret, stamp: () => (lastAt.current = Math.max(Date.now(), lastAt.current + 1)) });
   useFreshLeftShare(code, isTv, room?.status, (left) => { void lobbyWrite({ left }); });
+  /* the TV's timers, and whether phones that leave are flagged, in the room for every phone's How to Play (2 Dec, the
+     owner's yes; as with two teams) */
+  useEffect(() => {
+    if (!isTv || room?.status !== "lobby") return;
+    const put = () => {
+      const r = ctx.current.room; if (!r || r.status !== "lobby") return;
+      const tm = timersOf(getSettings()), fa = getSettings().flagAway;
+      if (JSON.stringify(r.state?.timers) === JSON.stringify(tm) && r.state?.flagAway === fa) return;
+      void lobbyWrite({ timers: tm, flagAway: fa }).then(() => {}, () => {});
+    };
+    const t = setTimeout(put, 400);
+    const onStorage = (e: StorageEvent) => { if (!e.key || e.key.startsWith("qmb.party.")) put(); };
+    window.addEventListener("qmb:settings", put); window.addEventListener("storage", onStorage);
+    return () => { clearTimeout(t); window.removeEventListener("qmb:settings", put); window.removeEventListener("storage", onStorage); };
+  }, [isTv, room?.status, code, lobbyWrite]);
   const soon = useRef<ReturnType<typeof setTimeout> | null>(null);
   const publishRef = useRef<() => void>(() => {});
   const heard = useRef<{ screen: string; won: boolean; hint?: boolean } | null>(null);   // the screen the TV last made its sound for
@@ -383,6 +398,11 @@ export function useTvMany(code: string, isTv: boolean, room: Room | null, member
     /* the lobby */
     if (room.status === "lobby") {
       if (a.kind === "setup" && a.payload.teams != null && from?.role === "host") { await setTeams(code, room.state || {}, members, Number(a.payload.teams)); return; }
+      /* The Comeback's switch into the lobby's state, for How to Play on every phone (2 Dec) */
+      if (a.kind === "setup" && typeof a.payload.comeback === "boolean" && from?.role === "host") {
+        if (room.state?.comeback !== a.payload.comeback) await lobbyWrite({ comeback: a.payload.comeback });
+        return;
+      }
       /* the host changes this TV's settings from their phone, or keeps their setup here (as with two teams) */
       if (a.kind === "setup" && (a.payload.settings || a.payload.forgetPlayed || a.payload.draft) && from?.role === "host") {
         if (a.payload.settings) saveSettings(cleanSettings(a.payload.settings));

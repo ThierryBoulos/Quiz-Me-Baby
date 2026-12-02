@@ -112,7 +112,7 @@ export function Setup({ onStart, busy, ready, why, isHost = false, code, tv, tim
   /* lifelines on or off for the night (the owner, 15 Nov: useless on a mini-game night) */
   const [lifelines, setLifelines] = useDraft<boolean>(code, "two.lifelines", false);   // (off to start with: the owner, 16 Nov)
   /* the switch goes to the TV (or the phone running the game), for How to Play on every phone in the lobby (30 Nov) */
-  useEffect(() => { const t = setTimeout(() => { void sendQuiet(code, "setup", { lifelines }).catch(() => {}); }, 600); return () => clearTimeout(t); }, [code, lifelines]);
+  useEffect(() => { const t = setTimeout(() => { void sendQuiet(code, "setup", { lifelines, comeback }).catch(() => {}); }, 600); return () => clearTimeout(t); }, [code, lifelines, comeback]);
   const [note, setNote] = useState<string | null>(null);
   /* the host's advanced options: hand-picked questions, a difficulty per theme */
   const [picks, setPicks] = useDraft<Picks>(code, "picks", NO_PICKS);

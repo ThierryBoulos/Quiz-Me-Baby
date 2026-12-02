@@ -16,6 +16,7 @@ import { Confetti, Hud, usePreload } from "@/components/GameParts";
 import { noteTvTime, useServerClock } from "@/components/Clock";
 import { LIVE_LINES, pubCount, tapTimes } from "@/lib/liveLines";
 import { Rules } from "@/components/Rules";
+import { RoomTimers } from "@/components/Secs";
 import { Setup } from "@/components/Setup";
 import { iso, type Pub } from "@/lib/game";
 import { ensureSession, rpc, sb, sendAction } from "@/lib/supabase";
@@ -701,8 +702,14 @@ export default function PhoneRoom() {
           <MqStage />
           <div className="screen !max-w-[720px]">
             <MqTop onBack={() => setRules(false)} eyebrow="How to play" title="How the night works" />
-            <p className="text-13 text-[var(--color-ink-2)] -mt-2">Times below are the defaults; the {noTv ? "host" : "TV"}&rsquo;s Settings can change them.</p>
-            <Rules noTv={noTv} lifelines={typeof room.state?.lifelines === "boolean" ? room.state.lifelines : readDraft(code).at ? readDraft(code).v["two.lifelines"] === true : undefined} />
+            {/* (only until the TV's own timers are in the room: then the times below are the night's: 2 Dec) */}
+            {!room.state?.timers && <p className="text-13 text-[var(--color-ink-2)] -mt-2">Times below are the defaults; the {noTv ? "host" : "TV"}&rsquo;s Settings can change them.</p>}
+            {/* (the night's timers, The Comeback and flagging as the TV has them: 2 Dec, the owner's yes) */}
+            <RoomTimers.Provider value={(room.state?.timers as Partial<import("@/lib/settings").Settings> | undefined) ?? null}>
+            <Rules noTv={noTv} lifelines={typeof room.state?.lifelines === "boolean" ? room.state.lifelines : readDraft(code).at ? readDraft(code).v["two.lifelines"] === true : undefined}
+              comeback={typeof room.state?.comeback === "boolean" ? room.state.comeback : readDraft(code).at ? readDraft(code).v[(many ? "many" : "two") + ".comeback"] !== false : undefined}
+              flag={typeof room.state?.flagAway === "boolean" ? room.state.flagAway : undefined} />
+            </RoomTimers.Provider>
             <button className="btn btn-gold btn-lg btn-block" onClick={() => setRules(false)}>Back to the lobby</button>
           </div>
         </div>)}

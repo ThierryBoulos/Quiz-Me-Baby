@@ -220,7 +220,7 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
   /* The lobby's team names and who's away, as this TV last wrote them. Two writes a beat apart (both
      captains naming their teams in the same second) must each build on the other, not on a room the
      push hasn't brought back yet: on 20 Oct the second name overwrote the first. */
-  const lobbyMine = useRef<{ teamNames?: [string, string]; teamMascots?: (number | null)[]; away?: string[]; timers?: Partial<Settings>; left?: FreshLeft; lifelines?: boolean; notv?: true }>({});
+  const lobbyMine = useRef<{ teamNames?: [string, string]; teamMascots?: (number | null)[]; away?: string[]; timers?: Partial<Settings>; flagAway?: boolean; comeback?: boolean; left?: FreshLeft; lifelines?: boolean; notv?: true }>({});
   useKeepNoTv(lobbyMine);
   /* (and the newest stamp: a lobby write made before the TV has read back its own Play again must not carry the old one, which the phones would take for an old room) */
   const lobbyState = (room: Room) => ({ ...room.state, ...lobbyMine.current, pubAt: Math.max(Number(room.state?.pubAt) || 0, lastAt.current) || undefined });
@@ -1470,10 +1470,13 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
     }
     /* the night's lifelines switch, from whoever sets the night up (the host; with no host, the captain starting it), into
        the lobby's state, for How to Play on every phone (30 Nov, the owner) */
-    if (a.kind === "setup" && typeof a.payload.lifelines === "boolean" && room.status === "lobby"
+    if (a.kind === "setup" && (typeof a.payload.lifelines === "boolean" || typeof a.payload.comeback === "boolean") && room.status === "lobby"
       && (from?.role === "host" || (!members.some((m) => m.role === "host") && starter(members)?.user_id === a.user_id))) {
-      const ll = a.payload.lifelines;
-      if (room.state?.lifelines !== ll) { lobbyMine.current.lifelines = ll; void sb().from("rooms").update({ state: { ...lobbyState(room), lifelines: ll } }).eq("code", code).then(() => {}); }
+      /* (and The Comeback's switch, the same way: 2 Dec) */
+      const patch: { lifelines?: boolean; comeback?: boolean } = {};
+      if (typeof a.payload.lifelines === "boolean" && room.state?.lifelines !== a.payload.lifelines) patch.lifelines = a.payload.lifelines;
+      if (typeof a.payload.comeback === "boolean" && room.state?.comeback !== a.payload.comeback) patch.comeback = a.payload.comeback;
+      if (Object.keys(patch).length) { Object.assign(lobbyMine.current, patch); void sb().from("rooms").update({ state: { ...lobbyState(room), ...patch } }).eq("code", code).then(() => {}); }
       return;
     }
     if (a.kind === "setup" && (a.payload.settings || a.payload.forgetPlayed || a.payload.draft) && room.status === "lobby" && from?.role === "host") {
@@ -1559,10 +1562,10 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
     if (!isTv || status !== "lobby") return;
     const put = () => {
       const r = ctx.current.room; if (!r || r.status !== "lobby") return;
-      const tm = timersOf(getSettings());
-      if (JSON.stringify(r.state?.timers) === JSON.stringify(tm)) return;
-      lobbyMine.current.timers = tm;
-      void sb().from("rooms").update({ state: { ...lobbyState(r), timers: tm } }).eq("code", code).then(() => {});
+      const tm = timersOf(getSettings()), fa = getSettings().flagAway;   // (and whether phones that leave are flagged: How to Play, 2 Dec)
+      if (JSON.stringify(r.state?.timers) === JSON.stringify(tm) && r.state?.flagAway === fa) return;
+      lobbyMine.current.timers = tm; lobbyMine.current.flagAway = fa;
+      void sb().from("rooms").update({ state: { ...lobbyState(r), timers: tm, flagAway: fa } }).eq("code", code).then(() => {});
     };
     const t = setTimeout(put, 400);
     /* (changed on the Settings page in another tab of the TV too: its "storage" event, as the lobby share listens for:
