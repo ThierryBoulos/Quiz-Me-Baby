@@ -57,6 +57,7 @@ import { GameEndReact } from "../Reactions";
 import { LeaderboardPhone, useLeaderboard } from "../Leaderboard";
 import { LOSERS_SCREENS, LosersPhone } from "../LosersPick";
 import { FinalShowPhone, useFinalShow } from "../FinalShow";
+import { StandoffPhoneShow, useStandoff } from "../Standoff";
 import { PhoneMomentsMany, PhonePeeks } from "../PhoneStage";
 import { AwardShelf } from "../AwardShelf";
 import { reactScreenMany } from "@/lib/react";
@@ -139,12 +140,18 @@ function FinalMany({ pub, code }: { pub: PubMany; code: string }) {
   if (!on) return null;
   return <FinalShowPhone teams={pub.teams.map((t) => ({ name: t.name, score: t.score, color: t.color }))} order={order} />;
 }
+/* sudden death's standoff, with no TV, on every phone, once, before the card, after the leaderboard (components/Standoff.tsx) */
+function SuddenMany({ pub, code, wait }: { pub: PubMany; code: string; wait: boolean }) {
+  const noTv = useNoTv(), g = pub.game, tied = g?.key === "sudden" ? g.only ?? [] : [];
+  const on = useStandoff(code + ":sdm", noTv && pub.screen === "intro" && g?.key === "sudden" && tied.length > 1 && !pub.intro && !wait);
+  return on ? <StandoffPhoneShow teams={pub.teams.map((t) => ({ name: t.name, color: t.color, score: t.score }))} tied={tied} /> : null;
+}
 export function PhoneMany(p: { pub: PubMany; me: Member; code: string; members?: Member[] }) {
   const lb = useLeaderboard(p.code, p.pub.screen, p.pub.screen === "summary", p.pub.screen === "intro", p.pub.teams);
   return <>{p.pub.losers && !p.pub.intro && LOSERS_SCREENS.includes(p.pub.screen)
     ? <LosersPhone L={p.pub.losers} teams={p.pub.teams} mine={p.me.team as number | null} captain={p.me.role === "captain"} deadline={p.pub.deadline} left={p.pub.left}
         send={(move) => sendAction(p.code, "next", { move, step: p.pub.step, on: p.pub.screen })} />
-    : <PhoneManyBody {...p} />}<GameEndReact on={reactScreenMany(p.pub.screen) && p.me.role !== "host"} k={p.pub.screen + ":" + p.pub.step} code={p.code} reacts={p.pub.reacts} /><LeaderboardPhone rows={lb} /><FinalMany pub={p.pub} code={p.code} /><PhoneMomentsMany pub={p.pub} /></>;
+    : <PhoneManyBody {...p} />}<GameEndReact on={reactScreenMany(p.pub.screen) && p.me.role !== "host"} k={p.pub.screen + ":" + p.pub.step} code={p.code} reacts={p.pub.reacts} /><LeaderboardPhone rows={lb} /><SuddenMany pub={p.pub} code={p.code} wait={!!lb} /><FinalMany pub={p.pub} code={p.code} /><PhoneMomentsMany pub={p.pub} /></>;
 }
 function PhoneManyBody({ pub, me, code, members = [] }: { pub: PubMany; me: Member; code: string; members?: Member[] }) {
   const host = me.role === "host", cap = me.role === "captain", mine = me.team as number | null;

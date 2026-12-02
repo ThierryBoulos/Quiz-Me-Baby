@@ -36,6 +36,7 @@ import { Kickoff } from "@/components/Kickoff";
 import { LeadTwerk } from "@/components/LeadTwerk";
 import { Halftime } from "@/components/Halftime";
 import { ComebackShowScreen, ComebackShowTv } from "@/components/ComebackShow";
+import { Standoff, StandoffPhoneShow } from "@/components/Standoff";
 import type { Pub } from "@/lib/game";
 import { AgreeCard } from "@/components/PhoneGame";
 
@@ -135,6 +136,14 @@ export default function Screens() {
     const k = Number(mode[1] || 2), ms = Number(mode[2] || 6000), tie = mode[3] === "t";
     const teams = Array.from({ length: k }, (_, t) => ({ name: t % 2 ? "MMMMMMMMMMMMMM" : "WWWWWWWWWWWWWW", color: MANY_COLORS[t], score: tie && t < 3 ? 20 : 20 - t * 2 }));
     return mode[0] === "half" ? <TvStage><div className="ht-tv"><Halftime teams={teams} at={ms} /></div></TvStage> : <PhoneHalf teams={teams} ms={ms} />;
+  }
+  /* (2 Dec) sudden death's standoff, at its end: sd:n:k on the TV, sdph:n:k on a phone with no TV (n teams, the first k
+     tied at the top); the widest names */
+  if (mode[0] === "sd" || mode[0] === "sdph") {
+    const n = Number(mode[1] || 2), k = Math.min(n, Number(mode[2] || 2)), top = 40;
+    const teams = Array.from({ length: n }, (_, t) => ({ name: t % 2 ? "MMMMMMMMMMMM" : "WWWWWWWWWWWW", color: MANY_COLORS[t], score: t < k ? top : top - 3 - t * 2 }));
+    const tied = Array.from({ length: k }, (_, t) => t);
+    return mode[0] === "sd" ? <TvStage><div className="sdo-tv"><Standoff teams={teams} tied={tied} hold /></div></TvStage> : <StandoffPhoneShow teams={teams} tied={tied} hold />;
   }
   if (mode[0] === "lobby") {
     const k = Number(mode[1]);

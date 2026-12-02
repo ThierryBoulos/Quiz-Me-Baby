@@ -11,6 +11,7 @@ import { LOSERS_SCREENS, LosersTv } from "../LosersPick";
 import { FinalShowTv, useFinalShow } from "../FinalShow";
 import { KickoffTv, useKickoff } from "../Kickoff";
 import { ComebackShowTv, useComebackShow } from "../ComebackShow";
+import { StandoffTv, useStandoff } from "../Standoff";
 import { OpeningHold } from "../Opening";
 import { Bill } from "../Poster";
 import { topOf } from "@/lib/mascots";
@@ -76,6 +77,9 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
   const ko = useKickoff(join?.code, !!pub.intro);
   /* the Comeback's montage, once, as its announcement first comes up (components/ComebackShow.tsx, 2 Dec) */
   const cbs = useComebackShow(join?.code, pub.screen === "intro" && g?.key === "comeback" && !!pub.comeback?.teams.length && !pub.intro);
+  /* sudden death: the standoff, once, before the card, after the leaderboard (components/Standoff.tsx, 2 Dec) */
+  const sdTied = g?.key === "sudden" ? g.only ?? [] : [];
+  const sd = useStandoff(join?.code ? join.code + ":sdm" : null, pub.screen === "intro" && g?.key === "sudden" && sdTied.length > 1 && !pub.intro && !lb);
   /* the winner's moment first (components/FinalShow.tsx, 30 Nov, the owner); tied at the top: as before */
   const fsOrder = pub.final ? [...pub.final.order].sort((a, b) => a.place - b.place) : [];
   const fs = useFinalShow(join?.code ? `${join.code}:${pub.step}` : null, pub.screen === "final" && fsOrder.filter((o) => o.place === 1).length === 1, () => { setAfterFs(true); setRecap(true); });
@@ -89,7 +93,7 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
   const picks = useMascotPicks();
   return (
     /* nothing on the TV can be selected or copied */
-    <OpeningHold.Provider value={!!pub.intro || ko}>
+    <OpeningHold.Provider value={!!pub.intro || ko || sd}>
     <div className="relative flex flex-col h-full noselect" onCopy={(e) => e.preventDefault()} onContextMenu={(e) => e.preventDefault()}>
       <HudMany pub={pub} size="tv" code={join?.code} sound={sound} />
       {/* at every game's answer, the teams that take it walk out together, holding hands, and celebrate (28 Nov, the owner) */}
@@ -119,6 +123,7 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
       {/* the night's intro, before the first game: the plan, until the host's Let's go */}
       {ko && <KickoffTv teams={pub.teams.map((t) => ({ name: t.name, color: t.color }))} />}
       {cbs && pub.comeback && <ComebackShowTv teams={pub.teams.map((t) => ({ name: t.name, color: t.color }))} inIt={pub.comeback.teams} />}
+      {sd && <StandoffTv teams={pub.teams.map((t) => ({ name: t.name, color: t.color, score: t.score }))} tied={sdTied} />}
       {pub.intro && <NightIntroTv intro={pub.intro} who={`${host || "The host"} starts the game`} />}
       {/* the host paused it: the question hides until the clock restarts, as with two teams */}
       {(pub.screen === "q" || pub.screen === "pick") && pub.paused && (
@@ -127,7 +132,7 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
           <div className="text-center"><PausedTv who={pub.pausedAway ? null : "The host paused it. "} /></div>
         </div>)}
 
-      <FitBody className={"flex-1 flex flex-col items-center justify-center text-center enter min-h-0" + (pub.screen === "reveal" && (g?.key === "airport" || g?.key === "map") ? " gap-4" : " gap-5") + (pub.screen === "final" && recap ? " recap-on" : "")} key={key}>
+      <FitBody className={"flex-1 flex flex-col items-center justify-center text-center enter min-h-0" + (pub.screen === "reveal" && (g?.key === "airport" || g?.key === "map") ? " gap-4" : " gap-5") + (pub.screen === "final" && recap ? " recap-on" : "")} key={key + (sd ? ":sd" : "")}>
         {/* the losers pick (30 Nov, the owner): who's picking, then what they picked (components/LosersPick.tsx) */}
         {pub.losers && LOSERS_SCREENS.includes(pub.screen) && <LosersTv L={pub.losers} teams={pub.teams} deadline={pub.deadline} left={pub.left} />}
         {/* the intro: the rules; Majority Rules puts the QR code up again, and how many each team has in */}
