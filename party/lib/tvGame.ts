@@ -1421,7 +1421,7 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
     /* a reaction, on a game's result (29 Nov, the owner: lib/react.ts): anyone on a team, four each */
     if (a.kind === "react") {
       if (s.g && from && from.role !== "host" && (from.team === 0 || from.team === 1) && reactScreen2(s.screen)
-        && takeReaction(s.rx, rxKey2(s), a.user_id, a.payload.r, from.team, from.name, Date.now())) took.current = true;
+        && takeReaction(s.rx, rxKey2(s), a.user_id, a.payload.r, from.team, from.name, Date.now(), a.payload.tap)) took.current = true;
       return;
     }
     /* what a captain has typed but not sent, for the question on screen: kept, in case the clock runs out first */

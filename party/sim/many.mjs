@@ -809,6 +809,8 @@ for (const [k, crowd, seed] of [[3, 9, 1], [5, 20, 2], [8, 40, 3]]) {
     ["up while fresh", X.liveReactions(box, "summary:7", 1200).length === 5],
     ["gone after their time", X.liveReactions(box, "summary:7", 1200 + X.REACT_MS).length === 0],
     ["a new result counts again", X.takeReaction(box, "summary:9", "u1", "fire", 2, "Rami", 9000) === true && X.liveReactions(box, "summary:7", 9000).length === 0],
+    /* (2 Dec: each carries the phone's tag, so a screen that showed it the quick way doesn't show it twice) */
+    ["the phone's tag goes with it", X.takeReaction(box, "summary:11", "u4", "clap", 3, "Lea", 9100, "ab12cd34") === true && X.liveReactions(box, "summary:11", 9200).at(-1)?.tap === "ab12cd34"],
     ["the screens: results only", X.reactScreen2("flagSummary") && X.reactScreen2("roundScore") && !X.reactScreen2("flagQ") && X.reactScreenMany("summary") && !X.reactScreenMany("q")],
   ];
   const wrong = cases.filter(([, ok]) => !ok);

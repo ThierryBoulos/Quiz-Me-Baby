@@ -40,6 +40,7 @@ import { DishBarTv, dishOfTwo } from "./DishBar";
 import { PeekLayer } from "./Peek";
 import { motionOff } from "./Marquee";
 import { ReactLayer } from "./Reactions";
+import { reactScreen2 } from "@/lib/react";
 import { LeaderboardTv, isResult2, useLeaderboard } from "./Leaderboard";
 import { LOSERS_SCREENS, LosersTv } from "./LosersPick";
 import { FinalShowTv, useFinalShow } from "./FinalShow";
@@ -173,7 +174,7 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
           : { t, kind: t ? k1 : k0, color: MANY_COLORS[t], in: !!pub.sent?.[t as 0 | 1] || (pub.screen === "ask" || pub.screen === "steal" ? !!pub.pending : false) })} />
       {/* (idea 7, the owner's picks: nobody scores, a tumbleweed; both get it, the confetti; a steal, the thief: 29 Nov) */}
       {/* the room's reactions, rising (29 Nov, the owner: components/Reactions.tsx) */}
-      <ReactLayer reacts={pub.reacts} />
+      <ReactLayer reacts={pub.reacts} k={pub.screen + ":" + pub.step} on={reactScreen2(pub.screen)} />
       <LeaderboardTv rows={lb} />
       <MomentLayer id={"mo" + key + (pub.qid ?? "")} m={pub.screen === "answer" && pub.result ? (pub.result.by == null ? { k: "none" }
           : pub.result.stolen ? { k: "steal", thief: { kind: pub.result.by ? k1 : k0, color: MANY_COLORS[pub.result.by] }, victim: { kind: pub.result.by ? k0 : k1, color: MANY_COLORS[1 - pub.result.by] } } : null)
