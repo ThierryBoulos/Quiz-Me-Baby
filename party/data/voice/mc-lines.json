@@ -3673,6 +3673,30 @@
    "needsName": false,
    "file": "party/public/voice/mc/mc-okay-we-can-now-call-this-a-massacre-som.mp3",
    "status": "to make"
+  },
+  {
+   "n": 241,
+   "id": "mc-half-time-take-a-breather",
+   "line": "Half-time. Take a breather.",
+   "when": "Half-time (the owner's pick AB, 2 Dec): low and smooth, as the advert's HALF-TIME. comes up, about 3.6 s in.",
+   "style": "Warm",
+   "from": "new",
+   "batch": "3 (3 Dec), with the team names",
+   "needsName": false,
+   "file": "party/public/voice/mc/mc-half-time-take-a-breather.mp3",
+   "status": "to make"
+  },
+  {
+   "n": 242,
+   "id": "mc-quiz-me-baby-relax",
+   "line": "Quiz Me Baby. Relax.",
+   "when": "Half-time (AB): the game-show voice on the blue Holidays end card, about 7.4 s in.",
+   "style": "Upbeat",
+   "from": "new",
+   "batch": "3 (3 Dec), with the team names",
+   "needsName": false,
+   "file": "party/public/voice/mc/mc-quiz-me-baby-relax.mp3",
+   "status": "to make"
   }
  ]
 }
