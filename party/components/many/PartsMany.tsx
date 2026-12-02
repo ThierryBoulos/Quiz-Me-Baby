@@ -7,7 +7,7 @@ import { RR_RULE3, rrRule1, rrRule2 } from "@/lib/roulette";
 import { cbResultDone, cbResultHead, cbRevealHead, comebackSays } from "@/lib/comeback";
 import { QMB } from "@/lib/engine";
 import { foolDone } from "@/lib/fool";
-import { dishPlan } from "@/lib/dishBar";
+import { dishPlan, useDishHold } from "@/lib/dishBar";
 import { CodeTiles, motionOff } from "../Marquee";
 import { createContext, Fragment, useContext, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { IntroFrame, Roll } from "../GameParts";
@@ -163,7 +163,10 @@ export function HudMany({ pub, size, code, me, host, sound = false }: { pub: Pub
     const ts = skRev.order.map((t, n) => setTimeout(() => setSkIn((L) => (L ? L.map((v, i) => v || i === t) : L)), skRowAt(n, k) + SK_LAND));
     return () => ts.forEach(clearTimeout);
   }, [skKey]);   // eslint-disable-line react-hooks/exhaustive-deps
-  const num = (i: number) => (skRev && skIn && !skIn[i] ? skRev.before[i] ?? T[i].score : award && !landed ? T[i].score - (award[i] || 0) : T[i].score);
+  /* (the Cocktail or Dish's cocktail bar, under this header: each total waits until the bar's own points land in it, a
+     team at a time, then rolls up; the bar's "+N"s are the ones flying: lib/dishBar.ts, 2 Dec) */
+  const dh = useDishHold();
+  const num = (i: number) => (skRev && skIn && !skIn[i] ? skRev.before[i] ?? T[i].score : dh.on ? dh.of(i, T[i].score) : award && !landed ? T[i].score - (award[i] || 0) : T[i].score);
   const order = award ? T.map((_, i) => i).sort((a, b) => (pub.summary!.places[a] - pub.summary!.places[b]) || a - b) : [];
   /* the pips are the night's games (no "Game 1 of 9" beside them since 22 Nov, the owner: the pips say it, and it saves
      room; the reviewers had asked for it on 31 Oct) */
@@ -180,7 +183,7 @@ export function HudMany({ pub, size, code, me, host, sound = false }: { pub: Pub
             <div className="flex items-center gap-2 min-w-0"><Dot t={i} color={t.color} size={k > 5 ? 16 : k > 4 ? 18 : 22} /><div className="nm"><bdi>{t.name}</bdi></div></div>
             {/* the +points rise to the number itself, centred on it */}
             <div className="sc" data-score={i}><Roll v={num(i)} />
-              {award && !landed && (award[i] || 0) > 0 && <span className="hud-plus" style={{ animationDelay: flyAfter + order.indexOf(i) * 0.07 + "s" }} aria-hidden>+{award[i]}</span>}
+              {award && !landed && !dh.on && (award[i] || 0) > 0 && <span className="hud-plus" style={{ animationDelay: flyAfter + order.indexOf(i) * 0.07 + "s" }} aria-hidden>+{award[i]}</span>}
               {skRev && skIn && !!skRev.delta[i] && <span className={"hud-plus sk" + (skRev.delta[i] < 0 ? " neg" : "")} style={{ animationDelay: (skRowAt(skRev.order.indexOf(i), k) + SK_RISE) / 1000 + "s" }} aria-hidden>{signedPts(skRev.delta[i])}</span>}</div>
           </div>))}
       </div>}

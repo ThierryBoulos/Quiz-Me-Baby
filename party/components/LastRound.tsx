@@ -8,12 +8,13 @@
    - 3.3 s, BOOM: a flash, a fiery burst, smoke, and THE LAST ROUND slams out of it; everyone jumps;
    - over a background that never stops moving (deep shifting colours, rays turning round the bomb, a drifting pattern,
      floating shapes that change shape, a red heat pulsing faster as the spark gets close);
-   - the scores bar at the top all the way through: on the TV the game's own (the moment starts under it), on a phone
-     with no TV drawn along the top;
+   - the game's own header at the top all the way through, never covered (the owner, 2 Dec: "Use the headers we
+     currently have during the games"): on the TV its scores bar (the moment starts under it), on a phone with no TV the
+     phone's own header (the moment under it; held sideways, beside its column);
    - the sound, where the game's sound plays: the bang at the boom; the MC (MC lines switch): "The last round!" at 3.4 s
      (said here now, not as the last round's intro comes up: lib/mcLines.ts roundLine).
    Then the game's own opening, curtains or spotlights, as today (it waits: OpeningHold).
-   With a TV: on the TV. With no TV: on every phone, the whole screen. Every setup, 2 to 8 teams. Once a night on each
+   With a TV: on the TV. With no TV: on every phone, under its header. Every setup, 2 to 8 teams. Once a night on each
    screen (a reload doesn't play it again). Motion off: THE LAST ROUND and the scores, still, for 2 seconds. */
 import { useShowOn } from "@/lib/showHold";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
@@ -22,6 +23,7 @@ import { Mascot, mascotOf, useMascotPicks } from "./Mascot";
 import { motionOff } from "./Marquee";
 import { mcPlay } from "@/lib/mcVoice";
 import { Snd } from "@/lib/sound";
+import { useUnderHeader } from "./NoTv";
 
 export const LR_MS = 4600, LR_STILL_MS = 2000, LR_BOOM = 3300;
 export type LrTeam = { name: string; score: number; color: string };
@@ -111,7 +113,7 @@ function Biter({ i, kind, color, x, y, w, crown }: { i: number; kind: number; co
 
 /* hold: the last picture, still (the screen check pictures it) */
 /* dy: the fuse and the bomb lowered this much (cqw), to clear a tall scores bar (the TV with 3 to 8 teams) */
-export function LastRound({ teams, phone, hud, hold, dy = 0 }: { teams: LrTeam[]; phone?: boolean; hud?: boolean; hold?: boolean; dy?: number }) {
+export function LastRound({ teams, phone, hold, dy = 0 }: { teams: LrTeam[]; phone?: boolean; hold?: boolean; dy?: number }) {
   const picks = useMascotPicks(), n = teams.length, ph = !!phone, u = useId().replace(/:/g, "");
   const [still] = useState(() => !!hold || motionOff());
   const H = ph ? 216.67 : 56.25, B = ph ? { x: 66, y: 70, r: 20 } : { x: 73, y: 27, r: 10 }, F = ph ? FUSE.ph : FUSE.tv, k = ph ? 2 : 1;
@@ -189,8 +191,6 @@ export function LastRound({ teams, phone, hud, hold, dy = 0 }: { teams: LrTeam[]
       {teams.map((t, i) => <Biter key={i} i={i} kind={mascotOf(picks, i)} color={t.color} x={S[i].x} y={S[i].y} w={S[i].w} crown={t.score === top && top > 0} />)}
       <div className="ttl" aria-hidden><span>The last</span> <span>round</span></div>
       <div className="flash" aria-hidden />
-      {/* the scores bar (a phone's: the TV keeps its own, above the moment) */}
-      {hud && <div className="lr-hud" aria-hidden>{teams.map((t, i) => <b key={i} style={{ ["--c" as string]: t.color } as CSSProperties}><bdi>{t.name}</bdi><i>{t.score}</i></b>)}</div>}
     </div>);
 }
 
@@ -208,15 +208,16 @@ export function LastRoundTv({ teams, hold }: { teams: LrTeam[]; hold?: boolean }
   return <span ref={setAnchor} hidden>{at && createPortal(<div className="lr-tv" style={{ top: at.top }}><div className="lr-box" style={{ top: -at.top }}><LastRound teams={teams} hold={hold} dy={Math.max(0, at.top / 12.8 + 1.2 - 15.5)} /></div></div>, at.el)}</span>;
 }
 
-/* the phone's shape: held sideways, the TV's drawing (with the scores bar drawn on it) */
+/* the phone's shape: held sideways, the TV's drawing */
 function useSideways() {
   const [s, setS] = useState(false);
   useLayoutEffect(() => { const f = () => setS(window.innerWidth > window.innerHeight); f(); window.addEventListener("resize", f); return () => window.removeEventListener("resize", f); }, []);
   return s;
 }
-/* on a phone with no TV: the whole screen (the sound only on the phone running the game) */
+/* on a phone with no TV: under the phone's own header (held sideways, beside its column); upright, the top of the
+   drawing, where nothing stands, goes under the header (the sound only on the phone running the game) */
 export function LastRoundPhone({ teams, hold }: { teams: LrTeam[]; hold?: boolean }) {
-  const side = useSideways();
-  return <div className={"lr-ph" + (side ? " side" : "")}><div className="lr-box"><LastRound teams={teams} phone={!side} hud hold={hold} /></div></div>;
+  const side = useSideways(), box = useUnderHeader(side);
+  return box && <div className={"lr-ph" + (side ? " side" : "")} style={{ top: box.top, left: box.left }}><div className="lr-box"><div className="lr-pic"><LastRound teams={teams} phone={!side} hold={hold} /></div></div></div>;
 }
 export function LastRoundPhoneShow({ teams }: { teams: LrTeam[] }) { useLastRoundSound(); return <LastRoundPhone teams={teams} />; }

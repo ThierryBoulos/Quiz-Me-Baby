@@ -63,9 +63,11 @@ export function PhoneMoments2({ pub }: { pub: Pub }) {
   /* (not the Cocktail or Dish's: its winner's mascot has its own moment, components/DishBar.tsx, 2 Dec) */
   const w = SUMMARY2(pub.screen) && !pub.paused && pub.screen !== "dishSummary" ? (pub.summary?.winner === 0 || pub.summary?.winner === 1 ? [pub.summary.winner] : [0, 1]) as (0 | 1)[] : [];
   const mine = useContext(MyTeam);
+  /* (with no TV, the Cocktail or Dish's cocktail bar flies every team's points into the header itself: components/DishBar.tsx, 2 Dec) */
+  const dishBar = useNoTv() && pub.screen === "dishSummary";
   /* a game's opening: a round's intro (the spotlights), a mini-game's (the curtains) */
   const open = pub.paused ? null : pub.screen === "roundIntro" ? "lights" : /Intro$/.test(pub.screen) && pub.mini ? "curtains" : null;
-  return (<>{open && <PhoneOpening kind={open} key={"op" + key} />}{mine != null && <PhoneRide v={pub.teams[mine]?.score} sel={`.hud.phone [data-score="${mine}"]`} color={MANY_COLORS[mine]} />}<PhoneStage>
+  return (<>{open && <PhoneOpening kind={open} key={"op" + key} />}{mine != null && !dishBar && <PhoneRide v={pub.teams[mine]?.score} sel={`.hud.phone [data-score="${mine}"]`} color={MANY_COLORS[mine]} />}<PhoneStage>
     <MomentLayer id={"pmo" + key} m={m} fast={m?.k === "steal"} />
     <MascotParade game={withThemes(gameOf2(pub), pub)} walkers={w.map((t) => ({ t, kind: t ? k1 : k0, color: MANY_COLORS[t] }))} on={w.length > 0} big first={1600} narrow={1280 / 2.2} key={"pwalk" + key} />
   </PhoneStage></>);
@@ -85,8 +87,10 @@ export function PhoneMomentsMany({ pub }: { pub: PubMany }) {
   /* (the number your top bar shows: this game's points during a game (not a share or Sudden Death), else the night's) */
   const mine = useContext(MyTeam), inGame = !!g && g.key !== "sudden" && g.key !== "comeback" && !!g.pts && !g.shares && pub.screen !== "summary";
   const v = mine == null ? null : inGame ? g!.pts[mine] : pub.teams[mine]?.score;
+  /* (with no TV, the Cocktail or Dish's cocktail bar flies every team's points into the header itself: components/DishBar.tsx, 2 Dec) */
+  const dishBar = useNoTv() && pub.screen === "summary" && g?.key === "dish";
   const open = pub.paused || pub.screen !== "intro" || !g ? null : g.key === "quiz" ? "lights" : "curtains";
-  return (<>{open && <PhoneOpening kind={open} key={"op" + key} />}{mine != null && <PhoneRide key={inGame ? "g" + (g?.key ?? "") : "n"} v={v} sel={`.hud.phone [data-pscore="${mine}"]`} color={pub.teams[mine]?.color ?? MANY_COLORS[mine]} />}<PhoneStage>
+  return (<>{open && <PhoneOpening kind={open} key={"op" + key} />}{mine != null && !dishBar && <PhoneRide key={inGame ? "g" + (g?.key ?? "") : "n"} v={v} sel={`.hud.phone [data-pscore="${mine}"]`} color={pub.teams[mine]?.color ?? MANY_COLORS[mine]} />}<PhoneStage>
     <MomentLayer id={"pmo" + key} m={momentMany(pub)} />
     <MascotParade game={g ? (g.key === "quiz" ? (pub.theme ? "t:" + pub.theme : null) : withThemes(g.key, pub)) : null}
       walkers={w.map((t) => ({ t: t.i, kind: mascotOf(picks, t.i), color: t.color }))} on={w.length > 0} big first={1600} narrow={1280 / 2.2} key={"pwalk" + key} />

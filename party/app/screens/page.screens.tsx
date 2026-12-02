@@ -38,7 +38,7 @@ import { Halftime } from "@/components/Halftime";
 import { ComebackShowScreen, ComebackShowTv } from "@/components/ComebackShow";
 import { StandoffPhoneShow, StandoffTv } from "@/components/Standoff";
 import { LastRoundPhone, LastRoundTv } from "@/components/LastRound";
-import { DishBar, DishBarPhone, type DishBarData } from "@/components/DishBar";
+import { DishBarPhone, DishBarTv, type DishBarData } from "@/components/DishBar";
 import type { Pub } from "@/lib/game";
 import { AgreeCard } from "@/components/PhoneGame";
 import { LeaderboardBoard } from "@/components/Leaderboard";
@@ -180,7 +180,9 @@ export default function Screens() {
      tall as the 3-8 team one), lastph:k on a phone with no TV; the widest names */
   if (mode[0] === "last" || mode[0] === "lastph") {
     const k = Number(mode[1] || 2), teams = Array.from({ length: k }, (_, t) => ({ name: t % 2 ? "MMMMMMMMMMMMMM" : "WWWWWWWWWWWWWW", color: MANY_COLORS[t], score: [23, 21, 20, 18, 16, 13, 11, 8][t] }));
-    return mode[0] === "last" ? <TvStage><div className="hud tv" style={{ height: 120 }} /><LastRoundTv teams={teams} hold /></TvStage> : <LastRoundPhone teams={teams} hold />;
+    /* (the phone's own header over it, as in a game: the last game's intro, 2 Dec) */
+    return mode[0] === "last" ? <TvStage><div className="hud tv" style={{ height: 120 }} /><LastRoundTv teams={teams} hold /></TvStage>
+      : <PhoneHead pub={headPub(teams.map((t) => ({ ...t, total: t.score })), "intro")}><LastRoundPhone teams={teams} hold /></PhoneHead>;
   }
   /* (2 Dec) the Cocktail or Dish's cocktail bar, at its end: dish:k on the TV, dishph:k on a phone with no TV (Team A's);
      the widest names; :run, played */
@@ -188,11 +190,14 @@ export default function Screens() {
     const k = Number(mode[1] || 2), E = { got: [5, 4, 4, 3, 3, 2, 1, 0], pts: [35, 28, 24, 19, 16, 10, 5, 0], award: [10, 8, 6, 5, 4, 3, 3, 3], before: [48, 52, 41, 44, 37, 39, 30, 27] };
     const got = k === 2 ? [3, 1] : E.got.slice(0, k), award = k === 2 ? [2, 0] : E.award.slice(0, k), before = k === 2 ? [9, 7] : E.before.slice(0, k);
     const teams = Array.from({ length: k }, (_, t) => ({ name: t % 2 ? "MMMMMMMMMMMM" : "WWWWWWWWWWWW", color: MANY_COLORS[t], total: before[t] + award[t] }));
-    const d: DishBarData = { teams, got, of: 5, pts: k === 2 ? got : E.pts.slice(0, k), places: got.map((_, t) => t + 1), award, two: k === 2, line: { text: `${teams[0].name} +${award[0]}`, color: teams[0].color } };
+    const d: DishBarData = { teams, got, of: 5, places: got.map((_, t) => t + 1), award, two: k === 2, line: { text: `${teams[0].name} +${award[0]}`, color: teams[0].color } };
     /* (dish:k:run, dishph:k:run: played, not held, for a recording) */
     const run = mode[2] === "run";
-    if (mode[0] === "dishph") return <main className="screen"><DishBarPhone d={d} me={0} hold={!run} /></main>;
-    return <TvStage><div className="db-tvw"><DishBar d={d} hold={!run} sound={run} /></div></TvStage>;
+    /* (under the game's own header, as in a game: the TV's, or the phone's, 2 Dec) */
+    const hp = headPub(teams, "summary", { got, award, places: d.places, pts: E.pts.slice(0, k) });
+    if (mode[0] === "dishph") return <PhoneHead pub={hp}><DishBarPhone d={d} me={0} hold={!run} /></PhoneHead>;
+    return <TvStage><div className="relative flex flex-col h-full">{k === 2 ? <Hud pub={hp as Pub} size="tv" code="ABCD" /> : <HudMany pub={hp as PubMany} size="tv" code="ABCD" />}</div>
+      <DishBarTv d={d} sound={run} hold={!run} /></TvStage>;
   }
   if (mode[0] === "lobby") {
     const k = Number(mode[1]);
@@ -326,6 +331,40 @@ export default function Screens() {
       </main>
     </OnPhone.Provider></NoTv.Provider>
   );
+}
+
+/* (2 Dec) the game's own header for the moments drawn here: the 2-team night's (Pub) or the 3-8's (PubMany), at a game's
+   result (the Cocktail or Dish's) or the last game's intro */
+type HeadTeam = { name: string; color: string; total: number };
+const KEYS8 = ["quiz", "flag", "quiz", "map", "quiz", "say", "dish", "quiz"];
+function headPub(teams: HeadTeam[], at: "summary" | "intro", r?: { got: number[]; award: number[]; places: number[]; pts: number[] }): Pub | PubMany {
+  const k = teams.length;
+  if (k === 2) return { screen: at === "summary" ? "dishSummary" : "roundIntro", step: 9, r: 5, N: 6, mode: "host", theme: "Music", teams: teams.map((t) => ({ name: t.name, score: t.total })),
+    pips: Array.from({ length: 8 }, (_, i) => ({ kind: i % 2 ? "mini" : "std", state: i < 6 ? "done" : i === 6 ? "now" : "todo" })),
+    mini: at === "summary" ? { key: "dish", title: "Guess the Cocktail or Dish", wins: r!.got, pts: r!.award[0], of: 5, leg: 5 } : null,
+    summary: at === "summary" ? { wins: r!.got, winner: 0, award: r!.award } : null } as unknown as Pub;
+  return { screen: at, step: 9, teams: teams.map((t) => ({ name: t.name, color: t.color, score: t.total })),
+    game: at === "summary" ? { key: "dish", title: "Guess the Cocktail or Dish", leg: 5, of: 5, wins: r!.got, pts: r!.pts, index: 6, count: 8, keys: KEYS8 }
+      : { key: "quiz", title: "Standard Trivia", leg: 1, of: 5, wins: teams.map(() => 0), pts: teams.map(() => 0), index: 7, count: 8, keys: KEYS8 },
+    summary: at === "summary" ? { wins: r!.got, pts: r!.pts, places: r!.places, award: r!.award } : undefined } as unknown as PubMany;
+}
+/* a phone with no TV, its own header on top as in a game (your name, the room, the scores bar; held sideways, the column on
+   the left), the moment over the rest */
+function PhoneHead({ pub, children }: { pub: Pub | PubMany; children: React.ReactNode }) {
+  const many = !("r" in pub);
+  return (
+    <NoTv.Provider value><OnPhone.Provider value><MyTeam.Provider value={0}>
+      <main className="screen split">
+        <div className="side">
+          <header className="flex items-center justify-between gap-3">
+            <button type="button" className="chip me-chip"><Mascot kind={0} color={MANY_COLORS[0]} size={26} className="chip-msc" /><span className="truncate"><bdi>Maximilianoo</bdi></span></button>
+            <span className="eyebrow whitespace-nowrap">ABCD</span>
+          </header>
+          {many ? <HudMany pub={pub as PubMany} size="phone" me={0} /> : <Hud pub={pub as Pub} size="phone" me={0} />}
+        </div>
+        <div className="main">{children}</div>
+      </main>
+    </MyTeam.Provider></OnPhone.Provider></NoTv.Provider>);
 }
 
 /* a phone with no TV at half-time: upright; held sideways, the TV's drawing */

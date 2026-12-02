@@ -25,7 +25,8 @@ import { MapRevealTv, MapTv } from "./MapGame";
 import { SayRevealTv, SayTv, sayWord } from "./SayGame";
 import { DishTv } from "./DishGame";
 import { answerLast, SentLine, TeamCalls, type CallTeam } from "./TeamCalls";
-import { BEAT_MS, DECIDED, flyAt, poss, possEnd, showKm, TIE_SCREENS } from "@/lib/game";
+import { BEAT_MS, DECIDED, FLY_MS, flyAt, poss, possEnd, showKm, TIE_SCREENS } from "@/lib/game";
+import { dishPlan } from "@/lib/dishBar";
 import { AuctionPaddles, BattleShields, RoundLecterns, TWO_LOOKS, TwoResult, twoDone } from "./TwoResults";
 import { FoolResult, FoolTv } from "./Fool";
 import { foolDone } from "@/lib/fool";
@@ -621,7 +622,12 @@ function TvMini({ pub, join, sound = false }: { pub: Pub; join?: Join; sound?: b
     /* Fool Me Twice: the lie detector, and its awards (16 Nov, the owner's pick); its line, and the points flying up, once
        the pens have drawn and the teams are in (data-fly-at: that much after the usual moment) */
     const fool = m.key === "fool" && !!S.fool, places = S.winner == null ? [1, 1] : S.winner === 0 ? [1, 2] : [2, 1];
-    const lineAt = fool ? foolDone(places, 2) : TWO_LOOKS.includes(m.key) ? twoDone(S.winner) : 0, flyAt2 = fool ? String(Math.max(0, Math.round(lineAt * 1000 - flyAt(sc)))) : undefined;
+    const lineAt = fool ? foolDone(places, 2) : TWO_LOOKS.includes(m.key) ? twoDone(S.winner) : 0;
+    /* (the Cocktail or Dish: the cocktail bar's own points fly into the header's totals; the header's coins clink, and its
+       totals count up from there, as they land: components/DishBar.tsx, 2 Dec) */
+    const dishD = m.key === "dish" && !motionOff() ? dishOfTwo(pub) : null;
+    const flyAt2 = fool ? String(Math.max(0, Math.round(lineAt * 1000 - flyAt(sc))))
+      : dishD ? String(Math.max(0, Math.round(dishPlan(dishD).land(S.winner ?? 0) * 1000 - flyAt(sc) - FLY_MS))) : undefined;
     return (<>
       <MiniTitle title={m.title} />
       {/* the game's own look (the 3-8 team night's), or the board for Auction and Battle */}

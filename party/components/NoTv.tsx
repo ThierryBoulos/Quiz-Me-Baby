@@ -2,7 +2,7 @@
 /* A game with no TV (3 Nov): the creator taps "Play without TV" in the TV's lobby, takes a seat on that phone, and
    that phone runs the game for everyone (the room page). Every phone then knows there's no TV: nothing says "Eyes on
    the TV", and a result isn't held back for a reveal nobody is watching. With a TV, nothing changes. */
-import { createContext, useContext, useEffect, type MutableRefObject } from "react";
+import { createContext, useContext, useEffect, useLayoutEffect, useState, type MutableRefObject } from "react";
 
 export const NoTv = createContext(false);
 export const useNoTv = () => useContext(NoTv);
@@ -29,3 +29,22 @@ export function useKeepNoTv(mine: MutableRefObject<{ notv?: true }>) {
    the sound, so a room with a TV doesn't echo. */
 export const OnPhone = createContext(false);
 export const usePhoneMoments = () => useContext(OnPhone);
+
+/* WHERE A NO-TV MOMENT GOES ON A PHONE (2 Dec, the owner: "Use the headers we currently have during the games"): under the
+   phone's own header (your name, the room, the scores bar), which is never covered; held sideways, beside the header's
+   column on the left. top and left: the moment's box's corner on the screen (it runs on to the bottom right). */
+export function useUnderHeader(key?: unknown) {
+  const [box, setBox] = useState<{ top: number; left: number } | null>(null);
+  useLayoutEffect(() => {
+    const m = () => {
+      const side = document.querySelector(".screen.split > .side")?.getBoundingClientRect();
+      if (side && side.width > 0 && side.width < window.innerWidth * 0.6 && side.height > window.innerHeight * 0.6) { setBox({ top: 0, left: Math.round(side.right + 8) }); return; }
+      const hd = document.querySelector(".hud.phone") ?? document.querySelector("main header, header");
+      setBox({ top: Math.max(0, Math.round(hd?.getBoundingClientRect().bottom ?? 0)), left: 0 });
+    };
+    m(); window.addEventListener("resize", m);
+    const bar = document.querySelector(".hud.phone"), ro = bar && typeof ResizeObserver !== "undefined" ? new ResizeObserver(m) : null; if (bar) ro?.observe(bar);
+    return () => { window.removeEventListener("resize", m); ro?.disconnect(); };
+  }, [key]);
+  return box;
+}

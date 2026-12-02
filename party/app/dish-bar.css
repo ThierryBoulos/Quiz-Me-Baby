@@ -1,27 +1,26 @@
 /* ---- GUESS THE COCKTAIL OR DISH'S RESULT: THE COCKTAIL BAR, FULL SCREEN (components/DishBar.tsx, 2 Dec, the owner's
    pick A2). Drawn in the width of its own frame (cqw): the TV's 1280 by 720 stage, or the phone's screen ---- */
-.db-tvw { position: absolute; inset: 0; z-index: 83; }   /* over the game's own riders and walkers, under the leaderboard and the reactions */
-.tv-stage.db-on > :not(.db-tvw) { visibility: hidden; }
-.tv-stage.db-on .rx-layer, .tv-stage.db-on .lb-tv { visibility: visible; }
-.db-ph { position: fixed; inset: 0; z-index: 97; background: #140a16; display: grid; place-items: center; overflow: hidden; }
+/* (2 Dec, the owner: no scores bar of its own; it sits under the game's real header, which stays as in every game) */
+.db-tvw { position: absolute; left: 0; right: 0; bottom: 0; z-index: 83; overflow: hidden; }   /* over the game's own riders and walkers, under the leaderboard and the reactions; top: where the header ends */
+.tv-stage.db-on > :not(.db-tvw):not(.db-sky) { visibility: hidden; }
+.tv-stage.db-on .rx-layer, .tv-stage.db-on .lb-tv, .tv-stage.db-on .hud { visibility: visible; }
+/* (the drawing at its full height, its foot on the stage's: the top of its back wall goes under the header) */
+.db-tvw > .db { position: absolute; left: 0; right: 0; bottom: 0; height: 720px; }
+/* with no TV: the phone's screen under its header (held sideways, beside it) */
+.db-ph { position: fixed; right: 0; bottom: 0; z-index: 97; background: #140a16; display: grid; place-items: center; overflow: hidden; container-type: size; }
 .db { position: relative; container-type: inline-size; overflow: hidden; isolation: isolate; background: #140a16; color: var(--color-ink);
   --db-gold: var(--color-gold); --db-ok: var(--color-ok); --db-ink3: var(--color-ink-3); --db-disp: var(--font-display); --db-body: var(--font-body); }
-.db-tvw > .db { position: absolute; inset: 0; }
-.db-ph > .db.tv { width: min(100vw, 177.78dvh); aspect-ratio: 16 / 9; }
-.db-ph > .db.up { width: min(100vw, calc(100dvh / 2.2)); height: 100dvh; }
+/* (held sideways: the TV's picture, the top of its back wall cropped as under the TV's header) */
+.db-ph > .db-fr { position: relative; overflow: hidden; width: min(100cqw, calc(100cqh * 100 / 46.25)); aspect-ratio: 100 / 46.25; }
+.db-fr > .db.tv { position: absolute; left: 0; right: 0; bottom: 0; aspect-ratio: 16 / 9; }
+.db-ph > .db.up { width: min(100cqw, calc(100cqh / var(--rat, 2))); height: 100cqh; }
+/* the sky the points fly in, over the whole screen (the header too) */
+.db-sky { position: absolute; inset: 0; z-index: 86; pointer-events: none; overflow: hidden;
+  --db-gold: var(--color-gold); --db-ok: var(--color-ok); --db-ink3: var(--color-ink-3); --db-disp: var(--font-display); --db-body: var(--font-body); }
+.db-skyl { position: fixed; inset: 0; z-index: 98; pointer-events: none; }
 .db .msc { display: block; width: 100%; }
 .db-bb { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
 .db::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(ellipse at 50% 30%, transparent 40%, rgba(0,0,0,.55)); }
-
-/* the slim scores bar: each team's name and its total */
-.db-bar { position: absolute; left: 2cqw; right: 2cqw; top: .7cqw; z-index: 7; display: flex; gap: .7cqw; justify-content: center; }
-.db-bar > b { flex: 1 1 0; min-width: 0; max-width: 20cqw; display: flex; flex-direction: column; border: .2cqw solid var(--c); border-radius: .9cqw; padding: .3cqw .5cqw .25cqw; background: rgba(4,5,14,.62); font-weight: 400; }
-.db-bn { font: 800 1.2cqw/1.2 var(--db-body); overflow-wrap: anywhere; }
-.db.many .db-bn { font-size: calc(.82cqw * var(--u)); letter-spacing: -.01em; }
-.db-tt { font: 400 2.1cqw/1 var(--db-disp); font-style: normal; font-variant-numeric: tabular-nums; }
-.db.many .db-tt { font-size: calc(1.8cqw * min(var(--u), 1.2)); }
-.db-bar > b.up { animation: dbBump .5s ease var(--at) both; }
-@keyframes dbBump { 0% { transform: none; } 40% { transform: scale(1.12); box-shadow: 0 0 1.4cqw var(--c); } 100% { transform: none; } }
 
 /* the bar's scene: as drawn, up 3cqw, the bottom edge left to the winner's mascot */
 .db-scn { position: absolute; inset: 0; }
@@ -64,8 +63,8 @@
 .db.many .db-chalk { left: 50%; translate: -50% 0; width: calc(6.6cqw * var(--u)); height: var(--ch); top: calc(34.35cqw - var(--mw) * 1.143 - var(--ch) - .5cqw); }
 .db-chalk .db-num { font: 400 5cqw/1 var(--db-disp); text-shadow: 0 0 .3cqw rgba(255,255,255,.6); font-variant-numeric: tabular-nums; }
 .db-chalk .db-num small { font-size: 2cqw; color: #cfd8c8; }
-.db.many .db-chalk .db-num { font-size: calc(2.6cqw * var(--u)); }
-.db-chalk > small { font: 700 calc(.75cqw * var(--u))/1 var(--db-body); letter-spacing: .12em; text-transform: uppercase; color: #cfd8c8; margin-top: .2cqw; }
+.db.many .db-chalk .db-num { font-size: calc(2.6cqw * var(--u)); white-space: nowrap; }
+.db.many .db-chalk .db-num small { font-size: calc(1.15cqw * var(--u)); }
 
 /* under each: its place, its name, its points to the night (as soon as it's done) */
 .db-cap { position: absolute; left: 3%; right: 3%; top: 36.6cqw; z-index: 5; display: flex; flex-direction: column; align-items: center; gap: .25cqw; text-align: center; animation: dbUp .45s cubic-bezier(.2,1.4,.4,1) var(--at) both; }
@@ -84,14 +83,14 @@
 @keyframes dbLine { from { opacity: 0; transform: scale(2); } to { opacity: 1; transform: none; } }
 
 /* ride the points: the "+N" arcs up to its total, its mascot on it, diving into the number as it lands */
-.db-fly { position: absolute; left: var(--x0); top: var(--y0); z-index: 8; translate: -50% -50%; font: 400 3cqw/1 var(--db-disp); color: #04050e; background: var(--c); border-radius: 99px; padding: .5cqw 1.2cqw; box-shadow: 0 0 1.6cqw var(--c); white-space: nowrap;
+.db-fly { --u1: var(--fu, 1cqw); position: absolute; left: var(--x0); top: var(--y0); z-index: 8; translate: -50% -50%; font: 400 calc(3 * var(--u1))/1 var(--db-disp); color: #04050e; background: var(--c); border-radius: 99px; padding: calc(.5 * var(--u1)) calc(1.2 * var(--u1)); box-shadow: 0 0 calc(1.6 * var(--u1)) var(--c); white-space: nowrap;
   animation: dbRide .9s cubic-bezier(.4,0,.6,1) var(--at) both; }
 .db-fly.wait { visibility: hidden; --x0: 50cqw; --y0: 30cqw; --x1: 50cqw; --y1: 3cqw; --mx: 50cqw; --my: 10cqw; }
-.db-fly.sm { font-size: 1.7cqw; padding: .3cqw .7cqw; }
-@keyframes dbRide { 0% { opacity: 0; left: var(--x0); top: var(--y0); transform: scale(.8); } 15% { opacity: 1; left: var(--x0); top: calc(var(--y0) - 1cqw); transform: scale(1.1); }
+.db-fly.sm { font-size: calc(1.7 * var(--u1)); padding: calc(.3 * var(--u1)) calc(.7 * var(--u1)); }
+@keyframes dbRide { 0% { opacity: 0; left: var(--x0); top: var(--y0); transform: scale(.8); } 15% { opacity: 1; left: var(--x0); top: calc(var(--y0) - var(--u1)); transform: scale(1.1); }
   60% { opacity: 1; left: var(--mx); top: var(--my); transform: scale(1); } 100% { opacity: 0; left: var(--x1); top: var(--y1); transform: scale(.4); } }
-.db-rd { position: absolute; left: 50%; bottom: 82%; width: 2.6cqw; translate: -50% 0; }
-.db-fly.sm .db-rd { width: 2cqw; }
+.db-rd { position: absolute; left: 50%; bottom: 82%; width: calc(2.6 * var(--u1)); translate: -50% 0; }
+.db-fly.sm .db-rd { width: calc(2 * var(--u1)); }
 
 /* the winner's mascot: in at the bottom with its shaker, shaking it, then off again (2 Dec, the owner) */
 /* (in a frame of its own, which keeps it in the picture as it walks in and out) */
@@ -112,15 +111,8 @@
 .db.up .db-conf i { width: 2.4cqw; height: 3.8cqw; animation-name: dbConfP; }
 @keyframes dbConfP { 0% { opacity: 1; transform: translateY(0) rotate(0); } 100% { opacity: 1; transform: translateY(230cqw) rotate(720deg); } }
 
-/* ---- a phone held upright: the scores bar in rows of four, a shelf a team (the winner on top), the line and your team's pill ---- */
+/* ---- a phone held upright: a shelf a team (the winner on top), the line and your team's pill ---- */
 .db.up { display: flex; flex-direction: column; }
-.db.up .db-bar { position: relative; left: auto; right: auto; top: auto; margin: 3cqw 3cqw 0; gap: 1.4cqw; flex-wrap: wrap; flex: none; }
-.db.up .db-bar > b { flex: 0 0 calc((100% - 4.2cqw) / 4); max-width: none; border-width: .4cqw; border-radius: 1.8cqw; padding: .7cqw 1cqw .5cqw; }
-.db.up.two .db-bar > b { flex-basis: calc((100% - 1.4cqw) / 2); }
-.db.up .db-bn { font-size: 2.15cqw; letter-spacing: -.01em; }
-.db.up.two .db-bn { font-size: 3.2cqw; }
-.db.up .db-tt { font-size: 4.2cqw; }
-.db.up.two .db-tt { font-size: 5.6cqw; }
 .db-rows { position: relative; z-index: 3; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 1.4cqw; padding: 2.4cqw 3cqw; }
 .db-row { position: relative; flex: none; height: 17.4cqw; border-radius: 2.4cqw; background: rgba(255,255,255,.06); border: .4cqw solid transparent; }
 .db.two .db-row { height: 24cqw; }
@@ -146,8 +138,8 @@
 .db-foot { position: relative; z-index: 5; flex: none; display: flex; flex-direction: column; align-items: center; gap: 3cqw; padding: 0 4cqw 18cqw; }
 .db.up .db-line { position: relative; left: auto; right: auto; top: auto; font-size: 7.4cqw; }
 .db-you { align-self: stretch; margin: 0 4cqw; text-align: center; font: 700 3.4cqw/1.2 var(--db-body); color: #04050e; background: var(--db-ok); border-radius: 99px; padding: 2.2cqw 2cqw; animation: dbUp .45s cubic-bezier(.2,1.4,.4,1) var(--at) both; }
-.db.up .db-fly { font-size: 6cqw; padding: 1cqw 2.6cqw; } .db.up .db-fly.sm { font-size: 3.6cqw; padding: .6cqw 1.6cqw; }
-.db.up .db-rd { width: 7cqw; } .db.up .db-fly.sm .db-rd { width: 5.4cqw; }
+.db.up .db-fly, .db-sky.up .db-fly { font-size: calc(6 * var(--u1)); padding: var(--u1) calc(2.6 * var(--u1)); } .db.up .db-fly.sm, .db-sky.up .db-fly.sm { font-size: calc(3.6 * var(--u1)); padding: calc(.6 * var(--u1)) calc(1.6 * var(--u1)); }
+.db.up .db-rd, .db-sky.up .db-rd { width: calc(7 * var(--u1)); } .db.up .db-fly.sm .db-rd, .db-sky.up .db-fly.sm .db-rd { width: calc(5.4 * var(--u1)); }
 .db.up .db-champ { right: auto; left: 50%; bottom: 1cqw; translate: -50% 0; gap: 3cqw; }
 @keyframes dbChInUp { from { transform: translateX(80cqw); } to { transform: none; } }
 @keyframes dbChOutUp { 90% { opacity: 1; } to { transform: translateX(80cqw); opacity: 0; } }

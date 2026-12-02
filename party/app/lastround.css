@@ -1,24 +1,19 @@
 /* ==== THE LAST ROUND (2 Dec, the owner's pick: option A, the fuse): components/LastRound.tsx ====
    The drawing's own sizes, in cqw of a stage 100 wide (a TV 56.25 tall, a phone 216.67): on the TV the whole
    1280x720 stage, shown from under the scores bar; on a phone with no TV a 9:19.5 stage (held sideways, 16:9) as big
-   as fits, the background running on past it to the screen's edges. */
+   as fits under the phone's header, the background running on past it to the edges. */
 .lr-tv { position: absolute; left: 0; right: 0; bottom: 0; z-index: 94; overflow: hidden; pointer-events: none; }
 .lr-tv .lr-box { position: absolute; left: 0; width: 1280px; height: 720px; container-type: inline-size; }
-.lr-ph { position: fixed; inset: 0; z-index: 94; overflow: hidden; display: grid; place-items: center; background: #1c0a40; }
-.lr-ph .lr-box { position: relative; width: min(100vw, calc(100dvh * 9 / 19.5)); aspect-ratio: 9 / 19.5; container-type: inline-size; }
-.lr-ph.side .lr-box { width: min(100vw, calc(100dvh * 16 / 9)); aspect-ratio: 16 / 9; }
+/* (with no TV: under the phone's header, 2 Dec; upright, the drawing's top 30cqw, where nothing stands, goes under it) */
+.lr-ph { position: fixed; right: 0; bottom: 0; z-index: 94; overflow: hidden; display: grid; place-items: center; background: #1c0a40; container-type: size; }
+.lr-ph .lr-box { position: relative; width: min(100cqw, calc(100cqh * 100 / 186.67)); aspect-ratio: 100 / 186.67; }
+.lr-ph.side .lr-box { width: min(100cqw, calc(100cqh * 16 / 9)); aspect-ratio: 16 / 9; }
+.lr-ph .lr-pic { position: absolute; left: 0; right: 0; bottom: 0; aspect-ratio: 9 / 19.5; container-type: inline-size; }
+.lr-ph.side .lr-pic { aspect-ratio: 16 / 9; }
 .lr { position: absolute; inset: 0; isolation: isolate; font-family: var(--font-body, Sora, system-ui, sans-serif); }
 .lr-ph .lr .bgA { overflow: visible; }
 .lr-ph .lr .bgA .pat { left: -70cqw; right: -70cqw; top: -70cqw; bottom: -70cqw; }
 .lr-ph .lr .bgA .dim { inset: -70cqw; }
-/* the scores bar on a phone (the TV keeps its own) */
-.lr .lr-hud { position: absolute; left: 3cqw; right: 3cqw; top: 2.2cqw; display: flex; gap: 1cqw; justify-content: center; z-index: 30; }
-.lr .lr-hud b { flex: 1 1 0; min-width: 0; max-width: 20cqw; border: .25cqw solid var(--c); border-radius: 1.2cqw; padding: .5cqw .8cqw; font: 800 1.9cqw var(--font-body, Sora, sans-serif); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #f4f6ff; background: rgba(4,5,14,.55); }
-.lr .lr-hud b bdi { display: block; overflow: hidden; text-overflow: ellipsis; }
-.lr .lr-hud b i { font-style: normal; font-family: var(--font-display); font-weight: 400; display: block; font-size: 3cqw; line-height: 1.1; }
-.lr.ph .lr-hud { top: 4cqw; flex-wrap: wrap; } .lr.ph .lr-hud b { font-size: 3.4cqw; max-width: 44cqw; } .lr.ph .lr-hud b i { font-size: 5.6cqw; }
-.lr.ph.n5 .lr-hud b, .lr.ph.n6 .lr-hud b, .lr.ph.n7 .lr-hud b, .lr.ph.n8 .lr-hud b { max-width: 22cqw; font-size: 2.6cqw; padding: .6cqw; } .lr.ph.n5 .lr-hud b i, .lr.ph.n6 .lr-hud b i, .lr.ph.n7 .lr-hud b i, .lr.ph.n8 .lr-hud b i { font-size: 4.2cqw; }
-.lr.ph.n5 .lr-hud, .lr.ph.n6 .lr-hud, .lr.ph.n7 .lr-hud, .lr.ph.n8 .lr-hud { left: 2cqw; right: 2cqw; gap: 1cqw; } .lr.ph.n5 .lr-hud b, .lr.ph.n6 .lr-hud b, .lr.ph.n7 .lr-hud b, .lr.ph.n8 .lr-hud b { flex: 0 0 calc(25% - .75cqw); max-width: none; }
 .lr .lr-up { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
 /* (the eyes: the game's mascots name their group) */
 .lr .lr-m .bod > .eyes { transform-box: fill-box; transform-origin: 50% 55%; }
