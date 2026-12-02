@@ -4467,8 +4467,8 @@
    "name": "The kick-off show",
    "group": "Music",
    "kind": "music",
-   "seconds": 7.0,
-   "when": "Right after Start, before the night's plan: the kick-off show, 7 seconds (the roll call, one spotlight per team, until 4 s; at 4.4 s the Quiz Me Baby sign slams in and lights up; the confetti). Plays once, in place of the lobby music.",
+   "seconds": 8.5,
+   "when": "Right after Start, before the night's plan: the kick-off show, 8.5 seconds (the roll call, one spotlight per team, until 4 s; at 4.4 s the Quiz Me Baby sign slams in and lights up, the confetti; the sign held until 8.5 s: the owner, 2 Dec). Plays once, in place of the lobby music.",
    "options": [
     {
      "k": "a",
@@ -4488,7 +4488,7 @@
     },
     {
      "k": "b",
-     "make": "Party game show intro, 7 seconds: a funky slap bass and hand-clap groove with rising synth sweeps for 4 seconds, then a big disco brass hit with a whoosh at 4.4 seconds, then a joyful tag ending on a bright chord. No vocals.",
+     "make": "Party game show intro, 8.5 seconds: a funky slap bass and hand-clap groove with rising synth sweeps for 4 seconds, then a big disco brass hit with a whoosh at 4.4 seconds, then a joyful brass and groove tag that keeps the party going for 3 more seconds, ending on a bright held chord at 8.5 seconds. No vocals.",
      "status": "made",
      "versions": [
       {
@@ -4498,6 +4498,15 @@
        "plan": "Starter",
        "asked_ms": 8000,
        "seconds": 7.03,
+       "credits": 0
+      },
+      {
+       "v": 2,
+       "at": "2026-12-02 08:27",
+       "make": "Party game show intro, 8.5 seconds: a funky slap bass and hand-clap groove with rising synth sweeps for 4 seconds, then a big disco brass hit with a whoosh at 4.4 seconds, then a joyful brass and groove tag that keeps the party going for 3 more seconds, ending on a bright held chord at 8.5 seconds. No vocals.",
+       "plan": "Starter",
+       "asked_ms": 9500,
+       "seconds": 8.54,
        "credits": 0
       }
      ]
@@ -4518,7 +4527,8 @@
       }
      ]
     }
-   ]
+   ],
+   "picked": "b"
   },
   {
    "id": "mu-twerk",

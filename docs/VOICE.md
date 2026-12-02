@@ -106,8 +106,8 @@ fails with 401 quota_exceeded until the owner raises it (ElevenLabs, Developers,
 The review page's Sounds tab also has Dislike A/B/C (review doc `{pick, dislike: ["a", ...]}`): a disliked option's
 kind of sound is dropped when new versions are made.
 
-The kick-off show (1 Dec): its music is mu-kickoff (7 s, the big hit at 4.4 s as the sign lands; a, b, c on the review
-page; a plays until the owner picks), played once by lib/mcVoice.ts cuePlay at the music volume, under the MC; the MC
+The kick-off show (1 Dec): its music is mu-kickoff (the big hit at 4.4 s as the sign lands; the owner's pick, B, 2 Dec,
+made again at 8.5 s when the show was lengthened to hold the sign; its 7-second first version is kept in sounds.json's versions), played once by lib/mcVoice.ts cuePlay at the music volume, under the MC; the MC
 says "Are you ready to Quiz Me, Baby?!" at 0.4 s and "Let's go!" at 4.55 s (components/Kickoff.tsx). The twerk's
 music, mu-twerk (4 s, a mocking "la la la"), waits for the owner's pick of the twerk itself.
 

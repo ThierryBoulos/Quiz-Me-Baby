@@ -2703,7 +2703,7 @@ html[data-motion="off"] .fc-bulbs .on { animation: none; }
 /* ---- THE KICK-OFF SHOW (components/Kickoff.tsx, 1 Dec, the owner's pick): sized from the screen it fills ---- */
 .ko-tv { position: absolute; inset: 0; z-index: 96; }
 .ko-ph { position: fixed; inset: 0; z-index: 96; }
-.ko { position: absolute; inset: 0; overflow: hidden; container-type: size; isolation: isolate; background: #0a0726; animation: koOut .4s ease 6.6s forwards; }
+.ko { position: absolute; inset: 0; overflow: hidden; container-type: size; isolation: isolate; background: #0a0726; animation: koOut .4s ease 8.1s forwards; }
 @keyframes koOut { to { opacity: 0; } }
 /* the background: deep colours shifting, rays turning, a dot pattern drifting, shapes floating and changing shape */
 .ko-deco { position: absolute; inset: 0; overflow: hidden; }

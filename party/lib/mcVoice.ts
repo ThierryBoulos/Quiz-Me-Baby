@@ -42,7 +42,7 @@ function silence() {
 const duck = () => { if (track) fade(track, musicLevel(), 300); if (cue) fade(cue, cueLevel(), 300); };
 
 /* ---- a piece played once over a moment (1 Dec: the kick-off show), louder than the background music, under the MC ---- */
-const CUES = { kickoff: "/sounds/mu-kickoff.a.mp3" } as const;   // (the owner picks a, b or c on the review page; a until then)
+const CUES = { kickoff: "/sounds/mu-kickoff.b.mp3" } as const;   // (the owner's pick, B, made again at 8.5 s to match the longer show: 2 Dec)
 let cue: HTMLAudioElement | null = null;
 const cueLevel = () => Math.min(1, getSettings().volume * fx() * 0.7 * (speaking ? 0.45 : 1));
 export function cuePlay(name: keyof typeof CUES) {

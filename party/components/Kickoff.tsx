@@ -1,7 +1,7 @@
 "use client";
 /* THE KICK-OFF SHOW (1 Dec, the owner's pick: option B, the roll call, with the Quiz Me Baby sign in place of
    "Let's play", on a lively moving background). Once a night, right after Start, before the night's plan ("Tonight"),
-   while the room is at its most excited: about 7 seconds.
+   while the room is at its most excited: about 8.5 seconds (the sign held 4.4 s to 8.5 s).
    - The background: deep colours shifting, rays turning, a pattern drifting, shapes floating and changing shape.
    - The roll call: one spotlight per team, each team's mascot pops up with its name (8 teams: one every 0.44 s; 2
      teams: one every 1.2 s), always over by 4.0 s.
@@ -17,7 +17,7 @@ import { Mascot, MascotPicks, mascotOf, useMascotPicks } from "./Mascot";
 import { Sign } from "./Marquee";
 import { cuePlay, mcPlay } from "@/lib/mcVoice";
 
-export const KICK_MS = 7000;
+export const KICK_MS = 8500;   // (the sign held 1.5 s longer: the owner, 2 Dec)
 export const KICK_LOGO = 4400;
 export type KickTeam = { name: string; color: string };
 
