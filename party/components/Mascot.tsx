@@ -43,6 +43,9 @@ const SHAPES: { body: string; top: string; cream?: boolean; one?: boolean }[] = 
 /* a mascot's own outline and what sits on its top (the lead change's twerk draws it from behind: components/LeadTwerk.tsx) */
 export const mascotShape = (kind: number) => SHAPES[((kind % MASCOT_COUNT) + MASCOT_COUNT) % MASCOT_COUNT];
 
+/* a body's own outline (what it wears can be cut to it: the Comeback's sweatband, components/ComebackShow.tsx) */
+export const mascotBody = (kind: number) => SHAPES[((kind % MASCOT_COUNT) + MASCOT_COUNT) % MASCOT_COUNT].body;
+
 export function Mascot({ kind, color, mood = "idle", size = 80, delay = 0, className, style, label, wear, under }: {
   kind: number; color: string; mood?: Mood; size?: number; delay?: number; className?: string; style?: CSSProperties; label?: string;
   /* (what it wears, drawn in its own body so it sways, bobs and leans with it: 30 Nov, the owner, "the cap… needs to

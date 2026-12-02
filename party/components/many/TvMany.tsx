@@ -5,11 +5,12 @@
    number of teams changes: up to four sit as the two do, eight pack into rows. No buttons: the host's phone runs it. */
 import { MascotParade, mascotOf, useMascotPicks } from "../Mascot";
 import { wholeSentences } from "@/lib/sentences";
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { FitBody } from "../TvStage";
 import { LOSERS_SCREENS, LosersTv } from "../LosersPick";
 import { FinalShowTv, useFinalShow } from "../FinalShow";
 import { KickoffTv, useKickoff } from "../Kickoff";
+import { ComebackShowTv, useComebackShow } from "../ComebackShow";
 import { OpeningHold } from "../Opening";
 import { Bill } from "../Poster";
 import { topOf } from "@/lib/mascots";
@@ -73,6 +74,8 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
   const [recap, setRecap] = useState(false);
   /* the kick-off show, once, as the night's plan first comes up right after Start (components/Kickoff.tsx, 1 Dec) */
   const ko = useKickoff(join?.code, !!pub.intro);
+  /* the Comeback's montage, once, as its announcement first comes up (components/ComebackShow.tsx, 2 Dec) */
+  const cbs = useComebackShow(join?.code, pub.screen === "intro" && g?.key === "comeback" && !!pub.comeback?.teams.length && !pub.intro);
   /* the winner's moment first (components/FinalShow.tsx, 30 Nov, the owner); tied at the top: as before */
   const fsOrder = pub.final ? [...pub.final.order].sort((a, b) => a.place - b.place) : [];
   const fs = useFinalShow(join?.code ? `${join.code}:${pub.step}` : null, pub.screen === "final" && fsOrder.filter((o) => o.place === 1).length === 1, () => { setAfterFs(true); setRecap(true); });
@@ -115,6 +118,7 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
         ? (R.winners.length === 0 ? { k: "none" } : shownTeams(pub).length > 1 && shownTeams(pub).every((t) => R.winners!.includes(t.i)) ? { k: "all" } : null) : null} />
       {/* the night's intro, before the first game: the plan, until the host's Let's go */}
       {ko && <KickoffTv teams={pub.teams.map((t) => ({ name: t.name, color: t.color }))} />}
+      {cbs && pub.comeback && <ComebackShowTv teams={pub.teams.map((t) => ({ name: t.name, color: t.color }))} inIt={pub.comeback.teams} />}
       {pub.intro && <NightIntroTv intro={pub.intro} who={`${host || "The host"} starts the game`} />}
       {/* the host paused it: the question hides until the clock restarts, as with two teams */}
       {(pub.screen === "q" || pub.screen === "pick") && pub.paused && (
@@ -137,11 +141,12 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
               {/* (who plays: one copy for every setup, components/MajorityGame.tsx: 25 Nov) */}
               <WhoPlaysTv teams={T.map((t) => ({ name: t.name, color: t.color }))} list={pub.mrList || []} />
             </div>
-          </div>) : g.key === "comeback" && pub.comeback ? (<>
-            {/* the comeback (17 Nov, the owner): the announcement in the owner's words, what it takes, what each team can win */}
+          </div>) : g.key === "comeback" && pub.comeback ? (<Fragment key={cbs ? "cbs" : "cb"}>
+            {/* the comeback (17 Nov, the owner): the announcement in the owner's words, what it takes, what each team can win
+                (after the montage, it comes up afresh, as it is: components/ComebackShow.tsx, 2 Dec) */}
             <div className="display text-80 leading-none slam" style={{ color: "var(--color-gold)" }}>{g.title}</div>
             <ComebackIntro teams={T.map((t) => ({ name: t.name, color: t.color }))} c={pub.comeback} tv />
-          </>) : <div className="w-full max-w-[1080px]"><IntroMany pub={pub} size="tv" /></div>)}
+          </Fragment>) : <div className="w-full max-w-[1080px]"><IntroMany pub={pub} size="tv" /></div>)}
 
         {/* the question: the same screens as the two-team TV, with every team's state under the clock */}
         {/* (Guess the Flag: one copy for every setup, components/Flag.tsx) */}

@@ -34,6 +34,8 @@ const SEEN = "qmb-ht:";
 
 /* true while it plays on this screen: from the halfway intro, once the leaderboard there has gone (a beat before its fade
    ends); gone when the screen moves on or after HT_MS. Once a night: kept for the tab, cleared at the night's end */
+/* when half-time is over on this screen (the Comeback's montage, on the same intro, waits for it: 2 Dec) */
+export let htUntil = 0;
 export function useHalftime(code: string | null | undefined, w: HtWhen | null, held = false) {
   const [on, setOn] = useState(false);
   const at = w?.at ?? "", atRef = useRef(at); atRef.current = at;
@@ -47,7 +49,8 @@ export function useHalftime(code: string | null | undefined, w: HtWhen | null, h
     /* (a beat first, so the leaderboard this intro plays has started and says when it goes) */
     const t1 = window.setTimeout(() => {
       try { sessionStorage.setItem(SEEN + code, "1"); } catch { /* fine */ }
-      t2 = window.setTimeout(() => { if (atRef.current === at) setOn(true); }, Math.max(0, lbLeft() - 300));
+      const wait = Math.max(0, lbLeft() - 300); htUntil = Date.now() + wait + HT_MS;
+      t2 = window.setTimeout(() => { if (atRef.current === at) setOn(true); else htUntil = 0; }, wait);
     }, 80);
     return () => { clearTimeout(t1); clearTimeout(t2); };
   }, [code, at, go, w?.final]);

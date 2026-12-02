@@ -35,6 +35,7 @@ import { CaptainBar, FlaggedRow, HostRow, PanelTabs, SoundVolume, Teams2, type P
 import { Kickoff } from "@/components/Kickoff";
 import { LeadTwerk } from "@/components/LeadTwerk";
 import { Halftime } from "@/components/Halftime";
+import { ComebackShowScreen, ComebackShowTv } from "@/components/ComebackShow";
 import type { Pub } from "@/lib/game";
 import { AgreeCard } from "@/components/PhoneGame";
 
@@ -216,6 +217,21 @@ export default function Screens() {
   if (mode[0] === "intro") { const I = rec.pub.intro; return I ? <NoTv.Provider value={mode.includes("notv")}><main className="screen"><NightIntroPhone intro={I} busy={false} who="The host starts the game." /></main></NoTv.Provider> : null; }
 
   const { pub, secret } = rec, many = Array.isArray(pub.teams) && !("r" in pub);
+  /* (2 Dec) the Comeback's montage at its end, over the Comeback's announcement: #cbs:<n>:<key> on the TV, #cbsph:<n>:<key>
+     on a phone with no TV; n: that many teams in it, the lowest scores (0: the night's own) */
+  /* (#tvgo:<key>: the TV as it comes up, the montage playing first; #cbsphgo:<n>:<key>: the phone's, playing: for the
+     recordings) */
+  if (mode[0] === "tvgo") { try { sessionStorage.removeItem("qmb-cb:" + JOIN.code); } catch { /* none */ }
+    return <TvStage>{many ? <TvMany pub={pub} join={JOIN} host="Nour" /> : <TvGame pub={pub} onExit={() => {}} onAgain={() => {}} join={JOIN} />}</TvStage>; }
+  if ((mode[0] === "cbs" || mode[0] === "cbsph" || mode[0] === "cbsphgo") && pub.comeback) {
+    try { sessionStorage.setItem("qmb-cb:" + JOIN.code, "1"); } catch { /* none */ }
+    const n = Number(mode[1]) || 0, T = (pub.teams as { name: string; score: number; color?: string }[]).map((t, i) => ({ name: t.name, color: t.color || MANY_COLORS[i] }));
+    const inIt: number[] = n ? (pub.teams as { score: number }[]).map((t, i) => [t.score, i]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).slice(0, n).map((x) => x[1]).reverse() : pub.comeback.teams;
+    return mode[0] === "cbs" ? <TvStage>{many ? <TvMany pub={pub} join={JOIN} host="Nour" /> : <TvGame pub={pub} onExit={() => {}} onAgain={() => {}} join={JOIN} />}
+      <ComebackShowTv teams={T} inIt={inIt} hold /></TvStage> : <main className="screen"><ComebackShowScreen teams={T} inIt={inIt} hold={mode[0] === "cbsph"} /></main>;
+  }
+  /* (the TV's own screens as they stay: the Comeback's montage, seen; it has its own pictures, #cbs above) */
+  if (mode[0] === "tv") try { sessionStorage.setItem("qmb-cb:" + JOIN.code, "1"); } catch { /* none */ }
   if (mode[0] === "tv") return <TvStage>{many ? <TvMany pub={pub} join={JOIN} host="Nour" />
     : <TvGame pub={pub} onExit={() => {}} onAgain={() => {}} join={JOIN} host={mode[1]?.startsWith("h.") || mode[1]?.startsWith("hw.") ? "Nour" : undefined} />}</TvStage>;
 

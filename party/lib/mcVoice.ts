@@ -72,10 +72,17 @@ function next() {
   a.onended = after; a.onerror = after;
   a.play().catch(() => { cur = null; queue = []; speaking = false; duck(); });
 }
-/* say these lines, one after another, a beat after the moment (the moment's own sound first) */
-export function mcPlay(lines: string[], delay = 900) {
+/* a show over the screen holds the screen's own lines until it's done (the Comeback's montage, 2 Dec:
+   components/ComebackShow.tsx): the lines it says are its own; the screen's come as it goes */
+let heldUntil = 0;
+export const mcHold = (ms: number) => { heldUntil = Date.now() + ms; };
+/* say these lines, one after another, a beat after the moment (the moment's own sound first); wait: the screen's own
+   lines, which wait for a show over it */
+export function mcPlay(lines: string[], delay = 900, wait = false) {
   if (!ok() || !getSettings().mc || !lines.length) return;
-  setTimeout(() => { queue.push(...lines); if (queue.length > 4) queue = queue.slice(-4); if (!cur) next(); }, delay);
+  const go = () => { const w = heldUntil - Date.now(); if (wait && w > 0) { setTimeout(go, w + 300); return; }
+    queue.push(...lines); if (queue.length > 4) queue = queue.slice(-4); if (!cur) next(); };
+  setTimeout(go, delay);
 }
 /* the clock reaches 10 seconds: "Ten seconds!", half the time (every question would be too much) */
 export function mcTen() { if (ok() && getSettings().mc && Math.random() < 0.5) mcPlay(["mc-ten-seconds"], 0); }   // (the dice only here: the simulator's bots share Math.random)
