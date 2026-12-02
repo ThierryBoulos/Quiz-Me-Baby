@@ -4,6 +4,7 @@ import { twoDone } from "./TwoResults";
 import { DishBarPhone, dishOfTwo, useDishBarShow, useDishNextHold } from "./DishBar";
 import { dishPlan } from "@/lib/dishBar";
 import { useRevealHold, WatchTv } from "./WatchTv";
+import { movesOn, SHOW_WAIT } from "@/lib/showHold";
 import { useNoTv } from "./NoTv";
 import { MajorityPad as MajorityPadAll, MajorityRevealPhone, MajorityStart, WhoPlaysDuring, WhoPlaysPhone, WhoSaidWhat } from "./MajorityGame";
 import { NEXT_MOVES, WAITS_FOR_NEXT } from "@/lib/tv/rules";
@@ -94,7 +95,10 @@ export function useSecret(code: string, on: boolean) {
 /* where a captain buzzes, then types (sudden death and the Battle's tie-breaker have no buzzer since 7 Nov: both type) */
 /* (What Do You See? too, 12 Nov, the owner: buzz, say it out loud and type it) */
 const BUZZ_SCREENS = ["dishQ", "seeQ", "airportQ"];   // (the Airport too: 29 Nov, the owner)
-const RACE = (pub: Pub) => (pub.screen === "sudden" && !!pub.sudden?.ready) || pub.screen === "battleTie";
+/* (sudden death with a host: a buzzer again, as the Cocktail or Dish, 2 Dec, the owner; with no host, still typed) */
+const SD_BUZZ = (pub: Pub) => pub.screen === "sudden" && !!pub.sudden?.ready && !!pub.sudden?.buzz;
+const isBuzz = (pub: Pub) => BUZZ_SCREENS.includes(pub.screen) || SD_BUZZ(pub);
+const RACE = (pub: Pub) => (pub.screen === "sudden" && !!pub.sudden?.ready && !pub.sudden?.buzz) || pub.screen === "battleTie";
 /* A captain's inbox: what their own players suggest for the question on
    screen, newest first, with who said it. */
 type Sug = { id: number; user_id: string; text: string; pick?: number };   // (pick: Fool Me Twice, the answer a player tapped)
@@ -261,6 +265,8 @@ function HostGameBody({ pub, secret: raw, send, busy, fire = send }: { pub: Pub;
   const MrDuring = () => <WhoPlaysDuring teams={[0, 1].map((t) => ({ name: T[t].name, color: tc(t as 0 | 1) }))} list={pub.majority?.list || []} me={{ name: "", team: null }} host busy={busy}
     onToggle={(name) => fire({ type: "ui/mrOut", name })} />;
   const Main = ({ label, move, off, flat }: { label: string; move: Record<string, unknown>; off?: boolean; flat?: boolean }) => {
+    /* (one of the night's moments playing on the TV: it waits for it, lib/showHold.ts, 2 Dec) */
+    if (pub.showing && movesOn(move.type)) return NEXT_WAITS;
     const wait = !!pub.contest && NEXT_MOVES.has(String(move.type));
     /* (not docked meanwhile: sideways, the docked button sat over the contest's two buttons: the 4 Nov audit, 1.20) */
     if (wait) return <p className="text-center text-13 text-[var(--color-ink-3)] mt-auto" role="status">{label} comes back once you&rsquo;ve ruled on the contest.</p>;
@@ -331,7 +337,7 @@ function HostGameBody({ pub, secret: raw, send, busy, fire = send }: { pub: Pub;
       {resultHeld ? NEXT_WAITS : children}
     </div>);
   /* (short, small and gold, side by side: the owner, 11 Nov) */
-  const Exit = () => (
+  const Exit = () => pub.showing ? NEXT_WAITS : (
     <div className="mt-auto flex flex-col gap-2">
       <div className="grid grid-cols-2 gap-2">
         <button className="btn btn-gold" onClick={() => send({ type: "ui/again" })}>Play again</button>
@@ -401,10 +407,23 @@ function HostGameBody({ pub, secret: raw, send, busy, fire = send }: { pub: Pub;
         <Main label="Start" move={{ type: "sudden/go" }} />
       </div>) : (
       <div className="flex flex-col gap-3 flex-1">
-        <p className={qCls(pub.question)}>{pub.question}</p>
+        {/* (with a host, the buzzer: the question and the clock, the answer, then who buzzed, what they typed, Right or
+           Wrong; Pause, Neither and Change question while nobody has: as the Cocktail or Dish, 2 Dec, the owner) */}
+        <div className="flex items-start gap-3">
+          <p className={qCls(pub.question) + " leading-snug flex-1"}>{pub.question}</p>
+          {pub.sudden.buzz && <ToSide order={9} className="side-clock"><Clock deadline={pub.deadline} left={pub.left} timeUp={pub.timeUp} size={60} /></ToSide>}
+        </div>
         <AnswerCard />
         <Calls pub={pub} host busy={busy} act={send} />
-        {pub.buzz != null ? (<div className="flex flex-col gap-2 mt-auto">
+        {pub.sudden.buzz ? (pub.buzz != null ? (<div className="flex flex-col gap-2 mt-auto">
+          <div className="display text-26 text-center" style={{ color: tc(pub.buzz) }}>{T[pub.buzz].name} buzzed</div>
+          <Typed t={pub.buzz} />
+          <Judge t={pub.buzz} right={{ type: "ui/sdRight" }} wrong={{ type: "ui/sdWrong" }} />
+          {!secret.typed?.[pub.buzz] && pub.sudden.typeBy && <div className="flex items-center justify-center gap-3 text-14 text-[var(--color-ink-2)]"><Clock deadline={pub.sudden.typeBy} size={48} />to type it</div>}
+        </div>) : (<>
+          <Line>Waiting for a buzz…{[0, 1].filter((t) => pub.out?.[t]).map((t) => ` ${T[t].name} are out.`).join("")}</Line>
+          <div className="flex flex-wrap gap-2 justify-center mt-auto"><Pause /><Small label="Neither, next question" move={{ type: "sudden/win", w: "none" }} /><Small ghost label="Change question" move={{ type: "sudden/swap" }} /></div>
+        </>)) : pub.buzz != null ? (<div className="flex flex-col gap-2 mt-auto">
           <div className="display text-26 text-center" style={{ color: tc(pub.buzz) }}>{T[pub.buzz].name} answered first</div>
           <Typed t={pub.buzz} />
           <Judge t={pub.buzz} right={{ type: "ui/sdRight" }} wrong={{ type: "ui/sdWrong" }} />
@@ -424,8 +443,8 @@ function HostGameBody({ pub, secret: raw, send, busy, fire = send }: { pub: Pub;
       <div className="flex flex-col gap-4 flex-1">
         <ComebackTop pub={pub} />
         <div className="flex flex-col gap-2 mt-auto">
-          <button className="btn btn-gold btn-lg btn-block" disabled={busy} onClick={() => send({ type: "comeback/start" })}>Start</button>
-          <div className="flex justify-center"><Small ghost label="Skip the comeback" move={{ type: "comeback/skip" }} /></div>
+          {pub.showing ? NEXT_WAITS : <><button className="btn btn-gold btn-lg btn-block" disabled={busy} onClick={() => send({ type: "comeback/start" })}>Start</button>
+          <div className="flex justify-center"><Small ghost label="Skip the comeback" move={{ type: "comeback/skip" }} /></div></>}
         </div>
       </div>);
     /* (the question, the reveal and the result: the same screens as with 3 to 8 teams, 25 Nov, the owner) */
@@ -460,7 +479,7 @@ function HostGameBody({ pub, secret: raw, send, busy, fire = send }: { pub: Pub;
         {/* (the rules, then who plays, then Start: the 3-to-8 order, every setup: 25 Nov) */}
         {pub.screen === "majorityIntro" && <MajorityList pub={pub} me={{ role: "host" } as Member} act={fire} />}
         {/* (Majority Rules: anyone not on the game screen is said first: Start anyway, or Take them off and start: 25 Nov) */}
-        {mk === "majority" ? <MajorityStart list={pub.majority?.list || []} busy={busy} start={(drop) => send({ type: "majority/start", ...(drop ? { drop: true } : {}) })} />
+        {mk === "majority" && pub.showing ? NEXT_WAITS : mk === "majority" ? <MajorityStart list={pub.majority?.list || []} busy={busy} start={(drop) => send({ type: "majority/start", ...(drop ? { drop: true } : {}) })} />
           : <Main label={mk === "roulette" ? "Spin" : "Start"} move={{ type: mk === "auction" ? "auction/begin" : mk + "/start" }} />}
       </div>);
     case "miniQ": return (
@@ -507,7 +526,7 @@ function HostGameBody({ pub, secret: raw, send, busy, fire = send }: { pub: Pub;
             <SeePicture see={pub.see} deadline={pub.deadline} left={pub.left} w={sideways ? 96 : 220} />
             <div className="grid place-items-center main-clock"><Clock deadline={pub.see.typeBy ?? pub.deadline} left={pub.see.typeBy ? undefined : pub.left} timeUp={pub.timeUp} size={sideways ? 56 : 70} /></div></div></div></ToSide>}
         <AnswerCard />
-        {(() => { const bz = pub.buzz ?? null; return <WhoAnswered oneCol head={bz != null ? <><bdi>{T[bz].name}</bdi> buzzed{pub.see?.by ? <> (<bdi>{pub.see.by}</bdi>)</> : null}: saying it out loud, and typing it</> : "Waiting for a buzz…"}
+        {(() => { const bz = pub.buzz ?? null; return <WhoAnswered oneCol head={bz != null ? <><bdi>{T[bz].name}</bdi> buzzed: saying it out loud, and typing it</> : "Waiting for a buzz…"}
           rows={([0, 1] as const).map((t) => { const x = (loading ? null : secret.typed?.[t]) ?? pub.said?.[t], out = !!pub.see?.out?.[t], on = bz === t;
             return { key: t, name: T[t].name, color: tc(t), dot: <Dot t={t} color={tc(t)} size={14} />, lit: on, statusColor: out ? "var(--color-no)" : on ? "var(--color-ok)" : "var(--color-ink-3)",
               status: out ? "✗ out" : on ? "buzzed!" : "can buzz", typed: x?.length ? <div className="text-14 font-bold leading-snug pl-[22px] break-words"><bdi>{x.join("  /  ")}</bdi></div> : null }; })} />; })()}
@@ -1002,7 +1021,7 @@ function useDishNext2(pub: Pub) {
   return useDishNextHold(d ? `${pub.screen}:${pub.r}` : null, d);
 }
 /* (in Next's place meanwhile) */
-const NEXT_WAITS = <p className="text-center text-13 text-[var(--color-ink-3)]" role="status">Next comes up once the TV has shown it.</p>;
+const NEXT_WAITS = <p className="text-center text-13 text-[var(--color-ink-3)] mt-auto" role="status">{SHOW_WAIT}</p>;
 
 /* part: "pill" is only how your team did (it goes at the top of the phone, above the question), "rest" the result without it */
 /* host: the host's phone sees the result at once; everyone else gets "Eyes on the TV" while the TV reveals it (the owner,
@@ -1254,15 +1273,16 @@ function OnScreen({ pub, counting, small, side, mine, captain, who, picking, buz
       {pub.screen === "auctionBid" && <BidBoard pub={pub} />}
       {pub.screen === "auctionRun" && !counting && <div className="display text-44 mt-1"><LiveN A={pub.auction} /> / {pub.auction.bid}</div>}
       {pub.screen === "auctionRun" && pub.auction.countedBy && <div className="text-13 text-[var(--color-ink-2)] mt-1">Counted by <b>{pub.auction.countedBy}</b></div>}</div>}
+    {/* (the reveal keeps the question's card in its place, every ingredient now, the answer coming in under it: 2 Dec, the owner) */}
+    {(pub.screen === "dishQ" || pub.screen === "dishReveal") && pub.dish && <div className="card"><div className="eyebrow mb-2">Which {pub.dish.kind.toLowerCase()}? {pub.dish.ings.length} of {pub.dish.n}</div><Ings ings={pub.dish.ings} /></div>}
     {pub.screen === "dishReveal" && pub.reveal && <AnswerLine answer={pub.reveal.answer} />}
-    {pub.screen === "dishQ" && pub.dish && <div className="card"><div className="eyebrow mb-2">Which {pub.dish.kind.toLowerCase()}? {pub.dish.ings.length} of {pub.dish.n}</div><Ings ings={pub.dish.ings} /></div>}
     {pub.reveal && /Reveal$/.test(pub.screen) && !["mapReveal", "sayReveal", "pinReveal", "rouletteReveal", "flagReveal", "closestReveal", "seeReveal", "airportReveal", "dishReveal"].includes(pub.screen) && <div className="display text-30 text-center" style={{ color: "var(--color-gold)" }}>{pub.reveal.answer}</div>}
     {pub.reveal && pub.screen === "sayReveal" && <AnswerLine label={SAY.secret} answer={pub.reveal.answer} />}
     {/* (the question small, the answer on its tile, the fact under it: as every other game's answer, 30 Nov, the owner) */}
     {pub.screen === "answer" && pub.result && <AnswerLine question={pub.question} answer={pub.result.answer} fact={pub.result.notes} />}
     {(["ask", "steal", "miniQ", "flagQ", "seeQ", "dishQ", "mapQ", "auctionRun", "sayQ", "pinQ", "airportQ", "majorityQ", "stakesQ", "battleQ", "comebackQ", "foolWrite", "foolPick"].includes(pub.screen) || (pub.screen === "rouletteQ" && spun)
-      /* sudden death and the tie-breaker: their clock (with no host; a host's has none) */
-      || (RACE(pub) && (!!pub.deadline || (pub.left ?? 0) > 0))) && !(small && pub.screen === "pinQ") && !(pub.screen === "dishQ" && pub.dish?.typeBy)
+      /* sudden death and the tie-breaker: their clock (the tie-breaker's with no host; a host's has none) */
+      || ((RACE(pub) || SD_BUZZ(pub)) && (!!pub.deadline || (pub.left ?? 0) > 0))) && !(small && pub.screen === "pinQ") && !(pub.screen === "dishQ" && pub.dish?.typeBy)
       /* (What Do You See?, a buzz: one clock, the team's 10 seconds; the captain who buzzed has it on the answer card) */
       && !(pub.screen === "seeQ" && pub.see?.typeBy && captain && pub.buzz === mine) && !(pub.screen === "airportQ" && pub.airport?.typeBy && captain && pub.buzz === mine) && <ToSide when={side && pub.screen !== "miniQ"} order={9} className="side-clock"><div className={"grid place-items-center main-clock" + (pub.screen === "miniQ" ? " clock-last" : "")}><Clock deadline={pub.screen === "seeQ" && pub.see?.typeBy ? pub.see.typeBy : pub.screen === "airportQ" && pub.airport?.typeBy ? pub.airport.typeBy : pub.deadline} left={(pub.screen === "seeQ" && pub.see?.typeBy) || (pub.screen === "airportQ" && pub.airport?.typeBy) ? undefined : pub.left} timeUp={pub.timeUp} size={pub.screen === "dishQ" || pub.screen === "mapQ" || small ? 64 : pub.screen === "ask" || pub.screen === "steal" ? 72 : sideways ? 70 : 90} /></div></ToSide>}
     {/* The Comeback: who is still in it, under the question (and, at the reveal, the answer) */}
@@ -1351,6 +1371,7 @@ function statusTone(pub: Pub, me: Member): "go" | "hush" | "no" | null {
   if ((sc === "seeQ" || sc === "airportQ") && mine != null && pub.out?.[mine]) return "no";
   if ((sc === "seeQ" || sc === "airportQ") && pub.buzz != null) return pub.buzz === mine ? "go" : "hush";
   if (sc === "battleQ") return cap && pub.battle?.cap === mine ? "go" : "hush";
+  if (SD_BUZZ(pub)) return mine != null && pub.out?.[mine] ? "no" : pub.buzz != null ? (pub.buzz === mine ? "go" : "hush") : "go";
   if (sc === "battleTie" || sc === "sudden") return cap ? "go" : "hush";
   if (sc === "comebackQ") return cap && mine != null && pub.comeback?.teams.includes(mine) ? "go" : "hush";
   if (sc === "dishQ" && cap && pub.buzz === mine && !pub.sent?.[mine as 0 | 1]) return "go";
@@ -1377,7 +1398,10 @@ function status(pub: Pub, me: Member, noTv = false) {
     case "answer": return pub.result?.by == null ? "Nobody scored" : pub.result.by === mine ? `+${pub.result.pts} to your team!` : `${T[pub.result.by].name} scored`;
     case "roundIntro": return `Round ${pub.r + 1}: ${pub.theme}`;
     case "roundScore": return `End of round ${pub.r + 1}`;
-    case "sudden": return !pub.sudden?.ready ? "Sudden death: you're tied" : cap ? (pub.out?.[mine] ? "Wrong. You're out of this one." : pub.sent?.[mine] ? `Answer sent. ${pub.mode === "nohost" ? "The game checks it." : "The host decides."}` : "Type it and send it. First right answer wins!") : "Sudden death: captains only. Not a word!";
+    /* (with a host, the buzzer: as the Cocktail or Dish says it, 2 Dec) */
+    case "sudden": return !pub.sudden?.ready ? "Sudden death: you're tied" : pub.sudden.buzz ? (pub.buzz === mine ? (pub.sent?.[mine] ? "Answer sent. The host decides."
+        : cap ? `${pub.by && pub.by !== me.name ? "Your team" : "You"} buzzed! Say it out loud and type it.` : `${pub.by === me.name ? "You" : "Your team"} buzzed! Say it out loud: your captain types it.`)
+      : pub.buzz != null ? `${T[pub.buzz].name} buzzed` : pub.out?.[mine] ? "You're out of this one" : "Know it? BUZZ!") : cap ? (pub.out?.[mine] ? "Wrong. You're out of this one." : pub.sent?.[mine] ? `Answer sent. ${pub.mode === "nohost" ? "The game checks it." : "The host decides."}` : "Type it and send it. First right answer wins!") : "Sudden death: captains only. Not a word!";
     /* The Comeback: its captain answers; its players watch; the other team waits */
     case "comebackQ": { const t = pub.comeback?.teams[0] ?? 0;
       return t === mine ? (cap ? CB_TOP_CAP : CB_TOP_PLAYER) : cbTopWatch(T[t].name); }
@@ -1391,14 +1415,14 @@ function status(pub: Pub, me: Member, noTv = false) {
     case "seeQ": { const by = pub.see?.by, me1 = !!by && by === me.name;
       return pub.see?.out?.[mine] ? (!pub.sent?.[mine] ? "Time's up. You're out of this picture." : cap ? "Wrong. You're out of this picture." : "Your team guessed wrong: out of this picture.")   // ("your team", not "your captain": 23 Nov, the owner)
       : pub.buzz === mine ? (pub.sent?.[mine] ? "Answer sent. The game checks it."
-        : cap ? `${me1 || !by ? "You" : by} buzzed! Say it out loud and type it.` : `${me1 ? "You" : by || "Your team"} buzzed! Say it out loud: your captain types it.`)
+        : cap ? `${me1 || !by ? "You" : "Your team"} buzzed! Say it out loud and type it.` : `${me1 ? "You" : "Your team"} buzzed! Say it out loud: your captain types it.`)
       : pub.buzz != null ? `${T[pub.buzz].name} buzzed` : "Know it? BUZZ!"; }
     case "pinQ": return cap ? PIN.topCaptain : PIN.topPlayer;
     /* (a buzzer, as What Do You See?: 29 Nov, the owner) */
     case "airportQ": { const by = pub.by, me1 = !!by && by === me.name;
       return pub.out?.[mine] ? (!pub.sent?.[mine] ? "Time's up. You're out of this board." : cap ? "Wrong. You're out of this board." : "Your team guessed wrong: out of this board.")
       : pub.buzz === mine ? (pub.sent?.[mine] ? "Answer sent. The game checks it."
-        : cap ? `${me1 || !by ? "You" : by} buzzed! Say it out loud and type it.` : `${me1 ? "You" : by || "Your team"} buzzed! Say it out loud: your captain types it.`)
+        : cap ? `${me1 || !by ? "You" : "Your team"} buzzed! Say it out loud and type it.` : `${me1 ? "You" : "Your team"} buzzed! Say it out loud: your captain types it.`)
       : pub.buzz != null ? `${T[pub.buzz].name} buzzed` : AIRPORT.topCaptainBuzz; }
     case "rouletteQ": return cap ? RR_TOP_CAP : RR_TOP_PLAYER;
     case "stakesPick": return skBetLine(cap, !!pub.stakes?.locked[mine]);
@@ -1410,7 +1434,7 @@ function status(pub: Pub, me: Member, noTv = false) {
     case "majorityQ": return MAJ.top;
     case "dishQ": return pub.buzz === mine ? (pub.sent?.[mine] ? `Answer sent. ${pub.mode === "nohost" ? "The game checks it." : "The host decides."}`
         /* (anyone on the team buzzes, and says it out loud: 29 Nov, the owner) */
-        : cap ? `${pub.by && pub.by !== me.name ? pub.by : "You"} buzzed! Say it out loud and type it.` : `${pub.by === me.name ? "You" : pub.by || "Your team"} buzzed! Say it out loud: your captain types it.`) : pub.buzz != null ? `${T[pub.buzz].name} buzzed` : pub.out?.[mine] ? (pub.dish?.late === mine ? "Time's up. You're out of this one." : "You're out of this one") : cap ? DISH.topCaptainTwo : DISH.topPlayer;
+        : cap ? `${pub.by && pub.by !== me.name ? "Your team" : "You"} buzzed! Say it out loud and type it.` : `${pub.by === me.name ? "You" : "Your team"} buzzed! Say it out loud: your captain types it.`) : pub.buzz != null ? `${T[pub.buzz].name} buzzed` : pub.out?.[mine] ? (pub.dish?.late === mine ? "Time's up. You're out of this one." : "You're out of this one") : cap ? DISH.topCaptainTwo : DISH.topPlayer;
     case "sayQ": return cap ? SAY.topCaptain : SAY.topPlayer;
     /* Team A's captain plays the first half, then Team B's: the one who's finished isn't "next" */
     case "battleQ": return pub.battle?.cap === mine ? (cap ? (pub.mode === "nohost" ? "Your question. Type it fast!" : "Your question. Say it out loud!") : "Your captain's battle. Not a word!")
@@ -1463,7 +1487,7 @@ function PlayerGameBody({ pub, me, members, code }: { pub: Pub; me: Member; memb
   const [buzzed, setBuzzed] = useState(false);
   const outKey = `${pub.out?.[0]}|${pub.out?.[1]}`;
   useEffect(() => { setBuzzed(false); }, [pub.qid, pub.screen, pub.buzz, outKey]);
-  const canBuzz = BUZZ_SCREENS.includes(pub.screen) && !pub.paused && pub.buzz == null && !pub.out?.[mine];
+  const canBuzz = isBuzz(pub) && !pub.paused && pub.buzz == null && !pub.out?.[mine];
   return (
     <div className="flex flex-col gap-4 flex-1">
       {/* the Battle: your call on your captain's score, above the intro so nobody has to scroll for it */}
@@ -1653,18 +1677,18 @@ function CaptainGameBody({ pub, me, members, code, hold = false }: { pub: Pub; m
   /* (time's up with a host: nothing more to type or use, the host rules on what's in: the 4 Nov audit, 1.15) */
   const canType = !pub.paused && ((myTurn && !locked && !pub.timeUp) || (sc === "miniQ" && !sentHere) || ((sc === "flagQ" || sc === "mapQ" || sc === "sayQ" || sc === "stakesQ" || sc === "foolWrite" || (sc === "rouletteQ" && rrSpun)) && !sentHere)
     /* a buzz: one answer, and once it's sent the box closes (it stayed open, with its Send, and got sent twice: 20 Oct) */
-    || (BUZZ_SCREENS.includes(sc) && pub.buzz === mine && !pub.pending && !sentHere)
+    || (isBuzz(pub) && pub.buzz === mine && !pub.pending && !sentHere)
     /* ...and the moment this captain taps BUZZ, before the TV's word comes back: typing starts at once (the owner, 15 Nov:
        the buzzer felt slow, a second's wait for the box); Send waits for the TV to give the buzz (soon), and if another
        team was first, the box closes */
-    || (BUZZ_SCREENS.includes(sc) && buzzed && pub.buzz == null && !pub.out?.[mine] && !pub.pending && !sentHere && !pub.paused)
+    || (isBuzz(pub) && buzzed && pub.buzz == null && !pub.out?.[mine] && !pub.pending && !sentHere && !pub.paused)
     /* The Comeback: the captain of the team playing for it, one answer */
     || (sc === "comebackQ" && !!pub.comeback?.teams.includes(mine) && !sentHere)
     /* sudden death and the tie-breaker: both captains type at once, one answer each */
     || (RACE(pub) && !pub.out?.[mine] && !sentHere && !pub.contest)
     /* the Battle: typed with no host; with a host it's said out loud */
     || (sc === "battleQ" && nohost && pub.battle?.cap === mine && !locked));
-  const canBuzz = BUZZ_SCREENS.includes(sc) && pub.buzz == null && !pub.out?.[mine];
+  const canBuzz = isBuzz(pub) && pub.buzz == null && !pub.out?.[mine];
   /* Drop the Pin: the map is the answer box */
   const canPin = !pub.paused && sc === "pinQ" && !sentHere;
   const sugs = useSuggestions(code, pub.qid, members, mine, ANSWERING.includes(sc));
@@ -1686,7 +1710,8 @@ function CaptainGameBody({ pub, me, members, code, hold = false }: { pub: Pub; m
   const next = nohost && (mayNext || sc === "battleReview") && pub.nextBy ? (spinNext ? ["Spin", "ui/next"] as [string, string] : NEXT_LABEL[sc]) : undefined;
   /* (the Cocktail or Dish's result: Next waits until the TV's cocktail bar has shown it, as the host's does) */
   const dishHeld = useDishNext2(pub);
-  const showNext = !!next && sc !== "sudden" && !dishHeld;
+  /* (and every moment of the night playing on the TV: lib/showHold.ts, 2 Dec) */
+  const showNext = !!next && sc !== "sudden" && !dishHeld && !pub.showing;
   /* no host: a new question (flag, landmark…) if both captains agree, while nobody has answered this one */
   const swapWord = sc === "dishQ" ? (pub.dish?.kind || "dish").toLowerCase() : SWAP_WORDS[sc];
   /* (an answer already in no longer stops it, every game: 23 Nov, the owner; only while a team that buzzed is answering) */
@@ -1721,7 +1746,7 @@ function CaptainGameBody({ pub, me, members, code, hold = false }: { pub: Pub; m
   const storedLie = (() => { if (sc !== "foolPick") return null; if (foolLie.current) return foolLie.current; try { return localStorage.getItem("qmb.fool.lie." + code + "." + pub.qid); } catch { return null; } })();
   const foolOwn = ownIndex(pub.fool?.opts, storedLie);
   /* (typing after a BUZZ the TV hasn't given yet: Send waits for it) */
-  const early = BUZZ_SCREENS.includes(sc) && pub.buzz !== mine;
+  const early = isBuzz(pub) && pub.buzz !== mine;
   const send = async () => {
     if (early) return;
     /* locked in on this phone straight away; put back if it couldn't go */
@@ -1787,6 +1812,7 @@ function CaptainGameBody({ pub, me, members, code, hold = false }: { pub: Pub; m
             {/* What Do You See?: the same 10 seconds, to say it out loud and type it */}
             {sc === "seeQ" && pub.see?.typeBy && <div className="flex items-center gap-2 text-13 font-bold" role="timer"><Clock deadline={pub.see.typeBy} size={52} />to say it and type it</div>}
             {sc === "airportQ" && pub.airport?.typeBy && <div className="flex items-center gap-2 text-13 font-bold" role="timer"><Clock deadline={pub.airport.typeBy} size={52} />to say it and type it</div>}
+            {sc === "sudden" && pub.sudden?.typeBy && <div className="flex items-center gap-2 text-13 font-bold" role="timer"><Clock deadline={pub.sudden.typeBy} size={52} />to say it and type it</div>}
           </div>
           <input id="ans" {...np.props} className="input" value={a} maxLength={sc === "foolWrite" ? FOOL_MAX : 80} autoComplete="off" autoCorrect="off" spellCheck={false}
             /* Closest: the number pad, fastest (the reader still takes "1.5 million" if a keyboard sends it) */
@@ -1822,7 +1848,7 @@ function CaptainGameBody({ pub, me, members, code, hold = false }: { pub: Pub; m
           <PinMap value={pinAt} onChange={setPinAt} color={TEAM_HEX[mine]} height="min(520px, max(300px, calc(100dvh - 460px)))" />
           <button className="btn btn-gold btn-lg btn-block dock" disabled={busy || !pinAt} onClick={() => void sendPin()}>Lock in</button>
         </div>)}
-      {!canType && sentHere && !((sc === "seeQ" || sc === "airportQ") && pub.out?.[mine]) && (["miniQ", "flagQ", "seeQ", "mapQ", "sayQ", "pinQ", "airportQ", "rouletteQ", "stakesQ"].includes(sc) || (myTurn && !pub.pending) || (BUZZ_SCREENS.includes(sc) && pub.buzz === mine && !pub.pending)) && (
+      {!canType && sentHere && !((sc === "seeQ" || sc === "airportQ") && pub.out?.[mine]) && (["miniQ", "flagQ", "seeQ", "mapQ", "sayQ", "pinQ", "airportQ", "rouletteQ", "stakesQ"].includes(sc) || (myTurn && !pub.pending) || (isBuzz(pub) && pub.buzz === mine && !pub.pending)) && (
         <><WaitMascot seed={pub.qid ?? ""} /><p className="text-center font-bold text-16" role="status">Locked in{sentTxt && sc !== "pinQ" ? `: ${sentTxt}` : ""}.</p></>)}
       {sc === "pinQ" && sentHere && pinAt && <PinMap value={pinAt} color={TEAM_HEX[mine]} height="min(40vh, 340px)" label="Your pin" />}
 
@@ -1867,7 +1893,8 @@ function CaptainGameBody({ pub, me, members, code, hold = false }: { pub: Pub; m
       {/* what happens now, said (the 4 Nov audit, 3.14) */}
       {!nohost && sc === "final" && <Line className="!text-13">The host chooses: play again with the same teams, or end the night.</Line>}
       <WaitingForHost pub={pub} members={members} />
-      {nohost && sc === "final" && (<>
+      {nohost && sc === "final" && pub.showing && NEXT_WAITS}
+      {nohost && sc === "final" && !pub.showing && (<>
         <div className="grid grid-cols-2 gap-2 mt-auto">
           <button className="btn btn-gold" disabled={busy} onClick={() => void nxt({ type: "ui/again" })}>Play again</button>
           <button className="btn btn-gold-line" disabled={busy} onClick={() => { void nxt({ type: "ui/exit" }); setTimeout(() => location.assign("/"), 2500); }}>Exit</button>
@@ -1897,8 +1924,9 @@ function CaptainGameBody({ pub, me, members, code, hold = false }: { pub: Pub; m
       {showNext && next && sc !== "majorityIntro" && (
         <button className="btn btn-gold btn-lg btn-block mt-auto dock" disabled={busy || (next[0] === "Spin" && spinTap.pending)}
           onClick={() => { if (next[0] === "Spin") spinTap.press(); void nxt({ type: next[1] }); }}>{next[0] === "Spin" && spinTap.pending ? SPINNING : next[0]}</button>)}
-      {next && dishHeld && NEXT_WAITS}
-      {nohost && mayNext && pub.nextBy && sc === "sudden" && !pub.sudden?.ready && <button className="btn btn-gold btn-lg btn-block mt-auto dock" disabled={busy} onClick={() => void nxt({ type: "sudden/go" })}>Start</button>}
+      {next && (dishHeld || pub.showing) && NEXT_WAITS}
+      {nohost && mayNext && pub.nextBy && sc === "sudden" && !pub.sudden?.ready && pub.showing && NEXT_WAITS}
+      {nohost && mayNext && pub.nextBy && sc === "sudden" && !pub.sudden?.ready && !pub.showing && <button className="btn btn-gold btn-lg btn-block mt-auto dock" disabled={busy} onClick={() => void nxt({ type: "sudden/go" })}>Start</button>}
       {pub.nextBy && !lead && open && <p className="text-center text-13 text-[var(--color-ink-3)]">{pub.nextBy} hasn&rsquo;t tapped it, so you can.</p>}
       {pub.nextBy && !lead && !open && sc !== DECIDED && !TIE_SCREENS.includes(sc) && sc !== "battleReview" && <WaitingFor pub={pub} />}
       {/* no host: either captain can stop the clock (the question hides until it restarts), and, before anyone has

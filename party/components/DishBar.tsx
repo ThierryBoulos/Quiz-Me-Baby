@@ -24,6 +24,7 @@ import type { PubMany } from "@/lib/many/view";
 import type { Pub } from "@/lib/game";
 import { playSound } from "@/lib/sound";
 import { useRevealHold } from "./WatchTv";
+import { useShowOn } from "@/lib/showHold";
 
 export type DishBarData = {
   teams: { name: string; color: string; total: number }[];   // total: the night's, with this game's points in
@@ -235,6 +236,10 @@ export function DishBarTv({ d, sound }: { d: DishBarData; sound?: boolean }) {
   useEffect(() => { setStage((anchor?.closest(".tv-stage") as HTMLElement | null) ?? null); }, [anchor]);
   /* (what's under it is out of sight meanwhile, the room's reactions and the leaderboard apart) */
   useEffect(() => { if (!stage) return; stage.classList.add("db-on"); return () => stage.classList.remove("db-on"); }, [stage]);
+  /* (until its points are in the totals, nothing moves the TV on: lib/showHold.ts, as useDishNextHold on the phones) */
+  const [busy, setBusy] = useState(true);
+  useEffect(() => { const t = window.setTimeout(() => setBusy(false), (dishPlan(d).counted + 0.3) * 1000); return () => clearTimeout(t); }, []);   // eslint-disable-line react-hooks/exhaustive-deps
+  useShowOn("dishBar", busy);
   return <span ref={setAnchor} hidden>{stage && createPortal(<div className="db-tvw"><DishBar d={d} sound={sound} /></div>, stage)}</span>;
 }
 
@@ -252,6 +257,7 @@ export function useDishBarShow(id: string | null, on: boolean, d: DishBarData | 
     const t = window.setTimeout(() => setShow(false), secs * 1000);
     return () => clearTimeout(t);
   }, [on, id]);   // eslint-disable-line react-hooks/exhaustive-deps
+  useShowOn("dishBar", show);   // (never cut short: lib/showHold.ts)
   return show;
 }
 /* with a TV, the Next on the result (the host's; with no host, the captain's) waits until the bar's points have landed

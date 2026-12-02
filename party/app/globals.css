@@ -2867,16 +2867,6 @@ html[data-motion="off"] .ko-conf, .ko.hold .ko-conf { display: none; }
 @keyframes sdoLid { 0%, 50% { transform: scaleY(.45); } 56% { transform: scaleY(.7); } 62%, 100% { transform: scaleY(.45); } }
 .sdo .strip .bod { animation: sdoZoom 1.3s linear var(--dl) both; transform-origin: 50% 44%; }
 @keyframes sdoZoom { from { scale: 1; } to { scale: 1.08; } }
-/* the scores along the top: the tied teams glow, the others go dim */
-.sdo .sdo-hud { position: absolute; left: 3cqw; right: 3cqw; top: 2.2cqw; display: flex; gap: 1cqw; justify-content: center; z-index: 12; }
-.sdo .sdo-hud b { flex: 1 1 0; min-width: 0; max-width: 20cqw; border: .25cqw solid var(--c); border-radius: 1.2cqw; padding: .5cqw .8cqw; font: 800 1.25cqw/1.3 var(--font-body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--color-ink); background: rgba(4,5,14,.55); }
-.sdo .sdo-hud b bdi { display: block; overflow: hidden; text-overflow: ellipsis; }
-.sdo .sdo-hud b i { font-style: normal; font-family: var(--font-display); font-weight: 400; display: block; font-size: 2.4cqw; line-height: 1.1; }
-.sdo .sdo-hud b.dim { animation: sdoDim .6s ease .2s forwards; } .sdo .sdo-hud b.hot { animation: sdoHot .8s ease .2s forwards; }
-@keyframes sdoDim { to { opacity: .32; filter: saturate(.35); } }
-@keyframes sdoHot { to { box-shadow: 0 0 1.4cqw var(--c), inset 0 0 .8cqw color-mix(in srgb, var(--c) 40%, transparent); } }
-.sdo.tall .sdo-hud { top: 4cqw; flex-wrap: wrap; } .sdo.tall .sdo-hud b { font-size: 3.4cqw; max-width: 44cqw; } .sdo.tall .sdo-hud b i { font-size: 5.6cqw; }
-.sdo.tall .sdo-hud.many b { max-width: 22cqw; font-size: 2.4cqw; padding: .6cqw; } .sdo.tall .sdo-hud.many b i { font-size: 4.2cqw; }
 /* the sign, dropping in on two ropes and swinging */
 .sdo .sign { --up: -70cqw; position: absolute; left: 50%; z-index: 11; translate: -50% var(--up); transform-origin: 50% -14cqw; text-align: center; animation: sdoSwing 1.4s ease-out 3.25s forwards;
   background: linear-gradient(#fbf3dc, #efe2bd); border: .55cqw solid #7a4a22; border-radius: .9cqw; padding: calc(1cqw * var(--s, 1)) calc(3.2cqw * var(--s, 1)) calc(1.2cqw * var(--s, 1)); box-shadow: 0 1cqw 2.5cqw rgba(0,0,0,.5), inset 0 0 0 .3cqw #fff8e6; }
@@ -2893,11 +2883,9 @@ html[data-motion="off"] .ko-conf, .ko.hold .ko-conf { display: none; }
 @keyframes sdoFlash { 0% { opacity: .9; } 100% { opacity: 0; } }
 .sdo .duel { animation: sdoShake .3s linear 2.96s; }
 @keyframes sdoShake { 0%, 100% { translate: 0 0; } 20% { translate: -.9cqw .4cqw; } 40% { translate: .8cqw -.5cqw; } 60% { translate: -.5cqw .3cqw; } 80% { translate: .3cqw -.2cqw; } }
-/* motion off (and the screen check's hold): the last picture, still: guns drawn, the sign hanging, the chips lit */
+/* motion off (and the screen check's hold): the last picture, still: guns drawn, the sign hanging */
 html[data-motion="off"] .sdo, html[data-motion="off"] .sdo *, .sdo.hold, .sdo.hold * { animation: none !important; }
 html[data-motion="off"] .sdo .weed, .sdo.hold .weed, html[data-motion="off"] .sdo .bar, .sdo.hold .bar, html[data-motion="off"] .sdo .strip, .sdo.hold .strip { display: none; }
 html[data-motion="off"] .sdo .garm, .sdo.hold .garm { transform: rotate(-80deg); }
 html[data-motion="off"] .sdo .sign, .sdo.hold .sign { translate: -50% 0; }
-html[data-motion="off"] .sdo .sdo-hud b.dim, .sdo.hold .sdo-hud b.dim { opacity: .32; filter: saturate(.35); }
-html[data-motion="off"] .sdo .sdo-hud b.hot, .sdo.hold .sdo-hud b.hot { box-shadow: 0 0 1.4cqw var(--c), inset 0 0 .8cqw color-mix(in srgb, var(--c) 40%, transparent); }
 /* ==== (end of the standoff) ==== */

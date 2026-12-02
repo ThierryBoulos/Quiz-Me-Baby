@@ -36,7 +36,7 @@ import { outOf } from "@/lib/see";
 import { AirportRevealTv, AirportTv } from "../Airport";
 import { MapRevealTv, MapTv } from "../MapGame";
 import { SayRevealTv, SayTv, sayWord } from "../SayGame";
-import { DishRevealTv, DishTv } from "../DishGame";
+import { DishTv } from "../DishGame";
 import { ClosestRevealTv, ClosestTv } from "../Closest";
 import { PinRevealTv, PinTv } from "../Pin";
 import { FlagTv } from "../Flag";
@@ -70,6 +70,8 @@ function HostGoneTv({ info }: { info: { name: string | null; openAt: number } })
 export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?: { url: string; code: string }; host?: string; sound?: boolean }) {
   const g = pub.game, R = pub.reveal, T = pub.teams, k = T.length, dense = k > 4;
   const key = pub.screen + pub.step;
+  /* (the Cocktail or Dish: its question and its reveal one screen, the answer coming in: 2 Dec, the owner) */
+  const bodyKey = pub.game?.key === "dish" && (pub.screen === "q" || pub.screen === "reveal") ? "dish" + pub.qid : key;
   /* the leaderboard, as the next game's intro comes up (components/Leaderboard.tsx) */
   const lb = useLeaderboard(join?.code, pub.screen, pub.screen === "summary", pub.screen === "intro" || pub.screen === "losersPick", T);
   /* a message shows for four seconds, then goes */
@@ -138,7 +140,7 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
           <div className="text-center"><PausedTv who={pub.pausedAway ? null : "The host paused it. "} /></div>
         </div>)}
 
-      <FitBody className={"flex-1 flex flex-col items-center justify-center text-center enter min-h-0" + (pub.screen === "reveal" && (g?.key === "airport" || g?.key === "map") ? " gap-4" : " gap-5") + (pub.screen === "final" && recap ? " recap-on" : "")} key={key + (sd ? ":sd" : "")}>
+      <FitBody className={"flex-1 flex flex-col items-center justify-center text-center enter min-h-0" + (pub.screen === "reveal" && (g?.key === "airport" || g?.key === "map") ? " gap-4" : " gap-5") + (pub.screen === "final" && recap ? " recap-on" : "")} key={bodyKey + (sd ? ":sd" : "")}>
         {/* the losers pick (30 Nov, the owner): who's picking, then what they picked (components/LosersPick.tsx) */}
         {pub.losers && LOSERS_SCREENS.includes(pub.screen) && <LosersTv L={pub.losers} teams={pub.teams} deadline={pub.deadline} left={pub.left} />}
         {/* the intro: the rules; Majority Rules puts the QR code up again, and how many each team has in */}
@@ -191,8 +193,10 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
           {g.key === "sudden" && <div className="display text-36 leading-none" style={{ color: "var(--color-gold)" }}>First right answer wins the night</div>}
           {pub.theme && <div className="eyebrow text-18" style={{ color: "var(--color-gold)" }}>{pub.theme}</div>}
           <div className="font-bold max-w-[1100px]" style={{ fontSize: (pub.question || "").length > 160 ? 34 : (pub.question || "").length > 100 ? 40 : 50, lineHeight: 1.15 }}>{pub.question}</div>
-          <Clock deadline={pub.deadline} left={pub.left} timeUp={pub.timeUp} size={130} />
-          <Sent pub={pub} mascots />
+          {/* (sudden death, up to 4 teams tied: the buzzer, as the Cocktail or Dish; 5 to 8, typed: 2 Dec, the owner) */}
+          {g.key === "sudden" && pub.bz?.typeBy ? <Clock deadline={pub.bz.typeBy} size={130} /> : <Clock deadline={pub.deadline} left={pub.left} timeUp={pub.timeUp} size={130} />}
+          {g.key === "sudden" && pub.bz ? <BuzzLine teams={T.map((t, i) => ({ name: t.name, color: t.color, letter: LETTERS[i] }))} buzz={pub.bz.buzz} out={pub.out} what={outOf("sudden")} only={g.only} />
+            : <Sent pub={pub} mascots />}
         </>)}
         {/* Guess the Airport, Guess the Map: the board or the map, the clock and the teams beside it */}
         {pub.screen === "q" && g && g.key === "airport" && <AirportTv air={pub.airport} dense={dense} clock={pub.bz?.typeBy ? <Clock deadline={pub.bz.typeBy} size={dense ? 120 : 130} /> : <Clock deadline={pub.deadline} left={pub.left} timeUp={pub.timeUp} size={dense ? 120 : 130} />}
@@ -200,8 +204,11 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
           sent={pub.bz ? <BuzzLine teams={T.map((t, i) => ({ name: t.name, color: t.color, letter: LETTERS[i] }))} buzz={pub.bz.buzz} by={pub.bz.by} out={pub.out} what={outOf("airport")} /> : <Sent pub={pub} mascots column={!dense} />} />}
         {pub.screen === "q" && g && g.key === "map" && <MapTv map={pub.map} clock={<Clock deadline={pub.deadline} left={pub.left} timeUp={pub.timeUp} size={120} />} sent={<Sent pub={pub} mascots column={!dense} />} />}
         {/* the Cocktail or Dish: one copy for every setup (components/DishGame.tsx): the ingredients one by one, who has answered */}
-        {pub.screen === "q" && g && g.key === "dish" && pub.dish && <DishTv dish={pub.dish} clock={pub.bz?.typeBy ? <Clock deadline={pub.bz.typeBy} size={120} /> : <Clock deadline={pub.deadline} left={pub.left} timeUp={pub.timeUp} size={120} />}
-          under={pub.bz ? <BuzzLine teams={T.map((t, i) => ({ name: t.name, color: t.color, letter: LETTERS[i] }))} buzz={pub.bz.buzz} by={pub.bz.by} out={pub.out} what={outOf("dish")} /> : <Sent pub={pub} mascots column={!dense} />} />}
+        {/* (the reveal in the question's own layout, the same piece, so only the answer comes in: 2 Dec, the owner) */}
+        {(pub.screen === "q" || (pub.screen === "reveal" && R)) && g && g.key === "dish" && pub.dish && <DishTv dish={pub.dish} dense={dense} clock={pub.bz?.typeBy ? <Clock deadline={pub.bz.typeBy} size={120} /> : <Clock deadline={pub.deadline} left={pub.left} timeUp={pub.timeUp} size={120} />}
+          under={pub.bz ? <BuzzLine teams={T.map((t, i) => ({ name: t.name, color: t.color, letter: LETTERS[i] }))} buzz={pub.bz.buzz} out={pub.out} what={outOf("dish")} /> : <Sent pub={pub} mascots column={!dense} />}
+          rev={pub.screen === "reveal" && R ? { answer: R.answer || "", dense, k: shownTeams(pub).length,
+            rows: <FlagRowsMany pub={pub} size="tv" delay={(i) => d(i * 0.08)} callsAt={answerLast(shownTeams(pub).length).calls} mascots />, head: W, headStyle: d(0.5) } : undefined} />}
         {/* Secret Stakes: the themes and who has bet; "Bets are in" while each team answers on its own phones; the reveal,
             last place first; what each team won or lost */}
         {g && g.key === "stakes" && pub.stakes && ["pick", "q", "reveal", "summary"].includes(pub.screen) && (
@@ -249,8 +256,6 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
         {pub.screen === "reveal" && g && R && g.key === "map" && <MapRevealTv map={pub.map} answer={R.answer || ""} notes={R.notes} dense={dense} k={shownTeams(pub).length}
           rows={<FlagRowsMany pub={pub} size="tv" delay={(i) => d(i * 0.08)} callsAt={answerLast(shownTeams(pub).length).calls} mascots />} head={W} headStyle={d(0.5)} />}
         {pub.screen === "reveal" && g && R && g.key === "say" && <SayRevealTv question={pub.question || undefined} answer={R.answer || ""} dense={dense} k={shownTeams(pub).length}
-          rows={<FlagRowsMany pub={pub} size="tv" delay={(i) => d(i * 0.08)} callsAt={answerLast(shownTeams(pub).length).calls} mascots />} head={W} headStyle={d(0.5)} />}
-        {pub.screen === "reveal" && g && R && g.key === "dish" && <DishRevealTv dish={pub.dish} answer={R.answer || ""} dense={dense} k={shownTeams(pub).length}
           rows={<FlagRowsMany pub={pub} size="tv" delay={(i) => d(i * 0.08)} callsAt={answerLast(shownTeams(pub).length).calls} mascots />} head={W} headStyle={d(0.5)} />}
         {pub.screen === "reveal" && g && R && g.key === "comeback" && <ComebackRevealTv question={pub.question} answer={R.answer || ""} notes={R.notes} dense={dense} k={shownTeams(pub).length}
           rows={<FlagRowsMany pub={pub} size="tv" delay={(i) => d(i * 0.08)} callsAt={answerLast(shownTeams(pub).length).calls} mascots />} head={W} />}

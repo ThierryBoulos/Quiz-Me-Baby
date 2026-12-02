@@ -146,13 +146,14 @@ export function seeWho(see: SePub, teams: SeeTeam[], right?: number): { text: st
 
 /* every team's state while the picture clears: thinking, buzzed (it has its 10 seconds), or out of this picture (a
    wrong answer, or none in time: everyone heard it) */
-export function SeeTicks({ teams, out, buzz, size = 22, column }: { teams: SeeTeam[]; out?: boolean[]; buzz?: number | null; size?: number; column?: boolean }) {
+/* (only: the teams playing this one, sudden death's tied teams; the rest aren't listed) */
+export function SeeTicks({ teams, out, buzz, size = 22, column, only }: { teams: SeeTeam[]; out?: boolean[]; buzz?: number | null; size?: number; column?: boolean; only?: number[] }) {
   /* (names up to four teams, lettered dots from five, as every team list on the TV: 23 Nov, the owner) */
-  const many = teams.length > 4;
+  const many = (only?.length ?? teams.length) > 4;
   return (
     <div className={"flex flex-wrap justify-center " + (column ? "flex-col items-center gap-1 w-full" : many ? "gap-x-5 gap-y-2" : "gap-x-10 gap-y-2")} role="status" aria-live="polite">
       {/* (a long name on one line, cut short with "…": 23 Nov, the owner) */}
-      {teams.map((t, i) => (
+      {teams.map((t, i) => only && !only.includes(i) ? null : (
         <span key={i} className="flex items-center gap-2 font-bold max-w-full min-w-0 whitespace-nowrap" style={{ fontSize: size }}>
           <LetterRound letter={t.letter} color={t.color} size={size * 1.25} fontSize={size * 0.7} className="shrink-0" />
           {!many && <bdi className="truncate min-w-0" style={{ color: t.color }}>{t.name}</bdi>}
@@ -162,19 +163,19 @@ export function SeeTicks({ teams, out, buzz, size = 22, column }: { teams: SeeTe
 }
 
 /* what the team that buzzed does now (the TV says it to the room): whoever hit BUZZ says it, the captain types it */
-export const SeeSay = ({ see }: { see: SePub }) => (
-  <div className="text-24 font-bold leading-snug text-balance">{see.by ? <><bdi>{see.by}</bdi> buzzed. </> : null}Say it out loud! Captain, type it!</div>);
+export const SeeSay = () => (
+  <div className="text-24 font-bold leading-snug text-balance">Say it out loud! Captain, type it!</div>);
 
 /* the buzzer under the clock, the Cocktail or Dish and the Airport with 3 or 4 teams (29 Nov, the owner), as What Do
    You See? says it: who buzzed (and who on it), "Say it out loud! Captain, type it!", every team's state */
-export function BuzzLine({ teams, buzz, by, out, what }: { teams: SeeTeam[]; buzz: number | null; by?: string | null; out?: boolean[]; what: string }) {
+export function BuzzLine({ teams, buzz, out, what, only }: { teams: SeeTeam[]; buzz: number | null; by?: string | null; out?: boolean[]; what: string; only?: number[] }) {
   const b = buzz != null ? teams[buzz] : null;
   return (<div className="flex flex-col items-center gap-3 w-full">
     {b ? <>
       <div className="display text-40 leading-tight text-balance" role="status" style={{ color: b.color }}><bdi>{b.name}</bdi> buzzed!</div>
-      <div className="text-22 font-bold leading-snug text-balance">{by ? <><bdi>{by}</bdi> buzzed. </> : null}Say it out loud! Captain, type it!</div>
+      <div className="text-22 font-bold leading-snug text-balance">Say it out loud! Captain, type it!</div>
     </> : <div className="text-24 font-bold leading-snug">Know it? Buzz!</div>}
-    <SeeTicks teams={teams} out={out} buzz={buzz} column={teams.length <= 4} size={20} />
+    <SeeTicks teams={teams} out={out} buzz={buzz} column={(only?.length ?? teams.length) <= 4} size={20} only={only} />
     <div className="text-18 text-[var(--color-ink-2)] leading-snug text-balance">Wrong, and you&rsquo;re {what}.</div>
   </div>);
 }
@@ -204,7 +205,7 @@ export function SeeTv({ see, screen, teams, clock, deadline, left, rows, foot, d
         {b ? (<>
           <div className="display text-44 leading-tight text-balance" role="status" style={{ color: b.color }}><bdi>{b.name}</bdi> buzzed!</div>
           {see.typeBy ? <Clock deadline={see.typeBy} size={130} /> : clock}
-          <SeeSay see={see} />
+          <SeeSay />
         </>) : (<>
           <div className="display text-44 leading-tight text-balance" style={{ color: "var(--color-gold)" }}>{seeAsk(see.kind)}</div>
           {clock}

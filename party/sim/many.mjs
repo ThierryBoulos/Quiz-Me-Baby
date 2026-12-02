@@ -25,7 +25,7 @@ const decks = { majority: pick("majority", 10, (q) => q.options?.length === 4), 
   quiz: pick("standard", 12, (q) => q.theme !== "Know the Host"), airport: pick("airport", 6), map: pick("map", 6),
   say: pick("saysame", 6, (q) => (q.pool || []).length >= 5).map((q) => ({ ...q, answer: q.pool[0] })), dish: pick("dish", 5) };
 function rng(seed) { let s = seed >>> 0; return () => ((s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 4294967296); }
-const T = { quiz: 60, flag: 15, airport: 30, map: 60, closest: 60, pin: 45, majority: 15, say: 30, dish: 3, dishLast: 8, roulette: 60, stakes: 45, stakesPick: 20, see: 20, fool: 45, foolPick: 20 };
+const T = { sudden: 30, quiz: 60, flag: 15, airport: 30, map: 60, closest: 60, pin: 45, majority: 15, say: 30, dish: 3, dishLast: 8, roulette: 60, stakes: 45, stakesPick: 20, see: 20, fool: 45, foolPick: 20 };
 /* a bot's typed answer: right about half the time (a map by its title; a prompt, any word on its list) */
 const typedFor = (key, q, r) => key === "say" ? q.pool[Math.floor(r() * Math.min(4, q.pool.length))] : r() < 0.5 ? (key === "map" ? q.question : q.answer) : "Atlantis";
 
@@ -190,7 +190,8 @@ for (const [k, crowd, seed] of [[3, 9, 1], [5, 20, 2], [8, 40, 3]]) {
   console.log(`many 4 teams, every game (${order.length}): ${s.teams.map((x) => x.score).join("-")} — ${verdict}`);
 }
 /* sudden death: a night that ends tied at the top. Only the tied teams answer; nobody right brings another
-   question; the fastest right answer wins it (+1) */
+   question; the first right answer wins it (+1). Up to 4 teams tied, a buzzer (2 Dec, the owner: as the Cocktail or
+   Dish: buzz, then type it; wrong, that team is out of this one); 5 to 8 tied, typed (the fastest right) */
 {
   const teams = [0, 1, 2].map((t) => ({ name: L.defaultName(t), captain: "Cap" + t }));
   const s = L.newNight(teams, { quiz: decks.quiz.slice(0, 6), sudden: decks.quiz.slice(6, 12) }, ["quiz"]);
@@ -200,15 +201,37 @@ for (const [k, crowd, seed] of [[3, 9, 1], [5, 20, 2], [8, 40, 3]]) {
   L.next(s, 0, T);
   const m = L.miniOf(s), intro = s.screen === "intro" && m?.key === "sudden" && m.only.join() === "0,1";
   L.startMini(s, 0, T, []);
-  const refused = L.captainAnswer(s, 2, { text: "x" }) !== true;
-  L.captainAnswer(s, 0, { text: "Atlantis" }); L.captainAnswer(s, 1, { text: "Atlantis" });
+  const buzzer = L.buzzOn(s);
+  const refused = L.buzzSee(s, 2, 1000) !== true && L.captainAnswer(s, 2, { text: "x" }) !== true;
+  const first = L.captainAnswer(s, 0, { text: "Atlantis" }) !== true;          // (no buzz yet: refused)
+  L.buzzSee(s, 0, 1000); L.captainAnswer(s, 0, { text: "Atlantis" });         // wrong: out of this one
+  const outOne = s.screen === "q" && s.out[0] && s.buzz == null && !!s.deadline;
+  L.buzzSee(s, 1, 2000); L.captainAnswer(s, 1, { text: "Atlantis" });         // wrong too: both out, the reveal
+  const allOut = s.screen === "reveal"; L.next(s, 0, T);
+  const again = s.screen === "q" && L.miniOf(s).i === 1;
+  const q = L.qOf(s); L.buzzSee(s, 1, 3000); L.captainAnswer(s, 1, { text: q.answer }); L.next(s, 0, T);
+  const won = s.screen === "final" && s.teams[1].score === 11 && L.ranking(s)[0].team === 1 && s.log.length === 3;
+  const ok = intro && buzzer && refused && first && outOne && allOut && again && won;
+  if (!ok) bad++;
+  console.log(`sudden death, 2 tied: tied teams only ${intro}, a buzzer ${buzzer}, a third team refused ${refused}, no answer before a buzz ${first}, wrong is out ${outOne}, nobody right brings another ${allOut && again}, the right buzz wins (+1) ${won} — ${ok ? "ok" : "FAILED"}`);
+}
+{
+  const teams = [0, 1, 2, 3, 4, 5].map((t) => ({ name: L.defaultName(t), captain: "Cap" + t }));
+  const s = L.newNight(teams, { quiz: decks.quiz.slice(0, 6), sudden: decks.quiz.slice(6, 12) }, ["quiz"]);
+  L.startMini(s, 0, T, []);
+  while (s.screen !== "summary") { if (s.screen === "q") L.reveal(s); L.next(s, 0, T); }
+  s.teams.forEach((x, i) => { x.score = i < 5 ? 10 : 6; });
+  L.next(s, 0, T); L.startMini(s, 0, T, []);
+  const typed = !L.buzzOn(s) && L.miniOf(s).only.length === 5;
+  const refused = L.captainAnswer(s, 5, { text: "x" }) !== true;
+  for (let t = 0; t < 5; t++) L.captainAnswer(s, t, { text: "Atlantis" });
   const allIn = L.allIn(s); L.reveal(s); L.next(s, 0, T);
   const again = s.screen === "q" && L.miniOf(s).i === 1;
-  const q = L.qOf(s); L.captainAnswer(s, 0, { text: "Atlantis" }); L.captainAnswer(s, 1, { text: q.answer }); L.reveal(s); L.next(s, 0, T);
-  const won = s.screen === "final" && s.teams[1].score === 11 && L.ranking(s)[0].team === 1 && s.log.length === 3;
-  const ok = intro && refused && allIn && again && won;
+  const q = L.qOf(s); L.captainAnswer(s, 0, { text: "Atlantis" }); L.captainAnswer(s, 3, { text: q.answer }); L.captainAnswer(s, 1, { text: q.answer }); L.reveal(s); L.next(s, 0, T);
+  const won = s.screen === "final" && s.teams[3].score === 11;
+  const ok = typed && refused && allIn && again && won;
   if (!ok) bad++;
-  console.log(`sudden death: tied teams only ${intro}, a third team refused ${refused}, nobody right brings another ${again}, the fastest right wins (+1) ${won} — ${ok ? "ok" : "FAILED"}`);
+  console.log(`sudden death, 5 tied: typed ${typed}, a sixth team refused ${refused}, nobody right brings another ${allIn && again}, the fastest right wins (+1) ${won} — ${ok ? "ok" : "FAILED"}`);
 }
 /* 17 Nov, the owner: the comeback. Once, at the night's middle, when a team is too far behind to catch up: three easy
    questions, 15 seconds each, only the teams in it answer; a miss and a team is out; all three right and it moves up

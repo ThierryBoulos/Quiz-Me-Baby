@@ -23,7 +23,7 @@ import { PinRevealTv, PinTv } from "./Pin";
 import { FlagTv } from "./Flag";
 import { MapRevealTv, MapTv } from "./MapGame";
 import { SayRevealTv, SayTv, sayWord } from "./SayGame";
-import { DishRevealTv, DishTv } from "./DishGame";
+import { DishTv } from "./DishGame";
 import { answerLast, SentLine, TeamCalls, type CallTeam } from "./TeamCalls";
 import { BEAT_MS, DECIDED, flyAt, poss, possEnd, showKm, TIE_SCREENS } from "@/lib/game";
 import { AuctionPaddles, BattleShields, RoundLecterns, TWO_LOOKS, TwoResult, twoDone } from "./TwoResults";
@@ -110,7 +110,8 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
   const said = / \+\d+ points?( — |$)| takes? (leg|map|flag|board|landmark|number|picture) \d+\.$| takes? the tie-breaker\.$|^(Nobody got it\.|Tie — a point each\.|Tied — a point each\.|No pins — no point\.|Both got it — a point each\.|Nobody answered — no point\.)$/.test(pub.toast?.text || "");
   const toastOn = toastShown && !said;
   /* a map's question and its reveal are one screen: the map stays put and the answer comes in over it */
-  const bodyKey = (pub.screen === "mapQ" || pub.screen === "mapReveal") && pub.map ? "map" + pub.map.id : key;
+  /* (the Cocktail or Dish the same: the reveal comes into the question's layout, 2 Dec, the owner) */
+  const bodyKey = (pub.screen === "mapQ" || pub.screen === "mapReveal") && pub.map ? "map" + pub.map.id : (pub.screen === "dishQ" || pub.screen === "dishReveal") && pub.dish ? "dish" + pub.qid : key;
   /* the end: celebrate the winner first, then the recap comes up under it */
   const [recap, setRecap] = useState(false);
   /* the mascots: their moods change once the answer's stamps have landed, never before; one may be out walking */
@@ -168,7 +169,7 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
       {/* (the owner's pick, 29 Nov: the team answering peeks over the poster, the flag, the map, the photo, the picture, the
           board; it ducks down when its answer is in) */}
       <PeekLayer id={"pk" + key + (pub.qid ?? "")} on={!pub.paused && !pub.intro && PEEK_TV.includes(pub.screen)}
-        who={(pub.screen === "ask" || pub.screen === "steal" ? [pub.turn ?? 0] : [0, 1]).map((t) => BUZZ_TV.includes(pub.screen)
+        who={(pub.screen === "ask" || pub.screen === "steal" ? [pub.turn ?? 0] : [0, 1]).map((t) => BUZZ_TV.includes(pub.screen) || !!pub.sudden?.buzz
           ? { t, kind: t ? k1 : k0, color: MANY_COLORS[t], in: false, buzz: pub.buzz === t }
           : { t, kind: t ? k1 : k0, color: MANY_COLORS[t], in: !!pub.sent?.[t as 0 | 1] || (pub.screen === "ask" || pub.screen === "steal" ? !!pub.pending : false) })} />
       {/* (idea 7, the owner's picks: nobody scores, a tumbleweed; both get it, the confetti; a steal, the thief: 29 Nov) */}
@@ -246,7 +247,8 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
           <div className="eyebrow text-20">Sudden death · question {pub.sudden.n}</div>
           <div className="font-bold text-52 max-w-[1000px] leading-tight">{pub.question}</div>
           {(pub.deadline || (pub.left ?? 0) > 0) && <Clock deadline={pub.deadline} left={pub.left} timeUp={pub.timeUp} size={110} />}
-          <SdRace pub={pub} />
+          {/* (with a host, the buzzer: who buzzed and their time to type it, as the Cocktail or Dish: 2 Dec, the owner) */}
+          {pub.sudden.buzz ? <><Buzzed pub={pub} />{pub.sudden.typeBy && pub.buzz != null && <div className="flex items-center gap-4 text-24"><Clock deadline={pub.sudden.typeBy} size={80} /><span>to type it</span></div>}</> : <SdRace pub={pub} />}
           {pub.sudden.shown && <div className="ans-board display text-80" style={{ color: "var(--color-gold)" }}>{pub.sudden.answer}</div>}
           <SdCalls pub={pub} />
         </>))}
@@ -328,7 +330,7 @@ function Buzzed({ pub, what = "one" }: { pub: Pub; what?: string }) {
   /* (say it out loud, in every buzzer game: 29 Nov, the owner) */
   if (pub.buzz != null) return (<div className="flex flex-col items-center gap-2 w-full">
     <FitLine className="display text-60 enter" min={0.45} style={{ color: tc(pub.buzz) }}><bdi>{T[pub.buzz].name}</bdi> buzzed!</FitLine>
-    <div className="text-24 font-bold leading-snug text-balance">{pub.by ? <><bdi>{pub.by}</bdi> buzzed. </> : null}Say it out loud! Captain, type it!</div></div>);
+    <div className="text-24 font-bold leading-snug text-balance">Say it out loud! Captain, type it!</div></div>);
   const out = [0, 1].filter((t) => pub.out?.[t]);
   return <div className="min-h-10 text-24 text-[var(--color-ink-2)] text-balance">{out.length ? out.map((t) => `${T[t].name} are out of this ${what}`).join(" · ") : "Know it? Buzz!"}</div>;
 }
@@ -495,9 +497,9 @@ function TvMini({ pub, join, sound = false }: { pub: Pub; join?: Join; sound?: b
   if (sc === "dishQ" && pub.dish) return <DishTv dish={pub.dish} clock={<Clock deadline={pub.deadline} left={pub.left} timeUp={pub.timeUp} size={120} />}
     under={<><Buzzed pub={pub} />{pub.dish.typeBy && pub.buzz != null && <div className="flex items-center gap-4 text-24"><Clock deadline={pub.dish.typeBy} size={80} /><span>to type it</span></div>}</>} />;
   if (sc === "dishReveal" && pub.dish && pub.reveal) { const R = pub.reveal, C = pub.calls || [], c = (t: number) => C.find((x) => x.team === t);
-    return <DishRevealTv dish={pub.dish} answer={R.answer || ""}
-      rows={<TeamCalls teams={both(pub)} empty="No answer" callsAt={answerLast(2).calls} delay={(t) => d(t * 0.12)} ok={(t) => !!c(t)?.ok} typed={(t) => c(t)?.text || null} pts={(t) => (R.w === t ? 1 : 0)} mascots />}
-      head={takeText(R.w === 0 || R.w === 1 ? [R.w] : [], ([0, 1] as const).map((t) => ({ name: T[t].name, color: tc(t) })))} />; }
+    return <DishTv dish={pub.dish} rev={{ answer: R.answer || "",
+      rows: <TeamCalls teams={both(pub)} empty="No answer" callsAt={answerLast(2).calls} delay={(t) => d(t * 0.12)} ok={(t) => !!c(t)?.ok} typed={(t) => c(t)?.text || null} pts={(t) => (R.w === t ? 1 : 0)} mascots />,
+      head: takeText(R.w === 0 || R.w === 1 ? [R.w] : [], ([0, 1] as const).map((t) => ({ name: T[t].name, color: tc(t) }))) }} />; }
   /* Guess the Map: one copy for every setup (components/MapGame.tsx): the map with its key, the question, the clock and
      who has answered; at the reveal the 3-to-8 design, the title on its tile, the fact, the calls, who takes it (24 Nov,
      the owner) */

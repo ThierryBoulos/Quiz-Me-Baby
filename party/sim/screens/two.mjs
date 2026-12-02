@@ -18,6 +18,9 @@ const NIGHTS = [
   { tag: "nhcx", seed: 47, minis: [], rounds: 4, crowd: 3, events: [{ at: 5, type: "score", a: 12, b: 1 }], comeback: "miss", only: /^comeback/ },
   { tag: "hcm", seed: 48, minis: [], rounds: 4, host: true, crowd: 3, events: [{ at: 5, type: "score", a: 12, b: 1 }], comeback: "make", only: /^comeback/ },
   { tag: "hcx", seed: 49, minis: [], rounds: 4, host: true, crowd: 3, events: [{ at: 5, type: "score", a: 1, b: 12 }], comeback: "quiet", only: /^comeback/ },
+  /* sudden death (2 Dec: with a host a buzzer, with no host typed): a night that ends tied; only its own screens kept */
+  { tag: "nhsd", seed: 54, minis: [], rounds: 2, crowd: 3, events: [{ at: 0, type: "levelEnd" }], only: /^sudden$/ },
+  { tag: "hsd", seed: 55, minis: [], rounds: 2, host: true, crowd: 3, events: [{ at: 0, type: "levelEnd" }], only: /^sudden$/ },
   /* the losers pick (30 Nov: light testing, only when asked: QMB_LOSERS=1 npm run screens -- losers): no host and with a host */
   ...(process.env.QMB_LOSERS ? [{ tag: "nhlp", seed: 52, minis: [], rounds: 1, crowd: 3, losers: { games: 6, rounds: 3 }, only: /^losers/ },
     { tag: "hlp", seed: 53, minis: [], rounds: 1, host: true, crowd: 3, losers: { games: 6, rounds: 3 }, only: /^losers/ }] : []),
@@ -37,9 +40,13 @@ export async function dumpTwo(load) {
       if (pub.screen === "stakesPick" && pub.stakes) k += pub.stakes.locked.some(Boolean) ? ".one" : ".none";
       /* What Do You See? (the buzzer): a team has buzzed (the picture stopped, its 10 seconds running); a team is out */
       if (pub.screen === "seeQ" && pub.buzz != null) k = k.replace(".paused", "") + ".buzz";
+      /* (the Cocktail or Dish too: a team has buzzed, 2 Dec, the buzz peek) */
+      else if (pub.screen === "dishQ" && pub.buzz != null) k = k.replace(".paused", "") + ".buzz";
       else if (pub.screen === "seeQ" && pub.out?.some(Boolean)) k += ".out";
       /* ...and its reveal both ways: a team got it, nobody did */
       if (pub.screen === "seeReveal" && pub.see?.rev) k += pub.see.rev.who != null ? ".won" : ".none";
+      /* sudden death: its card, its question; with a host, a team that has buzzed (typing, then typed), a team out */
+      if (pub.screen === "sudden") { k = k.replace(".paused", ""); k += !pub.sudden?.ready ? ".card" : pub.buzz != null ? (pub.sent?.[pub.buzz] ? ".typed" : ".buzz") : pub.out?.some(Boolean) ? ".out" : ".q"; }
       /* The Comeback's reveal and result both ways: right or wrong, made it or missed it */
       if (pub.screen === "comebackReveal" && pub.comeback) k += pub.comeback.out.some(Boolean) ? ".wrong" : ".right";
       if (pub.screen === "comebackSummary" && pub.comeback) k += pub.comeback.made?.some(Boolean) ? ".made" : ".missed";

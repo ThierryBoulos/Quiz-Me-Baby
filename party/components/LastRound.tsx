@@ -15,6 +15,7 @@
    Then the game's own opening, curtains or spotlights, as today (it waits: OpeningHold).
    With a TV: on the TV. With no TV: on every phone, the whole screen. Every setup, 2 to 8 teams. Once a night on each
    screen (a reload doesn't play it again). Motion off: THE LAST ROUND and the scores, still, for 2 seconds. */
+import { useShowOn } from "@/lib/showHold";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import { Mascot, mascotOf, useMascotPicks } from "./Mascot";
@@ -46,6 +47,7 @@ export function useLastRound(id: string | null, on: boolean, blocked: boolean) {
     const t = window.setTimeout(() => setSt({ id, p: "done" }), motionOff() ? LR_STILL_MS : LR_MS);
     return () => clearTimeout(t);
   }, [p, id]);
+  useShowOn("lastRound", p === "wait" || p === "show");   // (never cut short: lib/showHold.ts)
   return { show: p === "show", hold: p === "wait" || p === "show" };
 }
 

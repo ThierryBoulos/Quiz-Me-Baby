@@ -98,7 +98,8 @@ function cleanUp() {
 }
 
 /* ================= 2. TWO TEAMS: whole nights, every clock watched as it goes out ================= */
-/* the seconds each screen's clock should start with (a host's sudden death and tie-breaker have none) */
+/* the seconds each screen's clock should start with (a host's tie-breaker has none; sudden death has its clock with a
+   host too since 2 Dec, the buzzer's) */
 function want2(p, T, host) {
   switch (p.screen) {
     case "ask": return ["tQuestion", T.tQuestion];
@@ -119,8 +120,8 @@ function want2(p, T, host) {
     case "sayQ": return ["tSay", T.tSay];
     case "dishQ": return p.dish?.n ? ["tDishStep", (p.dish.n - 1) * T.tDishStep + DISH_LAST] : null;
     case "battleQ": return host ? ["tBattleHost", T.tBattleHost] : ["tBattleTyped", T.tBattleTyped];
-    case "sudden": return !p.sudden?.ready ? null : host ? ["tSudden (a host: no clock)", null] : ["tSudden", T.tSudden];
-    case "battleTie": return host ? ["tSudden (a host: no clock)", null] : ["tSudden", T.tSudden];
+    case "sudden": return !p.sudden?.ready ? null : ["tSudden", T.tSudden];
+    case "battleTie": return host ? ["tSudden (the tie-breaker, a host: no clock)", null] : ["tSudden", T.tSudden];
     case "comebackQ": return ["the Comeback's 15 s (fixed)", QMB.COMEBACK_SECS];
   }
   return null;
@@ -151,6 +152,7 @@ function clockWatch(T, host) {
     buzz("tDishType (the Cocktail or Dish's buzz)", p.dish?.typeBy, T.tDishType);
     buzz("tDishType (the Airport's buzz)", p.airport?.typeBy, T.tDishType);
     buzz("What Do You See?'s buzz: 10 s (fixed)", p.see?.typeBy, SEE_TYPE);
+    buzz("tDishType (sudden death's buzz, with a host)", p.sudden?.typeBy, T.tDishType);
   };
   return { res, watch };
 }
@@ -450,12 +452,13 @@ async function manyClocks() {
     { const from = LOG.length; await judge("m/start"); const rem = clockOf(from, "pick"); mark("tStakesPick", tag, nearM(rem, S.tStakesPick), `${rem}`);
       const f2 = LOG.length; for (let t = 0; t < k; t++) send("c" + t, "next", { move: { type: "m/bet", k: 0, level: "easy" } }); await tick(800);
       const r2 = clockOf(f2, "q"); mark("tStakesQ", tag, nearM(r2, S.tStakesQ), `${r2}`); }
-    /* sudden death: the night ends tied at the top (the scores set so), its clock is the main question's */
+    /* sudden death: the night ends tied at the top (the scores set so), its clock is sudden death's own (tSudden, every
+       setup since 2 Dec) */
     await setupM(k, phone, ["map"], { settings: S });
     await playOn(() => pub().screen === "summary");
     await judge("m/setScores", { scores: Array(k).fill(5) }); await judge("m/next");
-    { const p = pub(); if (p.screen === "intro" && p.game?.key === "sudden") { const from = LOG.length; await judge("m/start"); const rem = clockOf(from, "q"); mark("tQuestion (sudden death)", tag, nearM(rem, S.tQuestion), `${rem}`); }
-      else mark("tQuestion (sudden death)", tag, false, `no sudden death after a tie: ${p.screen} ${p.game?.key}`); }
+    { const p = pub(); if (p.screen === "intro" && p.game?.key === "sudden") { const from = LOG.length; await judge("m/start"); const rem = clockOf(from, "q"); mark("tSudden (sudden death)", tag, nearM(rem, S.tSudden), `${rem}`); }
+      else mark("tSudden (sudden death)", tag, false, `no sudden death after a tie: ${p.screen} ${p.game?.key}`); }
   }
   for (const [name, rows] of Object.entries(res)) {
     const bad = rows.filter((x) => !x[1]);

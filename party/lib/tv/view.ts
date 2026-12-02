@@ -86,6 +86,8 @@ export function buildView(s: TvState, mem: Member[]): [Pub, Secret] | null {
     sent: [!!s.typed[0] || s.guesses[0] != null || !!s.pins?.[0], !!s.typed[1] || s.guesses[1] != null || !!s.pins?.[1]],
     pending: s.pending ? { team: s.pending.team, text: s.pending.text, v: s.pending.v, until: s.pending.until } : null,
     autoAt: s.autoAt, paused: s.paused, ...(s.skipHostQ ? { skipHostQ: true } : {}), ...(s.paused && s.pausedBy ? { pausedBy: s.pausedBy } : {}), lead: leadOf(mem), mc: s.mc || undefined, flags: s.flags.slice(-30), tvAway: !!s.tvAway,
+    /* (one of the night's moments playing on the TV: the buttons that move it on wait, lib/showHold.ts) */
+    ...(s.showing ? { showing: true } : {}),
   };
   if (s.hostGone) p.hostGone = s.hostGone;
   if (s.agree) { const A = s.agree; p.agree = { id: A.id, kind: A.kind, team: A.team, until: A.until, ...(A.kind === "score" ? { a: A.a, b: A.b } : { what: A.what }) }; }
@@ -185,6 +187,8 @@ export function buildView(s: TvState, mem: Member[]): [Pub, Secret] | null {
   if (s.screen === "sudden" && g.sd) {
     p.question = g.sdReady ? g.sd.q.question : undefined;
     p.sudden = { ready: !!g.sdReady, shown: !!g.sd.shown, n: g.sd.n, answer: g.sd.shown ? g.sd.q.answer : undefined };
+    /* with a host, a buzzer (2 Dec, the owner): who buzzed, and until when its captain types it (lib/tvGame.ts sdBuzzer) */
+    if (g.sdReady && !s.nohost) { p.sudden.buzz = true; p.sudden.typeBy = s.sdBuzz != null && s.buzzAt && !s.typed[s.sdBuzz] ? s.buzzAt + getSettings().tDishType * 1000 : null; p.by = s.sdBuzz != null ? s.seeBy : null; }
     p.buzz = s.sdBuzz; p.out = [...s.sdOut] as Two<boolean>;
     secret.qid = p.qid = qk(s, g.sd.q.id); secret.answer = g.sd.q.answer; secret.notes = undefined;
   }

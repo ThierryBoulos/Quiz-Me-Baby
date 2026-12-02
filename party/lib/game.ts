@@ -43,7 +43,9 @@ export type Pub = {
   result?: { answer: string; notes?: string; correct: boolean; stolen: boolean; by: 0 | 1 | null; pts: number; typed?: Two<string[] | null>; owner?: 0 | 1 };
   roundPts?: Two<number>;
   lifeline?: { key: string; team: 0 | 1; deadline: number | null; left?: number; wait?: boolean } | null;   // left: Call a Friend paused with this many seconds to go; wait: the call not started yet
-  sudden?: { ready: boolean; shown: boolean; n: number; answer?: string } | null;
+  /* (buzz: with a host, the buzzer, as the Cocktail or Dish: 2 Dec, the owner; typeBy: when the team that buzzed runs
+     out of time to type it) */
+  sudden?: { ready: boolean; shown: boolean; n: number; answer?: string; buzz?: boolean; typeBy?: number | null } | null;
   mini?: { key: MiniKey; title: string; leg: number; of: number; wins: Two<number>; pts: number; kinds?: string; tie?: boolean; fun?: boolean;
     pct?: boolean };   // pct: the wins are each team's share of right answers, in percent (Majority Rules)
   /* a mini-game won with legs to spare: keep playing for fun, or stop here (screen "decided") */
@@ -131,6 +133,7 @@ export type Pub = {
   timers?: { question: number; steal: number; friend: number; contest: number; sudden: number; mini: number; flag: number; map: number; say: number;
     auction: number; dishStep: number; dishType: number; battleHost: number; battleTyped: number; pin: number; airport: number; majority: number ; roulette?: number; stakesPick?: number; stakesQ?: number; see?: number; foolWrite?: number; foolPick?: number };
   paused?: boolean;          // the clock was paused: the question is hidden until it restarts
+  showing?: boolean;         // one of the night's moments is playing on the TV (or the phone running the game): Next waits (lib/showHold.ts)
   lead?: 0 | 1;              // no host: the captain who starts and moves the night on (Team A's, or B's)
   nextBy?: string;           // no host: whose Start or Next the room is waiting for
   nextOpenAt?: number;       // ...and from when the other captain may tap it too

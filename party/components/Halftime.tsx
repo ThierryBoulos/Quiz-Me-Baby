@@ -24,6 +24,7 @@ import { OpeningHold } from "./Opening";
 import { lbLeft } from "./Leaderboard";
 import { mcPlay } from "@/lib/mcVoice";
 import { MC_MADE } from "@/lib/mcMade";
+import { useShowOn } from "@/lib/showHold";
 import { HT_MS, type HtWhen } from "@/lib/halftime";
 import { HT_LEAD, htCloseup, htEnd, htScene, htSpots, htSunb, htWear, htWords } from "./halftimeArt";
 
@@ -56,6 +57,7 @@ export function useHalftime(code: string | null | undefined, w: HtWhen | null, h
   }, [code, at, go, w?.final]);
   useEffect(() => { setOn(false); }, [at]);
   useEffect(() => { if (!on) return; const t = window.setTimeout(() => setOn(false), HT_MS); return () => clearTimeout(t); }, [on]);
+  useShowOn("halftime", on);   // (never cut short: lib/showHold.ts)
   return on;
 }
 

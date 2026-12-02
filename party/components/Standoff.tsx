@@ -17,6 +17,7 @@ import { createPortal } from "react-dom";
 import { Mascot, MascotPicks, mascotOf, useMascotPicks } from "./Mascot";
 import { mcPlay } from "@/lib/mcVoice";
 import { MC_MADE } from "@/lib/mcMade";
+import { useShowOn } from "@/lib/showHold";
 
 export const SD_MS = 5000;
 export type SdTeam = { name: string; color: string; score: number };
@@ -36,6 +37,7 @@ export function useStandoff(id: string | null | undefined, on: boolean) {
     const t = setTimeout(() => setShow(false), SD_MS);
     return () => clearTimeout(t);
   }, [on, id]);
+  useShowOn("standoff", show);   // (never cut short: lib/showHold.ts; Start waits, 2 Dec)
   return show;
 }
 
@@ -185,36 +187,50 @@ export function Standoff({ teams, tied, phone, hold, H: Hin }: { teams: SdTeam[]
         <div key={"s" + p.t} className="strip" style={{ top: r2(L.bars[0] + L.gap + row * (sh + L.gap)) + "cqw", height: r2(sh) + "cqw", left: r2(col * colW) + "cqw", width: r2(colW) + "cqw", ["--dl" as string]: r2(1.25 + j * 0.12) + "s" } as CSSProperties}>
           <div className={"big" + (p.mir ? " mir" : "")} style={{ width: r2(bw) + "cqw", left: r2(colW / 2 - bw / 2) + "cqw", top: r2(sh / 2 - bh * 0.516) + "cqw" }}>{msc(p.t)}</div>
         </div>); })}
-      {/* the scores along the top: the tied teams glow, the others go dim */}
-      <div className={"sdo-hud" + (n > 4 ? " many" : "")}>{teams.map((t, i) => (
-        <b key={i} className={tied.includes(i) ? "hot" : "dim"} style={{ ["--c" as string]: t.color } as CSSProperties}><bdi>{t.name}</bdi><i>{t.score}</i></b>))}</div>
+      {/* (no scores of its own along the top: the game's own score bar stays above it, 2 Dec, the owner) */}
       <div className="sign" style={{ top: r2(L.signTop) + "cqw" }}><i className="rope l" /><i className="rope r" /><b>{tall ? <>Sudden<br />death</> : "Sudden death"}</b><small>Tied at {score} each</small></div>
       <div className="flash" />
     </div>);
 }
 
-/* on the TV: over the whole stage */
-export function StandoffTv({ teams, tied }: { teams: SdTeam[]; tied: number[] }) {
-  const [stage, setStage] = useState<HTMLElement | null>(null);
+/* on the TV: over the stage, under its score bar (the game's own, 2 teams or 3-8: never covered, as the Comeback's
+   montage: 2 Dec, the owner) */
+export function StandoffTv({ teams, tied, hold }: { teams: SdTeam[]; tied: number[]; hold?: boolean }) {
+  const [at, setAt] = useState<{ el: HTMLElement; top: number; H: number } | null>(null);
   const [anchor, setAnchor] = useState<HTMLSpanElement | null>(null);
-  useLayoutEffect(() => { setStage((anchor?.closest(".tv-stage") as HTMLElement | null) ?? null); }, [anchor]);
-  useStandoffSound(tied.length);
-  return <span ref={setAnchor} hidden>{stage && createPortal(<div className="sdo-tv"><Standoff teams={teams} tied={tied} /></div>, stage)}</span>;
+  useLayoutEffect(() => {
+    const st = anchor?.closest(".tv-stage") as HTMLElement | null; if (!st) return;
+    const bar = st.querySelector<HTMLElement>(".hud"), r = st.getBoundingClientRect(), k = r.height / 720 || 1;
+    const top = bar ? Math.max(0, Math.floor((bar.getBoundingClientRect().bottom - r.top) / k)) : 0;
+    setAt({ el: st, top, H: ((720 - top) / 1280) * 100 });
+  }, [anchor]);
+  useStandoffSound(tied.length, !hold);
+  return <span ref={setAnchor} hidden>{at && createPortal(<div className="sdo-tv" style={{ top: at.top }}><Standoff teams={teams} tied={tied} H={at.H} hold={hold} /></div>, at.el)}</span>;
 }
-/* on a phone with no TV: the whole screen, drawn to its shape (the sound only on the phone running the game) */
+/* on a phone with no TV: the whole screen under the phone's own score bar (held sideways, beside its column), drawn to
+   that shape (the sound only on the phone running the game) */
 export function StandoffPhone({ id, on, teams, tied, picks }: { id: string | null; on: boolean; teams: SdTeam[]; tied: number[]; picks?: Parameters<typeof MascotPicks>[0]["value"] }) {
   const show = useStandoff(id, on);
   return show && tied.length > 1 ? <MascotPicks value={picks}><StandoffPhoneShow teams={teams} tied={tied} /></MascotPicks> : null;
 }
 export function StandoffPhoneShow({ teams, tied, hold }: { teams: SdTeam[]; tied: number[]; hold?: boolean }) {
-  const H = useScreenH();
+  const box = useBelowBar();
   useStandoffSound(tied.length, !hold);
-  return <div className="sdo-ph"><Standoff teams={teams} tied={tied} phone H={H} hold={hold} /></div>;
+  return <div className="sdo-ph" style={{ top: box.top, left: box.left }}><Standoff teams={teams} tied={tied} phone H={box.H} hold={hold} /></div>;
 }
-/* the screen's height in cqw (its width is 100) */
-function useScreenH() {
-  const get = () => (typeof window === "undefined" ? 216.67 : (window.innerHeight / Math.max(1, window.innerWidth)) * 100);
-  const [H, setH] = useState(get);
-  useLayoutEffect(() => { const on = () => setH(get()); on(); window.addEventListener("resize", on); return () => window.removeEventListener("resize", on); }, []);
-  return H;
+/* the part of the phone under its score bar (upright), or beside the column it's in (held sideways): where it starts,
+   and its height in cqw of its own width (100) */
+function useBelowBar() {
+  const get = () => {
+    if (typeof window === "undefined") return { top: 0, left: 0, H: 216.67 };
+    const W = window.innerWidth, Hh = window.innerHeight, bar = document.querySelector<HTMLElement>(".hud")?.getBoundingClientRect();
+    const side = !!bar && bar.width > 0 && bar.right < W * 0.6;
+    const top = bar && bar.height > 0 && !side ? Math.max(0, Math.round(bar.bottom + 4)) : 0, left = side ? Math.round(bar!.right + 8) : 0;
+    /* (too little room left under it, a bar across a phone held sideways: the whole screen, so nothing is cut off) */
+    if (!side && (Hh - top) / Math.max(1, W) * 100 < 45) return { top: 0, left: 0, H: (Hh / Math.max(1, W)) * 100 };
+    return { top, left, H: ((Hh - top) / Math.max(1, W - left)) * 100 };
+  };
+  const [box, setBox] = useState(get);
+  useLayoutEffect(() => { const on = () => setBox(get()); on(); window.addEventListener("resize", on); return () => window.removeEventListener("resize", on); }, []);
+  return box;
 }

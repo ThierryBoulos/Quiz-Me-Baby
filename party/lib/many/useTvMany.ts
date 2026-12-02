@@ -33,6 +33,7 @@ import { useFreshLeftShare } from "../freshLeft";
 import { useKeepNoTv } from "@/components/NoTv";
 import { mcMany } from "./mc";
 import { reactScreenMany, takeReaction } from "../react";
+import { movesOn, SHOW_GAP, SHOW_WAIT, showing } from "../showHold";
 
 /* a phone flagged (8 Nov, as with two teams): who, in which game, how long (null: still away); not the host's, and
    not with the house rule off. The TV says so; the host's list (no host: the captains') keeps it */
@@ -96,7 +97,7 @@ function mrSync(s: StateM, members: Member[], at: Record<string, number>, settle
   const changed = back.length > 0 || JSON.stringify(L) !== JSON.stringify(s.mrList || null);
   s.mrList = L; return changed;
 }
-const timers = (): Timers => { const t = getSettings(); return { sudden: t.tQuestion, quiz: t.tQuestion, flag: t.tFlag, airport: t.tAirport, map: t.tMap, closest: t.tMini, pin: t.tPin, majority: t.tMajority, say: t.tSay, dish: t.tDishStep, dishLast: DISH_LAST, roulette: t.tRoulette,
+const timers = (): Timers => { const t = getSettings(); return { sudden: t.tSudden, quiz: t.tQuestion, flag: t.tFlag, airport: t.tAirport, map: t.tMap, closest: t.tMini, pin: t.tPin, majority: t.tMajority, say: t.tSay, dish: t.tDishStep, dishLast: DISH_LAST, roulette: t.tRoulette,
   stakes: t.tStakesQ, stakesPick: t.tStakesPick, see: t.tSee, fool: t.tFoolWrite, foolPick: t.tFoolPick }; };
 /* Fool Me Twice's spare facts, a normal one and a hard one in turn */
 const foolSpares = (L: Q[]) => { const a = L.filter((q) => q?.level !== "hard"), b = L.filter((q) => q?.level === "hard"), out: Q[] = [];
@@ -366,6 +367,18 @@ export function useTvMany(code: string, isTv: boolean, room: Room | null, member
     return () => clearInterval(t);
   }, [isTv, publish]);
 
+  /* one of the night's moments starting or ending on this screen: the phones are told, so the host's buttons that move
+     the night on wait for it (lib/showHold.ts, 2 Dec) */
+  useEffect(() => {
+    if (!isTv) return;
+    let t = 0;
+    /* (with no TV the moment covers every phone, buttons and all: nothing to tell them) */
+    const look = () => { const s = st.current; if (!s) return; const v = showing() && !phone; if (v !== !!s.showing) { if (v) s.showing = true; else delete s.showing; publish(); } };
+    const on = () => { look(); clearTimeout(t); t = window.setTimeout(look, SHOW_GAP + 60); };
+    window.addEventListener("qmb:show", on);
+    return () => { window.removeEventListener("qmb:show", on); clearTimeout(t); };
+  }, [isTv, publish, phone]);
+
   /* a reload picks the night up where it was */
   useEffect(() => {
     if (!isTv) return;
@@ -373,6 +386,7 @@ export function useTvMany(code: string, isTv: boolean, room: Room | null, member
       const raw = JSON.parse(localStorage.getItem(saveKey) || "null");
       if (raw && raw.shape === SHAPE && raw.s && raw.s.v === 2) {
         const s = raw.s as StateM, now = Date.now();
+        delete s.showing;   // (a moment is this screen's own, never carried over)
         /* the clock picks up where it was: after a sleep (or a reload, which hides the page first) from the time it
            had left; after taking the game over from another phone's copy (savedAt), less the time since that copy
            (the 4 Nov audit, 1.3: a question ran out while the game changed phones) */
@@ -573,6 +587,8 @@ export function useTvMany(code: string, isTv: boolean, room: Room | null, member
       /* (a call changed, or a contest ruled on, carries no step: the reveal's step doesn't move for either) */
       const onThis = tapOnThisScreen(a.payload, t === "m/next" || t === "m/start", s, scrAt.current);
       if (t !== "m/flip" && t !== "m/contestOk" && t !== "m/setScores" && t !== "m/mrOut" && Number(a.payload.step) !== s.step && !onThis) { reply("-"); publish(); return; }
+      /* one of the night's moments playing here: nothing moves the screen on until it's over (lib/showHold.ts, 2 Dec) */
+      if (showing() && movesOn(t)) { reply(phone ? "-" : SHOW_WAIT); publish(); return; }
       let ok = false;
       if (t === "m/go") { ok = !!s.intro; delete s.intro;
         /* (the losers pick's 30 seconds start at Let's go) */
@@ -657,7 +673,7 @@ export function useTvMany(code: string, isTv: boolean, room: Room | null, member
       if (r === true && !s.paused && allIn(s)) { reveal(s); publish(); return; }
       publishSoon(); return;
     }
-  }, [code, publish, publishSoon, saveKey, lobbyWrite]);
+  }, [code, publish, publishSoon, saveKey, lobbyWrite, phone]);
 
   useInbox(code, isTv, handle);
 

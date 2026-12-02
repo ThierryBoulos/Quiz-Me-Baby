@@ -577,7 +577,7 @@ export default function PhoneRoom() {
             <div className="np-back"><button className="btn btn-gold btn-block" onClick={() => setPanel(false)}>Back to the game</button></div>
           </section>); })()
         ) : many ? ((room.state?.pub as PubMany | null)?.many ? ((room.state.pub as PubMany).intro
-              ? <NightIntroPhone intro={(room.state.pub as PubMany).intro!} busy={busy || waiting} who="The host starts the game."
+              ? <NightIntroPhone intro={(room.state.pub as PubMany).intro!} busy={busy || waiting} who="The host starts the game." held={!!(room.state.pub as PubMany).showing}
                   go={mine.role === "host" ? () => void sendMove({ type: "m/go" }) : undefined} />
               : <>
                   {!host && <button type="button" className="btn btn-block" onClick={() => setPanel(true)}>The night needs a host. Tap here to be it</button>}
@@ -591,7 +591,7 @@ export default function PhoneRoom() {
           </section>
         ) : pub.intro ? (() => { const I = pub.intro, lead = I.go != null && mine.role === "captain" && mine.team === I.go;
             const capGo = () => void tell(() => sendAction(code, "next", { move: { type: "ui/introGo" }, step: pub.step }));
-            return <NightIntroPhone intro={I} busy={busy || waiting}
+            return <NightIntroPhone intro={I} busy={busy || waiting} held={!!pub.showing}
               who={I.go != null ? `${pub.captains?.[I.go as 0 | 1] || "The captain"} starts the game.` : "The host starts the game."}
               go={mine.role === "host" ? () => void sendMove({ type: "ui/introGo" }) : mine.role === "captain" && I.go != null ? capGo : undefined}
               goAt={mine.role === "captain" && !lead && pub.nextOpenAt ? pub.nextOpenAt : undefined} />; })()

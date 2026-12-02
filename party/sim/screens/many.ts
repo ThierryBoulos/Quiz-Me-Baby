@@ -59,17 +59,18 @@ export function dumpMany(bank: { bank: Q[]; never?: unknown[] }) {
         /* the comeback: the first team in it gets all three, the others two times in three (one misses, one sends nothing) */
         if (m.key === "comeback") { (m.only || []).forEach((t, j) => { if (m.cb?.out[t]) return; if (j > 0 && rng() < 0.15) return; L.captainAnswer(s, t, { text: j === 0 || rng() < 0.66 ? String(q.answer) : "Atlantis" }, undefined, now + 1500 + j * 900); }); }
         else if (m.key === "majority") for (const p of s.roster) { if (rng() < 0.1) continue; L.vote(s, p.name, rng() < 0.5 ? q.answer : (q.options as string[])[Math.floor(rng() * 4)]); }
-        else if (m.key === "dish") { for (let t = 0; t < k && s.screen === "q"; t++) L.captainAnswer(s, t, { text: rng() < 0.4 ? String(q.answer) : "Atlantis" }); }
-        /* What Do You See? (the buzzer): a first team buzzes (the picture stops) and gets it wrong (out, the clock goes
-           on); a second buzzes, and two times in three gets it right */
-        else if (m.key === "see") {
+        /* the buzzer (What Do You See?, and up to 4 teams the Cocktail or Dish, the Airport and, 2 Dec, sudden death's tied
+           teams): a first team buzzes (the clock stops) and gets it wrong (out, the clock goes on); a second buzzes, and
+           two times in three gets it right */
+        else if (L.buzzOn(s)) {
           /* (the first to buzz is the team the phones in these pictures are on, Maya its player: its captain's phone
              shows the answer box, then "out of this picture") */
-          const a = 0, b = 1 + Math.floor(rng() * (k - 1));
+          const can = m.only ?? Array.from({ length: k }, (_, t) => t), a = can[0], b = can[1 + Math.floor(rng() * (can.length - 1))];
           now += 3000; L.buzzSee(s, a, now, "Maya"); now += 2000; snap(".buzz");
           L.captainAnswer(s, a, { text: "Atlantis" }, undefined, now); now += 1000; snap(".out");
-          if (s.screen === "q") { now += 1000; L.buzzSee(s, b, now, "Karim"); now += 2000; L.captainAnswer(s, b, { text: m.i % 3 !== 1 ? String(q.answer) : "Atlantis" }, undefined, now); }   // (two pictures in three are got, the first and the last among them)
+          if (s.screen === "q" && b != null) { now += 1000; L.buzzSee(s, b, now, "Karim"); now += 2000; L.captainAnswer(s, b, { text: m.i % 3 !== 1 ? String(q.answer) : "Atlantis" }, undefined, now); }   // (two pictures in three are got, the first and the last among them)
         }
+        else if (m.key === "dish") { for (let t = 0; t < k && s.screen === "q"; t++) L.captainAnswer(s, t, { text: rng() < 0.4 ? String(q.answer) : "Atlantis" }); }
         else for (let t = 0; t < k; t++) {
           if (rng() < 0.1) continue;
           if (L.typedKey(m.key)) L.captainAnswer(s, t, { text: rng() < 0.5 ? String(m.key === "map" ? q.question : m.key === "roulette" ? q.ch?.[q.draw?.[t]]?.q?.answer ?? "Paris" : m.key === "stakes" ? L.skQm(s, t)?.answer ?? "Paris" : q.answer) : "Atlantis" }, undefined, now + 1500 + t * 900);

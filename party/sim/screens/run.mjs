@@ -291,7 +291,8 @@ if (want("phones")) {
   /* (2 teams: the captain and a player with no host, the host with one; 3 and 8 teams: all three (5 is on the TV)) */
   /* (the phones: 3 and 8 teams; with SCREENS_TEAMS, the counts asked for too, so a room of 4 to 7 is pictured on the
      phones as well: 24 Nov, the score header's two rows) */
-  const roles = (k) => (/^nh/.test(k) ? ["cap", "player"] : /^h\w*\./.test(k) ? ["host"] : (process.env.SCREENS_TEAMS ? /^m\dw?\./ : /^m[348]w?\./).test(k) ? ["host", "cap", "player"] : []);
+  /* (sudden death with a host, a buzzer since 2 Dec: the captain's and the player's phones too) */
+  const roles = (k) => (/^nh/.test(k) ? ["cap", "player"] : /^hsd\w*\./.test(k) ? ["host", "cap", "player"] : /^h\w*\./.test(k) ? ["host"] : (process.env.SCREENS_TEAMS ? /^m\dw?\./ : /^m[348]w?\./).test(k) ? ["host", "cap", "player"] : []);
   /* the narrowest (Galaxy S), the widest (iPhone Pro Max) and held sideways, the browser's bars showing: the iPhones
      between (393, 402) fit when both ends do. SCREENS_PHONES=all adds the iPhone at 393 */
   /* (SCREENS_PHONES=sideways: only the phone held sideways) */

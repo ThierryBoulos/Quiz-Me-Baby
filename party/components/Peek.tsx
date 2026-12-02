@@ -45,7 +45,9 @@ function spotsNow(stage: HTMLElement): Spot[] {
   const out: Spot[] = [];
   /* the sides: each shows 65% of its width, so the room beside it sets the size; as many down the side as fit */
   const side = (room: number, sd: "l" | "r") => {
-    const s = Math.min(52, Math.floor((room - 6) / 0.65), Math.floor(h / H * 0.92)); if (s < 26) return [];
+    /* (the left side, where a buzz comes from, at least 40 beside a single short line: it peeks out from behind the words
+       a little above and below them, not as a dot: 2 Dec) */
+    const s = Math.min(52, Math.floor((room - 6) / 0.65), Math.max(sd === "l" ? 40 : 0, Math.floor(h / H * 0.92))); if (s < 26) return [];
     const sh = s * H, per = Math.max(1, Math.min(3, Math.floor(h / (sh * 1.1))));
     return Array.from({ length: per }, (_, j) => ({ left: sd === "l" ? x - s : x + w, top: per > 1 ? y + j * (h - sh) / (per - 1) : y + (h - sh) * 0.3, size: s, side: sd }));
   };
@@ -79,7 +81,10 @@ export function PeekLayer({ who, on, id }: { who: Peeker[]; on: boolean; id: str
     for (const w of c.wait) {
       const i = c.who.findIndex((p) => p.t === w.t);
       if (i < 0 || (w.why === "buzz" && !c.who[i].buzz) || c.shots.some((s) => s.p.t === w.t && !s.down)) continue;
-      const slot = slotOf(i, c.who.length, spots.length);
+      /* (a buzz: always out of the left side, so it comes from behind the words, however short the line beside it: 2 Dec,
+         the owner, the Cocktail or Dish's short ingredients; no room there, anywhere round it as before) */
+      const left = w.why === "buzz" ? spots.map((s, j) => (s.side === "l" ? j : -1)).filter((j) => j >= 0) : [];
+      const slot = left.length ? left[slotOf(i, c.who.length, left.length)] : slotOf(i, c.who.length, spots.length);
       if (busy.has(slot)) { keep.push(w); continue; }
       busy.add(slot); const n = ++c.n;
       add.push({ n, p: c.who[i], why: w.why, at: spots[slot], slot, down: false });

@@ -24,7 +24,7 @@ import { unitCount, unitTitle } from "@/lib/minis/units";
 import { CLOSEST } from "@/lib/minis/closest";
 import { PIN } from "@/lib/minis/pin";
 import { FLAG } from "@/lib/minis/flag";
-import { BUZZ_RULE, buzzGame, buzzPts, SEE_RULE1, SEE_RULE2, SEE_TYPED } from "@/lib/see";
+import { BUZZ_RULE, BUZZ_UP_TO, buzzGame, buzzPts, SEE_RULE1, SEE_RULE2, SEE_TYPED } from "@/lib/see";
 import { LETTERS, PLACE_PTS } from "@/lib/many/logic";
 import type { PubMany } from "@/lib/many/view";
 import type { Member } from "@/lib/room";
@@ -253,6 +253,9 @@ function rules(pub: PubMany): (string | { text: string; warn?: boolean })[] {
       `${n} facts, the last 2 hard. ${pay}`];
     case "sudden": { const L = (g.only || []).map((t) => pub.teams[t].name), names = L.length > 1 ? `${L.slice(0, -1).join(", ")} & ${L[L.length - 1]}` : L.join("");
       /* (7 Nov, the owner: what sudden death means, said before it starts, as with two teams) */
+      /* (up to 4 tied, the buzzer, in the buzzer games' words: 2 Dec, the owner) */
+      if (L.length <= BUZZ_UP_TO) return [`${names} are tied at the top: sudden death.`, "One question at a time. The first right answer wins the night.", buzzRule,
+        "Wrong, and you're out of that question. Nobody right? Another question."];
       return [`${names} are tied at the top: sudden death.`, "One question at a time, and only their captains answer: type it and send it. The first right answer wins the night.",
         "Wrong, and you're out of that question. Nobody right? Another question."]; }
     /* (the comeback has a screen of its own, components/Comeback.tsx: these are the same words, as a list) */

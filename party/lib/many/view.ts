@@ -25,6 +25,7 @@ export type TeamPub = { name: string; captain: string; score: number; color: str
 export type PubMany = {
   clk?: number;   // the TV's clock against the server's, ms (16 Nov)
   many: true; at?: number; step: number; screen: StateM["screen"];
+  showing?: boolean;   // one of the night's moments is playing on the TV (or the phone running the game): Next waits (lib/showHold.ts)
   teams: TeamPub[];
   /* this game: legs taken, its place points so far (this leg's counted from its reveal), Majority Rules' shares */
   game?: { key: ManyKey; title: string; leg: number; of: number; wins: number[]; pts: number[]; shares?: number[]; index: number; count: number;
@@ -101,7 +102,7 @@ export type SecretMany = { answer?: string; notes?: string; typed?: (string | nu
 /* t: the room's timers, for what the screens say in words (Secret Stakes' intro: its seconds, 22 Nov) */
 export function buildMany(s: StateM, t?: { stakesPick: number; stakes: number; roulette?: number; flag?: number; closest?: number; pin?: number; airport?: number; map?: number; say?: number; dish?: number; majority?: number; fool?: number; foolPick?: number }): { pub: PubMany; secret: SecretMany } {
   const m = miniOf(s), q = qOf(s);
-  const pub: PubMany = { many: true, step: s.step, screen: s.screen, deadline: s.deadline, left: s.left, sent: answered(s), toast: s.toast, exit: s.exit, ...(s.paused ? { paused: true } : {}), ...(s.paused && s.awayPaused ? { pausedAway: true } : {}),
+  const pub: PubMany = { many: true, step: s.step, screen: s.screen, deadline: s.deadline, left: s.left, sent: answered(s), toast: s.toast, exit: s.exit, ...(s.paused ? { paused: true } : {}), ...(s.showing ? { showing: true } : {}), ...(s.paused && s.awayPaused ? { pausedAway: true } : {}),
     teams: s.teams.map((t, i) => ({ name: t.name, captain: t.captain, score: t.score, color: MANY_COLORS[i] })) };
   if (canSkip(s)) pub.skip = titleOf(s.minis, s.mi);
   { const st = getSettings(); pub.snd = { mc: st.mc, sound: st.sound, tick: st.tick, music: st.music, fx: st.fx ?? 1 }; }
@@ -123,7 +124,7 @@ export function buildMany(s: StateM, t?: { stakesPick: number; stakes: number; r
   if (m && s.screen === "intro" && m.key === "fool" && t?.fool != null) pub.foolSecs = [t.fool, t.foolPick ?? 20];
   if (m && s.screen === "intro" && (m.key === "roulette" || m.key === "flag" || m.key === "closest" || m.key === "pin" || m.key === "airport" || m.key === "map" || m.key === "say" || m.key === "dish" || m.key === "majority")) { const v = t?.[m.key]; if (v != null) pub.introSecs = v; }
   /* (the buzzer's seconds to type, for the rules: the Cocktail or Dish and the Airport, up to 4 teams) */
-  if (m && s.screen === "intro" && (m.key === "dish" || m.key === "airport")) pub.introType = getSettings().tDishType;
+  if (m && s.screen === "intro" && (m.key === "dish" || m.key === "airport" || m.key === "sudden")) pub.introType = getSettings().tDishType;
   /* the Cocktail or Dish's band names tonight's kinds, as with 2 teams ("5 recipes · Cocktails + dishes": 24 Nov) */
   if (m && s.screen === "intro" && m.key === "dish") { const k = new Set(m.qs.map((q) => dishKind(q as never))); pub.dishKinds = k.size > 1 ? "Cocktails + dishes" : k.has("Cocktail") ? "Cocktails" : "Dishes"; }
   if (m?.key === "stakes") {

@@ -36,7 +36,7 @@ import { Kickoff } from "@/components/Kickoff";
 import { LeadTwerk } from "@/components/LeadTwerk";
 import { Halftime } from "@/components/Halftime";
 import { ComebackShowScreen, ComebackShowTv } from "@/components/ComebackShow";
-import { Standoff, StandoffPhoneShow } from "@/components/Standoff";
+import { StandoffPhoneShow, StandoffTv } from "@/components/Standoff";
 import { LastRoundPhone, LastRoundTv } from "@/components/LastRound";
 import { DishBar, DishBarPhone, type DishBarData } from "@/components/DishBar";
 import type { Pub } from "@/lib/game";
@@ -145,7 +145,9 @@ export default function Screens() {
     const n = Number(mode[1] || 2), k = Math.min(n, Number(mode[2] || 2)), top = 40;
     const teams = Array.from({ length: n }, (_, t) => ({ name: t % 2 ? "MMMMMMMMMMMM" : "WWWWWWWWWWWW", color: MANY_COLORS[t], score: t < k ? top : top - 3 - t * 2 }));
     const tied = Array.from({ length: k }, (_, t) => t);
-    return mode[0] === "sd" ? <TvStage><div className="sdo-tv"><Standoff teams={teams} tied={tied} hold /></div></TvStage> : <StandoffPhoneShow teams={teams} tied={tied} hold />;
+    /* (under a scores bar, as the game's own: as tall as the 3-8 team one on the TV; the phone's, on a phone) */
+    return mode[0] === "sd" ? <TvStage><div className="hud tv" style={{ height: n > 2 ? 120 : 96 }} /><StandoffTv teams={teams} tied={tied} hold /></TvStage>
+      : <main className="screen split"><div className="side"><div className="hud phone" style={{ height: n > 2 ? 120 : 92 }} /></div><StandoffPhoneShow teams={teams} tied={tied} hold /></main>;
   }
   /* (2 Dec) the last round, at its end (THE LAST ROUND up, the leader crowned): last:k on the TV (under a scores bar as
      tall as the 3-8 team one), lastph:k on a phone with no TV; the widest names */

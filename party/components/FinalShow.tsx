@@ -12,6 +12,7 @@ import { useLayoutEffect, useRef, useState, useEffect, type CSSProperties } from
 import { createPortal } from "react-dom";
 import { Mascot, mascotOf, useMascotPicks } from "./Mascot";
 import { gameCheerOf, wornOf } from "./gameCheers";
+import { useShowOn } from "@/lib/showHold";
 
 export const FINAL_SHOW_MS = 6800;
 export type ShowTeam = { name: string; score: number; color: string };
@@ -31,6 +32,7 @@ export function useFinalShow(id: string | null | undefined, on: boolean, onDone?
     const a = setTimeout(() => done.current?.(), FINAL_SHOW_MS - 600), t = setTimeout(() => setShow(false), FINAL_SHOW_MS);
     return () => { clearTimeout(a); clearTimeout(t); };
   }, [on, id]);
+  useShowOn("final", show);   // (never cut short: lib/showHold.ts)
   return show;
 }
 

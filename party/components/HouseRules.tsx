@@ -16,8 +16,8 @@ import { getMotionPref, setMotionPref } from "./Marquee";
 type Timer = [keyof Settings, string, number[], string?];
 const STANDARD_TIMERS: Timer[] = [
   ["tContest", "Answering a contest", [10, 15, 20, 30], "No host: how long a captain has to answer the other captain's contest before the game's call stands."],
-  ["tDishType", "Time to type after a buzz", [5, 10, 15, 20], "Guess the Cocktail or Dish and Guess the Airport."],
-  ["tSudden", "Sudden death: time to answer", [15, 20, 30, 45, 60], "No host: also the Battle's tie-breaker question."],
+  ["tDishType", "Time to type after a buzz", [5, 10, 15, 20], "Guess the Cocktail or Dish, Guess the Airport and sudden death."],
+  ["tSudden", "Sudden death: time to answer", [15, 20, 30, 45, 60], "The clock stops at a buzz. No host: also the Battle's tie-breaker question."],
 ];
 const MINI_TIMERS: Timer[] = [
   ["tQuestion", "Standard Trivia: main question", [15, 30, 45, 60, 75, 90, 120]],

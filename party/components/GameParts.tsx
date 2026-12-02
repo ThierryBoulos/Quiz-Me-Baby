@@ -546,10 +546,14 @@ export function MiniIntro({ pub, size, head }: { pub: Pub; size: "tv" | "phone";
    buzzer), in the same words on the TV and every phone */
 export const suddenLines = (pub: Pub) => {
   const T = pub.teams;
+  /* (with a host, the buzzer, in the buzzer games' words: 2 Dec, the owner; no host, typed as before) */
+  if (pub.mode === "host") return [`${T[0].name} and ${T[1].name} are tied on ${T[0].score}.`,
+    "One question at a time. The first right answer wins the night.", BUZZ_RULE(pub.timers?.dishType ?? 10),
+    "Wrong, and you're out of that question. Nobody right? Another question.", "The host starts it."];
   return [`${T[0].name} and ${T[1].name} are tied on ${T[0].score}.`,
     "One question at a time, captains only. Type your answer and send it: the first right answer wins the night.",
     "Wrong, and you're out of that question. Nobody right? Another question.",
-    pub.mode === "host" ? "The host starts it." : `${poss(T[pub.lead ?? 0].name)} captain taps Start.`];
+    `${poss(T[pub.lead ?? 0].name)} captain taps Start.`];
 };
 export function SuddenRules({ pub, size = "tv" }: { pub: Pub; size?: "tv" | "phone" }) {
   const tv = size === "tv";

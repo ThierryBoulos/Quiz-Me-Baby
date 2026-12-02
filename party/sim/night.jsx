@@ -194,6 +194,7 @@ export async function night({ seed, minis, rounds = 6, host = false, again = fal
     if (!who) return;
     if ((p.screen === "ask" || p.screen === "steal") && !p.sent?.[t]) send(who, "answer", { texts: ["Paris"] });
     else if (p.screen === "dishQ" && p.buzz == null) send(capOf(0) || who, "buzz", {});
+    else if (p.screen === "sudden" && p.sudden?.buzz) { if (p.buzz == null) { const k = [0, 1].find((x) => !p.out?.[x] && capOf(x)); if (k != null) send(capOf(k), "buzz", {}); } else if (!p.sent?.[p.buzz] && capOf(p.buzz)) send(capOf(p.buzz), "answer", { text: "Paris" }); }
     else if (["sudden", "battleTie"].includes(p.screen)) { for (const k of [0, 1]) if (!p.sent?.[k] && !p.out?.[k] && capOf(k)) send(capOf(k), "answer", { text: "Paris" }); }
     else if (p.screen === "seeQ" || p.screen === "airportQ") { const k = [0, 1].find((x) => !p.out?.[x] && capOf(x)); if (p.buzz == null) { if (k != null) send(capOf(k), "buzz", {}); } else if (!p.sent?.[p.buzz] && capOf(p.buzz)) send(capOf(p.buzz), "answer", { text: "France" }); }
     else if (["flagQ", "mapQ", "sayQ", "rouletteQ", "stakesQ"].includes(p.screen)) { for (const k of [0, 1]) if (!p.sent?.[k] && capOf(k)) send(capOf(k), "answer", { text: "France" }); }
@@ -554,6 +555,14 @@ export async function night({ seed, minis, rounds = 6, host = false, again = fal
       if (host) next(0, "battle/mark", { got: battleLevel ? lv : bot() < 0.5 }); else send(C(pub.battle.cap), "answer", { text: battleLevel ? (lv ? right : "xyz") : guess(right) }); }
     else if (sc === "sudden" || sc === "battleTie") {
       if (sc === "sudden" && !pub.sudden?.ready) next(lead, "sudden/go");
+      /* (with a host, sudden death is a buzzer since 2 Dec, the owner: a team buzzes (now and then Sam, a player), its
+         captain types it, the host rules; simul, both buzz at the very same moment) */
+      else if (sc === "sudden" && pub.sudden?.buzz) {
+        if (pub.buzz == null) { const can = [0, 1].filter((t) => !pub.out?.[t]);
+          if (can.length && bot() < 0.5) { const t = can[Math.floor(bot() * can.length)]; send(t === 0 && bot() < 0.3 ? "p1" : C(t), "buzz", {}); if (simul && can.length > 1) send(C(1 - t), "buzz", {}); } }
+        else if (!pub.sent?.[pub.buzz]) { if (bot() < 0.9) send(C(pub.buzz), "answer", { text: guess(right), k: `${pub.qid}|${sc}` }); }
+        else next(0, bot() < 0.5 ? "ui/sdRight" : "ui/sdWrong");
+      }
       /* (no buzzer since 7 Nov: both captains type; simul, both at the very same moment) */
       else if (host && pub.buzz != null) next(0, bot() < 0.5 ? "ui/sdRight" : "ui/sdWrong");
       else { const can = [0, 1].filter((t) => !pub.out?.[t] && !pub.sent?.[t]);

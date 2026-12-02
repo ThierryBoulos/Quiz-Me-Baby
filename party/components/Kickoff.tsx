@@ -16,6 +16,7 @@ import { createPortal } from "react-dom";
 import { Mascot, MascotPicks, mascotOf, useMascotPicks } from "./Mascot";
 import { Sign } from "./Marquee";
 import { cuePlay, mcPlay } from "@/lib/mcVoice";
+import { useShowOn } from "@/lib/showHold";
 
 export const KICK_MS = 8500;   // (the sign held 1.5 s longer: the owner, 2 Dec)
 export const KICK_LOGO = 4400;
@@ -33,6 +34,7 @@ export function useKickoff(id: string | null | undefined, on: boolean) {
     const t = setTimeout(() => setShow(false), KICK_MS);
     return () => clearTimeout(t);
   }, [on, id]);
+  useShowOn("kickoff", show);   // (never cut short: lib/showHold.ts)
   return show;
 }
 

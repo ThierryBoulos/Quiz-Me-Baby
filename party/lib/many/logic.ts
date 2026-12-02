@@ -12,7 +12,7 @@
    (3 teams: 10, 8, 6; 9 Nov: nobody pays 1 or 2, so with 8 teams one bad game costs 7, not 9). tied teams share the better place. */
 import { QMB, acceptFor, sayOnList, mapRight } from "../engine";
 import { matchQ } from "../tv/reads";
-import { buzzGame, outOf, seeAnswerErr, seeBuzzErr, seeBuzzMs } from "../see";
+import { BUZZ_UP_TO, buzzGame, outOf, seeAnswerErr, seeBuzzErr, seeBuzzMs } from "../see";
 import { poss } from "../game";
 import { SPIN_MS, rrGot, rrQ, type RrLap } from "../roulette";
 import { SK_BET_BAD, SK_BET_IN, type SkPick } from "../stakes";
@@ -37,7 +37,8 @@ export const TYPED: readonly ManyKey[] = ["quiz", "flag", "airport", "map", "say
 export const typedKey = (k: ManyKey | undefined) => !!k && TYPED.includes(k);
 /* this question a buzzer? What Do You See?, the Cocktail or Dish and the Airport, with up to 4 teams (29 Nov, the owner:
    lib/see.ts); 5 to 8, typed */
-export const buzzOn = (s: StateM) => buzzGame(miniOf(s)?.key, s.teams.length);
+/* (sudden death too, by how many teams are tied in it: up to 4 a buzzer, 5 to 8 typed, as those games: 2 Dec, the owner) */
+export const buzzOn = (s: StateM) => { const m = miniOf(s); return m?.key === "sudden" ? (m.only?.length ?? s.teams.length) <= BUZZ_UP_TO : buzzGame(m?.key, s.teams.length); };
 /* a game's name on screen. The question rounds by their numbers: a round is one theme, and they play two at a time
    ("Rounds 3 and 4": 11 Nov, the owner). A round is never left to play alone: with an odd number of rounds the
    last one joins the pair before it, a game of three ("Rounds 5, 6 and 7", six questions, paid once: 17 Nov, the
@@ -132,6 +133,7 @@ export type StateM = {
   intro?: boolean;                              // the night's intro is up (before the first game), until the host's Let's go
   away?: number;                                // when the game phone's screen went to sleep (0 or none: it's on); the clock waits meanwhile
   paused?: boolean;                             // the host paused the clock (the question hides on the phones)
+  showing?: boolean;                            // one of the night's moments is playing on the TV: Next waits (lib/showHold.ts; never saved)
   awayPaused?: boolean;                         // ...or the game's screen did, going out of sight: it resumes when it's back (as with 2 teams: 27 Nov, the owner)
   extra?: Partial<Record<ManyKey, Q[]>>;         // a few questions per game left in its deck: the host's "Change question"
   night?: number; qn?: number;                   // this night's number and its questions asked so far: the question's key
@@ -421,6 +423,7 @@ export function captainAnswer(s: StateM, team: number, p: { text?: unknown; n?: 
 export function buzzSee(s: StateM, team: number, now = Date.now(), by: string | null = null): true | string {
   const m = miniOf(s); if (!m || !buzzOn(s) || s.screen !== "q" || team < 0 || team >= s.teams.length) return "Not now.";
   if (s.paused) return "The game is paused.";
+  if (m.only && !m.only.includes(team)) return "Only the teams tied at the top answer this one.";
   const err = seeBuzzErr(s.out, s.buzz, team);
   if (err === "out") return `Your team is ${outOf(m.key)}.`;
   if (err != null) return err === "again" ? true : `${s.teams[err].name} buzzed first.`;
@@ -434,7 +437,9 @@ export function buzzSee(s: StateM, team: number, now = Date.now(), by: string | 
    the reveal; else the clock goes on from where the buzz stopped it, and the others can buzz */
 export function seeMiss(s: StateM, team: number, now: number, late = false) {
   (s.out ||= Array(s.teams.length).fill(false))[team] = true; s.buzz = null; s.buzzAt = 0; s.buzzBy = null;
-  if (s.out.every(Boolean)) { reveal(s); return; }
+  /* (sudden death: only the teams tied in it can be out of it) */
+  const only = miniOf(s)?.only;
+  if (only ? only.every((t) => s.out![t]) : s.out.every(Boolean)) { reveal(s); return; }
   /* (as with 2 teams, who can still buzz: 23 Nov, the owner) */
   const o = outOf(miniOf(s)?.key ?? "see");
   toast(s, (late ? `Time's up. ${s.teams[team].name} are ${o}.` : `${s.teams[team].name} guessed wrong: ${o}.`) + " The others can still buzz.");

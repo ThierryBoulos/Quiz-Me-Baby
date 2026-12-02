@@ -65,6 +65,7 @@ import { DishBarPhone, dishOfMany, useDishBarShow, useDishNextHold } from "../Di
 import { PhoneMomentsMany, PhonePeeks } from "../PhoneStage";
 import { AwardShelf } from "../AwardShelf";
 import { reactScreenMany } from "@/lib/react";
+import { SHOW_WAIT } from "@/lib/showHold";
 
 /* the host's answer card: read straight from the secrets row (only the TV and the host can) */
 /* (only the one for this very question: the TV writes the screen first and the answer just after, so a read in between
@@ -216,7 +217,9 @@ function PhoneManyBody({ pub, me, code, members = [] }: { pub: PubMany; me: Memb
      teammate buzzes (it's this phone that types the answer), as with 2 teams (23 Nov, the owner) */
   /* (the buzzer, up to 4 teams: What Do You See?, the Cocktail or Dish, the Airport, 29 Nov, the owner: pub.bz) */
   const BZ = sc === "q" ? pub.bz : undefined, bzOut = (t: number | null | undefined) => t != null && !!pub.out?.[t];
-  const seeOpen = !host && !!BZ && mine != null && !bzOut(mine) && BZ.buzz == null && !pub.paused;
+  /* (sudden death: only the teams tied at the top buzz, 2 Dec) */
+  const notIn = mine != null && !!g?.only && !g.only.includes(mine);
+  const seeOpen = !host && !!BZ && mine != null && !notIn && !bzOut(mine) && BZ.buzz == null && !pub.paused;
   useEffect(() => { if (seeOpen) buzzHand([60, 40, 60]); }, [seeOpen, pub.qid]);
   const seeMineBuzz = cap && !!BZ && mine != null && BZ.buzz === mine;
   useEffect(() => { if (seeMineBuzz) buzzHand([60, 40, 60]); }, [seeMineBuzz]);
@@ -255,7 +258,10 @@ function PhoneManyBody({ pub, me, code, members = [] }: { pub: PubMany; me: Memb
   /* Majority Rules during the game: the host's list, folded away (a change counts from the next question: 25 Nov) */
   const MrDuring = () => <WhoPlaysDuring teams={T.map((t) => ({ name: t.name, color: t.color }))} list={pub.mrList || []} me={{ name: "", team: null }} host busy={busy} onToggle={(name) => move("m/mrOut", { name })} />;
   /* the host's one main button, docked in thumb reach */
+  /* (one of the night's moments playing on the TV: it waits for it, lib/showHold.ts, 2 Dec) */
+  const Waits = () => <p className="text-center text-13 text-[var(--color-ink-3)] mt-auto" role="status">{SHOW_WAIT}</p>;
   const Main = ({ label, on, flat }: { label: string; on: () => void; flat?: boolean }) => { const spin = label === "Spin";
+    if (pub.showing) return <Waits />;
     return <button className={"btn btn-gold btn-lg btn-block mt-auto" + (flat ? "" : " dock")} disabled={busy || (spin && spinTap.pending)} onClick={() => { if (spin) spinTap.press(); on(); }}>{spin && spinTap.pending ? SPINNING : label}</button>; };
   /* a big outcome headline, no box (boxes are for things you can tap) */
   const Big = ({ eyebrow, text, color, size = 32, sub }: { eyebrow?: string; text: React.ReactNode; color?: string; size?: number; sub?: React.ReactNode }) => (
@@ -277,6 +283,13 @@ function PhoneManyBody({ pub, me, code, members = [] }: { pub: PubMany; me: Memb
      the totals: components/DishBar.tsx, 2 Dec) */
   const dishD = g?.key === "dish" ? dishOfMany(pub) : null, dishHeld = useDishNextHold(dishD && g ? `${g.key}:${g.index}` : null, dishD);
 
+  /* the Cocktail or Dish's card: the question's, and the reveal's in the same place, every ingredient now, the answer
+     coming in under it (2 Dec, the owner) */
+  const DishCard = () => !pub.dish ? null : (<div className="flex flex-col">
+        <div className="card !py-2">
+          <div className="eyebrow mb-1" style={{ color: "var(--color-gold)" }}>Which {pub.dish.kind.toLowerCase()}? {pub.dish.ings.length} of {pub.dish.n}</div>
+          <ol className="flex flex-col gap-0.5 text-15">{pub.dish.ings.map((t, i) => { const [qty, name] = splitIng(t); return <li key={i} className="flex gap-2 items-baseline"><b>{name}</b>{qty && <span className="text-13 text-[var(--color-ink-2)]">{qty}</span>}</li>; })}</ol>
+        </div></div>);
   /* what's on screen, close up: the flag, the photo, the question, and the clock. It can't be selected or copied */
   const OnScreen = ({ small }: { small?: boolean }) => sc !== "q" || !g ? null : (
     <div className="noselect contents" {...noCopy}>
@@ -297,11 +310,7 @@ function PhoneManyBody({ pub, me, code, members = [] }: { pub: PubMany; me: Memb
       {g.key === "airport" && <Board air={pub.airport} size="phone" flip />}
       {/* (with its colour key, as with 2 teams: 24 Nov, the owner) */}
       {g.key === "map" && pub.map && <MapView id={pub.map.id} rev={pub.map.rev} reveal={false} hint={!!pub.map.hint} maxH={small ? 170 : 240} />}
-      {g.key === "dish" && pub.dish && (<div className="flex flex-col">
-        <div className="card !py-2">
-          <div className="eyebrow mb-1" style={{ color: "var(--color-gold)" }}>Which {pub.dish.kind.toLowerCase()}? {pub.dish.ings.length} of {pub.dish.n}</div>
-          <ol className="flex flex-col gap-0.5 text-15">{pub.dish.ings.map((t, i) => { const [qty, name] = splitIng(t); return <li key={i} className="flex gap-2 items-baseline"><b>{name}</b>{qty && <span className="text-13 text-[var(--color-ink-2)]">{qty}</span>}</li>; })}</ol>
-        </div></div>)}
+      {g.key === "dish" && <DishCard />}
       {/* (with no TV, the question's level beside its theme, as the TV's poster rates it: 28 Nov) */}
       {g.key === "quiz" && pub.theme && <ToSide order={2}><div className="eyebrow text-center" style={{ color: "var(--color-gold)" }}>{noTv && pub.level && <Rating level={pub.level} sm />}{pub.theme}</div></ToSide>}
       {/* (the host: the clock in the barrel's empty top-right corner, as with 2 teams: 21 Nov, the owner; one look, 22 Nov) */}
@@ -422,7 +431,7 @@ function PhoneManyBody({ pub, me, code, members = [] }: { pub: PubMany; me: Memb
         <h1 className="display text-center" style={{ fontSize: 44, color: "var(--color-gold)" }}>{g.title}</h1>
         <ComebackIntro teams={cbT} c={cb} />
         <Main label="Start" on={() => move("m/start")} />
-        <button className="btn btn-sm btn-ghost self-center" disabled={busy} onClick={() => move("m/cbSkip")}>Skip the comeback</button>
+        {!pub.showing && <button className="btn btn-sm btn-ghost self-center" disabled={busy} onClick={() => move("m/cbSkip")}>Skip the comeback</button>}
       </>)}
       {host && sc === "intro" && g && !cb && (<>
         <IntroMany pub={pub} size="phone" />
@@ -430,7 +439,7 @@ function PhoneManyBody({ pub, me, code, members = [] }: { pub: PubMany; me: Memb
         {/* (one copy for every setup, components/MajorityGame.tsx: 25 Nov) */}
         {g.key === "majority" && <WhoPlaysPhone teams={T.map((t) => ({ name: t.name, color: t.color }))} list={pub.mrList || []} me={{ name: me.name, team: null }} host busy={busy} onToggle={(name) => move("m/mrOut", { name })} />}
         {/* (Majority Rules: anyone not on the game screen is said first: Start anyway, or Take them off and start: 25 Nov) */}
-        {g.key === "majority" ? <MajorityStart list={pub.mrList || []} busy={busy} start={(drop) => move("m/start", drop ? { drop: true } : {})} />
+        {g.key === "majority" && pub.showing ? <Waits /> : g.key === "majority" ? <MajorityStart list={pub.mrList || []} busy={busy} start={(drop) => move("m/start", drop ? { drop: true } : {})} />
           : <Main label={g.key === "roulette" ? "Spin" : "Start"} on={() => move("m/start")} />}
       </>)}
       {/* Secret Stakes: the bets as they come in (the host sees every team's); Pause, Change question */}
@@ -461,7 +470,7 @@ function PhoneManyBody({ pub, me, code, members = [] }: { pub: PubMany; me: Memb
         {!(g.key === "roulette" && spinning) && (() => { const who = T.map((_, i) => i).filter((i) => (!g.only || g.only.includes(i)) && !cb?.out[i]), n = who.filter((i) => pub.sent[i]).length; return (
           <WhoAnswered oneCol={T.some((t) => t.name.length > 8)} head={g.key === "majority" ? `${pub.voted?.length ?? 0} of ${pub.roster?.length ?? 0} players answered`
               /* (What Do You See?: the buzzer: who buzzed and is saying it and typing it, or nobody yet) */
-              : BZ ? (BZ.buzz != null ? <><bdi>{T[BZ.buzz]?.name}</bdi> buzzed{BZ.by ? <> (<bdi>{BZ.by}</bdi>)</> : null}: saying it out loud, and typing it</> : "Waiting for a buzz…") : `${n} of ${who.length} teams answered`}
+              : BZ ? (BZ.buzz != null ? <><bdi>{T[BZ.buzz]?.name}</bdi> buzzed: saying it out loud, and typing it</> : "Waiting for a buzz…") : `${n} of ${who.length} teams answered`}
             rows={who.map((i) => { const out = (secret.out ?? pub.out)?.[i], t = T[i], bz = !!BZ && BZ.buzz === i, on = bz || (pub.sent[i] && !out);
               /* (what each team sent, under its name, the moment it's in, as with 2 teams: 23 Nov, the owner) */
               const x = typedKey(g.key) ? secret.typed?.[i] : g.key === "closest" && secret.nums?.[i] != null ? showNum(secret.nums[i]!) : null;
@@ -483,6 +492,7 @@ function PhoneManyBody({ pub, me, code, members = [] }: { pub: PubMany; me: Memb
         {g.key === "majority" && <MrDuring />}
       </>)}
       {host && sc === "reveal" && g && R && !fool && (<>
+        {g.key === "dish" && <DishCard />}
         {g.key === "roulette" && rr ? <RrPhoneReveal rr={rr} me={null} teams={rrT} /> : g.key === "stakes" && sk ? <StakesPhone sk={sk} screen="stakesReveal" teams={rrT} me={null} /> : <Answer />}
         {typedKey(g.key) ? (<>
           {/* the host's calls, which the host can always flip (the TV confirms it a beat later): one copy for every setup
@@ -507,14 +517,14 @@ function PhoneManyBody({ pub, me, code, members = [] }: { pub: PubMany; me: Memb
       {host && sc === "summary" && (<><Summary />{g?.key === "majority" && <WhoSaidWhat log={pub.mrLog} teams={T} />}{/* the host's Next waits with the result, so a tap can't skip the TV's reveal (the owner, 1 Nov) */}{!held && (dishHeld ? <p className="text-center text-13 text-[var(--color-ink-3)]" role="status">Next comes up once the TV has shown it.</p> : <Main label="Next" on={() => move("m/next")} />)}</>)}
       {host && sc === "final" && (<>
         <Final />
-        <div className="mt-auto flex flex-col gap-2">
+        {pub.showing ? <Waits /> : <div className="mt-auto flex flex-col gap-2">
           {/* (short, small and gold, side by side: the owner, 11 Nov) */}
           <div className="grid grid-cols-2 gap-2">
             <button className="btn btn-gold" disabled={busy} onClick={() => move("m/again")}>Play again</button>
             <button className="btn btn-gold-line" disabled={busy} onClick={() => { move("m/exit"); setTimeout(() => location.assign("/"), 2500); }}>Exit</button>
           </div>
           <p className="text-center text-13 text-[var(--color-ink-3)]">Play again: same teams. Exit takes every phone{noTv ? "" : " and the TV"} back to the home screen.</p>
-        </div>
+        </div>}
       </>)}
 
       {/* EVERYONE ELSE */}
@@ -565,7 +575,7 @@ function PhoneManyBody({ pub, me, code, members = [] }: { pub: PubMany; me: Memb
           const go = () => { const t = text.trim(); if (!t || early) return; void send("answer", { text: t, k: `${pub.qid}|q` }).then((ok) => { if (ok) setSentTxt(t); }); };
           return (<>
           <p className="text-center font-bold text-18 text-balance" role="status" style={{ color: out ? "var(--color-no)" : me2 ? "var(--color-gold)" : bz != null ? "var(--color-ink-3)" : undefined }}>
-            {out ? (sentMine ? `Wrong. You’re ${oo}.` : `Time’s up. You’re ${oo}.`) : me2 ? (sentMine || sentTxt ? "Answer sent. The game checks it." : <>{S.by && S.by !== me.name ? <bdi>{S.by}</bdi> : "You"} buzzed! Say it out loud and type it.</>)
+            {out ? (sentMine ? `Wrong. You’re ${oo}.` : `Time’s up. You’re ${oo}.`) : me2 ? (sentMine || sentTxt ? "Answer sent. The game checks it." : <>{S.by && S.by !== me.name ? "Your team" : "You"} buzzed! Say it out loud and type it.</>)
               : bz != null ? <><bdi>{T[bz]?.name}</bdi> buzzed</> : "Know it? BUZZ!"}</p>
           {!out && bz == null && !typing && <BuzzPad color={col} buzzed={buzzed} disabled={busy} buzz={() => { setBuzzed(true); void send("buzz", {}).then((ok) => { if (!ok) setBuzzed(false); }); }} />}
           {typing && (
@@ -621,10 +631,10 @@ function PhoneManyBody({ pub, me, code, members = [] }: { pub: PubMany; me: Memb
         <OnScreen />
         {/* What Do You See? (12 Nov, the owner): any player can buzz for the team (the captain types the answer); who
             buzzed, and whether your team is out of this picture */}
-        {BZ && mine != null && (() => { const S = BZ, out = bzOut(mine), bz = S.buzz ?? null, col = T[mine]?.color, oo = outOf(g.key); return (<>
+        {BZ && mine != null && !notIn && (() => { const S = BZ, out = bzOut(mine), bz = S.buzz ?? null, col = T[mine]?.color, oo = outOf(g.key); return (<>
           <p className="text-center font-bold text-18 text-balance" role="status" style={{ color: out ? "var(--color-no)" : bz === mine ? "var(--color-gold)" : bz != null ? "var(--color-ink-3)" : undefined }}>
             {/* (the 2-team words: 23 Nov, the owner) */}
-            {out ? (sentMine ? `Your team guessed wrong: ${oo}.` : `Time’s up. You’re ${oo}.`) : bz === mine ? <>{S.by && S.by !== me.name ? <bdi>{S.by}</bdi> : "You"} buzzed! Say it out loud: your captain types it.</>
+            {out ? (sentMine ? `Your team guessed wrong: ${oo}.` : `Time’s up. You’re ${oo}.`) : bz === mine ? <>{S.by && S.by !== me.name ? "Your team" : "You"} buzzed! Say it out loud: your captain types it.</>
               : bz != null ? <><bdi>{T[bz]?.name}</bdi> buzzed</> : "Know it? BUZZ!"}</p>
           {!out && bz == null && <BuzzPad color={col} buzzed={buzzed} disabled={busy} buzz={() => { setBuzzed(true); void send("buzz", {}).then((ok) => { if (!ok) setBuzzed(false); }); }} />}
         </>); })()}
@@ -644,6 +654,7 @@ function PhoneManyBody({ pub, me, code, members = [] }: { pub: PubMany; me: Memb
         {(() => { const y = youOf(); return y && <YouPill text={y.text} tone={y.tone} />; })()}
         {/* Majority Rules: this phone's own line, as with 2 teams (25 Nov) */}
         {g.key === "majority" && <MajorityPadAll code={code} me={me} qid={String(pub.qid)} k={`${pub.qid}|q`} options={pub.options || []} onList={onList} up="reveal" answer={R.answer} ack={pub.ack} noTv={noTv} />}
+        {g.key === "dish" && <DishCard />}
         {g.key === "roulette" && rr ? <RrPhoneReveal rr={rr} me={mine ?? null} teams={rrT} /> : g.key === "stakes" && sk ? <StakesPhone sk={sk} screen="stakesReveal" teams={rrT} me={mine ?? null} /> : <Answer />}
         {g.key !== "stakes" && <Table />}
         {/* (nobody got it: a line under the table that says so, every game: 30 Nov, the owner) */}

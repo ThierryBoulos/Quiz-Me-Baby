@@ -4,6 +4,7 @@
    with their names and a line on each; then how to win and who starts the game. It explains itself without a
    host, and a host can talk over it. The phones show the same plan, small, and the Let's go button to the one
    who starts the night. Both modes (lib/intro.ts). */
+import { SHOW_WAIT } from "@/lib/showHold";
 import { LOSERS_INTRO, introLine, type IntroItem, type IntroPub } from "@/lib/intro";
 import { PLACE_PTS } from "@/lib/many/logic";
 import { useAfter } from "./Clock";
@@ -95,7 +96,8 @@ export function NightIntroTv({ intro: I, who }: { intro: IntroPub; who: string }
 
 /* the phones: the plan, small, and (for the one who starts the night) Let's go */
 /* goAt: the button only from then (no host: the other captain, if the one who starts hasn't after a while) */
-export function NightIntroPhone({ intro: I, go, goAt, busy, who }: { intro: IntroPub; go?: () => void; goAt?: number; busy?: boolean; who: string }) {
+/* held: the kick-off show is still playing on the TV: Let's go waits for it (lib/showHold.ts) */
+export function NightIntroPhone({ intro: I, go, goAt, busy, who, held }: { intro: IntroPub; go?: () => void; goAt?: number; busy?: boolean; who: string; held?: boolean }) {
   const late = useAfter(goAt ?? null);
   const noTv = useNoTv();
   /* (no TV: the TV's opening, shortened: the plan comes in a line at a time, as on the TV, quicker: 30 Nov, the owner) */
@@ -121,7 +123,8 @@ export function NightIntroPhone({ intro: I, go, goAt, busy, who }: { intro: Intr
           </li>))}
       </ol>
       <p className="text-13 text-center text-[var(--color-ink-2)]">{introWin(I)}</p>
-      {go ? <button className="btn btn-gold btn-lg btn-block mt-auto dock" disabled={busy} onClick={go}>Let&rsquo;s go</button>
+      {go && held ? <p className="text-13 text-center text-[var(--color-ink-3)] mt-auto" role="status">{SHOW_WAIT}</p>
+        : go ? <button className="btn btn-gold btn-lg btn-block mt-auto dock" disabled={busy} onClick={go}>Let&rsquo;s go</button>
         : <p className="text-14 text-center text-[var(--color-ink-3)] mt-auto">{who}</p>}
     </section>);
 }

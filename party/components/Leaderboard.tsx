@@ -9,6 +9,7 @@
    (components/PhoneGame.tsx, components/many/PhoneMany.tsx) each tell it what screen is up and the totals. */
 import { nextMc } from "@/lib/mcLines";
 import { mcPlay } from "@/lib/mcVoice";
+import { useShowOn } from "@/lib/showHold";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import { Mascot, mascotOf, useMascotPicks } from "./Mascot";
@@ -58,6 +59,7 @@ export function useLeaderboard(code: string | undefined, screen: string, result:
     const t = window.setTimeout(() => setRows(null), LB_MS + (leadChange(rows) ? twerkMs() : 0));
     return () => clearTimeout(t);
   }, [rows]);
+  useShowOn("leaderboard", !!rows);   // (and the twerk after it; never cut short: lib/showHold.ts)
   return rows;
 }
 

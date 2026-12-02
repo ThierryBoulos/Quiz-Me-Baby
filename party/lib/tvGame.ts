@@ -40,6 +40,7 @@ import { MAJ, mrBackOn, mrEntry } from "./minis/majority";
 import { FOOL } from "./minis/fool";
 import { reactScreen2, takeReaction } from "./react";
 import { rxKey2 } from "./tv/view";
+import { movesOn, SHOW_GAP, SHOW_WAIT, showing } from "./showHold";
 
 /* sudden death or the tie-breaker: an answer and its call, noted; once the question is decided (a
    right one, or both out) it's the one whose calls can be contested on the next screen. (true: go on) */
@@ -74,6 +75,12 @@ function partyTrim(g: G, key: string | null, cfg: G = {}) {
 /* a browser that can play sound at all (the simulator can't: no timers for sounds there) */
 const canPlay = () => typeof window !== "undefined" && !!(window.AudioContext || (window as unknown as { webkitAudioContext?: unknown }).webkitAudioContext);
 
+/* sudden death with a host (2 Dec, the owner: "make the sudden death buzzer when there is a host"): the buzzer, as the
+   Cocktail or Dish has it. Any player on a team buzzes; the clock stops; they say it out loud while the captain types
+   it; the host rules RIGHT or WRONG. Wrong (or nothing typed in time), and that team is out of this question: the clock
+   goes on and the other team can buzz. Nobody right by time's up: the next question, as before. No host: the typed
+   race, as before (the app checks each answer). The Battle's tie-breaker stays typed. */
+const sdBuzzer = (s: TvState) => s.screen === "sudden" && !!s.g?.sdReady && !s.nohost;
 function sdRecord(s: TvState, team: 0 | 1, ok: boolean) {
   s.sdCur = [...s.sdCur, { team, text: (s.typed[team] || []).join(" / "), ok }];
   if (ok || s.sdOut[other(team)]) { s.sdLog = { kind: s.screen === "battleTie" ? "battleTie" : "sudden", calls: s.sdCur }; s.contested = []; s.contest = null; }
@@ -422,7 +429,8 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
           /* the losers pick: 30 seconds (not under the night's intro: its clock starts at Let's go), then the pick shown */
           : f.go === "losersPick" ? (g.nightIntro ? 0 : QMB.LOSERS_SECS) : f.go === "losersPicked" ? QMB.LOSERS_SHOW
           : f.go === "sayQ" ? T().tSay : f.go === "battleQ" ? (s.nohost ? T().tBattleTyped : T().tBattleHost)
-          : ((f.go === "sudden" && g.sdReady) || f.go === "battleTie") && s.nohost ? T().tSudden : 0;
+          /* (sudden death: its clock with a host too now, the buzzer's: it stops at a buzz, 2 Dec) */
+          : f.go === "sudden" && g.sdReady ? T().tSudden : f.go === "battleTie" && s.nohost ? T().tSudden : 0;
         /* Russian Roulette: the barrel spins first (on the TV and every phone); the clock runs once it stops */
         /* (Change question keeps the spin: the new questions, a fresh clock, no new spin: 22 Nov, the owner) */
         const keep = f.go === "rouletteQ" && !!f.keepSpin && !!s.spinAt;
@@ -906,9 +914,11 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
     else if (t === "ui/sdRight" && s.sdBuzz != null && sdRecord(s, s.sdBuzz, true)) play(s.screen === "battleTie" ? { type: "battle/tbWin", w: s.sdBuzz } : { type: "sudden/win", w: s.sdBuzz });
     else if (t === "ui/sdWrong" && s.sdBuzz != null && sdRecord(s, s.sdBuzz, false)) {
       /* the answer that came in first was wrong: the other captain's, if it's in, is next up for the host's call */
-      const b = s.sdBuzz, o = other(b);
-      s.sdOut[b] = true; s.typed[b] = null; s.sdBuzz = null;
+      const b = s.sdBuzz, o = other(b), bz = sdBuzzer(s);
+      s.sdOut[b] = true; s.typed[b] = null; s.sdBuzz = null; s.buzzAt = 0;
       if (s.sdOut[0] && s.sdOut[1]) play(s.screen === "battleTie" ? { type: "battle/tbWin", w: "none" } : { type: "sudden/win", w: "none" });
+      /* (the buzzer: that team is out of this one, the clock goes on, the other team can buzz: the Cocktail or Dish's words) */
+      else if (bz) { applyFx([{ sound: "wrong" }, { timer: "resume" }]); s.toast = { id: ++s.toastN, text: `${iso(g.teams[b].name)} are out of this one. ${iso(g.teams[o].name)}, it's yours to get.` }; }
       else if (s.typed[o]) { s.sdBuzz = o; s.toast = { id: ++s.toastN, text: `${iso(g.teams[b].name)}: wrong. ${poss(iso(g.teams[o].name))} answer is next.` }; }
       else s.toast = { id: ++s.toastN, text: `${iso(g.teams[b].name)}: wrong. ${iso(g.teams[o].name)} can still win it.` };
     }
@@ -972,7 +982,18 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
         applyFx([{ timer: "pause" }, { sound: "soft" }]);
         return true;
       }
-      /* (no buzzer in sudden death or the tie-breaker any more: a phone a version behind still says why) */
+      /* sudden death with a host: the buzzer (2 Dec, the owner), as the Cocktail or Dish: the clock stops while they answer */
+      if (sdBuzzer(s)) {
+        if (s.contest) return contestWait();
+        const err = seeBuzzErr(s.sdOut, s.sdBuzz, team);
+        if (err === "out") return `${nm(team)} are out of this one.`;
+        if (err != null) return err === "again" ? true : `${nm(err as 0 | 1)} buzzed first.`;
+        if (!s.deadline) return s.timeUp ? "Time's up." : false;
+        s.sdBuzz = team; s.buzzAt = Date.now(); s.seeBy = typeof p.by === "string" && p.by ? p.by : g.teams[team].captain || null;
+        applyFx([{ timer: "pause" }, { sound: "soft" }]);
+        return true;
+      }
+      /* (no buzzer in the tie-breaker, nor in sudden death with no host: a phone a version behind still says why) */
       if (sc === "sudden" || sc === "battleTie") return "No buzzer: type your answer and send it.";
       return false;
     }
@@ -1094,6 +1115,16 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
     /* sudden death and the Battle's tie-breaker (7 Nov, the owner: no buzzer): both captains type at once, one answer
        each. No host: the app checks each as it lands, so the first right one sent wins. With a host: they rule on the
        answers in the order they came (the first one in is "up", pub.buzz) */
+    /* (with a host, sudden death is a buzzer: only the team that buzzed types, once; the host rules on it) */
+    if (sdBuzzer(s) && texts.length) {
+      if (s.contest) return contestWait();
+      const err = seeAnswerErr(s.sdOut, s.sdBuzz, team);
+      if (err === "out") return `${nm(team)} are out of this one.`;
+      if (err != null) return err === "first" ? "Buzz first, then say it and type it." : `${nm(err as 0 | 1)} buzzed first.`;
+      if (s.typed[team]) return `${poss(nm(team))} answer is already in.`;
+      s.typed[team] = texts.slice(0, 1); s.buzzAt = 0;
+      return true;
+    }
     if (((sc === "sudden" && g.sdReady) || sc === "battleTie") && texts.length) {
       if (s.contest) return contestWait();
       if (s.sdOut[team]) return `${nm(team)} is out of this one.`;
@@ -1504,7 +1535,10 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
       const where = HOST_MOVES[move.type];
       if (!where || !inScreen(where, s.screen)) return;
       /* a tap made on an earlier screen (a double tap, a slow phone) is ignored */
-      if (!SAME_SCREEN.has(move.type)) { if (a.payload.step !== s.step && !onThis(a.payload as G, String(move.type))) return; s.step++; }
+      if (!SAME_SCREEN.has(move.type) && a.payload.step !== s.step && !onThis(a.payload as G, String(move.type))) return;
+      /* one of the night's moments playing here: nothing moves the screen on until it's over (lib/showHold.ts, 2 Dec) */
+      if (showing() && movesOn(move.type)) { if (!phoneRef.current) refuse(SHOW_WAIT, true); return; }
+      if (!SAME_SCREEN.has(move.type)) s.step++;
       if (move.type === "ui/pause") s.pausedBy = "The host";
       hostMove(move); took.current = true;
       void publish();
@@ -1521,7 +1555,8 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
     }
     /* What Do You See? (12 Nov, the owner): any player on a team can buzz for it; the captain types the answer */
     /* (the Cocktail or Dish and the Airport too: 29 Nov, the owner) */
-    if (a.kind === "buzz" && (s.screen === "seeQ" || s.screen === "dishQ" || s.screen === "airportQ") && from.role !== "host" && (from.team === 0 || from.team === 1)) {
+    /* (and sudden death with a host: 2 Dec, the owner) */
+    if (a.kind === "buzz" && (s.screen === "seeQ" || s.screen === "dishQ" || s.screen === "airportQ" || sdBuzzer(s)) && from.role !== "host" && (from.team === 0 || from.team === 1)) {
       if (s.g?.nightIntro) { refuse(INTRO_WAIT); return; }
       const ok = captainInput("buzz", from.team, { by: from.name });
       if (ok === true) { took.current = true; void publish(); }
@@ -1534,6 +1569,7 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
     if (a.kind === "next") {
       const move = (a.payload.move || {}) as G, free = SAME_SCREEN.has(move.type);
       if (!free && a.payload.step !== s.step && !onThis(a.payload as G, String(move.type))) return;
+      if (showing() && movesOn(move.type)) { if (!phoneRef.current) refuse(SHOW_WAIT, true); return; }
       const ok = captainMove(from.team, move);
       if (ok === true) { took.current = true; if (!free) s.step++; void publish(); }
       else if (ok) refuse(ok);
@@ -1574,6 +1610,18 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
     window.addEventListener("qmb:settings", put); window.addEventListener("storage", onStorage);
     return () => { clearTimeout(t); window.removeEventListener("qmb:settings", put); window.removeEventListener("storage", onStorage); };
   }, [isTv, status, code]);
+
+  /* one of the night's moments starting or ending on this screen: the phones are told, so the buttons that move the
+     night on wait for it (lib/showHold.ts, 2 Dec) */
+  useEffect(() => {
+    if (!isTv) return;
+    let t = 0;
+    /* (with no TV the moment covers every phone, buttons and all: nothing to tell them) */
+    const look = () => { const s = st.current; if (!s?.g) return; const v = showing() && !phoneRef.current; if (v !== !!s.showing) { s.showing = v; void publish(); } };
+    const on = () => { look(); clearTimeout(t); t = window.setTimeout(look, SHOW_GAP + 60); };
+    window.addEventListener("qmb:show", on);
+    return () => { window.removeEventListener("qmb:show", on); clearTimeout(t); };
+  }, [isTv, publish]);
 
   /* fetch the questions while everyone's still joining, not when Start is tapped */
   useEffect(() => { if (isTv) void loadBank(code).catch(() => { /* tried again at Start */ }); }, [isTv, code]);
@@ -1886,6 +1934,20 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
         if (s.typed[b]) s.buzzAt = 0;
         else if (now - s.buzzAt >= (s.screen === "seeQ" ? SEE_TYPE : T().tDishType) * 1000 + T_GRACE_MS) { if (!takeDraft(b)) seeMiss(b, true); s.step++; changed = true; }
       }
+      /* sudden death with a host: a buzz gets the time to type it after a buzz (Settings); what's typed but not sent goes in,
+         else the team is out of this question and the clock goes on (2 Dec) */
+      if (sdBuzzer(s) && s.buzzAt && s.sdBuzz != null && !s.paused) {
+        const b = s.sdBuzz;
+        if (s.typed[b]) s.buzzAt = 0;
+        else if (now - s.buzzAt >= T().tDishType * 1000 + T_GRACE_MS) {
+          s.buzzAt = 0; s.step++; changed = true;
+          if (!takeDraft(b)) {
+            sdRecord(s, b, false); s.sdOut[b] = true; s.sdBuzz = null;
+            if (s.sdOut[0] && s.sdOut[1]) play({ type: "sudden/win", w: "none" });
+            else { applyFx([{ timer: "resume" }]); s.toast = { id: ++s.toastN, text: `Time's up. ${iso(g.teams[b].name)} are out of this one.` }; }
+          }
+        }
+      }
       /* both answers came in while paused: the reveal, now that the game runs again */
       if (!s.paused && ["flagQ", "mapQ", "sayQ", "rouletteQ", "stakesQ"].includes(s.screen) && s.typed[0] && s.typed[1]) { reveal(); changed = true; }
       /* (the Comeback: its one team's answer, sent while paused) */
@@ -1905,7 +1967,7 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
         else if (sc === "battleQ" && s.nohost && !s.pending) took(g.battle.cap);
         else if (sc === "dishQ" && g.dishGame.leg.buzz != null && !s.typed[g.dishGame.leg.buzz] && !s.pending) took(g.dishGame.leg.buzz);
         /* sudden death and the tie-breaker: both captains' boxes, the one who stopped typing first going first */
-        else if (((sc === "sudden" && g.sdReady) || sc === "battleTie") && !s.contest) {
+        else if (((sc === "sudden" && g.sdReady) || sc === "battleTie") && !s.contest && !sdBuzzer(s)) {
           const order = ([0, 1] as const).slice().sort((a, b) => (s.drafts[a]?.at ?? Infinity) - (s.drafts[b]?.at ?? Infinity));
           for (const t of order) if (s.screen === sc && !s.typed[t] && !s.sdOut[t] && !s.pending) took(t);
         }
@@ -1925,6 +1987,8 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
         else if (s.screen === "dishQ") play({ type: "dish/timeUp" });
         else if (s.screen === "auctionRun") play({ type: "auction/resolve" });
         else if (s.screen === "sudden" && s.nohost) play({ type: "sudden/win", w: "none" });
+        /* (with a host, the buzzer: nobody right by time's up, the next question, as the Cocktail or Dish's time up) */
+        else if (sdBuzzer(s)) { s.toast = { id: ++s.toastN, text: "Nobody got it." }; play({ type: "sudden/win", w: "none" }); }
         else if (s.nohost && (s.screen === "ask" || s.screen === "steal")) {
           s.toast = { id: ++s.toastN, text: "Time's up." };
           play({ type: s.screen === "ask" ? "round/judge" : "round/judgeSteal", v: false });
@@ -1940,7 +2004,7 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
       if (s.nohost && s.autoAt && now >= s.autoAt) {
         const mv = AUTO_NEXT[s.screen] ?? PICK_DEFAULT(s.screen);
         /* a contest or a request open, or paused: it waits for that, then 3 s more */
-        if (mv && (s.contest || s.agree || s.paused)) s.autoAt = now + 3000;
+        if (mv && (s.contest || s.agree || s.paused || showing())) s.autoAt = now + 3000;
         else {
           s.autoAt = null; changed = true;
           if (mv) { s.step++; hostMove({ type: mv }); }
