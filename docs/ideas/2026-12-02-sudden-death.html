@@ -1,0 +1,731 @@
+<title>Overnight, 2 December</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Sora:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: a menu of the moments at the top; each moment: today (recorded), then its options as rows of drawn stages (TV 2 teams, TV 8 teams, a phone with no TV) that play by themselves */
+:root { --bg: #04050e; --card: #12152e; --ink: #f4f6ff; --ink2: #b9c0de; --ink3: #7a83aa; --gold: #f5c518; --gold2: #ffe58a; --tile: #fbf3dc; --tile-ink: #1b1607; --line: rgba(255,255,255,.12);
+  --no: #ff5566; --ok: #3ddc97;
+  --display: Anton, "Arial Black", Impact, sans-serif; --body: Sora, system-ui, sans-serif; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); line-height: 1.5; }
+main { max-width: 1240px; margin: 0 auto; padding-block: 28px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1 { font-family: var(--display); text-transform: uppercase; font-weight: 400; font-size: clamp(34px, 6vw, 58px); line-height: 1; margin: 6px 0 10px; text-wrap: balance; }
+h2.mom { font-family: var(--display); text-transform: uppercase; font-weight: 400; font-size: clamp(30px, 4vw, 40px); margin: 64px 0 6px; padding-top: 18px; border-top: 1px solid var(--line); scroll-margin-top: 20px; }
+h3 { margin: 0; font-size: 19px; }
+h4 { font-family: var(--display); text-transform: uppercase; font-weight: 400; font-size: 22px; margin: 26px 0 4px; color: var(--ink); }
+.eyebrow { font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+p { color: var(--ink2); max-width: 74ch; margin: 6px 0; }
+.lead { font-size: 17px; }
+.toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
+.toc a { color: var(--ink); text-decoration: none; border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 7px 14px; font-weight: 700; font-size: 14px; }
+.toc a:hover, .toc a:focus-visible { border-color: var(--gold); outline: none; }
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); margin-top: 10px; }
+.box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px; min-width: 0; }
+.box video, .box img { width: 100%; border-radius: 10px; display: block; background: #000; }
+.cap { font-size: 13px; color: var(--ink3); margin-top: 6px; }
+.opt { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 16px; margin-top: 18px; }
+.opt .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.tag { display: inline-grid; place-items: center; font-family: var(--display); font-size: 22px; color: var(--tile-ink); background: var(--gold); border-radius: 8px; padding: 0 10px; margin-right: 8px; }
+.play { font: 800 14px var(--body); color: var(--tile-ink); background: var(--gold); border: 0; border-radius: 999px; padding: 9px 18px; cursor: pointer; min-height: 40px; }
+.play:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
+.row { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 160px; margin-top: 12px; align-items: start; }
+@media (max-width: 880px) { .row { grid-template-columns: minmax(0, 1fr); } .row .phwrap { max-width: 220px; margin: 0 auto; width: 100%; } }
+.lab { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--ink3); margin-bottom: 4px; }
+.beats { display: grid; grid-template-columns: 78px 1fr; gap: 4px 12px; margin: 12px 0 0; font-size: 14px; color: var(--ink2); }
+.beats dt { font-variant-numeric: tabular-nums; color: var(--gold); font-weight: 800; }
+.beats dd { margin: 0; }
+.beats b { color: var(--ink); }
+ul.notes, ol.notes { color: var(--ink2); margin: 8px 0 0; padding-left: 20px; max-width: 80ch; } .notes li { margin: 5px 0; } .notes b { color: var(--ink); }
+.newline { color: var(--gold2); font-weight: 700; }
+/* the built moment (the kick-off): facts, the phone videos narrower, the music to pick */
+.lede { font-size: 16px; color: var(--ink2); max-width: 80ch; } .lede b { color: var(--ink); }
+ul.facts { color: var(--ink2); margin: 8px 0 0; padding-left: 20px; max-width: 80ch; } .facts li { margin: 5px 0; } .facts b { color: var(--ink); }
+.grid.ph2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 280px)); }
+.music { display: grid; gap: 10px; margin-top: 10px; }
+.track { display: grid; grid-template-columns: 32px minmax(0, 260px) minmax(0, 1fr); gap: 12px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; }
+.track b { font-family: var(--display); font-weight: 400; font-size: 22px; color: var(--tile-ink); background: var(--gold); border-radius: 8px; text-align: center; }
+.track audio { width: 100%; } .track p { margin: 0; font-size: 13px; }
+@media (max-width: 700px) { .track { grid-template-columns: 32px minmax(0, 1fr); } .track p { grid-column: 1 / -1; } }
+.small { font-size: 13px; color: var(--ink3); }
+/* the report */
+.rep h3.rh { font-family: var(--display); text-transform: uppercase; font-weight: 400; font-size: 26px; margin: 34px 0 6px; color: var(--gold); }
+.rep a { color: var(--gold2); }
+.sumgrid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); margin-top: 14px; }
+.sum { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; } .sum p { margin: 6px 0 0; font-size: 14px; } .sum b { color: var(--ink); }
+.ba { display: flex; flex-direction: column; gap: 18px; margin-top: 10px; }
+.barow .lab { margin-bottom: 6px; }
+.pics { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; }
+.pics figure { margin: 0; flex: 0 0 auto; width: 200px; } .pics img { width: 100%; border-radius: 12px; border: 1px solid var(--line); display: block; background: #000; }
+.pics figcaption { font-size: 12px; color: var(--ink3); margin-top: 4px; }
+.pics figure:first-child figcaption { color: var(--gold); font-weight: 700; }
+.six { margin-top: 30px; padding: 14px 16px; border: 1px solid var(--gold); border-radius: 14px; color: var(--ink); max-width: 80ch; }
+
+/* ---- the drawn stages: sizes in cqw (a TV is 56.25cqw tall, a phone 216.67cqw) ---- */
+.st { position: relative; container-type: inline-size; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 10px; background: radial-gradient(ellipse at 50% 120%, #1f2c62, #0a0c22 70%); isolation: isolate; }
+.st.phone { aspect-ratio: 9 / 19.5; border-radius: 18px; border: 3px solid #23264a; }
+.st .msc { position: relative; display: block; width: 100%; }
+.st .msc .mo.sm { display: inline; }
+/* the back of a mascot (no face, a little tail): <span class="msc bk">…</span> plus <i class="tail"></i> inside a wrapper */
+.st .msc.bk .bod > ellipse[opacity], .st .msc.bk .bod > g:not([class]), .st .msc.bk .mo { display: none !important; }
+.st .hud { position: absolute; left: 3cqw; right: 3cqw; top: 2.2cqw; display: flex; gap: 1cqw; justify-content: center; z-index: 2; }
+.st .hud b { flex: 1 1 0; min-width: 0; max-width: 20cqw; border: .25cqw solid var(--c); border-radius: 1.2cqw; padding: .5cqw .8cqw; font: 800 1.25cqw var(--body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink); background: rgba(4,5,14,.55); }
+.st .hud b i { font-style: normal; font-family: var(--display); font-weight: 400; display: block; font-size: 2.4cqw; line-height: 1.1; }
+.st.phone .hud { top: 4cqw; flex-wrap: wrap; } .st.phone .hud b { font-size: 3.4cqw; max-width: 44cqw; } .st.phone .hud b i { font-size: 5.6cqw; }
+.st.n8.phone .hud b { max-width: 22cqw; font-size: 2.4cqw; padding: .6cqw; } .st.n8.phone .hud b i { font-size: 4.2cqw; }
+.conf { position: absolute; inset: 0; pointer-events: none; z-index: 20; }
+.conf i { position: absolute; top: -4%; width: 1.1cqw; height: 1.8cqw; border-radius: .2cqw; opacity: 0; }
+.go .conf i { animation: kConf var(--d) linear var(--w) forwards; }
+@keyframes kConf { 0% { opacity: 1; transform: translateY(0) rotate(0); } 100% { opacity: 1; transform: translateY(70cqw) rotate(720deg); } }
+.st.phone.go .conf i { animation-name: kConfP; }
+@keyframes kConfP { 0% { opacity: 1; transform: translateY(0) rotate(0); } 100% { opacity: 1; transform: translateY(230cqw) rotate(720deg); } }
+@media (prefers-reduced-motion: reduce) { .go * { animation-duration: .01s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; } }
+.msc { display: inline-block; position: relative; flex: none; line-height: 0; }
+.msc svg { width: 100%; height: auto; overflow: visible; display: block; }
+.msc .bod { transform-box: fill-box; transform-origin: 50% 100%; animation: mscBob 1.8s ease-in-out infinite; animation-delay: var(--dl, 0s); }
+@keyframes mscBob { 50% { transform: translateY(-2.5%) scaleY(1.02); } }
+.msc .pu { transition: transform .35s; }
+.msc .lid { transform-box: fill-box; transform-origin: 50% 0; transform: scaleY(0); animation: mscBlink 4s infinite; animation-delay: var(--bl, 0s); }
+@keyframes mscBlink { 0%, 92%, 100% { transform: scaleY(0); } 95% { transform: scaleY(1); } }
+.msc .mo { display: none; }
+.msc .arm { transform-box: fill-box; transition: transform .3s; }
+.msc .arm.l { transform-origin: 100% 30%; }
+.msc .fx { opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; }
+.msc.think .pu { transform: translate(2px, -3px); }
+.msc.sent .bod { animation: mscHop .5s cubic-bezier(.3,1.5,.5,1), mscBob 1.8s ease-in-out .5s infinite; }
+@keyframes mscHop { 0% { transform: scale(1.12, .86); } 45% { transform: translateY(-16%); } 100% { transform: none; } }
+.msc.sent .fx.tick { opacity: 1; animation: mscPop .4s cubic-bezier(.3,1.6,.5,1); }
+.msc.sent .mo.sm { display: none; }
+.msc.right .bod { animation: mscJump .55s cubic-bezier(.3,0,.5,1) infinite alternate; }
+@keyframes mscJump { 0% { transform: scale(1.08, .9); } 100% { transform: translateY(-14%) scale(.97, 1.05); } }
+.msc.right .arm.l { transform: rotate(60deg); }
+.msc.right .mo.sm { display: none; }
+.msc.right .fx.spark { opacity: 1; animation: mscSpark 1s ease-out infinite; }
+@keyframes mscSpark { 0% { opacity: 0; transform: scale(.4); } 30% { opacity: 1; } 100% { opacity: 0; transform: scale(1.2); } }
+.msc.wrong .bod { animation: mscSlump .6s ease forwards; }
+@keyframes mscSlump { to { transform: scale(1.06, .86) translateY(2%); } }
+.msc.wrong .lid { animation: none; transform: scaleY(.55); }
+.msc.wrong .pu { transform: translate(0, 3px); }
+.msc.wrong .mo.sm { display: none; }
+.msc.wrong .arm.l { transform: rotate(-12deg); }
+.msc.wrong .fx.cloud { opacity: 1; animation: mscPop .4s ease .2s both; }
+.msc.wrong .drop { animation: mscRain .7s linear infinite; }
+@keyframes mscRain { from { transform: translateY(0); opacity: 1; } to { transform: translateY(14px); opacity: 0; } }
+.msc.none .arm.l { transform: rotate(-50deg); }
+.msc.none .mo.sm { display: none; }
+.msc.none .fx.qm { opacity: 1; animation: mscPop .4s cubic-bezier(.3,1.6,.5,1); }
+@keyframes mscPop { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
+.msc.still *, .msc.still { animation: none !important; transition: none !important; }
+.msc.still.right .fx.spark, .msc.still.wrong .fx.cloud, .msc.still.none .fx.qm, .msc.still.sent .fx.tick { opacity: 1; }
+@keyframes mscStep { from { transform: rotate(-5deg) translateY(0); } to { transform: rotate(5deg) translateY(-6%); } }
+.mq-lobby .team .hd b .lobm .msc.lob { width: 100%; }
+.mq-team .msc.mq-team-msc { position: absolute; top: -26px; right: 14px; }
+.chip:not(.me-flat):not(:has(> .face)):not(:has(> .msc)) { padding-left: 12px; }
+.chip .msc.chip-msc { margin: -6px 0 -4px 2px; }
+.msc.yay .arm.l { animation: mscWaveL .35s ease-in-out infinite alternate; }
+@keyframes mscWaveL { from { transform: rotate(40deg); } to { transform: rotate(80deg); } }
+@keyframes mscWaveR { from { transform: rotate(-40deg); } to { transform: rotate(-80deg); } }
+.msc.yay .mo.sm { display: none; }
+.msc.yay .fx.spark { opacity: 1; animation: mscSpark .8s ease-out infinite; }
+@keyframes mscHoop { 0% { transform: translateX(-62%) rotate(-4deg); } 50% { transform: translateX(-38%) rotate(4deg); } 100% { transform: translateX(-62%) rotate(-4deg); } }
+@keyframes mscSway { from { transform: translateX(4%) rotate(3deg); } to { transform: translateX(-4%) rotate(-3deg); } }
+@keyframes mscDust { 0% { opacity: .9; transform: translateX(0) scale(.4); } 100% { opacity: 0; transform: translateX(var(--x)) scale(1.3); } }
+@keyframes mscWave { 0%, 100% { transform: translateY(0); } 45% { transform: translateY(-38%) scaleY(1.04); } }
+@keyframes mscPop {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0deg); }
+  55% { opacity: 1; transform: translate(calc(sin(var(--a)) * var(--d) * 230px), calc(cos(var(--a)) * var(--d) * -190px)) rotate(320deg); }
+  100% { opacity: 0; transform: translate(calc(sin(var(--a)) * var(--d) * 280px), calc(cos(var(--a)) * var(--d) * -190px + 140px)) rotate(640deg); } }
+html[data-motion="off"] .msc-hoop, html[data-motion="off"] .msc-pop, html[data-motion="off"] .msc-dust { display: none; }
+@keyframes mscBubble { from { opacity: 0; transform: translate(-50%, 10px) scale(.6); } to { opacity: 1; transform: translate(-50%, -6px) scale(1); } }
+@keyframes mscLaugh { from { transform: translateY(0); } to { transform: translateY(-4%) scaleY(1.02); } }
+@keyframes mscCap { from { transform: translate(-50%, -160%) rotate(-30deg); opacity: 0; } to { transform: translate(-50%, 0) rotate(-6deg); opacity: 1; } }
+@keyframes mscWag { from { transform: rotate(-150deg); } to { transform: rotate(-118deg); } }
+@keyframes mscCup { from { transform: translate(-50%, 40%) scale(.3); opacity: 0; } to { transform: translate(-50%, 0) scale(1); opacity: 1; } }
+@keyframes mscGlide { from { transform: rotate(-4deg) translateY(0); } to { transform: rotate(-4deg) translateY(-3%); } }
+@keyframes mscBall { from { transform: translate(-50%, -400px); } to { transform: translate(-50%, 0); } }
+@keyframes mscLights { from { transform: translateX(-30px); } to { transform: translateX(30px); } }
+@keyframes mscDisco { 0% { transform: rotate(-145deg); } 50% { transform: rotate(-20deg); } }
+@keyframes mscHips { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+@keyframes mscBurst { 0% { opacity: 0; transform: scale(.2) rotate(0deg); } 30% { opacity: 1; } 100% { opacity: 0; transform: scale(1.4) rotate(40deg); } }
+@keyframes mscKick { 0%, 50%, 100% { transform: none; } 25% { transform: translateY(-14%) rotate(-13deg); } 75% { transform: translateY(-14%) rotate(13deg); } }
+@keyframes mscConga { 0%, 50% { transform: rotate(-5deg); } 25% { transform: translateY(-5%) rotate(5deg); } 75% { transform: translateY(-12%) rotate(-16deg); } 100% { transform: rotate(-5deg); } }
+html[data-motion="off"] .msc-cap, html[data-motion="off"] .msc-cup, html[data-motion="off"] .msc-ball, html[data-motion="off"] .msc-lights, html[data-motion="off"] .msc-burst { display: none; }
+/* ---- sudden ---- */
+/* ==== SUDDEN DEATH (key "sudden"): shared bits ==== */
+.sudden .hud { z-index: 9; }
+.sudden .fg { position: absolute; left: calc(var(--x) - var(--w) / 2); bottom: var(--y); width: var(--w); }
+.sudden .fg > div { position: relative; }
+.sudden .mir { transform: scaleX(-1); }
+/* the non-tied teams' chips go dim, the tied ones glow */
+.go.sudden .hud b:nth-child(n+3) { animation: sd_dim .6s ease .2s forwards; }
+.go.sudden .hud b:nth-child(-n+2), .go.sudden-B.n8 .hud b:nth-child(3) { animation: sd_hot .8s ease .2s forwards; }
+@keyframes sd_dim { to { opacity: .32; filter: saturate(.35); } }
+@keyframes sd_hot { to { box-shadow: 0 0 1.4cqw var(--c), inset 0 0 .8cqw color-mix(in srgb, var(--c) 40%, transparent); } }
+/* the title: SUDDEN DEATH, and the score they're tied at */
+.sudden .ttl { position: absolute; left: 0; right: 0; top: var(--ty, 8.6cqw); text-align: center; z-index: 12; pointer-events: none; opacity: 0; }
+.sudden .ttl b { display: block; font: 400 var(--tf, 11.5cqw)/.9 var(--display); text-transform: uppercase; color: var(--gold); white-space: nowrap;
+  text-shadow: 0 .45cqw 0 #7a5a06, 0 .9cqw 0 rgba(0,0,0,.45), 0 0 3cqw rgba(255,70,90,.6); }
+.sudden .ttl small { display: block; margin-top: 1cqw; font: 800 var(--sf, 1.8cqw)/1.1 var(--body); color: var(--ink); letter-spacing: .16em; text-transform: uppercase; opacity: 0; text-shadow: 0 .2cqw .6cqw #000; }
+.sudden.phone .ttl { --ty: 27cqw; --tf: 25cqw; --sf: 4.3cqw; }
+.sudden.phone .ttl b { line-height: .88; }
+@keyframes sd_slam { 0% { opacity: 0; transform: scale(2.6); } 55% { opacity: 1; } 100% { opacity: 1; transform: scale(1); } }
+@keyframes sd_fade { to { opacity: 1; } }
+.sudden .flash { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 14; pointer-events: none; }
+@keyframes sd_flash { 0% { opacity: .9; } 100% { opacity: 0; } }
+@keyframes sd_shake { 0%, 100% { translate: 0 0; } 20% { translate: -.9cqw .4cqw; } 40% { translate: .8cqw -.5cqw; } 60% { translate: -.5cqw .3cqw; } 80% { translate: .3cqw -.2cqw; } }
+/* a mascot seen from behind has a little tail */
+.sudden .tail { position: absolute; left: 50%; top: 74%; width: 13%; aspect-ratio: 1; margin-left: -6.5%; border-radius: 50%; background: var(--dk); box-shadow: inset -.2cqw -.2cqw 0 rgba(0,0,0,.25); }
+
+/* ==== A · the face-off: two spotlights cross like swords, forehead to forehead, lightning, the slam ==== */
+.sudden-A { background: radial-gradient(ellipse at 50% 105%, #1b2358, #05060f 72%); }
+.sudden-A .beam { position: absolute; z-index: 1; transform-origin: 50% 0; rotate: var(--a0); opacity: 0; mix-blend-mode: screen; clip-path: polygon(45% 0, 55% 0, 100% 100%, 0 100%);
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--c) 40%, #fff) 0%, color-mix(in srgb, var(--c) 55%, transparent) 45%, transparent 92%); }
+.go.sudden-A .beam { animation: sdA_beam 2.4s cubic-bezier(.45,0,.3,1) .1s forwards; }
+@keyframes sdA_beam { 0% { opacity: 0; rotate: var(--a0); } 8% { opacity: .62; } 22% { rotate: var(--a1); } 34% { rotate: var(--a2); } 46% { rotate: var(--a3); } 62% { rotate: var(--a4); opacity: .55; } 80% { rotate: var(--a4); } 100% { opacity: .5; rotate: var(--a5); } }
+.sudden-A .spark { position: absolute; z-index: 2; translate: -50% -50%; opacity: 0; }
+.sudden-A .spark svg { width: 100%; display: block; }
+.go.sudden-A .spark { animation: sdA_clang .9s ease-out .5s forwards; }
+@keyframes sdA_clang { 0% { opacity: 0; scale: .2; } 14% { opacity: 1; scale: 1; } 30% { opacity: 0; scale: 1.5; } 70% { opacity: 0; scale: .2; } 78% { opacity: 1; scale: 1.15; } 100% { opacity: 0; scale: 1.8; } }
+.sudden-A .cam { position: absolute; inset: 0; z-index: 3; }
+.go.sudden-A .cam { animation: sdA_push .5s cubic-bezier(.5,0,.3,1) 2.85s forwards, sd_shake .45s linear 3.35s; }
+@keyframes sdA_push { to { scale: 1.13; } }
+.sudden-A .duel { z-index: 4; opacity: 0; }
+.go.sudden-A .duel { animation: sdA_pop .45s cubic-bezier(.2,1.5,.4,1) 1.55s forwards; }
+@keyframes sdA_pop { from { opacity: 0; translate: 0 45%; } to { opacity: 1; translate: 0 0; } }
+.sudden-A .lean { transform-origin: 50% 100%; }
+.go.sudden-A .lean { animation: sdA_meet .42s cubic-bezier(.5,0,.4,1.3) 2.05s forwards, sdA_squish .4s ease 2.35s forwards; }
+@keyframes sdA_meet { to { translate: var(--mx) 0; rotate: calc(var(--s) * 7deg); } }
+@keyframes sdA_squish { 50% { scale: .9 1.06; } to { scale: .95 1.03; } }
+.go.sudden-A .rock { animation: sdA_rock .32s ease-in-out 2.5s infinite alternate; }
+@keyframes sdA_rock { from { translate: -.45cqw 0; } to { translate: .45cqw 0; } }
+/* game faces: looking at each other, a frown; the eyes narrow when they meet */
+.sudden-A .duel .pu { transform: translate(2.5px, -.5px); }
+.sudden-A .duel .msc .mo.sm { display: none; } .sudden-A .duel .msc .mo.fr { display: inline; }
+.sudden-A .duel .lid:nth-of-type(1) { --r: 16deg; } .sudden-A .duel .lid:nth-of-type(2) { --r: -16deg; }
+.go.sudden-A .duel .lid { animation: sdA_squint .2s ease 2.3s forwards; }
+@keyframes sdA_squint { from { transform: rotate(var(--r)) scaleY(0); } to { transform: rotate(var(--r)) scaleY(.5); } }
+.sudden-A .zap { position: absolute; translate: -50% 0; z-index: 7; opacity: 0; }
+.sudden-A .zap svg { width: 100%; display: block; overflow: visible; filter: drop-shadow(0 0 .5cqw #8fd3ff) drop-shadow(0 0 1.2cqw #4aa8ff); }
+.go.sudden-A .zap { animation: sd_fade .01s linear 2.42s forwards; }
+.go.sudden-A .zap .z1 { animation: sdA_flk .26s steps(1) 2.42s infinite; }
+.go.sudden-A .zap .z2 { animation: sdA_flk .26s steps(1) 2.55s infinite; }
+.go.sudden-A .zap .z3 { animation: sdA_flk .18s steps(1) 2.5s infinite; }
+@keyframes sdA_flk { 0% { opacity: 1; } 50% { opacity: 0; } }
+.sudden-A .crowd { z-index: 6; filter: brightness(.4) saturate(.6); }
+.sudden-A .crowd.far { z-index: 5; filter: brightness(.3) saturate(.5); }
+.go.sudden-A .crowd { animation: sdA_cheer .32s ease-in-out var(--dl) 6 alternate; }
+@keyframes sdA_cheer { to { translate: 0 -12%; } }
+.sudden-A .pop { position: absolute; z-index: 8; width: 3.4cqw; aspect-ratio: 1; margin: -1.7cqw; border-radius: 50%; opacity: 0;
+  background: radial-gradient(circle, #fff 0 14%, rgba(255,255,255,.55) 30%, rgba(255,255,255,0) 66%); }
+.sudden-A.phone .pop { width: 9cqw; margin: -4.5cqw; }
+.go.sudden-A .pop { animation: sdA_snap 1.7s ease-out var(--dl) infinite; }
+@keyframes sdA_snap { 0% { opacity: 1; scale: 1; } 10% { opacity: 0; scale: 1.4; } 100% { opacity: 0; } }
+/* the names and scores, like a boxing weigh-in */
+.sudden-A .plate { position: absolute; z-index: 8; opacity: 0; display: flex; flex-direction: column; gap: .5cqw; max-width: 30cqw; }
+.sudden-A .plate.p0 { left: 3cqw; align-items: flex-start; --from: -8cqw; } .sudden-A .plate.p1 { right: 3cqw; align-items: flex-end; --from: 8cqw; }
+.sudden-A .plate b { font: 400 2.3cqw/1 var(--display); text-transform: uppercase; color: var(--c); letter-spacing: .03em; white-space: nowrap; text-shadow: 0 .2cqw .5cqw #000; }
+.sudden-A .plate i { font: 400 5cqw/1 var(--display); font-style: normal; color: var(--ink); background: rgba(4,5,14,.7); border: .25cqw solid var(--c); border-radius: 1cqw; padding: .4cqw 1.5cqw; }
+.sudden-A.n8 .plate b { font-size: 1.9cqw; } .sudden-A.n8 .plate i { font-size: 4.2cqw; }
+.sudden-A.phone .plate { max-width: 46cqw; gap: 1.2cqw; } .sudden-A.phone .plate.p0 { left: 4cqw; } .sudden-A.phone .plate.p1 { right: 4cqw; }
+.sudden-A.phone .plate b { font-size: 4.4cqw; } .sudden-A.phone .plate i { font-size: 10cqw; border-width: .6cqw; border-radius: 2.4cqw; padding: .8cqw 3.4cqw; }
+.go.sudden-A .plate { animation: sdA_plate .4s cubic-bezier(.2,1.3,.4,1) 1.75s forwards; }
+@keyframes sdA_plate { from { opacity: 0; translate: var(--from) 0; } to { opacity: 1; translate: 0 0; } }
+.go.sudden-A .ttl { animation: sd_slam .45s cubic-bezier(.2,1.4,.4,1) 3.35s forwards; }
+.go.sudden-A .ttl small { animation: sd_fade .4s ease 3.85s forwards; }
+.go.sudden-A .flash { animation: sd_flash .45s ease-out 3.35s; }
+
+/* ==== B · the standoff: a western street at sunset, the eyes, the draw (quiz buzzers), the swinging sign ==== */
+.sudden-B { background: #2b1720; }
+.sudden-B .sky { position: absolute; left: 0; right: 0; top: 0; z-index: 0; background: linear-gradient(to bottom, #120f33 0%, #34184a 32%, #8f3558 62%, #f0803c 92%, #ffb04a 100%); }
+.sudden-B .sun { position: absolute; z-index: 0; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #fff1b8 0 42%, #ffc04a 56%, rgba(255,150,60,.5) 63%, rgba(255,140,60,0) 71%); }
+.go.sudden-B .sun { animation: sdB_sink 5s linear forwards; }
+@keyframes sdB_sink { to { translate: 0 6%; } }
+.sudden-B .mesa { position: absolute; left: 0; right: 0; z-index: 1; } .sudden-B .mesa svg { width: 100%; height: 100%; display: block; }
+.sudden-B .ground { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; background: linear-gradient(to bottom, #7a4128 0%, #55301f 30%, #2d1a22 100%); }
+.sudden-B .cac { position: absolute; z-index: 2; } .sudden-B .cac svg { width: 100%; display: block; }
+.sudden-B .weed { position: absolute; left: 0; z-index: 3; translate: -30cqw 0; }
+.sudden-B .weed svg { width: 100%; display: block; }
+.go.sudden-B .weed { animation: sdB_roll 2.1s linear .1s, sdB_back 1.3s linear 3.85s forwards; }
+@keyframes sdB_roll { 0% { translate: 108cqw 0; rotate: 0deg; } 25% { translate: 80cqw -28%; } 50% { translate: 52cqw 0; } 75% { translate: 24cqw -22%; } 100% { translate: -20cqw 0; rotate: -900deg; } }
+@keyframes sdB_back { 0% { translate: -20cqw 0; rotate: 0deg; } 50% { translate: 44cqw -25%; } 100% { translate: 108cqw 0; rotate: 600deg; } }
+.sudden-B .duel { z-index: 5; } .sudden-B .duel.d2 { z-index: 2; }
+.go.sudden-B .sway { animation: sdB_breathe 1.6s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+@keyframes sdB_breathe { to { scale: 1.015 .985; } }
+/* squinting, a flat mouth, eyes on the other one; the far one's eyes go from one to the other */
+.sudden-B .duel .lid, .sudden-B .strip .lid { animation: none; transform: scaleY(.45); }
+.sudden-B .duel .msc .mo.sm, .sudden-B .strip .msc .mo.sm { display: none; } .sudden-B .duel .msc .mo.fl, .sudden-B .strip .msc .mo.fl { display: inline; }
+.sudden-B .duel .pu { transform: translate(3px, 1px); }
+.go.sudden-B .duel.d2 .pu { animation: sdB_dart .8s steps(1) .3s infinite; }
+@keyframes sdB_dart { 0% { transform: translate(-3.5px, 1px); } 50% { transform: translate(3.5px, 1px); } }
+/* the right arm, redrawn: the revolver at the hip, the fingers twitch, the draw */
+.sudden-B .duel .arm.r { opacity: 0; }
+.sudden-B .garm { transform-box: view-box; transform-origin: 84px 64px; }
+.go.sudden-B .garm { animation: sdB_twitch .09s ease-in-out 2.4s 5 alternate, sdB_draw .18s cubic-bezier(.3,1.6,.5,1) 2.9s forwards; }
+@keyframes sdB_twitch { from { transform: rotate(-4deg); } to { transform: rotate(7deg); } }
+@keyframes sdB_draw { to { transform: rotate(-80deg); } }
+.go.sudden-B .cap { animation: sdB_cap .12s steps(1) 2.98s 9; }
+@keyframes sdB_cap { 50% { fill: #fff3c4; } }
+.sudden-B .bzt { opacity: 0; transform-box: fill-box; transform-origin: 0% 50%; }
+.go.sudden-B .bzt { animation: sdB_bzt .36s ease-out 2.98s 3; }
+@keyframes sdB_bzt { 0% { opacity: 1; transform: scale(.5); } 100% { opacity: 0; transform: scale(1.35); } }
+/* the fence in front, the others peeking over it: they follow the tumbleweed, then duck when they draw */
+.sudden-B .fence { position: absolute; bottom: 0; z-index: 7; filter: drop-shadow(0 .3cqw .4cqw rgba(0,0,0,.35)); }
+.sudden-B .fence svg { width: 100%; height: 100%; display: block; }
+.sudden-B .peek { z-index: 6; }
+.go.sudden-B .peek { animation: sdB_duck 1s cubic-bezier(.4,0,.3,1) var(--dl) both; animation-delay: calc(2.95s + var(--dl)); }
+@keyframes sdB_duck { 0% { translate: 0 0; } 15%, 70% { translate: 0 75%; } 100% { translate: 0 0; } }
+.go.sudden-B .peek .pu { animation: sdB_follow 2.1s linear .1s both, sdB_dart .7s steps(1) 2.3s 1; }
+@keyframes sdB_follow { from { transform: translate(4px, 0); } to { transform: translate(-4px, 0); } }
+/* the close-up: black bars, each one's eyes in a strip */
+.sudden-B .bar { position: absolute; left: 0; right: 0; background: #000; z-index: 13; }
+.sudden-B .bar.t { top: 0; translate: 0 -100%; } .sudden-B .bar.b { bottom: 0; translate: 0 100%; }
+.go.sudden-B .bar { animation: sdB_bars 1.35s cubic-bezier(.5,0,.3,1) 1.1s; }
+@keyframes sdB_bars { 0% { translate: 0 var(--off, -100%); } 12%, 88% { translate: 0 0; } 100% { translate: 0 var(--off, -100%); } }
+.sudden-B .bar.b { --off: 100%; }
+.sudden-B .strip { position: absolute; left: 0; right: 0; z-index: 13; overflow: hidden; clip-path: inset(0 100% 0 0); background: #f0803c; }
+.go.sudden-B .strip { animation: sdB_wipe 1.25s cubic-bezier(.5,0,.3,1) var(--dl) both; }
+@keyframes sdB_wipe { 0% { clip-path: inset(0 100% 0 0); } 14%, 86% { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(0 0 0 100%); } }
+.sudden-B .big { position: absolute; }
+.go.sudden-B .strip .pu { animation: sdB_eyes 1.2s ease-in-out var(--dl) both; }
+@keyframes sdB_eyes { 0% { transform: translate(0, 1px); } 25%, 45% { transform: translate(3.5px, 1px); } 60% { transform: translate(-2px, 1px); } 75%, 100% { transform: translate(3.5px, 1px); } }
+.go.sudden-B .strip .lid { animation: sdB_twitchLid 1.2s ease var(--dl) both; }
+@keyframes sdB_twitchLid { 0%, 50% { transform: scaleY(.45); } 56% { transform: scaleY(.7); } 62%, 100% { transform: scaleY(.45); } }
+.go.sudden-B .strip .bod { animation: sdB_zoom 1.3s linear var(--dl) both; transform-origin: 50% 44%; }
+@keyframes sdB_zoom { from { scale: 1; } to { scale: 1.08; } }
+/* the sign, dropping in on two ropes and swinging */
+.sudden-B .sign { --up: -70cqw; position: absolute; left: 50%; top: 10cqw; z-index: 8; translate: -50% var(--up); transform-origin: 50% -14cqw; text-align: center;
+  background: linear-gradient(#fbf3dc, #efe2bd); border: .55cqw solid #7a4a22; border-radius: .9cqw; padding: 1cqw 3.2cqw 1.2cqw; box-shadow: 0 1cqw 2.5cqw rgba(0,0,0,.5), inset 0 0 0 .3cqw #fff8e6; }
+.sudden-B .sign b { display: block; font: 400 9cqw/.95 var(--display); text-transform: uppercase; color: #2b170c; white-space: nowrap; }
+.sudden-B .sign small { display: block; margin-top: .6cqw; font: 800 1.7cqw/1.1 var(--body); color: #7a4a22; letter-spacing: .16em; text-transform: uppercase; }
+.sudden-B .rope { position: absolute; bottom: 100%; width: .35cqw; height: 16cqw; background: #c9a06a; }
+.sudden-B .rope.l { left: 6%; } .sudden-B .rope.r { right: 6%; }
+.sudden-B.phone .sign { --up: -130cqw; top: 28cqw; transform-origin: 50% -30cqw; padding: 2.4cqw 6cqw 3cqw; border-width: 1.2cqw; border-radius: 2cqw; }
+.sudden-B.phone .sign b { font-size: 21cqw; line-height: .88; } .sudden-B.phone .sign small { font-size: 4cqw; margin-top: 1.6cqw; }
+.sudden-B.phone .rope { height: 34cqw; width: .8cqw; }
+.go.sudden-B .sign { animation: sdB_swing 1.4s ease-out 3.25s forwards; }
+@keyframes sdB_swing { 0% { translate: -50% var(--up); rotate: 0deg; } 22% { translate: -50% 0; rotate: -7deg; } 42% { rotate: 5deg; } 60% { rotate: -3deg; } 78% { rotate: 1.5deg; } 100% { translate: -50% 0; rotate: 0deg; } }
+.go.sudden-B .flash { animation: sd_flash .3s ease-out 2.96s; }
+.go.sudden-B .duel { animation: sd_shake .3s linear 2.96s; }
+
+/* ==== C · the tug of war: heave, heave, back to the line every time; the rope snaps ==== */
+.sudden-C { background: radial-gradient(ellipse at 50% 100%, #26306e, #0a0c22 70%); }
+.sudden-C .floor { position: absolute; left: 0; right: 0; bottom: 0; height: 17cqw; z-index: 0; background: radial-gradient(ellipse at 50% 30%, rgba(245,197,24,.18), rgba(245,197,24,0) 60%), linear-gradient(#1c2358, #10143a); border-top: .2cqw solid rgba(255,255,255,.12); }
+.sudden-C.phone .floor { height: 56cqw; }
+.sudden-C .mark { position: absolute; left: 50%; bottom: 0; width: .6cqw; margin-left: -.3cqw; z-index: 1; background: repeating-linear-gradient(to top, #fff 0 1.3cqw, transparent 1.3cqw 2.2cqw); opacity: .85; }
+.sudden-C.phone .mark { width: 1.4cqw; margin-left: -.7cqw; background: repeating-linear-gradient(to top, #fff 0 3cqw, transparent 3cqw 5cqw); }
+.sudden-C .stand { position: absolute; left: 22%; right: 22%; z-index: 1; border-radius: 1cqw 1cqw 0 0; background: repeating-linear-gradient(to bottom, #2a3270 0 1.6cqw, #20275c 1.6cqw 3.2cqw); }
+.sudden-C.phone .stand { left: 0; right: 0; border-radius: 0; background: repeating-linear-gradient(to bottom, #2a3270 0 4cqw, #20275c 4cqw 8cqw); }
+.sudden-C .fan { z-index: 2; } .sudden-C .fan.far { z-index: 1; filter: brightness(.85); }
+.go.sudden-C .fan.fa { animation: sdC_cheer .4s ease-in-out .35s 7 alternate; } .go.sudden-C .fan.fb { animation: sdC_cheer .4s ease-in-out .75s 6 alternate; }
+@keyframes sdC_cheer { to { translate: 0 -16%; } }
+.sudden-C .tug { position: absolute; inset: 0; z-index: 3; }
+.go.sudden-C .tug { animation: sdC_heave 2.5s cubic-bezier(.45,0,.4,1) .2s both, sdC_strain .05s linear 2.75s 11 alternate; }
+@keyframes sdC_heave { 0% { translate: 0 0; } 14% { translate: -3cqw 0; } 30% { translate: 2.6cqw 0; } 46% { translate: -2.2cqw 0; } 62% { translate: 3cqw 0; } 80% { translate: -1.2cqw 0; } 100% { translate: 0 0; } }
+@keyframes sdC_strain { from { translate: -.25cqw 0; } to { translate: .25cqw 0; } }
+.sudden-C .duel { z-index: 3; transform-origin: calc(50% - var(--s) * 36%) 94%; }
+.sudden-C .lean { transform-origin: 50% 100%; rotate: calc(var(--s) * -9deg); }
+.sudden-C .duel .arm { opacity: 0; }
+.sudden-C .fist { position: absolute; width: 13%; aspect-ratio: 1.1; border-radius: 50%; background: var(--dk); box-shadow: inset -.2cqw -.25cqw 0 rgba(0,0,0,.25); z-index: 2; }
+.sudden-C .fist.f1 { left: 55%; top: 68%; } .sudden-C .fist.f2 { left: 70%; top: 69%; }
+/* straining: the eyes shut tight (lids down, ><), teeth gritted; after the fall, dazed spirals */
+.sudden-C .duel .lid { animation: none; transform: scaleY(1); }
+.sudden-C .duel .msc .mo.sm { display: none; }
+.sudden-C .daze { opacity: 0; } .sudden-C .duel .msc .mo.op { display: inline; opacity: 0; }
+.go.sudden-C .duel .mo.op { animation: sd_fade .01s linear 3.32s forwards; }
+.go.sudden-C .strain { animation: sdC_off .01s linear 3.32s forwards; } .go.sudden-C .daze { animation: sd_fade .01s linear 3.32s forwards; }
+@keyframes sdC_off { to { opacity: 0; } }
+.sudden-C .rope { position: absolute; z-index: 4; border-radius: 1cqw; background: repeating-linear-gradient(115deg, #e6c48c 0 .55cqw, #a9783f .55cqw 1.1cqw); box-shadow: 0 .3cqw .5cqw rgba(0,0,0,.4); }
+.sudden-C.phone .rope { background: repeating-linear-gradient(115deg, #e6c48c 0 1.2cqw, #a9783f 1.2cqw 2.4cqw); }
+.sudden-C .rope.r0 { transform-origin: 0 50%; } .sudden-C .rope.r1 { transform-origin: 100% 50%; }
+.sudden-C .pen { position: absolute; left: 50%; z-index: 5; translate: -50% 0; transform-origin: 50% 0; }
+.sudden-C .pen svg { width: 100%; display: block; }
+.go.sudden-C .pen { animation: sdC_flap .25s ease-in-out .2s 12 alternate, sdC_fly .8s cubic-bezier(.2,.6,.4,1) 3.3s forwards; }
+@keyframes sdC_flap { from { rotate: -10deg; } to { rotate: 10deg; } }
+@keyframes sdC_fly { to { translate: -50% -40cqw; rotate: 540deg; opacity: 0; } }
+.sudden-C .dust { position: absolute; bottom: 0; left: calc(50% - var(--s) * 30%); width: 40%; aspect-ratio: 2; margin-left: -20%; border-radius: 50%; background: radial-gradient(ellipse, rgba(220,200,170,.55), rgba(220,200,170,0) 70%); opacity: 0; }
+.go.sudden-C .dust { animation: sdC_dust .42s ease-out .3s 6; } .go.sudden-C .dust.d2 { animation-delay: .5s; }
+@keyframes sdC_dust { 0% { opacity: .9; scale: .4; translate: 0 0; } 100% { opacity: 0; scale: 1.3; translate: calc(var(--s) * -40%) -30%; } }
+/* the snap: the rope halves fly back, both fall on their backs, stars */
+.go.sudden-C .rope.r0 { animation: sdC_whipL .35s ease-out 3.3s forwards; } .go.sudden-C .rope.r1 { animation: sdC_whipR .35s ease-out 3.3s forwards; }
+@keyframes sdC_whipL { to { scale: .4 1; rotate: 14deg; } }
+@keyframes sdC_whipR { to { scale: .4 1; rotate: -14deg; } }
+.go.sudden-C .duel { animation: sdC_fall .55s cubic-bezier(.5,0,.6,1) 3.3s forwards; }
+@keyframes sdC_fall { 0% { rotate: 0deg; translate: 0 0; scale: 1; } 45% { rotate: calc(var(--s) * -42deg); translate: calc(var(--s) * -2.5cqw) -8%; } 70% { rotate: calc(var(--s) * -26deg); translate: calc(var(--s) * -3cqw) 6%; scale: 1.1 .86; } 85% { scale: .97 1.04; } 100% { rotate: calc(var(--s) * -30deg); translate: calc(var(--s) * -3cqw) 6%; scale: 1; } }
+.go.sudden-C .duel .lid { animation: sdC_daze .01s linear 3.32s forwards; }
+@keyframes sdC_daze { to { transform: scaleY(0); } }
+.sudden-C .duel .pu { opacity: 1; } .go.sudden-C .duel .pu { animation: sdC_off .01s linear 3.32s forwards; }
+.sudden-C .star { position: absolute; left: 50%; top: 18%; width: 17%; translate: -50% -50%; rotate: var(--a); opacity: 0; z-index: 3; }
+.sudden-C .star svg { display: block; width: 100%; translate: 0 -150%; }
+.go.sudden-C .star { animation: sd_fade .2s ease 3.8s forwards, sdC_orbit 1s linear 3.8s infinite; }
+@keyframes sdC_orbit { to { rotate: calc(var(--a) + 360deg); } }
+.sudden-C .snap { position: absolute; left: 50%; z-index: 6; width: 10cqw; aspect-ratio: 1; margin: 0 0 -5cqw -5cqw; border-radius: 50%; opacity: 0;
+  background: repeating-conic-gradient(#fff6df 0 6deg, transparent 6deg 30deg); -webkit-mask: radial-gradient(circle, transparent 0 22%, #000 23% 68%, transparent 70%); mask: radial-gradient(circle, transparent 0 22%, #000 23% 68%, transparent 70%); }
+.sudden-C.phone .snap { width: 26cqw; margin: 0 0 -13cqw -13cqw; }
+.go.sudden-C .snap { animation: sdC_burst .45s ease-out 3.3s; }
+@keyframes sdC_burst { 0% { opacity: 1; scale: .3; } 100% { opacity: 0; scale: 1.6; } }
+.go.sudden-C .fan .msc { animation: none; }
+.go.sudden-C .ttl { animation: sd_slam .45s cubic-bezier(.2,1.4,.4,1) 3.35s forwards; }
+.go.sudden-C .ttl small { animation: sd_fade .4s ease 3.9s forwards; }
+.go.sudden-C .flash { animation: sd_flash .35s ease-out 3.3s; }
+
+/* ==== D · the heartbeat: red light, a heart monitor, ten beats faster and faster, a silence, the boom ==== */
+.sudden-D { background: radial-gradient(ellipse at 50% 70%, #2a0b1e, #07060f 70%); }
+.sudden-D .vig { position: absolute; inset: 0; z-index: 1; opacity: 0; background: radial-gradient(ellipse at 50% 55%, rgba(140,0,30,0) 30%, rgba(255,30,60,.8) 100%); }
+.go.sudden-D .vig { animation: sdD_vig 5s linear forwards; }
+@keyframes sdD_vig { 0% { opacity: 0; } 6.00% { opacity: 0.18; } 7.00% { opacity: 0.55; } 8.40% { opacity: 0.21; } 19.00% { opacity: 0.21; } 20.00% { opacity: 0.59; } 21.40% { opacity: 0.25; } 30.00% { opacity: 0.25; } 31.00% { opacity: 0.64; } 32.40% { opacity: 0.29; } 40.00% { opacity: 0.29; } 41.00% { opacity: 0.68; } 42.40% { opacity: 0.32; } 48.00% { opacity: 0.32; } 49.00% { opacity: 0.72; } 50.40% { opacity: 0.35; } 55.00% { opacity: 0.35; } 56.00% { opacity: 0.77; } 57.40% { opacity: 0.39; } 60.00% { opacity: 0.39; } 61.00% { opacity: 0.81; } 62.40% { opacity: 0.43; } 64.00% { opacity: 0.43; } 65.00% { opacity: 0.86; } 66.40% { opacity: 0.46; } 67.60% { opacity: 0.46; } 68.60% { opacity: 0.91; } 70.00% { opacity: 0.50; } 70.40% { opacity: 0.49; } 71.40% { opacity: 0.95; } 72.80% { opacity: 0.53; } 77.00% { opacity: .45; } 78.00% { opacity: 1; } 86.00% { opacity: .3; } 90.00% { opacity: .3; } 91.00% { opacity: .55; } 95.00% { opacity: .3; } 100% { opacity: .3; } }
+.sudden-D .ecg { position: absolute; left: 0; right: 0; z-index: 2; clip-path: inset(0 100% 0 0); filter: drop-shadow(0 0 .5cqw #ff3b5c); }
+.sudden-D .ecg svg { width: 100%; height: 100%; display: block; }
+.sudden-D .scan { position: absolute; top: 0; bottom: 0; left: 0; width: 2cqw; margin-left: -1cqw; background: radial-gradient(ellipse at 50% 60%, rgba(255,180,190,.9), rgba(255,90,110,0) 70%); }
+.go.sudden-D .ecg { animation: sdD_draw 3.4s linear .2s forwards, sdD_out .5s ease 3.85s forwards; }
+.go.sudden-D .scan { animation: sdD_scan 3.4s linear .2s forwards; }
+@keyframes sdD_draw { to { clip-path: inset(0 0 0 0); } }
+@keyframes sdD_scan { to { left: 100%; } }
+@keyframes sdD_out { to { opacity: .18; } }
+.sudden-D .cam { position: absolute; inset: 0; z-index: 3; }
+.go.sudden-D .cam { animation: sdD_cam 5s linear forwards; }
+@keyframes sdD_cam { 0% { scale: 1; } 6.00% { scale: 1.000; } 7.20% { scale: 1.032; } 19.00% { scale: 1.032; } 20.20% { scale: 1.064; } 30.00% { scale: 1.064; } 31.20% { scale: 1.096; } 40.00% { scale: 1.096; } 41.20% { scale: 1.128; } 48.00% { scale: 1.128; } 49.20% { scale: 1.160; } 55.00% { scale: 1.160; } 56.20% { scale: 1.192; } 60.00% { scale: 1.192; } 61.20% { scale: 1.224; } 64.00% { scale: 1.224; } 65.20% { scale: 1.256; } 67.60% { scale: 1.256; } 68.80% { scale: 1.288; } 70.40% { scale: 1.288; } 71.60% { scale: 1.320; } 77.00% { scale: 1.320; } 79.00% { scale: 1; } 100% { scale: 1; } }
+.sudden-D .thump { transform-origin: 50% 100%; }
+.go.sudden-D .thump { animation: sdD_thump 5s linear forwards; }
+@keyframes sdD_thump { 0% { scale: 1; } 6.00% { scale: 1; } 7.00% { scale: 1.07 1.05; } 8.40% { scale: 1; } 19.00% { scale: 1; } 20.00% { scale: 1.07 1.05; } 21.40% { scale: 1; } 30.00% { scale: 1; } 31.00% { scale: 1.07 1.05; } 32.40% { scale: 1; } 40.00% { scale: 1; } 41.00% { scale: 1.07 1.05; } 42.40% { scale: 1; } 48.00% { scale: 1; } 49.00% { scale: 1.07 1.05; } 50.40% { scale: 1; } 55.00% { scale: 1; } 56.00% { scale: 1.07 1.05; } 57.40% { scale: 1; } 60.00% { scale: 1; } 61.00% { scale: 1.07 1.05; } 62.40% { scale: 1; } 64.00% { scale: 1; } 65.00% { scale: 1.07 1.05; } 66.40% { scale: 1; } 67.60% { scale: 1; } 68.60% { scale: 1.07 1.05; } 70.00% { scale: 1; } 70.40% { scale: 1; } 71.40% { scale: 1.07 1.05; } 72.80% { scale: 1; } 77.00% { scale: 1; } 78.00% { scale: 1.12 1.08; } 81.00% { scale: 1; } 90.00% { scale: 1; } 91.00% { scale: 1.05 1.03; } 93.60% { scale: 1; } 100% { scale: 1; } }
+.sudden-D .duel .hrt { transform-box: fill-box; transform-origin: 50% 55%; }
+.go.sudden-D .duel .hrt { animation: sdD_heart 5s linear forwards; }
+@keyframes sdD_heart { 0% { scale: 1; } 6.00% { scale: 1; } 6.80% { scale: 1.45; } 8.40% { scale: 1; } 19.00% { scale: 1; } 19.80% { scale: 1.45; } 21.40% { scale: 1; } 30.00% { scale: 1; } 30.80% { scale: 1.45; } 32.40% { scale: 1; } 40.00% { scale: 1; } 40.80% { scale: 1.45; } 42.40% { scale: 1; } 48.00% { scale: 1; } 48.80% { scale: 1.45; } 50.40% { scale: 1; } 55.00% { scale: 1; } 55.80% { scale: 1.45; } 57.40% { scale: 1; } 60.00% { scale: 1; } 60.80% { scale: 1.45; } 62.40% { scale: 1; } 64.00% { scale: 1; } 64.80% { scale: 1.45; } 66.40% { scale: 1; } 67.60% { scale: 1; } 68.40% { scale: 1.45; } 70.00% { scale: 1; } 70.40% { scale: 1; } 71.20% { scale: 1.45; } 72.80% { scale: 1; } 77.00% { scale: 1; } 78.00% { scale: 1.6; } 82.00% { scale: 1; } 90.00% { scale: 1; } 91.00% { scale: 1.3; } 94.00% { scale: 1; } 100% { scale: 1; } }
+/* nervous faces: eyes wide, glancing at each other, a flat mouth that starts to chatter, sweat flying */
+.sudden-D .duel .lid { animation: none; transform: scaleY(0); }
+.sudden-D .duel .msc .mo.sm { display: none; } .sudden-D .duel .msc .mo.fl { display: inline; } .sudden-D .duel .msc .mo.op { display: inline; opacity: 0; }
+.go.sudden-D .duel .pu { animation: sdD_glance 1.3s ease-in-out .5s 3; }
+@keyframes sdD_glance { 0%, 100% { transform: translate(0, 0); } 35%, 65% { transform: translate(3px, -.5px); } }
+.go.sudden-D .duel .mo.op { animation: sdD_chat .12s steps(1) 2.2s 11; } .go.sudden-D .duel .mo.fl { animation: sdD_chat2 .12s steps(1) 2.2s 11; }
+@keyframes sdD_chat { 50% { opacity: 1; } } @keyframes sdD_chat2 { 50% { opacity: 0; } }
+.sudden-D .swt path { opacity: 0; transform-box: fill-box; transform-origin: 50% 50%; }
+.go.sudden-D .swt .sw1 { animation: sdD_sw1 .75s ease-in 1s infinite; } .go.sudden-D .swt .sw2 { animation: sdD_sw2 .75s ease-in 1.35s infinite; }
+@keyframes sdD_sw1 { 0% { opacity: 0; transform: translate(0, 0); } 12% { opacity: 1; } 100% { opacity: 0; transform: translate(-9px, 16px); } }
+@keyframes sdD_sw2 { 0% { opacity: 0; transform: translate(0, 0); } 12% { opacity: 1; } 100% { opacity: 0; transform: translate(9px, 16px); } }
+/* after the boom: eyes front */
+.go.sudden-D .duel .bod { animation: mscBob 1.8s ease-in-out infinite, sdD_jolt .3s ease-out 3.85s; }
+@keyframes sdD_jolt { 40% { transform: translateY(-9%); } }
+/* the audience at the front, hands over their eyes, one peeking */
+.sudden-D .fan { z-index: 5; } .sudden-D .fan.far { z-index: 4; filter: brightness(.8); }
+.sudden-D .hands > g { transform-box: fill-box; transform-origin: 50% 50%; opacity: 0; }
+.sudden-D .hands .hl { transform: translate(-27px, 17px) scale(.6, 1); } .sudden-D .hands .hr { transform: translate(27px, 17px) scale(.6, 1); }
+.go.sudden-D .fan .hands .hl { animation: sdD_cover .35s ease-out 1s forwards; }
+.go.sudden-D .fan .hands .hr { animation: sdD_cover .35s ease-out 1.1s forwards, sdD_peek .9s ease-in-out var(--pk) 2; }
+.go.sudden-D .fan .arm { animation: sdD_armsUp .2s linear 1s forwards; }
+@keyframes sdD_cover { to { opacity: 1; transform: none; } }
+@keyframes sdD_peek { 0%, 100% { opacity: 1; transform: none; } 30%, 70% { opacity: 1; transform: translate(1px, 9px); } }
+@keyframes sdD_armsUp { to { opacity: 0; } }
+.sudden-D.phone .ttl { --ty: 40cqw; }
+.sudden-D .ttl { --ty: 12.5cqw; }
+.go.sudden-D .ttl { animation: sdD_boom .5s cubic-bezier(.2,1.5,.4,1) 3.85s forwards, sdD_pulse .3s ease-out 4.5s; }
+@keyframes sdD_boom { 0% { opacity: 0; transform: scale(1.9); } 40% { opacity: 1; } 100% { opacity: 1; transform: scale(1); } }
+@keyframes sdD_pulse { 30% { scale: 1.05; } }
+.go.sudden-D .ttl small { animation: sd_fade .4s ease 4.25s forwards; }
+.sudden-D .flash { background: #ffd2da; }
+.go.sudden-D .flash { animation: sd_flash .5s ease-out 3.85s; }
+
+</style>
+
+<main>
+  <div class="eyebrow">Quiz Me Baby · the night of 1 to 2 December</div>
+  <h1>Overnight: the report, and the moments to pick</h1>
+  <p class="lead">Each moment: today's screen first, recorded from the game, then the options, drawn with the game's own mascots and the longest team names. Every option plays by itself when you scroll to it; Play again replays it. Each is shown on a TV with 2 teams and with 8, and on a phone for a night with no TV.</p>
+  <nav class="toc" aria-label="The report"><a href="#report">The report</a></nav>
+  <nav class="toc" id="toc" aria-label="The moments"></nav>
+<!-- __REPORT__ -->
+  <div id="moments"></div>
+</main>
+
+<script>
+const MSC = ["<svg viewBox=\"-6 -14 112 128\"><defs><radialGradient id=\"m_r_0_\" cx=\"38%\" cy=\"32%\" r=\"75%\"><stop offset=\"0\" stop-color=\"rgb(142,225,251)\"></stop><stop offset=\".55\" stop-color=\"#31c9f7\"></stop><stop offset=\"1\" stop-color=\"rgb(32,131,161)\"></stop></radialGradient></defs><ellipse cx=\"50\" cy=\"108\" rx=\"30\" ry=\"5\" fill=\"rgba(0,0,0,.4)\"></ellipse><g class=\"fx spark\" fill=\"#ffe58a\"><path d=\"M8 18l3 7 7 3-7 3-3 7-3-7-7-3 7-3z\"></path><path d=\"M92 8l2 5 5 2-5 2-2 5-2-5-5-2 5-2z\"></path><path d=\"M96 40l2 4 4 2-4 2-2 4-2-4-4-2 4-2z\"></path></g><g class=\"fx cloud\"><path d=\"M28 -2 a10 10 0 0 1 18 -6 a12 12 0 0 1 22 4 a9 9 0 0 1 4 17 H30 a9 9 0 0 1 -2 -15z\" fill=\"#9aa3c7\"></path><g fill=\"#5aa9ff\"><path class=\"drop\" d=\"M38 16 q2 4 0 6 q-2 -2 0 -6z\"></path><path class=\"drop\" d=\"M50 16 q2 4 0 6 q-2 -2 0 -6z\"></path><path class=\"drop\" d=\"M62 16 q2 4 0 6 q-2 -2 0 -6z\"></path></g></g><g class=\"fx qm\"><circle cx=\"82\" cy=\"4\" r=\"12\" fill=\"#fff6df\"></circle><text x=\"82\" y=\"10\" text-anchor=\"middle\" font-family=\"Anton, Impact, sans-serif\" font-size=\"18\" fill=\"#15172a\">?</text></g><g class=\"fx tick\"><circle cx=\"84\" cy=\"6\" r=\"11\" fill=\"#3ddc84\"></circle><path d=\"M78 6 l4 4 l8 -9\" fill=\"none\" stroke=\"#05200f\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></g><g class=\"bod\"><ellipse cx=\"36\" cy=\"102\" rx=\"10\" ry=\"5\" fill=\"rgb(32,131,161)\"></ellipse><ellipse cx=\"64\" cy=\"102\" rx=\"10\" ry=\"5\" fill=\"rgb(32,131,161)\"></ellipse><g class=\"arm l\"><ellipse cx=\"11\" cy=\"70\" rx=\"6\" ry=\"11\" fill=\"rgb(32,131,161)\"></ellipse></g><g class=\"arm r\"><ellipse cx=\"89\" cy=\"70\" rx=\"6\" ry=\"11\" fill=\"rgb(32,131,161)\"></ellipse></g><path d=\"M16 30a10 10 0 1 0 20 0a10 10 0 1 0 -20 0M64 30a10 10 0 1 0 20 0a10 10 0 1 0 -20 0\" fill=\"url(#m_r_0_)\"></path><path d=\"M50 22 C78 22 88 46 88 66 C88 90 72 100 50 100 C28 100 12 90 12 66 C12 46 22 22 50 22Z\" fill=\"url(#m_r_0_)\"></path><ellipse cx=\"50\" cy=\"82\" rx=\"22\" ry=\"14\" fill=\"rgb(142,225,251)\" opacity=\".55\"></ellipse><ellipse cx=\"34\" cy=\"36\" rx=\"10\" ry=\"6\" fill=\"#fff\" opacity=\".22\" transform=\"rotate(-25 34 36)\"></ellipse><g><ellipse cx=\"38\" cy=\"52\" rx=\"9\" ry=\"10.5\" fill=\"#fff\"></ellipse><ellipse cx=\"62\" cy=\"52\" rx=\"9\" ry=\"10.5\" fill=\"#fff\"></ellipse><g class=\"pu\"><circle cx=\"39\" cy=\"54\" r=\"4.8\" fill=\"#15172a\"></circle><circle cx=\"63\" cy=\"54\" r=\"4.8\" fill=\"#15172a\"></circle><circle cx=\"41\" cy=\"52\" r=\"1.6\" fill=\"#fff\"></circle><circle cx=\"65\" cy=\"52\" r=\"1.6\" fill=\"#fff\"></circle></g><rect class=\"lid\" x=\"28\" y=\"41\" width=\"20\" height=\"22\" rx=\"10\" fill=\"#31c9f7\"></rect><rect class=\"lid\" x=\"52\" y=\"41\" width=\"20\" height=\"22\" rx=\"10\" fill=\"#31c9f7\"></rect></g><g fill=\"none\" stroke=\"#15172a\" stroke-width=\"3\" stroke-linecap=\"round\"><path class=\"mo sm\" d=\"M42 70 Q50 77 58 70\"></path><path class=\"mo fr\" d=\"M42 75 Q50 68 58 75\"></path><path class=\"mo fl\" d=\"M42 72 H58\"></path></g><ellipse class=\"mo op\" cx=\"50\" cy=\"72\" rx=\"4.5\" ry=\"5\" fill=\"#15172a\"></ellipse><path class=\"mo big\" d=\"M38 68 Q50 86 62 68 Z\" fill=\"#15172a\"></path></g></svg>", "<svg viewBox=\"-6 -14 112 128\"><defs><radialGradient id=\"m_r_1_\" cx=\"38%\" cy=\"32%\" r=\"75%\"><stop offset=\"0\" stop-color=\"rgb(255,157,186)\"></stop><stop offset=\".55\" stop-color=\"#ff4d82\"></stop><stop offset=\"1\" stop-color=\"rgb(166,50,85)\"></stop></radialGradient></defs><ellipse cx=\"50\" cy=\"108\" rx=\"30\" ry=\"5\" fill=\"rgba(0,0,0,.4)\"></ellipse><g class=\"fx spark\" fill=\"#ffe58a\"><path d=\"M8 18l3 7 7 3-7 3-3 7-3-7-7-3 7-3z\"></path><path d=\"M92 8l2 5 5 2-5 2-2 5-2-5-5-2 5-2z\"></path><path d=\"M96 40l2 4 4 2-4 2-2 4-2-4-4-2 4-2z\"></path></g><g class=\"fx cloud\"><path d=\"M28 -2 a10 10 0 0 1 18 -6 a12 12 0 0 1 22 4 a9 9 0 0 1 4 17 H30 a9 9 0 0 1 -2 -15z\" fill=\"#9aa3c7\"></path><g fill=\"#5aa9ff\"><path class=\"drop\" d=\"M38 16 q2 4 0 6 q-2 -2 0 -6z\"></path><path class=\"drop\" d=\"M50 16 q2 4 0 6 q-2 -2 0 -6z\"></path><path class=\"drop\" d=\"M62 16 q2 4 0 6 q-2 -2 0 -6z\"></path></g></g><g class=\"fx qm\"><circle cx=\"82\" cy=\"4\" r=\"12\" fill=\"#fff6df\"></circle><text x=\"82\" y=\"10\" text-anchor=\"middle\" font-family=\"Anton, Impact, sans-serif\" font-size=\"18\" fill=\"#15172a\">?</text></g><g class=\"fx tick\"><circle cx=\"84\" cy=\"6\" r=\"11\" fill=\"#3ddc84\"></circle><path d=\"M78 6 l4 4 l8 -9\" fill=\"none\" stroke=\"#05200f\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></g><g class=\"bod\"><ellipse cx=\"36\" cy=\"102\" rx=\"10\" ry=\"5\" fill=\"rgb(166,50,85)\"></ellipse><ellipse cx=\"64\" cy=\"102\" rx=\"10\" ry=\"5\" fill=\"rgb(166,50,85)\"></ellipse><g class=\"arm l\"><ellipse cx=\"11\" cy=\"70\" rx=\"6\" ry=\"11\" fill=\"rgb(166,50,85)\"></ellipse></g><g class=\"arm r\"><ellipse cx=\"89\" cy=\"70\" rx=\"6\" ry=\"11\" fill=\"rgb(166,50,85)\"></ellipse></g><path d=\"M30 26 L22 4 L40 20Z M70 26 L78 4 L60 20Z\" fill=\"#fff1d6\"></path><path d=\"M50 18 C80 18 86 50 86 70 C86 92 70 100 50 100 C30 100 14 92 14 70 C14 50 20 18 50 18Z\" fill=\"url(#m_r_1_)\"></path><ellipse cx=\"50\" cy=\"82\" rx=\"22\" ry=\"14\" fill=\"rgb(255,157,186)\" opacity=\".55\"></ellipse><ellipse cx=\"34\" cy=\"36\" rx=\"10\" ry=\"6\" fill=\"#fff\" opacity=\".22\" transform=\"rotate(-25 34 36)\"></ellipse><g><ellipse cx=\"38\" cy=\"52\" rx=\"9\" ry=\"10.5\" fill=\"#fff\"></ellipse><ellipse cx=\"62\" cy=\"52\" rx=\"9\" ry=\"10.5\" fill=\"#fff\"></ellipse><g class=\"pu\"><circle cx=\"39\" cy=\"54\" r=\"4.8\" fill=\"#15172a\"></circle><circle cx=\"63\" cy=\"54\" r=\"4.8\" fill=\"#15172a\"></circle><circle cx=\"41\" cy=\"52\" r=\"1.6\" fill=\"#fff\"></circle><circle cx=\"65\" cy=\"52\" r=\"1.6\" fill=\"#fff\"></circle></g><rect class=\"lid\" x=\"28\" y=\"41\" width=\"20\" height=\"22\" rx=\"10\" fill=\"#ff4d82\"></rect><rect class=\"lid\" x=\"52\" y=\"41\" width=\"20\" height=\"22\" rx=\"10\" fill=\"#ff4d82\"></rect></g><g fill=\"none\" stroke=\"#15172a\" stroke-width=\"3\" stroke-linecap=\"round\"><path class=\"mo sm\" d=\"M42 70 Q50 77 58 70\"></path><path class=\"mo fr\" d=\"M42 75 Q50 68 58 75\"></path><path class=\"mo fl\" d=\"M42 72 H58\"></path></g><ellipse class=\"mo op\" cx=\"50\" cy=\"72\" rx=\"4.5\" ry=\"5\" fill=\"#15172a\"></ellipse><path class=\"mo big\" d=\"M38 68 Q50 86 62 68 Z\" fill=\"#15172a\"></path></g></svg>", "<svg viewBox=\"-6 -14 112 128\"><defs><radialGradient id=\"m_r_2_\" cx=\"38%\" cy=\"32%\" r=\"75%\"><stop offset=\"0\" stop-color=\"rgb(183,240,165)\"></stop><stop offset=\".55\" stop-color=\"#7ce35b\"></stop><stop offset=\"1\" stop-color=\"rgb(81,148,59)\"></stop></radialGradient></defs><ellipse cx=\"50\" cy=\"108\" rx=\"30\" ry=\"5\" fill=\"rgba(0,0,0,.4)\"></ellipse><g class=\"fx spark\" fill=\"#ffe58a\"><path d=\"M8 18l3 7 7 3-7 3-3 7-3-7-7-3 7-3z\"></path><path d=\"M92 8l2 5 5 2-5 2-2 5-2-5-5-2 5-2z\"></path><path d=\"M96 40l2 4 4 2-4 2-2 4-2-4-4-2 4-2z\"></path></g><g class=\"fx cloud\"><path d=\"M28 -2 a10 10 0 0 1 18 -6 a12 12 0 0 1 22 4 a9 9 0 0 1 4 17 H30 a9 9 0 0 1 -2 -15z\" fill=\"#9aa3c7\"></path><g fill=\"#5aa9ff\"><path class=\"drop\" d=\"M38 16 q2 4 0 6 q-2 -2 0 -6z\"></path><path class=\"drop\" d=\"M50 16 q2 4 0 6 q-2 -2 0 -6z\"></path><path class=\"drop\" d=\"M62 16 q2 4 0 6 q-2 -2 0 -6z\"></path></g></g><g class=\"fx qm\"><circle cx=\"82\" cy=\"4\" r=\"12\" fill=\"#fff6df\"></circle><text x=\"82\" y=\"10\" text-anchor=\"middle\" font-family=\"Anton, Impact, sans-serif\" font-size=\"18\" fill=\"#15172a\">?</text></g><g class=\"fx tick\"><circle cx=\"84\" cy=\"6\" r=\"11\" fill=\"#3ddc84\"></circle><path d=\"M78 6 l4 4 l8 -9\" fill=\"none\" stroke=\"#05200f\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></g><g class=\"bod\"><ellipse cx=\"36\" cy=\"102\" rx=\"10\" ry=\"5\" fill=\"rgb(81,148,59)\"></ellipse><ellipse cx=\"64\" cy=\"102\" rx=\"10\" ry=\"5\" fill=\"rgb(81,148,59)\"></ellipse><g class=\"arm l\"><ellipse cx=\"11\" cy=\"70\" rx=\"6\" ry=\"11\" fill=\"rgb(81,148,59)\"></ellipse></g><g class=\"arm r\"><ellipse cx=\"89\" cy=\"70\" rx=\"6\" ry=\"11\" fill=\"rgb(81,148,59)\"></ellipse></g><path d=\"M48 27 Q46 12 56 6 L58 9 Q50 14 52 27Z M54 6a5 5 0 1 0 10 0a5 5 0 1 0 -10 0\" fill=\"url(#m_r_2_)\"></path><path d=\"M50 26 C76 26 90 44 90 68 C90 90 74 100 50 100 C26 100 10 90 10 68 C10 44 24 26 50 26Z\" fill=\"url(#m_r_2_)\"></path><ellipse cx=\"50\" cy=\"82\" rx=\"22\" ry=\"14\" fill=\"rgb(183,240,165)\" opacity=\".55\"></ellipse><ellipse cx=\"34\" cy=\"36\" rx=\"10\" ry=\"6\" fill=\"#fff\" opacity=\".22\" transform=\"rotate(-25 34 36)\"></ellipse><g><ellipse cx=\"38\" cy=\"52\" rx=\"9\" ry=\"10.5\" fill=\"#fff\"></ellipse><ellipse cx=\"62\" cy=\"52\" rx=\"9\" ry=\"10.5\" fill=\"#fff\"></ellipse><g class=\"pu\"><circle cx=\"39\" cy=\"54\" r=\"4.8\" fill=\"#15172a\"></circle><circle cx=\"63\" cy=\"54\" r=\"4.8\" fill=\"#15172a\"></circle><circle cx=\"41\" cy=\"52\" r=\"1.6\" fill=\"#fff\"></circle><circle cx=\"65\" cy=\"52\" r=\"1.6\" fill=\"#fff\"></circle></g><rect class=\"lid\" x=\"28\" y=\"41\" width=\"20\" height=\"22\" rx=\"10\" fill=\"#7ce35b\"></rect><rect class=\"lid\" x=\"52\" y=\"41\" width=\"20\" height=\"22\" rx=\"10\" fill=\"#7ce35b\"></rect></g><g fill=\"none\" stroke=\"#15172a\" stroke-width=\"3\" stroke-linecap=\"round\"><path class=\"mo sm\" d=\"M42 70 Q50 77 58 70\"></path><path class=\"mo fr\" d=\"M42 75 Q50 68 58 75\"></path><path class=\"mo fl\" d=\"M42 72 H58\"></path></g><ellipse class=\"mo op\" cx=\"50\" cy=\"72\" rx=\"4.5\" ry=\"5\" fill=\"#15172a\"></ellipse><path class=\"mo big\" d=\"M38 68 Q50 86 62 68 Z\" fill=\"#15172a\"></path></g></svg>", "<svg viewBox=\"-6 -14 112 128\"><defs><radialGradient id=\"m_r_3_\" cx=\"38%\" cy=\"32%\" r=\"75%\"><stop offset=\"0\" stop-color=\"rgb(255,199,148)\"></stop><stop offset=\".55\" stop-color=\"#ff9a3c\"></stop><stop offset=\"1\" stop-color=\"rgb(166,100,39)\"></stop></radialGradient></defs><ellipse cx=\"50\" cy=\"108\" rx=\"30\" ry=\"5\" fill=\"rgba(0,0,0,.4)\"></ellipse><g class=\"fx spark\" fill=\"#ffe58a\"><path d=\"M8 18l3 7 7 3-7 3-3 7-3-7-7-3 7-3z\"></path><path d=\"M92 8l2 5 5 2-5 2-2 5-2-5-5-2 5-2z\"></path><path d=\"M96 40l2 4 4 2-4 2-2 4-2-4-4-2 4-2z\"></path></g><g class=\"fx cloud\"><path d=\"M28 -2 a10 10 0 0 1 18 -6 a12 12 0 0 1 22 4 a9 9 0 0 1 4 17 H30 a9 9 0 0 1 -2 -15z\" fill=\"#9aa3c7\"></path><g fill=\"#5aa9ff\"><path class=\"drop\" d=\"M38 16 q2 4 0 6 q-2 -2 0 -6z\"></path><path class=\"drop\" d=\"M50 16 q2 4 0 6 q-2 -2 0 -6z\"></path><path class=\"drop\" d=\"M62 16 q2 4 0 6 q-2 -2 0 -6z\"></path></g></g><g class=\"fx qm\"><circle cx=\"82\" cy=\"4\" r=\"12\" fill=\"#fff6df\"></circle><text x=\"82\" y=\"10\" text-anchor=\"middle\" font-family=\"Anton, Impact, sans-serif\" font-size=\"18\" fill=\"#15172a\">?</text></g><g class=\"fx tick\"><circle cx=\"84\" cy=\"6\" r=\"11\" fill=\"#3ddc84\"></circle><path d=\"M78 6 l4 4 l8 -9\" fill=\"none\" stroke=\"#05200f\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></g><g class=\"bod\"><ellipse cx=\"36\" cy=\"102\" rx=\"10\" ry=\"5\" fill=\"rgb(166,100,39)\"></ellipse><ellipse cx=\"64\" cy=\"102\" rx=\"10\" ry=\"5\" fill=\"rgb(166,100,39)\"></ellipse><g class=\"arm l\"><ellipse cx=\"11\" cy=\"70\" rx=\"6\" ry=\"11\" fill=\"rgb(166,100,39)\"></ellipse></g><g class=\"arm r\"><ellipse cx=\"89\" cy=\"70\" rx=\"6\" ry=\"11\" fill=\"rgb(166,100,39)\"></ellipse></g><path d=\"M50 20 L58 28 L66 18 L70 30 L82 26 L80 40 C90 52 90 64 88 74 C86 92 72 100 50 100 C28 100 14 92 12 74 C10 64 10 52 20 40 L18 26 L30 30 L34 18 L42 28Z\" fill=\"url(#m_r_3_)\"></path><ellipse cx=\"50\" cy=\"82\" rx=\"22\" ry=\"14\" fill=\"rgb(255,199,148)\" opacity=\".55\"></ellipse><ellipse cx=\"34\" cy=\"36\" rx=\"10\" ry=\"6\" fill=\"#fff\" opacity=\".22\" transform=\"rotate(-25 34 36)\"></ellipse><g><ellipse cx=\"38\" cy=\"52\" rx=\"9\" ry=\"10.5\" fill=\"#fff\"></ellipse><ellipse cx=\"62\" cy=\"52\" rx=\"9\" ry=\"10.5\" fill=\"#fff\"></ellipse><g class=\"pu\"><circle cx=\"39\" cy=\"54\" r=\"4.8\" fill=\"#15172a\"></circle><circle cx=\"63\" cy=\"54\" r=\"4.8\" fill=\"#15172a\"></circle><circle cx=\"41\" cy=\"52\" r=\"1.6\" fill=\"#fff\"></circle><circle cx=\"65\" cy=\"52\" r=\"1.6\" fill=\"#fff\"></circle></g><rect class=\"lid\" x=\"28\" y=\"41\" width=\"20\" height=\"22\" rx=\"10\" fill=\"#ff9a3c\"></rect><rect class=\"lid\" x=\"52\" y=\"41\" width=\"20\" height=\"22\" rx=\"10\" fill=\"#ff9a3c\"></rect></g><g fill=\"none\" stroke=\"#15172a\" stroke-width=\"3\" stroke-linecap=\"round\"><path class=\"mo sm\" d=\"M42 70 Q50 77 58 70\"></path><path class=\"mo fr\" d=\"M42 75 Q50 68 58 75\"></path><path class=\"mo fl\" d=\"M42 72 H58\"></path></g><ellipse class=\"mo op\" cx=\"50\" cy=\"72\" rx=\"4.5\" ry=\"5\" fill=\"#15172a\"></ellipse><path class=\"mo big\" d=\"M38 68 Q50 86 62 68 Z\" fill=\"#15172a\"></path></g></svg>", "<svg viewBox=\"-6 -14 112 128\"><defs><radialGradient id=\"m_r_4_\" cx=\"38%\" cy=\"32%\" r=\"75%\"><stop offset=\"0\" stop-color=\"rgb(208,183,255)\"></stop><stop offset=\".55\" stop-color=\"#a97cff\"></stop><stop offset=\"1\" stop-color=\"rgb(110,81,166)\"></stop></radialGradient></defs><ellipse cx=\"50\" cy=\"108\" rx=\"30\" ry=\"5\" fill=\"rgba(0,0,0,.4)\"></ellipse><g class=\"fx spark\" fill=\"#ffe58a\"><path d=\"M8 18l3 7 7 3-7 3-3 7-3-7-7-3 7-3z\"></path><path d=\"M92 8l2 5 5 2-5 2-2 5-2-5-5-2 5-2z\"></path><path d=\"M96 40l2 4 4 2-4 2-2 4-2-4-4-2 4-2z\"></path></g><g class=\"fx cloud\"><path d=\"M28 -2 a10 10 0 0 1 18 -6 a12 12 0 0 1 22 4 a9 9 0 0 1 4 17 H30 a9 9 0 0 1 -2 -15z\" fill=\"#9aa3c7\"></path><g fill=\"#5aa9ff\"><path class=\"drop\" d=\"M38 16 q2 4 0 6 q-2 -2 0 -6z\"></path><path class=\"drop\" d=\"M50 16 q2 4 0 6 q-2 -2 0 -6z\"></path><path class=\"drop\" d=\"M62 16 q2 4 0 6 q-2 -2 0 -6z\"></path></g></g><g class=\"fx qm\"><circle cx=\"82\" cy=\"4\" r=\"12\" fill=\"#fff6df\"></circle><text x=\"82\" y=\"10\" text-anchor=\"middle\" font-family=\"Anton, Impact, sans-serif\" font-size=\"18\" fill=\"#15172a\">?</text></g><g class=\"fx tick\"><circle cx=\"84\" cy=\"6\" r=\"11\" fill=\"#3ddc84\"></circle><path d=\"M78 6 l4 4 l8 -9\" fill=\"none\" stroke=\"#05200f\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></g><g class=\"bod\"><ellipse cx=\"36\" cy=\"102\" rx=\"10\" ry=\"5\" fill=\"rgb(110,81,166)\"></ellipse><ellipse cx=\"64\" cy=\"102\" rx=\"10\" ry=\"5\" fill=\"rgb(110,81,166)\"></ellipse><g class=\"arm l\"><ellipse cx=\"11\" cy=\"70\" rx=\"6\" ry=\"11\" fill=\"rgb(110,81,166)\"></ellipse></g><g class=\"arm r\"><ellipse cx=\"89\" cy=\"70\" rx=\"6\" ry=\"11\" fill=\"rgb(110,81,166)\"></ellipse></g><path d=\"M41 9a9 4 0 1 0 18 0a9 4 0 1 0 -18 0\" fill=\"#fff1d6\"></path><path d=\"M50 10 C72 10 80 34 80 62 C80 90 68 100 50 100 C32 100 20 90 20 62 C20 34 28 10 50 10Z\" fill=\"url(#m_r_4_)\"></path><ellipse cx=\"50\" cy=\"82\" rx=\"22\" ry=\"14\" fill=\"rgb(208,183,255)\" opacity=\".55\"></ellipse><ellipse cx=\"34\" cy=\"36\" rx=\"10\" ry=\"6\" fill=\"#fff\" opacity=\".22\" transform=\"rotate(-25 34 36)\"></ellipse><g><ellipse cx=\"38\" cy=\"52\" rx=\"9\" ry=\"10.5\" fill=\"#fff\"></ellipse><ellipse cx=\"62\" cy=\"52\" rx=\"9\" ry=\"10.5\" fill=\"#fff\"></ellipse><g class=\"pu\"><circle cx=\"39\" cy=\"54\" r=\"4.8\" fill=\"#15172a\"></circle><circle cx=\"63\" cy=\"54\" r=\"4.8\" fill=\"#15172a\"></circle><circle cx=\"41\" cy=\"52\" r=\"1.6\" fill=\"#fff\"></circle><circle cx=\"65\" cy=\"52\" r=\"1.6\" fill=\"#fff\"></circle></g><rect class=\"lid\" x=\"28\" y=\"41\" width=\"20\" height=\"22\" rx=\"10\" fill=\"#a97cff\"></rect><rect class=\"lid\" x=\"52\" y=\"41\" width=\"20\" height=\"22\" rx=\"10\" fill=\"#a97cff\"></rect></g><g fill=\"none\" stroke=\"#15172a\" stroke-width=\"3\" stroke-linecap=\"round\"><path class=\"mo sm\" d=\"M42 70 Q50 77 58 70\"></path><path class=\"mo fr\" d=\"M42 75 Q50 68 58 75\"></path><path class=\"mo fl\" d=\"M42 72 H58\"></path></g><ellipse class=\"mo op\" cx=\"50\" cy=\"72\" rx=\"4.5\" ry=\"5\" fill=\"#15172a\"></ellipse><path class=\"mo big\" d=\"M38 68 Q50 86 62 68 Z\" fill=\"#15172a\"></path></g></svg>", "<svg viewBox=\"-6 -14 112 128\"><defs><radialGradient id=\"m_r_5_\" cx=\"38%\" cy=\"32%\" r=\"75%\"><stop offset=\"0\" stop-color=\"rgb(165,192,255)\"></stop><stop offset=\".55\" stop-color=\"#5b8cff\"></stop><stop offset=\"1\" stop-color=\"rgb(59,91,166)\"></stop></radialGradient></defs><ellipse cx=\"50\" cy=\"108\" rx=\"30\" ry=\"5\" fill=\"rgba(0,0,0,.4)\"></ellipse><g class=\"fx spark\" fill=\"#ffe58a\"><path d=\"M8 18l3 7 7 3-7 3-3 7-3-7-7-3 7-3z\"></path><path d=\"M92 8l2 5 5 2-5 2-2 5-2-5-5-2 5-2z\"></path><path d=\"M96 40l2 4 4 2-4 2-2 4-2-4-4-2 4-2z\"></path></g><g class=\"fx cloud\"><path d=\"M28 -2 a10 10 0 0 1 18 -6 a12 12 0 0 1 22 4 a9 9 0 0 1 4 17 H30 a9 9 0 0 1 -2 -15z\" fill=\"#9aa3c7\"></path><g fill=\"#5aa9ff\"><path class=\"drop\" d=\"M38 16 q2 4 0 6 q-2 -2 0 -6z\"></path><path class=\"drop\" d=\"M50 16 q2 4 0 6 q-2 -2 0 -6z\"></path><path class=\"drop\" d=\"M62 16 q2 4 0 6 q-2 -2 0 -6z\"></path></g></g><g class=\"fx qm\"><circle cx=\"82\" cy=\"4\" r=\"12\" fill=\"#fff6df\"></circle><text x=\"82\" y=\"10\" text-anchor=\"middle\" font-family=\"Anton, Impact, sans-serif\" font-size=\"18\" fill=\"#15172a\">?</text></g><g class=\"fx tick\"><circle cx=\"84\" cy=\"6\" r=\"11\" fill=\"#3ddc84\"></circle><path d=\"M78 6 l4 4 l8 -9\" fill=\"none\" stroke=\"#05200f\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></g><g class=\"bod\"><ellipse cx=\"36\" cy=\"102\" rx=\"10\" ry=\"5\" fill=\"rgb(59,91,166)\"></ellipse><ellipse cx=\"64\" cy=\"102\" rx=\"10\" ry=\"5\" fill=\"rgb(59,91,166)\"></ellipse><g class=\"arm l\"><ellipse cx=\"11\" cy=\"70\" rx=\"6\" ry=\"11\" fill=\"rgb(59,91,166)\"></ellipse></g><g class=\"arm r\"><ellipse cx=\"89\" cy=\"70\" rx=\"6\" ry=\"11\" fill=\"rgb(59,91,166)\"></ellipse></g><path d=\"M24 28 L30 14 L38 26Z M76 28 L70 14 L62 26Z\" fill=\"url(#m_r_5_)\"></path><path d=\"M22 28 Q50 20 78 28 Q90 30 90 46 L90 84 Q90 100 74 100 L26 100 Q10 100 10 84 L10 46 Q10 30 22 28Z\" fill=\"url(#m_r_5_)\"></path><ellipse cx=\"50\" cy=\"82\" rx=\"22\" ry=\"14\" fill=\"rgb(165,192,255)\" opacity=\".55\"></ellipse><ellipse cx=\"34\" cy=\"36\" rx=\"10\" ry=\"6\" fill=\"#fff\" opacity=\".22\" transform=\"rotate(-25 34 36)\"></ellipse><g><ellipse cx=\"38\" cy=\"52\" rx=\"9\" ry=\"10.5\" fill=\"#fff\"></ellipse><ellipse cx=\"62\" cy=\"52\" rx=\"9\" ry=\"10.5\" fill=\"#fff\"></ellipse><g class=\"pu\"><circle cx=\"39\" cy=\"54\" r=\"4.8\" fill=\"#15172a\"></circle><circle cx=\"63\" cy=\"54\" r=\"4.8\" fill=\"#15172a\"></circle><circle cx=\"41\" cy=\"52\" r=\"1.6\" fill=\"#fff\"></circle><circle cx=\"65\" cy=\"52\" r=\"1.6\" fill=\"#fff\"></circle></g><rect class=\"lid\" x=\"28\" y=\"41\" width=\"20\" height=\"22\" rx=\"10\" fill=\"#5b8cff\"></rect><rect class=\"lid\" x=\"52\" y=\"41\" width=\"20\" height=\"22\" rx=\"10\" fill=\"#5b8cff\"></rect></g><g fill=\"none\" stroke=\"#15172a\" stroke-width=\"3\" stroke-linecap=\"round\"><path class=\"mo sm\" d=\"M42 70 Q50 77 58 70\"></path><path class=\"mo fr\" d=\"M42 75 Q50 68 58 75\"></path><path class=\"mo fl\" d=\"M42 72 H58\"></path></g><ellipse class=\"mo op\" cx=\"50\" cy=\"72\" rx=\"4.5\" ry=\"5\" fill=\"#15172a\"></ellipse><path class=\"mo big\" d=\"M38 68 Q50 86 62 68 Z\" fill=\"#15172a\"></path></g></svg>", "<svg viewBox=\"-6 -14 112 128\"><defs><radialGradient id=\"m_r_6_\" cx=\"38%\" cy=\"32%\" r=\"75%\"><stop offset=\"0\" stop-color=\"rgb(140,231,220)\"></stop><stop offset=\".55\" stop-color=\"#2dd4bf\"></stop><stop offset=\"1\" stop-color=\"rgb(29,138,124)\"></stop></radialGradient></defs><ellipse cx=\"50\" cy=\"108\" rx=\"30\" ry=\"5\" fill=\"rgba(0,0,0,.4)\"></ellipse><g class=\"fx spark\" fill=\"#ffe58a\"><path d=\"M8 18l3 7 7 3-7 3-3 7-3-7-7-3 7-3z\"></path><path d=\"M92 8l2 5 5 2-5 2-2 5-2-5-5-2 5-2z\"></path><path d=\"M96 40l2 4 4 2-4 2-2 4-2-4-4-2 4-2z\"></path></g><g class=\"fx cloud\"><path d=\"M28 -2 a10 10 0 0 1 18 -6 a12 12 0 0 1 22 4 a9 9 0 0 1 4 17 H30 a9 9 0 0 1 -2 -15z\" fill=\"#9aa3c7\"></path><g fill=\"#5aa9ff\"><path class=\"drop\" d=\"M38 16 q2 4 0 6 q-2 -2 0 -6z\"></path><path class=\"drop\" d=\"M50 16 q2 4 0 6 q-2 -2 0 -6z\"></path><path class=\"drop\" d=\"M62 16 q2 4 0 6 q-2 -2 0 -6z\"></path></g></g><g class=\"fx qm\"><circle cx=\"82\" cy=\"4\" r=\"12\" fill=\"#fff6df\"></circle><text x=\"82\" y=\"10\" text-anchor=\"middle\" font-family=\"Anton, Impact, sans-serif\" font-size=\"18\" fill=\"#15172a\">?</text></g><g class=\"fx tick\"><circle cx=\"84\" cy=\"6\" r=\"11\" fill=\"#3ddc84\"></circle><path d=\"M78 6 l4 4 l8 -9\" fill=\"none\" stroke=\"#05200f\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></g><g class=\"bod\"><ellipse cx=\"36\" cy=\"102\" rx=\"10\" ry=\"5\" fill=\"rgb(29,138,124)\"></ellipse><ellipse cx=\"64\" cy=\"102\" rx=\"10\" ry=\"5\" fill=\"rgb(29,138,124)\"></ellipse><g class=\"arm l\"><ellipse cx=\"11\" cy=\"70\" rx=\"6\" ry=\"11\" fill=\"rgb(29,138,124)\"></ellipse></g><g class=\"arm r\"><ellipse cx=\"89\" cy=\"70\" rx=\"6\" ry=\"11\" fill=\"rgb(29,138,124)\"></ellipse></g><path d=\"M50 22 C80 22 90 48 90 68 C90 92 72 100 50 100 C28 100 10 92 10 68 C10 48 20 22 50 22Z\" fill=\"url(#m_r_6_)\"></path><ellipse cx=\"50\" cy=\"82\" rx=\"22\" ry=\"14\" fill=\"rgb(140,231,220)\" opacity=\".55\"></ellipse><ellipse cx=\"34\" cy=\"36\" rx=\"10\" ry=\"6\" fill=\"#fff\" opacity=\".22\" transform=\"rotate(-25 34 36)\"></ellipse><g><circle cx=\"50\" cy=\"52\" r=\"15\" fill=\"#fff\"></circle><g class=\"pu\"><circle cx=\"51\" cy=\"53\" r=\"7.5\" fill=\"#15172a\"></circle><circle cx=\"54\" cy=\"50\" r=\"2.4\" fill=\"#fff\"></circle></g><rect class=\"lid\" x=\"34\" y=\"36\" width=\"32\" height=\"32\" rx=\"16\" fill=\"#2dd4bf\"></rect></g><g fill=\"none\" stroke=\"#15172a\" stroke-width=\"3\" stroke-linecap=\"round\"><path class=\"mo sm\" d=\"M42 70 Q50 77 58 70\"></path><path class=\"mo fr\" d=\"M42 75 Q50 68 58 75\"></path><path class=\"mo fl\" d=\"M42 72 H58\"></path></g><ellipse class=\"mo op\" cx=\"50\" cy=\"72\" rx=\"4.5\" ry=\"5\" fill=\"#15172a\"></ellipse><path class=\"mo big\" d=\"M38 68 Q50 86 62 68 Z\" fill=\"#15172a\"></path></g></svg>", "<svg viewBox=\"-6 -14 112 128\"><defs><radialGradient id=\"m_r_7_\" cx=\"38%\" cy=\"32%\" r=\"75%\"><stop offset=\"0\" stop-color=\"rgb(242,181,252)\"></stop><stop offset=\".55\" stop-color=\"#e879f9\"></stop><stop offset=\"1\" stop-color=\"rgb(151,79,162)\"></stop></radialGradient></defs><ellipse cx=\"50\" cy=\"108\" rx=\"30\" ry=\"5\" fill=\"rgba(0,0,0,.4)\"></ellipse><g class=\"fx spark\" fill=\"#ffe58a\"><path d=\"M8 18l3 7 7 3-7 3-3 7-3-7-7-3 7-3z\"></path><path d=\"M92 8l2 5 5 2-5 2-2 5-2-5-5-2 5-2z\"></path><path d=\"M96 40l2 4 4 2-4 2-2 4-2-4-4-2 4-2z\"></path></g><g class=\"fx cloud\"><path d=\"M28 -2 a10 10 0 0 1 18 -6 a12 12 0 0 1 22 4 a9 9 0 0 1 4 17 H30 a9 9 0 0 1 -2 -15z\" fill=\"#9aa3c7\"></path><g fill=\"#5aa9ff\"><path class=\"drop\" d=\"M38 16 q2 4 0 6 q-2 -2 0 -6z\"></path><path class=\"drop\" d=\"M50 16 q2 4 0 6 q-2 -2 0 -6z\"></path><path class=\"drop\" d=\"M62 16 q2 4 0 6 q-2 -2 0 -6z\"></path></g></g><g class=\"fx qm\"><circle cx=\"82\" cy=\"4\" r=\"12\" fill=\"#fff6df\"></circle><text x=\"82\" y=\"10\" text-anchor=\"middle\" font-family=\"Anton, Impact, sans-serif\" font-size=\"18\" fill=\"#15172a\">?</text></g><g class=\"fx tick\"><circle cx=\"84\" cy=\"6\" r=\"11\" fill=\"#3ddc84\"></circle><path d=\"M78 6 l4 4 l8 -9\" fill=\"none\" stroke=\"#05200f\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></g><g class=\"bod\"><ellipse cx=\"36\" cy=\"102\" rx=\"10\" ry=\"5\" fill=\"rgb(151,79,162)\"></ellipse><ellipse cx=\"64\" cy=\"102\" rx=\"10\" ry=\"5\" fill=\"rgb(151,79,162)\"></ellipse><g class=\"arm l\"><ellipse cx=\"11\" cy=\"70\" rx=\"6\" ry=\"11\" fill=\"rgb(151,79,162)\"></ellipse></g><g class=\"arm r\"><ellipse cx=\"89\" cy=\"70\" rx=\"6\" ry=\"11\" fill=\"rgb(151,79,162)\"></ellipse></g><path d=\"M14 56 Q-6 40 2 22 Q14 38 20 46Z M86 56 Q106 40 98 22 Q86 38 80 46Z\" fill=\"url(#m_r_7_)\"></path><path d=\"M50 24 C78 24 86 48 86 68 C86 92 70 100 50 100 C30 100 14 92 14 68 C14 48 22 24 50 24Z\" fill=\"url(#m_r_7_)\"></path><ellipse cx=\"50\" cy=\"82\" rx=\"22\" ry=\"14\" fill=\"rgb(242,181,252)\" opacity=\".55\"></ellipse><ellipse cx=\"34\" cy=\"36\" rx=\"10\" ry=\"6\" fill=\"#fff\" opacity=\".22\" transform=\"rotate(-25 34 36)\"></ellipse><g><ellipse cx=\"38\" cy=\"52\" rx=\"9\" ry=\"10.5\" fill=\"#fff\"></ellipse><ellipse cx=\"62\" cy=\"52\" rx=\"9\" ry=\"10.5\" fill=\"#fff\"></ellipse><g class=\"pu\"><circle cx=\"39\" cy=\"54\" r=\"4.8\" fill=\"#15172a\"></circle><circle cx=\"63\" cy=\"54\" r=\"4.8\" fill=\"#15172a\"></circle><circle cx=\"41\" cy=\"52\" r=\"1.6\" fill=\"#fff\"></circle><circle cx=\"65\" cy=\"52\" r=\"1.6\" fill=\"#fff\"></circle></g><rect class=\"lid\" x=\"28\" y=\"41\" width=\"20\" height=\"22\" rx=\"10\" fill=\"#e879f9\"></rect><rect class=\"lid\" x=\"52\" y=\"41\" width=\"20\" height=\"22\" rx=\"10\" fill=\"#e879f9\"></rect></g><g fill=\"none\" stroke=\"#15172a\" stroke-width=\"3\" stroke-linecap=\"round\"><path class=\"mo sm\" d=\"M42 70 Q50 77 58 70\"></path><path class=\"mo fr\" d=\"M42 75 Q50 68 58 75\"></path><path class=\"mo fl\" d=\"M42 72 H58\"></path></g><ellipse class=\"mo op\" cx=\"50\" cy=\"72\" rx=\"4.5\" ry=\"5\" fill=\"#15172a\"></ellipse><path class=\"mo big\" d=\"M38 68 Q50 86 62 68 Z\" fill=\"#15172a\"></path></g></svg>"];
+const SIGN = "<div class=\"mq-sign neon mq-hero\"><div class=\"mq-bulbs\" aria-hidden=\"true\"><i style=\"left: 25.344px; top: 0px; --i: 0; --g: 0;\"></i><i style=\"left: 42.5701px; top: 0px; --i: 1; --g: 1;\"></i><i style=\"left: 59.7962px; top: 0px; --i: 2; --g: 2;\"></i><i style=\"left: 77.0223px; top: 0px; --i: 3; --g: 0;\"></i><i style=\"left: 94.2484px; top: 0px; --i: 4; --g: 1;\"></i><i style=\"left: 111.475px; top: 0px; --i: 5; --g: 2;\"></i><i style=\"left: 128.701px; top: 0px; --i: 6; --g: 0;\"></i><i style=\"left: 145.927px; top: 0px; --i: 7; --g: 1;\"></i><i style=\"left: 163.153px; top: 0px; --i: 8; --g: 2;\"></i><i style=\"left: 180.379px; top: 0px; --i: 9; --g: 0;\"></i><i style=\"left: 197.605px; top: 0px; --i: 10; --g: 1;\"></i><i style=\"left: 214.831px; top: 0px; --i: 11; --g: 2;\"></i><i style=\"left: 232.057px; top: 0px; --i: 12; --g: 0;\"></i><i style=\"left: 249.283px; top: 0px; --i: 13; --g: 1;\"></i><i style=\"left: 266.509px; top: 0px; --i: 14; --g: 2;\"></i><i style=\"left: 283.736px; top: 0px; --i: 15; --g: 0;\"></i><i style=\"left: 300.962px; top: 0px; --i: 16; --g: 1;\"></i><i style=\"left: 318.188px; top: 0px; --i: 17; --g: 2;\"></i><i style=\"left: 335.414px; top: 0px; --i: 18; --g: 0;\"></i><i style=\"left: 352.64px; top: 0px; --i: 19; --g: 1;\"></i><i style=\"left: 369.866px; top: 0px; --i: 20; --g: 2;\"></i><i style=\"left: 387.092px; top: 0px; --i: 21; --g: 0;\"></i><i style=\"left: 404.318px; top: 0px; --i: 22; --g: 1;\"></i><i style=\"left: 421.544px; top: 0px; --i: 23; --g: 2;\"></i><i style=\"left: 438.77px; top: 0px; --i: 24; --g: 0;\"></i><i style=\"left: 455.997px; top: 0px; --i: 25; --g: 1;\"></i><i style=\"left: 473.223px; top: 0px; --i: 26; --g: 2;\"></i><i style=\"left: 490.449px; top: 0px; --i: 27; --g: 0;\"></i><i style=\"left: 507.675px; top: 0px; --i: 28; --g: 1;\"></i><i style=\"left: 524.901px; top: 0px; --i: 29; --g: 2;\"></i><i style=\"left: 542.127px; top: 0px; --i: 30; --g: 0;\"></i><i style=\"left: 559.353px; top: 0px; --i: 31; --g: 1;\"></i><i style=\"left: 576.579px; top: 0px; --i: 32; --g: 2;\"></i><i style=\"left: 593.805px; top: 0px; --i: 33; --g: 0;\"></i><i style=\"left: 611.032px; top: 0px; --i: 34; --g: 1;\"></i><i style=\"left: 628.258px; top: 0px; --i: 35; --g: 2;\"></i><i style=\"left: 645.484px; top: 0px; --i: 36; --g: 0;\"></i><i style=\"left: 662.71px; top: 0px; --i: 37; --g: 1;\"></i><i style=\"left: 679.936px; top: 0px; --i: 38; --g: 2;\"></i><i style=\"left: 697.162px; top: 0px; --i: 39; --g: 0;\"></i><i style=\"left: 714.388px; top: 0px; --i: 40; --g: 1;\"></i><i style=\"left: 731.614px; top: 0px; --i: 41; --g: 2;\"></i><i style=\"left: 748.84px; top: 0px; --i: 42; --g: 0;\"></i><i style=\"left: 766.066px; top: 0px; --i: 43; --g: 1;\"></i><i style=\"left: 783.293px; top: 0px; --i: 44; --g: 2;\"></i><i style=\"left: 800.519px; top: 0px; --i: 45; --g: 0;\"></i><i style=\"left: 817.711px; top: 0.509167px; --i: 46; --g: 1;\"></i><i style=\"left: 832.197px; top: 9.20541px; --i: 47; --g: 2;\"></i><i style=\"left: 837.999px; top: 25.0747px; --i: 48; --g: 0;\"></i><i style=\"left: 838px; top: 42.3008px; --i: 49; --g: 1;\"></i><i style=\"left: 838px; top: 59.5269px; --i: 50; --g: 2;\"></i><i style=\"left: 838px; top: 76.753px; --i: 51; --g: 0;\"></i><i style=\"left: 838px; top: 93.9791px; --i: 52; --g: 1;\"></i><i style=\"left: 838px; top: 111.205px; --i: 53; --g: 2;\"></i><i style=\"left: 838px; top: 128.431px; --i: 54; --g: 0;\"></i><i style=\"left: 838px; top: 145.657px; --i: 55; --g: 1;\"></i><i style=\"left: 838px; top: 162.884px; --i: 56; --g: 2;\"></i><i style=\"left: 838px; top: 180.11px; --i: 57; --g: 0;\"></i><i style=\"left: 838px; top: 197.336px; --i: 58; --g: 1;\"></i><i style=\"left: 838px; top: 214.562px; --i: 59; --g: 2;\"></i><i style=\"left: 838px; top: 231.788px; --i: 60; --g: 0;\"></i><i style=\"left: 837.436px; top: 248.974px; --i: 61; --g: 1;\"></i><i style=\"left: 828.586px; top: 263.368px; --i: 62; --g: 2;\"></i><i style=\"left: 812.656px; top: 269px; --i: 63; --g: 0;\"></i><i style=\"left: 795.43px; top: 269px; --i: 64; --g: 1;\"></i><i style=\"left: 778.204px; top: 269px; --i: 65; --g: 2;\"></i><i style=\"left: 760.978px; top: 269px; --i: 66; --g: 0;\"></i><i style=\"left: 743.752px; top: 269px; --i: 67; --g: 1;\"></i><i style=\"left: 726.525px; top: 269px; --i: 68; --g: 2;\"></i><i style=\"left: 709.299px; top: 269px; --i: 69; --g: 0;\"></i><i style=\"left: 692.073px; top: 269px; --i: 70; --g: 1;\"></i><i style=\"left: 674.847px; top: 269px; --i: 71; --g: 2;\"></i><i style=\"left: 657.621px; top: 269px; --i: 72; --g: 0;\"></i><i style=\"left: 640.395px; top: 269px; --i: 73; --g: 1;\"></i><i style=\"left: 623.169px; top: 269px; --i: 74; --g: 2;\"></i><i style=\"left: 605.943px; top: 269px; --i: 75; --g: 0;\"></i><i style=\"left: 588.717px; top: 269px; --i: 76; --g: 1;\"></i><i style=\"left: 571.491px; top: 269px; --i: 77; --g: 2;\"></i><i style=\"left: 554.264px; top: 269px; --i: 78; --g: 0;\"></i><i style=\"left: 537.038px; top: 269px; --i: 79; --g: 1;\"></i><i style=\"left: 519.812px; top: 269px; --i: 80; --g: 2;\"></i><i style=\"left: 502.586px; top: 269px; --i: 81; --g: 0;\"></i><i style=\"left: 485.36px; top: 269px; --i: 82; --g: 1;\"></i><i style=\"left: 468.134px; top: 269px; --i: 83; --g: 2;\"></i><i style=\"left: 450.908px; top: 269px; --i: 84; --g: 0;\"></i><i style=\"left: 433.682px; top: 269px; --i: 85; --g: 1;\"></i><i style=\"left: 416.456px; top: 269px; --i: 86; --g: 2;\"></i><i style=\"left: 399.23px; top: 269px; --i: 87; --g: 0;\"></i><i style=\"left: 382.003px; top: 269px; --i: 88; --g: 1;\"></i><i style=\"left: 364.777px; top: 269px; --i: 89; --g: 2;\"></i><i style=\"left: 347.551px; top: 269px; --i: 90; --g: 0;\"></i><i style=\"left: 330.325px; top: 269px; --i: 91; --g: 1;\"></i><i style=\"left: 313.099px; top: 269px; --i: 92; --g: 2;\"></i><i style=\"left: 295.873px; top: 269px; --i: 93; --g: 0;\"></i><i style=\"left: 278.647px; top: 269px; --i: 94; --g: 1;\"></i><i style=\"left: 261.421px; top: 269px; --i: 95; --g: 2;\"></i><i style=\"left: 244.195px; top: 269px; --i: 96; --g: 0;\"></i><i style=\"left: 226.968px; top: 269px; --i: 97; --g: 1;\"></i><i style=\"left: 209.742px; top: 269px; --i: 98; --g: 2;\"></i><i style=\"left: 192.516px; top: 269px; --i: 99; --g: 0;\"></i><i style=\"left: 175.29px; top: 269px; --i: 100; --g: 1;\"></i><i style=\"left: 158.064px; top: 269px; --i: 101; --g: 2;\"></i><i style=\"left: 140.838px; top: 269px; --i: 102; --g: 0;\"></i><i style=\"left: 123.612px; top: 269px; --i: 103; --g: 1;\"></i><i style=\"left: 106.386px; top: 269px; --i: 104; --g: 2;\"></i><i style=\"left: 89.1597px; top: 269px; --i: 105; --g: 0;\"></i><i style=\"left: 71.9335px; top: 269px; --i: 106; --g: 1;\"></i><i style=\"left: 54.7074px; top: 269px; --i: 107; --g: 2;\"></i><i style=\"left: 37.4813px; top: 269px; --i: 108; --g: 0;\"></i><i style=\"left: 20.2894px; top: 268.491px; --i: 109; --g: 1;\"></i><i style=\"left: 5.80266px; top: 259.795px; --i: 110; --g: 2;\"></i><i style=\"left: 0.0014306px; top: 243.925px; --i: 111; --g: 0;\"></i><i style=\"left: 0px; top: 226.699px; --i: 112; --g: 1;\"></i><i style=\"left: 0px; top: 209.473px; --i: 113; --g: 2;\"></i><i style=\"left: 0px; top: 192.247px; --i: 114; --g: 0;\"></i><i style=\"left: 0px; top: 175.021px; --i: 115; --g: 1;\"></i><i style=\"left: 0px; top: 157.795px; --i: 116; --g: 2;\"></i><i style=\"left: 0px; top: 140.569px; --i: 117; --g: 0;\"></i><i style=\"left: 0px; top: 123.343px; --i: 118; --g: 1;\"></i><i style=\"left: 0px; top: 106.116px; --i: 119; --g: 2;\"></i><i style=\"left: 0px; top: 88.8904px; --i: 120; --g: 0;\"></i><i style=\"left: 0px; top: 71.6643px; --i: 121; --g: 1;\"></i><i style=\"left: 0px; top: 54.4382px; --i: 122; --g: 2;\"></i><i style=\"left: 0px; top: 37.212px; --i: 123; --g: 0;\"></i><i style=\"left: 0.564275px; top: 20.0258px; --i: 124; --g: 1;\"></i><i style=\"left: 9.41395px; top: 5.63228px; --i: 125; --g: 2;\"></i></div><div class=\"mq-name\">Quiz Me<br class=\"mq-br\"><span class=\"mq-sp\"> </span>Baby!</div><div class=\"mq-board\" aria-label=\"Quiz night done right\"><span class=\"w\" aria-hidden=\"true\"><span class=\"t\">Q</span><span class=\"t\">U</span><span class=\"t\">I</span><span class=\"t\">Z</span></span><span class=\"w\" aria-hidden=\"true\"><span class=\"t\">N</span><span class=\"t\">I</span><span class=\"t\">G</span><span class=\"t\">H</span><span class=\"t\">T</span></span><span class=\"w\" aria-hidden=\"true\"><span class=\"t\">D</span><span class=\"t\">O</span><span class=\"t\">N</span><span class=\"t\">E</span></span><span class=\"w\" aria-hidden=\"true\"><span class=\"t\">R</span><span class=\"t\">I</span><span class=\"t\">G</span><span class=\"t\">H</span><span class=\"t\">T</span></span></div></div>";
+const COL = ["#31c9f7", "#ff4d82", "#7ce35b", "#ff9a3c", "#a97cff", "#5b8cff", "#2dd4bf", "#e879f9"];
+const DARK = ["#2083a1", "#a63255", "#519438", "#a66427", "#6e51a6", "#3b5ba6", "#1d8a7c", "#974fa2"];
+/* the longest team names (14 letters, the game's limit) */
+const NAMES = ["Brainiac Beast", "Agatha Quiztie", "Quizzical Owls", "Know It Alls!!", "Les Gros Malin", "Smarty Pantsss", "Quiz Khalifaaa", "Team Spiritttt"];
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+/* a mascot: i = team (its colour and kind), mood = "", "right", "wrong", "yay", "none", "think"; back = seen from behind */
+const msc = (i, mood = "", back = false) => `<span class="msc ${mood}${back ? " bk" : ""}">${MSC[i % 8]}</span>`;
+const confetti = (at = 0, n = 34) => '<div class="conf">' + Array.from({ length: n }, (_, i) => `<i style="left:${(i * 37) % 100}%;background:${COL[i % 8]};--d:${1.8 + (i % 5) * .35}s;--w:${(at + (i % 9) * .12).toFixed(2)}s"></i>`).join("") + "</div>";
+/* the scores bar at the top, as on the TV (scores: one per team) */
+const hud = (n, scores) => '<div class="hud">' + Array.from({ length: n }, (_, i) => `<b style="--c:${COL[i]}">${esc(NAMES[i])}<i>${scores[i]}</i></b>`).join("") + "</div>";
+/* where n mascots stand in a row: one row on a TV; on a phone, 8 in two rows of 4 */
+function spots(n, phone) {
+  if (!phone) { const w = n <= 2 ? 17 : n <= 4 ? 13 : 9.5; return Array.from({ length: n }, (_, i) => ({ x: ((i + .5) / n) * 100, y: n <= 2 ? 8 : 7, w })); }
+  const per = n <= 2 ? 2 : 4, w = n <= 2 ? 34 : 21;
+  return Array.from({ length: n }, (_, i) => ({ x: (((i % per) + .5) / per) * 100, y: i < per ? 18 : 78, w }));
+}
+/* today's recordings for each moment, filled in by the build (before/before.json): BEFORE.twerk = [{ src, cap }] */
+const BEFORE = {
+  "twerk": [
+    { "src": "before/lb2.mp4", "cap": "Today, 2 teams: the leaderboard, then straight to the next game's opening" },
+    { "src": "before/lb8.mp4", "cap": "Today, 8 teams: the leaderboard, then the next game" }
+  ],
+  "sudden": [
+    { "src": "before/sudden8.mp4", "cap": "Today, 8 teams: straight to the Sudden death card and its rules" }
+  ],
+  "comeback": [
+    { "src": "before/comeback2.mp4", "cap": "Today, 2 teams: THE COMEBACK title card" },
+    { "src": "before/comeback8.mp4", "cap": "Today, 8 teams" }
+  ],
+  "lastround": [
+    { "src": "before/last2.mp4", "cap": "Today, 2 teams: the last round opens like any other" },
+    { "src": "before/last8.mp4", "cap": "Today, 8 teams" }
+  ],
+  "halftime": [
+    { "src": "before/lb2.mp4", "cap": "Today at halfway, 2 teams: the leaderboard, then straight on to the next game" },
+    { "src": "before/lb8.mp4", "cap": "Today at halfway, 8 teams" }
+  ],
+  "dish": [
+    { "src": "before/dish2.mp4", "cap": "Today, 2 teams: the result" },
+    { "src": "before/dish8.mp4", "cap": "Today, 8 teams" }
+  ]
+}
+;
+const MOMENTS = [];
+/* a moment: { key, title, intro, before: [{ src, cap }], options: [{ k, title, desc, beats: [[time, html]], stage(n, phone) -> html, run?(stEl, n, phone) }], notes } */
+function moment(def) { MOMENTS.push(def); }
+</script>
+<script>
+/* ---- sudden ---- */
+/* SUDDEN DEATH: the night has ended tied at the top. A big moment of about 5 seconds before today's rules card.
+   Teams 0 and 1 are the tied ones; option B shows 3 tied (teams 0, 1 and 2) with 8 teams, to show it works.
+   All sizes in cqw (a TV is 56.25cqw tall, a phone 216.67cqw); every stage's layout is worked out here. */
+(() => {
+  const TALL = (ph) => (ph ? 216.67 : 56.25);
+  const hgt = (w) => (w * 128) / 112;                       // a mascot's box is 112 x 128 (its viewBox)
+  const r2 = (v) => +v.toFixed(2);
+  /* a mascot's SVG with extra drawing put inside its body group, so it moves with the body */
+  const inBod = (i, extra) => MSC[i % 8].replace(/<\/g><\/svg>$/, extra + "</g></svg>");
+  const mk = (i, mood = "", extra = "", back = false) => `<span class="msc ${mood}${back ? " bk" : ""}">${extra ? inBod(i, extra) : MSC[i % 8]}</span>`;
+  /* a placed figure: centre x, feet y (from the bottom), width */
+  const fg = (cls, i, x, y, w, inner, more = "") => `<div class="fg ${cls}" style="--x:${r2(x)}cqw;--y:${r2(y)}cqw;--w:${r2(w)}cqw;--c:${COL[i]};--dk:${DARK[i]};${more}">${inner}</div>`;
+  const title = (ph, sub, cls = "") => `<div class="ttl ${cls}"><b>${ph ? "Sudden<br>death" : "Sudden death"}</b><small>${sub}</small></div>`;
+  const scores = (n, three) => (n === 2 ? [21, 21] : three ? [40, 40, 40, 34, 29, 25, 20, 14] : [42, 42, 37, 33, 30, 26, 21, 17]);
+  const range = (a, b) => Array.from({ length: Math.max(0, b - a) }, (_, j) => a + j);
+  /* the audience on a phone: two rows of three (the back row smaller), then any more in front */
+  const phoneCrowd = (ids, yBack, yFront, wBack, wFront) => ids.map((i, j) => (j < 3 ? { i, x: [22, 50, 78][j], y: yBack, w: wBack, back: true } : { i, x: [17, 50, 83][(j - 3) % 3], y: yFront, w: wFront }));
+
+  /* ---------- A · the face-off ---------- */
+  /* electric arcs, drawn upward from (0,0): where the two foreheads meet */
+  const ZAP = '<svg viewBox="-50 -40 100 42"><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'
+    + '<path class="z1" d="M0 0 L-6 -9 L0 -13 L-8 -24 L-2 -26 L-10 -37"/><path class="z2" d="M0 0 L7 -8 L2 -12 L11 -21 L6 -24 L14 -33"/>'
+    + '<path class="z1" d="M0 -1 L-12 -5 L-12 -10 L-25 -12 L-25 -17 L-40 -18"/><path class="z2" d="M0 -1 L12 -4 L12 -9 L26 -10 L26 -15 L41 -15"/>'
+    + '<path class="z3" d="M0 0 L-2 -10 L3 -16 L-1 -28"/></g></svg>';
+  const SPARK = '<svg viewBox="-50 -50 100 100"><g stroke="#fff6df" stroke-width="4" stroke-linecap="round">' + range(0, 12).map((j) => { const a = (j * 30 * Math.PI) / 180, r1 = j % 2 ? 14 : 10, r2_ = j % 2 ? 34 : 46;
+    return `<line x1="${r2(Math.sin(a) * r1)}" y1="${r2(Math.cos(a) * r1)}" x2="${r2(Math.sin(a) * r2_)}" y2="${r2(Math.cos(a) * r2_)}"/>`; }).join("") + '</g><circle r="9" fill="#fff"/></svg>';
+  function stageA(n, ph) {
+    const H = TALL(ph), sc = scores(n);
+    const L = ph ? { w: 44, y: 86, land: [26, 74], meet: [32.8, 67.2], py: 64, C: [50, 64], o: [[6, -8], [94, -8]], bw: 50, bl: 250, sp: 34 }
+      : n === 2 ? { w: 21, y: 4.5, land: [31, 69], meet: [41.6, 58.4], py: 23, C: [50, 24], o: [[8, -5], [92, -5]], bw: 28, bl: 80, sp: 13 }
+      : { w: 16, y: 13, land: [35, 65], meet: [43.4, 56.6], py: 29, C: [50, 24], o: [[8, -5], [92, -5]], bw: 24, bl: 80, sp: 11 };
+    const hh = hgt(L.w), mid = H - L.y - hh * 0.45, touch = L.y + hh * 0.66;
+    /* two spotlights in the teams' colours: they sweep in, cross like swords twice, then each lands on its mascot */
+    const ang = (o, tx, ty) => r2((Math.atan2(-(tx - o[0]), ty - o[1]) * 180) / Math.PI) + "deg";
+    const beams = [0, 1].map((k) => { const o = L.o[k], s = k ? 1 : -1;
+      const a = [ang(o, 50 + s * 95, H), ang(o, L.C[0], L.C[1]), ang(o, 50 + s * 32, H), ang(o, L.C[0], L.C[1]), ang(o, L.land[k], mid), ang(o, L.meet[k], mid)];
+      return `<i class="beam" style="--c:${COL[k]};left:${o[0] - L.bw / 2}cqw;top:${o[1]}cqw;width:${L.bw}cqw;height:${L.bl}cqw;${a.map((v, j) => `--a${j}:${v}`).join(";")}"></i>`; }).join("");
+    const duel = [0, 1].map((k) => fg("duel", k, L.land[k], L.y, L.w, `<div class="lean"><div class="rock"><div class="${k ? "mir" : "fwd"}">${mk(k)}</div></div></div>`,
+      `--s:${k ? -1 : 1};--mx:${r2(L.meet[k] - L.land[k])}cqw`)).join("");
+    const plates = [0, 1].map((k) => `<div class="plate p${k}" style="--c:${COL[k]};bottom:${L.py}cqw"><b>${esc(NAMES[k])}</b><i>${sc[k]}</i></div>`).join("");
+    /* the other teams: the audience in the dark, seen from behind */
+    const ids = range(2, n);
+    const crowd = (ph ? phoneCrowd(ids, 20, -7, 27, 33) : ids.map((i, j) => ({ i, x: ((j + 0.5) / ids.length) * 100, y: -4, w: 13 })))
+      .map((c, j) => fg("crowd" + (c.back ? " far" : ""), c.i, c.x, c.y, c.w, mk(c.i, "", "", true) + '<i class="tail"></i>', `--dl:${r2(3.35 + (j % 3) * 0.08)}s`)).join("");
+    /* camera flashes from the room */
+    const pops = range(0, ph ? 9 : 10).map((j) => `<i class="pop" style="left:${(j * 41 + 7) % 96}%;top:${ph ? 140 + ((j * 23) % 60) : 34 + ((j * 13) % 18)}cqw;--dl:${r2(1.9 + j * 0.23)}s"></i>`).join("");
+    return hud(n, sc) + beams + `<div class="spark" style="left:${L.C[0]}cqw;top:${L.C[1]}cqw;width:${L.sp}cqw">${SPARK}</div>`
+      + `<div class="cam" style="transform-origin:50% ${r2(((H - touch) / H) * 100)}%">${duel}<div class="zap" style="left:50cqw;bottom:${r2(touch - hh * 0.02)}cqw;width:${r2(L.w * 0.95)}cqw">${ZAP}</div>${crowd}${pops}</div>`
+      + plates + title(ph, `Tied at ${sc[0]} each`) + '<div class="flash"></div>';
+  }
+
+  /* ---------- B · the standoff ---------- */
+  /* a cowboy hat, drawn in the mascot's own coordinates, its brim at y = b */
+  const hat = (b) => `<g class="hat"><path d="M35 ${b} C34 ${b - 19} 41 ${b - 19} 50 ${b - 14} C59 ${b - 19} 66 ${b - 19} 65 ${b} Z" fill="#8f5d2c"/><path d="M35.4 ${b - 6} H64.6 V${b - 2.4} H35.4 Z" fill="#3b2412"/>`
+    + `<path d="M13 ${b - 3} C20 ${b + 7} 80 ${b + 7} 87 ${b - 3} C80 ${b + 1} 70 ${b + 1} 50 ${b + 1} C30 ${b + 1} 20 ${b + 1} 13 ${b - 3} Z" fill="#6e4520"/></g>`;
+  const BRIM = [27, 25, 33, 24, 16, 21, 31, 26];
+  /* its right arm, redrawn holding a revolver: drawn here pointing at the other team (the arm straight out from the shoulder, 84,64),
+     then turned 80 degrees down to hang at the hip; the draw turns it back up. The revolver: wooden grip in the fist, a finger on the
+     trigger, the hammer, a fluted cylinder, the barrel with its ejector rod and front sight; the muzzle ends at about 124.5,57. */
+  const GUN = '<g transform="translate(98 64) scale(.8)">'
+    + '<path d="M-2 -5 L6 -5 L4.5 3 C3.5 7.5 1.5 10.5 -2 11.5 Q-6.5 12.5 -7.5 9.5 C-6.8 4.5 -4.5 0 -2 -5 Z" fill="#9b6430" stroke="#4a2a12" stroke-width="1.1"/>'
+    + '<path d="M-3.2 6 C-3.5 7.5 -4.3 9 -5.3 9.8" fill="none" stroke="#c48a4c" stroke-width=".9" stroke-linecap="round"/>'
+    + '<path d="M-1 -10 L-5.5 -14 L-3.6 -15.4 L2.5 -10.5 Z" fill="#2c303c"/>'
+    + '<path d="M6 -3 Q6 3.5 10.5 3.5 Q14 3.5 14 -3" fill="none" stroke="#2c303c" stroke-width="1.5"/>'
+    + '<path d="M-2.5 -10.5 H14.5 V-3 H6 V-5 H-2.5 Z" fill="#3c4150" stroke="#23262f" stroke-width=".8"/>'
+    + '<rect x="15" y="-11.2" width="18.5" height="4.2" rx=".8" fill="#4b5162" stroke="#23262f" stroke-width=".8"/>'
+    + '<rect x="15" y="-7.2" width="12.5" height="2.3" rx=".7" fill="#373b48" stroke="#23262f" stroke-width=".6"/>'
+    + '<path d="M30.5 -11.2 L31.6 -13.6 L32.8 -11.2 Z" fill="#2c303c"/>'
+    + '<rect class="cap" x="16" y="-10.4" width="16" height="1.1" rx=".5" fill="#9aa1b3"/>'
+    + '<rect x="3" y="-12.6" width="11.5" height="10" rx="2.2" fill="#727a8d" stroke="#23262f" stroke-width=".8"/>'
+    + '<path d="M4.2 -9.4 H13.3 M4.2 -6 H13.3" stroke="#474d5d" stroke-width="1.1" stroke-linecap="round"/>'
+    + '<rect x="4.5" y="-11.8" width="8.5" height="1.2" rx=".6" fill="#aab1c2"/></g>';
+  const buzArm = (i) => `<g class="garm"><g transform="rotate(80 84 64)"><ellipse cx="91.5" cy="64" rx="10.5" ry="6" fill="${DARK[i]}"/>${GUN}`
+    + `<ellipse cx="98.6" cy="62.2" rx="4.6" ry="4.2" fill="${DARK[i]}"/><ellipse cx="103.6" cy="63.4" rx="2.4" ry="1.3" fill="${DARK[i]}"/></g></g>`
+    + '<g class="bzt" stroke="#ffe58a" stroke-width="2.6" stroke-linecap="round"><line x1="133" y1="57" x2="143" y2="57"/><line x1="131" y1="49" x2="138" y2="41"/><line x1="131" y1="65" x2="138" y2="73"/><line x1="125" y1="45" x2="126" y2="35"/><line x1="125" y1="69" x2="126" y2="79"/></g>';
+  /* a split-rail ranch fence, drawn to its own size (w x h, in cqw): a post at each end, posts between, two rails nailed on the
+     front that run just past the end posts, wood grain, knots and nails */
+  let fenceN = 0;
+  const fence = (w, h) => {
+    const id = "sbf" + fenceN++, W = w * 10, Hh = h * 10, pw = Hh * 0.15, ov = pw * 0.55, gaps = Math.max(2, Math.round((W - 2 * ov) / (Hh * 1.35)));
+    const step = (W - 2 * ov - pw) / gaps, rails = [[0.1, 0.24], [0.54, 0.24]];
+    const posts = range(0, gaps + 1).map((j) => {
+      const x = ov + j * step, cut = Hh * (j % 2 ? 0.05 : 0.03), up = j % 3 === 1 ? Hh * 0.02 : 0;
+      return `<path d="M${r2(x)} ${r2(cut + up)} L${r2(x + pw)} ${r2(up)} V${Hh} H${r2(x)} Z" fill="url(#${id}p)" stroke="#2e1a0d" stroke-width="${r2(pw * 0.06)}"/>`
+        + `<path d="M${r2(x + pw * 0.3)} ${r2(Hh * 0.08 + up)} V${r2(Hh * 0.95)} M${r2(x + pw * 0.66)} ${r2(Hh * 0.12 + up)} V${r2(Hh * 0.9)}" stroke="#3d2412" stroke-width="${r2(pw * 0.05)}" opacity=".6"/>`
+        + rails.map(([y, t]) => `<rect x="${r2(x)}" y="${r2((y + t) * Hh)}" width="${r2(pw)}" height="${r2(Hh * 0.05)}" fill="#1e1009" opacity=".45"/>`).join("");
+    }).join("");
+    const rl = rails.map(([y, t], k) => {
+      const y0 = y * Hh, th = t * Hh, sag = k ? -Hh * 0.008 : Hh * 0.01;
+      const grain = [0.32, 0.6, 0.8].map((f, g) => `<path d="M${r2(th * 0.4)} ${r2(y0 + th * f)} ${range(1, 7).map((q) => `Q${r2((q - 0.5) * W / 6)} ${r2(y0 + th * f + (q + g) % 2 * th * 0.1 - th * 0.05)} ${r2(q * W / 6 - (q === 6 ? th * 0.4 : 0))} ${r2(y0 + th * f)}`).join(" ")}" fill="none" stroke="#4e2d15" stroke-width="${r2(th * 0.045)}" opacity=".55"/>`).join("");
+      const knots = [0.27, 0.71].map((f, g) => `<ellipse cx="${r2(W * f + g * step * 0.3 + k * step * 0.4)}" cy="${r2(y0 + th * 0.5)}" rx="${r2(th * 0.2)}" ry="${r2(th * 0.1)}" fill="none" stroke="#4a2a14" stroke-width="${r2(th * 0.05)}"/>`).join("");
+      const nails = range(0, gaps + 1).map((j) => `<circle cx="${r2(ov + j * step + pw / 2)}" cy="${r2(y0 + th / 2)}" r="${r2(th * 0.07)}" fill="#24150c"/>`).join("");
+      return `<path d="M0 ${r2(y0)} Q${W / 2} ${r2(y0 + sag)} ${W} ${r2(y0)} V${r2(y0 + th)} Q${W / 2} ${r2(y0 + th + sag)} 0 ${r2(y0 + th)} Z" fill="url(#${id}r)" stroke="#2e1a0d" stroke-width="${r2(th * 0.05)}"/>`
+        + grain + knots + nails
+        + `<ellipse cx="${r2(th * 0.06)}" cy="${r2(y0 + th / 2)}" rx="${r2(th * 0.06)}" ry="${r2(th * 0.47)}" fill="#c08a54"/><ellipse cx="${r2(W - th * 0.06)}" cy="${r2(y0 + th / 2)}" rx="${r2(th * 0.06)}" ry="${r2(th * 0.47)}" fill="#c08a54"/>`;
+    }).join("");
+    return `<svg viewBox="0 0 ${W} ${Hh}"><defs><linearGradient id="${id}p" x1="0" x2="1"><stop offset="0" stop-color="#5a3519"/><stop offset=".45" stop-color="#7d4c26"/><stop offset="1" stop-color="#4a2a13"/></linearGradient>`
+      + `<linearGradient id="${id}r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b07a44"/><stop offset=".35" stop-color="#8f5a2e"/><stop offset="1" stop-color="#5e3519"/></linearGradient></defs>${posts}${rl}</svg>`;
+  };
+  const WEED = '<svg viewBox="-50 -50 100 100"><g fill="none" stroke="#c49a5c" stroke-width="5" stroke-linecap="round"><circle r="40" stroke-dasharray="38 12"/><ellipse rx="40" ry="20" transform="rotate(30)"/><ellipse rx="38" ry="17" transform="rotate(-42)"/><ellipse rx="20" ry="37" transform="rotate(12)"/><path d="M-30 12 Q0 -30 30 6 M-18 -26 Q12 0 -6 34"/></g></svg>';
+  const CACTUS = '<svg viewBox="0 0 40 60"><path d="M16 60 V12 a4 4 0 0 1 8 0 V60 Z M16 35 H9 a3 3 0 0 1 -3 -3 V21 a3 3 0 0 1 6 0 V29 h4 Z M24 29 h6 V17 a3 3 0 0 1 6 0 V32 a3 3 0 0 1 -3 3 H24 Z" fill="#3a1830"/></svg>';
+  const MESA = '<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0 10 V4 H6 L8 2 H18 L21 6 H26 L28 10 Z M64 10 L67 5 H72 L74 1.5 H88 L90 4 H95 L97 7 H100 V10 Z" fill="#4a2244"/></svg>';
+  function stageB(n, ph) {
+    const three = n > 2, k = three ? 3 : 2, sc = scores(n, three), H = TALL(ph);
+    const L = ph ? { hz: 118, sun: 64, d: [[22, 40, 33], [78, 40, 33], [50, 92, 19]], fence: [4, 96, 20], heads: { y: 15, w: 19.5 }, weed: [58, 14], bars: [42, 150], cac: [[12, 10], [86, 8]] }
+      : !three ? { hz: 36, sun: 24, d: [[14, 4, 18], [86, 4, 18]], weed: [10, 6], bars: [9, 47.25], cac: [[29, 7], [72, 5.5]] }
+      : { hz: 36, sun: 24, d: [[13, 5, 15], [87, 5, 15], [50, 18.2, 8.6]], fence: [22, 78, 7], heads: { y: 4.4, w: 8.5 }, weed: [11, 5], bars: [9, 47.25], cac: [[29, 7], [72, 5.5]] };
+    const ground = H - L.hz;
+    const sky = `<div class="sky" style="height:${L.hz}cqw"></div><div class="sun" style="width:${L.sun}cqw;left:${50 - L.sun / 2}cqw;top:${L.hz - L.sun / 2}cqw"></div>`
+      + `<div class="mesa" style="bottom:${ground - 0.2}cqw;height:${ph ? 9 : 4}cqw">${MESA}</div><div class="ground" style="height:${ground}cqw"></div>`
+      + L.cac.map(([x, hc]) => `<div class="cac" style="left:${x}cqw;bottom:${ground - hc * 0.12}cqw;width:${r2(hc * 0.66)}cqw">${CACTUS}</div>`).join("");
+    /* the duelists: 0 on the left, 1 on the right (mirrored), 2 far off in front of the sun */
+    const duel = L.d.slice(0, k).map(([x, y, w], j) => fg("duel d" + j, j, x, y, w, `<div class="sway"><div class="${j === 1 ? "mir" : "fwd"}">${mk(j, "", hat(BRIM[j]) + buzArm(j))}</div></div>`, `--s:${j === 1 ? -1 : 1}`)).join("");
+    /* the rest, peeking over a fence in front */
+    const peek = three ? `<div class="fence" style="left:${L.fence[0]}cqw;width:${L.fence[1] - L.fence[0]}cqw;height:${L.fence[2]}cqw">${fence(L.fence[1] - L.fence[0], L.fence[2])}</div>` + range(k, n).map((i, j, a) => {
+      const x = L.fence[0] + ((j + 0.5) / a.length) * (L.fence[1] - L.fence[0]);
+      return fg("peek", i, x, L.heads.y, L.heads.w, mk(i), `--dl:${r2(j * 0.07)}s`); }).join("") : "";
+    const weed = `<div class="weed" style="bottom:${L.weed[0]}cqw;width:${L.weed[1]}cqw">${WEED}</div>`;
+    /* the close-up: each one's eyes in a strip across the screen, between black bars */
+    const top = L.bars[0], room = L.bars[1] - L.bars[0], gap = ph ? 2.5 : 1.2, sh = (room - gap * (k + 1)) / k;
+    const bw = ph ? sh * 4.6 : sh * 4.6, bh = hgt(bw);   // the eyes fill about 85% of the strip
+    const strips = range(0, k).map((j) => `<div class="strip s${j}" style="top:${r2(top + gap + j * (sh + gap))}cqw;height:${r2(sh)}cqw;--dl:${r2(1.25 + j * 0.12)}s">`
+      + `<div class="big ${j === 1 ? "mir" : "fwd"}" style="width:${r2(bw)}cqw;left:${r2(50 - bw / 2)}cqw;top:${r2(sh / 2 - bh * 0.516)}cqw">${mk(j)}</div></div>`).join("");
+    const bars = `<i class="bar t" style="height:${top}cqw"></i><i class="bar b" style="height:${r2(H - L.bars[1])}cqw"></i>`;
+    const sign = `<div class="sign"><i class="rope l"></i><i class="rope r"></i><b>${ph ? "Sudden<br>death" : "Sudden death"}</b><small>Tied at ${sc[0]} each</small></div>`;
+    return hud(n, sc) + sky + weed + duel + peek + bars + strips + sign + '<div class="flash"></div>';
+  }
+
+  /* ---------- C · the tug of war ---------- */
+  const PENNANT = '<svg viewBox="0 0 20 30"><path d="M10 0 V4" stroke="#3b2412" stroke-width="2"/><path d="M2 4 H18 L10 28 Z" fill="#ff3b4e"/><path d="M2 4 H18 L16 9 H4 Z" fill="#f5c518"/></svg>';
+  const STRAIN = '<g class="strain" fill="none" stroke="#15172a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M31 46 L43 52.5 L31 59"/><path d="M69 46 L57 52.5 L69 59"/>'
+    + '<rect x="39" y="67" width="22" height="10" rx="3.5" fill="#fff" stroke-width="2.6"/><path d="M39.5 72 H60.5 M46.3 67.5 V76.5 M53.7 67.5 V76.5" stroke-width="1.6"/></g>';
+  /* dazed, after the fall: spirals for eyes */
+  const DAZE = '<g class="daze" fill="none" stroke="#15172a" stroke-width="2.4" stroke-linecap="round"><path d="M38 52 m-1 0 a1 1 0 1 1 2 0 a3 3 0 1 1 -5 -1 a5.5 5.5 0 1 1 9 3"/><path d="M62 52 m-1 0 a1 1 0 1 1 2 0 a3 3 0 1 1 -5 -1 a5.5 5.5 0 1 1 9 3"/></g>';
+  const STAR = '<svg viewBox="-10 -10 20 20"><path d="M0 -9 L2.6 -2.8 L9 -2.8 L3.8 1.2 L5.6 8 L0 4 L-5.6 8 L-3.8 1.2 L-9 -2.8 L-2.6 -2.8 Z" fill="#ffe58a"/></svg>';
+  function stageC(n, ph) {
+    const sc = scores(n), H = TALL(ph);
+    const L = ph ? { w: 29, y: 18, x: [30, 70], fl: 18, crowd: { y: 74, w: 17 } }
+      : n === 2 ? { w: 18, y: 5, x: [27, 73], fl: 15 } : { w: 14, y: 6, x: [24, 76], fl: 14, crowd: { y: 19.5, w: 8.6 } };
+    const hh = hgt(L.w), ry = L.y + hh * 0.2, rope = ph ? 2.4 : 1.25;
+    const duel = [0, 1].map((k) => fg("duel", k, L.x[k], L.y, L.w, `<div class="lean"><div class="${k ? "mir" : "fwd"}">${mk(k, "", STRAIN + DAZE)}<i class="fist f1"></i><i class="fist f2"></i></div></div>`
+      + `<i class="dust"></i><i class="dust d2"></i>` + range(0, 3).map((j) => `<i class="star" style="--a:${j * 120}deg">${STAR}</i>`).join(""), `--s:${k ? -1 : 1}`)).join("");
+    /* the rope in two halves (it snaps in the middle), the pennant on the middle */
+    const xa = L.x[0] - L.w * 0.3, xb = L.x[1] + L.w * 0.3;
+    const ropeH = `<i class="rope r0" style="left:${r2(xa)}cqw;width:${r2(50 - xa)}cqw;bottom:${r2(ry)}cqw;height:${rope}cqw"></i><i class="rope r1" style="left:50cqw;width:${r2(xb - 50)}cqw;bottom:${r2(ry)}cqw;height:${rope}cqw"></i>`
+      + `<div class="pen" style="bottom:${r2(ry - (ph ? 11 : 5.2))}cqw;width:${ph ? 8 : 3.6}cqw">${PENNANT}</div>`;
+    /* the audience on the stands behind (8 teams): they cheer the side that's pulling */
+    const ids = range(2, n), cw = L.crowd;
+    const spots = ph ? phoneCrowd(ids, 96, 72, 21, 25) : ids.map((i, j) => ({ i, x: 28 + (j / Math.max(1, ids.length - 1)) * 44, y: cw.y + (j % 2) * 1.2, w: cw.w }));
+    const crowd = ids.length ? `<div class="stand" style="bottom:${r2(cw.y - (ph ? 8 : 3))}cqw;height:${ph ? 50 : 7}cqw"></div>` + spots.map((c, j) =>
+      fg("fan " + (j % 2 ? "fb" : "fa") + (c.back ? " far" : ""), c.i, c.x, c.y, c.w, mk(c.i, "yay"), `--dl:${r2(j * 0.05)}s`)).join("") : "";
+    const line = `<i class="mark" style="height:${L.fl}cqw"></i>`;
+    return hud(n, sc) + '<div class="floor"></div>' + crowd + line + `<div class="tug">${duel}${ropeH}</div>` + `<i class="snap" style="bottom:${r2(ry)}cqw"></i>`
+      + title(ph, `Tied at ${sc[0]} each`) + '<div class="flash"></div>';
+  }
+
+  /* ---------- D · the heartbeat ---------- */
+  /* the beats, in seconds (faster and faster), then a gap, then the boom at 3.85 s: the CSS keyframes use the same times */
+  const BEATS = [0.3, 0.95, 1.5, 2.0, 2.4, 2.75, 3.0, 3.2, 3.38, 3.52];
+  const ecg = () => { let d = "M0 120"; BEATS.forEach((t, j) => { const x = ((t - 0.2) / 3.4) * 1000, top = 34 - j * 2.6;
+    d += ` L${r2(x - 12)} 120 L${r2(x - 5)} 132 L${r2(x)} ${r2(top)} L${r2(x + 6)} 172 L${r2(x + 11)} 120 Q${r2(x + 17)} 108 ${r2(x + 23)} 120`; });
+    return `<svg viewBox="0 0 1000 200" preserveAspectRatio="none"><path d="${d} L1000 120" fill="none" stroke="#ff5a6e" stroke-width="5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`; };
+  /* sweat, and a little cartoon heart on the chest, both in the mascot's coordinates */
+  const SWEAT = '<g class="swt"><path class="sw1" d="M18 28 q4 7 0 10 q-4 -3 0 -10z" fill="#9fdcff"/><path class="sw2" d="M84 24 q4 7 0 10 q-4 -3 0 -10z" fill="#9fdcff"/></g>';
+  const HEART = '<path class="hrt" d="M50 90 C41 84 39 78 44 75.5 C47 74 49.2 75.5 50 78 C50.8 75.5 53 74 56 75.5 C61 78 59 84 50 90Z" fill="#ff3b5c" stroke="#7a0f22" stroke-width="1.2"/>';
+  /* two hands, on top of the face, that come up over the eyes (the real arms are drawn behind the body) */
+  const paw = (cls, x, r, i) => `<g class="${cls}"><g transform="rotate(${r} ${x} 54)"><ellipse cx="${x}" cy="54" rx="12.5" ry="11" fill="${COL[i]}" stroke="${DARK[i]}" stroke-width="2.6"/>`
+    + `<path d="M${x - 4} 45 V51 M${x + 4} 45 V51" stroke="${DARK[i]}" stroke-width="2" stroke-linecap="round"/></g></g>`;
+  const hands = (i) => `<g class="hands">${paw("hl", 37, -14, i)}${paw("hr", 63, 14, i)}</g>`;
+  function stageD(n, ph) {
+    const sc = scores(n), H = TALL(ph);
+    const L = ph ? { w: 42, y: 74, x: [28, 72], line: [52, 20], crowd: true } : n === 2 ? { w: 21, y: 4, x: [39.5, 60.5], line: [11.5, 17] } : { w: 16, y: 12.5, x: [41, 59], line: [11, 15], crowd: true };
+    const hh = hgt(L.w), face = H - L.y - hh * 0.5;
+    const duel = [0, 1].map((k) => fg("duel", k, L.x[k], L.y, L.w, `<div class="thump"><div class="${k ? "mir" : "fwd"}">${mk(k, "", SWEAT + HEART)}</div></div>`)).join("");
+    /* the audience, at the front, hands over their eyes */
+    const ids = range(2, n);
+    const crowd = (ph ? phoneCrowd(ids, 30, 2, 24, 29) : ids.map((i, j) => ({ i, x: ((j + 0.5) / ids.length) * 100, y: -2, w: 10.5 })))
+      .map((c, j) => fg("fan" + (c.back ? " far" : ""), c.i, c.x, c.y, c.w, `<div class="thump">${mk(c.i, "", hands(c.i))}</div>`, `--pk:${r2(2.1 + (j % 3) * 0.35)}s`)).join("");
+    return hud(n, sc) + '<div class="vig"></div>' + `<div class="ecg" style="top:${L.line[0]}cqw;height:${L.line[1]}cqw">${ecg()}<i class="scan"></i></div>`
+      + `<div class="cam" style="transform-origin:50% ${r2((face / H) * 100)}%">${duel}</div>${crowd}` + title(ph, `Tied at ${sc[0]} each`) + '<div class="flash"></div>';
+  }
+
+  moment({
+    key: "sudden", title: "Sudden death",
+    intro: `<p>The night ends with teams tied at the top: sudden death, one question, the first right answer wins the night. Today the TV goes straight to the "Sudden death" card with its rules. These are about 5 seconds before that card, then today's card comes up as it is. Drawn with the longest names: with 2 teams both are tied; with 8 teams the two at the top face off and the other teams watch (B shows 3 tied, to show it works with more).</p>`,
+    before: BEFORE.sudden || [],
+    options: [
+      { k: "A", title: "The face-off", stage: stageA,
+        desc: "Like a boxing weigh-in. The lights go out; two spotlights in the teams' colours sweep in and cross like swords, twice, with a clang. Each lands on its team, and the mascot pops up in it, its name and score beside it. They walk up to each other, forehead to forehead, eyes narrowed, and push; lightning crackles where their heads touch. The camera pushes in, SUDDEN DEATH slams down and the whole screen shakes. With 8 teams the others watch from the dark, seen from behind, cameras flashing.",
+        beats: [["0.0 s", "<b>Music:</b> \"A dark arena sting: low drum hits and two metallic sword clangs, a rising crowd roar, then a huge orchestral slam at 3.3 seconds and a rumbling tail, 5 seconds.\""],
+          ["0.1–1.2 s", "The two spotlights sweep in and cross twice (the clangs, 0.6 s and 1.2 s)."], ["1.6 s", "Both mascots pop up in their spotlights, names and scores slide in."],
+          ["2.1 s", "Forehead to forehead, eyes narrow; from 2.4 s the lightning and the cameras flashing."], ["3.35 s", "SUDDEN DEATH slams down, the screen shakes. <b>MC:</b> \"Sudden death! One question. One winner. One very sad team.\" (being remade; it runs on over the rules card)"],
+          ["3.8 s", "\"Tied at 21 each\" under it. Then today's rules card."]] },
+      { k: "B", title: "The standoff", stage: stageB,
+        desc: "A western at sunset. A tumbleweed rolls across; the tied teams stand at either end of the street in cowboy hats, a revolver in hand at the hip. Black bars come in and we see only their eyes, one strip each, darting and twitching. Back to the street: fingers twitch over the holsters, and they draw. Guns up, both at the very same moment: tied again. A wooden sign drops in on two ropes and swings: SUDDEN DEATH. With 8 teams the others peek over a fence and duck when they draw. Drawn here with 3 tied in the 8-team night (the third stands far off in front of the sun, like the end of the famous film).",
+        beats: [["0.0 s", "<b>Music:</b> \"A spaghetti western standoff: a lonely whistle and wind, a twangy guitar, a single bell, then a whip-crack and a brass stab at 2.9 seconds and a short twangy finish, 5 seconds.\""],
+          ["0.2–2.2 s", "The tumbleweed rolls across. <b>MC</b> <span class=\"newline\">(new: needs your yes)</span>: \"This town ain't big enough for the both of you.\" (with 3 tied: \"This town ain't big enough for the three of you.\")"],
+          ["1.25–2.4 s", "The black bars and the eyes, one strip per team."], ["2.4 s", "Back to the street, fingers twitching."], ["2.9 s", "They draw: guns up together, a flash; the fence ducks."],
+          ["3.3 s", "The sign drops in and swings: SUDDEN DEATH, \"Tied at 21 each\". <b>MC:</b> \"Sudden death! One question. One winner. One very sad team.\" (being remade)"], ["3.9 s", "The tumbleweed rolls back the other way. Then today's rules card."]] },
+      { k: "C", title: "The tug of war", stage: stageC,
+        desc: "The tied teams pull a rope over a line on the floor, a pennant on the middle. Heave, heave: it goes one way, then the other, and always comes back to the line. They lean back, eyes squeezed, dust flying from their feet; with 8 teams the others cheer on the stands behind. They pull with everything, the rope shakes, and SNAP: it breaks right on the line, both fall back on their bottoms, stars round their heads, and SUDDEN DEATH slams down. A rope can't settle it: one question will.",
+        beats: [["0.0 s", "<b>Music:</b> \"A comic tug-of-war: a heavy two-beat brass and tuba heave, a crowd going 'hup, hup', the beat tightening, a long creak, then a loud snap at 3.3 seconds, a cartoon thud and a big brass hit, 5 seconds.\""],
+          ["0.3–2.6 s", "Four heaves, one way, the other way, back to the line. <b>MC:</b> \"Pressure! Can you feel it?\" (made)"], ["2.6–3.3 s", "Both pulling with everything: the rope shakes."],
+          ["3.3 s", "The rope snaps, both fall back, the pennant flies off, SUDDEN DEATH slams down. <b>MC:</b> \"Sudden death! One question. One winner. One very sad team.\" (being remade)"],
+          ["3.9–5.0 s", "Stars round their heads; \"Tied at 21 each\". Then today's rules card."]] },
+      { k: "D", title: "The heartbeat", stage: stageD,
+        desc: "The lights go red and a heartbeat starts. A heart monitor line draws across the top, one beat at a time, and with every beat the tied mascots' little hearts thump on their chests, sweat flies, they glance at each other, and the camera steps in closer. The beats get faster and faster... then stop. One second of nothing. BOOM: SUDDEN DEATH, in a flash, and the camera snaps back out. With 8 teams the others watch from the front with their hands over their eyes, peeking. Dramatic, but it's the mascots sweating, not anything scary.",
+        beats: [["0.0 s", "<b>Music:</b> \"A heartbeat thriller: a deep thumping heartbeat that speeds up over a low string drone, ten beats, then one beat of silence and a huge cinematic boom at 3.85 seconds with a slow two-beat heartbeat after it, 5 seconds.\""],
+          ["0.3 s", "The first beat. <b>MC:</b> \"Pressure! Can you feel it?\" (made; said low, leaning into the microphone)"], ["0.3–3.5 s", "Ten beats, faster and faster: hearts thump, the camera steps in."],
+          ["3.55–3.85 s", "Silence, everything still."], ["3.85 s", "The boom: SUDDEN DEATH, the flash, the camera snaps back. \"Tied at 21 each\"."],
+          ["4.5 s", "One slow beat. Then today's rules card, with its line. <b>MC:</b> \"Tied! First right answer wins it all. No pressure. All the pressure.\" (made) fits that card."]] },
+    ],
+    notes: `<h4>How it would work, in every setup</h4><ul class="notes">
+      <li><b>2 teams, with or without a host:</b> both teams are in it, as drawn. With no host, it plays as the night's sudden death opens, before the captains' rules card.</li>
+      <li><b>3 to 8 teams:</b> the teams tied at the top face off; the others watch (the dark arena, the fence, the stands, the front row). With 3 tied or more: A, three foreheads in a triangle; B, as drawn here, the third in front of the sun; C, three ropes tied to one ring; D, three hearts beating. Up to 8 tied fit in each one, smaller.</li>
+      <li><b>No TV:</b> the same moment on every phone, the whole screen, then the phone's own sudden death screen.</li>
+      <li><b>Motion off in Settings:</b> the tied mascots still, side by side, and the SUDDEN DEATH title; no movement.</li>
+      <li><b>Nothing else changes:</b> the rules card, the question and the result stay as they are, after it.</li></ul>`,
+  });
+})();
+
+</script>
+<script>
+(() => {
+  const toc = document.getElementById("toc"), out = document.getElementById("moments");
+  toc.innerHTML = MOMENTS.map((M) => `<a href="#${M.key}">${esc(M.title)}</a>`).join("");
+  out.innerHTML = MOMENTS.map((M) => `<section id="${M.key}"><h2 class="mom">${esc(M.title)}</h2>${M.intro || ""}
+    ${M.before && M.before.length ? `<h4>Today</h4><div class="grid">${M.before.map((b) => `<div class="box">${/\.(png|jpe?g)$/.test(b.src) ? `<img src="${b.src}" alt="${esc(b.cap)}">` : `<video src="${b.src}" autoplay muted loop playsinline controls></video>`}<div class="cap">${b.cap}</div></div>`).join("")}</div>` : ""}
+    ${M.options.length ? "<h4>The options</h4>" : ""}
+    ${M.options.map((o) => `<section class="opt" data-m="${M.key}" data-k="${o.k}"><div class="head"><h3><span class="tag">${o.k}</span>${esc(o.title)}</h3><button class="play" type="button">Play again</button></div><p>${o.desc}</p>
+      <div class="row">${[[2, false, "TV · 2 teams"], [8, false, "TV · 8 teams"], [8, true, "No TV · a phone · 8 teams"]].map(([n, ph, lab]) => `<div class="${ph ? "phwrap" : ""}"><div class="lab">${lab}</div><div class="st ${M.key} ${M.key}-${o.k} n${n}${ph ? " phone" : ""}" data-n="${n}">${o.stage(n, ph)}</div></div>`).join("")}</div>
+      ${o.beats && o.beats.length ? `<dl class="beats">${o.beats.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl>` : ""}</section>`).join("")}
+    ${M.notes || ""}</section>`).join("");
+  const find = (sec) => { const M = MOMENTS.find((x) => x.key === sec.dataset.m); return M && M.options.find((o) => o.k === sec.dataset.k); };
+  const run = (sec) => { const o = find(sec);
+    sec.querySelectorAll(".st").forEach((s) => { s.classList.remove("go"); if (s._raf) cancelAnimationFrame(s._raf); if (o && o.reset) o.reset(s, +s.dataset.n, s.classList.contains("phone")); void s.offsetWidth; s.classList.add("go");
+      if (o && o.run) o.run(s, +s.dataset.n, s.classList.contains("phone")); }); };
+  document.querySelectorAll(".opt").forEach((sec) => { sec.querySelector(".play").onclick = () => run(sec); });
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && !e.target.dataset.ran) { e.target.dataset.ran = 1; run(e.target); } }), { threshold: .35 });
+  document.querySelectorAll(".opt").forEach((s) => io.observe(s));
+  window.__run = run;
+})();
+</script>
