@@ -657,7 +657,7 @@
      "status": "made"
     }
    ],
-   "picked": "e",
+   "picked": "f",
    "disliked": [
     "c",
     "d",
@@ -2136,11 +2136,12 @@
    ],
    "picked": null,
    "owner_note": "something simple.... like a paper rattle (2 Dec)",
-   "open": "J, K, L: a paper rattle, simple (2 Dec)",
    "disliked": [
     "d",
     "f"
-   ]
+   ],
+   "status": "removed",
+   "removed": "The owner, 2 Dec: \"just remove this sound completely, no need\""
   },
   {
    "id": "s-buzzer",
@@ -5579,7 +5580,6 @@
    "kind": "music",
    "seconds": 5.2,
    "when": "Before sudden death's card: the tied teams face off as cowboys at sunset, the draw at about 3.8 s, then today's card. About 5 seconds.",
-   "open": "three options for the standoff (the owner, 2 Dec: 'yes please')",
    "options": [
     {
      "k": "a",
@@ -5629,7 +5629,9 @@
       }
      ]
     }
-   ]
+   ],
+   "picked": "a",
+   "owner_note": "i think the video is longer than just 5 seconds? (2 Dec)"
   },
   {
    "id": "mu-comeback",
@@ -5638,7 +5640,7 @@
    "kind": "music",
    "seconds": 5.2,
    "when": "The teams far behind train and jump onto the podium, THE COMEBACK slams in at about 3.3 s, the leaders peek nervously. About 5 seconds, before the Comeback's announcement.",
-   "open": "three options for the montage (the owner, 2 Dec: 'yes please')",
+   "open": "none picked yet; the owner asked whether the moment is longer than 5 s (2 Dec)",
    "options": [
     {
      "k": "a",
@@ -5688,7 +5690,8 @@
       }
      ]
     }
-   ]
+   ],
+   "owner_note": "i think the video is longer than just 5 seconds? (2 Dec)"
   },
   {
    "id": "mu-lastround",
@@ -5697,7 +5700,6 @@
    "kind": "music",
    "seconds": 4.6,
    "when": "Before the night's last game: a fuse burns down to a bomb, BOOM at about 3.3 s, then THE LAST ROUND. About 4.6 seconds.",
-   "open": "three options for the last round (the owner, 2 Dec: 'yes please')",
    "options": [
     {
      "k": "a",
@@ -5747,7 +5749,9 @@
       }
      ]
     }
-   ]
+   ],
+   "picked": "c",
+   "owner_note": "i think the video is longer than just 5 seconds? (2 Dec)"
   },
   {
    "id": "mu-halftime",
@@ -5756,7 +5760,6 @@
    "kind": "music",
    "seconds": 9.5,
    "when": "Half-time, about 9.5 seconds: a slow-motion close-up of a glass (0 to 3 s), the pool at golden hour with HALF-TIME. Take a breather. (3.6 s), then the blue Quiz Me Baby Holidays card with Relax. (from 6.9 s).",
-   "open": "three options for half-time (the owner, 2 Dec: 'yes please')",
    "options": [
     {
      "k": "a",
@@ -5806,7 +5809,9 @@
       }
      ]
     }
-   ]
+   ],
+   "picked": "c",
+   "owner_note": "i think the video is longer than just 5 seconds? (2 Dec)"
   }
  ]
 }
