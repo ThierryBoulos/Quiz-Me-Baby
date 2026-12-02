@@ -13,6 +13,8 @@ import { KickoffTv, useKickoff } from "../Kickoff";
 import { ComebackShowTv, useComebackShow } from "../ComebackShow";
 import { StandoffTv, useStandoff } from "../Standoff";
 import { OpeningHold } from "../Opening";
+import { LastRoundTv, useLastRound } from "../LastRound";
+import { lastGameM, lastId } from "@/lib/lastRound";
 import { Bill } from "../Poster";
 import { topOf } from "@/lib/mascots";
 import { useToastOn } from "../Motion";
@@ -80,6 +82,8 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
   /* sudden death: the standoff, once, before the card, after the leaderboard (components/Standoff.tsx, 2 Dec) */
   const sdTied = g?.key === "sudden" ? g.only ?? [] : [];
   const sd = useStandoff(join?.code ? join.code + ":sdm" : null, pub.screen === "intro" && g?.key === "sudden" && sdTied.length > 1 && !pub.intro && !lb);
+  /* the last round, once, as the night's last game opens: after the leaderboard, before its opening (components/LastRound.tsx, 2 Dec) */
+  const lr = useLastRound(lastId(join?.code, (g?.key ?? "") + (g?.index ?? ""), T.map((t) => t.score)), lastGameM(pub), !!lb || !!pub.intro || ko);
   /* the winner's moment first (components/FinalShow.tsx, 30 Nov, the owner); tied at the top: as before */
   const fsOrder = pub.final ? [...pub.final.order].sort((a, b) => a.place - b.place) : [];
   const fs = useFinalShow(join?.code ? `${join.code}:${pub.step}` : null, pub.screen === "final" && fsOrder.filter((o) => o.place === 1).length === 1, () => { setAfterFs(true); setRecap(true); });
@@ -93,7 +97,7 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
   const picks = useMascotPicks();
   return (
     /* nothing on the TV can be selected or copied */
-    <OpeningHold.Provider value={!!pub.intro || ko || sd}>
+    <OpeningHold.Provider value={!!pub.intro || ko || sd || lr.hold}>
     <div className="relative flex flex-col h-full noselect" onCopy={(e) => e.preventDefault()} onContextMenu={(e) => e.preventDefault()}>
       <HudMany pub={pub} size="tv" code={join?.code} sound={sound} />
       {/* at every game's answer, the teams that take it walk out together, holding hands, and celebrate (28 Nov, the owner) */}
@@ -124,6 +128,7 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
       {ko && <KickoffTv teams={pub.teams.map((t) => ({ name: t.name, color: t.color }))} />}
       {cbs && pub.comeback && <ComebackShowTv teams={pub.teams.map((t) => ({ name: t.name, color: t.color }))} inIt={pub.comeback.teams} />}
       {sd && <StandoffTv teams={pub.teams.map((t) => ({ name: t.name, color: t.color, score: t.score }))} tied={sdTied} />}
+      {lr.show && <LastRoundTv teams={T.map((t) => ({ name: t.name, score: t.score, color: t.color }))} />}
       {pub.intro && <NightIntroTv intro={pub.intro} who={`${host || "The host"} starts the game`} />}
       {/* the host paused it: the question hides until the clock restarts, as with two teams */}
       {(pub.screen === "q" || pub.screen === "pick") && pub.paused && (

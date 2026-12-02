@@ -47,6 +47,8 @@ import { KickoffTv, useKickoff } from "./Kickoff";
 import { ComebackShowTv, useComebackShow } from "./ComebackShow";
 import { StandoffTv, useStandoff } from "./Standoff";
 import { OpeningHold } from "./Opening";
+import { LastRoundTv, useLastRound } from "./LastRound";
+import { lastGame2, lastId } from "@/lib/lastRound";
 import { withThemes } from "./gameCheers";
 /* the buzzer games' questions, 2 teams: the team that buzzes peeks (not a lock-in) */
 export const BUZZ_TV = ["seeQ", "dishQ", "airportQ"];
@@ -139,6 +141,8 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
   const cbs = useComebackShow(join?.code, pub.screen === "comebackIntro" && !!pub.comeback?.teams.length && !pub.intro);
   /* sudden death: the standoff, once, before the card (components/Standoff.tsx, 2 Dec) */
   const sd = useStandoff(join?.code ? join.code + ":sd" + (pub.sudden?.n ?? 1) : null, pub.screen === "sudden" && !!pub.sudden && !pub.sudden.ready && !pub.intro);
+  /* the last round, once, as the night's last game opens: after the leaderboard, before its opening (components/LastRound.tsx, 2 Dec) */
+  const lr = useLastRound(lastId(join?.code, pub.screen + pub.r, pub.teams.map((t) => t.score)), lastGame2(pub), !!lb || !!pub.intro || ko);
   /* the winner's moment first (components/FinalShow.tsx, 30 Nov, the owner), then the final screen as it was */
   const fs = useFinalShow(join?.code ? `${join.code}:${pub.step}` : null, pub.screen === "final" && (pub.winner === 0 || pub.winner === 1), () => { setAfterFs(true); setRecap(true); });
   /* (after the moment: straight into the chart, no winner's sign again: the owner, 30 Nov) */
@@ -149,7 +153,7 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
   return (
     /* nothing on the TV can be selected or copied */
     <TwoTeamTv.Provider value={true}>
-    <OpeningHold.Provider value={!!pub.intro || ko || sd}>
+    <OpeningHold.Provider value={!!pub.intro || ko || sd || lr.hold}>
     <div ref={root} className="relative flex flex-col h-full noselect" onCopy={(e) => e.preventDefault()} onContextMenu={(e) => e.preventDefault()}>
       {/* the tracker, always: Classic's HUD */}
       <Hud pub={pub} size="tv" shown={shown} code={join?.code} />
@@ -179,6 +183,7 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
       {ko && <KickoffTv teams={pub.teams.map((t, i) => ({ name: t.name, color: MANY_COLORS[i] }))} />}
       {cbs && pub.comeback && <ComebackShowTv teams={pub.teams.map((t, i) => ({ name: t.name, color: MANY_COLORS[i] }))} inIt={pub.comeback.teams} />}
       {sd && <StandoffTv teams={pub.teams.map((t, i) => ({ name: t.name, color: MANY_COLORS[i], score: t.score }))} tied={[0, 1]} />}
+      {lr.show && <LastRoundTv teams={pub.teams.map((t, i) => ({ name: t.name, score: t.score, color: MANY_COLORS[i] }))} />}
       {pub.intro && <NightIntroTv intro={pub.intro} who={pub.intro.go != null ? `${pub.captains?.[pub.intro.go as 0 | 1] || "The captain"} starts the game` : `${host || "The host"} starts the game`} />}
 
       <FitBody className={"flex-1 flex flex-col items-center justify-center text-center enter " + (pub.screen === "ask" || pub.screen === "steal" ? "gap-4 spot rounded-[32px] relative isolate overflow-hidden " + (pub.turn === 1 ? "b" : "a") : pub.screen === "final" && recap ? "gap-3 recap-on" : "gap-6")} key={bodyKey + (sd ? ":sd" : "")}>

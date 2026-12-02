@@ -54,7 +54,7 @@
 67.00 dishReveal | 29 | 1-3 | 3-2 | Call changed: Lions take it. | 
 (MC: That's a massacre!)
 68.00 dishSummary | 30 | 3-3 | 3-2 | Call changed: Lions take it. | 
-(MC: The last round!)
+(MC: Round two!)
 68.75 roundIntro | 31 | 3-3 |  | Call changed: Lions take it. | 
 69.75 ask | 32 | 3-3 |  | Call changed: Lions take it. | 
 (MC: Oh, the tables have turned!)

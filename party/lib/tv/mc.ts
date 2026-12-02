@@ -6,6 +6,7 @@ import { getSettings } from "../settings";
 import { nextMc, roundLine } from "../mcLines";
 import { miniOf, miniState, other, type G } from "./rules";
 import { fireOf } from "./reads";
+import { QMB } from "../engine";
 import type { TvState } from "./state";
 
 /* the MC's own dice, so his lines never touch Math.random (the simulator seeds that one for the bots) */
@@ -29,13 +30,19 @@ export function mcOnce(s: TvState, key: string, moments: string[] | string) {
   if (g.hostOnce[key]) return false;
   g.hostOnce[key] = true; mcSay(s, moments); return true;
 }
+/* this round of questions the night's last game: nothing after it (no mini-game, the Battle or Secret Stakes; the
+   losers pick: every pick made). Its "The last round!" is the last round's moment's (components/LastRound.tsx) */
+const lastRound2 = (g: G) => {
+  if (g.losers) { const O = QMB.losersOffer(g); return O.left.games + O.left.rounds === 0 && g.losers.log.length > 1; }
+  return g.r === g.rounds.length - 1 && !(g.plan || []).some((pl: G) => pl.after === g.r) && !g.hasBattle && !g.hasStakes && g.rounds.length + (g.plan || []).length > 1;
+};
 /* after every move: the screen's own moment, a change of leader, then it's said */
 export function mcNarrate(s: TvState) {
   const g = s.g;
   if (!g || g.nightIntro) return;
   const sc = s.screen, rd = g.rounds[g.r];
   const opener = () => (g.hostHello ? [] : ((g.hostHello = true), ["start"]));
-  if (sc === "roundIntro" && rd && !g.hostOnce?.["r" + g.r]) { const line = roundLine(g.r + 1, g.rounds.length); mcOnce(s, "r" + g.r, [...opener(), ...(line ? [line] : [])]); }
+  if (sc === "roundIntro" && rd && !g.hostOnce?.["r" + g.r]) { const line = roundLine(g.r + 1, lastRound2(g)); mcOnce(s, "r" + g.r, [...opener(), ...(line ? [line] : [])]); }
   if (/Intro$/.test(sc) && sc !== "roundIntro" && !g.hostOnce?.["mi:" + sc]) mcOnce(s, "mi:" + sc, [...opener(), ...(sc === "comebackIntro" ? ["comeback"] : [])]);
   if (/Summary$|^auctionResult$/.test(sc)) {
     const m = sc === "auctionResult" ? g.auction : sc === "battleSummary" ? g.battle : miniState(g, miniOf(sc));

@@ -37,6 +37,7 @@ import { LeadTwerk } from "@/components/LeadTwerk";
 import { Halftime } from "@/components/Halftime";
 import { ComebackShowScreen, ComebackShowTv } from "@/components/ComebackShow";
 import { Standoff, StandoffPhoneShow } from "@/components/Standoff";
+import { LastRoundPhone, LastRoundTv } from "@/components/LastRound";
 import type { Pub } from "@/lib/game";
 import { AgreeCard } from "@/components/PhoneGame";
 
@@ -144,6 +145,12 @@ export default function Screens() {
     const teams = Array.from({ length: n }, (_, t) => ({ name: t % 2 ? "MMMMMMMMMMMM" : "WWWWWWWWWWWW", color: MANY_COLORS[t], score: t < k ? top : top - 3 - t * 2 }));
     const tied = Array.from({ length: k }, (_, t) => t);
     return mode[0] === "sd" ? <TvStage><div className="sdo-tv"><Standoff teams={teams} tied={tied} hold /></div></TvStage> : <StandoffPhoneShow teams={teams} tied={tied} hold />;
+  }
+  /* (2 Dec) the last round, at its end (THE LAST ROUND up, the leader crowned): last:k on the TV (under a scores bar as
+     tall as the 3-8 team one), lastph:k on a phone with no TV; the widest names */
+  if (mode[0] === "last" || mode[0] === "lastph") {
+    const k = Number(mode[1] || 2), teams = Array.from({ length: k }, (_, t) => ({ name: t % 2 ? "MMMMMMMMMMMMMM" : "WWWWWWWWWWWWWW", color: MANY_COLORS[t], score: [23, 21, 20, 18, 16, 13, 11, 8][t] }));
+    return mode[0] === "last" ? <TvStage><div className="hud tv" style={{ height: 120 }} /><LastRoundTv teams={teams} hold /></TvStage> : <LastRoundPhone teams={teams} hold />;
   }
   if (mode[0] === "lobby") {
     const k = Number(mode[1]);

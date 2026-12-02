@@ -47,8 +47,10 @@ export const MC_POOLS: Record<string, string[]> = {
 };
 const WORDS = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen",
   "seventeen", "eighteen", "nineteen", "twenty", "twenty-one", "twenty-two", "twenty-three", "twenty-four"];
-/* "Round three!" (the last one: "The last round!"), when that round's line is made */
-export const roundLine = (n: number, N: number) => (N > 1 && n === N && MC_MADE["mc-the-last-round"] ? "mc-the-last-round" : MC_MADE["mc-round-" + WORDS[n - 1]] ? "mc-round-" + WORDS[n - 1] : null);
+/* "Round three!", when that round's line is made. The night's last game: nothing here, the last round's moment says
+   "The last round!" (components/LastRound.tsx, 2 Dec, the owner's pick); a last round of questions with a mini-game
+   still to come after it is just its number */
+export const roundLine = (n: number, lastGame: boolean) => (lastGame ? null : MC_MADE["mc-round-" + WORDS[n - 1]] ? "mc-round-" + WORDS[n - 1] : null);
 export const mcText = (id: string) => MC_MADE[id] ?? "";
 /* the next line for a moment: one not said yet tonight (all said, they start again), at random; seen() keeps the ones said */
 export function nextMc(m: string, seen: () => string[], rnd: () => number): string | null {

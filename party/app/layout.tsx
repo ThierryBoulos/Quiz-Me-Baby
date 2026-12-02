@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Anton, Sora } from "next/font/google";
 import "./globals.css";
+import "./lastround.css";   // (the last round: components/LastRound.tsx, 2 Dec)
 import { NoZoom } from "@/components/NoZoom";
 import { MOTION_BOOT } from "@/components/Marquee";
 

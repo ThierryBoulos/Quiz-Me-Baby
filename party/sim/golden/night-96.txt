@@ -194,7 +194,7 @@
 301.00 rouletteReveal | 74 | 9-7 | 2-0 | No answer in time: the call stands. | 
 (MC: That's a massacre!)
 302.00 rouletteSummary | 75 | 11-7 | 2-0 | No answer in time: the call stands. | 
-(MC: The last round!)
+(MC: Round six!)
 302.75 roundIntro | 76 | 11-7 |  | No answer in time: the call stands. | 
 303.75 ask | 77 | 11-7 |  | No answer in time: the call stands. | 
 (MC: Oh no. No, no, no. The door is open. Walk right in!)

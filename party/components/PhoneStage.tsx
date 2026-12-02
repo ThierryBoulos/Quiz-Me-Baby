@@ -18,6 +18,7 @@ import { MyTeam } from "./PhoneMascot";
 import { createPortal } from "react-dom";
 import { useNoTv, usePhoneMoments } from "./NoTv";
 import { motionOff } from "./Marquee";
+import { OpeningHold } from "./Opening";
 import { Mascot, MascotParade, mascotOf, useMascot, useMascotPicks } from "./Mascot";
 import { MomentLayer, type Moment } from "./Moments";
 import { withThemes } from "./gameCheers";
@@ -146,12 +147,16 @@ export function PhoneRide({ v, sel, hold = 1400, color }: { v: number | null | u
    quicker; once, as the intro comes up. Motion off: nothing ---- */
 export function PhoneOpening({ kind }: { kind: "curtains" | "lights" }) {
   const noTv = useNoTv(), [top, setTop] = useState<number | null>(null);
+  /* (it waits while something covers the screen: the last round, 2 Dec) */
+  const hold = useContext(OpeningHold), done = useRef(false);
   useEffect(() => {
-    if (!noTv || motionOff()) return;
+    if (!noTv || motionOff() || hold || done.current) return;
+    done.current = true;
     const side = document.querySelector(".screen .side")?.getBoundingClientRect(), hud = document.querySelector(".hud.phone")?.getBoundingClientRect();
     setTop(Math.round(side && side.height < window.innerHeight * 0.6 ? side.bottom : hud?.bottom ?? 0));
-    const t = window.setTimeout(() => setTop(null), kind === "curtains" ? 1800 : 3500); return () => clearTimeout(t);
-  }, []);   // eslint-disable-line react-hooks/exhaustive-deps
+  }, [hold]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const up = top != null;
+  useEffect(() => { if (!up) return; const t = window.setTimeout(() => setTop(null), kind === "curtains" ? 1800 : 3500); return () => clearTimeout(t); }, [up]);   // eslint-disable-line react-hooks/exhaustive-deps
   if (top == null || typeof document === "undefined") return null;
   return createPortal(kind === "curtains"
     ? <div className="op-curtains ph" style={{ top }} aria-hidden><div className="op-rod" /><div className="op-curtain l"><span className="op-fringe" /></div><div className="op-curtain r"><span className="op-fringe" /></div></div>
