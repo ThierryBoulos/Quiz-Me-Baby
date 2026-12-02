@@ -15,6 +15,14 @@ function say(s: StateM, moments: string[]) {
   if (out.length) s.mc = { id: (s.mcN = (s.mcN || 0) + 1), lines: out.slice(0, 3) };
 }
 
+/* A MASSACRE with 3 to 8 teams (2 Dec, as with 2 teams, lib/tv/mc.ts massacre): the winner's points this game against the
+   next best: every other team got nothing (the winner 2 or more), or the winner got twice the next best and 3 or more
+   ahead. Anything closer is a game won ("Game over. Did that hurt?") */
+export function massacreMany(pts: number[] | undefined) {
+  if (!pts || pts.length < 2) return false;
+  const [hi, next] = [...pts].sort((a, b) => b - a);
+  return (next === 0 && hi >= 2) || (hi >= 2 * next && hi - next >= 3);
+}
 /* after every move: the screen's own moment (once each), and a change of leader */
 export function mcMany(s: StateM) {
   if (!getSettings().mc || s.intro) return;
@@ -41,7 +49,7 @@ export function mcMany(s: StateM) {
   if (s.screen === "summary" && m && m.award && m.key !== "quiz" && m.key !== "sudden" && m.key !== "comeback" && !once["s" + s.mi]) {
     once["s" + s.mi] = true;
     const firsts = (m.places || []).filter((p) => p === 1).length;
-    moments.push(firsts === 1 ? "miniwin" : "minitie");
+    moments.push(firsts === 1 ? (massacreMany(m.pts) ? "massacre" : "miniwin") : "minitie");
   }
   const T = s.teams, top = Math.max(...T.map((x) => x.score)), lead = T.filter((x) => x.score === top).length === 1 ? T.findIndex((x) => x.score === top) : null;
   if (s.screen === "final" && !once.final) { once.final = true; moments.push(...(lead == null ? ["finaltie", "goodnight"] : ["final", "losers", "goodnight"])); }

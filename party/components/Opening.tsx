@@ -8,6 +8,8 @@
 import { createContext, Fragment, useContext, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { motionOff } from "./Marquee";
+import { useShowsClear } from "@/lib/showHold";
+import { titleSound } from "@/lib/sound";
 
 /* where the stage's body starts: just under the score bar (the stage is 1280 by 720, scaled to the screen) */
 function useUnderBar(on: boolean) {
@@ -26,13 +28,18 @@ const R = 22;
    it's seen, rather than playing underneath and showing a frame of curtain between the lobby and the kick-off (2 Dec,
    the owner) */
 export const OpeningHold = createContext(false);
-/* plays once, from when the screen comes up (and nothing covers it); gone when it's done */
-function useOnce(ms: number) {
-  const [on, setOn] = useState(false), hold = useContext(OpeningHold), done = useRef(false);
+/* plays once, from when the screen comes up (and nothing covers it); gone when it's done. Its sound with it (2 Dec, the
+   sound map): the title's sound plays as the opening is seen, not as the screen comes up under the leaderboard (or the
+   twerk, half-time, the last round...: lib/showHold.ts), where it used to play unseen; with motion off, the sound alone.
+   quiet: no title sound (sudden death's card: the standoff before it has its music) */
+export function useOpening(ms: number, kind: "lights" | "curtains", quiet = false) {
+  const [on, setOn] = useState(false), hold = useContext(OpeningHold), done = useRef(false), clear = useShowsClear(null);
   useEffect(() => {
-    if (motionOff() || hold || done.current) return;
-    done.current = true; setOn(true); const t = window.setTimeout(() => setOn(false), ms); return () => clearTimeout(t);
-  }, [ms, hold]);
+    if (hold || !clear || done.current) return;
+    done.current = true; if (!quiet) titleSound(kind);
+    if (motionOff()) return;
+    setOn(true); const t = window.setTimeout(() => setOn(false), ms); return () => clearTimeout(t);
+  }, [ms, hold, clear]);   // eslint-disable-line react-hooks/exhaustive-deps
   return on;
 }
 
@@ -40,8 +47,8 @@ function useOnce(ms: number) {
    (28 Nov, the owner: "the first option of the curtains was better"; "open completely off the screen"; nothing wavy)
    Two velvet curtains with a gold fringe meet in the middle under the score bar, then slide apart, all the way off the
    screen, each to its own side. */
-export function Curtains() {
-  const on = useOnce(2300), at = useUnderBar(on);
+export function Curtains({ quiet }: { quiet?: boolean }) {
+  const on = useOpening(2300, "curtains", quiet), at = useUnderBar(on);
   if (!on || !at) return null;
   return createPortal(
     <div className="op-curtains" style={{ top: at.top }} aria-hidden>
@@ -52,8 +59,8 @@ export function Curtains() {
 }
 
 /* ---- A round of questions: the dark stage, the two spotlights sweeping in and landing on the title ---- */
-export function Spotlights() {
-  const on = useOnce(3000), at = useUnderBar(on);
+export function Spotlights({ quiet }: { quiet?: boolean }) {
+  const on = useOpening(3000, "lights", quiet), at = useUnderBar(on);
   if (!on || !at) return null;
   return createPortal(
     <div className="op-lights" style={{ top: at.top }} aria-hidden>

@@ -1,5 +1,5 @@
 "use client";
-import { cleanSound, mcTen, soundSet } from "../mcVoice";
+import { cleanSound, clockBeat, soundSet } from "../mcVoice";
 import { MASCOT_COUNT, pickedOf, takenBy } from "@/lib/mascots";
 import { nextScreenAt, tapOnThisScreen, type ScreenAt } from "../tapOn";
 import { LIVE_LINES, actCount, usePubLine } from "../liveLines";
@@ -274,12 +274,12 @@ export function useTvMany(code: string, isTv: boolean, room: Room | null, member
        someone got; the fanfare at a game's result and at the end. (Not on the first screen after a refresh) */
     { const h = heard.current;
       if (h && h.screen !== s.screen) {
-        /* (a game's title, "Game-show stab"; the winner's moment, "Drumroll, then fanfare": the owner's picks, 30 Nov) */
-        if (s.screen === "intro") playSound("stab");
-        else if (s.screen === "reveal") playSound("drumroll");
-        else if (s.screen === "summary") playSound("win");
-        else if (s.screen === "final") playSound("fanfare");
-        if (h.screen === "reveal" && h.won && (s.screen === "q" || s.screen === "pick")) playSound("correct");
+        /* (2 Dec, the sound map: a game's title has its sound as its opening is seen, components/Opening.tsx, not here under
+           the leaderboard; the winner's moment has its music, components/FinalShow.tsx, the fanfare removed by the owner;
+           the Cocktail or Dish's result its bar's, components/DishBar.tsx; and the "right answer" that played as Next
+           left a reveal, on the next question, is left out: the reveal it was about has gone) */
+        if (s.screen === "reveal") playSound("drumroll");
+        else if (s.screen === "summary" && miniOf(s)?.key !== "dish") playSound("win");
       }
       /* (Guess the Map's hint: the soft chime, as with 2 teams: 24 Nov, the owner) */
       if (h && h.screen === "q" && s.screen === "q" && s.mapHint && !h.hint) playSound("soft");
@@ -628,7 +628,7 @@ export function useTvMany(code: string, isTv: boolean, room: Room | null, member
       if (String(mv.type) === "m/bet") { const M = miniOf(s), R = M?.key === "stakes" ? (M.qs[M.i] as { themes?: string[] }) : null;
         /* (a bet tapped on themes that have just been changed: not on the new ones, 14 Nov) */
         if (mv.theme != null && R?.themes?.[Number(mv.k)] !== mv.theme) { reply(SK_THEMES_CHANGED); publish(); return; }
-        const r = stakesBet(s, from.team as number, mv.k, mv.level, Date.now(), timers()); reply(r === true ? "+" : r); publish(); return; }
+        const r = stakesBet(s, from.team as number, mv.k, mv.level, Date.now(), timers()); reply(r === true ? "+" : r); if (r === true) playSound("bet"); publish(); return; }
       /* the losers pick: the losing team's captain, once */
       if (String(mv.type) === "losers/pick") {
         if (s.intro || s.screen !== "losersPick" || !s.losers || s.losers.picked || s.losers.team !== from.team) { reply("-"); return; }
@@ -648,7 +648,7 @@ export function useTvMany(code: string, isTv: boolean, room: Room | null, member
     if (a.kind === "buzz") {
       const r = from.role !== "host" && from.team != null ? buzzSee(s, from.team as number, Date.now(), from.name) : "Only the teams buzz.";
       reply(r === true ? "+" : r);
-      if (r === true) playSound("soft");
+      if (r === true) playSound("buzzer");   // (a team buzzes: the owner's pick, 2 Dec)
       publish(); return;
     }
     /* captains answer; in Majority Rules everyone does */
@@ -812,7 +812,7 @@ export function useTvMany(code: string, isTv: boolean, room: Room | null, member
         seeMiss(s, b, Date.now(), true); playSound("wrong"); publish(); return; }
       /* the last ten seconds tick; the bells ring at zero (as with 2 teams: 22 Nov, the owner) */
       { const now = Date.now(), whole = s.deadline && (s.screen === "q" || s.screen === "pick") ? Math.ceil((s.deadline - now) / 1000) : null;
-        if (whole !== lastWhole.current) { if (whole != null && whole <= 10 && whole > 0) playSound("tick"); if (whole === 10 && lastWhole.current === 11) mcTen(); lastWhole.current = whole; }
+        if (whole !== lastWhole.current) { clockBeat(whole, lastWhole.current, miniOf(s)?.key === "sudden" ? "sudden" : "think"); lastWhole.current = whole; }
         if (whole != null && now >= s.deadline! && alarmed.current !== s.deadline) { alarmed.current = s.deadline; playSound("alarm"); } }
       if ((s.screen !== "q" && s.screen !== "pick") || !s.deadline) return;
       /* (Secret Stakes' bets: time's up, the teams that didn't bet take the safe one, and the questions go up) */

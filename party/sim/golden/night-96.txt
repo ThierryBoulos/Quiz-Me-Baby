@@ -7,20 +7,20 @@
 (MC: Correct! Mama would be proud.)
 7.50 answer | 3 | 1-0 |  | Lions +1 point | 
 8.50 ask | 4 | 1-0 |  | Lions +1 point | 
-(MC: Ding ding ding!)
+(MC: Yes! Take a bow!)
 9.50 answer | 4 | 1-1 |  | Owls +1 point | 
 10.25 answer | 4 | 1-1 |  |  | 
 11.25 steal | 5 | 1-0 |  | Lions steal a new question. | 
 (MC: Missed the steal. The point floats away into the night.)
 12.00 answer | 5 | 1-0 |  | Lions steal a new question. | 
-(MC: Neck and neck! My heart can't take this.)
+(MC: It's tight! Nobody breathe.)
 13.00 roundScore | 6 | 1-0 |  | Lions steal a new question. | 
 14.00 flagIntro | 7 | 1-0 | 0-0 | Lions steal a new question. | 
 14.75 flagQ | 8 | 1-0 | 0-0 | Lions steal a new question. | 
+(MC: Too easy. The next one's going to hurt.)
 15.75 flagReveal | 8 | 1-0 | 1-1 | Lions steal a new question. | 
 16.50 flagReveal | 8 | 1-0 | 1-1 |  | 
 20.25 flagReveal | 8 | 1-0 | 1-1 | ⁨Rami⁩ doesn't agree: the call stands. | 
-(MC: Everybody got it! Look at you, all geniuses tonight.)
 21.00 flagQ | 9 | 1-0 | 1-1 | Both got it — a point each. | 
 22.00 flagReveal | 9 | 1-0 | 1-2 | Both got it — a point each. | 
 23.00 flagQ | 10 | 1-0 | 1-2 | Owls take flag 2. | 
@@ -31,8 +31,8 @@
 27.50 flagReveal | 12 | 1-0 | 2-4 | Both got it — a point each. | 
 28.25 flagReveal | 12 | 1-0 | 2-4 |  | 
 29.25 flagReveal | 12 | 1-0 | 2-4 | ⁨Lea⁩ doesn't agree: the call stands. | 
-(MC: Wow. Total silence.)
 30.00 flagQ | 13 | 1-0 | 2-4 | Nobody got it. | 
+(MC: Nobody. Not one. The question wins.)
 31.00 flagReveal | 13 | 1-0 | 2-4 | Nobody got it. | 
 32.00 flagQ | 14 | 1-0 | 2-4 | Nobody got it. | 
 32.75 flagReveal | 14 | 1-0 | 3-4 | Nobody got it. | 
@@ -50,14 +50,14 @@
 (MC: Round two!)
 43.50 roundIntro | 20 | 2-1 |  |  | 
 44.50 ask | 21 | 2-1 |  |  | 
-(MC: Yes! Take a bow!)
+(MC: Ding ding ding!)
 45.50 answer | 21 | 3-1 |  | Lions +1 point | 
 46.25 answer | 21 | 3-1 |  |  | 
 47.25 answer | 21 | 3-1 |  | ⁨Rami⁩ doesn't agree: the call stands. | 
 48.00 ask | 22 | 3-1 |  | ⁨Rami⁩ doesn't agree: the call stands. | 
-(MC: That's… a choice. Steal time!)
+(MC: Wrong! But said with such confidence. The door is open. Walk right in!)
 49.00 steal | 22 | 3-1 |  | ⁨Rami⁩ doesn't agree: the call stands. | 
-(MC: Thief! Brilliant, brilliant thief.)
+(MC: Stolen! Daylight robbery!)
 50.00 answer | 22 | 4-1 |  | Lions +1 point — steal | 
 50.75 roundScore | 23 | 4-1 |  | Lions +1 point — steal | 
 51.75 miniIntro | 24 | 4-1 | 0-0 | Lions +1 point — steal | 
@@ -71,19 +71,19 @@
 59.00 closestReveal | 28 | 4-1 | 2-2 | Lions take leg 3. | 
 59.75 miniQ | 29 | 4-1 | 2-2 | Owls take leg 4. | 
 60.75 closestReveal | 29 | 4-1 | 3-2 | Owls take leg 4. | 
-(MC: That's a massacre!)
+(MC: Game over. Did that hurt? It looked like it hurt.)
 61.50 miniSummary | 30 | 6-1 | 3-2 | Lions take leg 5. | 
 (MC: Round three!)
 62.50 roundIntro | 31 | 6-1 |  | Lions take leg 5. | 
 64.25 ask | 32 | 6-1 |  | Lions take leg 5. | 
 65.25 ask | 32 | 6-1 |  | Lions used Call a Friend. | 
 68.00 ask | 33 | 6-1 |  | Lions used Call a Friend. | 
-(MC: Wrong! You need to go back to school. The door is open. Walk right in!)
+(MC: That's… a choice. Steal time!)
 68.75 steal | 33 | 6-1 |  | Lions used Call a Friend. | 
 (MC: Missed the steal. The point floats away into the night.)
 69.75 answer | 33 | 6-1 |  | Lions used Call a Friend. | 
 70.50 ask | 34 | 6-1 |  | Lions used Call a Friend. | 
-(MC: Correct! Somebody's been reading.)
+(MC: That's the one! Smooth. Very smooth.)
 71.50 answer | 34 | 6-3 |  | Owls +2 points | 
 72.50 answer | 34 | 6-3 |  |  | 
 73.25 answer | 34 | 6-3 |  | ⁨Lea⁩ doesn't agree: the call stands. | 
@@ -101,17 +101,17 @@
 88.50 auctionBid | 44 | 6-3 | 1-1 | ⁨Lea⁩ doesn't agree: the call stands. | 
 89.50 auctionRun | 45 | 6-3 | 1-1 | ⁨Lea⁩ doesn't agree: the call stands. | 
 93.00 auctionLeg | 45 | 6-3 | 2-1 | ⁨Lea⁩ doesn't agree: the call stands. | 
-(MC: That's a massacre!)
+(MC: Game over. Did that hurt? It looked like it hurt.)
 94.00 auctionResult | 46 | 8-3 | 2-1 | ⁨Lea⁩ doesn't agree: the call stands. | 
 (MC: Round four!)
 95.00 roundIntro | 47 | 8-3 |  | ⁨Lea⁩ doesn't agree: the call stands. | 
 96.75 ask | 48 | 8-3 |  | ⁨Lea⁩ doesn't agree: the call stands. | 
-(MC: Nailed it. Frame that answer.)
+(MC: Correct! Somebody's been reading.)
 97.50 answer | 48 | 9-3 |  | Lions +1 point | 
 98.50 answer | 48 | 9-3 |  |  | 
 113.50 answer | 48 | 9-3 |  | No answer in time: the call stands. | 
 113.75 ask | 49 | 9-3 |  | No answer in time: the call stands. | 
-(MC: That's the one! Smooth. Very smooth.)
+(MC: Nailed it. Frame that answer.)
 114.75 answer | 49 | 9-4 |  | Owls +1 point | 
 (MC: That's not a gap. That's a canyon.)
 115.50 roundScore | 50 | 9-4 |  | Owls +1 point | 
@@ -149,12 +149,12 @@
 206.50 seeReveal | 60 | 9-4 | 3-4 | Call changed: ⁨Lions⁩ WRONG. | 
 207.50 seeQ | 61 | 9-4 | 3-4 | The call changed: a new picture for both teams. | 
 213.75 seeQ | 61 | 9-4 | 3-4 | ⁨Owls⁩ guessed wrong: out of this picture. ⁨Lions⁩ can still buzz. | 
+(MC: Wow. Total silence.)
 218.25 seeReveal | 61 | 9-4 | 3-4 | ⁨Owls⁩ guessed wrong: out of this picture. ⁨Lions⁩ can still buzz. | 
-(MC: Nobody. Not one. The question wins.)
 219.00 seeQ | 62 | 9-4 | 3-4 | Nobody got it. | 
 224.50 seeQ | 62 | 9-4 | 3-4 | ⁨Lions⁩ guessed wrong: out of this picture. ⁨Owls⁩ can still buzz. | 
-226.25 seeReveal | 62 | 9-4 | 3-4 | ⁨Lions⁩ guessed wrong: out of this picture. ⁨Owls⁩ can still buzz. | 
 (MC: Nobody got it! Everybody loses! Wonderful!)
+226.25 seeReveal | 62 | 9-4 | 3-4 | ⁨Lions⁩ guessed wrong: out of this picture. ⁨Owls⁩ can still buzz. | 
 227.25 seeQ | 63 | 9-4 | 3-4 | Nobody got it. | 
 234.50 seeQ | 63 | 9-4 | 3-4 | ⁨Lions⁩ guessed wrong: out of this picture. ⁨Owls⁩ can still buzz. | 
 237.00 seeReveal | 63 | 9-4 | 3-4 | ⁨Lions⁩ guessed wrong: out of this picture. ⁨Owls⁩ can still buzz. | 
@@ -166,17 +166,17 @@
 245.25 seeQ | 65 | 9-4 | 4-4 | Lions take picture 11. | 
 254.25 seeQ | 65 | 9-4 | 4-4 | ⁨Lions⁩ guessed wrong: out of this picture. ⁨Owls⁩ can still buzz. | 
 256.00 seeReveal | 65 | 9-4 | 4-5 | ⁨Lions⁩ guessed wrong: out of this picture. ⁨Owls⁩ can still buzz. | 
-(MC: That's a massacre!)
+(MC: Game over. Did that hurt? It looked like it hurt.)
 257.00 seeSummary | 66 | 9-6 | 4-5 | Owls take picture 12. | 
 (MC: Round five!)
 257.75 roundIntro | 67 | 9-6 |  | Owls take picture 12. | 
 258.75 ask | 68 | 9-6 |  | Owls take picture 12. | 
-(MC: Incorrect. Somebody's teacher is crying somewhere. Steal time!)
+(MC: Oh no. No, no, no. Steal time!)
 259.50 steal | 68 | 9-6 |  | Owls take picture 12. | 
-(MC: Stolen! Daylight robbery!)
+(MC: Thief! Brilliant, brilliant thief.)
 260.50 answer | 68 | 9-7 |  | Owls +1 point — steal | 
 261.50 ask | 69 | 9-7 |  | Owls +1 point — steal | 
-(MC: Wrong! But said with such confidence. I'm not angry. I'm just disappointed. The door is open. Walk right in!)
+(MC: Hmm. No. Hard no. The door is open. Walk right in!)
 262.25 steal | 69 | 9-7 |  | Owls +1 point — steal | 
 (MC: Missed the steal. The point floats away into the night.)
 263.25 answer | 69 | 9-7 |  | Owls +1 point — steal | 
@@ -197,14 +197,14 @@
 (MC: Round six!)
 302.75 roundIntro | 76 | 11-7 |  | No answer in time: the call stands. | 
 303.75 ask | 77 | 11-7 |  | No answer in time: the call stands. | 
-(MC: Oh no. No, no, no. The door is open. Walk right in!)
+(MC: Wrong! You need to go back to school. Steal time!)
 304.50 steal | 77 | 11-7 |  | No answer in time: the call stands. | 
-(MC: Stolen! Daylight robbery!)
+(MC: Thief! Brilliant, brilliant thief.)
 305.50 answer | 77 | 11-8 |  | Owls +1 point — steal | 
 306.50 ask | 78 | 11-8 |  | Owls +1 point — steal | 
-(MC: Hmm. No. Hard no. That answer should be illegal. Steal time!)
+(MC: Incorrect. Somebody's teacher is crying somewhere. Who taught you that? Get a refund. The door is open. Walk right in!)
 307.25 steal | 78 | 11-8 |  | Owls +1 point — steal | 
-(MC: Thief! Brilliant, brilliant thief.)
+(MC: Stolen! Daylight robbery!)
 308.25 answer | 78 | 12-8 |  | Lions +1 point — steal | 
 309.00 roundScore | 79 | 12-8 |  | Lions +1 point — steal | 
 310.00 battleIntro | 80 | 12-8 | 0-0 | Lions +1 point — steal | 
@@ -220,8 +220,8 @@
 329.75 battleReview | 82 | 12-8 | 3-4 | Lions +1 point — steal | 
 330.75 battleReview | 82 | 12-8 | 3-4 |  | 
 345.75 battleReview | 82 | 12-8 | 3-4 | No answer in time: the call stands. | 
-(MC: That's a massacre!)
+(MC: Game over. Did that hurt? It looked like it hurt.)
 346.00 battleSummary | 83 | 12-10 | 3-4 | No answer in time: the call stands. | 
-(MC: Victory! Somebody tell the neighbours. You were great. Not good enough, but great. Thank you for playing Quiz Me, Baby! Good night!)
+(MC: We have a new champion! You were great. Not good enough, but great. Thank you for playing Quiz Me, Baby! Good night!)
 347.00 final | 84 | 12-10 |  | No answer in time: the call stands. | 
 recap: {"margin":2,"sudden":false,"leadChanges":0,"steals":[2,2],"minis":[3,2],"chart":[[0,0],[0,0],[1,0],[1,1],[1,0],[2,1],[3,1],[4,1],[6,1],[6,3],[8,3],[9,3],[9,4],[9,6],[9,7],[11,7],[11,8],[12,8],[12,10]],"segs":[{"label":"R1","pts":[[1,0],[1,1],[1,0]]},{"label":"Guess the Flag","pts":[[2,1]]},{"label":"R2","pts":[[3,1],[4,1]]},{"label":"Closest To Wins","pts":[[6,1]]},{"label":"R3","pts":[[6,3]]},{"label":"The Auction","pts":[[8,3]]},{"label":"R4","pts":[[9,3],[9,4]]},{"label":"What Do You See?","pts":[[9,6]]},{"label":"R5","pts":[[9,7]]},{"label":"Russian Roulette","pts":[[11,7]]},{"label":"R6","pts":[[11,8],[12,8]]},{"label":"Battle of the Captains","pts":[[12,10]]}],"awards":[{"t":"Bullseye, Closest To Wins","who":"Owls said 306,060, it was 299,792","team":1,"note":"Speed of light in a vacuum, in kilometres per second"},{"t":"Auction hero","who":"Lions, 2 lots","team":0},{"t":"Captain Fantastic","who":"Lea, 4 of 10 in the Battle of the Captains","team":1},{"t":"Eagle eye, What Do You See?","who":"Owls, 5 pictures","team":1},{"spoon":true,"t":"Go Back to School, Closest To Wins","who":"Owls, 2 of 5","team":1}]}

@@ -13,6 +13,7 @@ import { createPortal } from "react-dom";
 import { Mascot, mascotOf, useMascotPicks } from "./Mascot";
 import { gameCheerOf, wornOf } from "./gameCheers";
 import { useShowOn } from "@/lib/showHold";
+import { cuePlay } from "@/lib/mcVoice";
 
 export const FINAL_SHOW_MS = 6800;
 export type ShowTeam = { name: string; score: number; color: string };
@@ -41,8 +42,11 @@ const Conf = ({ c }: { c: string }) => (
     <i key={i} style={{ left: `${(i * 37) % 100}%`, background: [c, "#f5c518", "#fff6df", c][i % 4], ["--d" as string]: `${2.4 + (i % 5) * 0.45}s`, ["--w" as string]: `${0.8 + (i % 9) * 0.3}s` } as CSSProperties} />))}</div>);
 
 /* the moment itself; order: the teams by place (the winner first) */
-export function FinalShow({ teams, order, phone }: { teams: ShowTeam[]; order: { team: number; place: number }[]; phone?: boolean }) {
+export function FinalShow({ teams, order, phone, hold }: { teams: ShowTeam[]; order: { team: number; place: number }[]; phone?: boolean; hold?: boolean }) {
   const picks = useMascotPicks();
+  /* its music, the owner's pick C (2 Dec), in place of the fanfare the owner removed; the MC's lines come after it
+     (components/McVoice.tsx) */
+  useEffect(() => { if (!hold) cuePlay("winner"); }, []);   // eslint-disable-line react-hooks/exhaustive-deps
   const w = order[0]?.team ?? 0, W = teams[w], kind = (t: number) => mascotOf(picks, t);
   const two = teams.length === 2;
   const win = <Mascot kind={kind(w)} color={W.color} mood="right" size={0} className="fs-win" crown />;

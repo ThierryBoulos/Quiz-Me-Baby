@@ -9,7 +9,7 @@
      TV has shown it.", and the phones are told (pub.showing), so the host's and the captains' buttons wait, with
      that line in their place, as the Cocktail or Dish's Next did first (components/DishBar.tsx useDishNextHold).
    With no TV, the moment covers every phone, buttons and all, for its length; a tap that slips through is let go. */
-import { useLayoutEffect } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 
 const on = new Set<string>();
 let offAt = 0;
@@ -32,3 +32,24 @@ export const SHOW_WAIT = "Next comes up once the TV has shown it.";
 /* the taps that move the screen on: 2 teams (the engine's moves and the TV's own) and 3 to 8 ("m/…") */
 const MOVES_ON = /^(ui\/(next|introGo|again|exit)|round\/(begin|afterAnswer|next)|sudden\/go|comeback\/(start|skip)|tie\/(more|stop)|decided\/stop|mini\/(fun|stop)|battle\/(reviewDone)|m\/(go|start|next|cbSkip|skip|exit|again)|[a-z]+\/(start|done|next|begin|nextLeg))$/;
 export const movesOn = (type: unknown) => MOVES_ON.test(String(type || ""));
+/* once no moment is playing on this screen (and none starts straight after: a chain, the leaderboard then half-time),
+   cb(saw): saw, whether one was playing (2 Dec: the MC's screen lines and a game's opening sounds wait for them, so they
+   come when their screen is seen, not under the leaderboard). Nothing playing: at once (after a first look, a moment's
+   own hook having had its chance to say it's on) */
+export function afterShows(cb: (saw: boolean) => void, busy?: () => boolean) {
+  if (typeof window === "undefined") { cb(false); return; }
+  let saw = false, clear = 0;
+  const look = () => {
+    if (showing() || busy?.()) { saw = true; clear = 0; window.setTimeout(look, 150); return; }
+    if (!saw) { cb(false); return; }
+    if (!clear) clear = Date.now();
+    if (Date.now() - clear >= 300) cb(true); else window.setTimeout(look, 150);
+  };
+  window.setTimeout(look, 120);
+}
+/* the same, as a hook's state: true once nothing covers the screen (for a game's opening, components/Opening.tsx) */
+export function useShowsClear(key: unknown) {
+  const [clear, setClear] = useState(false);
+  useEffect(() => { setClear(false); let live = true; afterShows(() => { if (live) setClear(true); }); return () => { live = false; }; }, [key]);
+  return clear;
+}

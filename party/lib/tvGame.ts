@@ -1,5 +1,5 @@
 "use client";
-import { cleanSound, mcTen, soundSet } from "./mcVoice";
+import { cleanSound, clockBeat, soundSet } from "./mcVoice";
 import { MASCOT_COUNT, pickedOf, takenBy } from "@/lib/mascots";
 import { LIVE_LINES, actCount, usePubLine } from "./liveLines";
 import { serverOffset } from "@/components/Clock";
@@ -73,6 +73,9 @@ function partyTrim(g: G, key: string | null, cfg: G = {}) {
 }
 
 /* a browser that can play sound at all (the simulator can't: no timers for sounds there) */
+/* a quiet tap that stands for something the owner picked a sound for (2 Dec): a team buzzing, a bet in, Double Points
+   armed, the Auction's bidding closing */
+const softAs = (t: string): SoundName => (/\/buzz$/.test(t) ? "buzzer" : t === "stakes/pick" ? "bet" : t === "round/armDbl" ? "double" : t === "auction/pass" ? "gavel" : "soft");
 const canPlay = () => typeof window !== "undefined" && !!(window.AudioContext || (window as unknown as { webkitAudioContext?: unknown }).webkitAudioContext);
 
 /* sudden death with a host (2 Dec, the owner: "make the sudden death buzzer when there is a host"): the buzzer, as the
@@ -368,13 +371,15 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
   const publishRef = useRef(publish);
   publishRef.current = publish;
 
+  /* the move being played (a quiet tap's sound depends on it: softAs) */
+  const moveRef = useRef("");
   /* ---- the MC (lib/tv/mc.ts) ---- */
   const say = (moments: string[] | string) => mcSay(st.current, moments);
   const narrate = () => mcNarrate(st.current);
 
   /* ---- carrying out what the engine says ---- */
   const applyFx = useCallback((fx: G[]) => {
-    const s = st.current, now = Date.now();
+    const s = st.current, now = Date.now(), from = s.screen;
     /* a move that brings up a reveal with a drumroll: its right/wrong chime waits for the drumroll's hit, and the
        point chime for the points landing on the score (lib/game.ts, BEAT_MS); a summary's points fly up too */
     const goes = (fx || []).map((f) => f.go).filter(Boolean) as string[];
@@ -393,12 +398,18 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
       }
       if (f.toast) { s.toast = { id: ++s.toastN, text: f.toast }; fireLeg(s, String(f.toast)); mcOnToast(s, String(f.toast)); }
       if (f.host) say(f.host);
-      if (f.sound && isTvRef.current) { const n = f.sound as SoundName, ms = soundAt(n); if (ms && canPlay()) setTimeout(() => playSound(n), ms); else playSound(n); }
+      /* (2 Dec, the sound map: a leg's "right answer" that came with Next, landing on the next question or the result, is
+         left out: the reveal it was about has gone. And a quiet tap that is really a buzz, a bet, Double Points or the
+         bidding closing plays the owner's pick for it) */
+      const lateRight = f.sound === "correct" && /Reveal$/.test(from) && goes.some((g) => g !== from);
+      if (f.sound && isTvRef.current && !lateRight) { const n = (f.sound === "soft" ? softAs(moveRef.current) : f.sound) as SoundName, ms = soundAt(n); if (ms && canPlay()) setTimeout(() => playSound(n), ms); else playSound(n); }
+      if (f.lifeline === "friend" && isTvRef.current) playSound("phone");
+      /* (a game's title: its sound plays as its opening is seen, components/Opening.tsx, not here under the leaderboard) */
       if (f.go && isTvRef.current) {
-        if (f.go === "roundIntro" || /Intro$/.test(f.go) || (f.go === "sudden" && !s.g.sdReady)) playSound("stab");   // (a game's title, "Game-show stab": the owner's pick, 30 Nov)
-        else if (f.go === "answer" || f.go === "dishReveal" || f.go === "auctionLeg") playSound("drumroll");
-        /* a game's result, and a round's score: the fanfare, as with 3 to 8 teams (22 Nov, the owner) */
-        else if (/Summary$/.test(f.go) || f.go === "roundScore") playSound("win");
+        if (f.go === "answer" || f.go === "dishReveal" || f.go === "auctionLeg") playSound("drumroll");
+        /* a game's result, and a round's score: the fanfare, as with 3 to 8 teams (22 Nov, the owner); the Cocktail or
+           Dish's is its bar's, as its winner comes up (components/DishBar.tsx) */
+        else if ((/Summary$/.test(f.go) && f.go !== "dishSummary") || f.go === "roundScore") playSound("win");
       }
       if (f.go) {
         const was = s.screen;
@@ -451,7 +462,8 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
         /* Secret Stakes: only the questions a team bet on are played (a theme or level nobody picked isn't used up) */
         if (f.go === "stakesQ") applyFx([0, 1].map((t) => skQ(g.stakesGame as SkGame, t)).filter(Boolean).map((q) => ({ used: q })));
       }
-      if (f.finalize) { s.contest = null; s.screen = "final"; s.deadline = null; s.autoAt = null; s.pending = null; if (isTvRef.current) playSound("fanfare"); }   // (the winner's moment: "Drumroll, then fanfare", 30 Nov)
+      /* (the winner's moment: its music, components/FinalShow.tsx; the fanfare was removed by the owner, 2 Dec) */
+      if (f.finalize) { s.contest = null; s.screen = "final"; s.deadline = null; s.autoAt = null; s.pending = null; }
     }
     /* the TV is asleep: a clock that started meanwhile (the steal, after an answer) waits with the rest */
     if (s.tvAway && s.deadline) { s.left = Math.max(0, (s.deadline - now) / 1000); s.deadline = null; s.paused = true; s.awayPaused = true; s.pausedBy = ""; }
@@ -477,7 +489,11 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
       return true;
     };
     if (move.type === "auction/nextLeg" && ask("auction")) { narrate(); return; }
+    moveRef.current = String(move.type || "");
     applyFx(QMB.play(s.g, move, env()));
+    moveRef.current = "";
+    /* (Battle of the Captains starts: the bell, the owner's pick, 2 Dec) */
+    if (move.type === "battle/start" && was === "battleIntro" && s.screen !== was && isTvRef.current) playSound("boxing");
     if (/^(closest\/win|say\/verdict|flag\/verdict|map\/verdict|dish\/next|pin\/settle|airport\/verdict|see\/verdict)$/.test(move.type)) {
       const k: MiniKey = move.type.startsWith("closest") ? "closest" : move.type.startsWith("say") ? "saysame" : move.type.startsWith("flag") ? "flag" : move.type.startsWith("map") ? "map"
         : move.type.startsWith("pin") ? "pin" : move.type.startsWith("airport") ? "airport" : move.type.startsWith("see") ? "see" : "dish";
@@ -569,6 +585,8 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
     s.deadline = null; s.left = 0; s.paused = false;
     playSound("drumroll");
     s.autoAt = null;
+    /* (the MC's nobody / both at the reveal itself, lib/tv/mc.ts: 2 Dec) */
+    mcNarrate(s);
   }, [applyFx]);
   /* What Do You See? (12 Nov, the owner: a buzzer): the team that buzzed got it wrong, or said nothing in its 10
      seconds: it's out of this picture. The other team out too, it's the reveal; else the clock goes on from where the
@@ -1906,7 +1924,9 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
       let changed = false;
       /* the last ten seconds tick; the bells ring at zero */
       const whole = s.deadline ? Math.ceil((s.deadline - now) / 1000) : null;
-      if (whole !== lastWhole.current) { if (whole != null && whole <= 10 && whole > 0) playSound("tick"); if (whole === 10 && lastWhole.current === 11) mcTen(); lastWhole.current = whole; }
+      /* (the ticks, "Ten seconds!" and the thinking music under a running clock, not under the losers pick, which has its own;
+         sudden death's own: lib/mcVoice.ts clockBeat) */
+      if (whole !== lastWhole.current) { clockBeat(whole, lastWhole.current, s.screen === "losersPick" || s.screen === "losersPicked" ? null : s.screen === "sudden" ? "sudden" : "think"); lastWhole.current = whole; }
       if (s.deadline && now >= s.deadline && alarmed.current !== s.deadline) { alarmed.current = s.deadline; playSound("alarm"); }
       if (s.screen === "dishQ" && s.deadline) {
         const q = g.dishGame.qs[g.dishGame.i], L = g.dishGame.leg;

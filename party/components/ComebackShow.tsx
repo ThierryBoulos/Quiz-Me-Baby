@@ -21,7 +21,7 @@ import { motionOff } from "./Marquee";
 import { OpeningHold } from "./Opening";
 import { htUntil } from "./Halftime";
 import { COMEBACK_TITLE } from "@/lib/comeback";
-import { mcHold, mcPlay } from "@/lib/mcVoice";
+import { cuePlay, mcHold, mcPlay } from "@/lib/mcVoice";
 import { useShowOn } from "@/lib/showHold";
 
 export const CB_SHOW_MS = 5200;
@@ -230,7 +230,8 @@ export function ComebackShow({ teams, inIt, kind, still }: { teams: CbsTeam[]; i
 /* its sound, once, where the game's sound plays (lib/mcVoice.ts checks the switches and this screen) */
 function useShowSound() {
   const done = useRef(false);
-  useEffect(() => { if (done.current) return; done.current = true; mcPlay(["mc-it-s-comeback-time"], TITLE_AT); }, []);
+  /* (its music, the owner's pick A, 2 Dec: from the start; it has died away by 3.2 s, before "It's comeback time!") */
+  useEffect(() => { if (done.current) return; done.current = true; cuePlay("comeback"); mcPlay(["mc-it-s-comeback-time"], TITLE_AT); }, []);
 }
 
 /* on the TV: over the stage, under its score bar */

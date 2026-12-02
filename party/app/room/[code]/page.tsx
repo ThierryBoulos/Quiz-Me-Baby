@@ -763,7 +763,8 @@ export default function PhoneRoom() {
       </SideSlot.Provider>
     </main>
     {/* no TV: the phone running the game plays the MC's voice and the music, as a TV would (1 Dec) */}
-    {runs && room && <LobbyAudio on={room.status === "lobby"} players={members.filter((m) => m.team != null).length}
+    {/* (not while this phone reads How to Play: no music under the rules, 2 Dec, the sound map) */}
+    {runs && room && <LobbyAudio on={room.status === "lobby" && !rules} players={members.filter((m) => m.team != null).length}
       firstNames={Array.from({ length: teamCount }, (_, t) => (room.state?.teamNames as string[] | undefined)?.[t] || "Team " + "ABCDEFGH"[t]).some((x) => /^Team [A-H]$/.test(x))}
       allCaptains={Array.from({ length: teamCount }, (_, t) => members.some((m) => m.team === t && m.role === "captain")).every(Boolean)} />}
     {runs && room && room.status !== "lobby" && <McVoice mc={(many ? tvM.pub : two.pub)?.mc} screen={(many ? tvM.pub : two.pub)?.screen} />}

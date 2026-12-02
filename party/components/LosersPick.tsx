@@ -8,6 +8,7 @@
    - once picked, about 4 seconds: "The losing team, Lions, picked", the game and its level on a card, and their mascot,
      big and sad, kicking a pebble (option 3). */
 import { musicPlay, musicStop } from "@/lib/mcVoice";
+import { afterShows } from "@/lib/showHold";
 import { useEffect, useState } from "react";
 import { Clock } from "./Clock";
 import { GameIcon } from "./NightIntro";
@@ -58,7 +59,8 @@ export function LosersTv({ L, teams, deadline, left, timeUp }: { L: LosersPub; t
   const kind = useMascot(L.team), color = MANY_COLORS[L.team], name = teams[L.team]?.name || "";
   /* ("Lounge", the owner's pick, 30 Nov: round and round while they pick; it fades out once they've picked) */
   const picking = !L.picked;
-  useEffect(() => { if (!picking) return; musicPlay("losers"); return () => musicStop("losers"); }, [picking]);
+  /* (once the leaderboard has gone: its own music and sounds aren't played over, 2 Dec, the sound map) */
+  useEffect(() => { if (!picking) return; let live = true; afterShows(() => { if (live) musicPlay("losers"); }); return () => { live = false; musicStop("losers"); }; }, [picking]);
   if (L.picked) return (
     <div className="lp-tv picked">
       <div className="lp-big"><Who name={name} color={color} line={losersPickedLine(L.n)} /></div>
@@ -85,7 +87,8 @@ export function LosersPhone({ L, teams, mine, captain, deadline, left, timeUp, s
   const noTv = useNoTv(), color = MANY_COLORS[L.team], name = teams[L.team]?.name || "", kind = useMascot(L.team);
   /* (no TV: the TV's Lounge while they pick, on the phone running the game only: lib/sound) */
   const lounge = noTv && !L.picked;
-  useEffect(() => { if (!lounge) return; musicPlay("losers"); return () => musicStop("losers"); }, [lounge]);
+  /* (once the leaderboard has gone: its own music and sounds aren't played over, 2 Dec, the sound map) */
+  useEffect(() => { if (!lounge) return; let live = true; afterShows(() => { if (live) musicPlay("losers"); }); return () => { live = false; musicStop("losers"); }; }, [lounge]);
   if (L.picked) return (
     <section className="lp-ph picked enter">
       <h1 className="display lp-pl"><Who name={name} color={color} line={losersPickedLine(L.n)} /></h1>

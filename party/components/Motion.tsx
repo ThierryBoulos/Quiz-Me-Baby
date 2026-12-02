@@ -132,7 +132,7 @@ export function LeadBanner({ shown, names, sound, lift }: { shown: Two<number>; 
   const [b, setB] = useState<{ t: 0 | 1; id: number } | null>(null);
   useEffect(() => {
     if (lead == null) return;
-    if (prev.current != null && prev.current !== lead) { setB({ t: lead, id: Date.now() }); if (sound) playSound("whoosh"); }
+    if (prev.current != null && prev.current !== lead) { setB({ t: lead, id: Date.now() }); if (sound) playSound("whoosh", 0.45); }   // (half a second on: the points' chime lands at the same instant, 2 Dec)
     prev.current = lead;
   }, [lead, sound]);
   useEffect(() => { if (!b) return; const x = setTimeout(() => setB(null), 1900); return () => clearTimeout(x); }, [b]);

@@ -16,6 +16,7 @@ import { createPortal } from "react-dom";
 import { Mascot, MascotPicks, mascotOf, useMascotPicks } from "./Mascot";
 import { Sign } from "./Marquee";
 import { cuePlay, mcPlay } from "@/lib/mcVoice";
+import { nightStarts } from "@/lib/sound";
 import { useShowOn } from "@/lib/showHold";
 
 export const KICK_MS = 8500;   // (the sign held 1.5 s longer: the owner, 2 Dec)
@@ -76,6 +77,7 @@ function useKickoffSound() {
   const done = useRef(false);
   useEffect(() => {
     if (done.current) return; done.current = true;
+    nightStarts();   // (the first game's opening then plays the show's opening sting: lib/sound.ts titleSound)
     cuePlay("kickoff");
     mcPlay(["mc-are-you-ready-to-quiz-me-baby"], 400);
     mcPlay(["mc-let-s-go"], KICK_LOGO + 150);

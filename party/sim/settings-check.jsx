@@ -627,19 +627,26 @@ async function rules() {
 }
 
 /* ================= 5. SOUND: the switches and the volume ================= */
-function sound() {
-  let made = 0; const gains = [];
+async function sound() {
+  let made = 0; const gains = [], fetched = [];
   const param = () => ({ value: 1, setValueAtTime() {}, exponentialRampToValueAtTime() {}, setTargetAtTime(v) { gains.push(v); } });
   class FakeAC { constructor() { this.state = "running"; this.currentTime = 0; this.sampleRate = 8000; this.destination = {}; }
     createGain() { const g = { gain: param(), connect() {} }; return g; }
     createOscillator() { made++; return { type: "", frequency: param(), connect() {}, start() {}, stop() {} }; }
     createBiquadFilter() { return { type: "", frequency: param(), Q: param(), connect() {} }; }
     createBuffer(c, n) { return { getChannelData: () => new Float32Array(n) }; }
-    createBufferSource() { made++; return { buffer: null, connect() {}, start() {}, stop() {} }; }
+    createBufferSource() { made++; return { buffer: null, playbackRate: param(), connect() {}, start() {}, stop() {} }; }
+    /* (the owner's picked sounds are files: each "decoded" at once here) */
+    decodeAudioData(b, ok) { ok({ duration: 2 }); }
     resume() { return Promise.resolve(); } }
   globalThis.AudioContext = FakeAC; window.AudioContext = FakeAC;
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (u) => { fetched.push(String(u)); return { arrayBuffer: async () => new ArrayBuffer(8) }; };
   localStorage.clear(); saveSettings({ sound: true, tick: true, volume: 0.4 });
   Snd.resume();
+  for (let i = 0; i < 20; i++) await Promise.resolve();   // (the files "fetched": the clock here is the check's own)
+  /* (2 Dec: the owner's picks play from their files, in place of the built-in tones; a removed one plays nothing) */
+  check("The owner's picked sounds are loaded from their files (the right answer: s-correct.b)", fetched.includes("/sounds/s-correct.b.mp3") && fetched.includes("/sounds/s-tick.a.mp3"), `${fetched.length} files`);
   const count = (n) => { made = 0; playSound(n); return made; };
   check("Sound on: the chimes play", count("correct") > 0 && count("alarm") > 0);
   check("Sound on, tick on: the last seconds tick", count("tick") > 0);
@@ -660,6 +667,8 @@ function sound() {
   check("Sound switched off in another tab of the TV: the TV's sound stops", count("correct") === 0, ["", "the TV tab keeps playing until it's reloaded"]);
   gains.length = 0; otherTab({ sound: true, volume: 0.2 });
   check("Volume changed in another tab of the TV: the TV's sound follows", gains.includes(0.2) && count("correct") > 0, JSON.stringify(gains));
+  check("The winner's fanfare, removed by the owner: nothing plays", count("fanfare") === 0);
+  globalThis.fetch = realFetch;
   localStorage.clear();
 }
 

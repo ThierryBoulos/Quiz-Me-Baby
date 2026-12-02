@@ -4,10 +4,16 @@
    Settings volume. The music dips while the MC speaks. Phones only allow sound after a tap: a track that couldn't
    start waits for the first one. */
 import { getSettings, saveSettings } from "./settings";
-import { Snd, mediaLevel, soundIsHere } from "./sound";
+import { Snd, hasPick, mediaLevel, playSound, soundIsHere } from "./sound";
+import { MC_POOLS } from "./mcLines";
 import { SOUND_KEYS, type SoundSwitches } from "./game";
+import { MUSIC_PICK } from "./sfxPicks";
+import { afterShows } from "./showHold";
 
-const TRACKS = { home: "/sounds/mu-home.mp3", lobby: "/sounds/mu-lobby.mp3", losers: "/sounds/mu-losers.mp3", end: "/sounds/mu-end.mp3" } as const;
+/* (the thinking music, while a clock runs, and sudden death's: the owner's picks, 2 Dec, data/voice/sounds.json; a
+   moment whose music isn't picked stays silent) */
+const TRACKS: Record<"home" | "lobby" | "losers" | "end" | "think" | "sudden", string | undefined> = { home: "/sounds/mu-home.mp3", lobby: "/sounds/mu-lobby.mp3", losers: "/sounds/mu-losers.mp3", end: "/sounds/mu-end.mp3",
+  think: MUSIC_PICK["mu-think"], sudden: MUSIC_PICK["mu-sudden"] };
 export type Track = keyof typeof TRACKS;
 const ok = () => typeof window !== "undefined" && typeof Audio !== "undefined" && soundIsHere();   // (no Audio: the simulator)
 
@@ -16,8 +22,9 @@ let track: HTMLAudioElement | null = null, trackName: Track | null = null, waiti
 /* the track the screen wants now, even while Music is off: turned back on, it starts again */
 let wanted: Track | null = null;
 const fx = () => getSettings().fx ?? 1;   // (the sounds-and-music slider: the music and the cue, not the MC)
-/* each track's own level (the owner, 2 Dec: the lobby's much lower than the rest, the end of the night low) */
-const LEVEL: Partial<Record<Track, number>> = { lobby: 0.45, end: 0.6 };
+/* each track's own level (the owner, 2 Dec: the lobby's much lower than the rest, the end of the night low; the thinking
+   music "really muchhhhhh lower", under everything; sudden death's tense and quiet) */
+const LEVEL: Partial<Record<Track, number>> = { lobby: 0.45, end: 0.6, think: 0.12, sudden: 0.3 };
 const musicLevel = () => getSettings().volume * fx() * 0.4 * (trackName ? LEVEL[trackName] ?? 1 : 1) * (speaking ? 0.3 : 1);
 /* an audio file and its level (an iPhone's goes through the page's mixer: lib/sound.ts mediaLevel) */
 const levels = new WeakMap<HTMLAudioElement, { set: (v: number) => void; v: number }>();
@@ -33,8 +40,9 @@ export function musicPlay(name: Track) {
   wanted = name;
   if (!ok() || !getSettings().music) { silence(); return; }
   if (trackName === name && track && !track.paused) return;
+  const src = TRACKS[name]; if (!src) { silence(); return; }
   /* (silence, not musicStop: that forgot the track wanted, so Sound turned back on in the lobby stayed quiet: 2 Dec) */
-  silence(); const a = audio(TRACKS[name], 0); a.loop = true; track = a; trackName = name;
+  silence(); const a = audio(src, 0); a.loop = true; track = a; trackName = name;
   a.play().then(() => fade(a, musicLevel(), 1500)).catch(() => { if (track === a) { track = null; trackName = null; waiting = name; } });
 }
 export function musicStop(name?: Track) {
@@ -52,13 +60,22 @@ const duck = () => { if (track) fade(track, musicLevel(), 300); if (cue) fade(cu
 /* ---- a piece played once over a moment (1 Dec: the kick-off show), louder than the background music, under the MC ---- */
 /* (the kick-off: the owner's pick, D: B's style with a quick start and a real ending, 8.5 s: 2 Dec; the lead change's
    twerk: the owner's pick, B, the playground chant over a trap beat, 4 s: data/voice/sounds.json, 2 Dec) */
-const CUES = { kickoff: "/sounds/mu-kickoff.d.mp3", twerk: "/sounds/mu-twerk.b.mp3" } as const;
+/* (and the night's moments, the owner's picks of 2 Dec: the leaderboard's, the winner's moment's, the standoff's,
+   half-time's, the last round's, the Comeback's montage's; each once, with its moment) */
+const CUES = { kickoff: MUSIC_PICK["mu-kickoff"], twerk: MUSIC_PICK["mu-twerk"], leaderboard: MUSIC_PICK["mu-leaderboard"], winner: MUSIC_PICK["mu-winner"],
+  standoff: MUSIC_PICK["mu-standoff"], halftime: MUSIC_PICK["mu-halftime"], lastround: MUSIC_PICK["mu-lastround"], comeback: MUSIC_PICK["mu-comeback"] };
+export type Cue = keyof typeof CUES;
 let cue: HTMLAudioElement | null = null;
 const cueLevel = () => Math.min(1, getSettings().volume * fx() * 0.7 * (speaking ? 0.45 : 1));
-export function cuePlay(name: keyof typeof CUES) {
-  if (!ok() || !getSettings().music) return;
+/* whether a moment has its music (picked, and Music on): the moment can then leave its other sounds out */
+export const cueOn = (name: Cue) => !!CUES[name] && getSettings().music;
+export function cuePlay(name: Cue) {
+  const src = CUES[name];
+  if (!ok() || !getSettings().music || !src) return;
   silence();
-  const a = audio(CUES[name], cueLevel()); cue = a;
+  /* (one piece at a time: the one before fades out) */
+  const was = cue; if (was) fade(was, 0, 250, () => was.pause());
+  const a = audio(src, cueLevel()); cue = a;
   a.onended = () => { if (cue === a) cue = null; };
   a.play().catch(() => { if (cue === a) cue = null; });
 }
@@ -74,7 +91,9 @@ function next() {
   said.push({ id, at: Date.now() }); if (said.length > 20) said.shift();
   const a = audio(`/voice/mc/${id}.mp3`, Math.min(1, getSettings().volume * 1.15)); cur = a;
   if (!speaking) { speaking = true; duck(); }
-  const after = () => { if (cur === a) { cur = null; setTimeout(next, 250); } };
+  /* (a roast, as it ends: the rimshot, the owner's pick, 2 Dec; the next line waits for it) */
+  const roast = (MC_POOLS.roast || []).includes(id) && hasPick("s-rimshot");
+  const after = () => { if (cur === a) { cur = null; if (roast) playSound("rimshot"); setTimeout(next, roast ? 1100 : 250); } };
   a.onended = after; a.onerror = after;
   a.play().catch(() => { cur = null; queue = []; speaking = false; duck(); });
 }
@@ -83,15 +102,34 @@ function next() {
 let heldUntil = 0;
 export const mcHold = (ms: number) => { heldUntil = Date.now() + ms; };
 /* say these lines, one after another, a beat after the moment (the moment's own sound first); wait: the screen's own
-   lines, which wait for a show over it */
-export function mcPlay(lines: string[], delay = 900, wait = false) {
+   lines, which wait for a show over it (2 Dec: any of the night's moments playing on this screen, lib/showHold.ts: the
+   leaderboard and the twerk, half-time, the last round, the Comeback's montage, the standoff, the Cocktail or Dish bar,
+   the winner's moment), and then come afterShow after it's gone, so a line is said when its screen is seen, never under
+   a moment it isn't about */
+export function mcPlay(lines: string[], delay = 900, wait = false, afterShow = delay) {
   if (!ok() || !getSettings().mc || !lines.length) return;
-  const go = () => { const w = heldUntil - Date.now(); if (wait && w > 0) { setTimeout(go, w + 300); return; }
-    queue.push(...lines); if (queue.length > 4) queue = queue.slice(-4); if (!cur) next(); };
-  setTimeout(go, delay);
+  const say = () => { queue.push(...lines); if (queue.length > 4) queue = queue.slice(-4); if (!cur) next(); };
+  const go = () => { const w = heldUntil - Date.now(); if (w > 0) { setTimeout(go, w + 300); return; } say(); };
+  if (!wait) { setTimeout(say, delay); return; }
+  const t0 = Date.now();
+  afterShows((saw) => setTimeout(go, saw ? afterShow : Math.max(0, delay - (Date.now() - t0))));
 }
-/* the clock reaches 10 seconds: "Ten seconds!", half the time (every question would be too much) */
-export function mcTen() { if (ok() && getSettings().mc && Math.random() < 0.5) mcPlay(["mc-ten-seconds"], 0); }   // (the dice only here: the simulator's bots share Math.random)
+/* the clock reaches 10 seconds: "Ten seconds!", half the time (every question would be too much); true when he says it */
+export function mcTen() { if (ok() && getSettings().mc && Math.random() < 0.5) { mcPlay(["mc-ten-seconds"], 0); return true; } return false; }   // (the dice only here: the simulator's bots share Math.random)
+/* the clock's last seconds, on the screen running the game (every setup): each whole second from 10 left, the tick
+   (the last 3, their own); "Ten seconds!" half the time as it passes 10, and then the ticks start after it, at 9 (2 Dec:
+   the line and the first tick landed at the same instant); the thinking music (bed: "think", or sudden death's) while
+   more than 11 seconds are left, gone before the tick takes over, at the reveal, and while the clock is paused */
+export function clockBeat(whole: number | null, last: number | null, bed: Track | null) {
+  if (whole === last) return;
+  const said = whole === 10 && last === 11 && mcTen();
+  if (whole != null && whole <= 10 && whole > 0 && !said) { try { Snd.tick(whole); } catch { /* no audio */ } }
+  const want = whole != null && whole > 11 ? bed : null;
+  if (want) { if (trackName !== want && wanted !== want) musicPlay(want); }
+  else if (wanted === "think" || wanted === "sudden" || trackName === "think" || trackName === "sudden") musicStop();
+}
+/* the MC has nothing left to say (the end music waits for his last line) */
+export const mcIdle = () => !cur && !queue.length;
 export function mcStop() { queue = []; const a = cur; cur = null; if (a) a.pause(); speaking = false; duck(); }
 
 /* the lobby's Sound button (1 Dec, the owner): all four together, the MC, the sounds and effects, the clock tick, the

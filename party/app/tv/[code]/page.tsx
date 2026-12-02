@@ -53,9 +53,8 @@ export default function TvRoom() {
   const [notNow, setNotNow] = useState(false);
   const status = room?.status;
   useEffect(() => { if (status && status !== "lobby") setNotNow(false); }, [status]);
-  /* the lobby: someone takes a seat (their face pops into the team), with a soft pop on the TV */
-  const seats = members.length, lastSeats = useRef(seats);
-  useEffect(() => { if (isTv && status === "lobby" && seats > lastSeats.current) Snd.soft(); lastSeats.current = seats; }, [seats, isTv, status]);
+  /* the lobby: someone takes a seat (their face pops into the team); its sound was removed by the owner (2 Dec, the
+     sounds page: "No need for this sound") */
   /* the laptop must not doze off mid-game */
   const awake = useWakeLock(isTv);
   /* the server's clock: the TV says how far its own is from it, in every update (16 Nov) */

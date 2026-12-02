@@ -7,7 +7,7 @@
 (MC: Correct! Mama would be proud.)
 8.50 answer | 4 | 1-0 |  | Lions +1 point | 
 9.50 ask | 5 | 1-0 |  | Lions +1 point | 
-(MC: Ding ding ding!)
+(MC: Yes! Take a bow!)
 11.25 answer | 6 | 1-1 |  | Owls +1 point | 
 12.00 answer | 6 | 1-1 |  |  | 
 14.00 answer | 6 | 1-1 |  | The host keeps the call. | 
@@ -19,6 +19,7 @@
 18.50 sayReveal | 9 | 1-1 | 0-0 |  | 
 19.25 sayReveal | 9 | 1-1 | 0-0 | The host keeps the call. | 
 20.25 sayQ | 10 | 1-1 | 0-0 | Nobody gets it. | 
+(MC: Wow. Total silence.)
 21.00 sayReveal | 10 | 1-1 | 0-0 | Nobody gets it. | 
 22.00 sayReveal | 10 | 1-1 | 0-0 |  | 
 25.50 sayReveal | 10 | 1-1 | 0-0 | The host keeps the call. | 
@@ -27,12 +28,13 @@
 28.25 sayQ | 12 | 1-1 | 0-0 | Nobody gets it. | 
 29.25 sayReveal | 12 | 1-1 | 0-0 | Nobody gets it. | 
 30.00 sayQ | 13 | 1-1 | 0-0 | Nobody gets it. | 
+(MC: Nobody. Not one. The question wins.)
 31.00 sayReveal | 13 | 1-1 | 0-0 | Nobody gets it. | 
 32.00 sayQ | 14 | 1-1 | 0-0 | Nobody gets it. | 
 32.75 sayReveal | 14 | 1-1 | 0-0 | Nobody gets it. | 
 33.75 sayReveal | 14 | 1-1 | 0-0 |  | 
 35.50 sayReveal | 14 | 1-1 | 0-1 | Call changed: ⁨Owls⁩ scores. | 
-(MC: That's a massacre! Plot twist! New leaders!)
+(MC: Game over. Did that hurt? It looked like it hurt. Oh, the tables have turned!)
 36.50 saySummary | 15 | 1-3 | 0-1 | Owls take leg 6. | 
 37.25 dishIntro | 16 | 1-3 | 0-0 | Owls take leg 6. | 
 38.25 dishQ | 17 | 1-3 | 0-0 | Owls take leg 6. | 
@@ -52,22 +54,22 @@
 65.25 dishReveal | 29 | 1-3 | 2-3 | Owls take number 5. | 
 66.00 dishReveal | 29 | 1-3 | 2-3 |  | 
 67.00 dishReveal | 29 | 1-3 | 3-2 | Call changed: Lions take it. | 
-(MC: That's a massacre!)
+(MC: Game over. Did that hurt? It looked like it hurt.)
 68.00 dishSummary | 30 | 3-3 | 3-2 | Call changed: Lions take it. | 
 (MC: Round two!)
 68.75 roundIntro | 31 | 3-3 |  | Call changed: Lions take it. | 
 69.75 ask | 32 | 3-3 |  | Call changed: Lions take it. | 
-(MC: Oh, the tables have turned!)
+(MC: Plot twist! New leaders!)
 71.50 answer | 33 | 4-3 |  | Lions +1 point | 
 72.50 answer | 33 | 4-3 |  |  | 
 73.25 steal | 34 | 3-3 |  | Owls steal a new question. | 
 (MC: Missed the steal. The point floats away into the night.)
 75.00 answer | 35 | 3-3 |  | Owls steal a new question. | 
 76.00 answer | 35 | 3-3 |  |  | 
-(MC: Oh, the tables have turned!)
+(MC: Plot twist! New leaders!)
 77.00 answer | 35 | 3-4 |  | Call changed: Owls +1 point. | 
 77.75 ask | 36 | 3-4 |  | Call changed: Owls +1 point. | 
-(MC: That's the one! Smooth. Very smooth.)
+(MC: Nailed it. Frame that answer.)
 79.50 answer | 37 | 3-5 |  | Owls +1 point | 
 80.50 answer | 37 | 3-5 |  |  | 
 81.50 roundScore | 38 | 3-5 |  |  | 
@@ -90,7 +92,7 @@
 98.50 foolWrite | 55 | 3-5 | 7-5 |  | 
 100.25 foolPick | 56 | 3-5 | 7-5 |  | 
 105.75 foolReveal | 57 | 3-5 | 7-5 |  | 
-(MC: That's a massacre!)
+(MC: Game over. Did that hurt? It looked like it hurt.)
 106.50 foolSummary | 58 | 5-5 | 7-5 |  | 
 107.50 stakesIntro | 59 | 5-5 | 0-0 |  | 
 108.50 stakesPick | 60 | 5-5 | 0-0 |  | 
@@ -99,11 +101,11 @@
 111.00 stakesPick | 62 | 8-8 | 3-3 |  | 
 113.75 stakesQ | 63 | 8-8 | 3-3 |  | 
 114.75 stakesReveal | 63 | 11-5 | 3-3 |  | 
-(MC: Plot twist! New leaders!)
+(MC: Oh, the tables have turned!)
 115.50 stakesPick | 64 | 11-5 | 6-0 |  | 
 116.50 stakesQ | 65 | 11-5 | 6-0 |  | 
 117.50 stakesReveal | 65 | 9-4 | 6-0 |  | 
 118.25 stakesSummary | 66 | 9-4 | 4--1 |  | 
-(MC: We have a new champion! You were great. Not good enough, but great. Thank you for playing Quiz Me, Baby! Good night!)
+(MC: Congratulations! You proud geek! You were great. Not good enough, but great. Thank you for playing Quiz Me, Baby! Good night!)
 119.25 final | 67 | 9-4 |  |  | 
 recap: {"margin":5,"sudden":false,"leadChanges":4,"steals":[0,1],"minis":[2,1],"chart":[[0,0],[0,0],[1,0],[1,1],[1,3],[3,3],[4,3],[3,3],[3,4],[3,5],[5,5],[8,8],[11,5],[9,4]],"segs":[{"label":"R1","pts":[[1,0],[1,1]]},{"label":"Don't Say the Same as Me","pts":[[1,3]]},{"label":"Guess the Cocktail or Dish","pts":[[3,3]]},{"label":"R2","pts":[[4,3],[3,3],[3,4],[3,5]]},{"label":"Fool Me Twice","pts":[[5,5]]},{"label":"Secret Stakes","pts":[[8,8],[11,5],[9,4]]}],"awards":[{"t":"Down to the wire","who":"Lions took the lead for good in Secret Stakes","team":0},{"t":"High roller, Secret Stakes","who":"Lions, won 2 Expert bets","team":0},{"t":"Best thief","who":"Owls, 1 steal","team":1},{"t":"Master chef, Cocktail or Dish","who":"Lions, 3 dishes","team":0},{"t":"Lie detector, Fool Me Twice","who":"Lions, found the truth 2 times","team":0},{"t":"Best bets, Secret Stakes","who":"Lions, +4 from their bets","team":0},{"spoon":true,"t":"Fooled the most, Fool Me Twice","who":"Owls, fell for 5 lies","team":1}]}

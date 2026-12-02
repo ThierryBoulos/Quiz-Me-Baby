@@ -19,6 +19,8 @@ import { createPortal } from "react-dom";
 import { useNoTv, usePhoneMoments } from "./NoTv";
 import { motionOff } from "./Marquee";
 import { OpeningHold } from "./Opening";
+import { useShowsClear } from "@/lib/showHold";
+import { titleSound } from "@/lib/sound";
 import { Mascot, MascotParade, mascotOf, useMascot, useMascotPicks } from "./Mascot";
 import { MomentLayer, type Moment } from "./Moments";
 import { withThemes } from "./gameCheers";
@@ -66,7 +68,7 @@ export function PhoneMoments2({ pub }: { pub: Pub }) {
   /* (with no TV, the Cocktail or Dish's cocktail bar flies every team's points into the header itself: components/DishBar.tsx, 2 Dec) */
   const dishBar = useNoTv() && pub.screen === "dishSummary";
   /* a game's opening: a round's intro (the spotlights), a mini-game's (the curtains) */
-  const open = pub.paused ? null : pub.screen === "roundIntro" ? "lights" : /Intro$/.test(pub.screen) && pub.mini ? "curtains" : null;
+  const open = pub.paused || pub.intro ? null : pub.screen === "roundIntro" ? "lights" : /Intro$/.test(pub.screen) && pub.mini ? "curtains" : null;
   return (<>{open && <PhoneOpening kind={open} key={"op" + key} />}{mine != null && !dishBar && <PhoneRide v={pub.teams[mine]?.score} sel={`.hud.phone [data-score="${mine}"]`} color={MANY_COLORS[mine]} />}<PhoneStage>
     <MomentLayer id={"pmo" + key} m={m} fast={m?.k === "steal"} />
     <MascotParade game={withThemes(gameOf2(pub), pub)} walkers={w.map((t) => ({ t, kind: t ? k1 : k0, color: MANY_COLORS[t] }))} on={w.length > 0} big first={1600} narrow={1280 / 2.2} key={"pwalk" + key} />
@@ -89,8 +91,8 @@ export function PhoneMomentsMany({ pub }: { pub: PubMany }) {
   const v = mine == null ? null : inGame ? g!.pts[mine] : pub.teams[mine]?.score;
   /* (with no TV, the Cocktail or Dish's cocktail bar flies every team's points into the header itself: components/DishBar.tsx, 2 Dec) */
   const dishBar = useNoTv() && pub.screen === "summary" && g?.key === "dish";
-  const open = pub.paused || pub.screen !== "intro" || !g ? null : g.key === "quiz" ? "lights" : "curtains";
-  return (<>{open && <PhoneOpening kind={open} key={"op" + key} />}{mine != null && !dishBar && <PhoneRide key={inGame ? "g" + (g?.key ?? "") : "n"} v={v} sel={`.hud.phone [data-pscore="${mine}"]`} color={pub.teams[mine]?.color ?? MANY_COLORS[mine]} />}<PhoneStage>
+  const open = pub.paused || pub.intro || pub.screen !== "intro" || !g ? null : g.key === "quiz" ? "lights" : "curtains";
+  return (<>{open && <PhoneOpening kind={open} quiet={g?.key === "sudden"} key={"op" + key} />}{mine != null && !dishBar && <PhoneRide key={inGame ? "g" + (g?.key ?? "") : "n"} v={v} sel={`.hud.phone [data-pscore="${mine}"]`} color={pub.teams[mine]?.color ?? MANY_COLORS[mine]} />}<PhoneStage>
     <MomentLayer id={"pmo" + key} m={momentMany(pub)} />
     <MascotParade game={g ? (g.key === "quiz" ? (pub.theme ? "t:" + pub.theme : null) : withThemes(g.key, pub)) : null}
       walkers={w.map((t) => ({ t: t.i, kind: mascotOf(picks, t.i), color: t.color }))} on={w.length > 0} big first={1600} narrow={1280 / 2.2} key={"pwalk" + key} />
@@ -150,16 +152,18 @@ export function PhoneRide({ v, sel, hold = 1400, color }: { v: number | null | u
 
 /* ---- a game opens, no TV: the TV's opening (components/Opening.tsx), over the phone's screen from under its top bar,
    quicker; once, as the intro comes up. Motion off: nothing ---- */
-export function PhoneOpening({ kind }: { kind: "curtains" | "lights" }) {
+export function PhoneOpening({ kind, quiet }: { kind: "curtains" | "lights"; quiet?: boolean }) {
   const noTv = useNoTv(), [top, setTop] = useState<number | null>(null);
-  /* (it waits while something covers the screen: the last round, 2 Dec) */
-  const hold = useContext(OpeningHold), done = useRef(false);
+  /* (it waits while something covers the screen: the last round, 2 Dec; and the night's moments, the leaderboard and
+     the rest, with its title's sound as it's seen: lib/showHold.ts, components/Opening.tsx) */
+  const hold = useContext(OpeningHold), done = useRef(false), clear = useShowsClear(null);
   useEffect(() => {
-    if (!noTv || motionOff() || hold || done.current) return;
-    done.current = true;
+    if (!noTv || hold || !clear || done.current) return;
+    done.current = true; if (!quiet) titleSound(kind);
+    if (motionOff()) return;
     const side = document.querySelector(".screen .side")?.getBoundingClientRect(), hud = document.querySelector(".hud.phone")?.getBoundingClientRect();
     setTop(Math.round(side && side.height < window.innerHeight * 0.6 ? side.bottom : hud?.bottom ?? 0));
-  }, [hold]);   // eslint-disable-line react-hooks/exhaustive-deps
+  }, [hold, clear]);   // eslint-disable-line react-hooks/exhaustive-deps
   const up = top != null;
   useEffect(() => { if (!up) return; const t = window.setTimeout(() => setTop(null), kind === "curtains" ? 1800 : 3500); return () => clearTimeout(t); }, [up]);   // eslint-disable-line react-hooks/exhaustive-deps
   if (top == null || typeof document === "undefined") return null;

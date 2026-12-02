@@ -363,7 +363,11 @@ export function FoolShowStage({ rev, teams, tv, onDone }: { rev: FoolRev; teams:
   const { steps, ms } = foolShow(rev), [i, setI] = useState(0);
   useEffect(() => {
     /* (the truth comes up to a trumpet call: on the TV, and with no TV on the phone running the game: lib/sound) */
-    const ts = steps.map((s, j) => window.setTimeout(() => { setI(j); if (s.kind === "truth") playSound("trumpet"); }, s.at * 1000)); ts.push(window.setTimeout(onDone, ms));
+    /* (2 Dec, the owner's picks: each card after the first flips up with its own sound (the first comes with the
+       drumroll); each lie's stamp, LIE!, with its own) */
+    const ts = steps.map((s, j) => window.setTimeout(() => { setI(j); if (s.kind === "truth") playSound("trumpet"); else if (j > 0) playSound("reveal"); }, s.at * 1000));
+    steps.forEach((s) => { if (s.kind === "lie") ts.push(window.setTimeout(() => playSound("lie"), (s.at + (FC_IN + (rev.fooled[s.ks[0]] || []).length * FC_PICK + 0.1) * s.sp) * 1000)); });
+    ts.push(window.setTimeout(onDone, ms));
     return () => ts.forEach(clearTimeout);
   }, []);   // eslint-disable-line react-hooks/exhaustive-deps
   const s = steps[i]; if (!s) return null;

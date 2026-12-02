@@ -8,7 +8,7 @@
    One piece for every setup: the TV (components/TvGame.tsx, components/many/TvMany.tsx) and the phones
    (components/PhoneGame.tsx, components/many/PhoneMany.tsx) each tell it what screen is up and the totals. */
 import { nextMc } from "@/lib/mcLines";
-import { mcPlay } from "@/lib/mcVoice";
+import { cueOn, cuePlay, mcPlay } from "@/lib/mcVoice";
 import { useShowOn } from "@/lib/showHold";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
@@ -122,9 +122,18 @@ export function LeaderboardBoard({ rows, phone }: { rows: LbRow[]; phone?: boole
 /* the MC on the team at the bottom, once the rows have settled (1 Dec: data/voice/mc-lines.json, the leaderboard's lines);
    with 3 teams or more, sometimes the line about the middle of the table */
 const lbSaid: string[] = [];
-function useLastPlaceLine(playing: boolean, n: number) {
-  useEffect(() => { if (!playing) return;
-    const id = nextMc(n > 2 && Math.random() < 0.25 ? "lastPlaceMany" : "lastPlace", () => lbSaid, Math.random); if (id) mcPlay([id], 3600); }, [playing]);   // eslint-disable-line react-hooks/exhaustive-deps
+function useLastPlaceLine(playing: boolean, rows: LbRow[] | null) {
+  useEffect(() => { if (!playing || !rows) return;
+    /* (not when every team is tied: there's no last place, 2 Dec) */
+    if (rows.every((r) => r.score === rows[0].score)) return;
+    /* (after the crown has dropped, 3.6 s, and with the leaderboard's music after its hit there, in the gap it leaves at
+       4.3 s: 2 Dec, the sound map) */
+    const id = nextMc(rows.length > 2 && Math.random() < 0.25 ? "lastPlaceMany" : "lastPlace", () => lbSaid, Math.random); if (id) mcPlay([id], 4300); }, [playing]);   // eslint-disable-line react-hooks/exhaustive-deps
+}
+/* the board's sound (2 Dec): the owner's leaderboard music, made for its 7.6 s (with Music on); with Music off, the
+   owner's "shuffle" as the rows swap places (2.2 s): the two would play on top of each other */
+function useBoardSound(playing: boolean) {
+  useEffect(() => { if (!playing) return; if (cueOn("leaderboard")) cuePlay("leaderboard"); else { try { Snd.shuffle(2.2); } catch { /* no audio */ } } }, [playing]);
 }
 
 /* the TV: over the whole stage while it plays */
@@ -133,8 +142,8 @@ export function LeaderboardTv({ rows }: { rows: LbRow[] | null }) {
   useEffect(() => { setStage((anchor.current?.closest(".tv-stage") as HTMLElement | null) ?? null); }, []);
   /* ("Shuffle and ding", the owner's pick, 30 Nov: the ticks as the rows swap, at 2.2 s, the bell as the leader settles) */
   const playing = !!rows;
-  useEffect(() => { if (playing) { try { Snd.shuffle(2.2); } catch { /* no audio */ } } }, [playing]);
-  useLastPlaceLine(playing, rows?.length ?? 0);
+  useBoardSound(playing);
+  useLastPlaceLine(playing, rows);
   /* (then, when a new team has taken first place, the twerk: components/LeadTwerk.tsx) */
   const tw = useTwerkNow(rows, LB_MS);
   useTwerkSound(tw);
@@ -148,8 +157,8 @@ export function LeaderboardPhone({ rows }: { rows: LbRow[] | null }) {
   const noTv = useNoTv();
   /* (no TV: the TV's "Shuffle and ding" on the phone running the game; lib/sound keeps the others quiet) */
   const playing = noTv && !!rows;
-  useEffect(() => { if (playing) { try { Snd.shuffle(2.2); } catch { /* no audio */ } } }, [playing]);
-  useLastPlaceLine(playing, rows?.length ?? 0);
+  useBoardSound(playing);
+  useLastPlaceLine(playing, rows);
   /* (then the twerk on a lead change: with no TV, the whole screen, its sound on the phone running the game; with a TV,
      still "Look at the TV") */
   const tw = useTwerkNow(rows, LB_MS);

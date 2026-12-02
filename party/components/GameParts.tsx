@@ -515,15 +515,15 @@ function rules(pub: Pub): { text: string; warn?: boolean }[] {
 }
 /* a game's intro, every setup (27 Nov, the merge): the small heading, the title, the gold band (its first part in gold,
    the rest after a dot) and the rules card. compact: the TV's Majority Rules intro, which shares the screen with the QR */
-export function IntroFrame({ tv, compact, head, title, band, rules: R, opening = "curtain" }: { tv: boolean; compact?: boolean; head?: ReactNode; title: ReactNode; band: ReactNode[]; rules: { text: ReactNode; warn?: boolean }[]; opening?: "curtain" | "lights" }) {
+export function IntroFrame({ tv, compact, head, title, band, rules: R, opening = "curtain", quiet }: { tv: boolean; compact?: boolean; head?: ReactNode; title: ReactNode; band: ReactNode[]; rules: { text: ReactNode; warn?: boolean }[]; opening?: "curtain" | "lights"; quiet?: boolean }) {
   const fs = tv ? 15 : 11;
   return (
     <div className={"flex flex-col items-center text-center w-full " + (tv && !compact ? "gap-5" : "gap-4")}>
       {head}
       {/* (the TV: a mini-game opens with the curtains; 3 to 8 teams' rounds with the spotlights and the marquee:
           components/Opening, 28 Nov) */}
-      {tv && opening === "lights" && typeof title === "string" ? <><Spotlights /><MarqueeTitle text={title} style={{ fontSize: compact ? 64 : title.length > 16 ? 72 : 88 }} /></>
-        : <>{tv && <Curtains />}<h1 className={"display" + (tv ? " slam" : "")} style={{ fontSize: tv ? (compact ? 64 : 88) : 44 }}>{title}</h1></>}
+      {tv && opening === "lights" && typeof title === "string" ? <><Spotlights quiet={quiet} /><MarqueeTitle text={title} style={{ fontSize: compact ? 64 : title.length > 16 ? 72 : 88 }} /></>
+        : <>{tv && <Curtains quiet={quiet} />}<h1 className={"display" + (tv ? " slam" : "")} style={{ fontSize: tv ? (compact ? 64 : 88) : 44 }}>{title}</h1></>}
       <div className={"mini-band " + (tv ? "" : "sm")}>
         {band.map((b, i) => i === 0 ? <span key={i} className="eyebrow" style={{ color: "var(--color-gold)", fontSize: fs }}>{b}</span>
           : <Fragment key={i}><span className="sep text-[var(--color-ink-3)]">·</span><span className="eyebrow" style={{ fontSize: fs }}>{b}</span></Fragment>)}

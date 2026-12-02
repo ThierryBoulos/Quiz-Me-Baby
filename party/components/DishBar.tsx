@@ -25,7 +25,7 @@ import { dishPlan, setDishHold, type DishPlan } from "@/lib/dishBar";
 import { MANY_COLORS } from "@/lib/many/logic";
 import type { PubMany } from "@/lib/many/view";
 import type { Pub } from "@/lib/game";
-import { playSound } from "@/lib/sound";
+import { hush, playSound, Snd } from "@/lib/sound";
 import { useRevealHold } from "./WatchTv";
 import { useShowOn } from "@/lib/showHold";
 import { useUnderHeader } from "./NoTv";
@@ -133,10 +133,16 @@ export function DishBar({ d, upright, me, hold, sound, sky, aim: aimAt }: { d: D
   /* the TV: the last place on the left, the winner on the right; upright: the winner on top */
   const order = T.map((_, t) => t).sort((a, b) => (upright ? d.places[a] - d.places[b] : d.places[b] - d.places[a]) || (upright ? a - b : b - a));
   /* the pours' sound, where the game's sounds play: one long pour while the glasses fill */
+  /* (2 Dec, the sound map: the result's "game won" as the winner comes up in the spotlight, not under the pours; the
+     points' chime as the winner's points land in the header, not 2 s before: the game's own are left out meanwhile) */
   useEffect(() => {
-    if (!sound || still) return;
+    if (!sound) return;
+    if (still) { playSound("win"); return; }
     const top = Math.max(1, ...d.got), long = top * P.beat, ts: number[] = [];
     for (let s = 0; s < long; s += 1.2) ts.push(window.setTimeout(() => playSound("pour"), (P.start + s) * 1000));
+    hush(["s-point"], P.end * 1000);
+    ts.push(window.setTimeout(() => playSound("win"), P.win * 1000));
+    if (d.award.some((a) => a > 0)) ts.push(window.setTimeout(() => { try { Snd.point(true); } catch { /* no audio */ } }, P.winLand * 1000));
     return () => ts.forEach(clearTimeout);
   }, [sound, still]);   // eslint-disable-line react-hooks/exhaustive-deps
   /* the header's totals wait while the points are in the air, each rolling up as its own land (lib/dishBar.ts) */

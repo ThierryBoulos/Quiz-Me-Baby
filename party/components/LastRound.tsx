@@ -21,7 +21,7 @@ import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties
 import { createPortal } from "react-dom";
 import { Mascot, mascotOf, useMascotPicks } from "./Mascot";
 import { motionOff } from "./Marquee";
-import { mcPlay } from "@/lib/mcVoice";
+import { cuePlay, mcPlay } from "@/lib/mcVoice";
 import { Snd } from "@/lib/sound";
 import { useUnderHeader } from "./NoTv";
 
@@ -59,7 +59,10 @@ function useLastRoundSound(on = true) {
   useEffect(() => {
     if (done.current || !on) return; done.current = true;
     const still = motionOff();
-    mcPlay(["mc-the-last-round"], still ? 300 : LR_BOOM + 100);
+    /* (2 Dec: its music, the owner's pick C, from the start, under the fuse; the bang as it blows, 3.3 s; "The last
+       round!" a beat after the bang, not under it) */
+    cuePlay("lastround");
+    mcPlay(["mc-the-last-round"], still ? 300 : LR_BOOM + 600);
     if (!still) window.setTimeout(() => { try { Snd.bang(); } catch { /* no audio */ } }, LR_BOOM);
   }, []);   // eslint-disable-line react-hooks/exhaustive-deps
 }

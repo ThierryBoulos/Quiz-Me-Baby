@@ -13,7 +13,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import { Mascot } from "./Mascot";
 import { motionOff } from "./Marquee";
-import { playSound } from "@/lib/sound";
+import { hush, playSound } from "@/lib/sound";
 
 export type Moment = { k: "none" } | { k: "all" } | { k: "steal"; thief: { kind: number; color: string }; victim: { kind: number; color: string } };
 
@@ -59,8 +59,10 @@ export function MomentLayer({ m, id, at = 0.9, fast }: { m: Moment | null; id: s
        the owner) */
     if (!rolling.current) setOn(false);
     setGone(false);
-    /* (a steal's sound, "Sneaky": the owner's pick, 30 Nov; with the thief, or on its own with motion off) */
-    const snd = m?.k === "steal" ? window.setTimeout(() => playSound("sneaky"), at * 1000) : 0;
+    /* (a steal's sound, "Sneaky": the owner's pick, 30 Nov; with the thief, or on its own with motion off. The tumbleweed's
+       and the confetti's: the owner's picks, 2 Dec. The thief's sound is the steal's whole show: the points' chime,
+       which would land in the middle of it, isn't played; a tumbleweed after a WRONG stamp is quiet: lib/sound.ts) */
+    const snd = m ? window.setTimeout(() => { if (m.k === "steal") { hush(["s-point"], 3000); playSound("sneaky"); } else playSound(m.k === "none" ? "nobody" : "everybody"); }, at * 1000) : 0;
     if (!m || motionOff()) return () => clearTimeout(snd);
     /* (the thief: the other mascot's face falls the moment its star goes, a little under half way) */
     const a = window.setTimeout(() => {

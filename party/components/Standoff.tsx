@@ -15,7 +15,7 @@
 import { createElement, useLayoutEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Mascot, MascotPicks, mascotOf, useMascotPicks } from "./Mascot";
-import { mcPlay } from "@/lib/mcVoice";
+import { cuePlay, mcPlay } from "@/lib/mcVoice";
 import { MC_MADE } from "@/lib/mcMade";
 import { useShowOn } from "@/lib/showHold";
 
@@ -44,7 +44,9 @@ export function useStandoff(id: string | null | undefined, on: boolean) {
 /* the MC's line, by how many are tied (a line not made yet is skipped) */
 const townLine = (k: number) => (k <= 2 ? "mc-town-both" : k === 3 ? "mc-town-three" : "mc-town-all");
 function useStandoffSound(k: number, on = true) {
-  useLayoutEffect(() => { const id = townLine(k); if (on && MC_MADE[id]) mcPlay([id], 200); }, []);   // eslint-disable-line react-hooks/exhaustive-deps
+  /* (its music, the owner's pick A, 2 Dec, from the start; the game's sudden-death line waits for the standoff to end,
+     components/McVoice.tsx) */
+  useLayoutEffect(() => { if (!on) return; cuePlay("standoff"); const id = townLine(k); if (MC_MADE[id]) mcPlay([id], 200); }, []);   // eslint-disable-line react-hooks/exhaustive-deps
 }
 
 /* ---- the drawing: sizes in cqw of the screen it fills (a TV is 56.25cqw tall); every spot worked out here ---- */

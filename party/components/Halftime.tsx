@@ -22,7 +22,7 @@ import { MASCOT_COUNT, Mascot, MascotPicks, mascotOf, useMascotPicks } from "./M
 import { motionOff } from "./Marquee";
 import { OpeningHold } from "./Opening";
 import { lbLeft } from "./Leaderboard";
-import { mcPlay } from "@/lib/mcVoice";
+import { cuePlay, mcPlay } from "@/lib/mcVoice";
 import { MC_MADE } from "@/lib/mcMade";
 import { useShowOn } from "@/lib/showHold";
 import { HT_MS, type HtWhen } from "@/lib/halftime";
@@ -127,6 +127,8 @@ export function Halftime({ teams, phone, at }: { teams: HtTeam[]; phone?: boolea
    is made; gone with it when it's skipped */
 function useHalftimeSound() {
   useEffect(() => {
+    /* (its music, the owner's pick C, 2 Dec: from the start; it comes in at about 2.2 s, as the glass splashes) */
+    cuePlay("halftime");
     const say = (line: string, ms: number) => window.setTimeout(() => { if (MC_MADE[line]) mcPlay([line], 0); }, ms);
     const a = say(MC_A, 3600), b = say(MC_B, 7400);
     return () => { clearTimeout(a); clearTimeout(b); };

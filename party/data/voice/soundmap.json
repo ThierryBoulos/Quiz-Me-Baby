@@ -1,5 +1,5 @@
 {
- "about": "The night, moment by moment, and what plays on each layer: music, effects, the clock tick and the MC. 'today' is what the game does now, read from the code; 'picked' is what the owner has picked (data/voice/sounds.json) or what's written for the MC (data/voice/mc-lines.json) that belongs to the moment and is not wired in yet. Times (t) are seconds from the moment's start; null means it happens when something else does (said in 'when'). Where it plays: with a TV, every sound is on the TV; with no TV, on the phone running the game only, every other phone stays quiet. Today every effect is a built-in tone the browser makes (no sound files); the music and the MC are sound files. The MC never talks over himself: his lines queue, a quarter of a second apart (at most 4 waiting), so a late line is pushed later rather than overlapping. Each MC line is said 0.9 s after its moment (4.5 s on the final screen), unless the moment says otherwise. The music dips to 30% (a one-off piece to 45%) while the MC speaks. Levels: the MC at 115% of the volume; the music at 40% (the lobby 45% of that, the end 60%); a one-off piece at 70%. 'made' says whether the line's sound file exists (party/public/voice/mc/<id>.mp3); a line from a list that isn't made is skipped. Built by hand from the code on 2 Dec 2026 (docs/SOUND-MAP.md says how to read it).",
+ "about": "The night, moment by moment, and what plays on each layer: music, effects, the clock tick and the MC. 'today' is what the game does now, read from the code; 'picked' is what the owner has picked (data/voice/sounds.json) or what's written for the MC (data/voice/mc-lines.json) that belongs to the moment and is not wired in yet. Times (t) are seconds from the moment's start; null means it happens when something else does (said in 'when'). Where it plays: with a TV, every sound is on the TV; with no TV, on the phone running the game only, every other phone stays quiet. Since the evening of 2 Dec the owner's picked sounds are in: every effect with a pick plays its file (party/public/sounds/<id>.<option>.mp3, lib/sfxPicks.ts), through the same mixer as the rest; a built-in tone only where nothing is picked; a removed sound plays nothing. 'fixed' lists the clashes put right that evening. The MC never talks over himself: his lines queue, a quarter of a second apart (at most 4 waiting), so a late line is pushed later rather than overlapping. Each MC line is said a beat after its screen is seen (0.9 s, later where the screen has its own sound: the times are in each moment), and never under one of the night's moments (the leaderboard, half-time...): it waits for it to go. The music dips to 30% (a one-off piece to 45%) while the MC speaks. Levels: the MC at 115% of the volume; the music at 40% (the lobby 45% of that, the end 60%); a one-off piece at 70%. 'made' says whether the line's sound file exists (party/public/voice/mc/<id>.mp3); a line from a list that isn't made is skipped. Built by hand from the code on 2 Dec 2026 (docs/SOUND-MAP.md says how to read it).",
  "built": "2026-12-02",
  "moments": [
   {
@@ -103,15 +103,7 @@
      ]
     },
     "effects": {
-     "today": [
-      {
-       "t": null,
-       "sound": "soft",
-       "what": "A soft tap (built-in tone) each time a player takes a seat on a team.",
-       "when": "a player joins a team",
-       "where": "the TV only; nothing with no TV"
-      }
-     ],
+     "today": [],
      "picked": [
       {
        "id": "m-hello",
@@ -121,7 +113,7 @@
        "option": "c",
        "file": "party/public/sounds/m-hello.c.mp3",
        "secs": 1.62,
-       "status": "picked, not wired in yet",
+       "status": "picked, not wired in yet: a mascot's or the crowd's sound lands on a moment that already has its sound and the MC; where each goes, and how rarely, is for the owner to pick (one idea at a time)",
        "use": "once in the lobby, when the second team joins (the owner, 2 Dec)",
        "owner_note": "play it once in the lobby... when the second teamjoins only (2 Dec)",
        "replaces": "new"
@@ -134,7 +126,7 @@
        "option": "b",
        "file": "party/public/sounds/m-snore.b.mp3",
        "secs": 1.49,
-       "status": "picked, not wired in yet",
+       "status": "picked, not wired in yet: a mascot's or the crowd's sound lands on a moment that already has its sound and the MC; where each goes, and how rarely, is for the owner to pick (one idea at a time)",
        "replaces": "new"
       },
       {
@@ -142,7 +134,7 @@
        "name": "A player joins",
        "kind": "effect",
        "when": "The lobby: a player joins a team.",
-       "status": "removed by the owner: no sound here",
+       "status": "removed by the owner: nothing plays",
        "owner_note": "No need.., for this sound (2 Dec)",
        "replaces": "new"
       },
@@ -154,7 +146,7 @@
        "option": "d",
        "file": "party/public/sounds/s-soft.d.mp3",
        "secs": 0.37,
-       "status": "picked, not wired in yet",
+       "status": "wired in",
        "owner_note": "A but softer... (2 Dec)",
        "replaces": "soft"
       }
@@ -316,11 +308,13 @@
     }
    },
    "clashes": [
-    "A lobby line that is still being said when Start is tapped is not cut off: the kick-off's \"Are you ready to Quiz Me, Baby?!\" waits for it to finish, so it can come late, after the roll call has started (the lines are up to 5 s long).",
-    "With no TV, the phone running the game plays the lobby music and lines; if that phone opens How to Play, they keep going under the rules (see How to Play)."
+    "A lobby line that is still being said when Start is tapped is not cut off: the kick-off's \"Are you ready to Quiz Me, Baby?!\" waits for it to finish, so it can come late, after the roll call has started (the lines are up to 5 s long)."
    ],
    "notes": "The lobby music stops (fades out over 0.8 s) the moment the night starts. The Sound button on the TV's lobby turns the MC, the sounds, the tick and the music on or off together.",
-   "order": 2
+   "order": 2,
+   "fixed": [
+    "The soft tap as a player joins is gone: the owner removed that sound (s-join)."
+   ]
   },
   {
    "id": "how-to-play",
@@ -339,7 +333,7 @@
      "today": [
       {
        "t": 0.0,
-       "what": "Nothing of its own. With a TV, the lobby music and the lobby lines carry on, on the TV. With no TV, they carry on on the phone running the game, under the rules if that is the phone reading them."
+       "what": "Nothing. With no TV, the phone running the game stops its lobby music and lines while it reads the rules; they start again when it goes back to the lobby. With a TV, the lobby music is on the TV, not the phone reading the rules."
       }
      ],
      "picked": []
@@ -357,11 +351,12 @@
      "picked": []
     }
    },
-   "clashes": [
-    "The research recommendation was no music under the rules. With a TV the music is on the TV, not the phone reading the rules; with no TV, the phone running the game keeps its lobby music and lobby lines going while its owner reads the rules."
-   ],
+   "clashes": [],
    "notes": "The rules are the owner's own words (components/Rules.tsx); nothing is said or played for them.",
-   "order": 3
+   "order": 3,
+   "fixed": [
+    "No music under the rules: with no TV, the phone running the game stops its lobby music and lines while How to Play is open."
+   ]
   },
   {
    "id": "kickoff",
@@ -418,26 +413,19 @@
        "option": "d",
        "file": "party/public/sounds/mu-kickoff.d.mp3",
        "secs": 8.65,
-       "status": "picked, wired in"
+       "status": "wired in"
       }
      ]
     },
     "effects": {
-     "today": [
-      {
-       "t": 0.0,
-       "sound": "stab",
-       "what": "2 teams: the first game's title sound, \"Game-show stab\" (built-in tone, about 1.6 s), plays the moment Start is tapped, because the first game's title screen is already there under the kick-off. 3 to 8 teams: nothing (unsure: the stab only plays when the screen changes, and it doesn't here).",
-       "setups": "2 teams"
-      }
-     ],
+     "today": [],
      "picked": [
       {
        "id": "s-start",
        "name": "The game starts",
        "kind": "effect",
        "when": "The host taps Start.",
-       "status": "removed by the owner: no sound here",
+       "status": "removed by the owner: nothing plays",
        "owner_note": "I dont think we need this sound anymore since we have the kick-off show music. so remove (2 Dec)",
        "replaces": "new"
       }
@@ -480,12 +468,14 @@
     }
    },
    "clashes": [
-    "2 teams: the first game's title stab and the kick-off music start together at 0 s (within about 100 to 300 ms). The stab belongs to the first game's title, which nobody sees until Let's go.",
     "\"Let's go!\" starts at 4.55 s, 150 ms after the music's big brass hit and the sign slam (4.4 s). The music dips under the MC, so the hit loses some of its punch.",
     "\"Are you ready…\" runs 0.4 to 4.0 s, under the roll call: fine. If a lobby line was still being said at Start, it comes after that line instead (see the lobby)."
    ],
    "notes": "With a TV: on the TV. With no TV: on every phone, the whole screen, but the sound only on the phone running the game. The night's welcome line waits for Let's go.",
-   "order": 4
+   "order": 4,
+   "fixed": [
+    "The first game's title sound no longer plays at Start under the kick-off (2 teams): it plays when the first game's opening is seen, after Let's go."
+   ]
   },
   {
    "id": "night-plan",
@@ -518,7 +508,7 @@
     }
    },
    "clashes": [],
-   "notes": "Silent today. 2 teams: the first game's title stab has already played (at Start, under the kick-off). The MC says nothing until Let's go.",
+   "notes": "Silent. The MC says nothing until Let's go.",
    "order": 5
   },
   {
@@ -553,9 +543,10 @@
     "effects": {
      "today": [
       {
-       "t": null,
-       "sound": "stab",
-       "what": "No title sound here: with 2 teams it played at Start, under the kick-off; with 3 to 8 teams none plays for the first game (unsure)."
+       "t": 0.0,
+       "sound": "open",
+       "what": "The show's opening sting (the owner's pick s-open A, 3.4 s), in place of the title's sound, as the opening plays (the spotlights or the curtains); the first game only.",
+       "file": "party/public/sounds/s-open.a.mp3"
       }
      ],
      "picked": [
@@ -567,7 +558,7 @@
        "option": "a",
        "file": "party/public/sounds/s-open.a.mp3",
        "secs": 3.4,
-       "status": "picked, not wired in yet",
+       "status": "wired in",
        "use": "right before the MC line welcoming the game, overlapping by milliseconds (the owner, 2 Dec)",
        "owner_note": "This should come directly before an MC LINE welcoming the game! Overlapping by milliseconds. Remember this. (2 Dec)",
        "replaces": "jingle"
@@ -580,7 +571,7 @@
        "option": "i",
        "file": "party/public/sounds/s-stab.i.mp3",
        "secs": 2.72,
-       "status": "picked, not wired in yet",
+       "status": "wired in",
        "owner_note": "be more creative, dont think we need drumrolls... (2 Dec)",
        "replaces": "stab"
       },
@@ -592,7 +583,7 @@
        "option": "a",
        "file": "party/public/sounds/s-spotlight.a.mp3",
        "secs": 2.48,
-       "status": "picked, not wired in yet",
+       "status": "wired in",
        "owner_note": "this will come before S2? (2 Dec)",
        "replaces": "new"
       },
@@ -601,7 +592,7 @@
        "name": "Curtains open",
        "kind": "effect",
        "when": "A mini-game opens: the red curtains part.",
-       "status": "removed by the owner: no sound here",
+       "status": "removed by the owner: nothing plays",
        "owner_note": "Clashes with S3? No need for this sound at all (2 Dec)",
        "replaces": "new"
       }
@@ -614,9 +605,9 @@
     "mc": {
      "today": [
       {
-       "t": 0.9,
+       "t": 3.0,
        "pool": "start",
-       "conditions": "Once a night, the first time a game opens after Let's go: one of the welcomes.",
+       "conditions": "Once a night, the first time a game opens after Let's go: one of the welcomes, as the opening sting ends (3 s: \"overlapping by milliseconds\").",
        "lines": [
         {
          "id": "mc-welcome-to-quiz-me-baby",
@@ -649,7 +640,7 @@
          "secs": 3.94
         }
        ],
-       "when": "0.9 s after Let's go"
+       "when": "3 s after Let's go"
       },
       {
        "t": null,
@@ -1049,11 +1040,14 @@
     }
    },
    "clashes": [
-    "The welcome starts at 0.9 s, while the spotlights sweep in. The welcomes are 4 to 7.5 s long, so \"Round one!\" comes at about 5 to 9 s, after the title has finished lighting up (1.9 s), not as it lights up.",
-    "The owner's pick s-open (\"right before the MC line welcoming the game, overlapping by milliseconds\") is not wired in; today there is no sound under the welcome."
+    "The welcomes are 4 to 7.5 s long, so \"Round one!\" comes at about 7 to 11 s, well after the title has lit up."
    ],
    "notes": "The spotlights, curtains and marquee are on the TV only; with no TV the phones show the title as before. A losers-pick night opens on the losers pick instead (see the losers pick).",
-   "order": 6
+   "order": 6,
+   "fixed": [
+    "The owner's s-open is wired in: the first game's opening plays it, and the welcome comes as it ends.",
+    "3 to 8 teams now have a sound for the first game (the sting), as 2 teams do."
+   ]
   },
   {
    "id": "question",
@@ -1077,7 +1071,14 @@
    ],
    "layers": {
     "music": {
-     "today": [],
+     "today": [
+      {
+       "t": 0.0,
+       "what": "The thinking music (the owner's pick mu-think A, 60 s, loops), very quiet (12% of the music level, a quarter of the lobby's), fading in over 1.5 s while the clock runs; it fades out as 11 seconds are left (gone before the tick at 10), when the clock is paused, and at the reveal; it dips while the MC speaks.",
+       "file": "party/public/sounds/mu-think.a.mp3",
+       "secs": 60.03
+      }
+     ],
      "picked": [
       {
        "id": "mu-think",
@@ -1087,7 +1088,7 @@
        "option": "a",
        "file": "party/public/sounds/mu-think.a.mp3",
        "secs": 60.03,
-       "status": "picked, not wired in yet",
+       "status": "wired in",
        "use": "much lower volume (the owner, 2 Dec)",
        "owner_note": "But really muchhhhhh lower.... (2 Dec)"
       }
@@ -1097,9 +1098,10 @@
      "today": [
       {
        "t": null,
-       "sound": "soft",
-       "what": "Double Points armed at the round's title: a soft tap (built-in tone).",
-       "when": "a team arms Double Points"
+       "sound": "double",
+       "what": "Double Points armed at the round's title: the owner's pick s-double B.",
+       "when": "a team arms Double Points",
+       "file": "party/public/sounds/s-double.b.mp3"
       }
      ],
      "picked": [
@@ -1111,7 +1113,7 @@
        "option": "d",
        "file": "party/public/sounds/s-soft.d.mp3",
        "secs": 0.37,
-       "status": "picked, not wired in yet",
+       "status": "wired in",
        "owner_note": "A but softer... (2 Dec)",
        "replaces": "soft"
       }
@@ -1122,7 +1124,7 @@
       {
        "t": null,
        "sound": "tick",
-       "what": "A short high tick (built-in tone, its own switch in Settings: Clock tick) on each of the last 10 seconds: 10, 9 … 1.",
+       "what": "A short high tick (the owner's pick, its own switch in Settings: Clock tick) on each of the last 10 seconds: 10, 9 … 1.",
        "when": "each whole second from 10 left to 1 left, while the clock runs (not while it's paused)"
       }
      ],
@@ -1175,7 +1177,7 @@
     }
    },
    "clashes": [],
-   "notes": "Silent today while the question is up (no music, no MC). The picked thinking music would play here, very quiet, stopping at 10 s left and at the reveal.",
+   "notes": "The thinking music plays under every running clock of the game, in every setup (not the losers pick, which has its own; sudden death has its own, below).",
    "order": 7
   },
   {
@@ -1204,7 +1206,12 @@
    ],
    "layers": {
     "music": {
-     "today": [],
+     "today": [
+      {
+       "t": -1.0,
+       "what": "The thinking music (or sudden death's) fades out as 11 seconds are left, so the tick has the last 10 to itself."
+      }
+     ],
      "picked": []
     },
     "effects": {
@@ -1212,7 +1219,8 @@
       {
        "t": 10.0,
        "sound": "alarm",
-       "what": "Time's up: three soft bells going down (built-in tone, 2 s)."
+       "what": "Time's up: the owner's pick s-timesup B (1.8 s).",
+       "file": "party/public/sounds/s-timesup.b.mp3"
       }
      ],
      "picked": [
@@ -1224,7 +1232,7 @@
        "option": "b",
        "file": "party/public/sounds/s-timesup.b.mp3",
        "secs": 1.85,
-       "status": "picked, not wired in yet",
+       "status": "wired in",
        "replaces": "alarm"
       }
      ]
@@ -1234,8 +1242,15 @@
       {
        "t": null,
        "sound": "tick",
-       "what": "A short high tick (built-in tone, its own switch in Settings: Clock tick) on each of the last 10 seconds: 10, 9 … 1.",
-       "when": "each whole second from 10 left to 1 left, while the clock runs (not while it's paused)"
+       "what": "The tick (the owner's pick s-tick A) on each second from 10 to 4 left, the last three (3, 2, 1) the owner's s-tick-last C. Its own switch in Settings: Clock tick.",
+       "when": "each whole second from 10 left to 1 left, while the clock runs",
+       "file": "party/public/sounds/s-tick.a.mp3"
+      },
+      {
+       "t": null,
+       "sound": "tick-last",
+       "what": "The last 3 seconds: s-tick-last C.",
+       "file": "party/public/sounds/s-tick-last.c.mp3"
       }
      ],
      "picked": [
@@ -1247,7 +1262,7 @@
        "option": "a",
        "file": "party/public/sounds/s-tick.a.mp3",
        "secs": 0.5,
-       "status": "picked, not wired in yet",
+       "status": "wired in",
        "replaces": "tick"
       },
       {
@@ -1258,7 +1273,7 @@
        "option": "c",
        "file": "party/public/sounds/s-tick-last.c.mp3",
        "secs": 0.6,
-       "status": "picked, not wired in yet",
+       "status": "wired in",
        "replaces": "new"
       }
      ]
@@ -1268,7 +1283,7 @@
       {
        "t": 0.0,
        "pool": "ten",
-       "conditions": "Half the time, at random, and only when the clock passed from 11 to 10 (a clock that starts at 10 or less never gets it). Every game, every setup.",
+       "conditions": "Half the time, at random, as the clock passes from 11 to 10. When he says it, the tick at 10 is left out: the ticks start after his line, at 9.",
        "lines": [
         {
          "id": "mc-ten-seconds",
@@ -1291,12 +1306,12 @@
      ]
     }
    },
-   "clashes": [
-    "\"Ten seconds!\" and the tick at 10 start at the very same instant (0 s); the line (0.9 s) covers the ticks at 10 and 9.",
-    "The research recommendation was the tick only in the last 10 s: that is what happens today."
-   ],
+   "clashes": [],
    "notes": "The tick has its own switch (Settings: Clock tick); the bells go with the sounds switch.",
-   "order": 8
+   "order": 8,
+   "fixed": [
+    "\"Ten seconds!\" and the first tick no longer start together: when he says it, the ticks start at 9, after the line (0.9 s)."
+   ]
   },
   {
    "id": "timeup",
@@ -1328,19 +1343,22 @@
       {
        "t": 0.0,
        "sound": "alarm",
-       "what": "Time's up bells (built-in tone, 2 s)."
+       "what": "Time's up: s-timesup B (1.8 s).",
+       "file": "party/public/sounds/s-timesup.b.mp3"
       },
       {
        "t": 1.0,
        "sound": "drumroll",
-       "what": "No host: the answer card's drumroll (built-in tone, its hit at 1.82 s).",
-       "setups": "2 teams, no host"
+       "what": "No host: the answer card's drumroll, s-drumroll B, started 0.23 s in so its hit lands with the stamp (1.82 s).",
+       "setups": "2 teams, no host",
+       "file": "party/public/sounds/s-drumroll.b.mp3"
       },
       {
        "t": 1.82,
        "sound": "wrong",
-       "what": "No host: the wrong answer's tone, on the drumroll's hit.",
-       "setups": "2 teams, no host"
+       "what": "No host: the wrong answer (F and E take turns), on the stamp. The tumbleweed after it is silent (the WRONG stamp says it).",
+       "setups": "2 teams, no host",
+       "file": "party/public/sounds/s-wrong.f.mp3"
       }
      ],
      "picked": [
@@ -1352,7 +1370,7 @@
        "option": "b",
        "file": "party/public/sounds/s-timesup.b.mp3",
        "secs": 1.85,
-       "status": "picked, not wired in yet",
+       "status": "wired in",
        "replaces": "alarm"
       },
       {
@@ -1360,11 +1378,11 @@
        "name": "Wrong answer",
        "kind": "effect",
        "when": "WRONG goes up.",
-       "option": "e",
-       "file": "party/public/sounds/s-wrong.e.mp3",
-       "secs": 1.59,
-       "status": "picked, not wired in yet",
-       "use": "E and F take turns, with a third one for the cycle (the owner, 2 Dec: wrong answer 1, 2 and 3)",
+       "option": "f",
+       "file": "party/public/sounds/s-wrong.f.mp3",
+       "secs": 0.73,
+       "status": "wired in",
+       "use": "F picked; E and F take turns, one wrong answer each (the owner, 2 Dec); the third for the cycle still open (H or I)",
        "owner_note": "can we keep both E and F and alternate? can you also come up with an additional one? so wrong answer 1, 2 and 3 (2 Dec)",
        "open": "the third one for the cycle with E and F: H or I (2 Dec, G out)",
        "replaces": "wrong"
@@ -1378,9 +1396,9 @@
     "mc": {
      "today": [
       {
-       "t": 1.9,
+       "t": 1.8,
        "pool": "timeup",
-       "conditions": "Every time a question's or a steal's clock runs out (with a host and with no host).",
+       "conditions": "Every time a question's or a steal's clock runs out (with a host and with no host): after the bells.",
        "lines": [
         {
          "id": "mc-time-the-clock-waits-for-no-one-especial",
@@ -1401,12 +1419,12 @@
          "secs": 0.94
         }
        ],
-       "when": "1 s after 0, then the usual 0.9 s"
+       "when": "1.8 s after 0, after the bells"
       },
       {
-       "t": null,
+       "t": 2.9,
        "pool": "wrong",
-       "conditions": "No host: straight after the time's up line (it counts as a wrong answer).",
+       "conditions": "No host: on the answer card, 1.9 s in, after the stamp's sound (queued after the time's up line).",
        "lines": [
         {
          "id": "mc-oh-no-no-no-no",
@@ -1490,13 +1508,14 @@
     }
    },
    "clashes": [
-    "No host: the drumroll starts at 1.0 s while the time's-up bells still ring (to 2.0 s).",
-    "No host: the wrong tone (1.82 s), the MC (1.9 s) and the tumbleweed (1.9 s) all start within 100 ms.",
-    "No host: two or three lines in a row (time's up, wrong, and sometimes a roast): about 3 to 12 s of talking over the answer card.",
-    "Unsure: \"Time's up! Somewhere, a snail is laughing.\" has a sound file of only 0.94 s, short for its words: it may be cut off."
+    "No host: the drumroll starts at 1.0 s while the time's-up sting rings (to about 1.6 s): the answer card comes up 1 s after zero.",
+    "No host: two or three lines in a row (time's up, wrong, sometimes a roast and its rimshot)."
    ],
    "notes": "With a host the MC says the time's-up line and the host then taps RIGHT or WRONG (the next moments).",
-   "order": 9
+   "order": 9,
+   "fixed": [
+    "The time's up line waits for the bells (1.8 s); the wrong line comes after the stamp's sound; the tumbleweed's sound isn't played after a WRONG stamp, so the stamp, the tumbleweed and the MC no longer start together."
+   ]
   },
   {
    "id": "lifelines",
@@ -1519,8 +1538,15 @@
      "today": [
       {
        "t": 0.0,
-       "sound": "soft",
-       "what": "Double Points armed: a soft tap. Call a Friend and Double Dip: nothing."
+       "sound": "phone",
+       "what": "Call a Friend: the owner's pick s-phone D.",
+       "file": "party/public/sounds/s-phone.d.mp3"
+      },
+      {
+       "t": 0.0,
+       "sound": "double",
+       "what": "Double Points armed: s-double B. Double Dip: nothing (no sound picked).",
+       "file": "party/public/sounds/s-double.b.mp3"
       }
      ],
      "picked": [
@@ -1532,7 +1558,7 @@
        "option": "d",
        "file": "party/public/sounds/s-phone.d.mp3",
        "secs": 2.09,
-       "status": "picked, not wired in yet",
+       "status": "wired in",
        "replaces": "new"
       },
       {
@@ -1543,7 +1569,7 @@
        "option": "b",
        "file": "party/public/sounds/s-double.b.mp3",
        "secs": 1.7,
-       "status": "picked, not wired in yet",
+       "status": "wired in",
        "replaces": "new"
       }
      ]
@@ -1638,18 +1664,27 @@
       {
        "t": 0.0,
        "sound": "drumroll",
-       "what": "Drumroll (built-in tone, 16 snare taps, its hit at 0.82 s)."
+       "what": "Drumroll, s-drumroll B, started 0.23 s in so its hit lands with the RIGHT stamp (0.82 s).",
+       "file": "party/public/sounds/s-drumroll.b.mp3"
+      },
+      {
+       "t": 0.82,
+       "sound": "correct",
+       "what": "RIGHT: the owner's pick s-correct B, on the stamp.",
+       "file": "party/public/sounds/s-correct.b.mp3"
       },
       {
        "t": 2.07,
        "sound": "point",
-       "what": "Points land: \"coin in a jar\" (built-in tone), as the points land on the total."
+       "what": "Points land: s-point A, as the points land on the total.",
+       "file": "party/public/sounds/s-point.a.mp3"
       },
       {
        "t": null,
        "sound": "coin",
-       "what": "A coin a point as a total counts up, only for 3 points or more at once (not in a round of questions).",
-       "where": "the TV only"
+       "what": "A coin a point (s-coin B, a little higher each time) as a total counts up, only for 3 points or more at once (not in a round of questions).",
+       "where": "the TV only",
+       "file": "party/public/sounds/s-coin.b.mp3"
       }
      ],
      "picked": [
@@ -1661,7 +1696,7 @@
        "option": "b",
        "file": "party/public/sounds/s-drumroll.b.mp3",
        "secs": 2.77,
-       "status": "picked, not wired in yet",
+       "status": "wired in",
        "replaces": "drumroll"
       },
       {
@@ -1672,7 +1707,7 @@
        "option": "b",
        "file": "party/public/sounds/s-correct.b.mp3",
        "secs": 1.65,
-       "status": "picked, not wired in yet",
+       "status": "wired in",
        "replaces": "correct"
       },
       {
@@ -1683,7 +1718,7 @@
        "option": "a",
        "file": "party/public/sounds/s-point.a.mp3",
        "secs": 1.23,
-       "status": "picked, not wired in yet",
+       "status": "wired in",
        "replaces": "point"
       },
       {
@@ -1694,7 +1729,7 @@
        "option": "b",
        "file": "party/public/sounds/s-coin.b.mp3",
        "secs": 0.55,
-       "status": "picked, not wired in yet",
+       "status": "wired in",
        "replaces": "coin"
       },
       {
@@ -1705,7 +1740,7 @@
        "option": "b",
        "file": "party/public/sounds/m-happy.b.mp3",
        "secs": 1.31,
-       "status": "picked, not wired in yet",
+       "status": "picked, not wired in yet: a mascot's or the crowd's sound lands on a moment that already has its sound and the MC; where each goes, and how rarely, is for the owner to pick (one idea at a time)",
        "use": "rarely (the owner, 2 Dec)",
        "owner_note": "rarely play this sound! (2 Dec)",
        "replaces": "new"
@@ -1718,7 +1753,7 @@
        "option": "a",
        "file": "party/public/sounds/m-ride.a.mp3",
        "secs": 1.88,
-       "status": "picked, not wired in yet",
+       "status": "picked, not wired in yet: a mascot's or the crowd's sound lands on a moment that already has its sound and the MC; where each goes, and how rarely, is for the owner to pick (one idea at a time)",
        "use": "rarely, alongside C (the owner, 2 Dec)",
        "owner_note": "use it rarely/ along side option C as well (2 Dec)",
        "replaces": "new"
@@ -1732,9 +1767,9 @@
     "mc": {
      "today": [
       {
-       "t": 0.9,
+       "t": 2.9,
        "pool": "correct",
-       "conditions": "Every right answer in a round of questions (2 teams): one of these at random, none twice until all are said.",
+       "conditions": "Every right answer in a round of questions (2 teams): one of these at random, none twice until all are said; at 2.9 s, after the stamp's sound and the points' chime.",
        "lines": [
         {
          "id": "mc-yes-take-a-bow",
@@ -1808,13 +1843,15 @@
     }
    },
    "clashes": [
-    "There is no \"right answer\" tone today: the RIGHT stamp has only the drumroll's hit (0.82 s); the picked s-correct is not wired in.",
-    "The MC starts at 0.9 s, 80 ms after the drumroll's hit and the RIGHT stamp (0.82 s).",
-    "The points' chime (2.07 s) lands while the MC is still speaking (the lines are 1 to 4 s long).",
-    "A lead change: the banner's whoosh and the points' chime both start at 2.07 s."
+    "A lead change: the MC's line (2.9 s) comes while the banner's sound (2.5 to about 3.6 s) is still on."
    ],
    "notes": "With no TV the phone running the game plays the drumroll, the chime and the MC; the coins and the banner's whoosh are TV only.",
-   "order": 11
+   "order": 11,
+   "fixed": [
+    "s-correct is wired in, on the RIGHT stamp.",
+    "The MC leaves a beat: 2.9 s, after the stamp (0.82 s) and the points' chime (2.07 s), no longer 80 ms after the stamp or under the chime.",
+    "A lead change's banner sound comes 0.45 s after the chime, not at the same instant."
+   ]
   },
   {
    "id": "lead-change",
@@ -1836,11 +1873,12 @@
     "effects": {
      "today": [
       {
-       "t": 0.0,
+       "t": 0.45,
        "sound": "whoosh",
-       "what": "2 teams: a whoosh (built-in tone, 1 s) with the banner.",
+       "what": "2 teams: the owner's pick s-lead A with the banner, 0.45 s after it sweeps in (the points' chime is at its start).",
        "where": "the TV only (no banner sound with no TV)",
-       "setups": "2 teams"
+       "setups": "2 teams",
+       "file": "party/public/sounds/s-lead.a.mp3"
       }
      ],
      "picked": [
@@ -1852,7 +1890,7 @@
        "option": "a",
        "file": "party/public/sounds/s-lead.a.mp3",
        "secs": 1.7,
-       "status": "picked, not wired in yet",
+       "status": "wired in",
        "owner_note": "check if it classhes with the leaderboard music. show me later (2 Dec)",
        "replaces": "whoosh"
       }
@@ -1898,11 +1936,13 @@
     }
    },
    "clashes": [
-    "2 teams: the whoosh and the points' chime start at the same instant.",
     "The MC's lead line is said at the answer or the result; the twerk after the next leaderboard then stays quiet if he said one in the last minute."
    ],
    "notes": "The big lead-change moment is the twerk after the leaderboard (its own moment).",
-   "order": 12
+   "order": 12,
+   "fixed": [
+    "The banner's sound and the points' chime no longer start at the same instant."
+   ]
   },
   {
    "id": "wrong-steal",
@@ -1926,7 +1966,8 @@
       {
        "t": 0.0,
        "sound": "wrong",
-       "what": "Wrong (built-in tone, two notes going down), at once (no drumroll here)."
+       "what": "Wrong: F and E take turns (the owner's picks), at once (no drumroll here).",
+       "file": "party/public/sounds/s-wrong.f.mp3"
       }
      ],
      "picked": [
@@ -1935,11 +1976,11 @@
        "name": "Wrong answer",
        "kind": "effect",
        "when": "WRONG goes up.",
-       "option": "e",
-       "file": "party/public/sounds/s-wrong.e.mp3",
-       "secs": 1.59,
-       "status": "picked, not wired in yet",
-       "use": "E and F take turns, with a third one for the cycle (the owner, 2 Dec: wrong answer 1, 2 and 3)",
+       "option": "f",
+       "file": "party/public/sounds/s-wrong.f.mp3",
+       "secs": 0.73,
+       "status": "wired in",
+       "use": "F picked; E and F take turns, one wrong answer each (the owner, 2 Dec); the third for the cycle still open (H or I)",
        "owner_note": "can we keep both E and F and alternate? can you also come up with an additional one? so wrong answer 1, 2 and 3 (2 Dec)",
        "open": "the third one for the cycle with E and F: H or I (2 Dec, G out)",
        "replaces": "wrong"
@@ -1952,7 +1993,7 @@
        "option": "a",
        "file": "party/public/sounds/m-sad.a.mp3",
        "secs": 1.91,
-       "status": "picked, not wired in yet",
+       "status": "picked, not wired in yet: a mascot's or the crowd's sound lands on a moment that already has its sound and the MC; where each goes, and how rarely, is for the owner to pick (one idea at a time)",
        "use": "very rarely (the owner, 2 Dec)",
        "owner_note": "use it very rarely (2 Dec)",
        "replaces": "new"
@@ -1965,7 +2006,7 @@
        "option": "e",
        "file": "party/public/sounds/s-rimshot.e.mp3",
        "secs": 1.36,
-       "status": "picked, not wired in yet",
+       "status": "wired in",
        "replaces": "new"
       },
       {
@@ -1976,7 +2017,7 @@
        "option": "a",
        "file": "party/public/sounds/c-laugh.a.mp3",
        "secs": 2.22,
-       "status": "picked, not wired in yet",
+       "status": "picked, not wired in: after a roast the owner's rimshot plays; both would be one on top of the other",
        "replaces": "new"
       }
      ]
@@ -1986,7 +2027,7 @@
       {
        "t": null,
        "sound": "tick",
-       "what": "A short high tick (built-in tone, its own switch in Settings: Clock tick) on each of the last 10 seconds: 10, 9 … 1.",
+       "what": "A short high tick (the owner's pick, its own switch in Settings: Clock tick) on each of the last 10 seconds: 10, 9 … 1.",
        "when": "each whole second from 10 left to 1 left, while the clock runs (not while it's paused)"
       }
      ],
@@ -2040,7 +2081,7 @@
       {
        "t": null,
        "pool": "roast",
-       "conditions": "Now and then (1 in 4), straight after the wrong line.",
+       "conditions": "Now and then (1 in 4), straight after the wrong line; as it ends, the owner's rimshot (s-rimshot E), and the next line waits for it.",
        "lines": [
         {
          "id": "mc-oh-that-s-embarrassing",
@@ -2166,12 +2207,14 @@
       {
        "t": 0.0,
        "sound": "drumroll",
-       "what": "Drumroll (built-in tone)."
+       "what": "Drumroll, s-drumroll B (its hit on the stamp).",
+       "file": "party/public/sounds/s-drumroll.b.mp3"
       },
       {
        "t": 0.82,
        "sound": "wrong",
-       "what": "Wrong (built-in tone), on the drumroll's hit."
+       "what": "Wrong (F and E take turns), on the stamp. The tumbleweed is silent here: the stamp says it.",
+       "file": "party/public/sounds/s-wrong.f.mp3"
       }
      ],
      "picked": [
@@ -2183,7 +2226,7 @@
        "option": "b",
        "file": "party/public/sounds/s-drumroll.b.mp3",
        "secs": 2.77,
-       "status": "picked, not wired in yet",
+       "status": "wired in",
        "replaces": "drumroll"
       },
       {
@@ -2191,11 +2234,11 @@
        "name": "Wrong answer",
        "kind": "effect",
        "when": "WRONG goes up.",
-       "option": "e",
-       "file": "party/public/sounds/s-wrong.e.mp3",
-       "secs": 1.59,
-       "status": "picked, not wired in yet",
-       "use": "E and F take turns, with a third one for the cycle (the owner, 2 Dec: wrong answer 1, 2 and 3)",
+       "option": "f",
+       "file": "party/public/sounds/s-wrong.f.mp3",
+       "secs": 0.73,
+       "status": "wired in",
+       "use": "F picked; E and F take turns, one wrong answer each (the owner, 2 Dec); the third for the cycle still open (H or I)",
        "owner_note": "can we keep both E and F and alternate? can you also come up with an additional one? so wrong answer 1, 2 and 3 (2 Dec)",
        "open": "the third one for the cycle with E and F: H or I (2 Dec, G out)",
        "replaces": "wrong"
@@ -2208,7 +2251,7 @@
        "option": "e",
        "file": "party/public/sounds/s-nobody.e.mp3",
        "secs": 3.87,
-       "status": "picked, not wired in yet",
+       "status": "wired in",
        "replaces": "new"
       },
       {
@@ -2219,7 +2262,7 @@
        "option": "a",
        "file": "party/public/sounds/c-aww.a.mp3",
        "secs": 2.14,
-       "status": "picked, not wired in yet",
+       "status": "picked, not wired in yet: a mascot's or the crowd's sound lands on a moment that already has its sound and the MC; where each goes, and how rarely, is for the owner to pick (one idea at a time)",
        "replaces": "new"
       },
       {
@@ -2230,7 +2273,7 @@
        "option": "a",
        "file": "party/public/sounds/m-sad.a.mp3",
        "secs": 1.91,
-       "status": "picked, not wired in yet",
+       "status": "picked, not wired in yet: a mascot's or the crowd's sound lands on a moment that already has its sound and the MC; where each goes, and how rarely, is for the owner to pick (one idea at a time)",
        "use": "very rarely (the owner, 2 Dec)",
        "owner_note": "use it very rarely (2 Dec)",
        "replaces": "new"
@@ -2243,7 +2286,7 @@
        "option": "e",
        "file": "party/public/sounds/s-rimshot.e.mp3",
        "secs": 1.36,
-       "status": "picked, not wired in yet",
+       "status": "wired in",
        "replaces": "new"
       },
       {
@@ -2254,7 +2297,7 @@
        "option": "a",
        "file": "party/public/sounds/c-laugh.a.mp3",
        "secs": 2.22,
-       "status": "picked, not wired in yet",
+       "status": "picked, not wired in: after a roast the owner's rimshot plays; both would be one on top of the other",
        "replaces": "new"
       }
      ]
@@ -2266,9 +2309,9 @@
     "mc": {
      "today": [
       {
-       "t": 0.9,
+       "t": 1.9,
        "pool": "wrong",
-       "conditions": "Every wrong answer in a round of questions (2 teams).",
+       "conditions": "Every wrong answer in a round of questions (2 teams), 1.9 s in, after the stamp's sound.",
        "lines": [
         {
          "id": "mc-oh-no-no-no-no",
@@ -2311,7 +2354,7 @@
       {
        "t": null,
        "pool": "roast",
-       "conditions": "Now and then (1 in 4), straight after it.",
+       "conditions": "Now and then (1 in 4), straight after it; the rimshot as it ends.",
        "lines": [
         {
          "id": "mc-oh-that-s-embarrassing",
@@ -2374,12 +2417,12 @@
      ]
     }
    },
-   "clashes": [
-    "The tumbleweed and the MC start at the same instant (0.9 s), 80 ms after the wrong tone.",
-    "The picked tumbleweed sound (s-nobody, 3.9 s) would sit right under the MC line."
-   ],
+   "clashes": [],
    "notes": "",
-   "order": 14
+   "order": 14,
+   "fixed": [
+    "The tumbleweed's sound would sit under the wrong one: it isn't played after a WRONG stamp; the MC comes at 1.9 s, after the stamp, not with the tumbleweed."
+   ]
   },
   {
    "id": "steal-result",
@@ -2415,25 +2458,22 @@
       {
        "t": 0.0,
        "sound": "drumroll",
-       "what": "Drumroll (built-in tone)."
+       "what": "Drumroll, s-drumroll B.",
+       "file": "party/public/sounds/s-drumroll.b.mp3"
       },
       {
        "t": 0.9,
        "sound": "sneaky",
-       "what": "Stolen: \"Sneaky\" (built-in tone: tiptoe plucks, a pause, ta-da at 2.0 s), with the thief.",
-       "setups": "stolen"
-      },
-      {
-       "t": 2.07,
-       "sound": "point",
-       "what": "Stolen: points land.",
-       "setups": "stolen"
+       "what": "Stolen: the thief, the owner's pick s-sneaky C (2.8 s). The points' chime is left out: the thief's sound is the steal's show.",
+       "setups": "stolen",
+       "file": "party/public/sounds/s-sneaky.c.mp3"
       },
       {
        "t": 0.82,
        "sound": "wrong",
-       "what": "Missed: wrong, on the drumroll's hit.",
-       "setups": "missed"
+       "what": "Missed: wrong (F and E take turns), on the stamp; the tumbleweed silent.",
+       "setups": "missed",
+       "file": "party/public/sounds/s-wrong.f.mp3"
       }
      ],
      "picked": [
@@ -2445,7 +2485,7 @@
        "option": "c",
        "file": "party/public/sounds/s-sneaky.c.mp3",
        "secs": 2.85,
-       "status": "picked, not wired in yet",
+       "status": "wired in",
        "replaces": "sneaky"
       },
       {
@@ -2456,7 +2496,7 @@
        "option": "b",
        "file": "party/public/sounds/c-ooh.b.mp3",
        "secs": 2.56,
-       "status": "picked, not wired in yet",
+       "status": "picked, not wired in yet: a mascot's or the crowd's sound lands on a moment that already has its sound and the MC; where each goes, and how rarely, is for the owner to pick (one idea at a time)",
        "replaces": "new"
       },
       {
@@ -2467,7 +2507,7 @@
        "option": "a",
        "file": "party/public/sounds/s-point.a.mp3",
        "secs": 1.23,
-       "status": "picked, not wired in yet",
+       "status": "wired in",
        "replaces": "point"
       },
       {
@@ -2478,7 +2518,7 @@
        "option": "e",
        "file": "party/public/sounds/s-nobody.e.mp3",
        "secs": 3.87,
-       "status": "picked, not wired in yet",
+       "status": "wired in",
        "replaces": "new"
       }
      ]
@@ -2490,9 +2530,9 @@
     "mc": {
      "today": [
       {
-       "t": 0.9,
+       "t": 3.7,
        "pool": "stolen",
-       "conditions": "The steal comes off.",
+       "conditions": "The steal comes off: at 3.7 s, after the thief's sound.",
        "lines": [
         {
          "id": "mc-stolen-daylight-robbery",
@@ -2509,9 +2549,9 @@
        ]
       },
       {
-       "t": 0.9,
+       "t": 1.9,
        "pool": "nosteal",
-       "conditions": "The steal is missed (nobody scores).",
+       "conditions": "The steal is missed (nobody scores): at 1.9 s, after the stamp's sound.",
        "lines": [
         {
          "id": "mc-missed-the-steal-the-point-floats-away-i",
@@ -2553,12 +2593,12 @@
      ]
     }
    },
-   "clashes": [
-    "Stolen: the thief's \"Sneaky\" tone and the MC's stolen line start at the very same instant (0.9 s); the points' chime (2.07 s) lands in the middle of both.",
-    "Missed: the wrong tone (0.82 s), the tumbleweed (0.9 s) and the missed-steal line (0.9 s, 5.3 s long) within 80 ms."
-   ],
+   "clashes": [],
    "notes": "No steals with 3 to 8 teams, or with no host.",
-   "order": 15
+   "order": 15,
+   "fixed": [
+    "Stolen: the MC waits for the thief's sound (3.7 s) and the points' chime is left out; missed: the stamp, then the MC at 1.9 s, the tumbleweed silent."
+   ]
   },
   {
    "id": "call-changed",
@@ -2582,7 +2622,8 @@
       {
        "t": 0.0,
        "sound": "point",
-       "what": "Points land if a team now scores; wrong if nobody does (built-in tones)."
+       "what": "Points land (s-point A) if a team now scores; wrong (F and E) if nobody does.",
+       "file": "party/public/sounds/s-point.a.mp3"
       }
      ],
      "picked": []
@@ -2631,7 +2672,8 @@
       {
        "t": 0.0,
        "sound": "win",
-       "what": "\"A game won\" (built-in tone: a rising run and two chords, about 3.8 s)."
+       "what": "\"A game won\": the owner's pick s-win B (2.5 s).",
+       "file": "party/public/sounds/s-win.b.mp3"
       }
      ],
      "picked": [
@@ -2643,7 +2685,7 @@
        "option": "b",
        "file": "party/public/sounds/s-win.b.mp3",
        "secs": 2.56,
-       "status": "picked, not wired in yet",
+       "status": "wired in",
        "replaces": "win"
       }
      ]
@@ -2655,7 +2697,7 @@
     "mc": {
      "today": [
       {
-       "t": 0.9,
+       "t": 3.4,
        "pool": "big",
        "conditions": "The night's totals 5 or more apart.",
        "lines": [
@@ -2668,7 +2710,7 @@
        ]
       },
       {
-       "t": 0.9,
+       "t": 3.4,
        "pool": "close",
        "conditions": "The totals 1 apart.",
        "lines": [
@@ -2687,7 +2729,7 @@
        ]
       },
       {
-       "t": 0.9,
+       "t": 3.4,
        "pool": "level",
        "conditions": "The totals tied.",
        "lines": [
@@ -2726,11 +2768,12 @@
      ]
     }
    },
-   "clashes": [
-    "The MC (0.9 s) speaks over the win tone (0 to 3.8 s)."
-   ],
+   "clashes": [],
    "notes": "3 to 8 teams have no round's score screen: their question rounds go to a result (see A game's result, 3 to 8 teams). The tied line's pool is called \"level\" in the code, but the line itself says \"Tied!\".",
-   "order": 17
+   "order": 17,
+   "fixed": [
+    "The MC comes at 3.4 s, after the win sound, not over it."
+   ]
   },
   {
    "id": "minigame-question",
@@ -2750,7 +2793,14 @@
    ],
    "layers": {
     "music": {
-     "today": [],
+     "today": [
+      {
+       "t": 0.0,
+       "what": "The thinking music (the owner's pick mu-think A, 60 s, loops), very quiet (12% of the music level, a quarter of the lobby's), fading in over 1.5 s while the clock runs; it fades out as 11 seconds are left (gone before the tick at 10), when the clock is paused, and at the reveal; it dips while the MC speaks.",
+       "file": "party/public/sounds/mu-think.a.mp3",
+       "secs": 60.03
+      }
+     ],
      "picked": [
       {
        "id": "mu-think",
@@ -2760,7 +2810,7 @@
        "option": "a",
        "file": "party/public/sounds/mu-think.a.mp3",
        "secs": 60.03,
-       "status": "picked, not wired in yet",
+       "status": "wired in",
        "use": "much lower volume (the owner, 2 Dec)",
        "owner_note": "But really muchhhhhh lower.... (2 Dec)"
       }
@@ -2770,20 +2820,29 @@
      "today": [
       {
        "t": null,
+       "sound": "buzzer",
+       "what": "A team buzzes: the owner's pick s-buzzer C.",
+       "when": "as it happens",
+       "file": "party/public/sounds/s-buzzer.c.mp3"
+      },
+      {
+       "t": null,
        "sound": "soft",
-       "what": "A soft tap: a team buzzes; Guess the Map's hint appears; a Secret Stakes bet is in; the Auction's bids.",
-       "when": "as each happens"
+       "what": "Guess the Map's hint appears; the Auction's bids: s-soft D. A bet in: s-bet B. The bidding closes: s-gavel A.",
+       "when": "as each happens",
+       "file": "party/public/sounds/s-soft.d.mp3"
       },
       {
        "t": null,
        "sound": "wrong",
-       "what": "A buzz that was wrong, or ran out of its 10 s: wrong (built-in tone), the clock goes on.",
-       "when": "as each happens"
+       "what": "A buzz that was wrong, or ran out of its 10 s: wrong (F and E), the clock goes on.",
+       "when": "as each happens",
+       "file": "party/public/sounds/s-wrong.f.mp3"
       },
       {
        "t": null,
        "sound": "wrong",
-       "what": "A phone that left the game screen during a question is flagged: wrong (built-in tone).",
+       "what": "A phone that left the game screen during a question is flagged: wrong.",
        "when": "a phone is flagged",
        "setups": "every setup with flagging on"
       }
@@ -2797,7 +2856,7 @@
        "option": "c",
        "file": "party/public/sounds/s-buzzer.c.mp3",
        "secs": 0.91,
-       "status": "picked, not wired in yet",
+       "status": "wired in",
        "replaces": "new"
       },
       {
@@ -2808,7 +2867,7 @@
        "option": "h",
        "file": "party/public/sounds/s-flaps.h.mp3",
        "secs": 1.99,
-       "status": "picked, not wired in yet",
+       "status": "picked, not wired in yet: needs the board's flaps timing on the screen",
        "owner_note": "Option D, but it still has sounds of people in the background, without those... (2 Dec)",
        "replaces": "new"
       },
@@ -2820,7 +2879,7 @@
        "option": "d",
        "file": "party/public/sounds/s-soft.d.mp3",
        "secs": 0.37,
-       "status": "picked, not wired in yet",
+       "status": "wired in",
        "owner_note": "A but softer... (2 Dec)",
        "replaces": "soft"
       },
@@ -2829,7 +2888,7 @@
        "name": "The picture clears",
        "kind": "effect",
        "when": "What Do You See?: the picture comes clear.",
-       "status": "removed by the owner: no sound here",
+       "status": "removed by the owner: nothing plays",
        "owner_note": "no need (2 Dec)",
        "replaces": "new"
       }
@@ -2840,7 +2899,7 @@
       {
        "t": null,
        "sound": "tick",
-       "what": "A short high tick (built-in tone, its own switch in Settings: Clock tick) on each of the last 10 seconds: 10, 9 … 1.",
+       "what": "A short high tick (the owner's pick, its own switch in Settings: Clock tick) on each of the last 10 seconds: 10, 9 … 1.",
        "when": "each whole second from 10 left to 1 left, while the clock runs (not while it's paused)"
       }
      ],
@@ -3046,7 +3105,20 @@
       {
        "t": 0.0,
        "sound": "drumroll",
-       "what": "Drumroll (built-in tone)."
+       "what": "Drumroll, s-drumroll B.",
+       "file": "party/public/sounds/s-drumroll.b.mp3"
+      },
+      {
+       "t": 0.9,
+       "sound": "nobody",
+       "what": "Nobody right: the tumbleweed's sound, the owner's pick s-nobody E (3.8 s), with the tumbleweed.",
+       "file": "party/public/sounds/s-nobody.e.mp3"
+      },
+      {
+       "t": 0.9,
+       "sound": "everybody",
+       "what": "Both right: the confetti's sound, s-everybody C (2.7 s), with the spotlights and the confetti.",
+       "file": "party/public/sounds/s-everybody.c.mp3"
       }
      ],
      "picked": [
@@ -3058,7 +3130,7 @@
        "option": "b",
        "file": "party/public/sounds/s-drumroll.b.mp3",
        "secs": 2.77,
-       "status": "picked, not wired in yet",
+       "status": "wired in",
        "replaces": "drumroll"
       },
       {
@@ -3069,7 +3141,7 @@
        "option": "e",
        "file": "party/public/sounds/s-nobody.e.mp3",
        "secs": 3.87,
-       "status": "picked, not wired in yet",
+       "status": "wired in",
        "replaces": "new"
       },
       {
@@ -3080,7 +3152,7 @@
        "option": "c",
        "file": "party/public/sounds/s-everybody.c.mp3",
        "secs": 2.74,
-       "status": "picked, not wired in yet",
+       "status": "wired in",
        "replaces": "new"
       },
       {
@@ -3091,7 +3163,7 @@
        "option": "a",
        "file": "party/public/sounds/c-aww.a.mp3",
        "secs": 2.14,
-       "status": "picked, not wired in yet",
+       "status": "picked, not wired in yet: a mascot's or the crowd's sound lands on a moment that already has its sound and the MC; where each goes, and how rarely, is for the owner to pick (one idea at a time)",
        "replaces": "new"
       },
       {
@@ -3102,7 +3174,7 @@
        "option": "c",
        "file": "party/public/sounds/c-cheer.c.mp3",
        "secs": 3.0,
-       "status": "picked, not wired in yet",
+       "status": "picked, not wired in yet: a mascot's or the crowd's sound lands on a moment that already has its sound and the MC; where each goes, and how rarely, is for the owner to pick (one idea at a time)",
        "replaces": "new"
       },
       {
@@ -3113,7 +3185,7 @@
        "option": "b",
        "file": "party/public/sounds/s-dropaway.b.mp3",
        "secs": 1.07,
-       "status": "picked, not wired in yet",
+       "status": "picked, not wired in yet: needs the moment each wrong answer drops away",
        "replaces": "new"
       },
       {
@@ -3124,7 +3196,7 @@
        "option": "a",
        "file": "party/public/sounds/s-pin.a.mp3",
        "secs": 0.44,
-       "status": "picked, not wired in yet",
+       "status": "picked, not wired in yet: the pins' landing has no moment of its own on the screen yet (the reveal's drumroll covers it)",
        "replaces": "new"
       },
       {
@@ -3135,7 +3207,7 @@
        "option": "e",
        "file": "party/public/sounds/s-jinx.e.mp3",
        "secs": 1.41,
-       "status": "picked, not wired in yet",
+       "status": "picked, not wired in yet: needs the moment a matched answer shows on the reveal",
        "replaces": "new"
       }
      ]
@@ -3147,10 +3219,48 @@
     "mc": {
      "today": [
       {
-       "t": null,
-       "pool": "(nothing)",
-       "conditions": "Nothing at the reveal itself with 2 teams: the leg's \"Nobody got it\" or \"Both got it\" line waits for Next (next moment).",
-       "lines": []
+       "t": 3.0,
+       "pool": "nobody",
+       "conditions": "2 teams: nobody right, 4 times in 10, at the reveal itself, 3 s in, after the tumbleweed's sound (it used to wait for Next).",
+       "lines": [
+        {
+         "id": "mc-nobody-not-one-the-question-wins",
+         "line": "Nobody. Not one. The question wins.",
+         "made": true,
+         "secs": 3.96
+        },
+        {
+         "id": "mc-nobody-got-it-everybody-loses-wonderful",
+         "line": "Nobody got it! Everybody loses! Wonderful!",
+         "made": true,
+         "secs": 5.59
+        },
+        {
+         "id": "mc-wow-total-silence-beautiful",
+         "line": "Wow. Total silence.",
+         "made": true,
+         "secs": 2.62
+        }
+       ]
+      },
+      {
+       "t": 3.0,
+       "pool": "everybody",
+       "conditions": "2 teams: both right, 4 times in 10, at the reveal, after the confetti's sound.",
+       "lines": [
+        {
+         "id": "mc-everybody-got-it-look-at-you-all-geniuse",
+         "line": "Everybody got it! Look at you, all geniuses tonight.",
+         "made": true,
+         "secs": 5.47
+        },
+        {
+         "id": "mc-too-easy-the-next-one-s-going-to-hurt",
+         "line": "Too easy. The next one's going to hurt.",
+         "made": true,
+         "secs": 3.77
+        }
+       ]
       }
      ],
      "picked": [
@@ -3293,11 +3403,12 @@
      ]
     }
    },
-   "clashes": [
-    "The tumbleweed and the confetti have no sound of their own today; the picked ones (s-nobody, s-everybody) would come 0.9 s after the drumroll starts, as its hit fades."
-   ],
+   "clashes": [],
    "notes": "Russian Roulette, Fool Me Twice, the Auction and the Cocktail or Dish have their own reveals (their own moments).",
-   "order": 19
+   "order": 19,
+   "fixed": [
+    "The tumbleweed and the confetti have their sounds (the owner's picks), and the MC's nobody or both line comes at the reveal, after them."
+   ]
   },
   {
    "id": "minigame-next",
@@ -3317,13 +3428,7 @@
      "picked": []
     },
     "effects": {
-     "today": [
-      {
-       "t": 0.0,
-       "sound": "correct",
-       "what": "A team took the leg: \"right answer\" (built-in tone, two bright notes). Fool Me Twice: when a team found the truth. Roulette: when a team drew the bullet, right or wrong."
-      }
-     ],
+     "today": [],
      "picked": [
       {
        "id": "s-correct",
@@ -3333,7 +3438,7 @@
        "option": "b",
        "file": "party/public/sounds/s-correct.b.mp3",
        "secs": 1.65,
-       "status": "picked, not wired in yet",
+       "status": "wired in",
        "replaces": "correct"
       }
      ]
@@ -3343,52 +3448,7 @@
      "picked": []
     },
     "mc": {
-     "today": [
-      {
-       "t": 0.9,
-       "pool": "everybody",
-       "conditions": "Both teams got it: 4 times in 10.",
-       "lines": [
-        {
-         "id": "mc-everybody-got-it-look-at-you-all-geniuse",
-         "line": "Everybody got it! Look at you, all geniuses tonight.",
-         "made": true,
-         "secs": 5.47
-        },
-        {
-         "id": "mc-too-easy-the-next-one-s-going-to-hurt",
-         "line": "Too easy. The next one's going to hurt.",
-         "made": true,
-         "secs": 3.77
-        }
-       ]
-      },
-      {
-       "t": 0.9,
-       "pool": "nobody",
-       "conditions": "Nobody got it: 4 times in 10.",
-       "lines": [
-        {
-         "id": "mc-nobody-not-one-the-question-wins",
-         "line": "Nobody. Not one. The question wins.",
-         "made": true,
-         "secs": 3.96
-        },
-        {
-         "id": "mc-nobody-got-it-everybody-loses-wonderful",
-         "line": "Nobody got it! Everybody loses! Wonderful!",
-         "made": true,
-         "secs": 5.59
-        },
-        {
-         "id": "mc-wow-total-silence-beautiful",
-         "line": "Wow. Total silence.",
-         "made": true,
-         "secs": 2.62
-        }
-       ]
-      }
-     ],
+     "today": [],
      "picked": [
       {
        "id": "mc-both-right-a-point-each-and-nothing-sett",
@@ -3401,12 +3461,12 @@
      ]
     }
    },
-   "clashes": [
-    "The leg's \"right answer\" tone and the MC's nobody/everybody line come at the start of the NEXT question, not at the reveal they're about: the MC talks over the new question while its clock is already running.",
-    "On the last leg it lands on the game's result instead, with the win tone (0 s) and the result's own MC line (see A game's result)."
-   ],
-   "notes": "3 to 8 teams do the same with the \"right answer\" tone: it plays as Next leaves a reveal that any team got (see A reveal, 3 to 8 teams).",
-   "order": 20
+   "clashes": [],
+   "notes": "Nothing plays as Next is tapped now: the leg's right-answer sound that used to come here (on the next question) is left out, and the MC's nobody / both line is said at the reveal. Every setup.",
+   "order": 20,
+   "fixed": [
+    "The right-answer sound and the MC's line no longer land on the next question with its clock running: the line moved to the reveal, the sound is left out (the reveal it was about has gone)."
+   ]
   },
   {
    "id": "reveal-many",
@@ -3438,13 +3498,20 @@
       {
        "t": 0.0,
        "sound": "drumroll",
-       "what": "Drumroll (built-in tone)."
+       "what": "Drumroll, s-drumroll B.",
+       "file": "party/public/sounds/s-drumroll.b.mp3"
       },
       {
-       "t": null,
-       "sound": "correct",
-       "what": "\"Right answer\" (built-in tone), but only when Next leaves this reveal and some team got it: it plays as the next question comes up.",
-       "when": "at the next question"
+       "t": 0.9,
+       "sound": "nobody",
+       "what": "Nobody right: s-nobody E, with the tumbleweed.",
+       "file": "party/public/sounds/s-nobody.e.mp3"
+      },
+      {
+       "t": 0.9,
+       "sound": "everybody",
+       "what": "Every team playing right: s-everybody C, with the confetti.",
+       "file": "party/public/sounds/s-everybody.c.mp3"
       }
      ],
      "picked": [
@@ -3456,7 +3523,7 @@
        "option": "b",
        "file": "party/public/sounds/s-drumroll.b.mp3",
        "secs": 2.77,
-       "status": "picked, not wired in yet",
+       "status": "wired in",
        "replaces": "drumroll"
       },
       {
@@ -3467,7 +3534,7 @@
        "option": "b",
        "file": "party/public/sounds/s-correct.b.mp3",
        "secs": 1.65,
-       "status": "picked, not wired in yet",
+       "status": "wired in",
        "replaces": "correct"
       },
       {
@@ -3475,11 +3542,11 @@
        "name": "Wrong answer",
        "kind": "effect",
        "when": "WRONG goes up.",
-       "option": "e",
-       "file": "party/public/sounds/s-wrong.e.mp3",
-       "secs": 1.59,
-       "status": "picked, not wired in yet",
-       "use": "E and F take turns, with a third one for the cycle (the owner, 2 Dec: wrong answer 1, 2 and 3)",
+       "option": "f",
+       "file": "party/public/sounds/s-wrong.f.mp3",
+       "secs": 0.73,
+       "status": "wired in",
+       "use": "F picked; E and F take turns, one wrong answer each (the owner, 2 Dec); the third for the cycle still open (H or I)",
        "owner_note": "can we keep both E and F and alternate? can you also come up with an additional one? so wrong answer 1, 2 and 3 (2 Dec)",
        "open": "the third one for the cycle with E and F: H or I (2 Dec, G out)",
        "replaces": "wrong"
@@ -3492,7 +3559,7 @@
        "option": "e",
        "file": "party/public/sounds/s-nobody.e.mp3",
        "secs": 3.87,
-       "status": "picked, not wired in yet",
+       "status": "wired in",
        "replaces": "new"
       },
       {
@@ -3503,7 +3570,7 @@
        "option": "c",
        "file": "party/public/sounds/s-everybody.c.mp3",
        "secs": 2.74,
-       "status": "picked, not wired in yet",
+       "status": "wired in",
        "replaces": "new"
       },
       {
@@ -3514,7 +3581,7 @@
        "option": "a",
        "file": "party/public/sounds/c-aww.a.mp3",
        "secs": 2.14,
-       "status": "picked, not wired in yet",
+       "status": "picked, not wired in yet: a mascot's or the crowd's sound lands on a moment that already has its sound and the MC; where each goes, and how rarely, is for the owner to pick (one idea at a time)",
        "replaces": "new"
       },
       {
@@ -3525,7 +3592,7 @@
        "option": "c",
        "file": "party/public/sounds/c-cheer.c.mp3",
        "secs": 3.0,
-       "status": "picked, not wired in yet",
+       "status": "picked, not wired in yet: a mascot's or the crowd's sound lands on a moment that already has its sound and the MC; where each goes, and how rarely, is for the owner to pick (one idea at a time)",
        "replaces": "new"
       },
       {
@@ -3536,7 +3603,7 @@
        "option": "b",
        "file": "party/public/sounds/s-dropaway.b.mp3",
        "secs": 1.07,
-       "status": "picked, not wired in yet",
+       "status": "picked, not wired in yet: needs the moment each wrong answer drops away",
        "replaces": "new"
       }
      ]
@@ -3548,7 +3615,7 @@
     "mc": {
      "today": [
       {
-       "t": 0.9,
+       "t": 3.0,
        "pool": "nobody",
        "conditions": "Nobody right: half the time. Not for Majority Rules, Fool Me Twice, Secret Stakes, the Comeback, Closest To Wins or Drop the Pin.",
        "lines": [
@@ -3573,7 +3640,7 @@
        ]
       },
       {
-       "t": 0.9,
+       "t": 3.0,
        "pool": "everybody",
        "conditions": "Every team playing got it (more than one team playing): every time. Not for the games above.",
        "lines": [
@@ -3620,12 +3687,13 @@
      ]
     }
    },
-   "clashes": [
-    "The tumbleweed or the confetti and the MC's line start at the same instant (0.9 s).",
-    "The \"right answer\" tone plays at the start of the next question (when Next is tapped), not on the reveal."
-   ],
+   "clashes": [],
    "notes": "With 3 to 8 teams the MC says nothing on a single right or wrong answer: only nobody / everybody.",
-   "order": 21
+   "order": 21,
+   "fixed": [
+    "The MC comes at 3 s, after the tumbleweed's or the confetti's sound, not with it.",
+    "The right-answer sound that played as Next left the reveal (on the next question) is left out."
+   ]
   },
   {
    "id": "roulette",
@@ -3661,33 +3729,30 @@
       {
        "t": 3.0,
        "sound": "spin",
-       "what": "The spin: the cylinder's ratchet slowing (built-in tone, about 2.1 s).",
-       "when": "3 s into the spin"
+       "what": "The spin: the owner's pick s-spin D.",
+       "when": "3 s into the spin",
+       "file": "party/public/sounds/s-spin.d.mp3"
       },
       {
        "t": 0.0,
        "sound": "drumroll",
-       "what": "The reveal: drumroll (built-in tone).",
-       "when": "the reveal"
+       "what": "The reveal: drumroll, s-drumroll B.",
+       "when": "the reveal",
+       "file": "party/public/sounds/s-drumroll.b.mp3"
       },
       {
        "t": 0.06,
        "sound": "click",
-       "what": "The reveal: a click per drawn chamber, 0.65 s apart (built-in tone).",
-       "when": "the reveal"
+       "what": "The reveal: a click per drawn chamber, 0.65 s apart (s-click A).",
+       "when": "the reveal",
+       "file": "party/public/sounds/s-click.a.mp3"
       },
       {
        "t": 0.06,
        "sound": "bang",
-       "what": "The reveal, a team drew the bullet: the bang first (built-in tone, about 0.9 s).",
-       "when": "the reveal"
-      },
-      {
-       "t": null,
-       "sound": "correct",
-       "what": "Next after a reveal where a team drew the bullet: right or wrong (built-in tone).",
-       "when": "Next on the reveal",
-       "setups": "2 teams"
+       "what": "The reveal, a team drew the bullet: the bang first (s-bang A).",
+       "when": "the reveal",
+       "file": "party/public/sounds/s-bang.a.mp3"
       }
      ],
      "picked": [
@@ -3699,7 +3764,7 @@
        "option": "d",
        "file": "party/public/sounds/s-spin.d.mp3",
        "secs": 3.32,
-       "status": "picked, not wired in yet",
+       "status": "wired in",
        "owner_note": "A but faster spinning (2 Dec)",
        "replaces": "spin"
       },
@@ -3711,7 +3776,7 @@
        "option": "a",
        "file": "party/public/sounds/s-click.a.mp3",
        "secs": 0.44,
-       "status": "picked, not wired in yet",
+       "status": "wired in",
        "replaces": "click"
       },
       {
@@ -3722,7 +3787,7 @@
        "option": "a",
        "file": "party/public/sounds/s-bang.a.mp3",
        "secs": 1.33,
-       "status": "picked, not wired in yet",
+       "status": "wired in",
        "replaces": "bang"
       },
       {
@@ -3733,7 +3798,7 @@
        "option": "a",
        "file": "party/public/sounds/m-oops.a.mp3",
        "secs": 1.83,
-       "status": "picked, not wired in yet",
+       "status": "picked, not wired in yet: a mascot's or the crowd's sound lands on a moment that already has its sound and the MC; where each goes, and how rarely, is for the owner to pick (one idea at a time)",
        "replaces": "new"
       }
      ]
@@ -3743,7 +3808,7 @@
       {
        "t": null,
        "sound": "tick",
-       "what": "A short high tick (built-in tone, its own switch in Settings: Clock tick) on each of the last 10 seconds: 10, 9 … 1.",
+       "what": "A short high tick (the owner's pick, its own switch in Settings: Clock tick) on each of the last 10 seconds: 10, 9 … 1.",
        "when": "each whole second from 10 left to 1 left, while the clock runs (not while it's paused)"
       }
      ],
@@ -3812,19 +3877,29 @@
       {
        "t": 0.0,
        "sound": "drumroll",
-       "what": "The reveal: drumroll (built-in tone)."
+       "what": "The reveal: drumroll, s-drumroll B.",
+       "file": "party/public/sounds/s-drumroll.b.mp3"
+      },
+      {
+       "t": null,
+       "sound": "reveal",
+       "what": "Each card after the first comes up: the owner's pick s-reveal C (the first comes with the drumroll).",
+       "when": "each card",
+       "file": "party/public/sounds/s-reveal.c.mp3"
+      },
+      {
+       "t": null,
+       "sound": "lie",
+       "what": "Each lie's LIE! stamp: the owner's pick s-lie C.",
+       "when": "as the stamp lands",
+       "file": "party/public/sounds/s-lie.c.mp3"
       },
       {
        "t": null,
        "sound": "trumpet",
-       "what": "The truth's card: a trumpet call (built-in tone, about 2 s).",
-       "when": "as the truth's card comes up (after all the lies)"
-      },
-      {
-       "t": null,
-       "sound": "correct",
-       "what": "Next after the reveal, when a team found the truth: right answer (built-in tone).",
-       "when": "Next on the reveal"
+       "what": "The truth's card: the owner's pick s-trumpet B.",
+       "when": "as the truth's card comes up (after all the lies)",
+       "file": "party/public/sounds/s-trumpet.b.mp3"
       }
      ],
      "picked": [
@@ -3836,7 +3911,7 @@
        "option": "c",
        "file": "party/public/sounds/s-reveal.c.mp3",
        "secs": 0.81,
-       "status": "picked, not wired in yet",
+       "status": "wired in",
        "replaces": "new"
       },
       {
@@ -3847,7 +3922,7 @@
        "option": "c",
        "file": "party/public/sounds/s-lie.c.mp3",
        "secs": 1.12,
-       "status": "picked, not wired in yet",
+       "status": "wired in",
        "replaces": "new"
       },
       {
@@ -3858,7 +3933,7 @@
        "option": "b",
        "file": "party/public/sounds/s-trumpet.b.mp3",
        "secs": 2.59,
-       "status": "picked, not wired in yet",
+       "status": "wired in",
        "replaces": "trumpet"
       },
       {
@@ -3866,7 +3941,7 @@
        "name": "Gotcha!",
        "kind": "effect",
        "when": "Fool Me Twice: a team fell for a lie.",
-       "status": "removed by the owner: no sound here",
+       "status": "removed by the owner: nothing plays",
        "owner_note": "no need.. to many sounds... (2 Dec)",
        "replaces": "new"
       }
@@ -3877,7 +3952,7 @@
       {
        "t": null,
        "sound": "tick",
-       "what": "A short high tick (built-in tone, its own switch in Settings: Clock tick) on each of the last 10 seconds: 10, 9 … 1.",
+       "what": "A short high tick (the owner's pick, its own switch in Settings: Clock tick) on each of the last 10 seconds: 10, 9 … 1.",
        "when": "each whole second from 10 left to 1 left, while the clock runs (not while it's paused)"
       }
      ],
@@ -4019,25 +4094,35 @@
       {
        "t": null,
        "sound": "soft",
-       "what": "The bidding opens, each bid, the run starts: soft tap.",
-       "when": "each bid"
+       "what": "The bidding opens, each bid: s-soft D.",
+       "when": "each bid",
+       "file": "party/public/sounds/s-soft.d.mp3"
+      },
+      {
+       "t": null,
+       "sound": "gavel",
+       "what": "The bidding closes (a team passes): the owner's pick s-gavel A.",
+       "when": "the bidding closes",
+       "file": "party/public/sounds/s-gavel.a.mp3"
       },
       {
        "t": null,
        "sound": "correct",
-       "what": "Each one named and counted: right answer (built-in tone).",
-       "when": "each one counted"
+       "what": "Each one named and counted: s-correct B.",
+       "when": "each one counted",
+       "file": "party/public/sounds/s-correct.b.mp3"
       },
       {
        "t": 0.0,
        "sound": "drumroll",
        "what": "The leg's card: drumroll.",
-       "when": "the leg's card"
+       "when": "the leg's card",
+       "file": "party/public/sounds/s-drumroll.b.mp3"
       },
       {
        "t": 0.82,
        "sound": "correct",
-       "what": "Made it: right answer, on the drumroll's hit; fell short: wrong.",
+       "what": "Made it: s-correct, on the drumroll's hit; fell short: wrong.",
        "when": "the leg's card"
       }
      ],
@@ -4050,7 +4135,7 @@
        "option": "a",
        "file": "party/public/sounds/s-gavel.a.mp3",
        "secs": 1.04,
-       "status": "picked, not wired in yet",
+       "status": "wired in",
        "replaces": "new"
       }
      ]
@@ -4060,7 +4145,7 @@
       {
        "t": null,
        "sound": "tick",
-       "what": "A short high tick (built-in tone, its own switch in Settings: Clock tick) on each of the last 10 seconds: 10, 9 … 1.",
+       "what": "A short high tick (the owner's pick, its own switch in Settings: Clock tick) on each of the last 10 seconds: 10, 9 … 1.",
        "when": "each whole second from 10 left to 1 left, while the clock runs (not while it's paused)"
       }
      ],
@@ -4142,9 +4227,15 @@
     "effects": {
      "today": [
       {
+       "t": 0.0,
+       "sound": "boxing",
+       "what": "The Battle starts: the owner's pick s-boxing B, the bell.",
+       "file": "party/public/sounds/s-boxing.b.mp3"
+      },
+      {
        "t": null,
        "sound": "correct",
-       "what": "Each answer: right or wrong (built-in tones), at once.",
+       "what": "Each answer: right (s-correct) or wrong (F and E), at once.",
        "when": "each answer marked"
       },
       {
@@ -4163,7 +4254,7 @@
        "option": "b",
        "file": "party/public/sounds/s-boxing.b.mp3",
        "secs": 2.14,
-       "status": "picked, not wired in yet",
+       "status": "wired in",
        "replaces": "new"
       }
      ]
@@ -4173,7 +4264,7 @@
       {
        "t": null,
        "sound": "tick",
-       "what": "A short high tick (built-in tone, its own switch in Settings: Clock tick) on each of the last 10 seconds: 10, 9 … 1.",
+       "what": "A short high tick (the owner's pick, its own switch in Settings: Clock tick) on each of the last 10 seconds: 10, 9 … 1.",
        "when": "each whole second from 10 left to 1 left, while the clock runs (not while it's paused)"
       }
      ],
@@ -4222,9 +4313,10 @@
      "today": [
       {
        "t": null,
-       "sound": "soft",
-       "what": "Each bet in: soft tap.",
-       "when": "each bet"
+       "sound": "bet",
+       "what": "Each bet in: the owner's pick s-bet B (every setup).",
+       "when": "each bet",
+       "file": "party/public/sounds/s-bet.b.mp3"
       },
       {
        "t": 0.0,
@@ -4235,7 +4327,7 @@
       {
        "t": null,
        "sound": "coin",
-       "what": "2 teams: a coin a point as a total counts up by 3 or more at once.",
+       "what": "2 teams: a coin a point (s-coin B) as a total counts up by 3 or more at once.",
        "where": "the TV only",
        "setups": "2 teams"
       }
@@ -4249,7 +4341,7 @@
        "option": "b",
        "file": "party/public/sounds/s-bet.b.mp3",
        "secs": 1.2,
-       "status": "picked, not wired in yet",
+       "status": "wired in",
        "replaces": "new"
       },
       {
@@ -4260,7 +4352,7 @@
        "option": "b",
        "file": "party/public/sounds/c-ooh.b.mp3",
        "secs": 2.56,
-       "status": "picked, not wired in yet",
+       "status": "picked, not wired in yet: a mascot's or the crowd's sound lands on a moment that already has its sound and the MC; where each goes, and how rarely, is for the owner to pick (one idea at a time)",
        "replaces": "new"
       }
      ]
@@ -4270,7 +4362,7 @@
       {
        "t": null,
        "sound": "tick",
-       "what": "A short high tick (built-in tone, its own switch in Settings: Clock tick) on each of the last 10 seconds: 10, 9 … 1.",
+       "what": "A short high tick (the owner's pick, its own switch in Settings: Clock tick) on each of the last 10 seconds: 10, 9 … 1.",
        "when": "each whole second from 10 left to 1 left, while the clock runs (not while it's paused)"
       }
      ],
@@ -4347,12 +4439,14 @@
       {
        "t": 0.0,
        "sound": "win",
-       "what": "\"A game won\" (built-in tone, about 3.8 s)."
+       "what": "\"A game won\": s-win B (2.5 s).",
+       "file": "party/public/sounds/s-win.b.mp3"
       },
       {
        "t": 2.55,
        "sound": "point",
-       "what": "Points land."
+       "what": "Points land: s-point A.",
+       "file": "party/public/sounds/s-point.a.mp3"
       }
      ],
      "picked": [
@@ -4364,7 +4458,7 @@
        "option": "b",
        "file": "party/public/sounds/s-win.b.mp3",
        "secs": 2.56,
-       "status": "picked, not wired in yet",
+       "status": "wired in",
        "replaces": "win"
       },
       {
@@ -4375,7 +4469,7 @@
        "option": "a",
        "file": "party/public/sounds/s-point.a.mp3",
        "secs": 1.23,
-       "status": "picked, not wired in yet",
+       "status": "wired in",
        "replaces": "point"
       },
       {
@@ -4386,7 +4480,7 @@
        "option": "b",
        "file": "party/public/sounds/m-march.b.mp3",
        "secs": 3.11,
-       "status": "picked, not wired in yet",
+       "status": "picked, not wired in yet: a mascot's or the crowd's sound lands on a moment that already has its sound and the MC; where each goes, and how rarely, is for the owner to pick (one idea at a time)",
        "use": "rarely (the owner, 2 Dec)",
        "owner_note": "us eit rsrely,,,, (2 Dec)",
        "replaces": "new"
@@ -4399,7 +4493,7 @@
        "option": "a",
        "file": "party/public/sounds/m-giggle.a.mp3",
        "secs": 2.04,
-       "status": "picked, not wired in yet",
+       "status": "picked, not wired in yet: a mascot's or the crowd's sound lands on a moment that already has its sound and the MC; where each goes, and how rarely, is for the owner to pick (one idea at a time)",
        "use": "rarely (the owner, 2 Dec)",
        "owner_note": "use it rarely (2 Dec)",
        "replaces": "new"
@@ -4412,7 +4506,7 @@
        "option": "b",
        "file": "party/public/sounds/c-applause.b.mp3",
        "secs": 3.92,
-       "status": "picked, not wired in yet",
+       "status": "picked, not wired in yet: a mascot's or the crowd's sound lands on a moment that already has its sound and the MC; where each goes, and how rarely, is for the owner to pick (one idea at a time)",
        "replaces": "new"
       },
       {
@@ -4420,7 +4514,7 @@
        "name": "A game lost",
        "kind": "effect",
        "when": "A mini-game lost by a mile; last place on the leaderboard.",
-       "status": "removed by the owner: no sound here",
+       "status": "removed by the owner: nothing plays",
        "use": "Never at the same moment as the winner's sound (the owner, 2 Dec): where both would play, only the winner's plays and the losing team gets an MC line instead.",
        "owner_note": "This doesnt work... when are you going to show this. we need to pick either the winner sound or the looser sound. cant have both.... its played at the same time... (2 Dec)",
        "replaces": "new"
@@ -4434,9 +4528,9 @@
     "mc": {
      "today": [
       {
-       "t": 0.9,
+       "t": 3.4,
        "pool": "massacre",
-       "conditions": "One team won the game. The game counts a massacre as \"the loser got 0 and the winner 2 or more\", and a won game always pays the winner 2 and the other team 0, so today every mini-game won outright (and the Auction, the Battle) gets \"That's a massacre!\", however close the legs were.",
+       "conditions": "A real thrashing (2 Dec, the rule): the game's own score (its legs; Fool Me Twice's and Russian Roulette's points; the Battle's answers), the losing team got nothing at all (2-0, 3-0, 5-0) or lost by 3 or more (4-1, 5-2). At 3.4 s, after the win sound and the points' chime.",
        "lines": [
         {
          "id": "mc-that-s-a-massacre",
@@ -4447,9 +4541,9 @@
        ]
       },
       {
-       "t": 0.9,
+       "t": 3.4,
        "pool": "minitie",
-       "conditions": "Tied (a point each), or Russian Roulette with nobody above 0.",
+       "conditions": "Tied (a point each), or Russian Roulette with nobody above 0. At 3.4 s.",
        "lines": [
         {
          "id": "mc-tied-points-for-everyone-glory-for-nobod",
@@ -4460,9 +4554,9 @@
        ]
       },
       {
-       "t": null,
+       "t": 3.4,
        "pool": "miniwin",
-       "conditions": "Never with 2 teams today: it is only said when the loser scored something or the winner got less than 2, and a won 2-team game always pays 2 and 0.",
+       "conditions": "One team won, anything closer than a massacre (3-2, 3-1, 2-1): \"Game over. Did that hurt?\". At 3.4 s.",
        "lines": [
         {
          "id": "mc-game-over-did-that-hurt-it-looked-like-i",
@@ -4510,13 +4604,14 @@
      ]
     }
    },
-   "clashes": [
-    "The MC (0.9 s) speaks over the win tone (0 to 3.8 s); the points' chime (2.55 s) lands while he's still talking.",
-    "\"That's a massacre!\" plays for every won mini-game, however close it was (3 legs to 2 counts as a massacre): the massacre / not-a-massacre choice isn't really being made today.",
-    "On the last leg, the leg's right-answer tone (from Next) lands at 0 s with the win tone."
-   ],
+   "clashes": [],
    "notes": "The massacre line (\"That's a massacre!\") and the Comeback's announcement (\"Okay, we can now call this a massacre…\") are different lines: see the Comeback's montage for the second.",
-   "order": 27
+   "order": 27,
+   "fixed": [
+    "\"That's a massacre!\" now means a real thrashing (the loser scored nothing, or lost by 3 or more); a closer game gets \"Game over. Did that hurt?\".",
+    "The MC comes at 3.4 s, after the win sound and the points' chime (2.55 s), not over them.",
+    "The leg's right-answer sound from Next no longer lands on the result."
+   ]
   },
   {
    "id": "game-result-many",
@@ -4544,14 +4639,16 @@
       {
        "t": 0.0,
        "sound": "win",
-       "what": "\"A game won\" (built-in tone)."
+       "what": "\"A game won\": s-win B.",
+       "file": "party/public/sounds/s-win.b.mp3"
       },
       {
        "t": null,
        "sound": "point",
        "what": "Points land, 1.5 s after the result's reveal is done.",
        "when": "1.5 s after the last team's place is up",
-       "where": "the TV only: nothing with no TV"
+       "where": "the TV only: nothing with no TV",
+       "file": "party/public/sounds/s-point.a.mp3"
       }
      ],
      "picked": [
@@ -4563,7 +4660,7 @@
        "option": "b",
        "file": "party/public/sounds/s-win.b.mp3",
        "secs": 2.56,
-       "status": "picked, not wired in yet",
+       "status": "wired in",
        "replaces": "win"
       },
       {
@@ -4574,7 +4671,7 @@
        "option": "a",
        "file": "party/public/sounds/s-point.a.mp3",
        "secs": 1.23,
-       "status": "picked, not wired in yet",
+       "status": "wired in",
        "replaces": "point"
       },
       {
@@ -4585,7 +4682,7 @@
        "option": "b",
        "file": "party/public/sounds/m-march.b.mp3",
        "secs": 3.11,
-       "status": "picked, not wired in yet",
+       "status": "picked, not wired in yet: a mascot's or the crowd's sound lands on a moment that already has its sound and the MC; where each goes, and how rarely, is for the owner to pick (one idea at a time)",
        "use": "rarely (the owner, 2 Dec)",
        "owner_note": "us eit rsrely,,,, (2 Dec)",
        "replaces": "new"
@@ -4598,7 +4695,7 @@
        "option": "b",
        "file": "party/public/sounds/c-applause.b.mp3",
        "secs": 3.92,
-       "status": "picked, not wired in yet",
+       "status": "picked, not wired in yet: a mascot's or the crowd's sound lands on a moment that already has its sound and the MC; where each goes, and how rarely, is for the owner to pick (one idea at a time)",
        "replaces": "new"
       }
      ]
@@ -4610,9 +4707,9 @@
     "mc": {
      "today": [
       {
-       "t": 0.9,
+       "t": 2.6,
        "pool": "miniwin",
-       "conditions": "A mini-game with one team alone in first place. Not after a round of questions, sudden death or the Comeback.",
+       "conditions": "A mini-game with one team alone in first place, closer than a massacre. At 2.6 s, after the win sound.",
        "lines": [
         {
          "id": "mc-game-over-did-that-hurt-it-looked-like-i",
@@ -4623,7 +4720,7 @@
        ]
       },
       {
-       "t": 0.9,
+       "t": 2.6,
        "pool": "minitie",
        "conditions": "A mini-game with first place tied.",
        "lines": [
@@ -4659,6 +4756,19 @@
          "secs": 2.74
         }
        ]
+      },
+      {
+       "t": 2.6,
+       "pool": "massacre",
+       "conditions": "3 to 8 teams (2 Dec): one team alone first and a real thrashing: every other team got no points this game (the winner 2 or more), or the winner got twice the next best and 3 or more ahead.",
+       "lines": [
+        {
+         "id": "mc-that-s-a-massacre",
+         "line": "That's a massacre!",
+         "made": true,
+         "secs": 1.61
+        }
+       ]
       }
      ],
      "picked": [
@@ -4674,11 +4784,14 @@
     }
    },
    "clashes": [
-    "The MC (0.9 s) speaks over the win tone.",
     "With no TV the points' chime doesn't play (it's part of the TV's score bar only)."
    ],
    "notes": "",
-   "order": 28
+   "order": 28,
+   "fixed": [
+    "The MC comes at 2.6 s, after the win sound.",
+    "\"That's a massacre!\" can now be said with 3 to 8 teams too, for a real thrashing."
+   ]
   },
   {
    "id": "dish-result",
@@ -4728,27 +4841,25 @@
     "effects": {
      "today": [
       {
-       "t": 0.0,
-       "sound": "win",
-       "what": "\"A game won\" (built-in tone), from the result itself."
-      },
-      {
        "t": 0.6,
        "sound": "pour",
-       "what": "A glass filling (built-in tone, 1.25 s), again every 1.2 s for as long as the glasses fill (one long pour).",
-       "when": "from 0.6 s, every 1.2 s"
+       "what": "A glass filling (s-pour A), again every 1.2 s for as long as the glasses fill (one long pour).",
+       "when": "from 0.6 s, every 1.2 s",
+       "file": "party/public/sounds/s-pour.a.mp3"
       },
       {
-       "t": 2.55,
-       "sound": "point",
-       "what": "2 teams: points land, at the usual result time (2.55 s), not when the bar's points land.",
-       "setups": "2 teams"
+       "t": 2.81,
+       "sound": "win",
+       "what": "\"A game won\" (s-win B) as the winner comes up in the spotlight (with motion off: at once).",
+       "when": "the winner's spotlight",
+       "file": "party/public/sounds/s-win.b.mp3"
       },
       {
-       "t": null,
+       "t": 4.61,
        "sound": "point",
-       "what": "3 to 8 teams: points land, 1.5 s after the result's reveal (TV only).",
-       "setups": "3 to 8 teams"
+       "what": "Points land (s-point A) as the winner's points land in the header; the game's own chime (2.55 s; 3 to 8 teams 1.5 s after the reveal) is left out.",
+       "when": "the winner's points landing",
+       "file": "party/public/sounds/s-point.a.mp3"
       }
      ],
      "picked": [
@@ -4760,7 +4871,7 @@
        "option": "a",
        "file": "party/public/sounds/s-pour.a.mp3",
        "secs": 2.46,
-       "status": "picked, not wired in yet",
+       "status": "wired in",
        "owner_note": "could be used with the new animation (2 Dec)",
        "replaces": "pour"
       },
@@ -4772,7 +4883,7 @@
        "option": "b",
        "file": "party/public/sounds/s-win.b.mp3",
        "secs": 2.56,
-       "status": "picked, not wired in yet",
+       "status": "wired in",
        "replaces": "win"
       },
       {
@@ -4783,7 +4894,7 @@
        "option": "a",
        "file": "party/public/sounds/s-point.a.mp3",
        "secs": 1.23,
-       "status": "picked, not wired in yet",
+       "status": "wired in",
        "replaces": "point"
       }
      ]
@@ -4795,9 +4906,9 @@
     "mc": {
      "today": [
       {
-       "t": 0.9,
+       "t": 7.6,
        "pool": "massacre",
-       "conditions": "2 teams, one team won (always \"massacre\", see A game's result, 2 teams).",
+       "conditions": "2 teams, one team won (always \"massacre\", see A game's result, 2 teams). Said once the bar has gone (it's one of the night's moments: the MC waits for it), 0.9 s after.",
        "lines": [
         {
          "id": "mc-that-s-a-massacre",
@@ -4809,9 +4920,9 @@
        "setups": "2 teams"
       },
       {
-       "t": 0.9,
+       "t": 7.6,
        "pool": "minitie",
-       "conditions": "Tied.",
+       "conditions": "Tied. Said once the bar has gone (it's one of the night's moments: the MC waits for it), 0.9 s after.",
        "lines": [
         {
          "id": "mc-tied-points-for-everyone-glory-for-nobod",
@@ -4823,9 +4934,9 @@
        "setups": "every setup"
       },
       {
-       "t": 0.9,
+       "t": 7.6,
        "pool": "miniwin",
-       "conditions": "3 to 8 teams, one team alone first.",
+       "conditions": "3 to 8 teams, one team alone first. Said once the bar has gone (it's one of the night's moments: the MC waits for it), 0.9 s after.",
        "lines": [
         {
          "id": "mc-game-over-did-that-hurt-it-looked-like-i",
@@ -4840,12 +4951,12 @@
      "picked": []
     }
    },
-   "clashes": [
-    "2 teams: the points' chime at 2.55 s comes about 2 s before the bar's points actually land (4.6 s in the example).",
-    "The win tone (0 to 3.8 s), the pours (from 0.6 s, back to back) and the MC (0.9 s) all play together."
-   ],
+   "clashes": [],
    "notes": "With no TV it plays on every phone, the sound on the phone running the game. The example times are worked out from the bar's own timing for 2 teams with 3 and 1 recipes; they change with the scores.",
-   "order": 29
+   "order": 29,
+   "fixed": [
+    "The win sound comes with the winner's spotlight, not under the pours at 0 s; the points' chime with the winner's points landing, not 2 s before; the MC once the bar has gone."
+   ]
   },
   {
    "id": "game-intro",
@@ -4856,15 +4967,11 @@
    "beats": [
     {
      "t": 0.0,
-     "what": "The next game's title screen comes up, and the leaderboard covers it at once (7.6 s; 11.9 s with a lead change)."
+     "what": "The next game's title screen comes up under the leaderboard (7.6 s; 11.9 s with a lead change) and whatever follows it (half-time, the last round, the Comeback's montage); its opening waits."
     },
     {
      "t": 0.0,
-     "what": "Under the leaderboard: the spotlights or the curtains play unseen (only the night's last game and sudden death with 3 to 8 teams wait for it)."
-    },
-    {
-     "t": 7.6,
-     "what": "The leaderboard goes: the title is already lit, its rules up, waiting for Start."
+     "what": "Once they've gone (times from here): the spotlights (3 s) or the curtains (2.3 s) play, the marquee lights up."
     }
    ],
    "layers": {
@@ -4876,8 +4983,15 @@
      "today": [
       {
        "t": 0.0,
+       "sound": "spotlight",
+       "what": "A round of questions: the owner's pick s-spotlight A as the spotlights sweep in, then the title's sting, s-stab I, 0.4 s on (its hit at about 2.2 s, as the title lights up). A mini-game: s-stab I as the curtains part (their own sound was removed by the owner). All of it as the opening is seen: after the leaderboard, the twerk, half-time, the last round or the Comeback's montage, never under them.",
+       "file": "party/public/sounds/s-spotlight.a.mp3"
+      },
+      {
+       "t": 0.4,
        "sound": "stab",
-       "what": "\"Game-show stab\" (built-in tone: three bright hits and a shimmer, about 1.6 s), as the title screen comes up."
+       "what": "A round's title sting, s-stab I (a mini-game's at 0 s).",
+       "file": "party/public/sounds/s-stab.i.mp3"
       }
      ],
      "picked": [
@@ -4889,7 +5003,7 @@
        "option": "i",
        "file": "party/public/sounds/s-stab.i.mp3",
        "secs": 2.72,
-       "status": "picked, not wired in yet",
+       "status": "wired in",
        "owner_note": "be more creative, dont think we need drumrolls... (2 Dec)",
        "replaces": "stab"
       },
@@ -4901,7 +5015,7 @@
        "option": "a",
        "file": "party/public/sounds/s-spotlight.a.mp3",
        "secs": 2.48,
-       "status": "picked, not wired in yet",
+       "status": "wired in",
        "owner_note": "this will come before S2? (2 Dec)",
        "replaces": "new"
       },
@@ -4910,7 +5024,7 @@
        "name": "Curtains open",
        "kind": "effect",
        "when": "A mini-game opens: the red curtains part.",
-       "status": "removed by the owner: no sound here",
+       "status": "removed by the owner: nothing plays",
        "owner_note": "Clashes with S3? No need for this sound at all (2 Dec)",
        "replaces": "new"
       }
@@ -4923,9 +5037,9 @@
     "mc": {
      "today": [
       {
-       "t": 0.9,
+       "t": 2.6,
        "pool": "(round number)",
-       "conditions": "A round of questions (not the night's last game): its number.",
+       "conditions": "A round of questions (not the night's last game): its number, 2.6 s after the opening starts, after the sting's hit.",
        "lines": [
         {
          "id": "mc-round-two",
@@ -4972,7 +5086,7 @@
        ]
       },
       {
-       "t": 0.9,
+       "t": 2.6,
        "pool": "comeback",
        "conditions": "The Comeback's announcement (it waits for the montage: see the Comeback's montage). Not made yet, so silent today.",
        "lines": [
@@ -4985,7 +5099,7 @@
        ]
       },
       {
-       "t": 0.9,
+       "t": 2.6,
        "pool": "sudden",
        "conditions": "3 to 8 teams: sudden death's title (see sudden death).",
        "lines": [
@@ -5191,13 +5305,12 @@
      ]
     }
    },
-   "clashes": [
-    "The title's stab (0 s) and \"Round three!\" (0.9 s) play under the leaderboard, 7.6 s before anyone sees the title; the leaderboard's own sounds then follow (2.2 s and 3.6 s).",
-    "The title's opening (spotlights, curtains, the marquee's bulbs) plays hidden under the leaderboard; when the leaderboard goes, the title just sits there, silent.",
-    "\"Round three!\" (0.9 s) is said while the leaderboard's bands sweep in, and the leaderboard's last-place line follows it at 3.6 s: two lines about different things back to back."
-   ],
+   "clashes": [],
    "notes": "The theme lines are listed with a few examples here; the full list is on Let's go: the first game opens.",
-   "order": 30
+   "order": 30,
+   "fixed": [
+    "The title's sound and \"Round three!\" no longer play hidden under the leaderboard: the opening (its sound and its line) waits until the screen is seen, so the leaderboard and the round's line are no longer back to back either."
+   ]
   },
   {
    "id": "leaderboard",
@@ -5245,7 +5358,14 @@
    ],
    "layers": {
     "music": {
-     "today": [],
+     "today": [
+      {
+       "t": 0.0,
+       "what": "The leaderboard's music (the owner's pick mu-leaderboard A, 7.6 s), once at 70%, made for the board; it dips to 45% under the MC. With Music off, the owner's shuffle (s-shuffle B) as the rows swap, at 2.2 s, instead: the two would play on top of each other.",
+       "file": "party/public/sounds/mu-leaderboard.a.mp3",
+       "secs": 7.6
+      }
+     ],
      "picked": [
       {
        "id": "mu-leaderboard",
@@ -5255,7 +5375,7 @@
        "option": "a",
        "file": "party/public/sounds/mu-leaderboard.a.mp3",
        "secs": 7.63,
-       "status": "picked, not wired in yet"
+       "status": "wired in"
       }
      ]
     },
@@ -5264,7 +5384,8 @@
       {
        "t": 2.2,
        "sound": "shuffle",
-       "what": "\"Shuffle and ding\" (built-in tone): a quick run of ticks as the rows swap (2.2 to 2.9 s), then a bright bell at 3.0 s (1.4 s long)."
+       "what": "Only with Music off: s-shuffle B as the rows swap.",
+       "file": "party/public/sounds/s-shuffle.b.mp3"
       }
      ],
      "picked": [
@@ -5276,7 +5397,7 @@
        "option": "b",
        "file": "party/public/sounds/s-shuffle.b.mp3",
        "secs": 2.46,
-       "status": "picked, not wired in yet",
+       "status": "wired in",
        "replaces": "shuffle"
       },
       {
@@ -5287,7 +5408,7 @@
        "option": "c",
        "file": "party/public/sounds/s-climb.c.mp3",
        "secs": 1.38,
-       "status": "picked, not wired in yet",
+       "status": "picked, not wired in: it would land with the leaderboard's music (and its shuffle) at the same instant, as the rows move (the owner: \"make sure it doesn't clash\"); needs the owner's call",
        "owner_note": "make sure it doesnt clash with the other sound... we need to look at this carefully (2 Dec)",
        "replaces": "new"
       },
@@ -5296,7 +5417,7 @@
        "name": "A game lost",
        "kind": "effect",
        "when": "A mini-game lost by a mile; last place on the leaderboard.",
-       "status": "removed by the owner: no sound here",
+       "status": "removed by the owner: nothing plays",
        "use": "Never at the same moment as the winner's sound (the owner, 2 Dec): where both would play, only the winner's plays and the losing team gets an MC line instead.",
        "owner_note": "This doesnt work... when are you going to show this. we need to pick either the winner sound or the looser sound. cant have both.... its played at the same time... (2 Dec)",
        "replaces": "new"
@@ -5310,9 +5431,9 @@
     "mc": {
      "today": [
       {
-       "t": 3.6,
+       "t": 4.3,
        "pool": "lastPlace",
-       "conditions": "Every leaderboard, 2 teams: one of these about the team at the bottom (even when the teams are tied). 3 to 8 teams: 3 times in 4.",
+       "conditions": "Every leaderboard (2 teams), 3 times in 4 (3 to 8), after the crown has dropped (3.6 s) and the music's hit there, in the gap it leaves at 4.3 s. Not when every team is tied (no last place).",
        "lines": [
         {
          "id": "mc-last-place-somebody-bring-them-a-tissue",
@@ -5342,7 +5463,7 @@
        "setups": "every setup"
       },
       {
-       "t": 3.6,
+       "t": 4.3,
        "pool": "lastPlaceMany",
        "conditions": "3 to 8 teams, 1 time in 4, in place of a last-place line.",
        "lines": [
@@ -5425,14 +5546,15 @@
     }
    },
    "clashes": [
-    "The bell rings at 3.0 s, 0.6 s before the crown lands (3.6 s): the \"ding as the leader settles\" comes early.",
-    "The last-place line starts at 3.6 s, under the bell (3.0 to 4.4 s), as the crown drops.",
-    "Underneath, the next game's stab (0 s) and its round line (0.9 s) have already played (see The next game opens).",
-    "A last-place line is said even when the teams are tied (2 teams), and at every leaderboard of the night.",
-    "The picked leaderboard music (option A) has its big hit at about 5 s \"as the leader is crowned\"; the crown drops at 3.6 s."
+    "The last-place line (from 4.3 s, 2 to 4 s long) runs over the music's hit at 4.8 s (dipped under him)."
    ],
    "notes": "With no TV: the same board, smaller, on every phone; the sound on the phone running the game. With a TV the phones say \"Look at the TV\".",
-   "order": 31
+   "order": 31,
+   "fixed": [
+    "The bell no longer rings early: the board has its own music (the owner's pick); the shuffle plays only with Music off.",
+    "The last-place line comes after the crown has dropped, and not at all when the teams are tied.",
+    "Nothing of the next game's plays underneath any more (see The next game opens)."
+   ]
   },
   {
    "id": "twerk",
@@ -5493,7 +5615,7 @@
        "option": "b",
        "file": "party/public/sounds/mu-twerk.b.mp3",
        "secs": 4.05,
-       "status": "picked, wired in"
+       "status": "wired in"
       }
      ]
     },
@@ -5514,7 +5636,7 @@
        "option": "c",
        "file": "party/public/sounds/m-dance.c.mp3",
        "secs": 2.19,
-       "status": "picked, not wired in yet",
+       "status": "picked, not wired in yet: a mascot's or the crowd's sound lands on a moment that already has its sound and the MC; where each goes, and how rarely, is for the owner to pick (one idea at a time)",
        "owner_note": "overlayed with the animation? (2 Dec)",
        "replaces": "new"
       },
@@ -5526,7 +5648,7 @@
        "option": "a",
        "file": "party/public/sounds/s-lead.a.mp3",
        "secs": 1.7,
-       "status": "picked, not wired in yet",
+       "status": "wired in",
        "owner_note": "check if it classhes with the leaderboard music. show me later (2 Dec)",
        "replaces": "whoosh"
       },
@@ -5538,7 +5660,7 @@
        "option": "a",
        "file": "party/public/sounds/m-jump.a.mp3",
        "secs": 0.99,
-       "status": "picked, not wired in yet",
+       "status": "picked, not wired in yet: a mascot's or the crowd's sound lands on a moment that already has its sound and the MC; where each goes, and how rarely, is for the owner to pick (one idea at a time)",
        "replaces": "new"
       },
       {
@@ -5549,7 +5671,7 @@
        "option": "a",
        "file": "party/public/sounds/m-crown.a.mp3",
        "secs": 1.91,
-       "status": "picked, not wired in yet",
+       "status": "picked, not wired in yet: a mascot's or the crowd's sound lands on a moment that already has its sound and the MC; where each goes, and how rarely, is for the owner to pick (one idea at a time)",
        "replaces": "new"
       }
      ]
@@ -5597,7 +5719,10 @@
     "With 2 teams the MC usually said the lead-change line already, at the answer or result that changed the lead; if that was in the last minute, the twerk has no MC."
    ],
    "notes": "Played from 7.6 s into the leaderboard moment. With no TV: on every phone, the whole screen; the sound on the phone running the game.",
-   "order": 32
+   "order": 32,
+   "fixed": [
+    "The leaderboard's music fades out as the twerk's starts (one piece of music at a time)."
+   ]
   },
   {
    "id": "halftime",
@@ -5629,14 +5754,21 @@
    ],
    "layers": {
     "music": {
-     "today": [],
+     "today": [
+      {
+       "t": 0.0,
+       "what": "Half-time's music (the owner's pick mu-halftime C, 9.5 s), once at 70%; it comes in at about 2.2 s with the splash and has ended by 9 s; it dips under the MC.",
+       "file": "party/public/sounds/mu-halftime.c.mp3",
+       "secs": 9.53
+      }
+     ],
      "picked": [
       {
        "id": "mu-halftime",
        "name": "Half-time",
        "kind": "music",
        "when": "Half-time, about 9.5 seconds: a slow-motion close-up of a glass (0 to 3 s), the pool at golden hour with HALF-TIME. Take a breather. (3.6 s), then the blue Quiz Me Baby Holidays card with Relax. (from 6.9 s).",
-       "status": "not picked yet",
+       "status": "wired in",
        "options": [
         {
          "option": "a",
@@ -5657,7 +5789,10 @@
          "description": "Sunset yacht rock advert, 9.5 seconds: a gentle slow-motion swell, then a laid-back 80s yacht rock groove with saxophone and soft synth, closing at 7 seconds on a big friendly retro TV advert chord. No vocals."
         }
        ],
-       "open": "three options for half-time (the owner, 2 Dec: 'yes please')"
+       "open": "three options for half-time (the owner, 2 Dec: 'yes please')",
+       "option": "c",
+       "secs": 9.53,
+       "file": "party/public/sounds/mu-halftime.c.mp3"
       }
      ]
     },
@@ -5702,11 +5837,13 @@
     }
    },
    "clashes": [
-    "Nothing clashes today because half-time is completely silent: no music, and both MC lines are still to be made.",
-    "Once made, \"Quiz Me Baby. Relax.\" (7.4 s) is half a second after the end card opens (6.9 s); all three music options put their ending jingle at about 7 s, right under that line."
+    "Once made, \"Quiz Me Baby. Relax.\" (7.4 s) is half a second after the end card opens (6.9 s); the picked music (C) has their ending jingle at about 7 s, right under that line."
    ],
    "notes": "Starts about 0.3 s before the leaderboard (or the twerk) has faded. The title's stab and round line played at the start of the leaderboard, about 8 to 12 s earlier.",
-   "order": 33
+   "order": 33,
+   "fixed": [
+    "Half-time has its music (the owner's pick C)."
+   ]
   },
   {
    "id": "comeback-montage",
@@ -5742,14 +5879,21 @@
    ],
    "layers": {
     "music": {
-     "today": [],
+     "today": [
+      {
+       "t": 0.0,
+       "what": "The montage's music (the owner's pick mu-comeback A, 5.2 s), once at 70%; it has died away by 3.2 s, before \"It's comeback time!\" (3.3 s).",
+       "file": "party/public/sounds/mu-comeback.a.mp3",
+       "secs": 5.2
+      }
+     ],
      "picked": [
       {
        "id": "mu-comeback",
        "name": "The Comeback's montage",
        "kind": "music",
        "when": "The teams far behind train and jump onto the podium, THE COMEBACK slams in at about 3.3 s, the leaders peek nervously. About 5 seconds, before the Comeback's announcement.",
-       "status": "not picked yet",
+       "status": "wired in",
        "options": [
         {
          "option": "a",
@@ -5770,7 +5914,10 @@
          "description": "Funny underdog training montage, 5 seconds: a cheesy 80s synth fanfare, a cowbell, a quick drum fill, a triumphant shout-like synth stab at 3.3 seconds, then a goofy victorious tail. No vocals."
         }
        ],
-       "open": "three options for the montage (the owner, 2 Dec: 'yes please')"
+       "open": "three options for the montage (the owner, 2 Dec: 'yes please')",
+       "option": "a",
+       "secs": 5.2,
+       "file": "party/public/sounds/mu-comeback.a.mp3"
       }
      ]
     },
@@ -5779,7 +5926,7 @@
       {
        "t": null,
        "sound": "stab",
-       "what": "The announcement's title stab already played as the title screen came up (with the leaderboard)."
+       "what": "The announcement's title sting, once the montage has gone (the curtains part)."
       }
      ],
      "picked": []
@@ -5830,11 +5977,14 @@
     }
    },
    "clashes": [
-    "\"It's comeback time!\" lands exactly with THE COMEBACK (3.3 s): good. The picked music options all have their big hit at 3.3 s too, which would then sit under the MC (the music dips while he speaks).",
     "Unsure, worth checking on a recording: from the code, the montage looks like it can start the moment the Comeback's title comes up, under the leaderboard and before half-time, because the half-time's start time is set a moment after the montage checks it. If so, \"It's comeback time!\" and the leaderboard's last-place line (3.6 s) would come back to back."
    ],
    "notes": "With a TV: on the TV, under its score bar. With no TV: on every phone; the sound on the phone running the game.",
-   "order": 34
+   "order": 34,
+   "fixed": [
+    "The montage has its music (the owner's pick A, \"pick and go\"); it ends before the MC's line, so the line isn't over it.",
+    "The announcement's title sound waits for the montage."
+   ]
   },
   {
    "id": "comeback-game",
@@ -5887,7 +6037,7 @@
        "option": "a",
        "file": "party/public/sounds/s-comeback.a.mp3",
        "secs": 2.69,
-       "status": "picked, not wired in yet",
+       "status": "picked, not wired in yet: the Comeback's result has no \"made it\" moment on the screen yet",
        "replaces": "new"
       }
      ]
@@ -5897,7 +6047,7 @@
       {
        "t": null,
        "sound": "tick",
-       "what": "A short high tick (built-in tone, its own switch in Settings: Clock tick) on each of the last 10 seconds: 10, 9 … 1.",
+       "what": "A short high tick (the owner's pick, its own switch in Settings: Clock tick) on each of the last 10 seconds: 10, 9 … 1.",
        "when": "each whole second from 10 left to 1 left, while the clock runs (not while it's paused)"
       }
      ],
@@ -5957,7 +6107,7 @@
      "today": [
       {
        "t": 0.0,
-       "what": "The losers pick music (\"Lounge\", 30 s, loops) while they pick, fading out once they've picked.",
+       "what": "The losers pick music (\"Lounge\", 30 s, loops) while they pick, once the leaderboard has gone; fading out once they've picked.",
        "file": "party/public/sounds/mu-losers.mp3",
        "secs": 30.07
       }
@@ -5989,7 +6139,7 @@
       {
        "t": null,
        "sound": "tick",
-       "what": "A short high tick (built-in tone, its own switch in Settings: Clock tick) on each of the last 10 seconds: 10, 9 … 1.",
+       "what": "A short high tick (the owner's pick, its own switch in Settings: Clock tick) on each of the last 10 seconds: 10, 9 … 1.",
        "when": "each whole second from 10 left to 1 left, while the clock runs (not while it's paused)"
       }
      ],
@@ -6024,11 +6174,13 @@
     }
    },
    "clashes": [
-    "After a result, the losers music starts at once under the leaderboard (7.6 s): the leaderboard's shuffle, bell and last-place line play over it (the music only dips for the MC).",
     "The clock's ticks play over the music for the last 10 seconds."
    ],
    "notes": "The night's first pick: its 30 s start at Let's go. With no TV: the music on the phone running the game.",
-   "order": 36
+   "order": 36,
+   "fixed": [
+    "The losers music waits for the leaderboard to go: the board's music and line no longer play over it."
+   ]
   },
   {
    "id": "last-round",
@@ -6056,14 +6208,21 @@
    ],
    "layers": {
     "music": {
-     "today": [],
+     "today": [
+      {
+       "t": 0.0,
+       "what": "The last round's music (the owner's pick mu-lastround C, 4.6 s), once at 70%, under the fuse: its loud part is over by about 1.5 s, before the bang.",
+       "file": "party/public/sounds/mu-lastround.c.mp3",
+       "secs": 4.65
+      }
+     ],
      "picked": [
       {
        "id": "mu-lastround",
        "name": "The last round",
        "kind": "music",
        "when": "Before the night's last game: a fuse burns down to a bomb, BOOM at about 3.3 s, then THE LAST ROUND. About 4.6 seconds.",
-       "status": "not picked yet",
+       "status": "wired in",
        "options": [
         {
          "option": "a",
@@ -6084,7 +6243,10 @@
          "description": "Cartoon bomb countdown, 4.6 seconds: a sizzling fuse, a nervous pizzicato tiptoe melody speeding up, a big comic kaboom at 3.3 seconds, then a funky drum break and a horn stab. Funny, no vocals."
         }
        ],
-       "open": "three options for the last round (the owner, 2 Dec: 'yes please')"
+       "open": "three options for the last round (the owner, 2 Dec: 'yes please')",
+       "option": "c",
+       "secs": 4.65,
+       "file": "party/public/sounds/mu-lastround.c.mp3"
       }
      ]
     },
@@ -6093,12 +6255,8 @@
       {
        "t": 3.3,
        "sound": "bang",
-       "what": "The bang (built-in tone, the same as Russian Roulette's, about 0.9 s)."
-      },
-      {
-       "t": null,
-       "sound": "stab",
-       "what": "The last game's title stab already played as its title screen came up, under the leaderboard."
+       "what": "The bang (s-bang A) as it blows.",
+       "file": "party/public/sounds/s-bang.a.mp3"
       }
      ],
      "picked": []
@@ -6110,9 +6268,9 @@
     "mc": {
      "today": [
       {
-       "t": 3.4,
+       "t": 3.9,
        "pool": "(the last round's own line)",
-       "conditions": "Always, once (motion off: at 0.3 s).",
+       "conditions": "Always, once, 0.6 s after the bang (motion off: at 0.3 s).",
        "lines": [
         {
          "id": "mc-the-last-round",
@@ -6135,13 +6293,13 @@
      ]
     }
    },
-   "clashes": [
-    "The bang (3.3 s) and \"The last round!\" (3.4 s) start 100 ms apart: the line starts under the bang.",
-    "The picked music options all put their boom at 3.3 s: with one wired in, the boom, the built-in bang and the MC would all land within 100 ms.",
-    "After it, the last game's curtains or spotlights open in silence: its stab was used up under the leaderboard."
-   ],
+   "clashes": [],
    "notes": "With no TV: on every phone; the sound on the phone running the game.",
-   "order": 37
+   "order": 37,
+   "fixed": [
+    "\"The last round!\" comes 0.6 s after the bang, not under it; the music is over before the boom.",
+    "After it, the last game's opening plays its own sound (it no longer used it up under the leaderboard)."
+   ]
   },
   {
    "id": "sudden-death",
@@ -6169,14 +6327,28 @@
    ],
    "layers": {
     "music": {
-     "today": [],
+     "today": [
+      {
+       "t": 0.0,
+       "what": "The standoff's music (the owner's pick mu-standoff A, 5.2 s), once at 70%; its loud part is over by about 2.5 s, before the draw (3.8 s).",
+       "file": "party/public/sounds/mu-standoff.a.mp3",
+       "secs": 5.25
+      },
+      {
+       "t": null,
+       "what": "Sudden death's own music (the owner's pick mu-sudden A, 30 s, loops) while the tied teams answer, quiet (30% of the music level), in place of the thinking music; it fades out as 11 seconds are left and at the reveal.",
+       "file": "party/public/sounds/mu-sudden.a.mp3",
+       "secs": 30.04,
+       "when": "while its question's clock runs"
+      }
+     ],
      "picked": [
       {
        "id": "mu-standoff",
        "name": "Sudden death's standoff",
        "kind": "music",
        "when": "Before sudden death's card: the tied teams face off as cowboys at sunset, the draw at about 3.8 s, then today's card. About 5 seconds.",
-       "status": "not picked yet",
+       "status": "wired in",
        "options": [
         {
          "option": "a",
@@ -6197,7 +6369,10 @@
          "description": "Comedy western showdown, 5 seconds: a twangy banjo and harmonica, a jaw harp boing, suspense strings rising, a cartoon gunshot crack at 3.8 seconds and a big brass sting. Funny, no vocals."
         }
        ],
-       "open": "three options for the standoff (the owner, 2 Dec: 'yes please')"
+       "open": "three options for the standoff (the owner, 2 Dec: 'yes please')",
+       "option": "a",
+       "secs": 5.25,
+       "file": "party/public/sounds/mu-standoff.a.mp3"
       },
       {
        "id": "mu-sudden",
@@ -6207,22 +6382,22 @@
        "option": "a",
        "file": "party/public/sounds/mu-sudden.a.mp3",
        "secs": 30.04,
-       "status": "picked, not wired in yet"
+       "status": "wired in"
       }
      ]
     },
     "effects": {
      "today": [
       {
-       "t": 0.0,
-       "sound": "stab",
-       "what": "2 teams: the card's title stab, as the standoff starts. 3 to 8 teams: the stab came at the title, under the leaderboard, before the standoff."
+       "t": null,
+       "sound": "soft",
+       "what": "Start on the card: s-soft D; the question's clock starts.",
+       "when": "Start"
       },
       {
        "t": null,
-       "sound": "soft",
-       "what": "Start on the card: soft tap; the question's clock starts.",
-       "when": "Start"
+       "sound": "(none)",
+       "what": "No title sound: the standoff's music is sudden death's opening (2 teams and 3 to 8)."
       }
      ],
      "picked": [
@@ -6231,7 +6406,7 @@
        "name": "Sudden death",
        "kind": "effect",
        "when": "The night ends tied: sudden death opens.",
-       "status": "removed by the owner: no sound here",
+       "status": "removed by the owner: nothing plays",
        "owner_note": "Dont think we need this anymore since we have the new sudden death video with its own music supposedly. so remove if we have the music (2 Dec)",
        "replaces": "new"
       },
@@ -6243,7 +6418,7 @@
        "option": "b",
        "file": "party/public/sounds/c-ooh.b.mp3",
        "secs": 2.56,
-       "status": "picked, not wired in yet",
+       "status": "picked, not wired in yet: a mascot's or the crowd's sound lands on a moment that already has its sound and the MC; where each goes, and how rarely, is for the owner to pick (one idea at a time)",
        "replaces": "new"
       }
      ]
@@ -6253,7 +6428,7 @@
       {
        "t": null,
        "sound": "tick",
-       "what": "A short high tick (built-in tone, its own switch in Settings: Clock tick) on each of the last 10 seconds: 10, 9 … 1.",
+       "what": "A short high tick (the owner's pick, its own switch in Settings: Clock tick) on each of the last 10 seconds: 10, 9 … 1.",
        "when": "each whole second from 10 left to 1 left, while the clock runs (not while it's paused)"
       }
      ],
@@ -6287,9 +6462,9 @@
        ]
       },
       {
-       "t": 0.9,
+       "t": null,
        "pool": "sudden",
-       "conditions": "2 teams: 0.9 s into the standoff. 3 to 8 teams: 0.9 s into the sudden death title, under the leaderboard, before the standoff.",
+       "conditions": "Once the standoff has gone (every setup: 2 teams, it's after the standoff on the card; 3 to 8 teams, after the leaderboard and the standoff), 0.9 s after.",
        "lines": [
         {
          "id": "mc-sudden-death-one-question-one-winner-one",
@@ -6303,7 +6478,8 @@
          "made": true,
          "secs": 8.78
         }
-       ]
+       ],
+       "when": "0.9 s after the standoff"
       }
      ],
      "picked": [
@@ -6319,13 +6495,14 @@
     }
    },
    "clashes": [
-    "2 teams: the title stab (0 s) plays at the start of the standoff.",
-    "2 teams: the sudden death line starts at 0.9 s and is 7.6 or 8.8 s long, so it runs over the whole standoff (the draw at 3.8 s, the sign) and into the card. The comment in the code says it should follow the standoff's own line; with that line not made, it comes straight away.",
-    "3 to 8 teams: the sudden death line is said under the leaderboard, about 8 s before the standoff starts.",
-    "Once the town lines are made (0.2 s), the sudden death line will queue after them and still overlap the draw."
+    "Once the town lines are made (0.2 s), they'll be under the standoff's music (it dips for them)."
    ],
    "notes": "2 teams: no leaderboard before sudden death. 3 to 8 teams: the standoff waits for the leaderboard to go.",
-   "order": 38
+   "order": 38,
+   "fixed": [
+    "The sudden death line is said after the standoff, not over it (and no longer under the leaderboard with 3 to 8 teams).",
+    "No title sting at the standoff's start: the standoff has its music."
+   ]
   },
   {
    "id": "winner",
@@ -6361,7 +6538,14 @@
    ],
    "layers": {
     "music": {
-     "today": [],
+     "today": [
+      {
+       "t": 0.0,
+       "what": "The winner's moment's music (the owner's pick mu-winner C, 6.8 s), once at 70%, in place of the fanfare.",
+       "file": "party/public/sounds/mu-winner.c.mp3",
+       "secs": 6.84
+      }
+     ],
      "picked": [
       {
        "id": "mu-winner",
@@ -6371,25 +6555,19 @@
        "option": "c",
        "file": "party/public/sounds/mu-winner.c.mp3",
        "secs": 6.84,
-       "status": "picked, not wired in yet"
+       "status": "wired in"
       }
      ]
     },
     "effects": {
-     "today": [
-      {
-       "t": 0.0,
-       "sound": "fanfare",
-       "what": "\"Drumroll, then fanfare\" (built-in tone): a drumroll to 1.55 s, a cymbal, a fanfare to about 4.6 s."
-      }
-     ],
+     "today": [],
      "picked": [
       {
        "id": "s-fanfare",
        "name": "Winner of the night",
        "kind": "effect",
        "when": "The winner's moment at the end of the night.",
-       "status": "removed by the owner: no sound here",
+       "status": "removed by the owner: nothing plays",
        "owner_note": "i think we need to remove this... since it now clashes witht he video (2 Dec)",
        "replaces": "fanfare"
       },
@@ -6401,7 +6579,7 @@
        "option": "a",
        "file": "party/public/sounds/m-crown.a.mp3",
        "secs": 1.91,
-       "status": "picked, not wired in yet",
+       "status": "picked, not wired in yet: a mascot's or the crowd's sound lands on a moment that already has its sound and the MC; where each goes, and how rarely, is for the owner to pick (one idea at a time)",
        "replaces": "new"
       },
       {
@@ -6412,7 +6590,7 @@
        "option": "c",
        "file": "party/public/sounds/c-cheer.c.mp3",
        "secs": 3.0,
-       "status": "picked, not wired in yet",
+       "status": "picked, not wired in yet: a mascot's or the crowd's sound lands on a moment that already has its sound and the MC; where each goes, and how rarely, is for the owner to pick (one idea at a time)",
        "replaces": "new"
       }
      ]
@@ -6424,9 +6602,9 @@
     "mc": {
      "today": [
       {
-       "t": 4.5,
+       "t": 7.7,
        "pool": "final",
-       "conditions": "One team won: one of these, then the next two lines, one after another.",
+       "conditions": "One team won: one of these, then the next two lines, one after another; once the winner's moment has gone (6.8 s), 0.9 s after.",
        "lines": [
         {
          "id": "mc-champions-unbearable-champions",
@@ -6477,7 +6655,7 @@
       {
        "t": 4.5,
        "pool": "finaltie",
-       "conditions": "Tied at the top (no winner's moment): a draw, then the good night.",
+       "conditions": "Tied at the top (no winner's moment): a draw, then the good night, at 4.5 s.",
        "lines": [
         {
          "id": "mc-a-draw-everybody-wins-nobody-wins",
@@ -6501,12 +6679,14 @@
     }
    },
    "clashes": [
-    "The owner asked to remove the fanfare here (\"it now clashes with the video\"): it still plays today, 0 to 4.6 s.",
-    "The MC starts at 4.5 s, 100 ms before the fanfare's last chord ends.",
-    "The three lines run from 4.5 s to about 16.6 s: well past the 6.8 s moment, over the chart and the awards."
+    "The three lines run from about 7.7 s to 20 s, over the chart and the awards."
    ],
    "notes": "With no TV: on every phone; the sound on the phone running the game.",
-   "order": 39
+   "order": 39,
+   "fixed": [
+    "The fanfare the owner removed no longer plays; the winner's music in its place.",
+    "The MC no longer starts under the moment: his lines come after it."
+   ]
   },
   {
    "id": "end-of-night",
@@ -6533,7 +6713,7 @@
      "today": [
       {
        "t": 14.0,
-       "what": "The end music (30 s, loops), fading in over 1.5 s at a low level (60%), until the game is closed; it dips while the MC speaks.",
+       "what": "The end music (30 s, loops), fading in over 1.5 s at a low level (60%), 14 s at the earliest and only once the MC has said his last line, until the game is closed.",
        "file": "party/public/sounds/mu-end.mp3",
        "secs": 30.07
       }
@@ -6560,7 +6740,7 @@
        "name": "An award lands",
        "kind": "effect",
        "when": "The end of the night: each award lands on its shelf.",
-       "status": "not picked yet",
+       "status": "removed by the owner: nothing plays",
        "options": [
         {
          "option": "a",
@@ -6647,7 +6827,7 @@
        "option": "b",
        "file": "party/public/sounds/c-applause.b.mp3",
        "secs": 3.92,
-       "status": "picked, not wired in yet",
+       "status": "picked, not wired in yet: a mascot's or the crowd's sound lands on a moment that already has its sound and the MC; where each goes, and how rarely, is for the owner to pick (one idea at a time)",
        "replaces": "new"
       },
       {
@@ -6655,7 +6835,7 @@
        "name": "Mascot cries",
        "kind": "effect",
        "when": "The end of the night: the losers' mascots.",
-       "status": "removed by the owner: no sound here",
+       "status": "removed by the owner: nothing plays",
        "owner_note": "NOne no need (2 Dec)",
        "replaces": "new"
       }
@@ -6677,11 +6857,12 @@
      "picked": []
     }
    },
-   "clashes": [
-    "The end music comes in at 14 s while the MC is still on his good night (to about 16.6 s): it starts dipped under him (by design)."
-   ],
+   "clashes": [],
    "notes": "Play again or Exit closes it.",
-   "order": 40
+   "order": 40,
+   "fixed": [
+    "The end music comes in after the winner's lines, not under them."
+   ]
   }
  ]
 }
