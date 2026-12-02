@@ -2785,7 +2785,10 @@ html[data-motion="off"] .ko-conf, .ko.hold .ko-conf { display: none; }
 /* 3-8 teams: your own name boxed in gold (no "You": the border says it), always on one line (a little smaller when it's
    the longest); the host's × */
 .np-me { display: inline-flex; max-width: 100%; min-width: 0; border: 1px solid var(--color-gold); border-radius: 999px; padding: 0 6px; color: var(--color-ink); font-weight: 700; }
-.np-x { display: inline-grid; place-items: center; width: 32px; height: 32px; margin: -8px -4px -8px 0; border-radius: 999px; color: var(--color-ink-3); vertical-align: middle; }
+.np-pn { display: inline-flex; flex-wrap: wrap; align-items: center; max-width: 100%; min-width: 0; vertical-align: top; }
+.np-nm { white-space: nowrap; min-width: 0; }
+.np-x { position: relative; display: inline-grid; place-items: center; width: 22px; height: 22px; margin: -4px 0 -4px 3px; border-radius: 999px; color: var(--color-ink-3); background: rgba(255,255,255,.06); }
+.np-x::after { content: ""; position: absolute; inset: -11px -6px; }   /* (a bigger place to tap than it looks) */
 /* Sound: one switch a line, then the slider */
 .np-sw { display: flex; flex-direction: column; }
 .np-sw > button { min-height: 54px; border-bottom: 1px solid var(--line); }

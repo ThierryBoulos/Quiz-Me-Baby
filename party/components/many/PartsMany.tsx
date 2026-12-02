@@ -8,7 +8,7 @@ import { cbResultDone, cbResultHead, cbRevealHead, comebackSays } from "@/lib/co
 import { QMB } from "@/lib/engine";
 import { foolDone } from "@/lib/fool";
 import { CodeTiles, motionOff } from "../Marquee";
-import { createContext, Fragment, useContext, useEffect, useId, useState, type ReactNode } from "react";
+import { createContext, Fragment, useContext, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { IntroFrame, Roll } from "../GameParts";
 import { FitLine } from "../Fit";
 import { showKm } from "@/lib/game";
@@ -813,16 +813,38 @@ export function ScoresMany({ pub, me, members, meId, extra, onRemove }: { pub: P
       {tally && g && <div className="text-12 text-[var(--color-ink-3)]">This game: {pc ? "the share of answers right so far." : "points so far."} Total: points for the night.</div>}
     </div>);
 }
+/* a player's name on one line: as it is, unless it's wider than the whole line (12 wide letters at 360 wide), then a
+   little smaller, just enough (pad: the gold box's own room) */
+function OneLine({ children, pad = 0 }: { children: string; pad?: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    const el = ref.current, box = el?.closest(".np-pl") as HTMLElement | null; if (!el || !box) return;
+    const fit = () => {
+      el.style.fontSize = "";
+      const base = parseFloat(getComputedStyle(el).fontSize) || 13, r = document.createRange(); r.selectNodeContents(el);
+      const text = r.getBoundingClientRect().width, room = box.clientWidth - pad - 1;
+      if (room > 0 && text > room) el.style.fontSize = base * Math.max(0.6, room / text) + "px";
+    };
+    fit();
+    const ro = new ResizeObserver(fit); ro.observe(box);
+    void document.fonts?.ready.then(fit);
+    return () => ro.disconnect();
+  });
+  return <bdi ref={ref} className="np-nm">{children}</bdi>;
+}
 /* a team's players on one small wrapping line, the captain first and marked */
 function Players({ list, meId, onRemove }: { list: Member[]; meId?: string | null; onRemove?: (m: Member) => void }) {
   const L = [...list].sort((x, y) => (x.role === "captain" ? 0 : 1) - (y.role === "captain" ? 0 : 1));
   if (!L.length) return <span className="text-13 text-[var(--color-ink-3)]">Nobody yet</span>;
   return (
-    /* (the longest names: a name too wide for the column breaks rather than running into the scores, your own (boxed in
-       gold) is drawn a little smaller instead, so it stays on one line; Captain and the host's × go on to the next line
-       when there's no room: 2 Dec) */
-    <span className="text-13 leading-snug text-[var(--color-ink-2)] mt-0.5 [overflow-wrap:anywhere]">
-      {L.map((m, i) => <span key={m.user_id}>{i > 0 && ", "}<span>{m.user_id === meId ? <span className="np-me"><FitLine min={0.6}><bdi>{m.name}</bdi></FitLine></span> : <bdi>{m.name}</bdi>}{m.role === "captain" && <span className="cap ml-1 whitespace-nowrap">Captain</span>}
-        {onRemove && <button type="button" className="np-x" aria-label={`Remove ${m.name}`} onClick={() => onRemove(m)}><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" aria-hidden><path d="M6 6l12 12M18 6 6 18" /></svg></button>}</span></span>)}
+    /* each player one piece: the name, Captain, the host's × and the comma stay together; a name too long for the line is
+       drawn a little smaller to stay on one line (your own boxed in gold), and only then do Captain and the × go under
+       it; never into the scores (the longest names at 360 wide, 2 Dec) */
+    <span className="np-pl text-13 leading-snug text-[var(--color-ink-2)] mt-0.5">
+      {L.map((m, i) => <Fragment key={m.user_id}>{i > 0 && " "}<span className="np-pn">
+        {m.user_id === meId ? <span className="np-me"><OneLine pad={14}>{m.name}</OneLine></span> : <OneLine>{m.name}</OneLine>}
+        {m.role === "captain" && <span className="cap ml-1 whitespace-nowrap">Captain</span>}
+        {onRemove && <button type="button" className="np-x" aria-label={`Remove ${m.name}`} onClick={() => onRemove(m)}><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" aria-hidden><path d="M6 6l12 12M18 6 6 18" /></svg></button>}
+        {i < L.length - 1 && ","}</span></Fragment>)}
     </span>);
 }
