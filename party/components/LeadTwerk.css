@@ -51,7 +51,8 @@ html[data-motion="off"] .tw-tv, html[data-motion="off"] .tw-ph { animation: none
 .twerk .tw-o .mo.big, .twerk .tw-o .mo.fr, .twerk .tw-o .mo.op { display: inline; opacity: 0; }
 .twerk .tw-o .mo.big { transform-box: fill-box; transform-origin: 50% 0; }
 .twerk .tw-o .bod > g:not([class]), .twerk .tw-o .bod > g.eyes { transform-box: fill-box; transform-origin: 50% 55%; }
-.twerk .tw-crn { position: absolute; left: 31%; top: 7%; width: 38%; z-index: 3; line-height: 0; }
+/* (the crown in flight: where it sits and its size come with it, fitted to each head, components/Crown.tsx: 2 Dec) */
+.twerk .tw-crn { position: absolute; z-index: 3; line-height: 0; }
 .twerk .tw-crn svg { display: block; width: 100%; height: auto; overflow: visible; }
 /* the jaw drops (literally), the eyes pop */
 .go.twerk .rx-jaw .mo.sm { animation: twOff .01s linear var(--rt) both; }
@@ -148,12 +149,18 @@ html[data-motion="off"] .tw-tv, html[data-motion="off"] .tw-ph { animation: none
 @keyframes twLookDown { to { transform: translateY(2.5px); } }
 .go.twerk-B .old .mo.sm { animation: twOff .01s linear .3s both; }
 .go.twerk-B .old .mo.op { animation: twOn .01s linear .3s both, twOff .01s linear 1.95s forwards; }
-.go.twerk-B .old .tw-crn.c1 { animation: twLaunch .45s cubic-bezier(.2,.7,.4,1) .6s both; }
-@keyframes twLaunch { 85% { opacity: 1; } to { transform: translateY(-60cqw) rotate(400deg); opacity: 0; } }
+/* (the crown is worn, in the old leader's body, until it shoots off: then the one in flight takes its place, 2 Dec) */
+.go.twerk-B .old .tw-wc { animation: twOff .01s linear .6s both; }
+.twerk-B .old .tw-crn.c1 { opacity: 0; }
+.go.twerk-B .old .tw-crn.c1 { animation: twLaunch .45s cubic-bezier(.2,.7,.4,1) .6s forwards; }
+@keyframes twLaunch { 0%, 85% { opacity: 1; } to { transform: translateY(-60cqw) rotate(400deg); opacity: 0; } }
 .go.twerk-B.phone .old .tw-crn.c1 { animation-name: twLaunchP; }
-@keyframes twLaunchP { 85% { opacity: 1; } to { transform: translateY(-160cqw) rotate(400deg); opacity: 0; } }
-.twerk-B .twk .tw-crn.c2 { left: 39%; width: 22%; top: -170%; z-index: 4; }
-.go.twerk-B .twk .tw-crn.c2 { animation: twJuggle 2.25s linear 1s both; }
+@keyframes twLaunchP { 0%, 85% { opacity: 1; } to { transform: translateY(-160cqw) rotate(400deg); opacity: 0; } }
+/* (the new leader's lands where the worn one sits on its head, and the worn one comes on: --cl0 the middle, --cl, --ct
+   and --cr where it lands and how it leans, 2 Dec) */
+.twerk-B .twk .tw-crn.c2 { left: var(--cl0); top: -170%; z-index: 4; }
+.go.twerk-B .twk .tw-crn.c2 { animation: twJuggle 2.25s linear 1s both, twOff .01s linear 3.25s both; }
+.go.twerk-B .twk .tw-wc2 { animation: twOn .01s linear 3.25s both; }
 @keyframes twJuggle {
   0% { top: -170%; transform: rotate(-20deg); animation-timing-function: ease-in; }
   15.6% { top: 46%; transform: rotate(-8deg); animation-timing-function: ease-out; }
@@ -161,8 +168,8 @@ html[data-motion="off"] .tw-tv, html[data-motion="off"] .tw-ph { animation: none
   40% { top: 46%; transform: rotate(-6deg); animation-timing-function: ease-out; }
   54.2% { top: 0%; transform: rotate(-14deg); animation-timing-function: ease-in; }
   68.9% { top: 46%; transform: rotate(0deg); animation-timing-function: ease-out; }
-  84.4% { top: -40%; transform: rotate(400deg); animation-timing-function: ease-in; }
-  100% { top: 5.5%; transform: rotate(720deg); } }
+  84.4% { left: var(--cl0); top: -40%; transform: rotate(400deg); animation-timing-function: ease-in; }
+  100% { left: var(--cl); top: var(--ct); transform: rotate(calc(720deg + var(--cr))); } }
 .twerk-B .ding { position: absolute; left: 50%; top: 11%; width: 34%; aspect-ratio: 1; margin-left: -17%; border-radius: 50%; opacity: 0; z-index: 3; pointer-events: none;
   background: repeating-conic-gradient(rgba(255,229,138,.95) 0 6deg, transparent 6deg 30deg); -webkit-mask: radial-gradient(circle, transparent 30%, #000 32% 62%, transparent 64%); mask: radial-gradient(circle, transparent 30%, #000 32% 62%, transparent 64%); }
 .go.twerk-B .ding { animation: twDing .65s ease-out 3.25s both; }

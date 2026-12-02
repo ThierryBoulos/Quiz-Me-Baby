@@ -9,6 +9,7 @@ import { createContext, Fragment, useContext, useEffect, useId, useRef, useState
 import { createPortal } from "react-dom";
 import { CHEER_FREE, CHEER_SAYS, pickCheer, runCheer, type Cheer } from "./cheers";
 import { isWorn, takeGameCheer, wornOf, type GameCheer } from "./gameCheers";
+import { Crown } from "./Crown";
 import { motionOff } from "./Marquee";
 import { MASCOT_COUNT, allMascots, mascotOf, pickedOf, takenBy } from "@/lib/mascots";
 export { MASCOT_COUNT, allMascots, mascotOf, pickedOf, takenBy };
@@ -46,13 +47,16 @@ export const mascotShape = (kind: number) => SHAPES[((kind % MASCOT_COUNT) + MAS
 /* a body's own outline (what it wears can be cut to it: the Comeback's sweatband, components/ComebackShow.tsx) */
 export const mascotBody = (kind: number) => SHAPES[((kind % MASCOT_COUNT) + MASCOT_COUNT) % MASCOT_COUNT].body;
 
-export function Mascot({ kind, color, mood = "idle", size = 80, delay = 0, className, style, label, wear, under }: {
+export function Mascot({ kind, color, mood = "idle", size = 80, delay = 0, className, style, label, wear, under, crown }: {
   kind: number; color: string; mood?: Mood; size?: number; delay?: number; className?: string; style?: CSSProperties; label?: string;
   /* (what it wears, drawn in its own body so it sways, bobs and leans with it: 30 Nov, the owner, "the cap… needs to
      move WITH the mascot's head") */
   wear?: ReactNode;
   /* (and what sits behind its body, moving with it: half-time's ring, its back half, 2 Dec) */
   under?: ReactNode;
+  /* (the crown, worn: fitted to its own head and drawn in its body, components/Crown.tsx; a string: the crown's own
+     class, for its move: 2 Dec, the owner) */
+  crown?: boolean | string;
 }) {
   const id = useId().replace(/:/g, ""), s = SHAPES[((kind % MASCOT_COUNT) + MASCOT_COUNT) % MASCOT_COUNT];
   const [still, setStill] = useState(false);
@@ -90,6 +94,7 @@ export function Mascot({ kind, color, mood = "idle", size = 80, delay = 0, class
           <ellipse className="mo op" cx="50" cy="72" rx="4.5" ry="5" fill="#15172a" />
           {/* (its back, for the twerk: 30 Nov, the owner) */}
           <g className="bk"><ellipse cx="37" cy="88" rx="15" ry="12.5" fill={fill} stroke="#15172a" strokeOpacity=".5" strokeWidth="2.2" /><ellipse cx="63" cy="88" rx="15" ry="12.5" fill={fill} stroke="#15172a" strokeOpacity=".5" strokeWidth="2.2" /><ellipse cx="33" cy="83" rx="5" ry="3" fill="#fff" opacity=".28" /><ellipse cx="59" cy="83" rx="5" ry="3" fill="#fff" opacity=".28" /><path d="M50 70 V84" stroke="#15172a" strokeOpacity=".45" strokeWidth="2.2" strokeLinecap="round" /></g>
+          {crown && <Crown kind={kind} className={typeof crown === "string" ? crown : undefined} />}
           {wear}
           <path className="mo big" d="M38 68 Q50 86 62 68 Z" fill="#15172a" />
         </g>

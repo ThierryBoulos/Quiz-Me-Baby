@@ -34,8 +34,6 @@
 .lr.still .lr-m .msc .mo.op { opacity: 0; } .lr.still .lr-m .msc .mo.sm { display: inline; }
 .lr .lr-m { position: absolute; z-index: 5; }
 .lr .lr-m > .msc { width: 100%; transform-origin: 50% 100%; }
-.lr .crn { position: absolute; left: 31%; top: 7%; width: 38%; z-index: 3; line-height: 0; }
-.lr .crn svg { display: block; width: 100%; height: auto; overflow: visible; }
 .lr .lr-m .mo.op, .lr .lr-m .mo.big, .lr .lr-m .mo.fl { display: inline; opacity: 0; }
 .lr .lr-m .mo.big { transform-box: fill-box; transform-origin: 50% 0; }
 .lr .lr-m .bod > g:not([class]) { transform-box: fill-box; transform-origin: 50% 55%; }

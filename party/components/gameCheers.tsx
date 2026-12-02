@@ -9,6 +9,7 @@
    hearts, "Do not disturb". */
 import { cloneElement, type ReactNode, type SVGProps } from "react";
 import type React from "react";
+import { Crown } from "./Crown";
 
 /* where the thing sits on the mascot: in its hand, on its head, over its face, above it, in front of it */
 export type Slot = "hand" | "head" | "face" | "eyes" | "above" | "front";
@@ -138,6 +139,8 @@ const WORN: Partial<Record<string, { w: number; yb: number }>> = { head: { w: 73
 const wornAt = (gc: GameCheer) => (gc.move === "globe" ? { w: 87.4, yb: 24.4 } : WORN[gc.slot]);
 export const isWorn = (gc: GameCheer | null | undefined) => !!gc && !!wornAt(gc);
 export function wornOf(gc: GameCheer, color: string, kind: number): ReactNode {
+  /* (the crown: the one crown, fitted to each head, components/Crown.tsx: 2 Dec, the owner) */
+  if (gc.key === "sudden") return <Crown kind={kind} className={"msc-worn wr-" + gc.move} />;
   const at = wornAt(gc), d = gc.draw(color, kind);
   if (!at || !d || typeof d !== "object" || !("props" in d)) return null;
   const el = d as React.ReactElement<{ vb?: string }>, [, , vw, vh] = String(el.props.vb || "0 0 40 40").split(/\s+/).map(Number);

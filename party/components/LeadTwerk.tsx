@@ -18,6 +18,7 @@
    Played by components/Leaderboard.tsx, after its board. */
 import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Mascot, mascotOf, mascotShape, shade, useMascotPicks } from "./Mascot";
+import { CROWN_VB, Crown, CrownArt, crownBox, crownFit } from "./Crown";
 import { motionOff } from "./Marquee";
 import { cuePlay, mcPlay, mcSaidLately } from "@/lib/mcVoice";
 import { MC_POOLS, nextMc } from "@/lib/mcLines";
@@ -157,17 +158,28 @@ function Twerker({ kind, color, style, still, children }: { kind: number; color:
             <path className="lb" id={id + "p"} d={P.d} fill={`url(#${id}u)`} />
             <g clipPath={`url(#${id}k)`}><ellipse className="sl" {...ell(P.sl)} fill={`url(#${id}d)`} /><ellipse className="sr" {...ell(P.sr)} fill={`url(#${id}d)`} />
               <ellipse className="cf" {...ell(P.cf)} fill={`url(#${id}c)`} /><ellipse className="hl" {...ell(P.hl)} fill={`url(#${id}h)`} /><ellipse className="hr" {...ell(P.hr)} fill={`url(#${id}h)`} /></g>
+            {/* (the crown, once it has landed: worn, on its own head, moving with it: 2 Dec) */}
+            <Crown kind={kind} className="tw-wc2" />
           </g></g>
         <g className="tw-ml" fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round"><path d="M29 120 Q19 143 29 166" /><path d="M16 129 Q9 143 16 157" /><path d="M171 120 Q181 143 171 166" /><path d="M184 129 Q191 143 184 157" /></g>
       </svg>
     </div>);
 }
 
-/* the crown, as on the leaderboard (components/Leaderboard.tsx) */
-const Crown = ({ c }: { c: string }) => (
-  <i className={"tw-crn " + c} aria-hidden="true"><svg viewBox="0 0 48 30"><path d="M4 26 L2 7 L13 16 L24 2 L35 16 L46 7 L44 26 Z" fill="#f5c518" stroke="#8a5a0a" strokeWidth="1.6" strokeLinejoin="round" /><path d="M7 23 L6 13 L13.5 19.5 L24 8 L34.5 19.5 L42 13 L41 23 Z" fill="#ffe98a" opacity=".5" />
-    <rect x="4" y="22" width="40" height="6" rx="2" fill="#f5c518" stroke="#8a5a0a" strokeWidth="1.4" /><circle cx="24" cy="15" r="2.6" fill="#ff4d82" /><circle cx="13.5" cy="19" r="2" fill="#31c9f7" /><circle cx="34.5" cy="19" r="2" fill="#3ddc84" />
-    <circle cx="2" cy="7" r="2" fill="#ffe98a" /><circle cx="24" cy="2" r="2" fill="#ffe98a" /><circle cx="46" cy="7" r="2" fill="#ffe98a" /></svg></i>);
+/* the crown in flight (the one worn, components/Crown.tsx): the old leader's, from where it sat on its head, launched
+   off it (its worn one goes at that moment); the new leader's, juggled, landing where the worn one comes on its head */
+function FlyCrown({ c, style }: { c: string; style: CSSProperties }) {
+  const id = "twc" + useId().replace(/[^a-zA-Z0-9]/g, "");
+  return <i className={"tw-crn " + c} style={style} aria-hidden="true"><svg viewBox={CROWN_VB}><CrownArt id={id} /></svg></i>;
+}
+/* (the old leader's: where the worn one sits, in its box) */
+const flyOld = (kind: number): CSSProperties => { const b = crownBox(kind); return { left: b.left, top: b.top, width: b.width, transformOrigin: b.origin, rotate: b.rotate }; };
+/* (the new leader's: it lands where the worn one sits in the twerker's drawing, x 37 + 1.26x of 200, y 6 + 1.26y of 215) */
+const flyNew = (kind: number): CSSProperties => {
+  const f = crownFit(kind), s = f.w / 48, w = (1.26 * 48 * s) / 200, pc = (v: number) => +(v * 100).toFixed(2) + "%";
+  return { width: pc(w), transformOrigin: "50% " + pc(27 / 31), ["--cl0" as string]: pc(0.5 - w / 2), ["--cl" as string]: pc((37 + 1.26 * (f.x - 24 * s)) / 200),
+    ["--ct" as string]: pc((6 + 1.26 * (f.y - 27 * s)) / 215), ["--cr" as string]: f.r + "deg" } as CSSProperties;
+};
 
 /* how the others react, in turn */
 const RX = ["rx-jaw", "rx-eyes", "rx-jaw", "rx-faint", "rx-eyes", "rx-jaw"];
@@ -222,16 +234,16 @@ export function LeadTwerk({ rows, fit, hold }: { rows: TwRow[]; fit?: boolean; h
   const slot = (j: number) => (ph ? { x: 0.5 + j * 13.2, y: 1.5, w: 13, fr: 88 } : (() => { const x = [72.5, 81.5, 90.5, 1, 8, 15][j]; return { x, y: 1, w: 7.6, fr: x < 40 ? 88 : -88 }; })());
   const other = (t: number, x: number, y: number, w: number, cls: string, vars: Record<string, string | number>, inner?: ReactNode) => (
     <div key={t} className={"tw-o " + cls} aria-hidden="true" style={{ left: cq(x), bottom: cq(y), width: cq(w), ["--c2" as string]: shade(team(t).color, -0.35), ...vars } as CSSProperties}>
-      <Mascot kind={kind(t)} color={team(t).color} size={0} /><i className="hd l" /><i className="hd r" />{inner}</div>);
+      <Mascot kind={kind(t)} color={team(t).color} size={0} crown={t === O && "tw-wc"} /><i className="hd l" /><i className="hd r" />{inner}</div>);
   const pic = (
     <div className="qk">
       <div className="floor" />
       <div className="pod" style={{ left: cq(P.x), width: cq(P.w), height: cq(P.h), bottom: cq(P.b) }}><span>1</span></div>
       <i className="shad" style={{ left: cq(pc), bottom: cq(top - 0.8) }} />
-      {other(O, F.x, F.b, ow, "old rx-sad", { ["--dx"]: cq(+dx.toFixed(2)), ["--dy"]: cq(dy), ["--st"]: "2s", zIndex: 6 }, <Crown c="c1" />)}
+      {other(O, F.x, F.b, ow, "old rx-sad", { ["--dx"]: cq(+dx.toFixed(2)), ["--dy"]: cq(dy), ["--st"]: "2s", zIndex: 6 }, <FlyCrown c="c1" style={flyOld(kind(O))} />)}
       {others.slice(0, 6).map((t, j) => { const s = slot(j); return other(t, s.x, s.y, s.w, RX[j % 6], { ["--rt"]: (0.75 + j * 0.14).toFixed(2) + "s", ["--fr"]: s.fr + "deg" }); })}
       <Twerker kind={kind(L)} color={team(L).color} still={still} style={{ left: cq(Tx), bottom: cq(T.b), width: cq(T.w), ["--t0" as string]: ".85s", ["--n" as string]: 12, ["--n2" as string]: 6 } as CSSProperties}>
-        <Crown c="c2" /><i className="ding" /><i className="bnc" /></Twerker>
+        <FlyCrown c="c2" style={flyNew(kind(L))} /><i className="ding" /><i className="bnc" /></Twerker>
       <div className="boof" style={{ left: cq(pc), bottom: cq(top) }} />
       <Name name={team(L).name} ph={ph} />
     </div>);
