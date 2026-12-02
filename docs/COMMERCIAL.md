@@ -81,7 +81,7 @@ What Do You See?'s clear picture on every phone.
 - **done (5 Nov 2026)**: A member can break every captain's suggestion inbox with one bad row (actions read rule casts a number).
 - **done (5 Nov 2026)**: The no-TV referee's seat can be taken from the join screen, stopping the game.
 - **done (5 Nov 2026)**: The action log has no size or rate limit; one member can flood a room (8 KB a tap, 40 taps in 4 s a phone).
-- **doing**: Live channels (presence, the Auction count) are open: fake presence or fake counts are possible. 5 Nov: presence now counts only the room's members; private channels still to do.
+- **doing**: Live channels (presence, the Auction count, and since 2 Dec the reactions' quick copy) are open: fake presence or fake counts are possible (and, with the room's code, a reaction under a player's name; the game's own count of four a player stays on the TV). 5 Nov: presence now counts only the room's members; private channels still to do.
 - **todo**: Anyone can try room codes and find live rooms (about 900,000 codes, no limit).
 - **done (5 Nov 2026)**: The 6-digit TV take-over code has no attempt limit (now 5 tries).
 - **todo**: Team changes and stepping down allowed mid-game. (19 Nov review: a player who changes team mid-game can

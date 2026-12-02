@@ -19,6 +19,15 @@ trips go through the database, about a second in all from the Gulf.
 Whichever copy of a screen or a tap lands first is used; the second is nothing. If a line is slow or down, the
 database's copy comes as before. Every setup: 2 teams with and without a host, 3 to 8 teams, a TV or none.
 
+**Reactions, quick (2 Dec, the owner: "one lands about 2 seconds after the tap").** The tapping phone also says its
+reaction on the room's open live channel (the one the Auction's count uses, `count:<code>`), and the TV (with no TV,
+every phone, and the tapping phone itself at once) puts it up straight away. The tap still goes to the game by the
+database as before; the TV keeps the count of four a player, and its next screen carries the reaction too (each with
+the phone's tag, so a screen that already showed it doesn't show it twice). Local copy, tap to screen: before, 1.05 to 1.2 s
+(TV and phones); after, the TV 20 to 150 ms (once 470 ms on a busy machine), the other phones 20 to 130 ms, the
+tapping phone at once (`lib/liveCount.ts` sayReact, `components/Reactions.tsx`). `LIVE_LINES = false`
+turns it off too.
+
 ## The files
 
 - Database: `supabase/migrations/20261116_live_lines.sql` (run 16 Nov), copy in `docs/sql/2026-11-16-apply.sql`.

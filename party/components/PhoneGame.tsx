@@ -1452,7 +1452,7 @@ function status(pub: Pub, me: Member, noTv = false) {
    answer to the captain. Players never answer directly. */
 /* (the room's reactions on a game's result, under everything: components/Reactions.tsx) */
 export function PlayerGame(p: { pub: Pub; me: Member; members: Member[]; code: string }) {
-  return <>{losersOn(p.pub) ? <Losers2 pub={p.pub} me={p.me} code={p.code} /> : <PlayerGameBody {...p} />}<GameEndReact on={reactScreen2(p.pub.screen)} k={rxKey2Pub(p.pub)} code={p.code} reacts={p.pub.reacts} /><Lb2 pub={p.pub} code={p.code}><Final2 pub={p.pub} code={p.code} /><Dish2 pub={p.pub} code={p.code} me={p.me.team as number | null} /><PhoneMoments2 pub={p.pub} /></Lb2></>;
+  return <>{losersOn(p.pub) ? <Losers2 pub={p.pub} me={p.me} code={p.code} /> : <PlayerGameBody {...p} />}<GameEndReact on={reactScreen2(p.pub.screen)} k={rxKey2Pub(p.pub)} code={p.code} reacts={p.pub.reacts} name={p.me.name} /><Lb2 pub={p.pub} code={p.code}><Final2 pub={p.pub} code={p.code} /><Dish2 pub={p.pub} code={p.code} me={p.me.team as number | null} /><PhoneMoments2 pub={p.pub} /></Lb2></>;
 }
 function PlayerGameBody({ pub, me, members, code }: { pub: Pub; me: Member; members: Member[]; code: string }) {
   const noTv = useNoTv();
@@ -1616,7 +1616,7 @@ export function AgreeCard({ pub, mine, busy, act }: { pub: Pub; mine: 0 | 1; bus
 }
 
 export function CaptainGame(p: { pub: Pub; me: Member; members: Member[]; code: string; hold?: boolean }) {
-  return <>{losersOn(p.pub) ? <Losers2 pub={p.pub} me={p.me} code={p.code} /> : <CaptainGameBody {...p} />}<GameEndReact on={reactScreen2(p.pub.screen)} k={rxKey2Pub(p.pub)} code={p.code} reacts={p.pub.reacts} /><Lb2 pub={p.pub} code={p.code}><Final2 pub={p.pub} code={p.code} /><Dish2 pub={p.pub} code={p.code} me={p.me.team as number | null} /><PhoneMoments2 pub={p.pub} /></Lb2></>;
+  return <>{losersOn(p.pub) ? <Losers2 pub={p.pub} me={p.me} code={p.code} /> : <CaptainGameBody {...p} />}<GameEndReact on={reactScreen2(p.pub.screen)} k={rxKey2Pub(p.pub)} code={p.code} reacts={p.pub.reacts} name={p.me.name} /><Lb2 pub={p.pub} code={p.code}><Final2 pub={p.pub} code={p.code} /><Dish2 pub={p.pub} code={p.code} me={p.me.team as number | null} /><PhoneMoments2 pub={p.pub} /></Lb2></>;
 }
 function CaptainGameBody({ pub, me, members, code, hold = false }: { pub: Pub; me: Member; members: Member[]; code: string; hold?: boolean }) {
   const noTv = useNoTv();

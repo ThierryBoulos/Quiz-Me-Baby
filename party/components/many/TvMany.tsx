@@ -48,6 +48,7 @@ import { DishBarTv, dishOfMany } from "../DishBar";
 import { PeekLayer } from "../Peek";
 import { RideChips } from "../RideChips";
 import { ReactLayer } from "../Reactions";
+import { reactScreenMany } from "@/lib/react";
 import { LeaderboardTv, useLeaderboard } from "../Leaderboard";
 import { HalftimeTv } from "../Halftime";
 import { halftimeMany } from "@/lib/halftime";
@@ -121,7 +122,7 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
           : { t: t.i, kind: mascotOf(picks, t.i), color: t.color, in: !!pub.sent[t.i] })} />
       {/* (idea 7, the owner's picks, 29 Nov: nobody gets it, a tumbleweed; every team gets it, the confetti; no steals with 3 to 8) */}
       {/* the room's reactions, rising (29 Nov, the owner: components/Reactions.tsx) */}
-      <ReactLayer reacts={pub.reacts} />
+      <ReactLayer reacts={pub.reacts} k={pub.screen + ":" + pub.step} on={reactScreenMany(pub.screen)} />
       <LeaderboardTv rows={lb} />
       {/* half-time, once a night, straight after the leaderboard at the night's halfway point (components/Halftime.tsx) */}
       <HalftimeTv code={join?.code} when={halftimeMany(pub)} />

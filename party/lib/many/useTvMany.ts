@@ -642,7 +642,7 @@ export function useTvMany(code: string, isTv: boolean, room: Room | null, member
     /* a reaction, on a game's result (29 Nov, the owner: lib/react.ts): anyone on a team, four each */
     if (a.kind === "react") {
       if (from.role !== "host" && from.team != null && reactScreenMany(s.screen)
-        && takeReaction(s.rx ||= { key: "", n: {}, list: [], seq: 0 }, `${s.screen}:${s.step}`, a.user_id, a.payload.r, from.team as number, from.name, Date.now())) { reply("+"); publishSoon(); return; }
+        && takeReaction(s.rx ||= { key: "", n: {}, list: [], seq: 0 }, `${s.screen}:${s.step}`, a.user_id, a.payload.r, from.team as number, from.name, Date.now(), a.payload.tap)) { reply("+"); publishSoon(); return; }
       reply("-"); return;
     }
     if (a.kind === "buzz") {
