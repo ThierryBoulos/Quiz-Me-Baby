@@ -24,8 +24,19 @@ export const teamName = (room: Room | null, t: number) => cap1(((room?.state?.te
    A feed that looks up but brings nothing (a read finds a newer view than any
    push did, and none follows) is joined again, with the 3 s poll meanwhile. */
 const POLL_LIVE = 25000, POLL_DOWN = 3000;
+/* the room just created on this device: the TV page shows its lobby at once, without waiting for its first read (the
+   owner, 2 Dec: opening a room took 3 to 4 s); the read that follows replaces it */
+const SEED = "qmb.newroom";
+export function seedRoom(code: string, tv: string) { try { sessionStorage.setItem(SEED, JSON.stringify({ code, tv, at: Date.now() })); } catch { /* fine */ } }
+function seeded(code: string): Room | null {
+  try {
+    const s = JSON.parse(sessionStorage.getItem(SEED) || "null");
+    if (!s || s.code !== code || Date.now() - s.at > 60000) return null;
+    return { code, tv_id: s.tv, status: "lobby", mode: null, state: {}, version: 0 };
+  } catch { return null; }
+}
 export function useRoom(code: string) {
-  const [room, setRoom] = useState<Room | null>(null);
+  const [room, setRoom] = useState<Room | null>(() => (typeof window === "undefined" ? null : seeded(code)));
   const [members, setMembers] = useState<Member[]>([]);
   const [missing, setMissing] = useState(false);
   const alive = useRef(true);

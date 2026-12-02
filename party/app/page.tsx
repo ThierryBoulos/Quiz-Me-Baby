@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ensureSession, rpc } from "@/lib/supabase";
+import { seedRoom } from "@/lib/room";
 import { BUILD } from "@/lib/build";
 import { friendly } from "@/lib/errors";
 import { MqStage, SLOGAN, Sign, useLights } from "@/components/Marquee";
@@ -18,12 +19,16 @@ export default function Home() {
   /* the opening music (1 Dec, the owner): on a TV or a laptop (the screen that will run the game), not on the phones
      coming to join; it starts with the first tap or key, as browsers want, and goes when the page does */
   /* (no music on the home screen: the owner, 2 Dec; its music is the lobby's now) */
+  /* opening a room quicker (the owner, 2 Dec: 3 to 4 s): the sign-in and the TV page's code are fetched while the home
+     screen is up, not after the tap */
+  useEffect(() => { void ensureSession().catch(() => {}); router.prefetch("/tv/WARM"); }, [router]);
 
   async function play() {
     setBusy(true); setErr(null);
     try {
-      await ensureSession();
+      const me = await ensureSession();
       const c = await rpc<string>("qmb_create_room");
+      seedRoom(c, me);
       router.push("/tv/" + c);
     } catch (e) {
       setErr(friendly(e));
