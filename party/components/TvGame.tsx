@@ -25,7 +25,7 @@ import { MapRevealTv, MapTv } from "./MapGame";
 import { SayRevealTv, SayTv, sayWord } from "./SayGame";
 import { DishTv } from "./DishGame";
 import { answerLast, SentLine, TeamCalls, type CallTeam } from "./TeamCalls";
-import { BEAT_MS, DECIDED, FLY_MS, flyAt, poss, possEnd, showKm, TIE_SCREENS } from "@/lib/game";
+import { BEAT_MS, DECIDED, FLY_MS, flyAt, poss, possEnd, SD_MISS, showKm, TIE_SCREENS } from "@/lib/game";
 import { dishPlan } from "@/lib/dishBar";
 import { AuctionPaddles, BattleShields, RoundLecterns, TWO_LOOKS, TwoResult, twoDone } from "./TwoResults";
 import { FoolResult, FoolTv } from "./Fool";
@@ -70,14 +70,16 @@ const tc = (t?: 0 | 1 | null) => (t === 0 ? "var(--color-a)" : t === 1 ? "var(--
 export type Join = { url: string; code: string };
 /* sound: this is the TV itself (it plays the coins and the whoosh; another screen showing the TV stays quiet) */
 /* TEAM MASCOTS (28 Nov): the screens they stand on, the screens they stroll on, and each one's mood */
-const MASCOT_SCREENS = ["ask", "steal", "answer"];
+const MASCOT_SCREENS = ["ask", "steal", "answer", "suddenMiss"];
+/* the Standard Trivia answer's screen, and sudden death's question nobody got, which is drawn as it is (2 Dec, the owner) */
+const ANSWER_CARD = (sc: string) => sc === "answer" || sc === "suddenMiss";
 /* which teams are in this question (28 Nov, the owner): its own team only; on a steal both, the team that missed it
    sad; at the answer, the teams that had a go */
 function inPlay2(pub: Pub): [boolean, boolean] {
   const turn = (pub.turn ?? 0) as 0 | 1;
   if (pub.screen === "ask") return [turn === 0, turn === 1];
   if (pub.screen === "steal") return [true, true];
-  if (pub.screen === "answer" && pub.result) {
+  if (ANSWER_CARD(pub.screen) && pub.result) {
     const r = pub.result, had = (t: 0 | 1) => r.owner === t || r.by === t || (pub.calls || []).some((c) => c.team === t);
     return r.owner == null ? [true, true] : [had(0), had(1)];
   }
@@ -87,7 +89,7 @@ function moods2(pub: Pub, revealed: boolean): [Mood, Mood] {
   const m: [Mood, Mood] = ["idle", "idle"], turn = (pub.turn ?? 0) as 0 | 1;
   if (pub.screen === "ask") { m[turn] = pub.sent?.[turn] ? "sent" : "think"; return m; }
   if (pub.screen === "steal") { m[turn] = pub.sent?.[turn] ? "sent" : "think"; m[(1 - turn) as 0 | 1] = "wrong"; return m; }
-  if (pub.screen === "answer" && pub.result) {
+  if (ANSWER_CARD(pub.screen) && pub.result) {
     if (!revealed) return ["think", "think"];
     for (const t of [0, 1] as const) {
       const calls = (pub.calls || []).filter((c) => c.team === t && !c.skipped);
@@ -179,7 +181,7 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
       <LeaderboardTv rows={lb} />
       {/* half-time, once a night, straight after the leaderboard at the night's halfway point (components/Halftime.tsx) */}
       <HalftimeTv code={join?.code} when={halftime2(pub, MANY_COLORS)} />
-      <MomentLayer id={"mo" + key + (pub.qid ?? "")} m={pub.screen === "answer" && pub.result ? (pub.result.by == null ? { k: "none" }
+      <MomentLayer id={"mo" + key + (pub.qid ?? "")} m={ANSWER_CARD(pub.screen) && pub.result ? (pub.result.by == null ? { k: "none" }
           : pub.result.stolen ? { k: "steal", thief: { kind: pub.result.by ? k1 : k0, color: MANY_COLORS[pub.result.by] }, victim: { kind: pub.result.by ? k0 : k1, color: MANY_COLORS[1 - pub.result.by] } } : null)
         : /Reveal$/.test(pub.screen) && pub.screen !== "majorityReveal" && pub.screen !== "foolReveal" ? (pub.reveal?.w === "none" ? { k: "none" } : pub.reveal?.w === "tie" ? { k: "all" } : null) : null} />
       {/* the night's intro, before the first round: the plan, until Let's go */}
@@ -215,7 +217,7 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
           </>); })()}
 
         {/* the answer, the calls and who scores land on the drumroll's hit (BEAT_MS); then the points fly up */}
-        {pub.screen === "answer" && pub.result && (<div className={"flex flex-col items-center gap-6 " + (pub.result.stolen ? "shake-beat" : "")}>
+        {ANSWER_CARD(pub.screen) && pub.result && (<div className={"flex flex-col items-center gap-6 " + (pub.result.stolen ? "shake-beat" : "")}>
           <div className="text-28 text-[var(--color-ink-2)] max-w-[1000px]">{pub.question}</div>
           <div className="eyebrow text-18">The answer</div>
           <div className="ans-board display beat slam" data-len={(pub.result.answer || "").length > 40 ? "xl" : (pub.result.answer || "").length > 22 ? "l" : undefined} style={{ fontSize: 96, color: "var(--color-gold)" }}>{pub.result.answer}</div>
@@ -225,7 +227,7 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
           {(pub.calls || []).map((c, i) => <div key={c.id} className="text-24 flex items-center gap-3 justify-center beat" style={d(0.1 + i * 0.12)}><b style={{ color: tc(c.team) }}>{T[c.team].name}{c.note === "steal" ? " (steal)" : c.note ? ` (${c.note})` : ""}:</b> {c.text || "no answer"} {c.skipped ? <span className="text-[var(--color-ink-2)]">— skipped, nobody judged it</span> : <Verdict v={c.ok} size={20} stamp />}{c.changed && <span className="text-18 text-[var(--color-gold)]">{pub.mode === "host" ? "host’s call" : "changed"}</span>}</div>)}
           {[0, 1].map((t) => !(pub.calls || []).some((c) => c.team === t) && silent(pub, t as 0 | 1) ? <div key={t} className="text-24 text-[var(--color-ink-2)] beat" style={d(0.1)}><b style={{ color: tc(t as 0 | 1) }}>{T[t].name}:</b> {silent(pub, t as 0 | 1)}</div> : null)}
           <div className="display text-44 beat flex items-center gap-4" style={{ ...d(0.35), color: pub.result.by == null ? "var(--color-ink-2)" : tc(pub.result.by) }}>
-            {pub.result.by == null ? ((pub.calls || []).some((c) => c.skipped) ? "Skipped · nobody scores" : "Nobody scores") : <span data-fly-src={pub.result.by}>{`${T[pub.result.by].name} +${pub.result.pts}`}</span>}
+            {pub.result.by == null ? (pub.screen === "suddenMiss" ? SD_MISS : (pub.calls || []).some((c) => c.skipped) ? "Skipped · nobody scores" : "Nobody scores") : <span data-fly-src={pub.result.by}>{`${T[pub.result.by].name} +${pub.result.pts}`}</span>}
             {/* a steal: a STOLEN stamp in the stealing team's colour (a dash there read as a minus) */}
             {pub.result.by != null && pub.result.stolen && <span className="tv-stamp stamp-beat" style={{ ...d(0.45), color: tc(pub.result.by) }}>Stolen</span>}
             {/* Double Points: the ×2 stamp */}
@@ -301,7 +303,7 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
       <AwayFlags pub={pub} />
       {/* between questions: a soft glow in the leader's colour (29 Oct); it fades out when a question comes up */}
       <div className="tv-glow" style={{ ["--c" as string]: pub.glow != null ? tc(pub.glow) : "transparent", opacity: pub.glow != null ? 1 : 0 }} aria-hidden />
-      <LeadBanner shown={shown} names={[T[0].name, T[1].name]} sound={sound} lift={pub.screen !== "answer"} />
+      <LeadBanner shown={shown} names={[T[0].name, T[1].name]} sound={sound} lift={!ANSWER_CARD(pub.screen)} />
       {/* the strip along the bottom, kept clear of the screen's content: news (a call changed, the host is away,
           a refused tap) and who taps Next, small, on the right */}
       <div className={"tv-foot" + (pub.screen === "final" && (onAgain || onExit) ? " end" : "")} role="status" aria-live="polite">

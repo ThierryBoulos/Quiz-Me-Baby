@@ -12,7 +12,7 @@ import { CodeTiles, motionOff } from "../Marquee";
 import { createContext, Fragment, useContext, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { IntroFrame, Roll } from "../GameParts";
 import { FitLine } from "../Fit";
-import { showKm } from "@/lib/game";
+import { SD_MISS, showKm } from "@/lib/game";
 import { Mascot, mascotOf, useMascotPicks } from "../Mascot";
 import { AIRPORT } from "@/lib/minis/airport";
 import { MAP } from "@/lib/minis/map";
@@ -65,7 +65,7 @@ export function takes(pub: PubMany): { text: string; color: string } {
   const w = pub.reveal?.winners || [], T = pub.teams;
   /* sudden death, the same words on the TV and every phone (the reviewers, 31 Oct) */
   if (pub.game?.key === "sudden") { const f = (pub.reveal?.places || []).findIndex((p) => p === 1), t = f >= 0 ? f : w[0];
-    return w.length ? { text: `${T[t].name} win the night!`, color: T[t].color } : { text: "Nobody got it: another one", color: "var(--color-ink-2)" }; }
+    return w.length ? { text: `${T[t].name} win the night!`, color: T[t].color } : { text: SD_MISS, color: "var(--color-ink-2)" }; }
   /* the comeback: who is still in it after this question (all three right, or nothing) */
   if (pub.game?.key === "comeback" && pub.comeback) { const c = pub.comeback;
     return cbRevealHead(c.teams.filter((t) => !c.out[t] && pub.reveal?.ok?.[t]), c.i >= c.of - 1, T); }

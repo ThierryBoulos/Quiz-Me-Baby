@@ -103,7 +103,7 @@ test('sudden death never deals a question the dealer marks as not for sudden dea
   const g = D2.buildGame(cfg({ rounds:4 }));
   g.teams[0].score = g.teams[1].score;
   for(let i = 0; i < 12; i++){
-    Q.play(g, { type:'sudden/win', w:'none' }, { deal:D2, settings:{} });
+    Q.play(g, { type:'sudden/next' }, { deal:D2, settings:{} });
     assert.ok(g.sd && g.sd.q, 'a sudden-death question was dealt');
     assert.ok(!g.sd.q.id.startsWith('Music'), g.sd.q.id);
   }

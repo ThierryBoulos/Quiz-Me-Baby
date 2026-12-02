@@ -19,8 +19,9 @@ const NIGHTS = [
   { tag: "hcm", seed: 48, minis: [], rounds: 4, host: true, crowd: 3, events: [{ at: 5, type: "score", a: 12, b: 1 }], comeback: "make", only: /^comeback/ },
   { tag: "hcx", seed: 49, minis: [], rounds: 4, host: true, crowd: 3, events: [{ at: 5, type: "score", a: 1, b: 12 }], comeback: "quiet", only: /^comeback/ },
   /* sudden death (2 Dec: with a host a buzzer, with no host typed): a night that ends tied; only its own screens kept */
-  { tag: "nhsd", seed: 54, minis: [], rounds: 2, crowd: 3, events: [{ at: 0, type: "levelEnd" }], only: /^sudden$/ },
-  { tag: "hsd", seed: 55, minis: [], rounds: 2, host: true, crowd: 3, events: [{ at: 0, type: "levelEnd" }], only: /^sudden$/ },
+  /* (the first question nobody gets: its answer's screen, then the next question, clean: 2 Dec, the owner) */
+  { tag: "nhsd", seed: 54, minis: [], rounds: 2, crowd: 3, events: [{ at: 0, type: "levelEnd" }], sdMiss: 1, only: /^sudden(Miss)?$/ },
+  { tag: "hsd", seed: 55, minis: [], rounds: 2, host: true, crowd: 3, events: [{ at: 0, type: "levelEnd" }], sdMiss: 1, only: /^sudden(Miss)?$/ },
   /* the losers pick (30 Nov: light testing, only when asked: QMB_LOSERS=1 npm run screens -- losers): no host and with a host */
   ...(process.env.QMB_LOSERS ? [{ tag: "nhlp", seed: 52, minis: [], rounds: 1, crowd: 3, losers: { games: 6, rounds: 3 }, only: /^losers/ },
     { tag: "hlp", seed: 53, minis: [], rounds: 1, host: true, crowd: 3, losers: { games: 6, rounds: 3 }, only: /^losers/ }] : []),

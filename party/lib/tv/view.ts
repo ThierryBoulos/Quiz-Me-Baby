@@ -42,7 +42,7 @@ export function screenQid(s: TvState): string | null {
 const segOf = (s: TvState): string | null => {
   const sc = s.screen, k = sc === DECIDED ? s.decided?.key ?? null : miniOf(sc);
   if (k) return MINI_TITLES[k];
-  if (sc === "sudden") return "Sudden death";
+  if (sc === "sudden" || sc === "suddenMiss") return "Sudden death";
   /* (The Comeback is a part of its own on the end chart: its points aren't the round's before it) */
   if (/^comeback/.test(sc)) return COMEBACK_TITLE;
   return ["roundIntro", "ask", "steal", "answer", "roundScore"].includes(sc) ? `R${s.g.r + 1}` : null;
@@ -52,7 +52,7 @@ const segOf = (s: TvState): string | null => {
    game's own result (it's over: Next goes on) */
 export function skipKey(s: TvState): string | null {
   const g = s.g, sc = s.screen;
-  if (!g || g.nightIntro || !s.skipFrom || sc === "final" || sc === "sudden" || /^losers/.test(sc)) return null;
+  if (!g || g.nightIntro || !s.skipFrom || sc === "final" || sc === "sudden" || sc === "suddenMiss" || /^losers/.test(sc)) return null;
   if (/Summary$/.test(sc) || sc === "roundScore" || sc === "auctionResult") return null;
   if (/^comeback/.test(sc)) return "comeback";
   const k = sc === DECIDED ? s.decided?.key ?? null : miniOf(sc);
@@ -118,7 +118,7 @@ export function buildView(s: TvState, mem: Member[]): [Pub, Secret] | null {
     const hot = s.mrList.map((e) => ({ name: e.name, n: q && s.votes[e.name] === q.answer ? (W[e.name]?.run || 0) + 1 : 0 })).filter((x) => x.n >= 10);
     if (hot.length) p.mrFire = hot;
   }
-  if (/Intro$|Reveal$|Summary$|^(answer|roundScore|decided|auctionLeg|auctionResult|battleHandoff)$/.test(s.screen)) {
+  if (/Intro$|Reveal$|Summary$|^(answer|suddenMiss|roundScore|decided|auctionLeg|auctionResult|battleHandoff)$/.test(s.screen)) {
     const d = g.teams[0].score - g.teams[1].score; p.glow = d > 0 ? 0 : d < 0 ? 1 : null;
   }
   /* the app's calls on this screen, and one being contested */
@@ -135,7 +135,7 @@ export function buildView(s: TvState, mem: Member[]): [Pub, Secret] | null {
   if (g.hasStakes) sched.push({ kind: "mini", key: "stakes" });
   p.pips = sched.map((x) => ({ kind: x.kind, state: x.kind === "mini"
     ? (x.key && live === x.key ? "now" : x.key && g.done[x.key!] ? "done" : "todo")
-    : (x.i === g.r && !live && s.screen !== "final" && s.screen !== "sudden" && !/^comeback/.test(s.screen) ? "now" : g.rounds[x.i!]?.done ? "done" : "todo") }));
+    : (x.i === g.r && !live && s.screen !== "final" && s.screen !== "sudden" && s.screen !== "suddenMiss" && !/^comeback/.test(s.screen) ? "now" : g.rounds[x.i!]?.done ? "done" : "todo") }));
   /* the night's intro: the same order, each round with its theme, each mini-game named */
   if (g.nightIntro) {
     let r = 0;
@@ -191,6 +191,15 @@ export function buildView(s: TvState, mem: Member[]): [Pub, Secret] | null {
     if (g.sdReady && !s.nohost) { p.sudden.buzz = true; p.sudden.typeBy = s.sdBuzz != null && s.buzzAt && !s.typed[s.sdBuzz] ? s.buzzAt + getSettings().tDishType * 1000 : null; p.by = s.sdBuzz != null ? s.seeBy : null; }
     p.buzz = s.sdBuzz; p.out = [...s.sdOut] as Two<boolean>;
     secret.qid = p.qid = qk(s, g.sd.q.id); secret.answer = g.sd.q.answer; secret.notes = undefined;
+  }
+  /* a sudden-death question nobody got (2 Dec, the owner): the Standard Trivia answer's screen, its pieces and look (the
+     question, the answer, its fact, each wrong answer given), nobody scoring; Next, the next question */
+  if (s.screen === "suddenMiss" && g.sd) {
+    const sq = g.sd.q;
+    p.question = sq.question;
+    p.sudden = { ready: true, shown: true, n: g.sd.n, answer: sq.answer };
+    p.result = { answer: sq.answer, notes: sq.notes, correct: false, stolen: false, by: null, pts: 0 };
+    secret.qid = p.qid = qk(s, sq.id); secret.answer = sq.answer; secret.notes = undefined;
   }
   /* The Comeback (17 Nov): who plays for it and what it can win; the question on (i: on the reveal, the questions
      played, so the team still in it shows "1 of 3"); a miss, out; the result, as the calls stand */

@@ -181,7 +181,9 @@ export const MINI_TITLES: Record<MiniKey, string> = { closest: "Closest To Wins"
 /* 28 Oct, motion on the TV. The drumroll (answer, dish, auction leg) hits at 0.82 s: the answer, the calls and
    the right/wrong chime land on that hit, not before it. The points then fly up to the score: from the line that
    says "+2" (it shows FLY_AT after the screen comes up), FLY_MS in the air; the point chime plays as they land. */
-export const BEAT_SCREENS = ["answer", "dishReveal", "auctionLeg"];
+export const BEAT_SCREENS = ["answer", "suddenMiss", "dishReveal", "auctionLeg"];
+/* sudden death, a question nobody got: what its answer's screen says under it, every setup (the 3-8 team words) */
+export const SD_MISS = "Nobody got it: another one";
 export const BEAT_MS = 820;
 export const FLY_MS = 650;
 /* (a game's result: once its picture has revealed both teams and the line under it is in, 31 Oct) */

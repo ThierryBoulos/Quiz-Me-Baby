@@ -207,8 +207,9 @@ for (const [k, crowd, seed] of [[3, 9, 1], [5, 20, 2], [8, 40, 3]]) {
   L.buzzSee(s, 0, 1000); L.captainAnswer(s, 0, { text: "Atlantis" });         // wrong: out of this one
   const outOne = s.screen === "q" && s.out[0] && s.buzz == null && !!s.deadline;
   L.buzzSee(s, 1, 2000); L.captainAnswer(s, 1, { text: "Atlantis" });         // wrong too: both out, the reveal
-  const allOut = s.screen === "reveal"; L.next(s, 0, T);
-  const again = s.screen === "q" && L.miniOf(s).i === 1;
+  const allOut = s.screen === "reveal" && s.typed[0] != null && s.typed[1] != null; L.next(s, 0, T);   // (the reveal: both wrong answers on it)
+  /* (and it starts clean: none of the last one's answers, nobody out: 2 Dec, the owner) */
+  const again = s.screen === "q" && L.miniOf(s).i === 1 && s.out.every((x) => !x) && s.typed.every((x) => x == null) && s.buzz == null && s.ok.every((x) => x == null);
   const q = L.qOf(s); L.buzzSee(s, 1, 3000); L.captainAnswer(s, 1, { text: q.answer }); L.next(s, 0, T);
   const won = s.screen === "final" && s.teams[1].score === 11 && L.ranking(s)[0].team === 1 && s.log.length === 3;
   const ok = intro && buzzer && refused && first && outOne && allOut && again && won;
@@ -226,7 +227,8 @@ for (const [k, crowd, seed] of [[3, 9, 1], [5, 20, 2], [8, 40, 3]]) {
   const refused = L.captainAnswer(s, 5, { text: "x" }) !== true;
   for (let t = 0; t < 5; t++) L.captainAnswer(s, t, { text: "Atlantis" });
   const allIn = L.allIn(s); L.reveal(s); L.next(s, 0, T);
-  const again = s.screen === "q" && L.miniOf(s).i === 1;
+  /* (and it starts clean: none of the last one's answers, nobody out: 2 Dec, the owner) */
+  const again = s.screen === "q" && L.miniOf(s).i === 1 && s.out.every((x) => !x) && s.typed.every((x) => x == null) && s.buzz == null && s.ok.every((x) => x == null);
   const q = L.qOf(s); L.captainAnswer(s, 0, { text: "Atlantis" }); L.captainAnswer(s, 3, { text: q.answer }); L.captainAnswer(s, 1, { text: q.answer }); L.reveal(s); L.next(s, 0, T);
   const won = s.screen === "final" && s.teams[3].score === 11;
   const ok = typed && refused && allIn && again && won;

@@ -14,12 +14,13 @@ export type PKind = "ask" | "steal" | "dish" | "sudden" | "battle" | "battleTie"
 export type Where = string | string[];
 /* the screens where the app's calls are shown, and can be contested */
 export const CONTEST_SCREENS = ["answer", "flagReveal", "sayReveal", "mapReveal", "airportReveal", "rouletteReveal", "stakesReveal", "seeReveal", "dishReveal", "battleReview", "comebackReveal",
-  /* sudden death and the tie-breaker: the question just decided, on the screen after it */
-  "final", "battleSummary", "sudden", "battleTie"];
+  /* sudden death and the tie-breaker: the question just decided, on the screen after it (a sudden-death question
+     nobody got: its own screen, its answer and the wrong answers, 2 Dec, the owner) */
+  "final", "battleSummary", "suddenMiss", "battleTie"];
 /* ...where the night goes on meanwhile: no buzz until the contest is decided (its clock waits too) */
 export const SD_CONTEST = ["sudden", "battleTie"];
 /* the taps that move the night on from those screens (held while a contest is open) */
-export const NEXT_MOVES = new Set(["round/afterAnswer", "ui/next", "dish/next", "battle/reviewDone", "battle/done"]);
+export const NEXT_MOVES = new Set(["round/afterAnswer", "ui/next", "dish/next", "battle/reviewDone", "battle/done", "sudden/next"]);
 export const inScreen = (where: Where, sc: string) => where === "*" || (Array.isArray(where) ? where : [where]).includes(sc);
 
 /* Moves the host's phone may send, and the screen each one belongs to.
@@ -28,7 +29,7 @@ export const inScreen = (where: Where, sc: string) => where === "*" || (Array.is
 export const HOST_MOVES: Record<string, Where> = {
   "round/armDbl": "roundIntro", "round/begin": "roundIntro", "round/swap": "ask", "round/lifeline": "ask",
   "round/judge": "ask", "round/judgeSteal": "steal", "round/afterAnswer": "answer", "round/next": "roundScore",
-  "sudden/go": "sudden", "sudden/show": "sudden", "sudden/swap": "sudden", "sudden/win": "sudden",
+  "sudden/go": "sudden", "sudden/show": "sudden", "sudden/swap": "sudden", "sudden/win": "sudden", "sudden/next": "suddenMiss",
   "closest/start": "miniIntro", "closest/swap": "miniQ", "closest/award": "miniSummary", "closest/done": "miniSummary",
   "flag/start": "flagIntro", "flag/swap": "flagQ", "flag/award": "flagSummary", "flag/done": "flagSummary",
   /* What Do You See?: as Guess the Flag */
@@ -118,6 +119,8 @@ export const CAPTAIN_MOVES: Record<string, { where: Where; who: Who; nohostOnly?
   "map/start": { where: "mapIntro", who: "lead", nohostOnly: true },
   "auction/begin": { where: "auctionIntro", who: "lead", nohostOnly: true },
   "sudden/go": { where: "sudden", who: "lead", nohostOnly: true },
+  /* (a sudden-death question nobody got: Next, as on a question's answer, 2 Dec, the owner) */
+  "sudden/next": { where: "suddenMiss", who: "lead", nohostOnly: true },
   "say/start": { where: "sayIntro", who: "lead", nohostOnly: true },
   "battle/start": { where: ["battleIntro", "battleHandoff"], who: "lead", nohostOnly: true },
   "say/done": { where: "saySummary", who: "lead", nohostOnly: true },
@@ -166,7 +169,7 @@ export const CAPTAIN_MOVES: Record<string, { where: Where; who: Who; nohostOnly?
 export const SAME_SCREEN = new Set(["ui/setScore", "ui/askScore", "ui/agree", "auction/tick", "auction/untick", "ui/flagOk", "ui/mapOk", "ui/sayOk", "ui/airportOk", "ui/rouletteOk", "ui/stakesOk", "ui/seeOk", "stakes/pick", "ui/mrOut", "ui/mrOutOk", "ui/pause", "ui/pauseFriend", "ui/startCall", "ui/contest", "ui/contestOk", "ui/flip"]);
 /* no host: the screens that wait for the lead captain's Start or Next (nothing moves on by itself) */
 export const WAITS_FOR_NEXT = new Set(["battleReview", "roundIntro", "miniIntro", "flagIntro", "dishIntro", "mapIntro", "auctionIntro", "sayIntro", "pinIntro", "airportIntro", "majorityIntro", "rouletteIntro", "stakesIntro", "seeIntro", "foolIntro", "battleIntro", "battleHandoff", "comebackIntro", "comebackReveal", "comebackSummary",
-  "answer", "roundScore", "closestReveal", "flagReveal", "mapReveal", "sayReveal", "pinReveal", "airportReveal", "majorityReveal", "rouletteReveal", "stakesReveal", "seeReveal", "foolReveal", "dishReveal", "auctionLeg", "auctionResult",
+  "answer", "suddenMiss", "roundScore", "closestReveal", "flagReveal", "mapReveal", "sayReveal", "pinReveal", "airportReveal", "majorityReveal", "rouletteReveal", "stakesReveal", "seeReveal", "foolReveal", "dishReveal", "auctionLeg", "auctionResult",
   "miniSummary", "flagSummary", "dishSummary", "mapSummary", "saySummary", "pinSummary", "airportSummary", "majoritySummary", "rouletteSummary", "stakesSummary", "seeSummary", "foolSummary", "battleSummary", "sudden", DECIDED, ...TIE_SCREENS]);
 export const other = (t: 0 | 1) => (t === 0 ? 1 : 0) as 0 | 1;
 /* a night's difficulty from a phone: "mixed" (all four levels), or levels joined with "+"; anything else is the default */

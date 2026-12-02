@@ -1,0 +1,53 @@
+0.00 room lobby
+1.25 room playing
+1.25 roundIntro | 1 | 0-0 |  |  | 
+5.00 roundIntro | 2 | 0-0 |  |  | 
+6.75 ask | 3 | 0-0 |  |  | 
+7.50 steal | 3 | 0-0 |  |  | 
+8.50 answer | 3 | 0-1 |  | Owls +1 point — steal | 
+9.50 ask | 4 | 0-1 |  | Owls +1 point — steal | 
+10.25 steal | 4 | 0-1 |  | Owls +1 point — steal | 
+11.25 answer | 4 | 1-1 |  | Lions +1 point — steal | 
+12.00 roundScore | 5 | 1-1 |  | Lions +1 point — steal | 
+13.00 roundIntro | 6 | 1-1 |  | Lions +1 point — steal | 
+14.00 ask | 7 | 1-1 |  | Lions +1 point — steal | 
+14.75 steal | 7 | 1-1 |  | Lions +1 point — steal | 
+15.75 answer | 7 | 1-1 |  | Lions +1 point — steal | 
+16.50 ask | 8 | 1-1 |  | Lions +1 point — steal | 
+17.50 steal | 8 | 1-1 |  | Lions +1 point — steal | 
+18.50 answer | 8 | 1-1 |  | Lions +1 point — steal | 
+19.25 roundScore | 9 | 1-1 |  | Lions +1 point — steal | 
+20.25 roundIntro | 10 | 1-1 |  | Lions +1 point — steal | 
+22.00 ask | 11 | 1-1 |  | Lions +1 point — steal | 
+23.00 ask | 11 | 1-1 |  | Lions used Double Dip. | 
+23.75 steal | 11 | 1-1 |  | Lions used Double Dip. | 
+24.75 answer | 11 | 1-1 |  | Lions used Double Dip. | 
+25.50 ask | 12 | 1-1 |  | Lions used Double Dip. | 
+26.50 steal | 12 | 1-1 |  | Lions used Double Dip. | 
+27.50 answer | 12 | 1-1 |  | Lions used Double Dip. | 
+28.25 answer | 12 | 1-1 |  |  | 
+31.00 answer | 12 | 1-1 |  | ⁨Rami⁩ doesn't agree: the call stands. | 
+32.00 roundScore | 13 | 1-1 |  | ⁨Rami⁩ doesn't agree: the call stands. | 
+32.75 roundIntro | 14 | 1-1 |  | ⁨Rami⁩ doesn't agree: the call stands. | 
+34.50 ask | 15 | 1-1 |  | ⁨Rami⁩ doesn't agree: the call stands. | 
+35.50 answer | 15 | 2-1 |  | Lions +1 point | 
+36.50 answer | 15 | 2-1 |  |  | 
+39.00 steal | 16 | 1-1 |  | Owls steal a new question. | 
+40.00 answer | 16 | 1-1 |  | Owls steal a new question. | 
+41.00 answer | 16 | 1-1 |  |  | 
+41.75 answer | 16 | 1-2 |  | Call changed: Owls +1 point. | 
+42.75 ask | 17 | 1-2 |  | Call changed: Owls +1 point. | 
+43.50 steal | 17 | 1-2 |  | Call changed: Owls +1 point. | 
+44.50 answer | 17 | 1-2 |  | Call changed: Owls +1 point. | 
+45.50 roundScore | 18 | 1-2 |  | Call changed: Owls +1 point. | 
+(the scores set tied, 2-2)
+47.25 roundScore | 18 | 2-2 |  | Both captains agreed: ⁨Lions⁩ 2, ⁨Owls⁩ 2. | 
+47.25 sudden | 19 | 2-2 |  | Both captains agreed: ⁨Lions⁩ 2, ⁨Owls⁩ 2. | 
+48.00 sudden | 20 | 2-2 |  | Both captains agreed: ⁨Lions⁩ 2, ⁨Owls⁩ 2. | 
+49.00 sudden | 20 | 2-2 |  | ⁨Owls⁩: wrong. ⁨Lions⁩ can still win it. | 
+50.00 suddenMiss | 20 | 2-2 |  | ⁨Owls⁩: wrong. ⁨Lions⁩ can still win it. | 
+50.75 suddenMiss | 20 | 2-2 |  |  | 
+65.75 suddenMiss | 20 | 2-2 |  | No answer in time: the call stands. | 
+66.00 sudden | 21 | 2-2 |  | No answer in time: the call stands. | 
+67.00 final | 21 | 2-3 |  | No answer in time: the call stands. | 
+recap: {"margin":1,"sudden":true,"leadChanges":2,"steals":[1,2],"minis":[0,0],"chart":[[0,0],[0,0],[0,1],[1,1],[2,1],[1,1],[1,2],[2,2],[2,3]],"segs":[{"label":"R1","pts":[[0,1],[1,1]]},{"label":"R2","pts":[]},{"label":"R3","pts":[]},{"label":"R4","pts":[[2,1],[1,1],[1,2],[2,2]]},{"label":"Sudden death","pts":[[2,3]]}],"awards":[{"t":"Down to the wire","who":"Settled in sudden death","team":1},{"t":"Best thief","who":"Owls, 2 steals","team":1}]}

@@ -2548,20 +2548,23 @@
     'sudden/go'(g){ g.sdReady = true; return [{ sound:'soft' }, { go:'sudden' }]; },
     'sudden/show'(g){ g.sd.shown = true; return [{ render:true }]; },
     'sudden/swap'(g, a, env){ return startSudden(g, env, false, []); },
-    /* w: 0 | 1 | 'none' (neither → the next question) */
+    /* Next, after a question nobody got: the next sudden-death question */
+    'sudden/next'(g, a, env){ return startSudden(g, env, undefined, []); },
+    /* w: 0 | 1 | 'none' (neither: the answer and the wrong answers on their own screen first, then Next, the next
+       question: 2 Dec, the owner) */
     'sudden/win'(g, a, env){
-      if(a.w === 'none') return startSudden(g, env, undefined, []);
+      if(a.w === 'none') return [{ sound:'wrong' }, { go:'suddenMiss' }];
       g.teams[a.w].score += 1;
       g.winner = a.w;
       return [{ finalize:true }];
     },
 
-    /* a contested sudden-death call, on the final screen (or during the next question): the
-       night's point moves to w, or (w 'none': nobody was right after all) another question */
+    /* a contested sudden-death call, on the final screen or the missed question's screen: the night's point moves
+       to w, or (w 'none': nobody was right after all) that question's answer, then Next, another question */
     'sudden/rule'(g, a, env){
       if(!g.sdRounds || g.winner === a.w) return [];
       if(g.winner === 0 || g.winner === 1){ g.teams[g.winner].score -= 1; g.winner = null; }
-      if(a.w !== 0 && a.w !== 1) return startSudden(g, env, undefined, []);
+      if(a.w !== 0 && a.w !== 1) return [{ go:'suddenMiss' }];
       g.teams[a.w].score += 1;
       g.winner = a.w;
       return [{ finalize:true }];

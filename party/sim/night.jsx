@@ -40,7 +40,7 @@ function read() {
 /* the next tap the night moves on with, screen by screen (as scratch tests did on the live site) */
 const NEXT = { roundIntro: "round/begin", miniIntro: "closest/start", flagIntro: "flag/start", dishIntro: "dish/start", mapIntro: "map/start", auctionIntro: "auction/begin",
   sayIntro: "say/start", battleIntro: "battle/start", battleHandoff: "battle/start", sayReveal: "ui/next", mapReveal: "ui/next", saySummary: "say/done", battleSummary: "battle/done",
-  answer: "round/afterAnswer", roundScore: "round/next", closestReveal: "ui/next", flagReveal: "ui/next", dishReveal: "dish/next", auctionLeg: "auction/nextLeg",
+  answer: "round/afterAnswer", suddenMiss: "sudden/next", roundScore: "round/next", closestReveal: "ui/next", flagReveal: "ui/next", dishReveal: "dish/next", auctionLeg: "auction/nextLeg",
   auctionResult: "auction/done", miniSummary: "closest/done", flagSummary: "flag/done", dishSummary: "dish/done", mapSummary: "map/done", battleReview: "battle/reviewDone",
   pinIntro: "pin/start", airportIntro: "airport/start", pinReveal: "ui/next", airportReveal: "ui/next", pinSummary: "pin/done", airportSummary: "airport/done",
   majorityIntro: "majority/start", majorityReveal: "ui/next", majoritySummary: "majority/done",
@@ -106,7 +106,7 @@ function pinNear(g, bot) {
    mc: the MC's lines written into the trace, every line the game picks (27 Nov with Imad; 1 Dec, the MC's voice)
    naps: screens (e.g. "flagQ") where the TV's screen goes out of sight 30 s the first time each is up with its clock
      running: the game pauses, and picks up with the clock where it was (27 Nov, the owner: every game) */
-export async function night({ seed, minis, rounds = 6, host = false, again = false, slow = 0, reload = 0, reloadOn = null, sleep = 0, chaos = 0, events = [], net = null, simul = false, edge = false, check = null, crowd = 0, absent = null, tieMore = 0, battleLevel = false, themes = null, seeKinds = null, lifelines = true, phone = false, comeback = null, comebackSwap = false, takeoverOn = null, mrLeave = null, comebackPause = false, badBet = false, mc = false, naps = null, losers = null, store = null, watch = null, lobby = null, cfgMore = null }) {
+export async function night({ seed, minis, rounds = 6, host = false, again = false, slow = 0, reload = 0, reloadOn = null, sleep = 0, chaos = 0, events = [], net = null, simul = false, edge = false, check = null, crowd = 0, absent = null, tieMore = 0, battleLevel = false, themes = null, seeKinds = null, lifelines = true, phone = false, comeback = null, comebackSwap = false, takeoverOn = null, mrLeave = null, comebackPause = false, badBet = false, mc = false, naps = null, losers = null, store = null, watch = null, lobby = null, cfgMore = null, sdMiss = 0 }) {
   fake.reset(); resetClock(); localStorage.clear(); seedRandom(seed); phoneMode = phone;
   /* the settings check (sim/settings-check.jsx): what this TV has stored before the night (its Settings, what it has played) */
   if (store) for (const [k, v] of Object.entries(store)) localStorage.setItem(k, typeof v === "string" ? v : JSON.stringify(v));
@@ -557,16 +557,19 @@ export async function night({ seed, minis, rounds = 6, host = false, again = fal
       if (sc === "sudden" && !pub.sudden?.ready) next(lead, "sudden/go");
       /* (with a host, sudden death is a buzzer since 2 Dec, the owner: a team buzzes (now and then Sam, a player), its
          captain types it, the host rules; simul, both buzz at the very same moment) */
+      /* (sdMiss: the first sdMiss questions nobody gets, every answer wrong, so the missed question's screen comes up
+         and the next question follows it: 2 Dec, the owner) */
       else if (sc === "sudden" && pub.sudden?.buzz) {
+        const miss = sdMiss && (pub.sudden?.n || 0) <= sdMiss;
         if (pub.buzz == null) { const can = [0, 1].filter((t) => !pub.out?.[t]);
           if (can.length && bot() < 0.5) { const t = can[Math.floor(bot() * can.length)]; send(t === 0 && bot() < 0.3 ? "p1" : C(t), "buzz", {}); if (simul && can.length > 1) send(C(1 - t), "buzz", {}); } }
-        else if (!pub.sent?.[pub.buzz]) { if (bot() < 0.9) send(C(pub.buzz), "answer", { text: guess(right), k: `${pub.qid}|${sc}` }); }
-        else next(0, bot() < 0.5 ? "ui/sdRight" : "ui/sdWrong");
+        else if (!pub.sent?.[pub.buzz]) { if (bot() < 0.9) send(C(pub.buzz), "answer", { text: miss ? "Atlantis" : guess(right), k: `${pub.qid}|${sc}` }); }
+        else next(0, miss ? "ui/sdWrong" : bot() < 0.5 ? "ui/sdRight" : "ui/sdWrong");
       }
       /* (no buzzer since 7 Nov: both captains type; simul, both at the very same moment) */
       else if (host && pub.buzz != null) next(0, bot() < 0.5 ? "ui/sdRight" : "ui/sdWrong");
-      else { const can = [0, 1].filter((t) => !pub.out?.[t] && !pub.sent?.[t]);
-        for (const t of simul ? can : can.length ? [can[Math.floor(bot() * can.length)]] : []) send(C(t), "answer", { text: guess(right) }); }
+      else { const can = [0, 1].filter((t) => !pub.out?.[t] && !pub.sent?.[t]), miss = sc === "sudden" && sdMiss && (pub.sudden?.n || 0) <= sdMiss;
+        for (const t of simul ? can : can.length ? [can[Math.floor(bot() * can.length)]] : []) send(C(t), "answer", { text: miss ? "Atlantis" : guess(right) }); }
     }
   }
   /* the last taps' late pushes land (and, on a slow server, the held updates); their receipts are read as they come,

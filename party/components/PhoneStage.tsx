@@ -53,7 +53,7 @@ export function PhoneStage({ children }: { children: ReactNode }) {
 const SUMMARY2 = (sc: string) => /Summary$/.test(sc) || sc === "auctionResult";
 /* the TV's moment at an answer or a reveal (components/TvGame.tsx, the same rules) */
 export function moment2(pub: Pub, k0: number, k1: number): Moment | null {
-  if (pub.screen === "answer" && pub.result) return pub.result.by == null ? { k: "none" }
+  if ((pub.screen === "answer" || pub.screen === "suddenMiss") && pub.result) return pub.result.by == null ? { k: "none" }
     : pub.result.stolen ? { k: "steal", thief: { kind: pub.result.by ? k1 : k0, color: MANY_COLORS[pub.result.by] }, victim: { kind: pub.result.by ? k0 : k1, color: MANY_COLORS[1 - pub.result.by] } } : null;
   if (/Reveal$/.test(pub.screen) && pub.screen !== "majorityReveal" && pub.screen !== "foolReveal") return pub.reveal?.w === "none" ? { k: "none" } : pub.reveal?.w === "tie" ? { k: "all" } : null;
   return null;

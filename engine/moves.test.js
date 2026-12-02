@@ -215,6 +215,21 @@ test('battle: tied after both captains goes to a tie-breaker; "done" sends a tie
   assert.equal(g.winner, 0);
 });
 
+test('sudden death: a question nobody gets shows its answer first; Next deals the next one (2 Dec, the owner)', () => {
+  const { g, env } = game3();
+  Q.play(g, { type:'game/end' }, env);
+  const q = g.sd.q.id;
+  const fx = Q.play(g, { type:'sudden/win', w:'none' }, env);
+  assert.ok(types(fx).includes('go:suddenMiss'));
+  assert.ok(!types(fx).includes('go:sudden'));
+  assert.equal(g.sd.q.id, q);                                          // the missed question stays up, with its answer
+  assert.equal(g.sdRounds, 1);
+  assert.ok(types(Q.play(g, { type:'sudden/next' }, env)).includes('go:sudden'));
+  assert.notEqual(g.sd.q.id, q);
+  assert.equal(g.sdRounds, 2);
+  assert.ok(g.winner == null);
+});
+
 test('end of the night: a clear winner finalizes straight away', () => {
   const { g, env } = game3();
   g.teams[1].score = 3;
@@ -471,9 +486,11 @@ test('contest: a sudden-death call changed on the final screen moves the win, or
   assert.deepEqual(g.teams.map(t => t.score), [1, 0]);
   const q = g.sd.q.id;
   const fx = Q.play(g, { type:'sudden/rule', w:'none' }, env);                         // A's RIGHT was wrong
-  assert.ok(types(fx).includes('go:sudden'));
+  assert.ok(types(fx).includes('go:suddenMiss'));                                     // its answer first (2 Dec)
   assert.deepEqual(g.teams.map(t => t.score), [0, 0]);
   assert.equal(g.winner, null);
+  assert.equal(g.sd.q.id, q);
+  assert.ok(types(Q.play(g, { type:'sudden/next' }, env)).includes('go:sudden'));    // Next: another question
   assert.notEqual(g.sd.q.id, q);
   assert.equal(g.sdRounds, 2);
 });

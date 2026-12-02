@@ -27,7 +27,7 @@ import { CLOSEST } from "@/lib/minis/closest";
 import { FLAG } from "@/lib/minis/flag";
 import { PIN } from "@/lib/minis/pin";
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
-import { DECIDED, iso, MAX_BID, offBy, showKm, showNum, T_AGREE, TIE_SCREENS, type LatLon, type Pub, type Secret, type Two, poss, possEnd } from "@/lib/game";
+import { DECIDED, iso, MAX_BID, offBy, SD_MISS, showKm, showNum, T_AGREE, TIE_SCREENS, type LatLon, type Pub, type Secret, type Two, poss, possEnd } from "@/lib/game";
 import type { Member } from "@/lib/room";
 import { QMB } from "@/lib/engine";
 import { joinLive, newTap, note, rpc, sb, sendAction, sendDraft } from "@/lib/supabase";
@@ -399,6 +399,8 @@ function HostGameBody({ pub, secret: raw, send, busy, fire = send }: { pub: Pub;
       </div>);
     /* one table, with Change in each row (the owner's pick on the 4 Nov audit, 3.5: the calls were listed twice) */
     case "answer": return <Results act={send}><Calls pub={pub} host cardOnly busy={busy} act={send} /><Main label="Next" move={{ type: "round/afterAnswer" }} /></Results>;
+    /* sudden death, a question nobody got: the answer's screen as it is, Next the next question (2 Dec, the owner) */
+    case "suddenMiss": return <Results act={send}><Calls pub={pub} host cardOnly busy={busy} act={send} /><Main label="Next" move={{ type: "sudden/next" }} /></Results>;
     case "roundScore": return <Results><Main label="Next" move={{ type: "round/next" }} /></Results>;
     case "sudden": return !pub.sudden?.ready ? (
       <div className="flex flex-col gap-4 flex-1">
@@ -1046,7 +1048,7 @@ function ResultBody({ pub, mine, headOnly, part, host = false, act }: { pub: Pub
   /* how your team did on this question, in one pill */
   const MR = pub.majority?.reveal;
   const you: React.ReactNode = mine == null ? null
-    : sc === "answer" && pub.result ? (pub.result.by === mine ? pill(`Your team +${pub.result.pts}${pub.result.stolen ? ", stolen!" : ""}`, "ok")
+    : (sc === "answer" || sc === "suddenMiss") && pub.result ? (pub.result.by === mine ? pill(`Your team +${pub.result.pts}${pub.result.stolen ? ", stolen!" : ""}`, "ok")
       : (pub.calls || []).some((c) => c.team === mine && !c.ok) ? pill("Your team: wrong", "no")
       : pub.result.by != null ? pill(`${T[pub.result.by].name} +${pub.result.pts}${pub.result.stolen ? ", stolen" : ""}`, "mid") : pill("Nobody scores", "mid"))
     : sc === "closestReveal" || sc === "pinReveal" ? legPill(pub.reveal?.w)
@@ -1083,7 +1085,7 @@ function ResultBody({ pub, mine, headOnly, part, host = false, act }: { pub: Pub
   </>);
   const won3 = (w: 0 | 1 | null, aw: number | undefined, what: string): [string, Tone] | null => mine == null ? null
     : w == null ? [aw ? `Tied: +${aw} each` : "Nobody scores", aw ? "ok" : "mid"] : w === mine ? [`Your team wins ${what} · +${aw ?? 0}`, "ok"] : ["Not this time", "no"];
-  if (sc === "answer" && pub.result) {
+  if ((sc === "answer" || sc === "suddenMiss") && pub.result) {
     const Rr = pub.result, by = Rr.by;
     const quiet = ([0, 1] as const).filter((t) => silent(pub, t)).map((t) => `${T[t].name}: ${silent(pub, t)}`).join(" · ");
     const top = P;
@@ -1096,7 +1098,7 @@ function ResultBody({ pub, mine, headOnly, part, host = false, act }: { pub: Pub
         <button type="button" className="text-13 font-bold underline underline-offset-4 min-h-[44px] min-w-[44px] px-2" style={{ color: "var(--color-ink-2)" }} onClick={() => act({ type: "ui/flip", id: c.id })}>Change</button></span> : c.note));
     return (<>{top}{rows.length > 0 && <ResultTable rows={rows} head={["Said", "Pts"]} />}
       {/* (nobody got it: a line under the table that says so, 30 Nov, the owner) */}
-      {by == null && NOBODY_LINE}
+      {by == null && (sc === "suddenMiss" ? <p className="text-center font-bold text-15 text-[var(--color-ink-2)]" role="status">{SD_MISS}</p> : NOBODY_LINE)}
       {quiet && <p className="text-center text-13 text-[var(--color-ink-3)]">{quiet}</p>}</>);
   }
   if (sc === "roundScore") { const rp = pub.roundPts ?? [0, 0], w = rp[0] === rp[1] ? null : rp[0] > rp[1] ? 0 : 1;
@@ -1279,7 +1281,7 @@ function OnScreen({ pub, counting, small, side, mine, captain, who, picking, buz
     {pub.reveal && /Reveal$/.test(pub.screen) && !["mapReveal", "sayReveal", "pinReveal", "rouletteReveal", "flagReveal", "closestReveal", "seeReveal", "airportReveal", "dishReveal"].includes(pub.screen) && <div className="display text-30 text-center" style={{ color: "var(--color-gold)" }}>{pub.reveal.answer}</div>}
     {pub.reveal && pub.screen === "sayReveal" && <AnswerLine label={SAY.secret} answer={pub.reveal.answer} />}
     {/* (the question small, the answer on its tile, the fact under it: as every other game's answer, 30 Nov, the owner) */}
-    {pub.screen === "answer" && pub.result && <AnswerLine question={pub.question} answer={pub.result.answer} fact={pub.result.notes} />}
+    {(pub.screen === "answer" || pub.screen === "suddenMiss") && pub.result && <AnswerLine question={pub.question} answer={pub.result.answer} fact={pub.result.notes} />}
     {(["ask", "steal", "miniQ", "flagQ", "seeQ", "dishQ", "mapQ", "auctionRun", "sayQ", "pinQ", "airportQ", "majorityQ", "stakesQ", "battleQ", "comebackQ", "foolWrite", "foolPick"].includes(pub.screen) || (pub.screen === "rouletteQ" && spun)
       /* sudden death and the tie-breaker: their clock (the tie-breaker's with no host; a host's has none) */
       || ((RACE(pub) || SD_BUZZ(pub)) && (!!pub.deadline || (pub.left ?? 0) > 0))) && !(small && pub.screen === "pinQ") && !(pub.screen === "dishQ" && pub.dish?.typeBy)
@@ -1320,7 +1322,7 @@ export function BattleAnswer({ last, size = 15, prev }: { last: { answer: string
 }
 
 /* the screens that show who won what (see Result) */
-const RESULT = /^(answer|roundScore|comebackReveal|closestReveal|flagReveal|sayReveal|mapReveal|pinReveal|airportReveal|majorityReveal|dishReveal|auctionLeg|auctionResult|\w+Summary|final)$/;
+const RESULT = /^(answer|suddenMiss|roundScore|comebackReveal|closestReveal|flagReveal|sayReveal|mapReveal|pinReveal|airportReveal|majorityReveal|dishReveal|auctionLeg|auctionResult|\w+Summary|final)$/;
 
 /* what this question means for YOU, under the "Question for TEAM" head */
 /* a long question (over 120 characters) in a size that keeps Send on screen */
@@ -1552,7 +1554,7 @@ const NEXT_LABEL: Record<string, [string, string]> = {
   rouletteIntro: ["Spin", "roulette/start"], rouletteReveal: ["Next", "ui/next"], rouletteSummary: ["Next", "roulette/done"],
   stakesIntro: ["Start", "stakes/start"], stakesReveal: ["Next", "ui/next"], stakesSummary: ["Next", "stakes/done"],
   majorityIntro: [MAJ.start, "majority/start"], majorityReveal: ["Next", "ui/next"], majoritySummary: ["Next", "majority/done"],
-  answer: ["Next", "round/afterAnswer"], roundScore: ["Next", "round/next"], closestReveal: ["Next", "ui/next"], flagReveal: ["Next", "ui/next"], seeIntro: ["Start", "see/start"], seeReveal: ["Next", "ui/next"], seeSummary: ["Next", "see/done"], foolIntro: ["Start", "fool/start"], foolReveal: ["Next", "ui/next"], foolSummary: ["Next", "fool/done"],
+  answer: ["Next", "round/afterAnswer"], suddenMiss: ["Next", "sudden/next"], roundScore: ["Next", "round/next"], closestReveal: ["Next", "ui/next"], flagReveal: ["Next", "ui/next"], seeIntro: ["Start", "see/start"], seeReveal: ["Next", "ui/next"], seeSummary: ["Next", "see/done"], foolIntro: ["Start", "fool/start"], foolReveal: ["Next", "ui/next"], foolSummary: ["Next", "fool/done"],
   dishReveal: ["Next", "dish/next"], auctionLeg: ["Next", "auction/nextLeg"], auctionResult: ["Next", "auction/done"], battleReview: ["Settle the Battle", "battle/reviewDone"],
   miniSummary: ["Next", "closest/done"], flagSummary: ["Next", "flag/done"], dishSummary: ["Next", "dish/done"], mapSummary: ["Next", "map/done"],
 };
@@ -1577,7 +1579,7 @@ function WaitingForHost({ pub, members }: { pub: Pub; members: Member[] }) {
 }
 /* the screens a clock runs on, and so the ones a Pause makes sense on */
 /* where the app's calls are listed, and can be contested */
-const CALL_SCREENS = ["answer", "flagReveal", "seeReveal", "sayReveal", "mapReveal", "airportReveal", "rouletteReveal", "stakesReveal", "dishReveal", "battleReview", "comebackReveal"];
+const CALL_SCREENS = ["answer", "suddenMiss", "flagReveal", "seeReveal", "sayReveal", "mapReveal", "airportReveal", "rouletteReveal", "stakesReveal", "dishReveal", "battleReview", "comebackReveal"];
 /* ...and sudden death / the tie-breaker: the question just decided, on the screen after it */
 const SD_CALL_SCREENS = ["battleSummary", "sudden", "battleTie"];
 /* the mini-game reveals with a results table: the captains see the table, and the 3-8 card to contest a call under it

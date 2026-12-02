@@ -16,6 +16,7 @@ export function currentQ(s: TvState): G {
   const sc = s.screen;
   if (["ask", "steal", "answer"].includes(sc)) return g.rounds[g.r]?.q[g.seat];
   if (sc === "sudden") return g.sdReady ? g.sd?.q : null;
+  if (sc === "suddenMiss") return g.sd?.q ?? null;
   if (["miniQ", "closestReveal"].includes(sc)) return g.mini.qs[g.mini.i];
   if (["flagQ", "flagReveal"].includes(sc)) return g.flagGame.qs[g.flagGame.i];
   if (["seeQ", "seeReveal"].includes(sc)) return g.seeGame?.qs[g.seeGame.i];
@@ -122,8 +123,10 @@ export function callsOf(s: TvState): Call[] {
     (g.battle.log as G[][]).forEach((L, cap) => (L || []).forEach((e: G, i: number) => {
       if (e) out.push({ id: `b${cap}-${i}`, team: cap as 0 | 1, text: e.said || "", ok: !!e.got, note: String(i + 1), answer: e.q?.answer });
     }));
-  } else if (s.sdLog && (s.sdLog.kind === "sudden" ? sc === "final" || (sc === "sudden" && g.sdReady) : sc === "battleSummary" || sc === "battleTie")) {
-    const last = sc === "sudden" || sc === "battleTie";
+  } else if (s.sdLog && (s.sdLog.kind === "sudden" ? sc === "final" || sc === "suddenMiss" : sc === "battleSummary" || sc === "battleTie")) {
+    /* (sudden death: the question just won, on the final; one nobody got, on its own screen before the next, which
+       starts clean: 2 Dec, the owner) */
+    const last = sc === "battleTie";
     s.sdLog.calls.forEach((e, i) => out.push({ id: "s" + i, team: e.team, text: e.text, ok: e.ok, note: last ? "last question" : undefined }));
   }
   for (const c of out) { if (!c.text || (s.contested || []).includes(c.id)) c.done = true; if ((s.changedIds || []).includes(c.id) && !c.skipped) c.changed = true; }

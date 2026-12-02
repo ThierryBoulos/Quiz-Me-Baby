@@ -51,7 +51,7 @@ function hudLabel(pub: Pub): ReactNode {
   const m = pub.mini, sc = pub.screen;
   if (sc === "final") return <b>Final result</b>;
   if (pub.comeback && /^comeback/.test(sc)) return <><b>{COMEBACK_TITLE}</b>{sc === "comebackIntro" ? null : <><span className="sep"> &nbsp;·&nbsp; </span><span className="tail">{sc === "comebackSummary" ? "Result" : comebackQn(pub)}</span></>}</>;
-  if (sc === "sudden") return <b>Sudden death</b>;
+  if (sc === "sudden" || sc === "suddenMiss") return <b>Sudden death</b>;
   if (m) {
     /* a game's intro: just its name, as with 3 to 8 teams (nothing has started yet: 22 Nov, the owner) */
     if (/Intro$/.test(sc) && !m.tie) return <b>{m.title}</b>;
@@ -570,6 +570,8 @@ export function SuddenRules({ pub, size = "tv" }: { pub: Pub; size?: "tv" | "pho
 /* a standard question's result: a team that had its go (its own question, or the steal) and sent nothing */
 export const silent = (pub: Pub, t: 0 | 1) => {
   const r = pub.result;
+  /* (sudden death, a question nobody got: a team that sent nothing, 2 Dec) */
+  if (r && pub.screen === "suddenMiss") return (pub.calls || []).some((c) => c.team === t) ? null : "No answer";
   if (!r || r.owner == null || r.typed?.[t]) return null;
   if (r.by === t) return null;                     // the host ruled it right, typed or not
   return t === r.owner ? "No answer" : !r.correct ? "No answer" : null;

@@ -32,6 +32,21 @@ const mrLeaveCheck = (name) => (pub) => {
   if (leg === 5 && !pub.majority.off?.some((x) => x.name === name && x.why === "back")) return `Majority Rules: ${name} not told they're back from the next question`;
   return null;
 };
+/* sudden death, a question nobody gets (2 Dec, the owner): its screen has the answer and only wrong calls, nobody
+   scoring; the next question comes up clean (none of the last one's answers, nobody out, nothing sent) */
+const sdMissCheck = () => { const first = new Set(); return (pub) => {
+  const n = pub.sudden?.n || 0;
+  if (pub.screen === "suddenMiss") {
+    if (!pub.result?.answer || pub.result.by != null || !pub.question) return `sudden death ${n}: the missed question's screen has no answer`;
+    if ((pub.calls || []).some((c) => c.ok)) return `sudden death ${n}: a RIGHT call on the missed question's screen`;
+    if (!pub.nextBy) return `sudden death ${n}: nobody's Next on the missed question's screen`;
+  }
+  if (pub.screen === "sudden" && pub.sudden?.ready && n > 1) {
+    if ((pub.calls || []).length) return `sudden death ${n}: the last question's answers still showing`;
+    if (!first.has(n)) { first.add(n); if (pub.out?.some(Boolean) || pub.sent?.some(Boolean) || pub.buzz != null) return `sudden death ${n}: it didn't start clean`; }
+  }
+  return null;
+}; };
 const NIGHTS = [
   { seed: 1, minis: DEFAULT },
   { seed: 2, minis: DEFAULT, again: true },
@@ -172,6 +187,12 @@ const NIGHTS = [
   { seed: 100, minis: ["flag", "closest", "auction", "battle"], rounds: 4, host: true, events: [{ at: 0, type: "skip", on: "^flagQ$", leg: 3 }, { at: 0, type: "skip", on: "^answer$" }] },
   { seed: 101, minis: ["flag", "closest", "auction", "battle"], rounds: 4, events: [{ at: 0, type: "skip", on: "^flagQ$", leg: 3 }, { at: 0, type: "skip", on: "^answer$" }] },
   { seed: 102, minis: ["dish", "saysame", "map"], rounds: 2, phone: true, host: true, events: [{ at: 0, type: "skip", on: "^sayQ$", leg: 2 }] },
+  /* 2 Dec (the owner): sudden death, a question nobody gets: its answer and the wrong answers on their own screen, Next
+     (the lead captain's, or the host's), then the next question, clean. No host and with a host, with a TV and with none */
+  { seed: 103, minis: [], rounds: 4, events: [{ at: 0, type: "levelEnd" }], sdMiss: 1, check: sdMissCheck() },
+  { seed: 104, minis: [], rounds: 4, host: true, events: [{ at: 0, type: "levelEnd" }], sdMiss: 2, check: sdMissCheck() },
+  { seed: 105, minis: [], rounds: 2, phone: true, events: [{ at: 0, type: "levelEnd" }], sdMiss: 1, check: sdMissCheck() },
+  { seed: 106, minis: [], rounds: 2, host: true, phone: true, events: [{ at: 0, type: "levelEnd" }], sdMiss: 1, check: sdMissCheck() },
 ];
 
 const args = process.argv.slice(2), update = args.includes("--update"), only = args.filter((a) => /^\d+$/.test(a)).map(Number);
@@ -231,7 +252,9 @@ for (const n of NIGHTS) {
     if (n.comeback === "make") return c.made !== true || c.asked !== 3 || c.after[c.team] !== Math.min(Math.round(0.85 * L), L - 4) || c.after[1 - c.team] !== L ? `made: ${JSON.stringify(c)}` : null;
     return c.made !== false || up !== 0 || c.asked !== (n.comeback === "miss" ? 2 : 1) ? `missed: ${JSON.stringify(c)}` : null;
   })();
-  if (cbBad) { verdict = `THE COMEBACK: ${cbBad}`; bad++; }
+  const sdBad = n.sdMiss && !r.screens.includes("suddenMiss") ? "no question was missed" : null;
+  if (sdBad) { verdict = `SUDDEN DEATH: ${sdBad}`; bad++; }
+  else if (cbBad) { verdict = `THE COMEBACK: ${cbBad}`; bad++; }
   else if (llBad) { verdict = `LIFELINES OFF: ${llBad}`; bad++; }
   else if (offKind) { verdict = `PICTURES: a ${offKind} picture, with only ${n.seeKinds.join(" and ")} on`; bad++; }
   else if (repeat) { verdict = `REPEAT A THEME: ${repeat}`; bad++; }

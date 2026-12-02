@@ -406,7 +406,7 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
       if (f.lifeline === "friend" && isTvRef.current) playSound("phone");
       /* (a game's title: its sound plays as its opening is seen, components/Opening.tsx, not here under the leaderboard) */
       if (f.go && isTvRef.current) {
-        if (f.go === "answer" || f.go === "dishReveal" || f.go === "auctionLeg") playSound("drumroll");
+        if (f.go === "answer" || f.go === "suddenMiss" || f.go === "dishReveal" || f.go === "auctionLeg") playSound("drumroll");
         /* a game's result, and a round's score: the fanfare, as with 3 to 8 teams (22 Nov, the owner); the Cocktail or
            Dish's is its bar's, as its winner comes up (components/DishBar.tsx) */
         else if ((/Summary$/.test(f.go) && f.go !== "dishSummary") || f.go === "roundScore") playSound("win");
@@ -420,11 +420,14 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
         /* a fresh question: nothing typed yet (a steal keeps the first team's answer to show at the reveal) */
         if (["ask", "roundIntro", "miniQ", "flagQ", "dishQ", "mapQ", "sudden", "sayQ", "pinQ", "airportQ", "majorityQ", "rouletteQ", "stakesPick", "stakesQ", "seeQ", "foolWrite", "battleQ", "battleTie", "comebackQ"].includes(f.go)) { s.foolLies = [null, null]; s.foolPicks = [null, null]; s.fool = null; s.seeAt = [null, null]; s.seeOut = [false, false]; s.seeBuzz = null; s.seeBy = null; s.typed = [null, null]; s.guesses = [null, null]; s.pins = [null, null]; s.votes = {}; s.ok = [null, null]; s.app = [null, null]; s.buzzAt = 0; s.late = null; s.drafts = [null, null]; s.typedLate = null; s.changedIds = []; }
         if (f.go === "dishQ") s.legLog = [];
+        /* sudden death, a question nobody got (2 Dec, the owner): its answer and every wrong answer on their own screen,
+           the Standard Trivia answer's; the next question starts clean (nothing of this one shows there) */
+        if (f.go === "suddenMiss") s.sdLog = { kind: "sudden", calls: s.sdCur };
         if (f.go === "sudden" || f.go === "battleTie") {
           const n = (f.go === "sudden" ? s.g.sd?.n : s.g.battle?.tb?.n) || 0;
-          /* sudden death starting, or the first tie-breaker: no question decided yet; the next question
+          /* sudden death starting, a question, or the first tie-breaker: no question decided yet; the next tie-breaker
              (not the same one swapped): the last one's calls, however it ended (time up with none is none) */
-          if ((f.go === "sudden" && !s.g.sdReady) || (f.go === "battleTie" && was !== "battleTie")) s.sdLog = null;
+          if (f.go === "sudden" || (f.go === "battleTie" && was !== "battleTie")) s.sdLog = null;
           else if (was === f.go && n !== s.sdQ) s.sdLog = { kind: f.go, calls: s.sdCur };
           s.sdBuzz = null; s.sdOut = [false, false]; s.sdCur = []; s.sdQ = n;
         }
@@ -688,10 +691,13 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
       const i = Number(id.slice(1)), L = s.sdLog, tb = L.kind === "battleTie";
       const calls = L.calls.map((e, k) => (k === i ? { ...e, ok: v } : e)), right = calls.find((e) => e.ok), w = right ? right.team : "none";
       const was = tb ? (g.battle?.stage === "done" ? g.battle.winner : null) : g.winner;
-      s.sdLog = w === "none" ? null : { ...L, calls };
-      if (w === "none") s.sdCur = [];
+      /* (sudden death, nobody right after all: the missed question's screen shows its calls as they stand now, 2 Dec) */
+      s.sdLog = w === "none" && tb ? null : { ...L, calls };
+      if (w === "none") s.sdCur = tb ? [] : calls;
       s.step++;
       play(tb ? { type: "battle/tbRule", w } : { type: "sudden/rule", w });
+      /* (...the call just changed can't be contested again there) */
+      if (w === "none" && !tb && s.screen === "suddenMiss") s.contested = [...(s.contested || []), id];
       s.toast = { id: ++s.toastN, text: !right ? "Call changed: nobody was right. Another question."
         : right.team === was ? `Call changed, but ${iso(g.teams[was].name)} were right first: it stands.`
         : `Call changed: ${iso(g.teams[right.team].name)} ${tb ? "take the tie-breaker" : "win the night"}.` };

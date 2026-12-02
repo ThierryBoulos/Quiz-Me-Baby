@@ -68,7 +68,7 @@ export function dumpMany(bank: { bank: Q[]; never?: unknown[] }) {
           const can = m.only ?? Array.from({ length: k }, (_, t) => t), a = can[0], b = can[1 + Math.floor(rng() * (can.length - 1))];
           now += 3000; L.buzzSee(s, a, now, "Maya"); now += 2000; snap(".buzz");
           L.captainAnswer(s, a, { text: "Atlantis" }, undefined, now); now += 1000; snap(".out");
-          if (s.screen === "q" && b != null) { now += 1000; L.buzzSee(s, b, now, "Karim"); now += 2000; L.captainAnswer(s, b, { text: m.i % 3 !== 1 ? String(q.answer) : "Atlantis" }, undefined, now); }   // (two pictures in three are got, the first and the last among them)
+          if (s.screen === "q" && b != null) { now += 1000; L.buzzSee(s, b, now, "Karim"); now += 2000; L.captainAnswer(s, b, { text: (m.key === "sudden" ? m.i > 0 : m.i % 3 !== 1) ? String(q.answer) : "Atlantis" }, undefined, now); }   // (two pictures in three are got, the first and the last among them; sudden death's first nobody gets, its reveal and then the next question: 2 Dec)
         }
         else if (m.key === "dish") { for (let t = 0; t < k && s.screen === "q"; t++) L.captainAnswer(s, t, { text: rng() < 0.4 ? String(q.answer) : "Atlantis" }); }
         else for (let t = 0; t < k; t++) {

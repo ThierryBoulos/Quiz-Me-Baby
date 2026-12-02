@@ -224,7 +224,7 @@ const PHONE_MEASURE = () => {
 /* (the end of a night: the recap at about 7 s, then up to 8 awards, 1.7 s apart, onto their shelf: 30 Nov) */
 /* (sudden death's card: after the standoff's 5 s and the card's opening, 2 Dec; the standoff playing is never measured, its held
    pictures sd:n:k and sdph:n:k are) */
-const waitFor = (k) => (/\.final/.test(k) ? 26000 : /^[a-z]+\d*w?\.(sudden|intro\.sudden)\./.test(k) ? 9500 : /foolReveal|reveal\.fool/.test(k) ? 45000 : /[Rr]eveal\.(stakes|roulette)/.test(k) ? 8000 : /Reveal|reveal|Result|Summary|summary|roundScore|Review|decided|\.intro/.test(k) ? 6000 : /^lobby/.test(k) ? 3500 : 2500);
+const waitFor = (k) => (/\.final/.test(k) ? 26000 : /^[a-z]+\d*w?\.(sudden|intro\.sudden)\./.test(k) ? 9500 : /foolReveal|reveal\.fool/.test(k) ? 45000 : /[Rr]eveal\.(stakes|roulette)/.test(k) ? 8000 : /Reveal|reveal|suddenMiss|Result|Summary|summary|roundScore|Review|decided|\.intro/.test(k) ? 6000 : /^lobby/.test(k) ? 3500 : 2500);
 const file = (s) => s.replace(/[^a-z0-9]+/gi, "_");
 /* the Comeback's montage at its end (2 Dec), over each setup's announcement: the night's own teams in it, and with 8
    teams one, three and seven in it too (cbs: the TV, cbsph: a phone with no TV) */
@@ -234,7 +234,7 @@ const cbsJobs = (m) => inPlay.filter((k) => /^\w+\.(comebackIntro|intro\.comebac
    it has finished moving (every animation with an end has ended, twice in a row), not after a fixed wait; never sooner
    than a short floor (things a timer brings in: a mascot's mood at an answer, ~2 s), never later than the old wait.
    The end of a night keeps its fixed wait (its recap comes up on a timer, 7 s in). SCREENS_SLOW=1: the old waits. */
-const floorFor = (k) => (/[Rr]eveal|answer|Result|Summary|summary|roundScore|decided|steal/.test(k) ? 2200 : /^lobby|^pick|^side/.test(k) ? 1200 : 900);
+const floorFor = (k) => (/[Rr]eveal|answer|suddenMiss|Result|Summary|summary|roundScore|decided|steal/.test(k) ? 2200 : /^lobby|^pick|^side/.test(k) ? 1200 : 900);
 const settle = async (p, k, max) => {
   if (process.env.SCREENS_SLOW === "1" || /\.final/.test(k)) return p.waitForTimeout(max);
   const t0 = Date.now(); await p.waitForTimeout(Math.min(floorFor(k), max)); let calm = 0;
