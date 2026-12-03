@@ -4,7 +4,7 @@
    of its own team's mascot: "Noob!", "Yay!", "Go back to school!", the twerk (its back to the room), "Chapeau!" (the
    bow, the hat lifted and put back). Four taps each, never said: a fifth still clicks, but nothing goes up (30 Nov). What's tapped rises up the TV with the player's name; with no TV, up every phone, gone
    before the next question. Motion off: they still come up, still. */
-import { useContext, useEffect, useRef, useState } from "react";
+import { useContext, useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Mascot, mascotOf, useMascotPicks } from "./Mascot";
 import { MANY_COLORS } from "@/lib/many/logic";
@@ -14,7 +14,7 @@ import { MyTeam } from "./PhoneMascot";
 import { useNoTv } from "./NoTv";
 
 /* the five drawn ones, flat and round like the mascots' world (never the phone's own emoji). 30 Nov, the owner: a new
-   surprised face and a new clap; the confetti on its own */
+   surprised face and a new clap; the confetti on its own. 3 Dec: the clap is "Encore" (below) */
 const SKIN = "#ffcf6b", SKIN_D = "#b8862a", FACE_D = "#8a6a0a", INKF = "#3a2a06";
 function Face({ id, size }: { id: ReactId; size: number }) {
   const s = { width: size, height: size, display: "block", overflow: "visible" } as const, g = "rxg" + id;
@@ -22,17 +22,7 @@ function Face({ id, size }: { id: ReactId; size: number }) {
     <circle cx="20" cy="20" r="18" fill={`url(#${g})`} stroke={FACE_D} strokeWidth="1.2" /></>;
   if (id === "fire") return (<svg viewBox="0 0 40 40" style={s} aria-hidden><path d="M20 2 Q30 12 28 20 Q33 16 32 10 Q40 20 36 29 Q32 38 20 38 Q8 38 5 29 Q2 20 10 12 Q11 19 15 21 Q12 10 20 2 Z" fill="#ff7a1a" />
     <path d="M20 16 Q27 23 25 29 Q24 35 20 35 Q15 35 15 29 Q15 24 19 22 Q18 19 20 16 Z" fill="#f5c518" /></svg>);
-  if (id === "clap") {
-    /* two hands meeting, palms together, with the clap's sparks (on the TV they clap: the CSS) */
-    const hand = (<g><path d="M-6 16 L-6 -4 Q-6 -10 0 -10 Q6 -10 6 -4 L6 16 Q6 20 0 20 Q-6 20 -6 16 Z" fill={SKIN} stroke={SKIN_D} strokeWidth="1.1" />
-      <path d="M-2.4 -9.4 V-1 M1.6 -9.6 V-1" stroke={SKIN_D} strokeWidth=".9" strokeLinecap="round" />
-      <path d="M-6 6 Q-13 4 -12 -2 Q-11 -5 -8 -3 L-6 0" fill={SKIN} stroke={SKIN_D} strokeWidth="1.1" strokeLinejoin="round" />
-      <path d="M-6 17 H6 V22 H-6 Z" fill="#ff4d82" /></g>);
-    return (<svg viewBox="0 0 40 40" style={s} aria-hidden>
-      <g className="rx-hl" style={{ transformOrigin: "18px 36px" }}><g transform="translate(16 15) rotate(-14)">{hand}</g></g>
-      <g className="rx-hr" style={{ transformOrigin: "22px 36px" }}><g transform="translate(24 15) rotate(14) scale(-1 1)">{hand}</g></g>
-      <path d="M20 1 V4.5 M11 3.5 L13 6.5 M29 3.5 L27 6.5 M6 10 L9.5 11 M34 10 L30.5 11" stroke="#fff6df" strokeWidth="1.8" strokeLinecap="round" /></svg>);
-  }
+  if (id === "clap") return <Clap size={size} />;
   if (id === "boom") return (<svg viewBox="0 0 40 40" style={s} aria-hidden>
     {/* the confetti: ribbons, squares and dots, the room's colours */}
     {[[8, 9, -30, "#ff4d82"], [30, 7, 25, "#31c9f7"], [20, 4, 0, "#f5c518"], [6, 24, 40, "#3ddc84"], [33, 22, -20, "#b18cff"], [19, 31, 15, "#ff9f43"], [13, 16, 60, "#f5c518"], [27, 15, -45, "#ff4d82"], [26, 32, 70, "#31c9f7"]].map(([x, y, r, c], i) => (
@@ -53,6 +43,36 @@ function Face({ id, size }: { id: ReactId; size: number }) {
   return (<svg viewBox="0 0 40 40" style={s} aria-hidden>{ball}
     <path d="M10 15 Q13 12 16 15 M24 15 Q27 12 30 15" stroke={INKF} strokeWidth="2.2" fill="none" strokeLinecap="round" /><path d="M10 22 Q20 34 30 22 Z" fill={INKF} /><path d="M13 24 Q20 30 27 24" fill="#ff4d82" />
     <path d="M7 17 Q3 24 6 27 Q9 26 9 20 Z M33 17 Q37 24 34 27 Q31 26 31 20 Z" fill="#31c9f7" /></svg>);
+}
+/* the clap: "Encore" (3 Dec, the owner's pick). The emoji's two yellow hands, each one smooth shape; rising, they go
+   clap, clap, CLAP (the CSS, .rx-clap): the small claps flash the burst marks, the big one throws a ring of four-pointed
+   stars in the room's colours. Still (the pad, motion off): the hands and the marks, no stars */
+const CL_HAND = "M-7 1.5 C-7.6 -4 -7.9 -9 -7.4 -14 L-7.4 -19.2 A1.85 1.85 0 0 1 -3.7 -19.6 L-3.7 -24.2 A1.85 1.85 0 0 1 0 -24.5" +
+  " L0 -26.2 A1.8 1.8 0 0 1 3.6 -26.2 L3.6 -23.4 A1.8 1.8 0 0 1 7.2 -23.2 L7.3 -14.6 Q7.5 -12.6 8.7 -14.9" +
+  " A1.95 1.95 0 0 1 12.2 -13.4 C12.1 -9 10.8 -4.6 8.4 -0.6 L7.6 1.5 Q0 3.4 -7 1.5 Z";
+const CL_CREASE = "M-3.7 -19.4 L-3.6 -11.5 M0 -24.4 L0.1 -12.2 M3.6 -23.3 L3.6 -12.4 M8.6 -14.6 Q9.6 -9.5 8.4 -6.5";
+const CL_SHEEN = "M-5.6 -18.8 L-5.6 -9 Q-5.4 -5 -4 -2.5 Q-6.2 -6 -6.1 -12 Z M-1.9 -24 L-1.9 -15 Q-1.8 -13.5 -1.2 -13 L-1.2 -23.6 Z M1.7 -26 L1.7 -15 L2.3 -14.6 L2.3 -25.8 Z";
+const CL_SHADE = "M10.9 -12 C10.8 -8.6 9.7 -4.8 7.6 -1 L6.6 1.2 Q8.4 -3 8.8 -7 Z";
+const CL_BURST: [number, number, number, number][] = [[6, 7.5, -40, 1], [12, 2.8, -12, .85], [3, 14.5, -72, .8], [29.5, 9, 40, 1], [35.5, 16.5, 72, .85], [24.5, 4.5, 18, .75]];
+const CL_STARS: [string, number, number][] = [["#f5c518", 14, 2.6], ["#ff4d82", 4, 8.5], ["#31c9f7", 27.5, 5.5], ["#3ddc84", 35.5, 14.5], ["#b18cff", 37, 25]];
+const clSpark = (x: number, y: number, r: number) => { const q = r * .22;
+  return `M${x} ${y - r} Q${x + q} ${y - q} ${x + r} ${y} Q${x + q} ${y + q} ${x} ${y + r} Q${x - q} ${y + q} ${x - r} ${y} Q${x - q} ${y - q} ${x} ${y - r} Z`; };
+function ClapHand({ fill, sheen, shade }: { fill: string; sheen: string; shade: string }) {
+  return (<><path d={CL_HAND} fill={fill} stroke="#b9730c" strokeWidth="1" strokeLinejoin="round" />
+    <path d={CL_SHADE} fill={shade} opacity=".55" /><path d={CL_SHEEN} fill={sheen} opacity=".4" />
+    <path d={CL_CREASE} fill="none" stroke="#a8650a" strokeWidth=".75" strokeLinecap="round" opacity=".6" /></>);
+}
+function Clap({ size }: { size: number }) {
+  const g = "rxcl" + useId().replace(/[^a-zA-Z0-9]/g, "");
+  return (<svg viewBox="0 0 40 40" style={{ width: size, height: size, display: "block", overflow: "visible" }} aria-hidden>
+    <defs><linearGradient id={g + "f"} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#ffe680" /><stop offset=".5" stopColor="#ffcc33" /><stop offset="1" stopColor="#f4a91a" /></linearGradient>
+      <linearGradient id={g + "b"} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#ffd95a" /><stop offset=".55" stopColor="#f6b726" /><stop offset="1" stopColor="#e09412" /></linearGradient></defs>
+    <g className="cl-st">{CL_STARS.map(([c, x, y]) => <path key={c} d={clSpark(x, y, 2.9)} fill={c} />)}</g>
+    <g className="cl-bu" fill="#fff6df">{CL_BURST.map(([x, y, a, k], i) => <path key={i} d="M0 -3.4 L2.3 2.3 L-2.3 2.3 Z" transform={`translate(${x} ${y}) rotate(${a}) scale(${k})`} />)}</g>
+    <g className="cl-pk">
+      <g className="cl-hb"><g transform="translate(24.5 34.5) rotate(-34) scale(1.02)"><ClapHand fill={`url(#${g}b)`} sheen="#fff1b0" shade="#d98a0c" /></g></g>
+      <g className="cl-hf"><g transform="translate(29 36.8) rotate(-34) scale(1.02)"><ClapHand fill={`url(#${g}f)`} sheen="#fff6c9" shade="#e39a14" /></g></g>
+    </g></svg>);
 }
 /* the top hat, for "Chapeau!" */
 const Hat = () => (<svg viewBox="0 0 40 30" aria-hidden className="rx-hat"><rect x="9" y="2" width="22" height="20" rx="2" fill="#15172a" /><rect x="9" y="15" width="22" height="4" fill="#c0392b" /><rect x="2" y="21" width="36" height="5" rx="2.5" fill="#15172a" /></svg>);
