@@ -409,7 +409,9 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
         if (f.go === "answer" || f.go === "suddenMiss" || f.go === "dishReveal" || f.go === "auctionLeg") playSound("drumroll");
         /* a game's result, and a round's score: the fanfare, as with 3 to 8 teams (22 Nov, the owner); the Cocktail or
            Dish's is its bar's, as its winner comes up (components/DishBar.tsx) */
-        else if ((/Summary$/.test(f.go) && f.go !== "dishSummary") || f.go === "roundScore") playSound("win");
+        /* (nor Guess the Flag's, its medal night's own sounds: components/FlagNight.tsx, 3 Dec; a split for the host to call
+           keeps the fanfare) */
+        else if ((/Summary$/.test(f.go) && f.go !== "dishSummary" && !(f.go === "flagSummary" && !miniState(s.g, "flag")?.verdict?.needsHost)) || f.go === "roundScore") playSound("win");
       }
       if (f.go) {
         const was = s.screen;

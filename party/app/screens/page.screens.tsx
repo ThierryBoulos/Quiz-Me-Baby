@@ -10,7 +10,7 @@
                             its game time under Start (14 Nov)
    <key> is a screen kept by sim/screens/two.mjs or many.ts (sim/.out/screens/pubs.json, served by ./pubs). */
 import { PickMany } from "@/components/many/LineupMany";
-import { MANY_COLORS } from "@/lib/many/logic";
+import { MANY_COLORS, PLACE_PTS } from "@/lib/many/logic";
 import { Mascot, MascotPick, MascotPicks } from "@/components/Mascot";
 import { useEffect, useState } from "react";
 import { TvGame } from "@/components/TvGame";
@@ -39,6 +39,8 @@ import { StandoffPhoneShow, StandoffTv } from "@/components/Standoff";
 import { LastRoundPhone, LastRoundTv } from "@/components/LastRound";
 import { DishBarPhone, DishBarTv, type DishBarData } from "@/components/DishBar";
 import { SktWay, StakesTablePhone, StakesTableTv, type StakesTableData } from "@/components/StakesTable";
+import { FlagNightPhone, FlagNightTv } from "@/components/FlagNight";
+import type { FlagNightData } from "@/lib/flagNight";
 import { Snd } from "@/lib/sound";
 import type { Pub } from "@/lib/game";
 import { AgreeCard } from "@/components/PhoneGame";
@@ -190,6 +192,14 @@ export default function Screens() {
     if (mode[0] === "sktph") return <PhoneHead pub={hp}><StakesTablePhone d={d} hold={!run} under={!full} /></PhoneHead>;
     return <TvStage><div className="relative flex flex-col h-full">{k === 2 ? <Hud pub={hp as Pub} size="tv" code="ABCD" /> : <HudMany pub={hp as PubMany} size="tv" code="ABCD" />}</div>
       <StakesTableTv d={d} sound={mode.includes("snd")} hold={!run} under={!full} /></TvStage>;
+  }
+  /* (3 Dec) Guess the Flag's medal night, at its end: fgs:k on the TV, fgsph:k on a phone with no TV (Team A's); the
+     widest names; :run, played (:snd, with its sounds); :full, the scene's switch off; :tie, the 2 teams tied */
+  if (mode[0] === "fgs" || mode[0] === "fgsph") {
+    const k = Number(mode[1] || 2), run = mode.includes("run"), full = mode.includes("full"), d = fgsDemo(k, mode.includes("tie")), hp = headPubFlag(d);
+    if (mode[0] === "fgsph") return <PhoneHead pub={hp}><FlagNightPhone d={d} hold={!run} under={!full} /></PhoneHead>;
+    return <TvStage><div className="relative flex flex-col h-full">{k === 2 ? <Hud pub={hp as Pub} size="tv" code="ABCD" /> : <HudMany pub={hp as PubMany} size="tv" code="ABCD" />}</div>
+      <FlagNightTv d={d} sound={mode.includes("snd")} hold={!run} under={!full} /></TvStage>;
   }
   /* (2 Dec) the Cocktail or Dish's cocktail bar, at its end: dish:k on the TV, dishph:k on a phone with no TV (Team A's);
      the widest names; :run, played */
@@ -374,6 +384,27 @@ function headPubStakes(d: StakesTableData): Pub | PubMany {
   return { screen: "summary", step: 9, teams: d.teams.map((t) => ({ name: t.name, color: t.color, score: t.total })),
     game: { key: "stakes", title: "Secret Stakes", leg: 3, of: 3, wins: d.teams.map(() => 0), pts: d.teams.map(() => 0), index: 7, count: 8, keys: KEYS8 },
     summary: { wins: d.teams.map(() => 0), pts: d.teams.map(() => 0), places: d.teams.map(() => 1), award: d.teams.map(() => 0), noAward: true }, stakes: sk } as unknown as PubMany;
+}
+/* (3 Dec) Guess the Flag's result for medal night: 2 teams, the flags each got (Team B's win; :tie, tied); 3 to 8, each
+   team's points, two teams tied for 2nd, paid by place */
+function fgsDemo(k: number, tie = false): FlagNightData {
+  if (k === 2) {
+    const num = tie ? [3, 3] : [2, 4], places = tie ? [1, 1] : [2, 1], award = tie ? [2, 2] : [0, 2];
+    return { teams: [0, 1].map((t) => ({ name: t % 2 ? "MMMMMMMMMMMM" : "WWWWWWWWWWWW", color: MANY_COLORS[t], total: [18, 21][t] + award[t] })), num, places, award, two: true };
+  }
+  const P = [7, 5, 5, 4, 3, 2, 1, 0].slice(0, k), places = P.map((v) => 1 + P.filter((x) => x > v).length), award = places.map((p) => PLACE_PTS[p - 1] ?? 0);
+  const before = [48, 52, 41, 44, 37, 39, 30, 27];
+  return { teams: P.map((_, t) => ({ name: t % 2 ? "MMMMMMMMMMMM" : "WWWWWWWWWWWW", color: MANY_COLORS[t], total: before[t] + award[t] })), num: P, places, award, two: false };
+}
+function headPubFlag(d: FlagNightData): Pub | PubMany {
+  const k = d.teams.length;
+  if (k === 2) return { screen: "flagSummary", step: 9, r: 5, N: 6, mode: "host", theme: null, teams: d.teams.map((t) => ({ name: t.name, score: t.total })),
+    pips: Array.from({ length: 8 }, (_, i) => ({ kind: i % 2 ? "mini" : "std", state: i < 7 ? "done" : "now" })),
+    mini: { key: "flag", title: "Guess the Flag", wins: d.num, pts: 2, of: 6, leg: 6 },
+    summary: { wins: d.num, winner: d.places[0] === d.places[1] ? null : d.places[0] === 1 ? 0 : 1, needsHost: false, note: "", award: d.award } } as unknown as Pub;
+  return { screen: "summary", step: 9, teams: d.teams.map((t) => ({ name: t.name, color: t.color, score: t.total })),
+    game: { key: "flag", title: "Guess the Flag", leg: 6, of: 6, wins: d.num, pts: d.num, index: 3, count: 8, keys: KEYS8 },
+    summary: { wins: d.num, pts: d.num, places: d.places, award: d.award } } as unknown as PubMany;
 }
 /* a phone with no TV, its own header on top as in a game (your name, the room, the scores bar; held sideways, the column on
    the left), the moment over the rest */

@@ -1,6 +1,6 @@
 "use client";
 /* A two-team result in the look the 3-8 team night gave each game (the owner, 31 Oct; 13 Nov): the ballot boxes, the
-   flag pole, the ruler, the dartboard, the pins on the map, the flap tiles, the glasses, the word cards, the
+   ruler, the dartboard, the pins on the map, the flap tiles, the glasses, the word cards, the
    barrels, the photo piles; and for the two-team night's own
    games, the Auction's bidding paddles, the Battle's two shields, and a round's game-show lecterns. Every one in the
    same layout: the title, the picture with each team's place and what it adds under it, then the line the coins fly
@@ -9,15 +9,15 @@ import { Fragment } from "react";
 import type { Pub, Two } from "@/lib/game";
 import { MANY_COLORS } from "@/lib/many/logic";
 import type { PubMany } from "@/lib/many/view";
-import { BallotsMany, BarrelsMany, BubblesMany, PilesMany, WordsMany, Caption, DartboardMany, FlagPoleMany, FlapsMany, GlassesMany, LecternsMany, PinsMapMany, revealOf } from "./many/PartsMany";
+import { BallotsMany, BarrelsMany, BubblesMany, PilesMany, WordsMany, Caption, DartboardMany, FlapsMany, GlassesMany, LecternsMany, PinsMapMany, revealOf } from "./many/PartsMany";
 import { PinMap } from "./PinMap";
 import { Ruler } from "./Ruler";
 
 /* when the line under a two-team picture comes in: once the second team (the winner) has landed; a tie, both at once */
 export const twoDone = (winner: 0 | 1 | null | undefined) => revealOf({ places: winner == null ? [1, 1] : [1, 2] }, 2).done;
 
-/* the mini-games with a look of their own */
-export const TWO_LOOKS = ["majority", "flag", "closest", "pin", "map", "airport", "dish", "saysame", "roulette", "see"];
+/* the mini-games with a look of their own (Guess the Flag's is medal night since 3 Dec: components/FlagNight.tsx) */
+export const TWO_LOOKS = ["majority", "closest", "pin", "map", "airport", "dish", "saysame", "roulette", "see"];
 
 /* a two-team result, as the 3-8 team pieces read it: each team's points (or share), its place (a tie shares 1st),
    and what the place adds to the night */
@@ -37,7 +37,6 @@ export function TwoResult({ pub, sound = false }: { pub: Pub; sound?: boolean })
   if (key === "majority") return <BallotsMany pub={P} />;
   if (key === "roulette") return <BarrelsMany pub={P} />;
   if (key === "see") return <PilesMany pub={P} />;
-  if (key === "flag") return <FlagPoleMany pub={P} />;
   if (key === "closest") return <Ruler ans={0} scale teams={P.teams.map((t, i) => ({ name: t.name, color: t.color, letter: "AB"[i], guess: S.pts[i], win: S.places[i] === 1 && S.award[i] > 0, pts: S.award[i] || undefined }))} />;
   if (key === "pin") return <DartboardMany pub={P} />;
   if (key === "map") return <PinsMapMany pub={P} map={<PinMap marks={[]} interactive={false} height="100%" label="The world" bare />} />;

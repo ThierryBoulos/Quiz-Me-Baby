@@ -9,6 +9,7 @@ import { QMB } from "@/lib/engine";
 import { foolDone } from "@/lib/fool";
 import { dishPlan, useDishHold } from "@/lib/dishBar";
 import { sktPlan } from "@/lib/stakesTable";
+import { fgsPlan } from "@/lib/flagNight";
 import { CodeTiles, motionOff } from "../Marquee";
 import { createContext, Fragment, useContext, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { IntroFrame, Roll } from "../GameParts";
@@ -350,7 +351,9 @@ export function revealOf(S: { places: number[] }, k: number) {
 export const resultDone = (pub: PubMany) => (pub.game?.key === "comeback" && pub.comeback ? cbResultDone(pub.comeback) : pub.game?.key === "fool" && pub.summary ? foolDone(pub.summary.places, pub.teams.length)
   : pub.game?.key === "dish" && pub.summary ? Math.max(0, dishPlan({ got: pub.summary.wins, places: pub.summary.places, award: pub.summary.award }).winLand - 1.5)
   /* (Secret Stakes' casino table, components/StakesTable.tsx, 3 Dec: its last points land 1.5 s after this) */
-  : pub.game?.key === "stakes" && pub.stakes?.sum ? Math.max(0, sktPlan(pub.teams.length).landed - 1.5) : revealOf(pub.summary!, pub.teams.length).done);
+  : pub.game?.key === "stakes" && pub.stakes?.sum ? Math.max(0, sktPlan(pub.teams.length).landed - 1.5)
+  /* (Guess the Flag's medal night, components/FlagNight.tsx, 3 Dec: its first points land 1.5 s after this) */
+  : pub.game?.key === "flag" && pub.summary ? Math.max(0, fgsPlan({ places: pub.summary.places, award: pub.summary.award }).first - 1.5) : revealOf(pub.summary!, pub.teams.length).done);
 /* under each one: its place, its name, what the place pays the night */
 export function Caption({ pub, t, dense }: { pub: PubMany; t: number; dense: boolean }) {
   const S = pub.summary!, T = pub.teams, paid = S.award[t] > 0, lit = paid && S.places[t] === 1, picks = useMascotPicks(), two = T.length === 2;
@@ -689,39 +692,6 @@ export function LecternsMany({ pub }: { pub: PubMany }) {
             <Caption pub={pub} t={t} dense={dense} />
           </div>
         </div>); })}
-    </div>);
-}
-
-/* ---- Guess the Flag's result on the TV (the owner's pick, 30 Oct): one pole, every team's flag hoisted on it in
-   place order, the winner's at the top with the trophy; the longer the flag, the more points; each flag carries its
-   place, the team and its points, and what the place pays the night beside it. The flags wave and catch the light, the
-   finial glows; the trophy sits after what the winner's place pays, not stuck on the flag's tip (the owner, 14 Nov) ---- */
-export function FlagPoleMany({ pub }: { pub: PubMany }) {
-  const S = pub.summary!, T = pub.teams, k = T.length, dense = k > 4, rowH = dense ? 30 : 46, best = Math.max(1, ...S.pts);
-  /* the flags take the first column (the longest the full width); what each place pays and the trophy sit in
-     columns of their own after it, so they line up down the pole */
-  const minW = dense ? 300 : 360, spread = dense ? 330 : 380;
-  const order = T.map((_, i) => i).sort((a, b) => S.places[a] - S.places[b] || a - b);
-  const rv = revealOf(S, k);
-  return (
-    <div className="relative flex justify-center w-full" role="list" aria-label={"Points this game: " + order.map((t) => `${T[t].name} ${S.pts[t]}`).join(", ")}>
-      <div className="relative pl-[26px] pt-[18px] pb-[26px]">
-        {/* the pole and its gold finial */}
-        <span className="flag-pole" aria-hidden /><span className="flag-finial" aria-hidden />
-        <ol className="flex flex-col" style={{ gap: dense ? 4 : 10 }}>
-          {order.map((t) => { const paid = S.award[t] > 0, lit = paid && S.places[t] === 1; return (
-            <li key={t} role="listitem" className="flag-hoist grid items-center" style={{ gridTemplateColumns: `${minW + spread}px ${dense ? 52 : 64}px ${dense ? 40 : 48}px`, columnGap: 10, animationDelay: rv.at(t) + "s" }}>
-              {/* (each flag a beat behind the one above, so they ripple rather than sway as one) */}
-              <div className={"flag-cloth" + (lit ? " lit" : "")} style={{ ["--c" as string]: T[t].color, ["--notch" as string]: dense ? "16px" : "24px", height: rowH, width: minW + (S.pts[t] / best) * spread, opacity: paid ? 1 : 0.5, animationDelay: -0.35 * order.indexOf(t) + "s" }}>
-                <span className="display leading-none" style={{ fontSize: dense ? 16 : 24 }}>{paid ? S.places[t] : "–"}</span>
-                <span className="truncate font-bold uppercase tracking-[.08em]" style={{ fontSize: dense ? 13 : 18 }}><bdi>{T[t].name}</bdi></span>
-                <span className="display leading-none ml-auto" style={{ fontSize: dense ? 22 : 32 }}>{S.pts[t]}</span>
-              </div>
-              <span className="display leading-none text-right" style={{ fontSize: dense ? 20 : 28, color: paid ? "var(--color-ok)" : "var(--color-ink-3)" }}>{paid ? "+" + S.award[t] : "0"}</span>
-              <span className="leading-none text-center" style={{ fontSize: dense ? 22 : 30 }} role={lit ? "img" : undefined} aria-label={lit ? "takes it" : undefined}>{lit ? "🏆" : ""}</span>
-            </li>); })}
-        </ol>
-      </div>
     </div>);
 }
 

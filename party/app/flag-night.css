@@ -1,0 +1,98 @@
+/* ---- GUESS THE FLAG'S RESULT: MEDAL NIGHT (components/FlagNight.tsx, 3 Dec, the owner's pick). Drawn in px of its own:
+   the TV's 1280-wide stage, a phone's 360 (scaled to fit). Only transform and opacity move; no filters or blending on
+   anything that moves ---- */
+/* on the TV: under the game's own header (or, the switch off, the whole stage); under the game's walkers (z 80) and
+   riders, so they go on as they are, along the bottom it keeps clear for them; the header, the room's reactions and the
+   leaderboard stay in sight */
+.fgs-tvw { position: absolute; left: 0; right: 0; bottom: 0; z-index: 79; overflow: hidden; }
+.fgs-tvw.full { top: 0; }
+.fgs-tvw > .fgs { position: absolute; left: 0; bottom: 0; }
+.tv-stage.fgs-on > :not(.fgs-tvw):not(.fgs-sky) { visibility: hidden; }
+.tv-stage.fgs-on .rx-layer, .tv-stage.fgs-on .lb-tv, .tv-stage.fgs-on .hud { visibility: visible; }
+.tv-stage.fgs-on > :is(.msc-walk, .rider):not(.fgs-tvw):not(.fgs-sky) { visibility: visible; }
+/* (the full screen: of the header, only its score boxes, over the stadium) */
+.tv-stage.fgs-full .hud { visibility: hidden; position: relative; z-index: 82; }
+.tv-stage.fgs-full .hud .hud-team { visibility: visible; }
+/* the sky the points fly in, over the whole screen, header and all */
+.fgs-sky { position: absolute; inset: 0; z-index: 86; pointer-events: none; overflow: hidden; }
+.fgs-skyl { position: fixed; inset: 0; z-index: 98; pointer-events: none; }
+/* with no TV: the phone's screen under its header (held sideways, beside it) */
+.fgs-ph { position: fixed; right: 0; bottom: 0; z-index: 97; background: #04060f; overflow: hidden; }
+.fgs-ph .fgs-sc { position: absolute; left: 50%; transform-origin: 50% 0; }
+html.fgs-full .hud.phone { position: relative; z-index: 99; visibility: hidden; }
+html.fgs-full .hud.phone .hud-team, html.fgs-full .hud.phone .hs { visibility: visible; }
+
+.fgs { position: relative; overflow: hidden; isolation: isolate; background: #04060f; color: #fff; font-family: var(--font-body); }
+.fgs .msc { display: block; width: 100%; }
+.fgs-std { position: absolute; left: 0; top: 0; z-index: 0; will-change: transform; }   /* (a layer of its own: drawn once, never again as things move over it) */
+.fgs-back { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.fgs-back > * { position: absolute; }
+.fgs-act { position: absolute; left: 0; z-index: 2; }
+.fgs-act > * { position: absolute; }
+@keyframes fgsOn { from { opacity: 0; } to { opacity: 1; } }
+
+/* the floodlights come on, a bank at a time; the flashbulbs; the fireworks */
+.fgs-fl { opacity: 0; animation: fgsOn .25s steps(2) var(--at) forwards; }
+.fgs-flash { opacity: 0; animation: fgsFlash .22s linear var(--at) both; }
+.fgs-flash.storm { animation: fgsStorm 1.7s linear var(--at) both; }
+@keyframes fgsFlash { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes fgsStorm { 0% { opacity: 0; } 4% { opacity: 1; } 11% { opacity: 0; } 34% { opacity: 0; } 38% { opacity: 1; } 45% { opacity: 0; } 68% { opacity: 0; } 72% { opacity: 1; } 79% { opacity: 0; } 100% { opacity: 0; } }
+.fgs-fw { opacity: 0; transform: scale(.15); animation: fgsBurst 1.15s cubic-bezier(.1,.7,.3,1) var(--at) both; }
+@keyframes fgsBurst { 0% { opacity: 0; transform: scale(.12); } 3% { opacity: 1; } 60% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: translateY(14px) scale(1.06); } }
+
+/* the masts, and the flags going up them (the anthem: --an, --ad on the scene) */
+.fgs-mast { z-index: 1; overflow: visible; }
+.fgs-flag { z-index: 1; animation: fgsUp var(--ad, 2s) cubic-bezier(.35,0,.45,1) var(--an, 2.3s) both; }
+@keyframes fgsUp { 0% { transform: translateY(var(--rise)); opacity: 0; } 5% { transform: translateY(var(--rise)); opacity: 1; } 100% { transform: none; opacity: 1; } }
+.fgs-cl { display: block; overflow: visible; }
+.fgs-wave { animation: fgsWave .7s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 0 50%; }
+@keyframes fgsWave { from { transform: skewY(-4deg) scaleX(.95); } to { transform: skewY(4deg) scaleX(1.02); } }
+
+/* the winner's spotlight, from the roof */
+.fgs-beam { z-index: 2; pointer-events: none; opacity: 0; clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%);
+  background: linear-gradient(rgba(255,244,200,0), rgba(255,244,200,.16) 55%, rgba(255,244,200,.3)); animation: fgsOn .4s ease var(--at) forwards; }
+
+/* the mascots: they march out along the track (a step a bob), the podium's hop up onto its block */
+.fgs-m { z-index: 3; animation: fgsWalk var(--wd) linear var(--wdl) both; }
+@keyframes fgsWalk { from { transform: translateX(var(--gx)); } to { transform: none; } }
+.fgs-mi { animation: fgsHop .42s cubic-bezier(.3,0,.5,1) var(--hp) both; }
+@keyframes fgsHop { 0% { transform: translateY(var(--gy)); } 55% { transform: translateY(calc(var(--gy) * .15 - var(--hh))); } 100% { transform: none; } }
+.fgs-st { animation: fgsStep .16s ease-in-out var(--wdl) var(--n) alternate both; }
+@keyframes fgsStep { from { transform: none; } to { transform: translateY(-5%) rotate(3deg); } }
+/* the medal goes on (in the mascot's body); the others hold their flag up in their right hand */
+.fgs-medal { transform-box: fill-box; animation: fgsMedal .45s cubic-bezier(.3,1.5,.5,1) var(--at) both; }
+@keyframes fgsMedal { 0% { opacity: 0; transform: translateY(-46px); } 30% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+.fgs-m.rest .msc .arm.r { animation: none !important; transform: rotate(-50deg) !important; }
+
+/* the blocks: white, the place in gold, silver or bronze; up out of the track as it opens */
+.fgs-blk { z-index: 4; display: flex; justify-content: center; align-items: flex-start; border-radius: .4em .4em 0 0; font-size: 16px;
+  background: linear-gradient(90deg, #c9ced8, #ffffff 30%, #eef0f4 60%, #b9bfcb); box-shadow: inset 0 -10px 18px rgba(0,0,0,.16), 0 8px 18px rgba(0,0,0,.55);
+  transform-origin: 50% 100%; animation: fgsRise .5s cubic-bezier(.2,1.3,.4,1) var(--at) both; }
+.fgs-blk b { font-family: var(--font-display); font-weight: 400; line-height: 1; margin-top: .08em; text-shadow: 0 2px 0 rgba(0,0,0,.2); }
+@keyframes fgsRise { from { transform: scaleY(0); } to { transform: none; } }
+
+/* each team's name on its plate, in its colour on black, a silver edge; the others' place under theirs */
+.fgs-plate { z-index: 5; transform: translate(-50%, -50%); padding: .18em .55em .14em; border-radius: .28em; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; line-height: 1.15;
+  white-space: nowrap; text-align: center; background: linear-gradient(#141826, #070a14); border: .09em solid #c9ced8; box-shadow: 0 .12em .35em rgba(0,0,0,.7); }
+.fgs-plate .fit-line { text-shadow: 0 0 .4em rgba(0,0,0,.6); }
+.fgs-plc { z-index: 5; transform: translate(-50%, -50%); font-family: var(--font-display); line-height: 1; white-space: nowrap; letter-spacing: .04em; text-transform: uppercase; color: #dfe3ec;
+  text-shadow: 0 .06em .2em #000; opacity: 0; animation: fgsOn .3s ease var(--at) forwards; }
+/* over each head, its number */
+.fgs-num { z-index: 6; transform: translate(-50%, -50%); font-family: var(--font-display); line-height: 1; white-space: nowrap; color: #fff; text-shadow: 0 .08em .25em #000, 0 0 .08em #000;
+  opacity: 0; animation: fgsOn .2s ease var(--at) forwards; }
+
+/* ride the points: a gold "+N" arcs up to its box in the header, its mascot on it */
+.fgs-fly { --u1: var(--fu, 1px); position: absolute; left: var(--x0); top: var(--y0); z-index: 8; font: 400 calc(26 * var(--u1))/1 var(--font-display); white-space: nowrap;
+  color: #1b1405; background: radial-gradient(circle at 50% 38%, #ffe58a, #e0ac12 62%, #a8780a); border: calc(2.4 * var(--u1)) solid #fff6d6; border-radius: 99px; padding: calc(5 * var(--u1)) calc(13 * var(--u1)) calc(4 * var(--u1));
+  box-shadow: 0 0 0 calc(1.5 * var(--u1)) #8a650f, 0 0 calc(18 * var(--u1)) rgba(255,200,80,.6); animation: fgsRide var(--dur, .8s) cubic-bezier(.4,0,.6,1) var(--at) both; }
+.fgs-fly.big { font-size: calc(32 * var(--u1)); }
+.fgs-fly.wait { visibility: hidden; --x0: 50%; --y0: 50%; --x1: 50%; --y1: 0; --mx: 50%; --my: 20%; }
+@keyframes fgsRide { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.8); } 15% { opacity: 1; transform: translate(-50%, calc(-50% - 8 * var(--u1))) scale(1.1); }
+  60% { opacity: 1; transform: translate(calc(-50% + var(--mx) - var(--x0)), calc(-50% + var(--my) - var(--y0))) scale(1); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--x1) - var(--x0)), calc(-50% + var(--y1) - var(--y0))) scale(.45); } }
+.fgs-rd { position: absolute; left: 50%; bottom: 80%; width: calc(34 * var(--u1)); translate: -50% 0; }
+.fgs-rd .msc { display: block; width: 100%; }
+
+/* motion off, or held still (the screen check): the last picture, at once */
+.fgs.still *, html[data-motion="off"] .fgs * { animation-delay: 0s !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+.fgs.still .msc .bod, .fgs.still .msc .lid, .fgs.still .fgs-wave { animation: none !important; }
