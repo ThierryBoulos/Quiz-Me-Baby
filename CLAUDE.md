@@ -30,7 +30,10 @@ bank is `bank/bank.js`; the maps are drawn by `bank/maps.js` (`node scripts/expo
   the same change again. Once the owner picks, build it on today's screens (only what was picked changes, the rest
   stays as it is) and show it recorded, before and after. **Real headers (2 Dec, the owner: "remember this for the rest of the videos we make"):** a drawing or a
   new moment never draws its own scores bar or score chips: it sits under the game's real header, the 2-team one or the
-  3-8 one (with no TV, the phone's own), and points fly into that header's totals.
+  3-8 one (with no TV, the phone's own), and points fly into that header's totals. **Result scenes (3 Dec, the
+  owner):** each game's result is a full animated mascot scene, cinematic, with the detail of the Cocktail or Dish
+  bar; one file that plays under the header or full screen with only the score boxes on top; nothing in front of a
+  mascot in its own colour; **8 seconds at most** (the owner, for Secret Stakes: "have this as a rule as well").
 - **Writing or changing content?** Read `docs/CONTENT-RULES.md` first and follow it; add the owner's new rulings
   there.
 - **Showing the owner new content**: never a summary or table. Each item numbered and written out exactly: question,
