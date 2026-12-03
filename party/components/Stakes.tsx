@@ -97,7 +97,7 @@ export function StakesTv({ sk, screen, teams, clock, sent }: { sk: SkPub; screen
       <Ticks teams={teams} done={sent || []} yes="in" no="thinking" size={dense ? 20 : 24} />
     </div>);
   if (screen === "stakesReveal" && sk.rev) return <StakesRevealTv sk={sk} teams={teams} />;
-  if (screen === "stakesSummary" && sk.sum) return <StakesSummaryTv sk={sk} teams={teams} />;
+  /* (its result, the casino table: components/StakesTable.tsx, 3 Dec) */
   return null;
 }
 
@@ -134,61 +134,6 @@ function StakesRevealTv({ sk, teams }: { sk: SkPub; teams: SkTeam[] }) {
             </div>); })}
       </div>
     </div>);
-}
-
-/* the game's end: each team's stack of chips (the owner, 13 Nov), the biggest loser on the left, the biggest winner on
-   the right, shown one by one from the left (the owner, 14 Nov: every result the same way): a chip for
-   what a Medium bet pays, green for what it won, red for what it lost, none if it broke even. Its total on top, its name
-   and its three bets under; every part at the same height across, so nothing runs into anything. The chips drop onto
-   the stack one by one, a team after the other as the rows did; the biggest winner's stack lights up in its colour */
-function StakesSummaryTv({ sk, teams }: { sk: SkPub; teams: SkTeam[] }) {
-  const S = sk.sum!, k = teams.length, dense = k > 4, tight = k > 6;
-  const order = teams.map((_, t) => t).sort((a, b) => S.net[a] - S.net[b] || a - b), top = Math.max(...S.net), twoTv = useContext(TwoTeamTv);
-  const cw = k <= 4 ? 200 : k <= 6 ? 150 : 120, fs = tight ? 30 : dense ? 36 : 48, most = Math.max(1, ...S.net.map((v) => chipsOf(v, sk.unit)));
-  return (
-    <div className="flex flex-col items-center gap-4 w-full">
-      <div className="display leading-none slam" style={{ fontSize: dense ? 52 : 60, color: "var(--color-gold)" }}>The bets are settled</div>
-      <div className="flex items-start justify-center w-full max-w-[1080px]" style={{ gap: tight ? 12 : dense ? 16 : 28 }} role="list" aria-label="What each team won or lost">
-        {order.map((t, n) => { const T = teams[t], v = S.net[t], at = 300 + n * 250;
-          return (
-            <div key={t} role="listitem" className="rr-late flex flex-col items-center gap-1 min-w-0" style={{ width: cw, ["--rr-at" as string]: `${at}ms` }}
-              aria-label={`${T.name}: ${signedPts(v)}, ${S.rounds[t].map((r) => `${skLevelWord(r.level)} ${signedPts(r.delta)}`).join(", ")}`}>
-              <span className="display leading-none" style={{ fontSize: fs, height: fs, color: v > 0 ? OK : v < 0 ? NO : "var(--color-ink-3)" }}>{signedPts(v)}</span>
-              <Chips n={chipsOf(v, sk.unit)} most={most} lost={v < 0} w={cw} h={dense ? 128 : 150} dense={dense} color={T.color} at={at / 1000} win={v > 0 && v === top} />
-              {/* (the 2-team TV: the team's mascot on a line of its own above the name, no A or B: 29 Nov) */}
-              {twoTv && <Dot t={T} size={20} />}
-              <div className="flex items-start justify-center w-full mt-1" style={{ fontSize: dense ? 13 : 16, height: "2.5em" }}>
-                <div className="eyebrow text-center min-w-0 max-w-full" style={{ color: T.color, fontSize: "inherit", letterSpacing: ".1em", lineHeight: 1.25, overflowWrap: "anywhere",
-                  display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
-                  {!twoTv && <span className="inline-block align-middle mr-1.5" style={{ marginTop: -2 }}><Dot t={T} size={dense ? 14 : 18} /></span>}<bdi>{T.name}</bdi></div>
-              </div>
-              <div className="flex flex-col items-center gap-1">{S.rounds[t].map((r, i) => (
-                <span key={i} className="sk-mini" title={`${r.theme}, ${skLevelWord(r.level)}`} style={{ color: r.delta > 0 ? OK : r.delta < 0 ? NO : "var(--color-ink-3)", fontSize: tight ? 14 : dense ? 15 : 18 }}>
-                  {skLevelWord(r.level)} {signedPts(r.delta)}</span>))}</div>
-            </div>); })}
-      </div>
-    </div>);
-}
-/* a team's stack: a chip for each Medium bet's worth it won (green) or lost (red); a dashed ring where none. Every
-   stack's chips the same thickness, thin enough for the tallest to stay inside its box: nothing touches the total
-   over it or the name under it */
-const chipsOf = (v: number, unit: number) => Math.min(10, Math.round(Math.abs(v) / Math.max(1, unit)));
-function Chips({ n, most, lost, w, h, dense, color, at, win }: { n: number; most: number; lost: boolean; w: number; h: number; dense: boolean; color: string; at: number; win: boolean }) {
-  const rx = Math.min(w * 0.36, 58), ry = rx * 0.3, th = Math.min(dense ? 11 : 15, (h - 2 * ry - 8) / most), cx = w / 2, base = h - ry - th - 4;
-  const [top, side] = lost ? ["#ff5566", "#b92a40"] : ["#3ddc97", "#1f9a63"];
-  return (
-    <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} aria-hidden className={win ? "dt-glow" : undefined}
-      style={{ overflow: "visible", display: "block", ...(win ? { ["--c" as string]: color, animationDelay: at + 0.3 + n * 0.08 + "s" } : {}) }}>
-      {!n && <ellipse cx={cx} cy={base} rx={rx} ry={ry} fill="none" stroke="#8a92b8" strokeWidth="2" strokeDasharray="5 5" opacity=".7" />}
-      {Array.from({ length: n }, (_, i) => { const y = base - i * th; return (
-        <g key={i} className="sk-drop" style={{ animationDelay: (at + 0.2 + i * 0.08).toFixed(2) + "s", ["--h" as string]: -70 - i * 3 + "px" }}>
-          <ellipse cx={cx} cy={y + th} rx={rx} ry={ry} fill={side} /><rect x={cx - rx} y={y} width={rx * 2} height={th} fill={side} />
-          {[-0.62, -0.08, 0.46].map((f) => <rect key={f} x={cx + rx * f} y={y + 1} width={rx * 0.16} height={th - 2} fill="#fff" opacity=".75" />)}
-          <ellipse cx={cx} cy={y} rx={rx} ry={ry} fill={top} stroke={side} strokeWidth="1" />
-          <ellipse cx={cx} cy={y} rx={rx * 0.84} ry={ry * 0.84} fill="none" stroke="#fff" strokeWidth={dense ? 2 : 2.6} strokeDasharray={`${rx * 0.22} ${rx * 0.2}`} opacity=".85" />
-          <ellipse cx={cx} cy={y} rx={rx * 0.5} ry={ry * 0.5} fill="none" stroke={color} strokeWidth={dense ? 2.5 : 3} />
-        </g>); })}
-    </svg>);
 }
 
 /* the host's phone while bets are placed, one copy for every setup (25 Nov, the merge): the clock, every team's bet as

@@ -5819,6 +5819,322 @@
    ],
    "picked": "c",
    "owner_note": "i think the video is longer than just 5 seconds? (2 Dec)"
+  },
+  {
+   "id": "a-casino",
+   "name": "The casino's room",
+   "when": "Secret Stakes' result, the casino table: the room under it, faded in and out.",
+   "group": "Inside the mini-games",
+   "kind": "effect",
+   "replaces": "new",
+   "seconds": 10,
+   "options": [
+    {
+     "k": "a",
+     "make": "Quiet upscale casino at night, distant slot machine chimes and soft murmuring crowd, a roulette ball rattling far away, warm and low, seamless loop, about 12 seconds",
+     "file": "party/public/sounds/a-casino.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-03 09:01",
+       "make": "Quiet upscale casino at night, distant slot machine chimes and soft murmuring crowd, a roulette ball rattling far away, warm and low, seamless loop, about 12 seconds",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 10.19,
+       "credits": 100
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Quiet upscale casino at night, distant slot machine chimes and soft murmuring crowd, a roulette ball rattling far away, warm and low, seamless loop, about 12 seconds",
+     "file": "party/public/sounds/a-casino.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-03 09:01",
+       "make": "Quiet upscale casino at night, distant slot machine chimes and soft murmuring crowd, a roulette ball rattling far away, warm and low, seamless loop, about 12 seconds",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 10.19,
+       "credits": 100
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Quiet upscale casino at night, distant slot machine chimes and soft murmuring crowd, a roulette ball rattling far away, warm and low, seamless loop, about 12 seconds",
+     "file": "party/public/sounds/a-casino.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-03 09:01",
+       "make": "Quiet upscale casino at night, distant slot machine chimes and soft murmuring crowd, a roulette ball rattling far away, warm and low, seamless loop, about 12 seconds",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 10.19,
+       "credits": 100
+      }
+     ]
+    }
+   ],
+   "picked": "a"
+  },
+  {
+   "id": "s-deal",
+   "name": "A card dealt",
+   "when": "Secret Stakes' result, the casino table: a card dealt to a team, face down.",
+   "group": "Inside the mini-games",
+   "kind": "effect",
+   "replaces": "new",
+   "seconds": 0.6,
+   "options": [
+    {
+     "k": "a",
+     "make": "A single playing card flicked out of a dealer's shoe and sliding across a felt table, crisp and light, very short",
+     "file": "party/public/sounds/s-deal.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-03 09:01",
+       "make": "A single playing card flicked out of a dealer's shoe and sliding across a felt table, crisp and light, very short",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 0.47,
+       "credits": 6
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "A single playing card flicked out of a dealer's shoe and sliding across a felt table, crisp and light, very short",
+     "file": "party/public/sounds/s-deal.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-03 09:01",
+       "make": "A single playing card flicked out of a dealer's shoe and sliding across a felt table, crisp and light, very short",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 0.39,
+       "credits": 6
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "A single playing card flicked out of a dealer's shoe and sliding across a felt table, crisp and light, very short",
+     "file": "party/public/sounds/s-deal.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-03 09:01",
+       "make": "A single playing card flicked out of a dealer's shoe and sliding across a felt table, crisp and light, very short",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 0.42,
+       "credits": 6
+      }
+     ]
+    }
+   ],
+   "single": true,
+   "picked": "b"
+  },
+  {
+   "id": "s-chips",
+   "name": "Chips pushed in",
+   "when": "Secret Stakes' result, the casino table: the teams push their bets into their circles.",
+   "group": "Inside the mini-games",
+   "kind": "effect",
+   "replaces": "new",
+   "seconds": 0.8,
+   "options": [
+    {
+     "k": "a",
+     "make": "A short stack of clay poker chips pushed across green felt and set down with a soft clack, about 0.6 seconds",
+     "file": "party/public/sounds/s-chips.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-03 09:01",
+       "make": "A short stack of clay poker chips pushed across green felt and set down with a soft clack, about 0.6 seconds",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 0.94,
+       "credits": 8
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "A short stack of clay poker chips pushed across green felt and set down with a soft clack, about 0.6 seconds",
+     "file": "party/public/sounds/s-chips.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-03 09:01",
+       "make": "A short stack of clay poker chips pushed across green felt and set down with a soft clack, about 0.6 seconds",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 0.99,
+       "credits": 8
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "A short stack of clay poker chips pushed across green felt and set down with a soft clack, about 0.6 seconds",
+     "file": "party/public/sounds/s-chips.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-03 09:01",
+       "make": "A short stack of clay poker chips pushed across green felt and set down with a soft clack, about 0.6 seconds",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 0.94,
+       "credits": 8
+      }
+     ]
+    }
+   ],
+   "picked": "c"
+  },
+  {
+   "id": "s-clink",
+   "name": "The whisky glass",
+   "when": "Secret Stakes' result, the casino table: a winner's glass of whisky set down.",
+   "group": "Inside the mini-games",
+   "kind": "effect",
+   "replaces": "new",
+   "seconds": 1.2,
+   "options": [
+    {
+     "k": "a",
+     "make": "Whisky tumbler with ice set down on a polished wooden table, one clean glass clink and a small ice rattle, short",
+     "file": "party/public/sounds/s-clink.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-03 09:01",
+       "make": "Whisky tumbler with ice set down on a polished wooden table, one clean glass clink and a small ice rattle, short",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.1,
+       "credits": 12
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Whisky tumbler with ice set down on a polished wooden table, one clean glass clink and a small ice rattle, short",
+     "file": "party/public/sounds/s-clink.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-03 09:01",
+       "make": "Whisky tumbler with ice set down on a polished wooden table, one clean glass clink and a small ice rattle, short",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.12,
+       "credits": 12
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Whisky tumbler with ice set down on a polished wooden table, one clean glass clink and a small ice rattle, short",
+     "file": "party/public/sounds/s-clink.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-03 09:01",
+       "make": "Whisky tumbler with ice set down on a polished wooden table, one clean glass clink and a small ice rattle, short",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.12,
+       "credits": 12
+      }
+     ]
+    }
+   ],
+   "picked": "c"
+  },
+  {
+   "id": "s-lighter",
+   "name": "The cigar lit",
+   "when": "Secret Stakes' result, the casino table: a winner's cigar lit.",
+   "group": "Inside the mini-games",
+   "kind": "effect",
+   "replaces": "new",
+   "seconds": 1.2,
+   "options": [
+    {
+     "k": "a",
+     "make": "Brass lighter flicked open and lit, then one soft puff, quiet, about 1 second",
+     "file": "party/public/sounds/s-lighter.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-03 09:01",
+       "make": "Brass lighter flicked open and lit, then one soft puff, quiet, about 1 second",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.41,
+       "credits": 12
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Brass lighter flicked open and lit, then one soft puff, quiet, about 1 second",
+     "file": "party/public/sounds/s-lighter.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-03 09:01",
+       "make": "Brass lighter flicked open and lit, then one soft puff, quiet, about 1 second",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.41,
+       "credits": 12
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Brass lighter flicked open and lit, then one soft puff, quiet, about 1 second",
+     "file": "party/public/sounds/s-lighter.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-03 09:01",
+       "make": "Brass lighter flicked open and lit, then one soft puff, quiet, about 1 second",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.41,
+       "credits": 12
+      }
+     ]
+    }
+   ],
+   "picked": "a"
   }
  ]
 }

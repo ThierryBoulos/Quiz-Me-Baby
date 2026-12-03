@@ -1,0 +1,133 @@
+/* ---- SECRET STAKES' RESULT: THE CASINO TABLE (components/StakesTable.tsx, 3 Dec, the owner's pick). Drawn in px of
+   its own: the TV's 1280-wide stage, a phone's 360 (scaled to fit) ---- */
+/* on the TV: under the game's own header (or, the switch off, the whole stage); under the game's walkers ("All in!",
+   z 80) and riders, so they go on as they are; the header, the room's reactions and the leaderboard stay in sight */
+.skt-tvw { position: absolute; left: 0; right: 0; bottom: 0; z-index: 79; overflow: hidden; }
+.skt-tvw.full { top: 0; }
+.skt-tvw > .skt { position: absolute; left: 0; bottom: 0; }
+.tv-stage.skt-on > :not(.skt-tvw):not(.skt-sky) { visibility: hidden; }
+.tv-stage.skt-on .rx-layer, .tv-stage.skt-on .lb-tv, .tv-stage.skt-on .hud { visibility: visible; }
+/* (the walkers and riders sit straight on the stage: as strong as the rule above, to stay in sight) */
+.tv-stage.skt-on > :is(.msc-walk, .rider):not(.skt-tvw):not(.skt-sky) { visibility: visible; }
+/* (the full screen: of the header, only its score boxes, over the room) */
+.tv-stage.skt-full .hud { visibility: hidden; position: relative; z-index: 82; }
+.tv-stage.skt-full .hud .hud-team { visibility: visible; }
+/* the sky the points fly in, over the whole screen, header and all */
+.skt-sky { position: absolute; inset: 0; z-index: 86; pointer-events: none; overflow: hidden; }
+.skt-skyl { position: fixed; inset: 0; z-index: 98; pointer-events: none; }
+/* with no TV: the phone's screen under its header (held sideways, beside it) */
+.skt-ph { position: fixed; right: 0; bottom: 0; z-index: 97; background: #0c0507; overflow: hidden; }
+.skt-ph .skt-sc { position: absolute; left: 50%; transform-origin: 50% 0; }
+html.skt-full .hud.phone { position: relative; z-index: 99; visibility: hidden; }
+html.skt-full .hud.phone .hud-team, html.skt-full .hud.phone .hs { visibility: visible; }
+
+.skt { position: relative; overflow: hidden; isolation: isolate; background: #0c0507; color: #f4efe2; font-family: var(--font-body); }
+.skt-room { position: absolute; left: 0; top: 0; z-index: 0; }
+.skt-bokeh circle { animation: sktTw var(--d) ease-in-out var(--dl) infinite alternate; }
+@keyframes sktTw { from { opacity: var(--o0); } to { opacity: var(--o1); } }
+.skt-wheel { animation: sktSpin 9s linear infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes sktSpin { to { transform: rotate(360deg); } }
+.skt-lamp { position: absolute; top: 0; z-index: 1; overflow: visible; transform-origin: 50% 0; animation: sktSway 6s ease-in-out infinite alternate; }
+@keyframes sktSway { from { transform: rotate(-.8deg); } to { transform: rotate(.8deg); } }
+.skt-cone { position: absolute; z-index: 3; pointer-events: none; mix-blend-mode: screen; background: linear-gradient(rgba(255,225,160,.16), rgba(255,215,140,.04) 80%, transparent); }
+.skt-cone i { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #ffe7b0; opacity: 0; animation: sktMote var(--d) linear var(--dl) infinite; }
+@keyframes sktMote { 0% { opacity: 0; transform: none; } 20% { opacity: .7; } 80% { opacity: .45; } 100% { opacity: 0; transform: translate(var(--mx), var(--my)); } }
+.skt-act { position: absolute; left: 0; z-index: 2; }
+.skt-hand { left: 0; top: 0; }
+.skt-hand > * { position: absolute; }
+.skt-act > * { position: absolute; }
+
+/* the chairs, and the mascots in them (sitting down as it opens; the lamp's light on their edges) */
+.skt-chair { z-index: 1; }
+.skt-m { z-index: 2; filter: drop-shadow(0 -1.5px 0 rgba(255,214,150,.42)); animation: sktSit .5s cubic-bezier(.2,1.3,.4,1) var(--sd) both; }
+.skt-m .msc { display: block; width: 100%; }
+@keyframes sktSit { from { transform: translateY(22%); opacity: 0; } to { transform: none; opacity: 1; } }
+.skt-table { left: 0; top: 0; z-index: 3; }
+.skt-pool { z-index: 4; pointer-events: none; mix-blend-mode: screen; background: radial-gradient(ellipse at 50% 62%, rgba(255,214,140,.12), transparent 62%); }
+
+/* each seat's plate on the rail: its name in its colour on black lacquer, a brass edge */
+.skt-plate { z-index: 6; transform: translate(-50%, -50%); padding: .16em .6em .12em; border-radius: .3em; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; line-height: 1.15; white-space: nowrap; text-align: center;
+  background: linear-gradient(#1c161f, #08060a) padding-box, linear-gradient(135deg, #7a5a1e, #f3d886 35%, #9a7426 60%, #e9c86a 85%, #6a4a12) border-box; border: .11em solid transparent;
+  box-shadow: 0 .15em .35em rgba(0,0,0,.75), inset 0 1px 0 rgba(255,235,180,.22); }
+.skt-plate .fit-line { text-shadow: 0 0 .5em rgba(0,0,0,.6); }
+
+/* chips: a stack, a bet going in, the dealer's pay; cards, face down */
+.skt-chips { z-index: 5; overflow: visible; }
+.skt-bank.big { animation: sktBig .5s cubic-bezier(.3,1.6,.5,1) both; transform-origin: 50% 85%; }
+.skt-bank.small { animation: sktSmall .5s ease both; transform-origin: 50% 85%; }
+@keyframes sktBig { from { transform: scale(.88); } to { transform: none; } }
+@keyframes sktSmall { from { transform: none; } to { transform: scale(.94); filter: brightness(.82); } }
+.skt-mv { z-index: 6; animation: sktIn .3s cubic-bezier(.2,.75,.3,1) var(--a0) both, sktOut var(--d1, .28s) cubic-bezier(.5,0,.5,1) var(--a1) forwards; }
+.skt-pay { animation-duration: .32s, .25s; }
+@keyframes sktIn { from { transform: translate(var(--fx), var(--fy)) scale(.85); opacity: 0; } 18% { opacity: 1; } to { transform: none; opacity: 1; } }
+@keyframes sktOut { from { transform: none; opacity: 1; } 75% { opacity: 1; } to { transform: translate(var(--tx), var(--ty)) scale(.82); opacity: 0; } }
+.skt-card { z-index: 5; border-radius: 10% / 14%; border: max(1px, .045em) solid #f1ead6; font-size: 40px;
+  background: radial-gradient(circle, #f0d27a 0 6%, #b98a2a 7%, transparent 9%), radial-gradient(ellipse, transparent 30%, rgba(5,10,30,.35) 80%),
+    repeating-linear-gradient(45deg, rgba(233,200,106,.5) 0 1px, transparent 1px 4px), repeating-linear-gradient(-45deg, rgba(233,200,106,.5) 0 1px, transparent 1px 4px), #15215a;
+  transform: rotate(var(--r)); box-shadow: 0 1px 0 #a9a290, 0 2px 3px rgba(0,0,0,.55);
+  animation: sktDeal .34s cubic-bezier(.2,.75,.3,1) var(--a0) both, sktCollect .3s cubic-bezier(.5,0,.5,1) var(--a1) forwards; }
+.skt-card::after { content: ""; position: absolute; inset: 13% 10%; border: 1px solid rgba(240,210,122,.75); border-radius: 8% / 11%; }
+.skt.up .skt-card { border-width: 1px; }
+@keyframes sktDeal { from { transform: translate(var(--fx), var(--fy)) rotate(calc(var(--r) - 75deg)) scale(1.08); opacity: 0; box-shadow: 0 1px 0 #a9a290, 0 16px 18px rgba(0,0,0,.45); }
+  12% { opacity: 1; } to { transform: rotate(var(--r)); opacity: 1; box-shadow: 0 1px 0 #a9a290, 0 2px 3px rgba(0,0,0,.55); } }
+@keyframes sktCollect { from { transform: rotate(var(--r)); opacity: 1; } 70% { opacity: 1; } to { transform: translate(var(--tx), var(--ty)) rotate(calc(var(--r) + 50deg)); opacity: 0; box-shadow: 0 1px 0 #a9a290, 0 14px 16px rgba(0,0,0,.4); } }
+
+/* a bet's level on its tag; the hand's "Hard +6" */
+.skt-tag { z-index: 7; transform: translate(-50%, -50%); font-weight: 800; color: #1b1405; background: linear-gradient(#ffe48a, #dca614); border-radius: .3em; padding: .06em .45em; white-space: nowrap; line-height: 1.25;
+  box-shadow: 0 .12em .3em rgba(0,0,0,.6); animation: sktPop .22s cubic-bezier(.3,1.5,.5,1) var(--a0) both, sktFade .12s ease var(--a1) forwards; }
+.skt-pill { z-index: 8; transform: translate(-50%, -50%); font-family: var(--font-display); line-height: 1; letter-spacing: .03em; white-space: nowrap; padding: .22em .6em .18em; border-radius: 99px;
+  background: rgba(6,10,8,.82); border: .09em solid currentColor; box-shadow: 0 .15em .5em rgba(0,0,0,.6); animation: sktPop .26s cubic-bezier(.3,1.5,.5,1) var(--a0) both, sktFade .12s ease var(--a1) forwards; }
+@keyframes sktPop { from { opacity: 0; transform: translate(-50%, -50%) scale(.45); } to { opacity: 1; transform: translate(-50%, -50%); } }
+@keyframes sktFade { to { opacity: 0; } }
+
+/* the end: the whisky slides across; the biggest winner in the light; the props come on */
+.skt-glass { z-index: 6; overflow: visible; animation: sktIn .5s cubic-bezier(.15,.7,.3,1) var(--a0) both; }
+.skt-spot { z-index: 4; pointer-events: none; mix-blend-mode: screen; opacity: 0; background: radial-gradient(ellipse at 50% 45%, rgba(255,232,170,.3), rgba(255,220,150,.08) 55%, transparent 72%); animation: sktOn .5s ease var(--a0) forwards; }
+@keyframes sktOn { to { opacity: 1; } }
+.skt-pr { opacity: 0; transform-box: fill-box; transform-origin: 50% 50%; }
+.skt-m.on .skt-shades { animation: sktDrop .5s cubic-bezier(.3,1.5,.5,1) both; }
+.skt-m.on .skt-cap { animation: sktDrop .45s cubic-bezier(.3,1.5,.5,1) .12s both; }
+.skt-m.on .skt-cigar { animation: sktSlide .35s ease-out .05s both; }
+@keyframes sktDrop { from { opacity: 0; transform: translateY(-40px); } to { opacity: 1; transform: none; } }
+@keyframes sktSlide { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+.skt-smoke { opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; filter: blur(.7px); }
+.skt-m.on .skt-smoke { animation: sktSmoke 2.8s ease-in-out .45s infinite; }
+@keyframes sktSmoke { 0% { opacity: 0; transform: translateY(6px) scaleY(.6); } 30% { opacity: .55; } 100% { opacity: 0; transform: translate(3px, -10px) scaleY(1.15); } }
+.skt-ember { animation: sktEmber 1.3s ease-in-out infinite alternate; }
+@keyframes sktEmber { from { opacity: .75; } to { opacity: 1; } }
+
+/* over each head, its run so far (it pops as it changes; at the end, bigger) */
+.skt-tally { z-index: 9; transform: translate(-50%, -50%); font-family: var(--font-display); line-height: 1; white-space: nowrap; text-shadow: 0 .06em .18em #000, 0 0 .08em #000; }
+.skt-tally span { display: inline-block; animation: sktTick .3s ease-out; }
+.skt-tally.fin span { animation: sktFin .45s cubic-bezier(.3,1.5,.5,1) forwards; }
+@keyframes sktTick { from { transform: scale(1.5); } to { transform: none; } }
+@keyframes sktFin { from { transform: none; } to { transform: scale(1.3); } }
+
+/* the table's sign at the dealer's place: a brass frame, black glass, the round in gold */
+.skt-sign { position: absolute; z-index: 11; display: flex; align-items: center; justify-content: center; border-radius: .32em; overflow: hidden;
+  background: linear-gradient(170deg, #17141c, #07060a 60%, #121016) padding-box, linear-gradient(135deg, #6a4a12, #f6dc8a 28%, #9a7426 52%, #f0cf7a 78%, #6a4a12) border-box; border: .2em solid transparent;
+  box-shadow: 0 .3em .8em rgba(0,0,0,.7), inset 0 0 .6em rgba(0,0,0,.8); perspective: 20em; }
+.skt-sign::before { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(255,240,210,.12) 38%, transparent 46%); pointer-events: none; }
+.skt-sign span { display: inline-block; font-family: var(--font-display); letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; line-height: 1;
+  background: linear-gradient(#fffbe6, #ffe08a 50%, #d9a640); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 .05em 0 rgba(0,0,0,.8)) drop-shadow(0 0 .35em rgba(255,200,90,.35));
+  animation: sktFlip .4s cubic-bezier(.3,1.3,.5,1) both; }
+@keyframes sktFlip { from { transform: rotateX(90deg); opacity: 0; } to { transform: none; opacity: 1; } }
+
+.skt-vig { position: absolute; inset: 0; z-index: 10; pointer-events: none; background: radial-gradient(ellipse 75% 70% at 50% 42%, transparent 55%, rgba(0,0,0,.55)); }
+
+/* ride the points: a chip with the team's points arcs up to its box in the header, its mascot on it (a win) */
+.skt-fly { --u1: var(--fu, 1px); position: absolute; left: var(--x0); top: var(--y0); z-index: 8; translate: -50% -50%; font: 400 calc(26 * var(--u1))/1 var(--font-display); white-space: nowrap;
+  color: #1b1405; background: radial-gradient(circle at 50% 38%, #ffe58a, #e0ac12 62%, #a8780a); border: calc(2.6 * var(--u1)) dashed #fff6d6; border-radius: 99px; padding: calc(5 * var(--u1)) calc(13 * var(--u1)) calc(4 * var(--u1));
+  box-shadow: 0 0 0 calc(1.5 * var(--u1)) #8a650f, 0 0 calc(18 * var(--u1)) rgba(255,200,80,.65); animation: sktRide var(--dur, .8s) cubic-bezier(.4,0,.6,1) var(--at) both; }
+.skt-fly.neg { color: #ff7686; background: radial-gradient(circle at 50% 38%, #3a3a44, #16161c 65%, #050507); border-color: #e8e2d6; box-shadow: 0 0 0 calc(1.5 * var(--u1)) #000, 0 0 calc(14 * var(--u1)) rgba(255,80,100,.45); }
+.skt-fly.big { font-size: calc(32 * var(--u1)); }
+.skt-fly.wait { visibility: hidden; --x0: 50%; --y0: 50%; --x1: 50%; --y1: 0; --mx: 50%; --my: 20%; }
+@keyframes sktRide { 0% { opacity: 0; left: var(--x0); top: var(--y0); transform: scale(.8); } 15% { opacity: 1; left: var(--x0); top: calc(var(--y0) - 8 * var(--u1)); transform: scale(1.1); }
+  60% { opacity: 1; left: var(--mx); top: var(--my); transform: scale(1); } 100% { opacity: 0; left: var(--x1); top: var(--y1); transform: scale(.45); } }
+.skt-rd { position: absolute; left: 50%; bottom: 80%; width: calc(34 * var(--u1)); translate: -50% 0; }
+.skt-rd .msc { display: block; width: 100%; }
+
+/* motion off, or held still (the screen check): the last picture, at once */
+.skt.still *, html[data-motion="off"] .skt * { animation-delay: 0s !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+.skt.still .skt-cone i, html[data-motion="off"] .skt .skt-cone i { display: none; }
+.skt.still .msc .bod, .skt.still .msc .lid { animation: none !important; }

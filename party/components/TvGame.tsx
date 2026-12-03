@@ -15,6 +15,7 @@ import { cbResultDone, cbResultHead, cbRevealHead, COMEBACK_TITLE } from "@/lib/
 import { AskHead, battleNeeds, comebackTeams, decidedFun, decidedHead, decidedPts, decidedWho, silent, tieCall, tieHead, Hud, LifelineStrip, MiniIntro, pinMarks, RoundIntro, ScoreBoard, SuddenRules, Verdict } from "./GameParts";
 import { RouletteTv } from "./Roulette";
 import { StakesTv } from "./Stakes";
+import { StakesTableTv, stakesOfTwo } from "./StakesTable";
 import { takeText, TeamRows as Rows, TwoTeamTv } from "./many/PartsMany";
 import { SeeTv } from "./See";
 import { AirportRevealTv, AirportTv } from "./Airport";
@@ -445,7 +446,9 @@ function TvMini({ pub, join, sound = false }: { pub: Pub; join?: Join; sound?: b
       sent={pub.sent} typed={pub.reveal?.typed?.map((x) => x?.[0] ?? null)} ok={pub.reveal?.ok} reveal={sc === "rouletteReveal"} sound={sound}
       clock={<Clock deadline={pub.deadline} left={pub.left} timeUp={pub.timeUp} size={110} />} />);
   /* Secret Stakes: the themes and who has bet; "Bets are in" while each team answers on its own phones; the reveal */
-  if (/^stakes(Pick|Q|Reveal|Summary)$/.test(sc) && pub.stakes) return (
+  /* (its result: the casino table, under the header, its points flying into the header's totals: components/StakesTable.tsx, 3 Dec) */
+  if (sc === "stakesSummary" && stakesOfTwo(pub)) return <StakesTableTv d={stakesOfTwo(pub)!} sound={sound} />;
+  if (/^stakes(Pick|Q|Reveal)$/.test(sc) && pub.stakes) return (
     <StakesTv sk={pub.stakes} screen={sc} teams={([0, 1] as const).map((t) => ({ name: T[t].name, color: `var(--color-${t ? "b" : "a"})`, letter: "AB"[t] }))} sent={pub.sent}
       clock={<Clock deadline={pub.deadline} left={pub.left} timeUp={pub.timeUp} size={sc === "stakesQ" ? 150 : 110} />} />);
   /* Fool Me Twice: the fact while the lies are written; the answers while they pick; then the reveal, the truth first, then a lie at a time */

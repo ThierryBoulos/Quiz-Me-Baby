@@ -38,6 +38,8 @@ import { ComebackShowScreen, ComebackShowTv } from "@/components/ComebackShow";
 import { StandoffPhoneShow, StandoffTv } from "@/components/Standoff";
 import { LastRoundPhone, LastRoundTv } from "@/components/LastRound";
 import { DishBarPhone, DishBarTv, type DishBarData } from "@/components/DishBar";
+import { SktWay, StakesTablePhone, StakesTableTv, type StakesTableData } from "@/components/StakesTable";
+import { Snd } from "@/lib/sound";
 import type { Pub } from "@/lib/game";
 import { AgreeCard } from "@/components/PhoneGame";
 import { LeaderboardBoard } from "@/components/Leaderboard";
@@ -80,6 +82,10 @@ export default function Screens() {
     window.addEventListener("screens:go", go);
     return () => window.removeEventListener("screens:go", go);
   }, []);
+  /* (#tv:snd:<key>, #pn:<role>:snd:<key>: the game's screen with its sounds, for the recordings; the sounds' player woken
+     at once, as on a TV that has played all night; :full, Secret Stakes' casino table the other way: 3 Dec) */
+  const snd = mode.includes("snd"), sktWay = mode.includes("full") ? false : null;
+  useEffect(() => { if (snd) Snd.resume(); }, [snd]);
 
   /* (1 Dec, the owner) behind your name during the game: the TV's sound and Skip this game; panel:host, panel:cap (Team
      A's captain, no host), panel:many (the host, 3-8 teams); agree:k, the other captain asked to agree (2 teams, no host) */
@@ -175,6 +181,15 @@ export default function Screens() {
     /* (the phone's own header over it, as in a game: the last game's intro, 2 Dec) */
     return mode[0] === "last" ? <TvStage><div className="hud tv" style={{ height: 120 }} /><LastRoundTv teams={teams} hold /></TvStage>
       : <PhoneHead pub={headPub(teams.map((t) => ({ ...t, total: t.score })), "intro")}><LastRoundPhone teams={teams} hold /></PhoneHead>;
+  }
+  /* (3 Dec) Secret Stakes' casino table, at its end: skt:k on the TV, sktph:k on a phone with no TV (Team A's); the widest
+     names; :run, played (:snd, with its sounds); :full, the scene's switch off (the whole screen, the header's score boxes
+     on top) */
+  if (mode[0] === "skt" || mode[0] === "sktph") {
+    const k = Number(mode[1] || 2), run = mode.includes("run"), full = mode.includes("full"), d = sktDemo(k), hp = headPubStakes(d);
+    if (mode[0] === "sktph") return <PhoneHead pub={hp}><StakesTablePhone d={d} hold={!run} under={!full} /></PhoneHead>;
+    return <TvStage><div className="relative flex flex-col h-full">{k === 2 ? <Hud pub={hp as Pub} size="tv" code="ABCD" /> : <HudMany pub={hp as PubMany} size="tv" code="ABCD" />}</div>
+      <StakesTableTv d={d} sound={mode.includes("snd")} hold={!run} under={!full} /></TvStage>;
   }
   /* (2 Dec) the Cocktail or Dish's cocktail bar, at its end: dish:k on the TV, dishph:k on a phone with no TV (Team A's);
      the widest names; :run, played */
@@ -287,8 +302,9 @@ export default function Screens() {
   }
   /* (the TV's own screens as they stay: the Comeback's montage, seen; it has its own pictures, #cbs above) */
   if (mode[0] === "tv") try { sessionStorage.setItem("qmb-cb:" + JOIN.code, "1"); } catch { /* none */ }
-  if (mode[0] === "tv") return <TvStage>{many ? <TvMany pub={pub} join={JOIN} host="Nour" />
-    : <TvGame pub={pub} onExit={() => {}} onAgain={() => {}} join={JOIN} host={mode[1]?.startsWith("h.") || mode[1]?.startsWith("hw.") ? "Nour" : undefined} />}</TvStage>;
+  const key = mode[mode.length - 1] || "";
+  if (mode[0] === "tv") return <SktWay.Provider value={sktWay}><TvStage>{many ? <TvMany pub={pub} join={JOIN} host="Nour" sound={snd} />
+    : <TvGame pub={pub} onExit={() => {}} onAgain={() => {}} join={JOIN} sound={snd} host={key.startsWith("h.") || key.startsWith("hw.") ? "Nour" : undefined} />}</TvStage></SktWay.Provider>;
 
   const role = mode[1], noTv = mode[0] === "pn";
   const me = { room: "ABCD", user_id: "me", name: role === "host" ? "Nour" : role === "cap" ? "Rami" : "Maya", team: (role === "host" ? null : 0) as 0 | null,
@@ -300,7 +316,7 @@ export default function Screens() {
      who'll fall for it, as in a real game */
   if (many && role === "cap" && pub.fool?.opts && typeof window !== "undefined") { const lie = secret?.typed?.[0]; try { if (lie) localStorage.setItem("qmb.fool.lie.ABCD." + pub.qid, lie); } catch { /* none */ } }
   return (
-    <NoTv.Provider value={noTv}><OnPhone.Provider value>
+    <SktWay.Provider value={sktWay}><NoTv.Provider value={noTv}><OnPhone.Provider value>
       <main className="screen split">
         <div className="side">
           <header className="flex items-center justify-between gap-3">
@@ -321,7 +337,7 @@ export default function Screens() {
         </div>
         </SideSlot.Provider>
       </main>
-    </OnPhone.Provider></NoTv.Provider>
+    </OnPhone.Provider></NoTv.Provider></SktWay.Provider>
   );
 }
 
@@ -339,6 +355,25 @@ function headPub(teams: HeadTeam[], at: "summary" | "intro", r?: { got: number[]
     game: at === "summary" ? { key: "dish", title: "Guess the Cocktail or Dish", leg: 5, of: 5, wins: r!.got, pts: r!.pts, index: 6, count: 8, keys: KEYS8 }
       : { key: "quiz", title: "Standard Trivia", leg: 1, of: 5, wins: teams.map(() => 0), pts: teams.map(() => 0), index: 7, count: 8, keys: KEYS8 },
     summary: at === "summary" ? { wins: r!.got, pts: r!.pts, places: r!.places, award: r!.award } : undefined } as unknown as PubMany;
+}
+/* (3 Dec) Secret Stakes' result for the casino table: three bets a team (2 teams: one Medium bet is 1; 3 to 8: 3), every
+   level, won, lost and Easy's 0, two teams tied on the most */
+function sktDemo(k: number): StakesTableData {
+  const L = (level: string, delta: number, theme = "Music") => ({ theme, level, ok: delta > 0, delta });
+  const R2 = [[L("medium", 1), L("hard", -2, "History"), L("expert", 3, "Science")], [L("hard", -2, "Sports"), L("medium", -1, "Movies"), L("easy", 0, "Food & Drink")]];
+  const R8 = [[L("hard", 6), L("expert", 9), L("easy", 0)], [L("hard", 6), L("medium", -3), L("easy", 0)], [L("medium", -3), L("hard", -6), L("easy", 0)], [L("expert", 9), L("medium", 3), L("medium", 3)],
+    [L("medium", 3), L("medium", -3), L("hard", 6)], [L("medium", 3), L("medium", -3), L("easy", 0)], [L("expert", -9), L("easy", 0), L("easy", 0)], [L("easy", 0), L("easy", 0), L("easy", 0)]];
+  const rounds = k === 2 ? R2 : R8.slice(0, k), net = rounds.map((r) => r.reduce((a, x) => a + x.delta, 0)), before = [48, 52, 41, 44, 37, 39, 30, 27];
+  return { teams: rounds.map((_, t) => ({ name: t % 2 ? "MMMMMMMMMMMM" : "WWWWWWWWWWWW", color: MANY_COLORS[t], total: (k === 2 ? [20, 12][t] : before[t]) + net[t] })), rounds, net, unit: k === 2 ? 1 : 3, two: k === 2 };
+}
+function headPubStakes(d: StakesTableData): Pub | PubMany {
+  const k = d.teams.length, sk = { round: 3, rounds: 3, unit: d.unit, themes: [], locked: d.teams.map(() => true), sum: { net: d.net, rounds: d.rounds } };
+  if (k === 2) return { screen: "stakesSummary", step: 9, r: 5, N: 6, mode: "host", theme: null, teams: d.teams.map((t) => ({ name: t.name, score: t.total })),
+    pips: Array.from({ length: 8 }, (_, i) => ({ kind: i % 2 ? "mini" : "std", state: i < 7 ? "done" : "now" })),
+    mini: { key: "stakes", title: "Secret Stakes", wins: [0, 0], pts: 0, of: 3, leg: 3 }, summary: { wins: [0, 0], winner: null, award: [0, 0] }, stakes: sk } as unknown as Pub;
+  return { screen: "summary", step: 9, teams: d.teams.map((t) => ({ name: t.name, color: t.color, score: t.total })),
+    game: { key: "stakes", title: "Secret Stakes", leg: 3, of: 3, wins: d.teams.map(() => 0), pts: d.teams.map(() => 0), index: 7, count: 8, keys: KEYS8 },
+    summary: { wins: d.teams.map(() => 0), pts: d.teams.map(() => 0), places: d.teams.map(() => 1), award: d.teams.map(() => 0), noAward: true }, stakes: sk } as unknown as PubMany;
 }
 /* a phone with no TV, its own header on top as in a game (your name, the room, the scores bar; held sideways, the column on
    the left), the moment over the rest */

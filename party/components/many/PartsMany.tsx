@@ -8,6 +8,7 @@ import { cbResultDone, cbResultHead, cbRevealHead, comebackSays } from "@/lib/co
 import { QMB } from "@/lib/engine";
 import { foolDone } from "@/lib/fool";
 import { dishPlan, useDishHold } from "@/lib/dishBar";
+import { sktPlan } from "@/lib/stakesTable";
 import { CodeTiles, motionOff } from "../Marquee";
 import { createContext, Fragment, useContext, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { IntroFrame, Roll } from "../GameParts";
@@ -347,7 +348,9 @@ export function revealOf(S: { places: number[] }, k: number) {
 /* (the Cocktail or Dish's cocktail bar, components/DishBar.tsx: its winner's points land 1.5 s after this, as the
    totals' do after every other result; the phones' result comes up once its winner is in) */
 export const resultDone = (pub: PubMany) => (pub.game?.key === "comeback" && pub.comeback ? cbResultDone(pub.comeback) : pub.game?.key === "fool" && pub.summary ? foolDone(pub.summary.places, pub.teams.length)
-  : pub.game?.key === "dish" && pub.summary ? Math.max(0, dishPlan({ got: pub.summary.wins, places: pub.summary.places, award: pub.summary.award }).winLand - 1.5) : revealOf(pub.summary!, pub.teams.length).done);
+  : pub.game?.key === "dish" && pub.summary ? Math.max(0, dishPlan({ got: pub.summary.wins, places: pub.summary.places, award: pub.summary.award }).winLand - 1.5)
+  /* (Secret Stakes' casino table, components/StakesTable.tsx, 3 Dec: its last points land 1.5 s after this) */
+  : pub.game?.key === "stakes" && pub.stakes?.sum ? Math.max(0, sktPlan(pub.teams.length).landed - 1.5) : revealOf(pub.summary!, pub.teams.length).done);
 /* under each one: its place, its name, what the place pays the night */
 export function Caption({ pub, t, dense }: { pub: PubMany; t: number; dense: boolean }) {
   const S = pub.summary!, T = pub.teams, paid = S.award[t] > 0, lit = paid && S.places[t] === 1, picks = useMascotPicks(), two = T.length === 2;

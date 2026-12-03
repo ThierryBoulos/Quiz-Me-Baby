@@ -62,7 +62,7 @@ function preload() { for (const id of Object.keys(SFX)) load(id); }
 /* a sound held back for a moment (two sounds that would land on each other: the second waits its turn or isn't played) */
 const hushed: Record<string, number> = {};
 export const hush = (ids: string[], ms: number) => { const until = Date.now() + ms; ids.forEach((id) => { hushed[id] = Math.max(hushed[id] || 0, until); }); };
-type FOpt = { rate?: number; offset?: number; force?: boolean };
+type FOpt = { rate?: number; offset?: number; force?: boolean; vol?: number };   // (vol: a moment playing several at once, a little quieter)
 /* play the owner's pick for this sound, at (seconds from now): true when it has one (played, or being fetched), so the
    built-in tone stays quiet; false when nothing is picked (the tone plays) */
 function pick(id: string, at = 0, o: FOpt = {}): boolean {
@@ -72,7 +72,7 @@ function pick(id: string, at = 0, o: FOpt = {}): boolean {
   const go = (b: AudioBuffer | null, late = 0) => {
     if (!b || !ctx || !bus || !on || !here) return;
     const src = ctx.createBufferSource(), g = ctx.createGain(); src.buffer = b; if (o.rate) src.playbackRate.value = o.rate;
-    g.gain.value = SFX[id].g; src.connect(g); g.connect(bus);
+    g.gain.value = SFX[id].g * (o.vol ?? 1); src.connect(g); g.connect(bus);
     const off = (o.offset || 0) + Math.max(0, late - at);
     if (off >= b.duration) return;
     src.start(ctx.currentTime + Math.max(0, at - late), off);
@@ -180,7 +180,7 @@ export const Snd = {
     if (SFX["s-wrong.f"] && SFX["s-wrong.e"] ? pick(wrongN++ % 2 ? "s-wrong.e" : "s-wrong.f") : pick("s-wrong")) return; note(311.13, 0, 0.4, { type: "sine", gain: 0.12 }); note(233.08, 0.11, 0.6, { type: "sine", gain: 0.1 }); },
   /* points landing on a team's total: a soft "coin in a jar" (the owner's pick, 31 Oct): two quick coin taps, a
      little shimmer after */
-  point(force = false) { this.resume(); if (pick("s-point", 0, { force })) return; if (!force && (hushed["s-point"] || 0) > Date.now()) return; note(1568, 0, 0.14, { type: "triangle", gain: 0.05, att: 0.004 }); note(2093, 0.085, 0.55, { type: "triangle", gain: 0.05, att: 0.004 });
+  point(force = false, vol = 1) { this.resume(); if (pick("s-point", 0, { force, vol })) return; if (!force && (hushed["s-point"] || 0) > Date.now()) return; note(1568, 0, 0.14, { type: "triangle", gain: 0.05, att: 0.004 }); note(2093, 0.085, 0.55, { type: "triangle", gain: 0.05, att: 0.004 });
     note(4186, 0.1, 0.4, { type: "sine", gain: 0.012, att: 0.01 }); note(3520, 0.16, 0.35, { type: "sine", gain: 0.008, att: 0.01 }); },
   /* a glass filling (the Cocktail or Dish result, the owner's pick, 31 Oct): a soft pour whose note climbs as the
      glass fills, a few small bubbles in it; about as long as the glass takes */
@@ -215,7 +215,7 @@ export const Snd = {
     noise(at, 0.5, { type: "lowpass", f0: 2200, f1: 240, gain: 0.35, att: 0.004 });
     note(90, at, 0.45, { type: "sine", gain: 0.32, att: 0.004, to: 40, glide: 0.3 }); },
   /* a coin landing on the score (a mini-game's points, one coin each) */
-  coin(k = 0) { this.resume(); if (pick("s-coin", 0, { rate: Math.pow(2, Math.min(k, 7) / 12) })) return; const f = 1046.5 * Math.pow(2, Math.min(k, 7) / 12); note(f, 0, 0.12, { type: "triangle", gain: 0.07 }); note(f * 2, 0.01, 0.08, { type: "sine", gain: 0.025 }); },
+  coin(k = 0, vol = 1) { this.resume(); if (pick("s-coin", 0, { rate: Math.pow(2, Math.min(k, 7) / 12), vol })) return; const f = 1046.5 * Math.pow(2, Math.min(k, 7) / 12); note(f, 0, 0.12, { type: "triangle", gain: 0.07 }); note(f * 2, 0.01, 0.08, { type: "sine", gain: 0.025 }); },
   /* ---- the owner's picks (30 Nov, the sound page: A for each, Lounge for the losers pick) ---- */
   /* the leaderboard, "Shuffle and ding": a quick run of ticks as the rows swap, then a bright bell as the leader settles
      (at: when the rows start to move) */
@@ -243,9 +243,11 @@ export type SoundName = "alarm" | "whoosh" | "drumroll" | "tick" | "correct" | "
   | Picked;
 /* the owner's new sounds, with no built-in tone before them (each only its file; nothing when it isn't there) */
 const PICKED = { open: "s-open", spotlight: "s-spotlight", nobody: "s-nobody", everybody: "s-everybody", buzzer: "s-buzzer", gavel: "s-gavel", bet: "s-bet",
-  double: "s-double", phone: "s-phone", reveal: "s-reveal", lie: "s-lie", pin: "s-pin", boxing: "s-boxing", comeback: "s-comeback", jinx: "s-jinx", dropaway: "s-dropaway", rimshot: "s-rimshot" } as const;
+  double: "s-double", phone: "s-phone", reveal: "s-reveal", lie: "s-lie", pin: "s-pin", boxing: "s-boxing", comeback: "s-comeback", jinx: "s-jinx", dropaway: "s-dropaway", rimshot: "s-rimshot",
+  /* (Secret Stakes' result, the casino table, 3 Dec: components/StakesTable.tsx) */
+  deal: "s-deal", chips: "s-chips", clink: "s-clink", lighter: "s-lighter", happy: "m-happy", sad: "m-sad", ride: "m-ride", cheer: "c-cheer" } as const;
 export type Picked = keyof typeof PICKED;
-export const playSound = (n: SoundName, at = 0) => { try { if (n in PICKED) { Snd.resume(); pick(PICKED[n as Picked], at); } else (Snd[n as Exclude<SoundName, Picked>] as (a?: number) => void)(at || undefined); } catch { /* no audio */ } };
+export const playSound = (n: SoundName, at = 0, vol = 1) => { try { if (n in PICKED) { Snd.resume(); pick(PICKED[n as Picked], at, { vol }); } else (Snd[n as Exclude<SoundName, Picked>] as (a?: number) => void)(at || undefined); } catch { /* no audio */ } };
 /* THE NIGHT'S FIRST TITLE (2 Dec): the kick-off show says the night has started; the first game's opening then plays the
    show's opening sting (s-open, the owner's pick: "right before the MC line welcoming the game, overlapping by
    milliseconds") in place of its title sound, and the welcome comes as it ends (components/McVoice.tsx) */
@@ -262,6 +264,31 @@ export function titleSound(kind: "lights" | "curtains") {
     if (kind === "lights" && SFX["s-spotlight"]) { pick("s-spotlight"); Snd.stab(0.4); return; }
     Snd.stab();
   } catch { /* no audio */ }
+}
+/* A BED OF SOUND UNDER A MOMENT (3 Dec: the casino's room under Secret Stakes' result, components/StakesTable.tsx): the
+   owner's pick, looped, faded in, held and faded out by secs; the stop it returns fades it out at once (the moment gone
+   early). Nothing when nothing is picked or this screen doesn't play sounds. */
+const BEDS = { casino: "a-casino" } as const;
+export function playBed(n: keyof typeof BEDS, secs: number): (() => void) | null {
+  const id = BEDS[n];
+  if (!SFX[id]) return null;
+  try { Snd.resume(); } catch { return null; }
+  if (!ctx || !bus || !on || !here) return null;
+  const c = ctx, g = c.createGain(), t0 = c.currentTime, end = t0 + secs, v = SFX[id].g;
+  g.gain.setValueAtTime(0.0001, t0); g.connect(bus);
+  let src: AudioBufferSourceNode | null = null, stopped = false;
+  const start = (b: AudioBuffer | null) => {
+    if (!b || stopped) return;
+    const t = c.currentTime; if (t >= end - 0.3) return;
+    src = c.createBufferSource(); src.buffer = b; src.loop = true; src.connect(g);
+    const up = Math.min(0.8, (end - t) / 3);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + up);
+    g.gain.setValueAtTime(v, Math.max(t + up, end - 1.2)); g.gain.exponentialRampToValueAtTime(0.0001, end);
+    src.start(t); src.stop(end + 0.05);
+  };
+  const b = load(id);
+  if (b instanceof Promise) void b.then(start); else start(b);
+  return () => { stopped = true; try { const t = c.currentTime; g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(0.0001, t, 0.12); src?.stop(t + 0.6); } catch { /* gone */ } };
 }
 /* whether this sound has a file picked (a moment can then hand its time to it) */
 export const hasPick = (id: string) => !!SFX[id];
