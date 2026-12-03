@@ -13,6 +13,7 @@ import { fgsPlan } from "@/lib/flagNight";
 import { apPlan } from "@/lib/airportNight";
 import { glPlan } from "@/lib/galleryNight";
 import { pnPlan } from "@/lib/pinNight";
+import { dpPlan } from "@/lib/dartsPub";
 import { highNoonOfMany, hnPlan, hnShotsOf } from "@/lib/highNoon";
 import { qzsPlan } from "@/lib/quizShow";
 import { electionOfMany, elPlan } from "@/lib/electionNight";
@@ -367,6 +368,8 @@ export const resultDone = (pub: PubMany) => (pub.game?.key === "comeback" && pub
   /* (What Do You See?'s gallery, components/GalleryNight.tsx, 3 Dec: its first points land 1.5 s after this) */
   /* (Drop the Pin's skydive, components/PinNight.tsx, 3 Dec) */
   : pub.game?.key === "pin" && pub.summary ? Math.max(0, pnPlan({ places: pub.summary.places, award: pub.summary.award }).first - 1.5)
+  /* (Closest To Wins' darts pub, components/DartsPub.tsx, 3 Dec) */
+  : pub.game?.key === "closest" && pub.summary ? Math.max(0, dpPlan({ places: pub.summary.places, award: pub.summary.award }).first - 1.5)
   : pub.game?.key === "see" && pub.summary ? Math.max(0, glPlan({ places: pub.summary.places, award: pub.summary.award, frames: pub.teams.map((_, t) => Math.max(pub.summary!.got?.[t]?.length ?? 0, pub.summary!.wins?.[t] ?? 0)) }).first - 1.5)
   /* (Russian Roulette's High Noon, components/HighNoon.tsx, 3 Dec: its last points land 1.5 s after this) */
   /* (Majority Rules' election night, components/ElectionNight.tsx, 3 Dec: its last points land 1.5 s after this) */

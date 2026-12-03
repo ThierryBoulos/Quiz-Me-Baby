@@ -1,0 +1,99 @@
+/* ---- CLOSEST TO WINS' RESULT: THE DARTS PUB (components/DartsPub.tsx, 3 Dec, the owner's pick). Drawn in px of its own:
+   the TV's 1280-wide stage, a phone's 360 (scaled to fit). Only transform and opacity move ---- */
+/* on the TV: under the game's own header (or, the switch off, the whole stage); under the game's walkers and riders */
+.dp-tvw { position: absolute; left: 0; right: 0; bottom: 0; z-index: 79; overflow: hidden; }
+.dp-tvw.full { top: 0; }
+.dp-tvw > .dp { position: absolute; left: 0; bottom: 0; }
+.tv-stage.dp-on > :not(.dp-tvw):not(.dp-sky) { visibility: hidden; }
+.tv-stage.dp-on .rx-layer, .tv-stage.dp-on .lb-tv, .tv-stage.dp-on .hud { visibility: visible; }
+.tv-stage.dp-on > :is(.msc-walk, .rider):not(.dp-tvw):not(.dp-sky) { visibility: visible; }
+.tv-stage.dp-full .hud { visibility: hidden; position: relative; z-index: 82; }
+.tv-stage.dp-full .hud .hud-team { visibility: visible; }
+/* the sky the points fly in, over the whole screen, header and all */
+.dp-sky { position: absolute; inset: 0; z-index: 86; pointer-events: none; overflow: hidden; }
+.dp-skyl { position: fixed; inset: 0; z-index: 98; pointer-events: none; }
+/* with no TV: the phone's screen under its header (held sideways, beside it) */
+.dp-ph { position: fixed; right: 0; bottom: 0; z-index: 97; background: #140c08; overflow: hidden; }
+.dp-ph .dp-sc { position: absolute; left: 50%; transform-origin: 50% 0; }
+html.dp-full .hud.phone { position: relative; z-index: 99; visibility: hidden; }
+html.dp-full .hud.phone .hud-team, html.dp-full .hud.phone .hs { visibility: visible; }
+
+.dp { position: relative; overflow: hidden; isolation: isolate; background: #140c08; color: #fff; font-family: var(--font-body); }
+.dp .msc { display: block; width: 100%; }
+.dp-room { position: absolute; left: 0; top: 0; z-index: 0; }
+.dp-act { position: absolute; left: 0; z-index: 2; }
+.dp-act > *, .dp-team > * { position: absolute; }
+.dp-team { position: absolute; inset: 0; pointer-events: none; }
+
+/* the pub: the fire breathing, the rain down the window */
+.dp-fire { animation: dpFire .7s ease-in-out infinite alternate; }
+@keyframes dpFire { from { opacity: .7; } to { opacity: 1; } }
+.dp-rainw { position: absolute; z-index: 1; overflow: hidden; }
+.dp-rainw > i { position: absolute; width: 1px; background: linear-gradient(rgba(200,220,255,0), rgba(200,220,255,.7)); animation: dpRain var(--d) linear var(--dl) infinite; }
+@keyframes dpRain { from { transform: translateY(calc(-30px - var(--y0))); } to { transform: translateY(calc(var(--h) - var(--y0))); } }
+
+/* the board (it shakes as each dart goes in), the lamp; the bull lights up for the winner, its sparks */
+.dp-board { z-index: 2; line-height: 0; }
+.dp-lamp { z-index: 3; line-height: 0; }
+.dp-glow { z-index: 39; border-radius: 50%; opacity: 0; pointer-events: none; mix-blend-mode: screen;
+  background: radial-gradient(circle, rgba(255,230,140,.95), rgba(255,120,60,.35) 35%, rgba(255,120,60,0) 65%); animation: dpGlow 1.2s ease-out var(--bull) forwards; }
+@keyframes dpGlow { 0% { opacity: 0; transform: scale(.3); } 30% { opacity: 1; transform: scale(1.5); } 100% { opacity: .85; transform: scale(1.1); } }
+.dp-spark { z-index: 42; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%; background: #fff6c0; box-shadow: 0 0 8px #ffd24a; opacity: 0; animation: dpSpark .6s ease-out var(--bull) both; }
+@keyframes dpSpark { 0% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translate(var(--sx), var(--sy)) scale(.4); } }
+
+/* each team's slate: its number in chalk (green, with a "+": the owner), its place */
+.dp-slate { transform: translate(-50%, -50%); border-radius: 4px; background: #1f2420; border: 3px solid #6b4a2a; box-shadow: 0 3px 6px rgba(0,0,0,.5), inset 0 0 12px rgba(255,255,255,.06);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .08em; line-height: 1; }
+.dp-num { font-family: var(--font-display); font-weight: 400; line-height: 1; white-space: nowrap; color: #f3f1e6; opacity: 0; text-shadow: 0 0 .12em rgba(255,255,255,.25); animation: dpChalk .3s ease-out var(--at) both; }
+.dp-num.up { color: #4be38a; text-shadow: 0 0 .14em rgba(75,227,138,.35); }
+.dp-plc { font-family: var(--font-display); font-style: normal; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; color: #e8e2c8; opacity: 0; animation: dpChalk .3s ease-out calc(var(--at) + .14s) both; }
+.dp-plc.first { color: #ffd65a; }
+@keyframes dpChalk { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+
+/* the mascots walk up to the oche; each leans back and flings its dart; the winner jumps for joy */
+.dp-m { opacity: 0; animation: dpIn .4s ease-out var(--in) backwards, dpThrow .45s ease-in-out var(--th); animation-fill-mode: forwards, none; transform-origin: 50% 100%; }
+@keyframes dpIn { from { opacity: 0; transform: translateY(30%); } to { opacity: 1; transform: none; } }
+@keyframes dpThrow { 0%, 100% { opacity: 1; transform: none; } 40% { opacity: 1; transform: translateX(calc(var(--s) * -6px)) rotate(calc(var(--s) * -8deg)); } 70% { opacity: 1; transform: translateX(calc(var(--s) * 8px)) rotate(calc(var(--s) * 10deg)); } }
+.dp-j.win { animation: dpJump .48s cubic-bezier(.3,0,.5,1) calc(var(--bull) + .2s) 2; }
+@keyframes dpJump { 0%, 100% { transform: none; } 45% { transform: translateY(-22%); } }
+
+/* a real pint for the top 3: slid into the hand as its dart lands, a little slosh, the head settling */
+.dp-pint { line-height: 0; opacity: 0; transform-origin: 50% 100%; animation: dpPint .55s cubic-bezier(.2,.9,.3,1) calc(var(--at) + .05s) forwards; }
+@keyframes dpPint { 0% { opacity: 0; transform: translateX(var(--bx)); } 25% { opacity: 1; } 70% { opacity: 1; transform: translateX(calc(var(--bx) * -.05)) rotate(calc(var(--s) * 5deg)); }
+  85% { transform: rotate(calc(var(--s) * -3deg)); } 100% { opacity: 1; transform: none; } }
+.dp-head { transform-box: fill-box; transform-origin: 50% 100%; animation: dpHead .6s ease-out calc(var(--at) + .35s) backwards; }
+@keyframes dpHead { from { transform: scaleY(1.3); } to { transform: none; } }
+.dp-bub { animation: dpBub 1.4s linear var(--dl) infinite; }
+@keyframes dpBub { from { transform: none; opacity: 0; } 20% { opacity: .8; } to { transform: translateY(-40px); opacity: 0; } }
+
+/* each team's name on its plate (its colour), under its feet */
+.dp-plate { transform: translate(-50%, -50%); padding: .2em .55em .14em; border-radius: .3em; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; text-align: center; line-height: 1.1;
+  background: linear-gradient(#2a1a10, #140c07); border: .09em solid #b08a4a; box-shadow: 0 .12em .3em rgba(0,0,0,.6); overflow: hidden; opacity: 0; animation: dpOn .3s ease var(--in) forwards; }
+@keyframes dpOn { from { opacity: 0; } to { opacity: 1; } }
+
+/* the darts: flying in side on, then stuck in the board end on (its letter in the middle) */
+.dp-hit { width: 0; height: 0; pointer-events: none; }
+.dp-air { position: absolute; left: 0; top: 0; opacity: 0; animation: dpFly .44s cubic-bezier(.35,0,.6,1) var(--at) both; }
+.dp-dart { position: absolute; left: 0; display: block; overflow: visible; transform-origin: 0 50%; }
+@keyframes dpFly { 0% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.3); } 10% { opacity: 1; }
+  50% { opacity: 1; transform: translate(calc(var(--dx) * .45), calc(var(--dy) * .45 - var(--arc))) scale(1); }
+  97% { opacity: 1; transform: scale(.55); } 100% { opacity: 0; transform: scale(.5); } }
+.dp-stuck { position: absolute; line-height: 0; opacity: 0; animation: dpStick .35s ease-out var(--land) both; }
+@keyframes dpStick { 0% { opacity: 0; transform: scale(1.5); } 40% { opacity: 1; transform: scale(.9) rotate(-8deg); } 70% { opacity: 1; transform: scale(1.05) rotate(5deg); } 100% { opacity: 1; transform: none; } }
+
+/* ride the points: a gold "+N" arcs up to its box in the header, its mascot on it */
+.dp-fly { --u1: var(--fu, 1px); position: absolute; left: var(--x0); top: var(--y0); z-index: 8; font: 400 calc(26 * var(--u1))/1 var(--font-display); white-space: nowrap;
+  color: #1b1405; background: radial-gradient(circle at 50% 38%, #ffe58a, #e0ac12 62%, #a8780a); border: calc(2.4 * var(--u1)) solid #fff6d6; border-radius: 99px; padding: calc(5 * var(--u1)) calc(13 * var(--u1)) calc(4 * var(--u1));
+  box-shadow: 0 0 0 calc(1.5 * var(--u1)) #8a650f, 0 0 calc(18 * var(--u1)) rgba(255,200,80,.6); animation: dpRide var(--dur, .8s) cubic-bezier(.4,0,.6,1) var(--at) both; }
+.dp-fly.big { font-size: calc(32 * var(--u1)); }
+.dp-fly.wait { visibility: hidden; --x0: 50%; --y0: 50%; --x1: 50%; --y1: 0; --mx: 50%; --my: 20%; }
+@keyframes dpRide { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.8); } 15% { opacity: 1; transform: translate(-50%, calc(-50% - 8 * var(--u1))) scale(1.1); }
+  60% { opacity: 1; transform: translate(calc(-50% + var(--mx) - var(--x0)), calc(-50% + var(--my) - var(--y0))) scale(1); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--x1) - var(--x0)), calc(-50% + var(--y1) - var(--y0))) scale(.45); } }
+.dp-rd { position: absolute; left: 50%; bottom: 80%; width: calc(34 * var(--u1)); translate: -50% 0; }
+.dp-rd .msc { display: block; width: 100%; }
+
+/* motion off, or held still (the screen check): the last picture, at once (no darts in the air, no sparks) */
+.dp.still *, html[data-motion="off"] .dp * { animation-delay: 0s !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+.dp.still .msc .bod, .dp.still .msc .lid, .dp.still .dp-rainw > i, .dp.still .dp-bub, .dp.still .dp-fire { animation: none !important; }
+.dp.still .dp-air, .dp.still .dp-spark { display: none; }

@@ -54,6 +54,7 @@ import { FlagNightTv, flagOfMany } from "../FlagNight";
 import { AirportNightTv, airportOfMany } from "../AirportNight";
 import { GalleryNightTv, galleryOfMany } from "../GalleryNight";
 import { PinNightTv, pinOfMany } from "../PinNight";
+import { DartsPubTv, closestOfMany } from "../DartsPub";
 import { PeekLayer } from "../Peek";
 import { RideChips } from "../RideChips";
 import { ReactLayer } from "../Reactions";
@@ -302,6 +303,7 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
             : g.key === "see" ? <PilesMany pub={pub} />
             /* (Guess the Flag: medal night, under the header while the result is up: components/FlagNight.tsx, 3 Dec) */
             : g.key === "flag" && flagOfMany(pub) ? <FlagNightTv d={flagOfMany(pub)!} sound={sound} />
+            : g.key === "closest" && closestOfMany(pub) ? <DartsPubTv d={closestOfMany(pub)!} sound={sound} />   /* (Closest To Wins: the darts pub, components/DartsPub.tsx, 3 Dec) */
             : g.key === "closest" ? <Ruler ans={0} scale teams={T.map((t, i) => ({ name: t.name, color: t.color, letter: LETTERS[i], guess: pub.summary!.pts[i], win: pub.summary!.places[i] === 1 && pub.summary!.award[i] > 0, pts: pub.summary!.award[i] }))} />
             : g.key === "pin" && pinOfMany(pub) ? <PinNightTv d={pinOfMany(pub)!} sound={sound} />   /* (Drop the Pin: the skydive, components/PinNight.tsx, 3 Dec) */
             : g.key === "pin" ? <DartboardMany pub={pub} />
