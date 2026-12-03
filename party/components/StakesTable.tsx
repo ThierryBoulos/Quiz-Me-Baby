@@ -24,7 +24,7 @@
    then the phone's result as before. Every setup, 2 to 8 teams; a phone upright: the table's far side curves round into
    a horseshoe from 4 teams (each team behind its own bit of rail), held sideways the TV's picture. Never skipped. Motion
    off: the last picture, still. */
-import { createContext, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { createContext, memo, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import "@/app/stakes-table.css";
 import { Mascot, mascotOf, useMascotPicks, type Mood } from "./Mascot";
@@ -215,6 +215,7 @@ function Chips({ n, w, seed = 0, white, at, cls, style }: { n: number; w: number
       {g}
     </svg>);
 }
+const ChipsM = memo(Chips);
 
 /* a heavy cut-crystal tumbler, amber whisky, an ice cube, its light on the felt */
 function Whisky({ w, at, style }: { w: number; at: Pt; style?: CSSProperties }) {
@@ -295,11 +296,18 @@ function Wear({ kind, props, id }: { kind: number; props: string[]; id: string }
 /* the winners' props, by how much they won (the biggest first): never the same two in a row */
 const PROPS: string[][] = [["shades", "cap"], ["cigar"], ["whisky"], ["shades"], ["cigar", "whisky"], ["cap"], ["shades", "cigar"], ["whisky"]];
 const propsOf = (r: number, two: boolean) => (r < 0 ? [] : two && r === 0 ? ["shades", "cap", "whisky"] : PROPS[r % PROPS.length]);
+/* a seat's mascot (drawn again only when its face or its props change, not on every tick of the scene) */
+const SeatMascot = memo(function SeatMascot({ t, kind, color, mood, on, pr, id, left, top, w }: { t: number; kind: number; color: string; mood: Mood; on: boolean; pr: string; id: string; left: number; top: number; w: number }) {
+  const props = pr ? pr.split(" ") : [];
+  return (<div className={"skt-m" + (on ? " on" : "")} style={{ left: px(left), top: px(top), width: px(w), ["--sd" as string]: S(t * 0.07) } as CSSProperties}>
+    <Mascot kind={kind} color={color} mood={mood} size={0} delay={t * 0.37} wear={props.some((p) => p !== "whisky") ? <Wear kind={kind} props={props} id={id} /> : undefined} /></div>);
+});
 
 /* the room: dark panelled walls, slot machines and a roulette wheel melting into warm bokeh, out of focus */
-function Room({ W, H, horizon, up, id }: { W: number; H: number; horizon: number; up: boolean; id: string }) {
-  const pw = up ? 64 : 118, sw = up ? 34 : 66, panels: ReactNode[] = [], slots: ReactNode[] = [], bok: ReactNode[] = [];
-  for (let x = -pw / 2, i = 0; x < W; x += pw, i++) panels.push(<g key={i}><rect x={N(x)} y="0" width={pw - 3} height={N(H)} fill={`url(#${id}pn)`} /><rect x={N(x + pw * 0.12)} y={N(H * 0.06)} width={N(pw * 0.76 - 3)} height={N(horizon * 0.62)} rx="3" fill="none" stroke="#7a5424" strokeOpacity=".28" strokeWidth="1.5" /><rect x={N(x + pw - 3)} y="0" width="1.5" height={N(H)} fill="#9a7432" opacity=".3" /></g>);
+function Room({ W, H, horizon, up, id, still }: { W: number; H: number; horizon: number; up: boolean; id: string; still: boolean }) {
+  const pw = up ? 64 : 118, sw = up ? 34 : 66, slots: ReactNode[] = [], bok: ReactNode[] = [], lit: ReactNode[] = [];
+  const panels = (v: string) => { const out: ReactNode[] = []; for (let x = -pw / 2, i = 0; x < W; x += pw, i++) out.push(<g key={i}><rect x={N(x)} y="0" width={pw - 3} height={N(H)} fill={`url(#${v}pn)`} /><rect x={N(x + pw * 0.12)} y={N(H * 0.06)} width={N(pw * 0.76 - 3)} height={N(horizon * 0.62)} rx="3" fill="none" stroke="#7a5424" strokeOpacity=".28" strokeWidth="1.5" /><rect x={N(x + pw - 3)} y="0" width="1.5" height={N(H)} fill="#9a7432" opacity=".3" /></g>);
+    return out; };
   for (let x = up ? 6 : 10, i = 0; x < W; x += sw * 1.3, i++) {
     const h = sw * 1.55, y = horizon - h * 0.7 + (i % 2) * 5, scr = ["#ff9d3c", "#ff4f7b", "#3fd0c9", "#ffd35a", "#a77bff"][i % 5];
     slots.push(<g key={i}><rect x={N(x)} y={N(y)} width={sw} height={N(h)} rx={N(sw * 0.16)} fill="#1d1016" /><rect x={N(x + sw * 0.14)} y={N(y + h * 0.12)} width={N(sw * 0.72)} height={N(h * 0.3)} rx="3" fill={scr} opacity=".6" />
@@ -308,26 +316,51 @@ function Room({ W, H, horizon, up, id }: { W: number; H: number; horizon: number
   for (let i = 0; i < (up ? 26 : 56); i++) {
     const x = rnd(i) * W, y = rnd(i + 99) * (horizon + 30), r = (up ? 4 : 7) + rnd(i + 7) * (up ? 10 : 22);
     const c = ["#ffcf7a", "#ffb14a", "#ff7a4a", "#ffe9b0", "#ff5a6e", "#7fe0d4", "#ffd36a"][i % 7];
-    bok.push(<circle key={i} cx={N(x)} cy={N(y)} r={N(r)} fill={c} style={{ ["--o0" as string]: N(0.08 + rnd(i + 3) * 0.12), ["--o1" as string]: N(0.22 + rnd(i + 5) * 0.3), ["--d" as string]: S(1.8 + rnd(i + 11) * 2.6), ["--dl" as string]: S(-rnd(i + 13) * 3) } as CSSProperties} />);
+    lit.push(<circle key={i} cx={N(x)} cy={N(y)} r={N(r)} fill={c} />);
+    bok.push(<Bokeh key={i} x={N(x)} y={N(y)} r={N(r)} c={c} blur={up ? 4 : 9} id={id + "k" + i} style={{ ["--o0" as string]: N(0.08 + rnd(i + 3) * 0.12), ["--o1" as string]: N(0.22 + rnd(i + 5) * 0.3), ["--d" as string]: S(1.8 + rnd(i + 11) * 2.6), ["--dl" as string]: S(-rnd(i + 13) * 3) } as CSSProperties} />);
   }
   const wx = up ? W * 0.12 : W * 0.09, wy = horizon - (up ? 20 : 46), wr = up ? 30 : 78, segs: ReactNode[] = [];
   for (let i = 0; i < 18; i++) { const a0 = (i / 18) * Math.PI * 2, a1 = ((i + 1) / 18) * Math.PI * 2;
     segs.push(<path key={i} d={`M0 0 L${N(Math.cos(a0) * wr)} ${N(Math.sin(a0) * wr)} A${wr} ${wr} 0 0 1 ${N(Math.cos(a1) * wr)} ${N(Math.sin(a1) * wr)} Z`} fill={i % 2 ? "#b5172b" : "#141016"} />); }
-  return (
-    <svg className="skt-room" width={N(W)} height={N(H)} viewBox={`0 0 ${N(W)} ${N(H)}`} aria-hidden>
+  /* (drawn so it's light to play, the picture the same: the room itself drawn once and kept, never drawn again; the
+     wheel's turning drawn again only in a little window round the wheel (the room in that window drawn over, the same,
+     with the wheel turning in it); each light of the bokeh blurred once and kept, only its brightness moving) */
+  const b1 = up ? 2.6 : 5;
+  const room = (v: string, spin: boolean, at?: { x: number; y: number }) => (
+    <svg className="skt-room" width={N(W)} height={N(H)} viewBox={`0 0 ${N(W)} ${N(H)}`} aria-hidden style={at ? { left: -at.x, top: -at.y } : undefined}>
       <defs>
-        <linearGradient id={id + "pn"} x1="0" x2="1"><stop offset="0" stopColor="#2a1210" /><stop offset=".5" stopColor="#3b1b14" /><stop offset="1" stopColor="#21100c" /></linearGradient>
-        <radialGradient id={id + "gl"} cx=".5" cy="0" r=".9"><stop offset="0" stopColor="#ffcf7a" stopOpacity=".3" /><stop offset=".5" stopColor="#7a1f24" stopOpacity=".16" /><stop offset="1" stopColor="#000" stopOpacity="0" /></radialGradient>
-        <linearGradient id={id + "fl"} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#1a0b0a" /><stop offset="1" stopColor="#070304" /></linearGradient>
-        <filter id={id + "b1"} x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation={up ? 2.6 : 5} /></filter>
-        <filter id={id + "b2"} x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation={up ? 4 : 9} /></filter>
+        <linearGradient id={v + "pn"} x1="0" x2="1"><stop offset="0" stopColor="#2a1210" /><stop offset=".5" stopColor="#3b1b14" /><stop offset="1" stopColor="#21100c" /></linearGradient>
+        <radialGradient id={v + "gl"} cx=".5" cy="0" r=".9"><stop offset="0" stopColor="#ffcf7a" stopOpacity=".3" /><stop offset=".5" stopColor="#7a1f24" stopOpacity=".16" /><stop offset="1" stopColor="#000" stopOpacity="0" /></radialGradient>
+        <linearGradient id={v + "fl"} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#1a0b0a" /><stop offset="1" stopColor="#070304" /></linearGradient>
+        <filter id={v + "b1"} x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation={b1} /></filter>
       </defs>
       <rect width={N(W)} height={N(H)} fill="#0c0507" />
-      <g filter={`url(#${id}b1)`}>{panels}</g>
-      <rect y={N(horizon)} width={N(W)} height={N(H - horizon)} fill={`url(#${id}fl)`} />
-      <rect width={N(W)} height={N(H)} fill={`url(#${id}gl)`} />
-      <g filter={`url(#${id}b1)`} opacity=".9">{slots}<g transform={`translate(${N(wx)} ${N(wy)}) scale(1 .42)`}><circle r={wr + 8} fill="#5a3a1a" /><g className="skt-wheel">{segs}</g><circle r={N(wr * 0.35)} fill="#c9a24a" /></g></g>
-      <g className="skt-bokeh" filter={`url(#${id}b2)`}>{bok}</g>
+      <g filter={`url(#${v}b1)`}>{panels(v)}</g>
+      <rect y={N(horizon)} width={N(W)} height={N(H - horizon)} fill={`url(#${v}fl)`} />
+      <rect width={N(W)} height={N(H)} fill={`url(#${v}gl)`} />
+      <g filter={`url(#${v}b1)`} opacity=".9">{slots}<g transform={`translate(${N(wx)} ${N(wy)}) scale(1 .42)`}><circle r={wr + 8} fill="#5a3a1a" /><g className={spin ? "skt-wheel" : undefined}>{segs}</g><circle r={N(wr * 0.35)} fill="#c9a24a" /></g></g>
+    </svg>);
+  /* (the wheel's window: the wheel and its blur, with room to spare) */
+  const pad = Math.ceil(b1 * 4) + 2, rr = wr + 8;
+  const wn = { x: Math.max(0, Math.floor(wx - rr - pad)), y: Math.max(0, Math.floor(wy - rr * 0.42 - pad)) };
+  const wnW = Math.ceil(wx + rr + pad) - wn.x, wnH = Math.ceil(wy + rr * 0.42 + pad) - wn.y;
+  return (<>
+    {room(id + "s", false)}
+    <div className="skt-roomw" style={{ left: wn.x, top: wn.y, width: wnW, height: wnH }} aria-hidden>{room(id + "w", true, wn)}</div>
+    {/* (held still, nothing moves: the lights all at once, blurred together, as before) */}
+    {still ? <svg className="skt-bokeh" width={N(W)} height={N(H)} viewBox={`0 0 ${N(W)} ${N(H)}`} aria-hidden>
+      <defs><filter id={id + "b2"} x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation={up ? 4 : 9} /></filter></defs>
+      <g filter={`url(#${id}b2)`}>{lit}</g></svg>
+      : <div className="skt-bokeh" aria-hidden>{bok}</div>}
+  </>);
+}
+/* one light of the bokeh: a circle, blurred as the room's are (its own little picture, kept; only its brightness moves) */
+function Bokeh({ x, y, r, c, blur, id, style }: { x: number; y: number; r: number; c: string; blur: number; id: string; style: CSSProperties }) {
+  const pad = Math.ceil(blur * 4) + 2, x0 = Math.floor(x - r - pad), y0 = Math.floor(y - r - pad), w = Math.ceil(x + r + pad) - x0, h = Math.ceil(y + r + pad) - y0;
+  return (
+    <svg width={w} height={h} viewBox={`${x0} ${y0} ${w} ${h}`} style={{ left: x0, top: y0, ...style }} aria-hidden>
+      <defs><filter id={id} filterUnits="userSpaceOnUse" x={x0} y={y0} width={w} height={h}><feGaussianBlur stdDeviation={blur} /></filter></defs>
+      <circle cx={N(x)} cy={N(y)} r={N(r)} fill={c} filter={`url(#${id})`} />
     </svg>);
 }
 
@@ -556,29 +589,26 @@ export function StakesTable({ d, W, H, top = 0, up = false, sound, hold, sky, ai
   const from = (a: Pt, b: Pt, extra?: Record<string, string>) => ({ ["--fx" as string]: px(a[0] - b[0]), ["--fy" as string]: px(a[1] - b[1]), ...extra }) as CSSProperties;
   const to = (a: Pt, b: Pt, extra?: Record<string, string>) => ({ ["--tx" as string]: px(b[0] - a[0]), ["--ty" as string]: px(b[1] - a[1]), ...extra }) as CSSProperties;
 
-  const fly = still || !sky ? null : createPortal(
+  const flyIn = useMemo(() => still || !sky ? null : (
     <div className={"skt-sky" + (up ? " up" : "")} aria-hidden>{order.map((t, n) => (
       <div key={t} className={"skt-fly" + (d.net[t] < 0 ? " neg" : "") + (n === 0 && d.net[t] > 0 ? " big" : "") + (aimAt[t] ? "" : " wait")} style={{ ["--at" as string]: S(P.flyAt(n)), ["--dur" as string]: S(P.ride), ...aimAt[t] } as CSSProperties}>
-        <b>{signedPts(d.net[t])}</b>{d.net[t] > 0 && <i className="skt-rd"><Mascot kind={mascotOf(picks, t)} color={T[t].color} mood="yay" size={0} /></i>}</div>))}</div>, sky);
+        <b>{signedPts(d.net[t])}</b>{d.net[t] > 0 && <i className="skt-rd"><Mascot kind={mascotOf(picks, t)} color={T[t].color} mood="yay" size={0} /></i>}</div>))}</div>),
+  [still, sky, aimAt, up, JSON.stringify(d), picks]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const fly = flyIn && sky ? createPortal(flyIn, sky) : null;
 
-  return (
-    <div ref={root} className={cls} style={{ width: px(W), height: px(top + H) }} role="img" aria-label={label}>
-      <Room W={W} H={top + H} horizon={top + g.horizon} up={up} id={id + "r"} />
-      <Lamp g={g} top={top} />
-      <div className="skt-act" style={{ top: px(top), width: px(W), height: px(H) }}>
-        {/* the chairs, the mascots in them, the table over their laps */}
-        {seats.map((s) => <Chair key={"ch" + s.t} x={s.x} y={s.y} s={s.s} />)}
-        {seats.map((s) => { const t = s.t, mH = (s.s * 128) / 112, r = ranks.indexOf(t), pr = propsOf(r, d.two), kind = mascotOf(picks, t);
-          return (<div key={"m" + t} className={"skt-m" + (propsOn(t) ? " on" : "")} style={{ left: px(s.x - s.s / 2), top: px(s.y - WAIST * mH), width: px(s.s), ["--sd" as string]: S(t * 0.07) } as CSSProperties}>
-            <Mascot kind={kind} color={T[t].color} mood={moodAt(t)} size={0} delay={t * 0.37} wear={pr.some((p) => p !== "whisky") ? <Wear kind={kind} props={pr} id={id + "w" + t} /> : undefined} /></div>); })}
-        <Table g={g} id={id + "t"} />
-        <div className="skt-pool" style={{ left: px(g.pool.x - g.pool.rx), top: px(g.pool.y - g.pool.ry * 1.6), width: px(g.pool.rx * 2), height: px(g.pool.ry * 2.4) }} />
-        {/* each seat: its name on its plate, its stack */}
-        {seats.map((s) => <div key={"pl" + s.t} className="skt-plate" style={{ left: px(s.plate[0]), top: px(s.plate[1]), fontSize: px(Z.plate * (s.sc > 1 ? Math.min(1.08, s.sc) : 1)), maxWidth: px(s.plateW) }}>
-          <FitLine min={0.55} style={{ color: T[s.t].color }}><bdi>{T[s.t].name}</bdi></FitLine></div>)}
-        {seats.map((s) => <Chips key={"bk" + s.t + ":" + bankAt(s.t)} n={bankAt(s.t)} w={chipW(s)} seed={s.t} at={s.bank} cls={"skt-bank" + (now >= P.fin ? (d.net[s.t] > 0 ? " big" : d.net[s.t] < 0 ? " small" : "") : "")} />)}
-        {/* the three hands */}
-        {seats.map((s) => { const t = s.t, cw = chipW(s); return d.rounds[t].slice(0, nR).map((r, n) => {
+  /* (what never changes while it plays, made once: the room, the lamp, the chairs, the table, the plates, the three
+     hands, the whisky, the light; their motions are CSS on the scene's clock, so the scene's ticks redraw only what
+     changes with them: the mascots' faces, the stacks, the totals, the sign) */
+  const dKey = JSON.stringify(d);
+  const fixed = useMemo(() => ({
+    back: <><Room W={W} H={top + H} horizon={top + g.horizon} up={up} id={id + "r"} still={still} /><Lamp g={g} top={top} /></>,
+    chairs: seats.map((s) => <Chair key={"ch" + s.t} x={s.x} y={s.y} s={s.s} />),
+    table: <><Table g={g} id={id + "t"} />
+      <div className="skt-pool" style={{ left: px(g.pool.x - g.pool.rx), top: px(g.pool.y - g.pool.ry * 1.6), width: px(g.pool.rx * 2), height: px(g.pool.ry * 2.4) }} />
+      {/* each seat: its name on its plate */}
+      {seats.map((s) => <div key={"pl" + s.t} className="skt-plate" style={{ left: px(s.plate[0]), top: px(s.plate[1]), fontSize: px(Z.plate * (s.sc > 1 ? Math.min(1.08, s.sc) : 1)), maxWidth: px(s.plateW) }}>
+        <FitLine min={0.55} style={{ color: T[s.t].color }}><bdi>{T[s.t].name}</bdi></FitLine></div>)}</>,
+    hands: seats.map((s) => { const t = s.t, cw = chipW(s); return d.rounds[t].slice(0, nR).map((r, n) => {
           const Rn = R(n), u = units(r.level), won = r.delta > 0, lost = r.delta < 0, easy = r.level === "easy";
           const dealAt = Rn + P.at.deal + s.t * P.dealGap, settle = Rn + P.at.settle, home = Rn + P.at.sweep;
           const nearChips: Pt = [s.deal[0] - Math.sign(s.deal[0] - W / 2 || 1) * 30, H + cw];
@@ -597,11 +627,29 @@ export function StakesTable({ d, W, H, top = 0, up = false, sound, hold, sky, ai
             {/* "Hard +6" */}
             <div className="skt-pill" style={{ left: px(s.pill[0]), top: px(s.pill[1]), fontSize: px(Z.pill), color: tone(r.delta), ["--a0" as string]: S(settle), ["--a1" as string]: S(Rn + P.at.done) } as CSSProperties}>
               {g.shoe ? signedPts(r.delta) : `${skLevelWord(r.level)} ${signedPts(r.delta)}`}</div>
-          </div>); }); })}
-        {/* the end: the whisky slid across to the winners that have one; the biggest winner in the light */}
-        {seats.map((s) => { const r = ranks.indexOf(s.t); if (r < 0 || !propsOf(r, d.two).includes("whisky")) return null; const w = chipW(s) * 1.05;
-          return <Whisky key={"wh" + s.t} w={w} at={s.glass} style={{ ["--a0" as string]: S(P.fin + 0.15 + r * 0.16), ...from([s.glass[0] * 0.6 + (W / 2) * 0.4, H + w], s.glass) } as CSSProperties} />; })}
-        {seats.filter((s) => d.net[s.t] === topNet && topNet > 0).map((s) => <div key={"sp" + s.t} className="skt-spot" style={{ left: px(s.x - s.s * 1.1), top: px(s.y - s.s * 1.3), width: px(s.s * 2.2), height: px(s.s * 2.3), ["--a0" as string]: S(P.fin) } as CSSProperties} />)}
+          </div>); }); }),
+    end: <>
+      {/* the end: the whisky slid across to the winners that have one; the biggest winner in the light */}
+      {seats.map((s) => { const r = ranks.indexOf(s.t); if (r < 0 || !propsOf(r, d.two).includes("whisky")) return null; const w = chipW(s) * 1.05;
+        return <Whisky key={"wh" + s.t} w={w} at={s.glass} style={{ ["--a0" as string]: S(P.fin + 0.15 + r * 0.16), ...from([s.glass[0] * 0.6 + (W / 2) * 0.4, H + w], s.glass) } as CSSProperties} />; })}
+      {seats.filter((s) => d.net[s.t] === topNet && topNet > 0).map((s) => <div key={"sp" + s.t} className="skt-spot" style={{ left: px(s.x - s.s * 1.1), top: px(s.y - s.s * 1.3), width: px(s.s * 2.2), height: px(s.s * 2.3), ["--a0" as string]: S(P.fin) } as CSSProperties} />)}</>,
+  }), [g, dKey, W, H, top, up, id, still]);   // eslint-disable-line react-hooks/exhaustive-deps
+
+  return (
+    <div ref={root} className={cls} style={{ width: px(W), height: px(top + H) }} role="img" aria-label={label}>
+      {fixed.back}
+      <div className="skt-act" style={{ top: px(top), width: px(W), height: px(H) }}>
+        {/* the chairs, the mascots in them, the table over their laps */}
+        {fixed.chairs}
+        {seats.map((s) => { const t = s.t, mH = (s.s * 128) / 112, r = ranks.indexOf(t);
+          return <SeatMascot key={"m" + t} t={t} kind={mascotOf(picks, t)} color={T[t].color} mood={moodAt(t)} on={propsOn(t)} pr={propsOf(r, d.two).join(" ")} id={id + "w" + t}
+            left={s.x - s.s / 2} top={s.y - WAIST * mH} w={s.s} />; })}
+        {fixed.table}
+        {/* each seat's stack */}
+        {seats.map((s) => <ChipsM key={"bk" + s.t + ":" + bankAt(s.t)} n={bankAt(s.t)} w={chipW(s)} seed={s.t} at={s.bank} cls={"skt-bank" + (now >= P.fin ? (d.net[s.t] > 0 ? " big" : d.net[s.t] < 0 ? " small" : "") : "")} />)}
+        {/* the three hands */}
+        {fixed.hands}
+        {fixed.end}
         {/* over each head, its run so far */}
         {seats.map((s) => { const v = now >= P.fin ? d.net[s.t] : runAt(s.t);
           return <div key={"ty" + s.t} className={"skt-tally" + (now >= P.fin ? " fin" : "")} data-skt-tally={s.t} style={{ left: px(s.tally[0]), top: px(s.tally[1]), fontSize: px(Z.tally), color: hand < 0 ? MID : tone(v) }}>

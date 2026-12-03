@@ -23,7 +23,12 @@ html.skt-full .hud.phone .hud-team, html.skt-full .hud.phone .hs { visibility: v
 
 .skt { position: relative; overflow: hidden; isolation: isolate; background: #0c0507; color: #f4efe2; font-family: var(--font-body); }
 .skt-room { position: absolute; left: 0; top: 0; z-index: 0; }
-.skt-bokeh circle { animation: sktTw var(--d) ease-in-out var(--dl) infinite alternate; }
+/* (the room drawn once and kept; the wheel's little window drawn again as it turns; each bokeh light kept, its brightness
+   moving: the same picture, light to play) */
+.skt > .skt-room { will-change: transform; }
+.skt-roomw { position: absolute; z-index: 0; overflow: hidden; will-change: transform; }
+.skt-bokeh { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.skt-bokeh > svg { position: absolute; animation: sktTw var(--d) ease-in-out var(--dl) infinite alternate; }
 @keyframes sktTw { from { opacity: var(--o0); } to { opacity: var(--o1); } }
 .skt-wheel { animation: sktSpin 9s linear infinite; transform-box: fill-box; transform-origin: center; }
 @keyframes sktSpin { to { transform: rotate(360deg); } }
