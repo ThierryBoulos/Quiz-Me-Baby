@@ -236,7 +236,9 @@ export type SoundName = "alarm" | "whoosh" | "drumroll" | "tick" | "correct" | "
   | Picked;
 /* the owner's new sounds, with no built-in tone before them (each only its file; nothing when it isn't there) */
 const PICKED = { open: "s-open", spotlight: "s-spotlight", nobody: "s-nobody", everybody: "s-everybody", buzzer: "s-buzzer", gavel: "s-gavel", bet: "s-bet",
-  double: "s-double", phone: "s-phone", reveal: "s-reveal", lie: "s-lie", pin: "s-pin", boxing: "s-boxing", comeback: "s-comeback", jinx: "s-jinx", dropaway: "s-dropaway", rimshot: "s-rimshot" } as const;
+  double: "s-double", phone: "s-phone", reveal: "s-reveal", lie: "s-lie", pin: "s-pin", boxing: "s-boxing", comeback: "s-comeback", jinx: "s-jinx", dropaway: "s-dropaway", rimshot: "s-rimshot",
+  /* (Secret Stakes' result, the casino table, 3 Dec: components/StakesTable.tsx) */
+  deal: "s-deal", chips: "s-chips", clink: "s-clink", lighter: "s-lighter", happy: "m-happy", sad: "m-sad", ride: "m-ride", cheer: "c-cheer" } as const;
 export type Picked = keyof typeof PICKED;
 export const playSound = (n: SoundName, at = 0) => { try { if (n in PICKED) { Snd.resume(); pick(PICKED[n as Picked], at); } else (Snd[n as Exclude<SoundName, Picked>] as (a?: number) => void)(at || undefined); } catch { /* no audio */ } };
 /* THE NIGHT'S FIRST TITLE (2 Dec): the kick-off show says the night has started; the first game's opening then plays the
@@ -255,6 +257,31 @@ export function titleSound(kind: "lights" | "curtains") {
     if (kind === "lights" && SFX["s-spotlight"]) { pick("s-spotlight"); Snd.stab(0.4); return; }
     Snd.stab();
   } catch { /* no audio */ }
+}
+/* A BED OF SOUND UNDER A MOMENT (3 Dec: the casino's room under Secret Stakes' result, components/StakesTable.tsx): the
+   owner's pick, looped, faded in, held and faded out by secs; the stop it returns fades it out at once (the moment gone
+   early). Nothing when nothing is picked or this screen doesn't play sounds. */
+const BEDS = { casino: "a-casino" } as const;
+export function playBed(n: keyof typeof BEDS, secs: number): (() => void) | null {
+  const id = BEDS[n];
+  if (!SFX[id]) return null;
+  try { Snd.resume(); } catch { return null; }
+  if (!ctx || !bus || !on || !here) return null;
+  const c = ctx, g = c.createGain(), t0 = c.currentTime, end = t0 + secs, v = SFX[id].g;
+  g.gain.setValueAtTime(0.0001, t0); g.connect(bus);
+  let src: AudioBufferSourceNode | null = null, stopped = false;
+  const start = (b: AudioBuffer | null) => {
+    if (!b || stopped) return;
+    const t = c.currentTime; if (t >= end - 0.3) return;
+    src = c.createBufferSource(); src.buffer = b; src.loop = true; src.connect(g);
+    const up = Math.min(0.8, (end - t) / 3);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + up);
+    g.gain.setValueAtTime(v, Math.max(t + up, end - 1.2)); g.gain.exponentialRampToValueAtTime(0.0001, end);
+    src.start(t); src.stop(end + 0.05);
+  };
+  const b = load(id);
+  if (b instanceof Promise) void b.then(start); else start(b);
+  return () => { stopped = true; try { const t = c.currentTime; g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(0.0001, t, 0.12); src?.stop(t + 0.6); } catch { /* gone */ } };
 }
 /* whether this sound has a file picked (a moment can then hand its time to it) */
 export const hasPick = (id: string) => !!SFX[id];

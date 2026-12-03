@@ -30,6 +30,7 @@ import { Ruler } from "../Ruler";
 import { NightIntroTv } from "../NightIntro";
 import { RouletteTv } from "../Roulette";
 import { StakesTv } from "../Stakes";
+import { StakesTableTv, stakesOfMany } from "../StakesTable";
 import { FoolResult, FoolTv } from "../Fool";
 import { BuzzLine, SeeCredit, SeePicture, SeeTv, seeWho } from "../See";
 import { outOf } from "@/lib/see";
@@ -211,8 +212,10 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
             rows: <FlagRowsMany pub={pub} size="tv" delay={(i) => d(i * 0.08)} callsAt={answerLast(shownTeams(pub).length).calls} mascots />, head: W, headStyle: d(0.5) } : undefined} />}
         {/* Secret Stakes: the themes and who has bet; "Bets are in" while each team answers on its own phones; the reveal,
             last place first; what each team won or lost */}
-        {g && g.key === "stakes" && pub.stakes && ["pick", "q", "reveal", "summary"].includes(pub.screen) && (
-          <StakesTv sk={pub.stakes} screen={({ pick: "stakesPick", q: "stakesQ", reveal: "stakesReveal", summary: "stakesSummary" } as Record<string, string>)[pub.screen]}
+        {/* (its result: the casino table, under the header, its points flying into the header's totals: components/StakesTable.tsx, 3 Dec) */}
+        {g && g.key === "stakes" && pub.screen === "summary" && stakesOfMany(pub) && <StakesTableTv d={stakesOfMany(pub)!} sound={sound} />}
+        {g && g.key === "stakes" && pub.stakes && ["pick", "q", "reveal"].includes(pub.screen) && (
+          <StakesTv sk={pub.stakes} screen={({ pick: "stakesPick", q: "stakesQ", reveal: "stakesReveal" } as Record<string, string>)[pub.screen]}
             teams={T.map((t, i) => ({ name: t.name, color: t.color, letter: LETTERS[i] }))} sent={pub.sent}
             clock={<Clock deadline={pub.deadline} left={pub.left} timeUp={pub.timeUp} size={pub.screen === "q" ? 150 : 110} />} />)}
         {/* Russian Roulette: the barrel spins, each team's chamber lights up; at the reveal they click, the bullet last */}
