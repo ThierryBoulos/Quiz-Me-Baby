@@ -235,8 +235,8 @@
       {
        "id": "mc-team-a",
        "line": "Team A!",
-       "made": false,
-       "status": "to make",
+       "made": true,
+       "status": "made",
        "when": "A team still called Team A (its first name): said like any team's name, then the line.",
        "wired": false,
        "note": "the first-name lines the team-name lines would use"
@@ -244,8 +244,8 @@
       {
        "id": "mc-team-b",
        "line": "Team B!",
-       "made": false,
-       "status": "to make",
+       "made": true,
+       "status": "made",
        "when": "A team still called Team B (its first name): said like any team's name, then the line.",
        "wired": false,
        "note": "the first-name lines the team-name lines would use"
@@ -253,8 +253,8 @@
       {
        "id": "mc-team-c",
        "line": "Team C!",
-       "made": false,
-       "status": "to make",
+       "made": true,
+       "status": "made",
        "when": "A team still called Team C (its first name): said like any team's name, then the line.",
        "wired": false,
        "note": "the first-name lines the team-name lines would use"
@@ -262,8 +262,8 @@
       {
        "id": "mc-team-d",
        "line": "Team D!",
-       "made": false,
-       "status": "to make",
+       "made": true,
+       "status": "made",
        "when": "A team still called Team D (its first name): said like any team's name, then the line.",
        "wired": false,
        "note": "the first-name lines the team-name lines would use"
@@ -271,8 +271,8 @@
       {
        "id": "mc-team-e",
        "line": "Team E!",
-       "made": false,
-       "status": "to make",
+       "made": true,
+       "status": "made",
        "when": "A team still called Team E (its first name): said like any team's name, then the line.",
        "wired": false,
        "note": "the first-name lines the team-name lines would use"
@@ -280,8 +280,8 @@
       {
        "id": "mc-team-f",
        "line": "Team F!",
-       "made": false,
-       "status": "to make",
+       "made": true,
+       "status": "made",
        "when": "A team still called Team F (its first name): said like any team's name, then the line.",
        "wired": false,
        "note": "the first-name lines the team-name lines would use"
@@ -289,8 +289,8 @@
       {
        "id": "mc-team-g",
        "line": "Team G!",
-       "made": false,
-       "status": "to make",
+       "made": true,
+       "status": "made",
        "when": "A team still called Team G (its first name): said like any team's name, then the line.",
        "wired": false,
        "note": "the first-name lines the team-name lines would use"
@@ -298,8 +298,8 @@
       {
        "id": "mc-team-h",
        "line": "Team H!",
-       "made": false,
-       "status": "to make",
+       "made": true,
+       "status": "made",
        "when": "A team still called Team H (its first name): said like any team's name, then the line.",
        "wired": false,
        "note": "the first-name lines the team-name lines would use"
@@ -728,7 +728,7 @@
        "id": "mc-what-do-you-see",
        "line": "What Do You See?",
        "made": true,
-       "status": "redo tomorrow",
+       "status": "made",
        "when": "The What Do You See opens, as its curtains part.",
        "wired": false
       },
@@ -760,7 +760,7 @@
        "id": "mc-don-t-say-the-same-as-me",
        "line": "Don't Say the Same as Me!",
        "made": true,
-       "status": "redo tomorrow",
+       "status": "made",
        "when": "The Don't Say the Same as Me opens, as its curtains part.",
        "wired": false
       },
@@ -808,7 +808,7 @@
        "id": "mc-fool-me-twice",
        "line": "Fool Me Twice!",
        "made": true,
-       "status": "redo tomorrow",
+       "status": "made",
        "when": "The Fool Me Twice opens, as its curtains part.",
        "wired": false
       },
@@ -832,7 +832,7 @@
        "id": "mc-celebrities",
        "line": "Celebrities!",
        "made": true,
-       "status": "redo tomorrow",
+       "status": "made",
        "when": "Straight after \"Round one!\" and the like, when the round's theme is Celebrities.",
        "wired": false
       },
@@ -840,7 +840,7 @@
        "id": "mc-disney-pixar",
        "line": "Disney & Pixar!",
        "made": true,
-       "status": "redo tomorrow",
+       "status": "made",
        "when": "Straight after \"Round one!\" and the like, when the round's theme is Disney & Pixar.",
        "wired": false
       },
@@ -864,7 +864,7 @@
        "id": "mc-geek-gamer",
        "line": "Geek & Gamer!",
        "made": true,
-       "status": "redo tomorrow",
+       "status": "made",
        "when": "Straight after \"Round one!\" and the like, when the round's theme is Geek & Gamer.",
        "wired": false
       },
@@ -880,7 +880,7 @@
        "id": "mc-history",
        "line": "History!",
        "made": true,
-       "status": "redo tomorrow",
+       "status": "made",
        "when": "Straight after \"Round one!\" and the like, when the round's theme is History.",
        "wired": false
       },
@@ -896,7 +896,7 @@
        "id": "mc-know-the-host",
        "line": "Know the Host!",
        "made": true,
-       "status": "redo tomorrow",
+       "status": "made",
        "when": "Straight after \"Round one!\" and the like, when the round's theme is Know the Host.",
        "wired": false
       },
@@ -960,7 +960,7 @@
        "id": "mc-sexy-time",
        "line": "Sexy Time!",
        "made": true,
-       "status": "redo tomorrow",
+       "status": "made",
        "when": "Straight after \"Round one!\" and the like, when the round's theme is Sexy Time.",
        "wired": false
       },
@@ -1008,7 +1008,7 @@
        "id": "mc-quotes",
        "line": "Quotes!",
        "made": true,
-       "status": "redo tomorrow",
+       "status": "made",
        "when": "Straight after \"Round one!\" and the like, when the round's theme is Quotes.",
        "wired": false
       },
@@ -1136,40 +1136,40 @@
       {
        "id": "mc-here-we-go",
        "line": "Here we go!",
-       "made": false,
-       "status": "to make",
+       "made": true,
+       "status": "made",
        "when": "Now and then as a question starts.",
        "wired": false
       },
       {
        "id": "mc-eyes-on-the-screen",
        "line": "Eyes on the screen!",
-       "made": false,
-       "status": "to make",
+       "made": true,
+       "status": "made",
        "when": "With a TV: as a question goes up.",
        "wired": false
       },
       {
        "id": "mc-next-question",
        "line": "Next question!",
-       "made": false,
-       "status": "to make",
+       "made": true,
+       "status": "made",
        "when": "Now and then before the next question.",
        "wired": false
       },
       {
        "id": "mc-let-s-keep-it-moving",
        "line": "Let's keep it moving!",
-       "made": false,
-       "status": "to make",
+       "made": true,
+       "status": "made",
        "when": "Now and then before the next question.",
        "wired": false
       },
       {
        "id": "mc-do-you-want-a-hint-too-bad",
        "line": "Do you want a hint? Too bad.",
-       "made": false,
-       "status": "to make",
+       "made": true,
+       "status": "made",
        "when": "Now and then as a hard question starts.",
        "wired": false
       }
@@ -1295,8 +1295,8 @@
       {
        "id": "mc-captains-lock-it-in",
        "line": "Captains, lock it in!",
-       "made": false,
-       "status": "to make",
+       "made": true,
+       "status": "made",
        "when": "The last seconds, a captain hasn't sent an answer.",
        "wired": false
       }
@@ -2042,12 +2042,14 @@
         {
          "id": "mc-steal-time",
          "line": "Steal time!",
-         "made": true
+         "made": true,
+         "secs": 2.28
         },
         {
          "id": "mc-the-door-is-open-walk-right-in",
-         "line": "The door is open. Walk right in.",
-         "made": true
+         "line": "The door is open. Walk right in!",
+         "made": true,
+         "secs": 3.48
         }
        ]
       }
@@ -2064,16 +2066,16 @@
       {
        "id": "mc-wow-just-wow",
        "line": "Wow. Just wow.",
-       "made": false,
-       "status": "to make",
+       "made": true,
+       "status": "made",
        "when": "Now and then after a very wrong answer.",
        "wired": false
       },
       {
        "id": "mc-i-ve-seen-better-answers-from-a-goldfish",
        "line": "I've seen better answers from a goldfish.",
-       "made": false,
-       "status": "to make",
+       "made": true,
+       "status": "made",
        "when": "Now and then after a very wrong answer.",
        "wired": false
       },
@@ -2321,16 +2323,16 @@
       {
        "id": "mc-wow-just-wow",
        "line": "Wow. Just wow.",
-       "made": false,
-       "status": "to make",
+       "made": true,
+       "status": "made",
        "when": "Now and then after a very wrong answer.",
        "wired": false
       },
       {
        "id": "mc-i-ve-seen-better-answers-from-a-goldfish",
        "line": "I've seen better answers from a goldfish.",
-       "made": false,
-       "status": "to make",
+       "made": true,
+       "status": "made",
        "when": "Now and then after a very wrong answer.",
        "wired": false
       }
@@ -2962,16 +2964,16 @@
       {
        "id": "mc-buzz-scream-your-answer-out-loud",
        "line": "Buzz! Scream your answer out loud!",
-       "made": false,
-       "status": "to make",
+       "made": true,
+       "status": "made",
        "when": "A buzzer game: a team buzzes (instead of \"Buzz!\", one of two).",
        "wired": false
       },
       {
        "id": "mc-beep",
        "line": "Beep!",
-       "made": false,
-       "status": "to make",
+       "made": true,
+       "status": "made",
        "when": "A buzzer game: a team buzzes, now and then.",
        "wired": false
       },
@@ -3230,48 +3232,48 @@
       {
        "id": "mc-damn-that-s-close",
        "line": "Damn… that's close.",
-       "made": false,
-       "status": "to make",
+       "made": true,
+       "status": "made",
        "when": "Closest To Wins or Drop the Pin: very close.",
        "wired": false
       },
       {
        "id": "mc-on-point-for-this-one",
        "line": "On point for this one!",
-       "made": false,
-       "status": "to make",
+       "made": true,
+       "status": "made",
        "when": "Closest To Wins or Drop the Pin: very close, or exact.",
        "wired": false
       },
       {
        "id": "mc-i-know-you-cheated-there-s-no-way-you-re",
        "line": "I know you cheated… There's no way you're that smart.",
-       "made": false,
-       "status": "to make",
+       "made": true,
+       "status": "made",
        "when": "Closest To Wins or Drop the Pin: exact, or nearly.",
        "wired": false
       },
       {
        "id": "mc-you-must-have-been-there-cheeky",
        "line": "You must have been there… cheeky.",
-       "made": false,
-       "status": "to make",
+       "made": true,
+       "status": "made",
        "when": "Drop the Pin: a pin very close to the place (one of the very-close lines).",
        "wired": false
       },
       {
        "id": "mc-how-did-you-guess-that-i-didn-t-even-kno",
        "line": "How did you guess that? I didn't even know that was a place!",
-       "made": false,
-       "status": "to make",
+       "made": true,
+       "status": "made",
        "when": "Guess the Flag: a Hard or Expert flag guessed right.",
        "wired": false
       },
       {
        "id": "mc-i-just-saw-random-colours-on-a-map-well",
        "line": "I just saw random colours on a map… well done!",
-       "made": false,
-       "status": "to make",
+       "made": true,
+       "status": "made",
        "when": "Guess the Map: guessed right.",
        "wired": false
       },
@@ -3286,32 +3288,32 @@
       {
        "id": "mc-the-people-have-spoken",
        "line": "The people have spoken!",
-       "made": false,
-       "status": "to make",
+       "made": true,
+       "status": "made",
        "when": "Majority Rules: the right answer lights up (one of five, taking turns).",
        "wired": false
       },
       {
        "id": "mc-most-of-you-agreed-congratulations-on-be",
        "line": "Most of you agreed. Congratulations on being normal.",
-       "made": false,
-       "status": "to make",
+       "made": true,
+       "status": "made",
        "when": "Majority Rules: the right answer lights up (one of five).",
        "wired": false
       },
       {
        "id": "mc-the-crowd-knows-best",
        "line": "The crowd knows best.",
-       "made": false,
-       "status": "to make",
+       "made": true,
+       "status": "made",
        "when": "Majority Rules: the right answer lights up (one of five).",
        "wired": false
       },
       {
        "id": "mc-majority-wins-democracy",
        "line": "Majority wins! Democracy!",
-       "made": false,
-       "status": "to make",
+       "made": true,
+       "status": "made",
        "when": "Majority Rules: the right answer lights up (one of five).",
        "wired": false
       },
@@ -3594,16 +3596,16 @@
       {
        "id": "mc-the-people-have-spoken",
        "line": "The people have spoken!",
-       "made": false,
-       "status": "to make",
+       "made": true,
+       "status": "made",
        "when": "Majority Rules: the right answer lights up (one of five, taking turns).",
        "wired": false
       },
       {
        "id": "mc-the-crowd-knows-best",
        "line": "The crowd knows best.",
-       "made": false,
-       "status": "to make",
+       "made": true,
+       "status": "made",
        "when": "Majority Rules: the right answer lights up (one of five).",
        "wired": false
       }
@@ -3760,7 +3762,7 @@
        "id": "mc-click-safe-for-now",
        "line": "Safe… for now.",
        "made": true,
-       "status": "redo tomorrow",
+       "status": "made",
        "when": "Russian Roulette: an empty chamber.",
        "wired": false
       }
@@ -3927,56 +3929,56 @@
       {
        "id": "mc-bamboozled",
        "line": "Bamboozled!",
-       "made": false,
-       "status": "to make",
+       "made": true,
+       "status": "made",
        "when": "Fool Me Twice: a team fell for a lie (one of the eight fooled lines, taking turns).",
        "wired": false
       },
       {
        "id": "mc-hook-line-and-sinker",
        "line": "Hook, line and sinker!",
-       "made": false,
-       "status": "to make",
+       "made": true,
+       "status": "made",
        "when": "Fool Me Twice: a team fell for a lie (one of eight).",
        "wired": false
       },
       {
        "id": "mc-they-fell-for-it",
        "line": "They fell for it!",
-       "made": false,
-       "status": "to make",
+       "made": true,
+       "status": "made",
        "when": "Fool Me Twice: a team fell for a lie (one of eight).",
        "wired": false
       },
       {
        "id": "mc-oh-they-bought-it",
        "line": "Oh, they bought it!",
-       "made": false,
-       "status": "to make",
+       "made": true,
+       "status": "made",
        "when": "Fool Me Twice: a team fell for a lie (one of eight).",
        "wired": false
       },
       {
        "id": "mc-swallowed-it-whole",
        "line": "Swallowed it whole!",
-       "made": false,
-       "status": "to make",
+       "made": true,
+       "status": "made",
        "when": "Fool Me Twice: a team fell for a lie (one of eight).",
        "wired": false
       },
       {
        "id": "mc-tricked-you",
        "line": "Tricked you!",
-       "made": false,
-       "status": "to make",
+       "made": true,
+       "status": "made",
        "when": "Fool Me Twice: a team fell for a lie (one of eight).",
        "wired": false
       },
       {
        "id": "mc-never-trust-a-liar",
        "line": "Never trust a liar.",
-       "made": false,
-       "status": "to make",
+       "made": true,
+       "status": "made",
        "when": "Fool Me Twice: a team fell for a lie (one of eight).",
        "wired": false
       }
@@ -4081,7 +4083,7 @@
        "id": "mc-how-many-can-you-name-place-your-bids",
        "line": "How many can you name? Place your bids!",
        "made": true,
-       "status": "redo tomorrow",
+       "status": "made",
        "when": "The Auction: once, as the game's first question goes up.",
        "wired": false
       },
@@ -4104,16 +4106,16 @@
       {
        "id": "mc-i-sure-did-mention-you-had-30-seconds-no",
        "line": "I sure did mention you had 30 seconds… not a minute.",
-       "made": false,
-       "status": "to make",
+       "made": true,
+       "status": "made",
        "when": "The Auction: the bidder runs out of time before naming them all.",
        "wired": false
       },
       {
        "id": "mc-maybe-next-time-bid-lower-you-re-not-tha",
        "line": "Maybe next time, bid lower? You're not that smart.",
-       "made": false,
-       "status": "to make",
+       "made": true,
+       "status": "made",
        "when": "The Auction: the bidder falls short.",
        "wired": false
       }
@@ -5011,13 +5013,13 @@
       {
        "t": 2.6,
        "pool": "comeback",
-       "conditions": "The Comeback's announcement (it waits for the montage: see the Comeback's montage). Not made yet, so silent today.",
+       "conditions": "The Comeback's announcement (it waits for the montage: see the Comeback's montage). Made 3 Dec.",
        "lines": [
         {
          "id": "mc-okay-we-can-now-call-this-a-massacre-som",
          "line": "Okay, we can now call this a massacre… Someone in this room actually went to school.",
-         "made": false,
-         "status": "to make"
+         "made": true,
+         "secs": 7.94
         }
        ]
       },
@@ -5077,7 +5079,7 @@
        "id": "mc-what-do-you-see",
        "line": "What Do You See?",
        "made": true,
-       "status": "redo tomorrow",
+       "status": "made",
        "when": "The What Do You See opens, as its curtains part.",
        "wired": false
       },
@@ -5109,7 +5111,7 @@
        "id": "mc-don-t-say-the-same-as-me",
        "line": "Don't Say the Same as Me!",
        "made": true,
-       "status": "redo tomorrow",
+       "status": "made",
        "when": "The Don't Say the Same as Me opens, as its curtains part.",
        "wired": false
       },
@@ -5157,7 +5159,7 @@
        "id": "mc-fool-me-twice",
        "line": "Fool Me Twice!",
        "made": true,
-       "status": "redo tomorrow",
+       "status": "made",
        "when": "The Fool Me Twice opens, as its curtains part.",
        "wired": false
       },
@@ -5213,7 +5215,7 @@
        "id": "mc-history",
        "line": "History!",
        "made": true,
-       "status": "redo tomorrow",
+       "status": "made",
        "when": "Straight after \"Round one!\" and the like, when the round's theme is History.",
        "wired": false
       },
@@ -5755,13 +5757,13 @@
       {
        "t": 5.5,
        "pool": "comeback",
-       "conditions": "The announcement's own line, held until the montage is done (about 5.5 s), then said. Not made yet, so silent today.",
+       "conditions": "The announcement's own line, held until the montage is done (about 5.5 s), then said. Made 3 Dec.",
        "lines": [
         {
          "id": "mc-okay-we-can-now-call-this-a-massacre-som",
          "line": "Okay, we can now call this a massacre… Someone in this room actually went to school.",
-         "made": false,
-         "status": "to make"
+         "made": true,
+         "secs": 7.94
         }
        ]
       }
@@ -5967,7 +5969,7 @@
        "id": "mc-the-losers-pick",
        "line": "Losers, pick your next game!",
        "made": true,
-       "status": "redo tomorrow",
+       "status": "made",
        "when": "The The losers pick opens, as its curtains part.",
        "wired": false
       }
@@ -6090,8 +6092,8 @@
       {
        "id": "mc-somebody-s-going-home-sad-tonight",
        "line": "Somebody's going home sad tonight.",
-       "made": false,
-       "status": "to make",
+       "made": true,
+       "status": "made",
        "when": "Now and then near the end of the night.",
        "wired": false
       }
@@ -6263,25 +6265,25 @@
       {
        "t": 0.2,
        "pool": "(the standoff's own line)",
-       "conditions": "By how many are tied: 2 \"…the both of you\", 3 \"…the three of you\", 4 or more \"…all of you\". Not made yet, so silent today.",
+       "conditions": "By how many are tied: 2 \"…the both of you\", 3 \"…the three of you\", 4 or more \"…all of you\". Made 3 Dec.",
        "lines": [
         {
          "id": "mc-town-both",
          "line": "This town ain't big enough for the both of you.",
-         "made": false,
-         "status": "to make"
+         "made": true,
+         "secs": 3.53
         },
         {
          "id": "mc-town-three",
          "line": "This town ain't big enough for the three of you.",
-         "made": false,
-         "status": "to make"
+         "made": true,
+         "secs": 3.48
         },
         {
          "id": "mc-town-all",
          "line": "This town ain't big enough for all of you.",
-         "made": false,
-         "status": "to make"
+         "made": true,
+         "secs": 3.38
         }
        ]
       },
@@ -6319,7 +6321,7 @@
     }
    },
    "clashes": [
-    "Once the town lines are made (0.2 s), they'll be under the standoff's music (it dips for them).",
+    "The town lines (made 3 Dec) start at 0.2 s, under the standoff's music (it dips for them).",
     "(2 Dec night) The standoff's music (mu-standoff A) has its own crack at about 3.8 s, 0.8 s after the shot: worth a listen; the music's crack could be the shot's echo, or the owner may want option B or C."
    ],
    "notes": "2 teams: no leaderboard before sudden death. 3 to 8 teams: the standoff waits for the leaderboard to go.",

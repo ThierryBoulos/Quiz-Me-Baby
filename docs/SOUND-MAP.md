@@ -79,7 +79,7 @@ moment is silent until it is.
 | A mini-game tied | "Tied! Points for everyone, glory for nobody." | the same |
 | Russian Roulette with nobody above 0 | the tied line | the tied line |
 | A round of questions ends | totals 5 or more apart: "That's not a gap. That's a canyon."; 1 apart: one of the two close lines; tied: "Tied! It's anybody's night."; 2 to 4 apart: nothing | nothing |
-| The Comeback's announcement | "Okay, we can now call this a massacre… Someone in this room actually went to school." (not made yet: silent) | the same |
+| The Comeback's announcement | "Okay, we can now call this a massacre… Someone in this room actually went to school." (made 3 Dec) | the same |
 
 **The rule (2 Dec evening).** A won mini-game always pays 2 and 0, so the points can't tell a thrashing from a close
 game; the game's own score can: its legs (Fool Me Twice's and Russian Roulette's points; the Battle's answers). It's a
@@ -163,7 +163,7 @@ under How to Play. Put right that night: 9 (the steal: one line, "Steal time!").
    over the start of the steal's clock.
 10. **Sudden death**: 2 teams: the sudden death line (7.6 or 8.8 s long) starts 0.9 s into the 5 s standoff and runs
     over the draw and the sign; 3 to 8 teams: it's said under the leaderboard, before the standoff even starts. The
-    standoff's own "This town ain't big enough…" lines aren't made yet.
+    standoff's own "This town ain't big enough…" lines (made 3 Dec, about 3.5 s) start at 0.2 s, under its music.
 11. **The last round**: the bang at 3.3 s, "The last round!" at 3.4 s, 100 ms apart.
 12. **The winner's moment**: the fanfare the owner asked to remove still plays (0 to 4.6 s); the MC starts at 4.5 s
     and his three lines run to about 16.6 s, over the chart and the awards; the end music comes in at 14 s under him.
@@ -176,7 +176,6 @@ under How to Play. Put right that night: 9 (the steal: one line, "Steal time!").
 
 ## Silent today, by design or because something isn't made
 
-- The Comeback's announcement line isn't made; the montage's "It's comeback time!" is.
 - The lifelines: the game asks for a lifeline line but none are wired in (they're made and waiting).
 - With 3 to 8 teams the MC says nothing on a single right or wrong answer: only nobody or everybody at a reveal.
 - Many made MC lines are waiting for a moment to be wired in: the games' titles, the themes, the first flag or map,
