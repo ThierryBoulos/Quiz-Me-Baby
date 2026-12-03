@@ -112,7 +112,11 @@ Then wait for the owner's verdict; rejected items come out, comments are applied
 - **No step prints the answer**: not "(or biryani masala)", not "rolled inside out" for a California *roll*.
 - **No brand names** in ingredients ("Vodka", not "Smirnoff vodka"); prefer the generic ("Sparkling wine", not
   "Prosecco", so nobody argues).
-- **No empty steps** ("Garnish — None") and no serving notes as a step ("To serve — …").
+- **No empty steps** ("Garnish — None").
+- **A "To serve — …" step (3 Dec, the owner)** stays only when it's part of how the dish is known and eaten:
+  Guacamole's "Tortilla chips", Mouloukhieh's "Lebanese vermicelli rice", Cheese fondue's "Crusty bread, boiled new
+  potatoes, cornichons", Tarte Tatin's "Crème fraîche or vanilla ice cream". Otherwise it goes (Falafel's bread and
+  pickles, Kibbeh's yogurt and hummus, Chocolate mousse's biscuits, Mole poblano's chicken or turkey).
 - **Two near-twins never both in the bank** if one reads like the other (Black and White Russian: keep the one at
   the level with fewer drinks).
 - If the answer contains a word the steps show ("Cheeseburger"), only the full answer counts.
