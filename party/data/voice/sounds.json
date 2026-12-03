@@ -6135,6 +6135,132 @@
     }
    ],
    "picked": "a"
+  },
+  {
+   "id": "a-stadium",
+   "name": "The stadium at night",
+   "when": "Guess the Flag's result, medal night: the stadium's crowd under it, faded in and out.",
+   "group": "Inside the mini-games",
+   "kind": "effect",
+   "replaces": "new",
+   "seconds": 10,
+   "options": [
+    {
+     "k": "a",
+     "make": "A packed night-time stadium, a big crowd murmuring and whistling, distant drums, a stadium announcer's echo with no words, seamless loop, about 10 seconds",
+     "file": "party/public/sounds/a-stadium.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-03 13:25",
+       "make": "A packed night-time stadium, a big crowd murmuring and whistling, distant drums, a stadium announcer's echo with no words, seamless loop, about 10 seconds",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 10.19,
+       "credits": 100
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "A packed night-time stadium, a big crowd murmuring and whistling, distant drums, a stadium announcer's echo with no words, seamless loop, about 10 seconds",
+     "file": "party/public/sounds/a-stadium.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-03 13:25",
+       "make": "A packed night-time stadium, a big crowd murmuring and whistling, distant drums, a stadium announcer's echo with no words, seamless loop, about 10 seconds",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 10.19,
+       "credits": 100
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "A packed night-time stadium, a big crowd murmuring and whistling, distant drums, a stadium announcer's echo with no words, seamless loop, about 10 seconds",
+     "file": "party/public/sounds/a-stadium.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-03 13:25",
+       "make": "A packed night-time stadium, a big crowd murmuring and whistling, distant drums, a stadium announcer's echo with no words, seamless loop, about 10 seconds",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 10.19,
+       "credits": 100
+      }
+     ]
+    }
+   ],
+   "picked": "b"
+  },
+  {
+   "id": "s-flashbulbs",
+   "name": "The flashbulbs",
+   "when": "Guess the Flag's result, medal night: the medals go on, the cameras flash all round the stands.",
+   "group": "Inside the mini-games",
+   "kind": "effect",
+   "replaces": "new",
+   "seconds": 1.2,
+   "options": [
+    {
+     "k": "a",
+     "make": "A burst of a dozen camera shutters and flash pops going off together in a stadium, about 1 second",
+     "file": "party/public/sounds/s-flashbulbs.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-03 13:25",
+       "make": "A burst of a dozen camera shutters and flash pops going off together in a stadium, about 1 second",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.1,
+       "credits": 12
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "A burst of a dozen camera shutters and flash pops going off together in a stadium, about 1 second",
+     "file": "party/public/sounds/s-flashbulbs.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-03 13:25",
+       "make": "A burst of a dozen camera shutters and flash pops going off together in a stadium, about 1 second",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.02,
+       "credits": 12
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "A burst of a dozen camera shutters and flash pops going off together in a stadium, about 1 second",
+     "file": "party/public/sounds/s-flashbulbs.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-03 13:25",
+       "make": "A burst of a dozen camera shutters and flash pops going off together in a stadium, about 1 second",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 0.6,
+       "credits": 12
+      }
+     ]
+    }
+   ],
+   "picked": "b"
   }
  ]
 }

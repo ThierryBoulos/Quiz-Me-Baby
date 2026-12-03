@@ -13,6 +13,8 @@ sounds = json.load(open(os.path.join(party, "data/voice/sounds.json")))["sounds"
 TARGET = {"s-tick": -36, "s-tick-last": -32, "s-coin": -34, "s-soft": -32, "s-point": -29, "s-click": -30, "s-pin": -30, "s-reveal": -30,
           # (Secret Stakes' casino table, 3 Dec: the room a bed under it all; the deal, the chips, the glass, the lighter small)
           "a-casino": -38, "s-deal": -32, "s-chips": -30, "s-clink": -30, "s-lighter": -33}
+# (Guess the Flag's medal night, 3 Dec: the stadium a bed under it all; the flashbulbs small)
+TARGET.update({"a-stadium": -38, "s-flashbulbs": -32})
 DEFAULT = -26
 
 def level(path, target):

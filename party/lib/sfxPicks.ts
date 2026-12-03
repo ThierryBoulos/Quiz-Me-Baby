@@ -62,6 +62,8 @@ export const SFX: Record<string, { f: string; g: number; s: number }> = {
   "s-chips": {"f": "/sounds/s-chips.c.mp3", "g": 1.201, "s": 0.89},
   "s-clink": {"f": "/sounds/s-clink.c.mp3", "g": 0.474, "s": 1.08},
   "s-lighter": {"f": "/sounds/s-lighter.a.mp3", "g": 1.397, "s": 1.36},
+  "a-stadium": {"f": "/sounds/a-stadium.b.mp3", "g": 0.123, "s": 10.16},
+  "s-flashbulbs": {"f": "/sounds/s-flashbulbs.b.mp3", "g": 0.445, "s": 0.97},
 };
 /* the music picked for each moment */
 export const MUSIC_PICK: Record<string, string> = {

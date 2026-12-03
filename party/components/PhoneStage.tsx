@@ -26,6 +26,7 @@ import { MomentLayer, type Moment } from "./Moments";
 import { withThemes } from "./gameCheers";
 import { MANY_COLORS } from "@/lib/many/logic";
 import { sktPlan } from "@/lib/stakesTable";
+import { fgsPlan } from "@/lib/flagNight";
 import type { Pub } from "@/lib/game";
 import type { PubMany } from "@/lib/many/view";
 import { Dot } from "./many/PartsMany";
@@ -71,11 +72,13 @@ export function PhoneMoments2({ pub }: { pub: Pub }) {
   /* (and Secret Stakes' casino table, under the header: its points fly into it, and the march waits for it to end:
      components/StakesTable.tsx, 3 Dec) */
   const skt = noTv && pub.screen === "stakesSummary";
+  /* (and Guess the Flag's medal night, the same: components/FlagNight.tsx, 3 Dec) */
+  const fgs = noTv && pub.screen === "flagSummary" && !!pub.summary && !pub.summary.needsHost;
   /* a game's opening: a round's intro (the spotlights), a mini-game's (the curtains) */
   const open = pub.paused || pub.intro ? null : pub.screen === "roundIntro" ? "lights" : /Intro$/.test(pub.screen) && pub.mini ? "curtains" : null;
-  return (<>{open && <PhoneOpening kind={open} key={"op" + key} />}{mine != null && !dishBar && !skt && <PhoneRide v={pub.teams[mine]?.score} sel={`.hud.phone [data-score="${mine}"]`} color={MANY_COLORS[mine]} />}<PhoneStage>
+  return (<>{open && <PhoneOpening kind={open} key={"op" + key} />}{mine != null && !dishBar && !skt && !fgs && <PhoneRide v={pub.teams[mine]?.score} sel={`.hud.phone [data-score="${mine}"]`} color={MANY_COLORS[mine]} />}<PhoneStage>
     <MomentLayer id={"pmo" + key} m={m} fast={m?.k === "steal"} />
-    <MascotParade game={withThemes(gameOf2(pub), pub)} walkers={w.map((t) => ({ t, kind: t ? k1 : k0, color: MANY_COLORS[t] }))} on={w.length > 0} big first={skt ? Math.round(sktPlan(2).end * 1000) + 400 : 1600} narrow={1280 / 2.2} key={"pwalk" + key} />
+    <MascotParade game={withThemes(gameOf2(pub), pub)} walkers={w.map((t) => ({ t, kind: t ? k1 : k0, color: MANY_COLORS[t] }))} on={w.length > 0} big first={skt ? Math.round(sktPlan(2).end * 1000) + 400 : fgs ? Math.round(fgsPlan({ places: pub.summary!.winner == null ? [1, 1] : [1, 2], award: pub.summary!.award ?? (pub.summary!.winner == null ? [1, 1] : [1, 0]) }).end * 1000) + 400 : 1600} narrow={1280 / 2.2} key={"pwalk" + key} />
   </PhoneStage></>);
 }
 
@@ -96,11 +99,12 @@ export function PhoneMomentsMany({ pub }: { pub: PubMany }) {
   /* (with no TV, the Cocktail or Dish's cocktail bar flies every team's points into the header itself: components/DishBar.tsx, 2 Dec) */
   const noTv = useNoTv(), dishBar = noTv && pub.screen === "summary" && g?.key === "dish";
   const skt = noTv && pub.screen === "summary" && g?.key === "stakes";
+  const fgs = noTv && pub.screen === "summary" && g?.key === "flag" && !!pub.summary;
   const open = pub.paused || pub.intro || pub.screen !== "intro" || !g ? null : g.key === "quiz" ? "lights" : "curtains";
-  return (<>{open && <PhoneOpening kind={open} quiet={g?.key === "sudden"} key={"op" + key} />}{mine != null && !dishBar && !skt && <PhoneRide key={inGame ? "g" + (g?.key ?? "") : "n"} v={v} sel={`.hud.phone [data-pscore="${mine}"]`} color={pub.teams[mine]?.color ?? MANY_COLORS[mine]} />}<PhoneStage>
+  return (<>{open && <PhoneOpening kind={open} quiet={g?.key === "sudden"} key={"op" + key} />}{mine != null && !dishBar && !skt && !fgs && <PhoneRide key={inGame ? "g" + (g?.key ?? "") : "n"} v={v} sel={`.hud.phone [data-pscore="${mine}"]`} color={pub.teams[mine]?.color ?? MANY_COLORS[mine]} />}<PhoneStage>
     <MomentLayer id={"pmo" + key} m={momentMany(pub)} />
     <MascotParade game={g ? (g.key === "quiz" ? (pub.theme ? "t:" + pub.theme : null) : withThemes(g.key, pub)) : null}
-      walkers={w.map((t) => ({ t: t.i, kind: mascotOf(picks, t.i), color: t.color }))} on={w.length > 0} big first={skt ? Math.round(sktPlan(pub.teams.length).end * 1000) + 400 : 1600} narrow={1280 / 2.2} key={"pwalk" + key} />
+      walkers={w.map((t) => ({ t: t.i, kind: mascotOf(picks, t.i), color: t.color }))} on={w.length > 0} big first={skt ? Math.round(sktPlan(pub.teams.length).end * 1000) + 400 : fgs ? Math.round(fgsPlan(pub.summary!).end * 1000) + 400 : 1600} narrow={1280 / 2.2} key={"pwalk" + key} />
   </PhoneStage></>);
 }
 
