@@ -16,6 +16,7 @@ import { AskHead, battleNeeds, comebackTeams, decidedFun, decidedHead, decidedPt
 import { RouletteTv } from "./Roulette";
 import { StakesTv } from "./Stakes";
 import { StakesTableTv, stakesOfTwo } from "./StakesTable";
+import { HighNoonTv, highNoonOfTwo } from "./HighNoon";
 import { takeText, TeamRows as Rows, TwoTeamTv } from "./many/PartsMany";
 import { SeeTv } from "./See";
 import { AirportRevealTv, AirportTv } from "./Airport";
@@ -167,7 +168,8 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
           the team that scores walks out and celebrates; nobody scores, nobody walks */}
       {MASCOT_SCREENS.includes(pub.screen) && <MascotCorners colors={[MANY_COLORS[0], MANY_COLORS[1]]} moods={moods2(pub, revealed)} away={strolling} show={inPlay2(pub)} low={(pub.screen === "ask" || pub.screen === "steal") && !!pub.theme} />}
       <MascotParade game={withThemes(gameOf2(pub), pub)} walkers={winners.map((t) => ({ t, kind: t ? k1 : k0, color: MANY_COLORS[t] }))} side={winners.length === 1 && winners[0] === 1 ? "r" : "l"} on={winners.length > 0 && !pub.intro && !fs}
-        big={/Summary$/.test(pub.screen) || pub.screen === "auctionResult" || pub.screen === "final"} onAway={(ts) => setStrolling(ts?.[0] ?? null)} key={"walk" + key} />
+        big={/Summary$/.test(pub.screen) || pub.screen === "auctionResult" || pub.screen === "final"} onAway={(ts) => setStrolling(ts?.[0] ?? null)} key={"walk" + key}
+        first={pub.screen === "rouletteSummary" ? 4600 : undefined} /* (High Noon: once its places are up, as with 3 to 8 teams, 3 Dec) */ />
       {/* the two mascots that ride the points up, drawn once out of sight (components/Motion.tsx ride) */}
       <span className="rider-tpl" aria-hidden>{([0, 1] as const).map((t) => <span key={t} data-rider={t}><Mascot kind={t ? k1 : k0} color={MANY_COLORS[t]} mood="right" size={40} /></span>)}</span>
       {/* (the owner's pick, 29 Nov: the team answering peeks over the poster, the flag, the map, the photo, the picture, the
@@ -620,6 +622,8 @@ function TvMini({ pub, join, sound = false }: { pub: Pub; join?: Join; sound?: b
     <SdCalls pub={pub} />
   </>); }
 
+  /* (Russian Roulette's result: High Noon, under the header, its points flying into the header's totals: components/HighNoon.tsx, 3 Dec) */
+  if (sc === "rouletteSummary" && highNoonOfTwo(pub)) return <HighNoonTv d={highNoonOfTwo(pub)!} sound={sound} />;
   if (/Summary$/.test(sc) && pub.summary) {
     const S = pub.summary;
     /* Fool Me Twice: the lie detector, and its awards (16 Nov, the owner's pick); its line, and the points flying up, once

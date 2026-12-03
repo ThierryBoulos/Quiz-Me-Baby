@@ -279,7 +279,7 @@ export function useTvMany(code: string, isTv: boolean, room: Room | null, member
            the Cocktail or Dish's result its bar's, components/DishBar.tsx; and the "right answer" that played as Next
            left a reveal, on the next question, is left out: the reveal it was about has gone) */
         if (s.screen === "reveal") playSound("drumroll");
-        else if (s.screen === "summary" && miniOf(s)?.key !== "dish") playSound("win");
+        else if (s.screen === "summary" && miniOf(s)?.key !== "dish" && miniOf(s)?.key !== "roulette") playSound("win");   // (Russian Roulette's: High Noon's own, components/HighNoon.tsx, 3 Dec)
       }
       /* (Guess the Map's hint: the soft chime, as with 2 teams: 24 Nov, the owner) */
       if (h && h.screen === "q" && s.screen === "q" && s.mapHint && !h.hint) playSound("soft");

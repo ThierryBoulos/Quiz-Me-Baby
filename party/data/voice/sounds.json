@@ -6135,6 +6135,191 @@
     }
    ],
    "picked": "a"
+  },
+  {
+   "id": "s-can",
+   "name": "A tin can hit",
+   "when": "Russian Roulette's result, High Noon: a mascot's shot knocks a tin can off the fence (its points).",
+   "group": "Inside the mini-games",
+   "kind": "effect",
+   "replaces": "new",
+   "seconds": 0.6,
+   "options": [
+    {
+     "k": "a",
+     "make": "A tin can shot off a wooden fence, a sharp metallic clang and the can clattering away, about 0.6 seconds",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-03 13:24",
+       "make": "A tin can shot off a wooden fence, a sharp metallic clang and the can clattering away, about 0.6 seconds",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 0.57,
+       "credits": 6
+      }
+     ],
+     "status": "made"
+    },
+    {
+     "k": "b",
+     "make": "A tin can shot off a wooden fence, a sharp metallic clang and the can clattering away, about 0.6 seconds",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-03 13:24",
+       "make": "A tin can shot off a wooden fence, a sharp metallic clang and the can clattering away, about 0.6 seconds",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 0.78,
+       "credits": 6
+      }
+     ],
+     "status": "made"
+    },
+    {
+     "k": "c",
+     "make": "A tin can shot off a wooden fence, a sharp metallic clang and the can clattering away, about 0.6 seconds",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-03 13:24",
+       "make": "A tin can shot off a wooden fence, a sharp metallic clang and the can clattering away, about 0.6 seconds",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 0.73,
+       "credits": 6
+      }
+     ],
+     "status": "made"
+    }
+   ],
+   "single": true,
+   "picked": "c",
+   "why": "c: the clang right on the hit (0.06 s in), then the can clattering away, as asked; a is only the clang (0.1 s), b starts a beat late (picked by Claude, 3 Dec, for the owner to check)"
+  },
+  {
+   "id": "s-ricochet",
+   "name": "A ricochet",
+   "when": "Russian Roulette's result, High Noon: a shot misses, a puff of dust (0).",
+   "group": "Inside the mini-games",
+   "kind": "effect",
+   "replaces": "new",
+   "seconds": 0.7,
+   "options": [
+    {
+     "k": "a",
+     "make": "Classic western bullet ricochet whine off a rock, about 0.7 seconds",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-03 13:24",
+       "make": "Classic western bullet ricochet whine off a rock, about 0.7 seconds",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 0.78,
+       "credits": 7
+      }
+     ],
+     "status": "made"
+    },
+    {
+     "k": "b",
+     "make": "Classic western bullet ricochet whine off a rock, about 0.7 seconds",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-03 13:24",
+       "make": "Classic western bullet ricochet whine off a rock, about 0.7 seconds",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 0.86,
+       "credits": 7
+      }
+     ],
+     "status": "made"
+    },
+    {
+     "k": "c",
+     "make": "Classic western bullet ricochet whine off a rock, about 0.7 seconds",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-03 13:24",
+       "make": "Classic western bullet ricochet whine off a rock, about 0.7 seconds",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 0.86,
+       "credits": 7
+      }
+     ],
+     "status": "made"
+    }
+   ],
+   "single": true,
+   "picked": "b",
+   "why": "b: the quickest start (0.04 s) and the brightest whine; a is duller, c longer (picked by Claude, 3 Dec, for the owner to check)"
+  },
+  {
+   "id": "a-western",
+   "name": "The western street",
+   "when": "Russian Roulette's result, High Noon: the town at sundown under it, faded in and out.",
+   "group": "Inside the mini-games",
+   "kind": "effect",
+   "replaces": "new",
+   "seconds": 8,
+   "options": [
+    {
+     "k": "a",
+     "make": "Wild West town at sunset, a soft dry wind, a distant horse and a creaking saloon door, seamless loop, about 8 seconds",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-03 13:24",
+       "make": "Wild West town at sunset, a soft dry wind, a distant horse and a creaking saloon door, seamless loop, about 8 seconds",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 8.2,
+       "credits": 80
+      }
+     ],
+     "status": "made"
+    },
+    {
+     "k": "b",
+     "make": "Wild West town at sunset, a soft dry wind, a distant horse and a creaking saloon door, seamless loop, about 8 seconds",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-03 13:24",
+       "make": "Wild West town at sunset, a soft dry wind, a distant horse and a creaking saloon door, seamless loop, about 8 seconds",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 8.2,
+       "credits": 80
+      }
+     ],
+     "status": "made"
+    },
+    {
+     "k": "c",
+     "make": "Wild West town at sunset, a soft dry wind, a distant horse and a creaking saloon door, seamless loop, about 8 seconds",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-03 13:24",
+       "make": "Wild West town at sunset, a soft dry wind, a distant horse and a creaking saloon door, seamless loop, about 8 seconds",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 8.2,
+       "credits": 80
+      }
+     ],
+     "status": "made"
+    }
+   ],
+   "picked": "a",
+   "why": "a: the steadiest under the scene (within 2 dB start to end, so the loop doesn't jump); b is louder and busier, c dips at its end (picked by Claude, 3 Dec, for the owner to check)"
   }
  ]
 }
