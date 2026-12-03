@@ -23,14 +23,21 @@ TARGET.update({"a-studio": -38, "s-counter": -31, "s-cannon": -28})
 TARGET.update({"a-count": -38, "s-thud": -31, "s-balloons": -29})
 DEFAULT = -26
 
-def level(path, target):
+FULL_PEAK = {"s-coin", "s-point"}
+
+def level(path, target, native=False):
     raw = subprocess.run(["ffmpeg", "-v", "quiet", "-i", path, "-ac", "1", "-ar", "8000", "-f", "f32le", "-"], capture_output=True).stdout
     x = np.frombuffer(raw, dtype=np.float32)
     if not len(x): return 1.0, 0.0
     w = 400; n = len(x) // w
     e = np.sqrt((x[: n * w].reshape(n, w) ** 2).mean(1))
     act = e[e > e.max() * 0.05]
-    rms = 20 * np.log10(np.sqrt((act ** 2).mean()) + 1e-9); peak = 20 * np.log10(np.abs(x).max() + 1e-9)
+    rms = 20 * np.log10(np.sqrt((act ** 2).mean()) + 1e-9)
+    # (the peak at the file's own rate, 3 Dec: at 8 kHz a bright sound's peak read low, so s-coin and s-point played
+    # over full scale; the owner's yes for those two, 3 Dec. The loudness stays measured as before, so they only come
+    # down to just under full scale. Others that also go over, waiting for the owner: see FULL_PEAK)
+    full = np.frombuffer(subprocess.run(["ffmpeg", "-v", "quiet", "-i", path, "-ac", "1", "-f", "f32le", "-"], capture_output=True).stdout, dtype=np.float32)
+    peak = 20 * np.log10(max(np.abs(x).max(), np.abs(full).max() if len(full) and native else 0) + 1e-9)
     g = min(target - rms, -1 - peak)          # never clipping
     return round(float(10 ** (g / 20)), 3), round(len(x) / 8000, 2)
 
@@ -43,7 +50,7 @@ for s in sounds:
     p = os.path.join(party, "public/sounds", f)
     if not os.path.exists(p): print("missing", f, file=sys.stderr); continue
     if s.get("kind") == "music": music[sid] = "/sounds/" + f; continue
-    g, secs = level(p, TARGET.get(sid, DEFAULT))
+    g, secs = level(p, TARGET.get(sid, DEFAULT), sid in FULL_PEAK)
     fx[sid] = {"f": "/sounds/" + f, "g": g, "s": secs}
     # (the wrong answer: E and F take turns, the owner, 2 Dec)
     if sid == "s-wrong":
