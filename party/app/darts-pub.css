@@ -71,6 +71,22 @@ html.dp-full .hud.phone .hud-team, html.dp-full .hud.phone .hs { visibility: vis
   background: linear-gradient(#2a1a10, #140c07); border: .09em solid #b08a4a; box-shadow: 0 .12em .3em rgba(0,0,0,.6); overflow: hidden; opacity: 0; animation: dpOn .3s ease var(--in) forwards; }
 @keyframes dpOn { from { opacity: 0; } to { opacity: 1; } }
 
+/* (the options) the chalkboard on the wall, or the cabinet's doors open: a line a team, written in as its dart goes in */
+.dp-ch { z-index: 3; display: flex; flex-direction: column; justify-content: center; border-radius: 6px; background: #1f2420; border: 6px solid #5a3418;
+  box-shadow: 0 6px 14px rgba(0,0,0,.55), inset 0 0 22px rgba(255,255,255,.07); }
+.dp-ch.door { border-color: #3a1e0c; border-radius: 4px; background: linear-gradient(90deg, #1c211d, #232a25); }
+.dp-ln { position: relative; display: flex; align-items: center; gap: .45em; line-height: 1; white-space: nowrap; border-bottom: 1px solid rgba(232,226,200,.12); }
+.dp-ln:last-child { border-bottom: 0; }
+.dp-ln .lt { flex: none; width: 1.35em; height: 1.35em; border-radius: 50%; display: grid; place-items: center; font: 400 .8em/1 var(--font-display); color: #14171e; opacity: 0; animation: dpChalk .3s ease-out var(--at) both; }
+.dp-ln .nm { flex: 1; min-width: 0; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; font-size: .62em; opacity: 0; animation: dpChalk .3s ease-out var(--at) both; }
+.dp-ln .dp-num { font-size: 1em; margin-left: auto; }
+.dp-ln .dp-plc { font-size: .55em; min-width: 2.4em; text-align: right; }
+.dp-ln.two { flex-wrap: wrap; align-content: center; row-gap: .25em; }
+.dp-ln.two .nm { flex: 1 0 60%; font-size: .75em; }
+.dp-ln.two .dp-num { font-size: 1.25em; margin-left: 0; }
+.dp-ln.two .dp-plc { font-size: .8em; margin-left: auto; }
+.dp-ln.two .lt { font-size: 1em; }
+
 /* the darts: flying in side on, then stuck in the board end on (its letter in the middle) */
 .dp-hit { width: 0; height: 0; pointer-events: none; }
 .dp-air { position: absolute; left: 0; top: 0; opacity: 0; animation: dpFly .44s cubic-bezier(.35,0,.6,1) var(--at) both; }

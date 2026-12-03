@@ -48,8 +48,16 @@ const WALK_ROOM = 96;   // (the TV's bottom strip, kept clear for the game's wal
 type Z = { m: number; sl: number; num: number; plc: number; lab: number };
 type Spot = { x: number; y: number; w: number };
 
-function geo(W: number, H: number, d: DartsPubData, up: boolean) {
+/* with many teams (the TV 5 to 8, a phone upright 3 to 8): how they stand. "rows", two rows (today); the options for the
+   owner (3 Dec, "I dont like the 2 rows of mascots... suggest and show me"): "row", one row, a slate over each; "chalk",
+   one row, the scores on a big chalkboard by the board; "doors", one row, the scores on the cabinet's open doors */
+export type DpLay = "rows" | "row" | "chalk" | "doors";
+type Panel = { x: number; y: number; w: number; h: number; ts: number[] };
+
+function geo(W: number, H: number, d: DartsPubData, up: boolean, lay: DpLay = "rows") {
   const k = d.teams.length, two = k === 2, P = dpPlan(d);
+  const many = up ? k >= 3 : k >= 5;
+  if (many && lay !== "rows") return geoRow(W, H, d, up, lay, P);
   const f = up ? 1 : clamp(H / 577, 0.72, 1.08);
   const Z: Z = up ? (two ? { m: 100, sl: 64, num: 26, plc: 11, lab: 11 } : { m: 54, sl: 46, num: 18, plc: 9, lab: 9 })
     : two ? { m: 150 * f, sl: 104 * f, num: 46 * f, plc: 17 * f, lab: 17 * f } : k <= 4 ? { m: 96 * f, sl: 80 * f, num: 34 * f, plc: 13 * f, lab: 13 * f }
@@ -83,7 +91,50 @@ function geo(W: number, H: number, d: DartsPubData, up: boolean) {
     C = Math.min((slateTop(back) - 18) / 2, W * 0.42);
   }
   const R = C / 1.32, bx = W / 2, by = (up ? 10 : 12) + C;
-  return { k, two, f, Z, mH, slH, gap, spot, R, C, bx, by, letters: up && k > 4, P };
+  return { k, two, f, Z, mH, slH, gap, spot, R, C, bx, by, letters: up && k > 4, P, panels: [] as Panel[], slates: true, lh: 0 };
+}
+
+/* one row along the oche (the options) */
+function geoRow(W: number, H: number, d: DartsPubData, up: boolean, lay: DpLay, P: ReturnType<typeof dpPlan>) {
+  const k = d.teams.length, f = up ? 1 : clamp(H / 577, 0.72, 1.08), cw = (W - (up ? 8 : 20)) / k;
+  const m = up ? Math.min(54, cw * 0.86) : Math.min(84 * f, cw * 0.62);
+  const lab = up ? (k > 5 ? 9 : 10) : 12 * f;
+  const slates = lay === "row", sl = slates ? (up ? Math.min(46, cw - 4) : 66 * f) : 0;
+  const Z: Z = { m, sl, num: up ? Math.min(18, sl * 0.4) : 28 * f, plc: up ? Math.min(9, sl * 0.2) : 12 * f, lab };
+  const mH = (m * 128) / 112, slH = sl * 0.8, gap = up ? 4 : 8 * f, plate = lab * 1.85 + 4;
+  const feet = up ? H - 6 - plate : H - WALK_ROOM - 6 - plate;
+  const spot: Spot[] = d.teams.map((_, t) => ({ x: (up ? 4 : 10) + cw * (t + 0.5), y: feet, w: cw }));
+  const roof = feet - mH * 0.93 - (slates ? gap + slH : 0) - (up ? 8 : 14 * f);   // the lowest the wall's things may come
+  const top0 = up ? 10 : 12, panels: Panel[] = [];
+  let C: number, bx = W / 2, lh = 0;
+  if (lay === "row") C = Math.min((roof - top0) / 2, up ? W * 0.47 : W * 0.24);
+  else if (lay === "chalk") {
+    if (up) {
+      /* a phone: the chalkboard across the wall under the board, a line a team */
+      lh = clamp((roof - top0) * 0.34 / k, 15, 22); const ch = lh * k + 22;
+      panels.push({ x: 14, y: roof - ch, w: W - 28, h: ch, ts: [...P.rank] });
+      C = Math.min((roof - ch - 10 - top0) / 2, W * 0.42);
+      const R = C / 1.32, by = top0 + C + Math.max(0, (roof - ch - 10 - top0 - 2 * C) / 2);
+      return { k, two: false, f, Z, mH, slH, gap, spot, R, C, bx, by, letters: up && k > 4, P, panels, slates, lh };
+    } else {
+      C = Math.min((roof - top0) / 2, W * 0.2); bx = W * 0.06 + C + 20;
+      const x = bx + C + 34 * f, w = W - x - 30 * f; lh = Math.min(46 * f, (C * 2 - 50 * f) / k);
+      panels.push({ x, y: top0, w, h: C * 2, ts: [...P.rank] });
+    }
+  } else {
+    /* the cabinet's doors, open either side of the board: half the teams on each */
+    const half = Math.ceil(k / 2);
+    C = Math.min((roof - top0) / 2, up ? W * 0.27 : W * 0.2);
+    const dw = up ? (W - 12 - C * 2) / 2 : Math.min(C * 1.05, W / 2 - C - 20);
+    lh = (C * 2 - (up ? 30 : 46 * f)) / half;
+    panels.push({ x: bx - C - dw, y: top0, w: dw, h: C * 2, ts: d.teams.map((_, t) => t).slice(0, half) },
+      { x: bx + C, y: top0, w: dw, h: C * 2, ts: d.teams.map((_, t) => t).slice(half) });
+  }
+  /* (the board, and its doors, in the middle of the wall over the teams) */
+  const dy = Math.max(0, (roof - top0 - 2 * C) / 2) * (lay === "chalk" ? 0 : 1);
+  panels.forEach((pn) => (pn.y += dy));
+  const R = C / 1.32, by = top0 + C + dy;
+  return { k, two: false, f, Z, mH, slH, gap, spot, R, C, bx, by, letters: up && k > 4, P, panels, slates, lh };
 }
 
 /* where each dart lands: the winner in the bull (tied winners around it), the others nearer the bull the closer they were */
@@ -257,11 +308,11 @@ function useNow(times: number[], still: boolean) {
 }
 
 /* the scene itself, W by H (the band under the header; top: the header's height over it, in the full screen) */
-export function DartsPub({ d, W, H, top = 0, up = false, sound, hold, sky, aim }: { d: DartsPubData; W: number; H: number; top?: number; up?: boolean;
+export function DartsPub({ d, W, H, top = 0, up = false, sound, hold, sky, aim, lay }: { d: DartsPubData; W: number; H: number; top?: number; up?: boolean; lay?: DpLay;
   sound?: boolean; hold?: boolean; sky?: HTMLElement | null; aim?: (t: number) => Element | null }) {
   const id = "dp" + useId().replace(/[^a-zA-Z0-9]/g, ""), picks = useMascotPicks();
   const T = d.teams, k = T.length, two = k === 2;
-  const g = useMemo(() => geo(W, H, d, up), [W, H, d, up]);
+  const g = useMemo(() => geo(W, H, d, up, lay), [W, H, d, up, lay]);
   const P = g.P, { Z, f, mH, R, C, bx, by } = g;
   const hit = useMemo(() => hits(d, g), [d, g]);
   const [still, setStill] = useState(!!hold);
@@ -346,16 +397,26 @@ export function DartsPub({ d, W, H, top = 0, up = false, sound, hold, sky, aim }
           const sw = Math.min(Z.sl, s.w - 8), headTop = s.y - mH * 0.93, slY = headTop - g.gap - g.slH / 2;
           const ph = size * (up ? 0.6 : 0.52), pX = s.x + side * (size * 0.47 + ph * 0.16), pY = s.y - mH * 0.18 - ph * 0.5;
           return (<div key={"t" + t} className="dp-team" style={{ ["--at" as string]: S(land), ["--th" as string]: S(th - 0.18), ["--in" as string]: S(0.1 + t * 0.05), ["--s" as string]: side } as CSSProperties}>
-            <div className="dp-slate" style={{ left: px(s.x), top: px(slY), width: px(sw), height: px(g.slH), zIndex: 3 }}>
+            {g.slates && <div className="dp-slate" style={{ left: px(s.x), top: px(slY), width: px(sw), height: px(g.slH), zIndex: 3 }}>
               <b className={"dp-num" + (d.num[t] > 0 ? " up" : "")} data-dp-num={t} style={{ fontSize: px(Z.num) }}>{fmt(d.num[t])}</b>
               <i className={"dp-plc" + (champs.includes(t) ? " first" : "")} style={{ fontSize: px(Z.plc) }}>{place(d.places[t])}</i>
-            </div>
+            </div>}
             <div className="dp-m" style={{ left: px(s.x - size / 2), top: px(headTop), width: px(size), zIndex: z }}>
               <div className={"dp-j" + (champs.includes(t) ? " win" : "")}><Mascot kind={mascotOf(picks, t)} color={tm.color} mood={moodOf(t)} size={0} delay={t * 0.37} /></div>
             </div>
             {beer(t) && <div className="dp-pint" style={{ left: px(pX - ph * 0.32), top: px(pY), zIndex: z + 1, ["--bx" as string]: px(side * -size * 0.9) } as CSSProperties}><Pint h={ph} id={id + "p" + t} /></div>}
             <span className="dp-plate" style={{ left: px(s.x), top: px(s.y + Z.lab * 0.92 + 4), fontSize: px(Z.lab), maxWidth: px(s.w - 6), color: tm.color, zIndex: z }}>
               {g.letters ? <span>{LETTERS[t]}</span> : <FitLine min={0.5} style={{ color: tm.color }}><bdi>{tm.name}</bdi></FitLine>}</span>
+          </div>); })}
+        {/* (the options) the chalkboard, or the cabinet's open doors: a line a team, written in as its dart goes in */}
+        {g.panels.map((pn, n) => { const door = lay === "doors", u = up ? 1 : f, small = up && door;
+          return (<div key={"pn" + n} className={"dp-ch" + (door ? " door" : "")} style={{ left: px(pn.x), top: px(pn.y), width: px(pn.w), height: px(pn.h), padding: px((up ? 8 : 16) * u) }}>
+            {pn.ts.map((t) => (<div key={t} className={"dp-ln" + (door && !up ? " two" : "")} style={{ height: px(g.lh), fontSize: px(clamp(g.lh * (door && !up ? 0.3 : 0.6), 9, up ? 14 : 24 * f)), ["--at" as string]: S(P.hit(t)) } as CSSProperties}>
+              <span className="lt" style={{ background: T[t].color }}>{LETTERS[t]}</span>
+              {!small && <span className="nm" style={{ color: T[t].color }}><FitLine min={0.5} style={{ color: T[t].color }}><bdi>{T[t].name}</bdi></FitLine></span>}
+              <b className={"dp-num" + (d.num[t] > 0 ? " up" : "")} data-dp-num={t}>{fmt(d.num[t])}</b>
+              <i className={"dp-plc" + (champs.includes(t) ? " first" : "")}>{place(d.places[t])}</i>
+            </div>))}
           </div>); })}
         {/* the darts: thrown, the last place first; in the air side on, then stuck in the board, end on, the letter in the middle */}
         {P.throws.map((t) => {
@@ -378,7 +439,7 @@ function useWide() {
   return w;
 }
 
-export function DartsPubTv({ d, sound, hold, under: under0 }: { d: DartsPubData; sound?: boolean; hold?: boolean; under?: boolean }) {
+export function DartsPubTv({ d, sound, hold, under: under0, lay }: { d: DartsPubData; sound?: boolean; hold?: boolean; under?: boolean; lay?: DpLay }) {
   const way = useContext(SktWay), under = under0 ?? way ?? DP_UNDER;
   const [stage, setStage] = useState<HTMLElement | null>(null), [anchor, setAnchor] = useState<HTMLSpanElement | null>(null), [top, setTop] = useState<number | null>(null);
   useLayoutEffect(() => { setStage((anchor?.closest(".tv-stage") as HTMLElement | null) ?? null); }, [anchor]);
@@ -397,7 +458,7 @@ export function DartsPubTv({ d, sound, hold, under: under0 }: { d: DartsPubData;
   const SH = stage?.offsetHeight || 720, SW = stage?.offsetWidth || 1280;
   return <span ref={setAnchor} hidden>{stage && top != null && createPortal(
     <div className={"dp-tvw" + (under ? "" : " full")} style={{ top: under ? top : 0 }}>
-      <DartsPub d={d} W={SW} H={SH - top} top={under ? 0 : top} sound={sound} hold={hold} sky={stage} aim={(t) => headerTotal(stage, t)} /></div>, stage)}</span>;
+      <DartsPub d={d} lay={lay} W={SW} H={SH - top} top={under ? 0 : top} sound={sound} hold={hold} sky={stage} aim={(t) => headerTotal(stage, t)} /></div>, stage)}</span>;
 }
 
 export function useDartsPubShow(id: string | null, on: boolean, d: DartsPubData | null): SceneShow {
@@ -407,7 +468,7 @@ export function useDartsPubShow(id: string | null, on: boolean, d: DartsPubData 
 export function useDartsNextHold(key: string | null, d: DartsPubData | null) {
   return useRevealHold(d ? key : null, d ? dpSecs(d) : 0);
 }
-export function DartsPubPhone({ d, hold, under: under0 }: { d: DartsPubData; hold?: boolean; under?: boolean }) {
+export function DartsPubPhone({ d, hold, under: under0, lay }: { d: DartsPubData; hold?: boolean; under?: boolean; lay?: DpLay }) {
   const kh = useKeptH();
   const way = useContext(SktWay), under = under0 ?? way ?? DP_UNDER;
   const wide = useWide(), box = useUnderHeader(wide), [sky, setSky] = useState<HTMLDivElement | null>(null);
@@ -422,9 +483,9 @@ export function DartsPubPhone({ d, hold, under: under0 }: { d: DartsPubData; hol
   if (size && size.w > 0 && size.h > 0) {
     const topPx = under ? 0 : box?.top ?? 0;
     if (wide) { const H = kh(wide, clamp((1280 * (size.h - topPx)) / size.w, 440, 1200)), s = Math.min(size.w / 1280, (size.h - topPx) / H), tp = topPx / s;
-      inner = <div className="dp-sc" style={{ transform: `translate(-50%, 0) scale(${N(s * 1000) / 1000})`, top: 0 }}><DartsPub d={d} W={1280} H={H} top={tp} sound={!hold} hold={hold} sky={sky} aim={(t) => headerTotal(document, t)} /></div>; }
+      inner = <div className="dp-sc" style={{ transform: `translate(-50%, 0) scale(${N(s * 1000) / 1000})`, top: 0 }}><DartsPub d={d} lay={lay} W={1280} H={H} top={tp} sound={!hold} hold={hold} sky={sky} aim={(t) => headerTotal(document, t)} /></div>; }
     else { const H = kh(wide, clamp((360 * (size.h - topPx)) / size.w, 480, 840)), s = Math.min(size.w / 360, (size.h - topPx) / H), tp = topPx / s;
-      inner = <div className="dp-sc" style={{ transform: `translate(-50%, 0) scale(${N(s * 1000) / 1000})`, top: 0 }}><DartsPub d={d} W={360} H={H} top={tp} up sound={!hold} hold={hold} sky={sky} aim={(t) => headerTotal(document, t)} /></div>; }
+      inner = <div className="dp-sc" style={{ transform: `translate(-50%, 0) scale(${N(s * 1000) / 1000})`, top: 0 }}><DartsPub d={d} lay={lay} W={360} H={H} top={tp} up sound={!hold} hold={hold} sky={sky} aim={(t) => headerTotal(document, t)} /></div>; }
   }
   return (<>
     {box && <div ref={ref} className={"dp-ph" + (wide ? " wide" : "") + (under ? "" : " full")} style={{ top: under ? box.top : 0, left: box.left }}>{inner}</div>}

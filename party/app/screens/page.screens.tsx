@@ -230,9 +230,11 @@ export default function Screens() {
      :run, played (:snd, with its sounds); :full, the switch off; :tie, the 2 teams tied */
   if (mode[0] === "dps" || mode[0] === "dpsph") {
     const k = Number(mode[1] || 2), run = mode.includes("run"), full = mode.includes("full"), d = fgsDemo(k, mode.includes("tie")), hp = headPubFlag(d, "closest");
-    if (mode[0] === "dpsph") return <PhoneHead pub={hp}><DartsPubPhone d={d} hold={!run} under={!full} /></PhoneHead>;
+    /* (3 Dec, the options for many teams: :row, :chalk, :doors) */
+    const lay = (["row", "chalk", "doors"] as const).find((x) => mode.includes(x));
+    if (mode[0] === "dpsph") return <PhoneHead pub={hp}><DartsPubPhone d={d} hold={!run} under={!full} lay={lay} /></PhoneHead>;
     return <TvStage><div className="relative flex flex-col h-full">{k === 2 ? <Hud pub={hp as Pub} size="tv" code="ABCD" /> : <HudMany pub={hp as PubMany} size="tv" code="ABCD" />}</div>
-      <DartsPubTv d={d} sound={mode.includes("snd")} hold={!run} under={!full} /></TvStage>;
+      <DartsPubTv d={d} sound={mode.includes("snd")} hold={!run} under={!full} lay={lay} /></TvStage>;
   }
   if (mode[0] === "pns" || mode[0] === "pnsph") {
     const k = Number(mode[1] || 2), run = mode.includes("run"), full = mode.includes("full"), d = fgsDemo(k, mode.includes("tie")), hp = headPubFlag(d, "pin");
