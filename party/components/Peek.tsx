@@ -17,7 +17,10 @@ import { Mascot } from "./Mascot";
 import { motionOff } from "./Marquee";
 
 export type Peeker = { t: number; kind: number; color: string; in: boolean; buzz?: boolean };
-type Spot = { left: number; top: number; size: number; side?: "l" | "r" };
+/* (open: the thing has see-through gaps, the clock's ring of bulbs, the recipe's lines of words: nothing to hide behind,
+   so the mascot isn't cut at its edge but comes out whole beside it, fading in: 2 Dec, the owner, a peek beside the
+   clock cut off by an invisible line) */
+type Spot = { left: number; top: number; size: number; side?: "l" | "r"; open?: boolean };
 type Shot = { n: number; p: Peeker; why: "in" | "buzz"; at: Spot; slot: number; down: boolean };
 
 const H = 128 / 112;   // a mascot's height for its width
@@ -28,6 +31,8 @@ const THINGS = "[data-peek], .tp, .flag-img, .map-frame, .pin-photo, .see-frame,
 /* every spot around the thing, measured now, in order round it: up the left side, along the top, down the right side */
 function spotsNow(stage: HTMLElement): Spot[] {
   const el = stage.querySelector<HTMLElement>(THINGS) ?? stage.querySelector<HTMLElement>(".clock"); if (!el) return [];
+  /* (the clock and the recipe's words aren't solid: a peek there shows whole, beside them) */
+  const open = el.matches(".clock, [data-peek]"), show = open ? 1 : 0.65, showUp = open ? 1 : 0.62;
   const S = stage.getBoundingClientRect(), k = S.height / 720 || 1, r = el.getBoundingClientRect();
   const x = (r.left - S.left) / k, y = (r.top - S.top) / k, w = r.width / k, h = r.height / k;
   if (!w || !h) return [];
@@ -47,16 +52,16 @@ function spotsNow(stage: HTMLElement): Spot[] {
   const side = (room: number, sd: "l" | "r") => {
     /* (the left side, where a buzz comes from, at least 40 beside a single short line: it peeks out from behind the words
        a little above and below them, not as a dot: 2 Dec) */
-    const s = Math.min(52, Math.floor((room - 6) / 0.65), Math.max(sd === "l" ? 40 : 0, Math.floor(h / H * 0.92))); if (s < 26) return [];
+    const s = Math.min(52, Math.floor((room - 6) / show), Math.max(sd === "l" ? 40 : 0, Math.floor(h / H * 0.92))); if (s < 26) return [];
     const sh = s * H, per = Math.max(1, Math.min(3, Math.floor(h / (sh * 1.1))));
-    return Array.from({ length: per }, (_, j) => ({ left: sd === "l" ? x - s : x + w, top: per > 1 ? y + j * (h - sh) / (per - 1) : y + (h - sh) * 0.3, size: s, side: sd }));
+    return Array.from({ length: per }, (_, j) => ({ left: sd === "l" ? x - s : x + w, top: per > 1 ? y + j * (h - sh) / (per - 1) : y + (h - sh) * 0.3, size: s, side: sd, open }));
   };
   const L = side(left, "l"), R = side(right, "r");
   /* over the top: the top 62% of it shows, so the room above sets the size (at most 52, at least 30); as many along it as fit */
-  const ts = Math.min(52, Math.floor((y - up - 4) / 0.62 / H), Math.floor(w - 16));
+  const ts = Math.min(52, Math.floor((y - up - 4) / showUp / H), Math.floor(w - 16));
   const T: Spot[] = [];
   if (ts >= 30) { const m = Math.max(1, Math.min(6, Math.floor((w * 0.9) / (ts * 1.25))));
-    for (let j = 0; j < m; j++) T.push({ left: x + (m === 1 ? w * 0.62 - ts / 2 : w * 0.05 + (w * 0.9 - ts) * (j / (m - 1))), top: y - ts * H, size: ts }); }
+    for (let j = 0; j < m; j++) T.push({ left: x + (m === 1 ? w * 0.62 - ts / 2 : w * 0.05 + (w * 0.9 - ts) * (j / (m - 1))), top: y - ts * H, size: ts, open }); }
   out.push(...L.reverse(), ...T, ...R);
   return out;
 }
@@ -126,7 +131,7 @@ export function PeekLayer({ who, on, id }: { who: Peeker[]; on: boolean; id: str
   const stage = R.current.stage;
   if (!shots.length || !on || !stage) return <span ref={setAnchor} hidden />;
   return <span ref={setAnchor} hidden>{createPortal(<>{shots.map((shot) => { const { at, p } = shot, s = at.size;
-    return (<div className="peek" style={{ left: at.left, top: at.top, width: s, height: s * H }} aria-hidden key={shot.n}>
+    return (<div className={"peek" + (at.open ? " open" : "")} style={{ left: at.left, top: at.top, width: s, height: s * H }} aria-hidden key={shot.n}>
       <span className={"peek-one" + (at.side ? " " + at.side : "") + (shot.down ? " down" : "")} style={{ ["--d" as string]: "0s" }}>
         <span className="peek-dn"><Mascot kind={p.kind} color={p.color} mood={shot.why === "buzz" ? "think" : "sent"} size={s} /></span>
       </span>

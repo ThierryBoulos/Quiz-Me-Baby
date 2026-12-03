@@ -177,7 +177,10 @@ export async function night({ seed, minis, rounds = 6, host = false, aloud = fal
   await tick(1000);
   /* (the settings check: what the host, or a captain, changes in the lobby first) */
   if (lobby) await lobby({ send, tick });
-  send(host ? "host" : "capA", "setup", { start: true, cfg: { standard: true, rounds, difficulty: "mixed", themes: themes || THEMES.slice(0, rounds), minis, ...(seeKinds ? { seeKinds } : {}), ...(lifelines === false ? { lifelines: false } : {}), ...(comeback === "off" ? { comeback: false } : {}), ...(losers ? { losers } : {}), ...(cfgMore || {}) } });
+  /* (a losers-pick night sends exactly what Setup's Start sends for one: no rounds, no games, only the counts; the
+     2 Dec bug: the TV turned that down with "Pick some rounds or a game first.") */
+  if (losers) send(host ? "host" : "capA", "setup", { start: true, cfg: { standard: false, rounds: 1, difficulty: "mixed", themes: [], minis: [], ...(lifelines === false ? { lifelines: false } : {}), ...(comeback === "off" ? { comeback: false } : {}), losers, ...(cfgMore || {}) } });
+  else send(host ? "host" : "capA", "setup", { start: true, cfg: { standard: true, rounds, difficulty: "mixed", themes: themes || THEMES.slice(0, rounds), minis, ...(seeKinds ? { seeKinds } : {}), ...(lifelines === false ? { lifelines: false } : {}), ...(comeback === "off" ? { comeback: false } : {}), ...(losers ? { losers } : {}), ...(cfgMore || {}) } });
 
   let reloaded = false, tookOver = false;
   /* the scripted things, waiting for a screen that allows them; a scripted Pause lasts its `for`; a scripted

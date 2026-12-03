@@ -10,15 +10,30 @@ const QUICK = { ["--beat" as string]: ".15s" } as CSSProperties;
 type DishPub = { kind: string; ings: string[]; n: number };
 /* "60 ml — gin": the amount and the ingredient */
 export const splitIng = (t: string) => { const i = t.indexOf(" — "); return i < 0 ? ["", t] : [t.slice(0, i), t.slice(i + 3)]; };
+/* an ingredient's row, on the TV and the phones alike: the name wrapping in its own column, the amount in a column of its
+   own beside it, so every amount lines up (2 Dec, the owner) */
+export const ING_ROW: CSSProperties = { display: "grid", gridTemplateColumns: "minmax(0, 1fr) 8.4em", columnGap: "0.75em", alignItems: "baseline" };
+/* (on a phone the amounts' column a little narrower, so a name keeps its room on the narrowest one) */
+export const ING_ROW_PH: CSSProperties = { ...ING_ROW, gridTemplateColumns: "minmax(0, 1fr) 6.4em", columnGap: "0.6em" };
 
 /* the ingredients, in their column on the left: the same place on the question, a buzz and the reveal (2 Dec, the owner:
    "these should follow the same placement across the entire game"). data-peek: the buzzer's peek comes up from behind it */
 /* (dense: five teams or more, a size down, question and reveal alike, so their calls fit under it at the reveal) */
+/* (2 Dec, the owner: the 8th of the falafel's long ingredients moved the whole list and wrapped badly, the amounts
+   drifting. Now the list is one width and one height from its first ingredient to its last: the room for all n of them
+   kept from the start, the size set by how many there are (never by what has come so far), each name wrapping in its
+   own column with its amount beside it in a column of its own, so the amounts line up) */
+/* (each ingredient's room kept from the start: a third of a line more than one each, as long names take two lines; the words from the top) */
+const ROOM = 1.35;   // (and never less than 360 high, 300 with five teams or more: a short list with one very long name fits too)
+const ingSize = (n: number, dense?: boolean) => (dense ? (n > 8 ? 20 : 22) : n > 7 ? 22 : n > 6 ? 24 : 28);
 function Ings({ dish, dense }: { dish: DishPub; dense?: boolean }) {
+  const fs = ingSize(dish.n, dense), gap = dense ? 4 : 8, lh = 1.2;
   return (
-    <ol data-peek className={"text-left grid flex-1 min-w-0 max-w-[620px] " + (dense ? "gap-1" : "gap-2")} style={{ fontSize: dense || dish.n > 8 ? 22 : 28 }}>
+    <ol data-peek className="text-left flex flex-col min-w-0" style={{ flex: "0 1 700px", fontSize: fs, lineHeight: lh, gap, minHeight: Math.max(dish.n * fs * lh * ROOM + (dish.n - 1) * gap, dense ? 300 : 360) }}>
       {dish.ings.map((t, i) => { const [qty, name] = splitIng(t); return (
-        <li key={i} className="enter flex gap-4 items-baseline"><span className="font-bold">{name}</span>{qty && <span className="text-[var(--color-ink-2)]" style={{ fontSize: "0.8em" }}>{qty}</span>}</li>); })}
+        <li key={i} className="enter" style={ING_ROW}>
+          <span className="font-bold text-pretty break-words">{name}</span>
+          <span className="text-[var(--color-ink-2)] break-words" style={{ fontSize: "0.8em" }}>{qty}</span></li>); })}
     </ol>);
 }
 

@@ -19,6 +19,7 @@ import { LETTERS, typedKey } from "@/lib/many/logic";
 import { BuzzPad, buzzHand, Line, noCopy, PinBeside, ScoreSheet, SeeAsk, SuggestBox } from "../PhoneBits";
 import { useNoPaste, useSuggestions } from "../PhoneGame";
 import { ToSide, useSideways } from "../Side";
+import { ING_ROW_PH } from "../DishGame";
 import { Dot, IntroMany, paid, pct, place, resultDone, splitIng, takes } from "./PartsMany";
 import { ComebackIntro, ComebackResult, ComebackStatus } from "../Comeback";
 import { CB_OUT, CB_TOP_CAP, CB_TOP_PLAYER, cbSumPill, cbTopWatch, cbYouPill, listNames } from "@/lib/comeback";
@@ -289,7 +290,7 @@ function PhoneManyBody({ pub, me, code, members = [] }: { pub: PubMany; me: Memb
   const DishCard = () => !pub.dish ? null : (<div className="flex flex-col">
         <div className="card !py-2">
           <div className="eyebrow mb-1" style={{ color: "var(--color-gold)" }}>Which {pub.dish.kind.toLowerCase()}? {pub.dish.ings.length} of {pub.dish.n}</div>
-          <ol className="flex flex-col gap-0.5 text-15">{pub.dish.ings.map((t, i) => { const [qty, name] = splitIng(t); return <li key={i} className="flex gap-2 items-baseline"><b>{name}</b>{qty && <span className="text-13 text-[var(--color-ink-2)]">{qty}</span>}</li>; })}</ol>
+          <ol className="flex flex-col gap-0.5 text-15">{pub.dish.ings.map((t, i) => { const [qty, name] = splitIng(t); return <li key={i} style={ING_ROW_PH}><b className="break-words">{name}</b><span className="text-13 text-[var(--color-ink-2)] break-words">{qty}</span></li>; })}</ol>
         </div></div>);
   /* what's on screen, close up: the flag, the photo, the question, and the clock. It can't be selected or copied */
   const OnScreen = ({ small }: { small?: boolean }) => sc !== "q" || !g ? null : (

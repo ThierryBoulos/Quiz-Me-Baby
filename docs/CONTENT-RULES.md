@@ -116,6 +116,8 @@ Then wait for the owner's verdict; rejected items come out, comments are applied
 - **Two near-twins never both in the bank** if one reads like the other (Black and White Russian: keep the one at
   the level with fewer drinks).
 - If the answer contains a word the steps show ("Cheeseburger"), only the full answer counts.
+- **Only the drink's own name counts (2 Dec, the owner):** a Cuba Libre is "Cuba Libre", never "Rum and Coke" (what's in
+  it isn't its name).
 
 ## 5. Don't Say the Same as Me (Say lists)
 
@@ -167,6 +169,8 @@ the phone ("switches app or tab") does "app" stay.
 - **Guess the Map**: a source in the notes; the year in the title when membership changes; labels readable on a
   phone (`fs` on the map, `callout` to put a label on its country); every map has test answers in
   `party/scripts/check-maps.mjs`; a region far from the world view gets its own view (Asia: `scripts/geo-view.mjs`).
+  Few colours, so it can be guessed (2 Dec, the owner): the death penalty map went from four to two (still carried
+  out / abolished in law or in practice).
 - **Guess the Airport**: only **real routes** (the airline really flies there from that airport; no MEA to
   Amsterdam); local-language words checked; the city names on the board in the board's language; notes explain
   the clue (airline, language, the missing hub). Accept the city spellings people use (Lisboa, New Delhi). The city

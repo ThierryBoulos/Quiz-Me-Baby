@@ -51,6 +51,7 @@ import { ReactLayer } from "../Reactions";
 import { reactScreenMany } from "@/lib/react";
 import { LeaderboardTv, useLeaderboard } from "../Leaderboard";
 import { withThemes } from "../gameCheers";
+import { useLabelRoom } from "../chartRoom";
 
 /* a mini-game's reveal: no drumroll, so its pieces land straight away (the same moves, a shorter beat) */
 const QUICK = { ["--beat" as string]: ".15s" };
@@ -373,8 +374,11 @@ function NightChartMany({ pub }: { pub: PubMany }) {
   const lab = T.map((_, t) => t).sort((a, b) => T[b].score - T[a].score || a - b), at: Record<number, number> = {};
   let last = -Infinity; for (const t of lab) { const v = Math.max(y(L[n - 1][t]), last + 22); at[t] = v; last = v; }
   const over = last - (B + 6); if (over > 0) for (const t of lab) at[t] -= over;
+  /* (the labels' room, measured: the chart as wide as it is drawn, so it sits centred: components/chartRoom.ts) */
+  const label = (t: number) => `${place[t]}. ${T[t].name.length > 22 ? T[t].name.slice(0, 21) + "…" : T[t].name}  ${T[t].score}`;
+  const [labRef, labW] = useLabelRoom(lab.map(label)), VW = W + 20 + labW + 4;
   return (
-    <svg className="night-chart shrink-0" viewBox={`0 0 ${W + 360} ${H}`} width={W + 360} height={H} aria-label={"The scores through the night: " + lab.map((t) => `${T[t].name} ${T[t].score}`).join(", ")}>
+    <svg className="night-chart shrink-0" viewBox={`0 0 ${VW} ${H}`} width={VW} height={H} aria-label={"The scores through the night: " + lab.map((t) => `${T[t].name} ${T[t].score}`).join(", ")}>
       <line x1={0} y1={B} x2={W} y2={B} stroke="rgba(255,255,255,.14)" strokeWidth={2} />
       {L.map((_, i) => i > 0 && <line key={i} x1={x(i)} y1={PAD} x2={x(i)} y2={B} stroke="rgba(255,255,255,.06)" strokeWidth={1} />)}
       {/* each game under its own stretch of the chart, on as many lines as it needs to fit (up to three) */}
@@ -383,10 +387,10 @@ function NightChartMany({ pub }: { pub: PubMany }) {
         <text key={"g" + i} x={two && i === 0 ? 0 : cx} y={B + 18 + (low ? 43 : 0)} textAnchor={two && i === 0 ? "start" : "middle"} fill="rgba(185,192,222,.75)" fontSize={n > 6 ? 12 : 14} fontWeight={700} letterSpacing=".1em">
           {L2.map((l, j) => <tspan key={j} x={two && i === 0 ? 0 : cx} dy={j ? (n > 6 ? 13 : 15) : 0}>{l}</tspan>)}</text>); })}
       {T.map((t, i) => <polyline key={i} points={L.map((row, j) => `${x(j).toFixed(1)},${y(row[i]).toFixed(1)}`).join(" ")} fill="none" stroke={t.color} strokeWidth={4} strokeLinejoin="round" strokeLinecap="round" pathLength={1} className="chart-line" style={{ animationDelay: i * 0.12 + "s" }} />)}
-      {lab.map((t) => (
+      <g ref={labRef}>{lab.map((t) => (
         <g key={"l" + t}>
           <line x1={W} y1={y(L[n - 1][t])} x2={W + 14} y2={at[t]} stroke={T[t].color} strokeWidth={1.5} opacity={0.6} />
-          <text x={W + 20} y={at[t] + 6} fill={T[t].color} fontSize={17} fontWeight={800}>{place[t]}. {T[t].name.length > 22 ? T[t].name.slice(0, 21) + "…" : T[t].name}  {T[t].score}</text>
-        </g>))}
+          <text x={W + 20} y={at[t] + 6} fill={T[t].color} fontSize={17} fontWeight={800}>{label(t)}</text>
+        </g>))}</g>
     </svg>);
 }
