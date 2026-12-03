@@ -34,6 +34,10 @@ bank is `bank/bank.js`; the maps are drawn by `bank/maps.js` (`node scripts/expo
   owner):** each game's result is a full animated mascot scene, cinematic, with the detail of the Cocktail or Dish
   bar; one file that plays under the header or full screen with only the score boxes on top; nothing in front of a
   mascot in its own colour; **8 seconds at most** (the owner, for Secret Stakes: "have this as a rule as well").
+- **Working lean (3 Dec, the owner: "going forward we do 1 game at a time so that we spend less token and make it
+  faster").** One game at a time, never several builds in parallel. Recordings for the owner: 3 only, the TV with 2
+  teams, the TV with 8 teams, and 1 phone. New sounds: one take, not three. Small feedback (add, remove, reorder):
+  show a screenshot, not a recording, about 5 minutes per comment. The six-setups checks still apply.
 - **Writing or changing content?** Read `docs/CONTENT-RULES.md` first and follow it; add the owner's new rulings
   there.
 - **Showing the owner new content**: never a summary or table. Each item numbered and written out exactly: question,

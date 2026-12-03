@@ -123,26 +123,6 @@ export function useFlyingPoints(root: RefObject<HTMLDivElement | null>, pub: Pub
   return shown;
 }
 
-/* "Lead change": when the team ahead changes (on the scores as shown, so once the points have landed), a band
-   in the new leader's colour sweeps across, with the whoosh. A tied score doesn't count as a change. */
-/* lift: a little higher, over the last line of a summary (on an answer the "+2" sits just above, so it stays low) */
-export function LeadBanner({ shown, names, sound, lift }: { shown: Two<number>; names: [string, string]; sound: boolean; lift?: boolean }) {
-  const lead = shown[0] > shown[1] ? 0 : shown[1] > shown[0] ? 1 : null;
-  const prev = useRef<0 | 1 | null>(null);
-  const [b, setB] = useState<{ t: 0 | 1; id: number } | null>(null);
-  useEffect(() => {
-    if (lead == null) return;
-    if (prev.current != null && prev.current !== lead) { setB({ t: lead, id: Date.now() }); if (sound) playSound("whoosh", 0.45); }   // (half a second on: the points' chime lands at the same instant, 2 Dec)
-    prev.current = lead;
-  }, [lead, sound]);
-  useEffect(() => { if (!b) return; const x = setTimeout(() => setB(null), 1900); return () => clearTimeout(x); }, [b]);
-  if (!b) return null;
-  return (
-    <div key={b.id} className={"lead-banner " + (b.t ? "b" : "a") + (lift ? " lift" : "")} role="status" aria-live="polite">
-      <span>Lead change</span><b><bdi>{names[b.t]}</bdi></b>
-    </div>);
-}
-
 /* The winner's name on the end sign (both setups): one line, as big as it can be (150 px; 64 once the recap is up)
    with room to spare inside the sign, however long the name (11 Nov, the owner: it barely fitted). Measured at 100 px
    on a hidden copy, so the size never reads mid-transition. */

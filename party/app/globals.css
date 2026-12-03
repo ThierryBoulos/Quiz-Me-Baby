@@ -525,15 +525,6 @@ html[data-motion="off"] .confetti { display: none; }
 /* the last ten seconds: the number jumps on each tick */
 .tick-pop { animation: tickPop .35s var(--ease); }
 @keyframes tickPop { 0% { transform: scale(1.32); } 100% { transform: none; } }
-/* "Lead change" (Classic's band), along the bottom of the TV: clear of the answer and its "+2" */
-.lead-banner { position: absolute; z-index: 70; left: -40px; right: -40px; bottom: 0; display: flex; flex-direction: column; align-items: center; gap: 0; padding: 10px 16px 12px;
-  pointer-events: none; text-transform: uppercase; font-family: var(--font-display); animation: leadIn 1.9s var(--ease) both; }
-.lead-banner.a { background: linear-gradient(90deg, transparent, rgba(49,201,247,.93) 20%, rgba(49,201,247,.93) 80%, transparent); }
-.lead-banner.b { background: linear-gradient(90deg, transparent, rgba(255,77,130,.93) 20%, rgba(255,77,130,.93) 80%, transparent); }
-.lead-banner span { font-size: 20px; letter-spacing: .3em; color: #0B1030; }
-.lead-banner b { font-weight: 400; font-size: 64px; line-height: 1; color: #fff; text-shadow: 0 4px 18px rgba(0,0,0,.35); }
-@keyframes leadIn { 0% { opacity: 0; transform: translateX(-60%) skewX(-12deg); } 15% { opacity: 1; transform: none; } 82% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateX(60%) skewX(-12deg); } }
-.lead-banner.lift { bottom: 30px; }
 /* the winner: a beat after "The winner", the name slams down (bigger than a title), a flash and two shockwaves
    in the team's colour, and the confetti bursts on the impact */
 .win-slam { animation: winSlam 1s var(--ease) both; animation-delay: .55s; text-shadow: 0 0 40px color-mix(in srgb, currentColor 55%, transparent); }
@@ -715,7 +706,7 @@ html[data-motion="off"] .watch-tv svg { animation: none; }
 /* the night's dots: one fills in as its round or game ends */
 .pip.done { animation: pipDone .6s var(--ease); }
 @keyframes pipDone { 0% { transform: scale(1.9); background: var(--color-gold); } 100% { transform: none; } }
-html[data-motion="off"] .steal-beam, html[data-motion="off"] .lead-banner, html[data-motion="off"] .roll-ring, html[data-motion="off"] .win-ring, html[data-motion="off"] .win-flash, html[data-motion="off"] .ruler-band { display: none; }
+html[data-motion="off"] .steal-beam, html[data-motion="off"] .roll-ring, html[data-motion="off"] .win-ring, html[data-motion="off"] .win-flash, html[data-motion="off"] .ruler-band { display: none; }
 
 /* ---- phase 6 (29 Oct): the glow between questions, the flame, the chart ---- */
 /* (past the game's 16:9 frame on every side, so on a screen of another shape, a 16:10 laptop, it has no edge and no
