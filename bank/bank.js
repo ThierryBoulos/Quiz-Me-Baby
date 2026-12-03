@@ -21,7 +21,7 @@ function hash(str){ let h = 5381; for(let i=0;i<str.length;i++) h = ((h<<5)+h+st
    trap: copying the file to another laptop resets the timestamp, so a build
    from months ago would announce itself as updated today.
    ========================================================================== */
-const BUILD = { v:'3.78', date:'2 Dec 2026', author:'Thierry Boulos', year:2026 };
+const BUILD = { v:'3.79', date:'3 Dec 2026', author:'Thierry Boulos', year:2026 };
 
 /* ==========================================================================
    1. SEED QUESTION BANK
@@ -2587,7 +2587,7 @@ const DISHES = /*DISHES-DATA*/[
   ["ceviche", "Ceviche", "d-hard", "https://www.bbcgoodfood.com/recipes/ceviche", ["Good pinch — Caster sugar", "2 tbsp — Extra-virgin olive oil", "Handful — Pitted green olives", "2-3 — Tomatoes", "1 — Red onion", "2-3 — Green chillies", "Bunch — Coriander", "Juice of 8, 250 ml (9 fl oz) — Limes", "500 g (1 lb 2 oz) — Raw firm white fish fillets (haddock, halibut or pollack)"]],
   ["cheese-fondue", "Cheese fondue", "d-medium", "https://www.bbcgoodfood.com/recipes/classic-cheese-fondue", ["1 clove, halved — Garlic", "1 tbsp (15 ml) — Lemon juice", "2 tsp — Cornflour", "1 tbsp (15 ml) — Kirsch or schnapps", "200 ml (7 fl oz) — Dry white wine", "To serve — Crusty bread, boiled new potatoes, cornichons", "200 g (7 oz) — Emmental, grated", "200 g (7 oz) — Comté or Gruyère, grated"]],
   ["pizza-margherita", "Pizza Margherita", "d-easy", "https://www.bbcgoodfood.com/recipes/pizza-margherita-4-easy-steps", ["1 tsp — Instant yeast","300 g (10½ oz) — Strong bread flour","1 — Garlic clove, crushed","Handful — Grated or shaved parmesan","Handful — Cherry tomatoes, halved","100 ml (3½ fl oz) — Passata","Handful — Fresh basil leaves","125 g (4½ oz) ball — Mozzarella, sliced"]],
-  ["falafel", "Falafel", "d-easy", "https://www.bbcgoodfood.com/recipes/the-best-falafel", ["1 tsp — Bicarbonate of soda","2 tsp — Ground cumin","4 — Garlic cloves","½ bunch + ¾ bunch — Parsley & fresh coriander","50 g (1¾ oz) — Sesame seeds (plus more for coating)","To serve — Arabic bread, tomatoes, pickled turnips, fresh mint and tahini (tarator) sauce","100 g (3½ oz) — Dried split broad beans, soaked overnight","200 g (7 oz) — Dried chickpeas, soaked overnight, blitzed, shaped into balls and deep-fried"]],
+  ["falafel", "Falafel", "d-easy", "https://www.bbcgoodfood.com/recipes/the-best-falafel", ["1 tsp — Bicarbonate of soda","2 tsp — Ground cumin","4 — Garlic cloves","½ bunch + ¾ bunch — Parsley & fresh coriander","50 g (1¾ oz) — Sesame seeds (plus more for coating)","100 g (3½ oz) — Dried split broad beans, soaked overnight","200 g (7 oz) — Dried chickpeas, soaked overnight, blitzed, shaped into balls and deep-fried"]],
   ["chocolate-mousse", "Chocolate mousse", "d-easy", "https://www.bbcgoodfood.com/recipes/mousse-au-chocolat", ["To serve — Crisp biscuits, such as langues de chat","For dusting — Icing sugar","2 tbsp — Brandy","50 g (1¾ oz) — Golden caster sugar","100 ml (3½ fl oz) — Whipping cream, whipped","3 large — Egg whites, whisked to stiff peaks","200 g (7 oz) bar — Best bitter dark chocolate, melted, folded through and chilled in little cups"]],
   ["california-roll", "California roll", "d-easy", "https://www.justonecookbook.com/california-roll/", ["½ — Lemon (squeezed over the avocado)","4 tbsp — Toasted white sesame seeds","1 tbsp — Japanese Kewpie mayonnaise","2 — Japanese or Persian cucumbers, in thin strips","6 cups (≈ 880 g) — Seasoned sushi rice","4 sheets — Nori, halved, rice on the outside","1 large — Avocado","5 oz (≈ 140 g) — Real or imitation crabmeat"]],
   ["spaghetti-bolognese", "Spaghetti bolognese", "d-easy", "https://www.bbcgoodfood.com/recipes/best-spaghetti-bolognese-recipe", ["2 fresh — Bay leaves","2–3 sprigs — Rosemary, leaves finely chopped","125 ml (4 fl oz) — Red wine","2 each — Onions, carrots and celery sticks, finely chopped","4 rashers — Smoked streaky bacon, finely chopped","2 × 400 g (14 oz) tins — Plum tomatoes","500 g (1 lb 2 oz) — Beef mince","400 g (14 oz) — Spaghetti"]],
@@ -3463,7 +3463,7 @@ function buildSeedBank(party){
    this browser has never seen get merged in — without touching anything the
    host imported or wrote themselves, and without resurrecting ones they deleted.
    -------------------------------------------------------------------------- */
-const SEED_VERSION = 75;   // bumped when the built-in bank changes
+const SEED_VERSION = 76;   // bumped when the built-in bank changes
 
 /* Never on the same night (the owner's picks, 5 Nov content review 2.6): one gives another away, or both ask the
    same fact, or the same answer comes up too often. By id (a question's id is its wording: change a question here and

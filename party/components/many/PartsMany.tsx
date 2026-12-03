@@ -227,7 +227,7 @@ function rules(pub: PubMany): (string | { text: string; warn?: boolean })[] {
   const pay = `The game's places add to the night: ${PLACE_PTS.slice(0, k).map((p, i) => `${place(i + 1)} ${p}`).join(", ")}. Score nothing, add ${PLACE_PTS[k - 1]}.`;
   const fast = `Fastest right answer first: ${per}`;
   /* (the buzzer games up to 4 teams, typed from 5: 29 Nov, the owner) */
-  const bz = buzzGame(g.key, k), buzzRule = { text: BUZZ_RULE(pub.introType ?? 10), warn: true };
+  const bz = buzzGame(g.key, k), buzzRule = { text: BUZZ_RULE(pub.introType ?? 10, true), warn: true };
   switch (g.key) {
     case "majority": return [...MAJ.rules(n, pub.introSecs), MAJ.ruleMany, pay];
     /* the round's themes are in the gold band above ("4 questions – Science & Music"), not said again here (the owner, 31 Oct) */
@@ -242,7 +242,7 @@ function rules(pub: PubMany): (string | { text: string; warn?: boolean })[] {
     case "dish": return bz ? [DISH.rule1Buzz(pub.introSecs), buzzRule, buzzPts("dish", k), pay] : [DISH.rule1(pub.introSecs), fast, pay];
     /* What Do You See? (12 Nov, the owner): scored as the Cocktail or Dish is here */
     /* (12 Nov, the owner: a buzzer, said out loud and typed; one team gets a picture, and scores what a 1st place does) */
-    case "see": return bz ? [SEE_RULE1, { text: SEE_RULE2, warn: true },   // (the same words and the same red in every setup: 23 Nov, the owner)
+    case "see": return bz ? [SEE_RULE1, { text: SEE_RULE2(true), warn: true },   // (the same words and the same red in every setup: 23 Nov, the owner)
       buzzPts("see", k), pay] : [SEE_RULE1, SEE_TYPED, fast, pay];
     /* Russian Roulette (9 Nov, the owner): one barrel, every team spins at once */
     /* (shorter; the bullet is no secret now: everyone sees who drew it once the barrel stops, 11 Nov, the owner) */

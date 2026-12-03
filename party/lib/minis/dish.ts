@@ -2,6 +2,7 @@
    with 2 teams a buzzer (the first captain to buzz answers, the first right takes the recipe); with 3 to 8 every
    captain has one guess, the faster right the more points. The screens are in components/DishGame.tsx. */
 import { DISH_STEP } from "../game";
+import { BUZZ_RULE } from "../see";
 
 export const DISH = {
   title: "Guess the Cocktail or Dish",
@@ -10,7 +11,7 @@ export const DISH = {
   rule1: (secs?: number) => `The ingredients come up one at a time, a new one every ${secs ?? DISH_STEP} seconds. Captains have one guess to name the cocktail or dish.`,
   /* 2 teams' rules: the buzzer, then the short form (as Flag's) */
   /* (anyone on the team buzzes, and says it out loud: 29 Nov, the owner) */
-  rulesTwo: (typeSecs: number, n: number, pts: string) => [`Know it? Hit BUZZ: anyone on the team can. The clock stops, and you have ${typeSecs} seconds to say it out loud while your captain types it.`,
+  rulesTwo: (typeSecs: number, n: number, pts: string, host: boolean) => [BUZZ_RULE(typeSecs, host),
     "The fastest right guess takes it: +1. Wrong, and you're out of that one. Nobody? Nobody.", `Best of ${n} takes ${pts}. Tied? One more recipe, or a point each.`],
   /* the buzzer (2 to 4 teams: 29 Nov, the owner): anyone on the team buzzes, the captain types it */
   rule1Buzz: (secs?: number) => `The ingredients come up one at a time, a new one every ${secs ?? DISH_STEP} seconds: which cocktail or dish?`,

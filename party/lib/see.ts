@@ -79,7 +79,10 @@ export const SEE_SETUP = "12 pictures: a face, a logo or a close-up, getting cle
 /* ...typed, 5 to 8 teams (29 Nov, the owner), in the words of the Airport's line */
 export const SEE_SETUP_TYPED = "12 pictures: a face, a logo or a close-up, getting clearer. Captains type one guess; the fastest right answer scores most.";
 export const SEE_RULE1 = "A picture goes up, blurred or zoomed right in, and gets clearer as the clock runs: a famous face, a logo, or a close-up.";
-export const SEE_RULE2 = "Know it? Hit BUZZ: anyone on the team can. The picture stops, and you have 10 seconds to say it out loud while your captain types it.";
+/* (with a host, "or your captain types it": the host hears it, so the captain types only if need be; no host, said
+   and typed as before: 3 Dec, the owner) */
+export const buzzSay = (host: boolean) => host ? "say it out loud, or your captain types it." : "say it out loud while your captain types it.";
+export const SEE_RULE2 = (host: boolean) => `Know it? Hit BUZZ: anyone on the team can. The picture stops, and you have 10 seconds to ${buzzSay(host)}`;
 /* the fact behind a picture: only for famous faces and logos, never for a close-up (food, objects, animals), and never
    on the host's phone (23 Nov, the owner) */
 export const seeNotes = (q: { kind?: string; notes?: unknown } | null | undefined) => (q && (q.kind === "face" || q.kind === "logo") && q.notes ? String(q.notes) : undefined);
@@ -96,7 +99,7 @@ export const buzzGame = (key: string | null | undefined, teams: number) => !!key
 export const BUZZ_ONE: Record<string, string> = { see: "picture", dish: "one", airport: "board" };
 export const outOf = (key: string) => `out of this ${BUZZ_ONE[key] ?? "one"}`;
 /* the rules' words for the Cocktail or Dish and the Airport's buzzer (What Do You See?'s own: SEE_RULE2, every setup) */
-export const BUZZ_RULE = (typeSecs: number) => `Know it? Hit BUZZ: anyone on the team can. The clock stops, and you have ${typeSecs} seconds to say it out loud while your captain types it.`;
+export const BUZZ_RULE = (typeSecs: number, host: boolean) => `Know it? Hit BUZZ: anyone on the team can. The clock stops, and you have ${typeSecs} seconds to ${buzzSay(host)}`;
 /* ...with 3 or 4 teams: the first right buzz scores what a 1st place does */
 export const buzzPts = (key: string, k: number) => `Right, and you score ${k} points. Wrong, and you're ${outOf(key)}: the clock goes on and another team can buzz.`;
 /* What Do You See? typed, 5 to 8 teams: one guess each (as the Cocktail or Dish) */

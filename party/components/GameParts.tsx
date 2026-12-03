@@ -470,7 +470,7 @@ function rules(pub: Pub): { text: string; warn?: boolean }[] {
     case "see": return [
       /* (rule 1 as with 3 to 8 teams, "as the clock runs"; rule 4 short: 23 Nov, the owner) */
       { text: SEE_RULE1 },
-      { text: SEE_RULE2, warn: true },
+      { text: SEE_RULE2(host), warn: true },
       { text: "Right, and the picture is yours. Wrong, and you're out of this picture: the clock goes on and the other team can buzz." },
       /* (12 pictures in every setup; tied teams: the faster buzzer wins, the owner, 12 Nov) */
       { text: `${n} pictures: the most takes ${pts}. Tied? The team that buzzed faster wins.` }];
@@ -489,7 +489,7 @@ function rules(pub: Pub): { text: string; warn?: boolean }[] {
       /* (short, the same with or without a host, rule 1 as with 3 to 8: 23 Nov; the city always counts, no rule for
          it: 24 Nov, the owner) */
       /* (a buzzer, as What Do You See?: 29 Nov, the owner) */
-      { text: AIRPORT.rule1Buzz(t?.airport) }, { text: BUZZ_RULE(t?.dishType ?? T_DISH_TYPE), warn: true }, ...AIRPORT.rulesTwoBuzz(n, pts).map((text) => ({ text }))];
+      { text: AIRPORT.rule1Buzz(t?.airport) }, { text: BUZZ_RULE(t?.dishType ?? T_DISH_TYPE, host), warn: true }, ...AIRPORT.rulesTwoBuzz(n, pts).map((text) => ({ text }))];
     /* (the first three the same in every setup, the owner's words: 25 Nov) */
     case "majority": return [...MAJ.rules(n, t?.majority), { text: MAJ.ruleTwo(pts) }];
     /* Russian Roulette (9 Nov, the owner): one barrel, both captains at once, one bullet in the whole game */
@@ -504,7 +504,7 @@ function rules(pub: Pub): { text: string; warn?: boolean }[] {
     case "stakes": return skRules(n, pub.stakes?.unit ?? 1, t?.stakesPick ?? 20, t?.stakesQ ?? 45);   // (one card, every setup: components/Stakes.tsx)
     case "dish": return [
       /* (rule 1 the same in every setup; the buzzer, then the short form: 24 Nov, the owner) */
-      { text: DISH.rule1(t?.dishStep) }, ...DISH.rulesTwo(t?.dishType ?? T_DISH_TYPE, n, pts).map((text) => ({ text }))];
+      { text: DISH.rule1(t?.dishStep) }, ...DISH.rulesTwo(t?.dishType ?? T_DISH_TYPE, n, pts, host).map((text) => ({ text }))];
     case "battle": return [
       { text: "Captains only. The room says nothing, and that means nothing.", warn: true },
       { text: `${n} questions each, ${host ? `${sec(t?.battleHost, T_BATTLE_HOST)} a shot, out loud` : `${sec(t?.battleTyped, T_BATTLE_TYPED)} a shot, typed on the phone`}. ${poss(pub.teams[0].name)} captain goes first.` },
@@ -552,7 +552,7 @@ export const suddenLines = (pub: Pub) => {
   const T = pub.teams;
   /* (with a host, the buzzer, in the buzzer games' words: 2 Dec, the owner; no host, typed as before) */
   if (pub.mode === "host") return [`${T[0].name} and ${T[1].name} are tied on ${T[0].score}.`,
-    "One question at a time. The first right answer wins the night.", BUZZ_RULE(pub.timers?.dishType ?? 10),
+    "One question at a time. The first right answer wins the night.", BUZZ_RULE(pub.timers?.dishType ?? 10, true),
     "Wrong, and you're out of that question. Nobody right? Another question.", "The host starts it."];
   return [`${T[0].name} and ${T[1].name} are tied on ${T[0].score}.`,
     "One question at a time, captains only. Type your answer and send it: the first right answer wins the night.",
