@@ -2209,6 +2209,195 @@
    "picked": "c"
   },
   {
+   "id": "s-cannon",
+   "name": "Confetti cannons",
+   "when": "Standard Trivia's result, the game-show studio: the confetti cannons fire as the winner hits its buzzer.",
+   "group": "Inside the mini-games",
+   "kind": "effect",
+   "replaces": "new",
+   "seconds": 1.2,
+   "options": [
+    {
+     "k": "a",
+     "make": "Two confetti cannons firing at once, a punchy pneumatic pop and a shower of paper confetti fluttering down, festive, about 1 second",
+     "file": "party/public/sounds/s-cannon.a.mp3",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-03 13:23",
+       "make": "Two confetti cannons firing at once, a punchy pneumatic pop and a shower of paper confetti fluttering down, festive, about 1 second",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.2,
+       "credits": 12
+      }
+     ],
+     "status": "made"
+    },
+    {
+     "k": "b",
+     "make": "Two confetti cannons firing at once, a punchy pneumatic pop and a shower of paper confetti fluttering down, festive, about 1 second",
+     "file": "party/public/sounds/s-cannon.b.mp3",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-03 13:23",
+       "make": "Two confetti cannons firing at once, a punchy pneumatic pop and a shower of paper confetti fluttering down, festive, about 1 second",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.41,
+       "credits": 12
+      }
+     ],
+     "status": "made"
+    },
+    {
+     "k": "c",
+     "make": "Two confetti cannons firing at once, a punchy pneumatic pop and a shower of paper confetti fluttering down, festive, about 1 second",
+     "file": "party/public/sounds/s-cannon.c.mp3",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-03 13:23",
+       "make": "Two confetti cannons firing at once, a punchy pneumatic pop and a shower of paper confetti fluttering down, festive, about 1 second",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.1,
+       "credits": 12
+      }
+     ],
+     "status": "made"
+    }
+   ],
+   "picked": "c"
+  },
+  {
+   "id": "s-counter",
+   "name": "The podiums' counters",
+   "when": "Standard Trivia's result, the game-show studio: the podiums' displays roll up to each team's points.",
+   "group": "Inside the mini-games",
+   "kind": "effect",
+   "replaces": "new",
+   "seconds": 1.6,
+   "options": [
+    {
+     "k": "a",
+     "make": "Mechanical game-show score counter rolling up quickly, rapid soft clicks ending in a bright ding, about 1.5 seconds",
+     "file": "party/public/sounds/s-counter.a.mp3",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-03 13:23",
+       "make": "Mechanical game-show score counter rolling up quickly, rapid soft clicks ending in a bright ding, about 1.5 seconds",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.7,
+       "credits": 16
+      }
+     ],
+     "status": "made"
+    },
+    {
+     "k": "b",
+     "make": "Mechanical game-show score counter rolling up quickly, rapid soft clicks ending in a bright ding, about 1.5 seconds",
+     "file": "party/public/sounds/s-counter.b.mp3",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-03 13:23",
+       "make": "Mechanical game-show score counter rolling up quickly, rapid soft clicks ending in a bright ding, about 1.5 seconds",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.2,
+       "credits": 16
+      }
+     ],
+     "status": "made"
+    },
+    {
+     "k": "c",
+     "make": "Mechanical game-show score counter rolling up quickly, rapid soft clicks ending in a bright ding, about 1.5 seconds",
+     "file": "party/public/sounds/s-counter.c.mp3",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-03 13:23",
+       "make": "Mechanical game-show score counter rolling up quickly, rapid soft clicks ending in a bright ding, about 1.5 seconds",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 1.8,
+       "credits": 16
+      }
+     ],
+     "status": "made"
+    }
+   ],
+   "picked": "a"
+  },
+  {
+   "id": "a-studio",
+   "name": "The studio audience",
+   "when": "Standard Trivia's result, the game-show studio: the studio audience under it, faded in and out.",
+   "group": "Inside the mini-games",
+   "kind": "effect",
+   "replaces": "new",
+   "seconds": 10,
+   "options": [
+    {
+     "k": "a",
+     "make": "TV game-show studio audience, excited murmuring and a few whoops, warm and lively, seamless loop, about 8 seconds",
+     "file": "party/public/sounds/a-studio.a.mp3",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-03 13:23",
+       "make": "TV game-show studio audience, excited murmuring and a few whoops, warm and lively, seamless loop, about 8 seconds",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 10.19,
+       "credits": 100
+      }
+     ],
+     "status": "made"
+    },
+    {
+     "k": "b",
+     "make": "TV game-show studio audience, excited murmuring and a few whoops, warm and lively, seamless loop, about 8 seconds",
+     "file": "party/public/sounds/a-studio.b.mp3",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-03 13:24",
+       "make": "TV game-show studio audience, excited murmuring and a few whoops, warm and lively, seamless loop, about 8 seconds",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 10.19,
+       "credits": 100
+      }
+     ],
+     "status": "made"
+    },
+    {
+     "k": "c",
+     "make": "TV game-show studio audience, excited murmuring and a few whoops, warm and lively, seamless loop, about 8 seconds",
+     "file": "party/public/sounds/a-studio.c.mp3",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-03 13:24",
+       "make": "TV game-show studio audience, excited murmuring and a few whoops, warm and lively, seamless loop, about 8 seconds",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 10.19,
+       "credits": 100
+      }
+     ],
+     "status": "made"
+    }
+   ],
+   "picked": "b"
+  },
+  {
    "id": "s-trumpet",
    "name": "The truth",
    "when": "Fool Me Twice: the truth's card, in gold.",

@@ -32,6 +32,8 @@ import { RouletteTv } from "../Roulette";
 import { StakesTv } from "../Stakes";
 import { StakesTableTv, stakesOfMany } from "../StakesTable";
 import { HighNoonTv, highNoonOfMany } from "../HighNoon";
+import { QuizShowTv, quizOfMany } from "../QuizShow";
+import { qzsPlan } from "@/lib/quizShow";
 import { FoolResult, FoolTv } from "../Fool";
 import { BuzzLine, SeeCredit, SeePicture, SeeTv, seeWho } from "../See";
 import { outOf } from "@/lib/see";
@@ -44,7 +46,7 @@ import { PinRevealTv, PinTv } from "../Pin";
 import { FlagTv } from "../Flag";
 import { answerLast, SentLine, TeamCalls } from "../TeamCalls";
 import { ComebackIntro, ComebackQTv, ComebackResult, ComebackRevealTv } from "../Comeback";
-import { BallotsMany, BarsMany, PilesMany, WordsMany, BoardMany, BubblesMany, byDistance, DartboardMany, FlapsMany, GlassesMany, LecternsMany, PinsMapMany, finalCols, HudMany, IntroMany, kmOf, leader, paid, RowsMany, takes, resultDone } from "./PartsMany";
+import { BallotsMany, BarsMany, PilesMany, WordsMany, BoardMany, BubblesMany, byDistance, DartboardMany, FlapsMany, GlassesMany, PinsMapMany, finalCols, HudMany, IntroMany, kmOf, leader, paid, RowsMany, takes, resultDone } from "./PartsMany";
 import { MomentLayer } from "../Moments";
 import { DishBarTv, dishOfMany } from "../DishBar";
 import { FlagNightTv, flagOfMany } from "../FlagNight";
@@ -113,7 +115,7 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
         : pub.screen === "summary" && pub.summary ? shownTeams(pub).filter((t) => pub.summary!.places?.[t.i] === 1)
         /* (the night's end: no march, the winner's moment has had its celebration: 30 Nov, the owner) */
         : []).map((t) => ({ t: t.i, kind: mascotOf(picks, t.i), color: t.color }))}
-        on={!pub.intro && !pub.paused && !fs && ["reveal", "summary", "final"].includes(pub.screen)} big={pub.screen !== "reveal"} first={4600} key={"walk" + pub.screen + (g?.key ?? "") + (g?.leg ?? "")} />
+        on={!pub.intro && !pub.paused && !fs && ["reveal", "summary", "final"].includes(pub.screen)} big={pub.screen !== "reveal"} first={g?.key === "quiz" && pub.screen === "summary" ? Math.round(qzsPlan(pub.teams.length).end * 1000) + 400 : 4600} key={"walk" + pub.screen + (g?.key ?? "") + (g?.leg ?? "")} />
       {/* (the owner's pick, 29 Nov: each team's "+N" flies up to its number in "This game" with its mascot riding it) */}
       <RideChips id={"rc" + pub.screen + (g?.key ?? "") + (pub.qid ?? "")} on={!pub.paused && !pub.intro && pub.screen === "reveal" && !!g && g.key !== "stakes"}
         teams={shownTeams(pub).map((t) => ({ t: t.i, kind: mascotOf(picks, t.i), color: t.color }))} />
@@ -282,7 +284,10 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
         {/* a game's result: the board, and who it pays */}
         {/* (Russian Roulette's result: High Noon, under the header, its points flying into the header's totals: components/HighNoon.tsx, 3 Dec) */}
         {pub.screen === "summary" && g && g.key === "roulette" && highNoonOfMany(pub) && <HighNoonTv d={highNoonOfMany(pub)!} sound={sound} />}
-        {pub.screen === "summary" && g && g.key !== "stakes" && !(g.key === "roulette" && highNoonOfMany(pub)) && pub.summary && (<>
+        {/* (Standard Trivia's result: the game-show studio, under the header, its points flying into the header's totals:
+            components/QuizShow.tsx, 3 Dec) */}
+        {g && g.key === "quiz" && pub.screen === "summary" && quizOfMany(pub) && <QuizShowTv d={quizOfMany(pub)!} sound={sound} />}
+        {pub.screen === "summary" && g && g.key !== "stakes" && g.key !== "quiz" && !(g.key === "roulette" && highNoonOfMany(pub)) && pub.summary && (<>
           {/* five teams or more with the bars: a size smaller, so it all sits under the tracker */}
           {/* (one size for every game's result, every setup: 44, as with 2 teams: 23 Nov, the owner) */}
           <div className={"display leading-none slam " + (dense ? "text-40" : "text-44")} style={{ color: "var(--color-gold)" }}>{g.title}</div>
@@ -299,7 +304,6 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
             : g.key === "dish" && dishOfMany(pub) ? <DishBarTv d={dishOfMany(pub)!} sound={sound} />
             : g.key === "dish" ? <GlassesMany pub={pub} sound={sound} />
             : g.key === "say" ? (pub.summary.words ? <WordsMany pub={pub} /> : <BubblesMany pub={pub} />)
-            : g.key === "quiz" ? <LecternsMany pub={pub} />
             : g.key === "comeback" && pub.comeback ? <ComebackResult teams={T.map((t) => ({ name: t.name, color: t.color }))} c={pub.comeback} tv />
             /* Fool Me Twice: the lie detector, and its four awards (16 Nov, the owner's pick) */
             : g.key === "fool" && pub.summary.fool ? <FoolResult teams={T.map((t) => ({ name: t.name, color: t.color }))} sum={pub.summary.fool} pts={pub.summary.pts} places={pub.summary.places} award={pub.summary.award} />

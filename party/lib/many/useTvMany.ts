@@ -280,7 +280,8 @@ export function useTvMany(code: string, isTv: boolean, room: Room | null, member
            left a reveal, on the next question, is left out: the reveal it was about has gone) */
         if (s.screen === "reveal") playSound("drumroll");
         /* (nor Guess the Flag's: its medal night's own sounds, components/FlagNight.tsx, 3 Dec) */
-        else if (s.screen === "summary" && miniOf(s)?.key !== "dish" && miniOf(s)?.key !== "flag" && miniOf(s)?.key !== "roulette") playSound("win");   // (Russian Roulette's: High Noon's own, components/HighNoon.tsx, 3 Dec)
+        /* (Standard Trivia's result is its game-show studio, with its own fanfare at its buzzer: components/QuizShow.tsx, 3 Dec) */
+        else if (s.screen === "summary" && miniOf(s)?.key !== "dish" && miniOf(s)?.key !== "flag" && miniOf(s)?.key !== "roulette" && miniOf(s)?.key !== "quiz") playSound("win");   // (Russian Roulette's: High Noon's own, components/HighNoon.tsx, 3 Dec)
       }
       /* (Guess the Map's hint: the soft chime, as with 2 teams: 24 Nov, the owner) */
       if (h && h.screen === "q" && s.screen === "q" && s.mapHint && !h.hint) playSound("soft");

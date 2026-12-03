@@ -43,6 +43,7 @@ import { FlagNightPhone, FlagNightTv } from "@/components/FlagNight";
 import type { FlagNightData } from "@/lib/flagNight";
 import { HnWay, HighNoonPhone, HighNoonTv } from "@/components/HighNoon";
 import type { HighNoonData } from "@/lib/highNoon";
+import { QuizShowPhone, QuizShowTv, quizOfMany, quizOfTwo } from "@/components/QuizShow";
 import { Snd } from "@/lib/sound";
 import type { Pub } from "@/lib/game";
 import { AgreeCard } from "@/components/PhoneGame";
@@ -211,6 +212,16 @@ export default function Screens() {
     if (mode[0] === "fgsph") return <PhoneHead pub={hp}><FlagNightPhone d={d} hold={!run} under={!full} /></PhoneHead>;
     return <TvStage><div className="relative flex flex-col h-full">{k === 2 ? <Hud pub={hp as Pub} size="tv" code="ABCD" /> : <HudMany pub={hp as PubMany} size="tv" code="ABCD" />}</div>
       <FlagNightTv d={d} sound={mode.includes("snd")} hold={!run} under={!full} /></TvStage>;
+  }
+  /* (3 Dec) Standard Trivia's game-show studio, at the end of a round (2 teams) or of its rounds (3 to 8): qzs:k on the TV,
+     qzsph:k on a phone with no TV (Team A's); the widest names; :run, played (:snd, with its sounds); :full, the scene's
+     switch off (the whole screen, the header's score boxes on top) */
+  if (mode[0] === "qzs" || mode[0] === "qzsph") {
+    const k = Number(mode[1] || 2), run = mode.includes("run"), full = mode.includes("full"), hp = headPubQuiz(k);
+    const d = k === 2 ? quizOfTwo(hp as Pub)! : quizOfMany(hp as PubMany)!;
+    if (mode[0] === "qzsph") return <PhoneHead pub={hp}><QuizShowPhone d={d} hold={!run} under={!full} /></PhoneHead>;
+    return <TvStage><div className="relative flex flex-col h-full">{k === 2 ? <Hud pub={hp as Pub} size="tv" code="ABCD" /> : <HudMany pub={hp as PubMany} size="tv" code="ABCD" />}</div>
+      <QuizShowTv d={d} sound={mode.includes("snd")} hold={!run} under={!full} /></TvStage>;
   }
   /* (2 Dec) the Cocktail or Dish's cocktail bar, at its end: dish:k on the TV, dishph:k on a phone with no TV (Team A's);
      the widest names; :run, played */
@@ -437,6 +448,17 @@ function headPubRoulette(d: HighNoonData): Pub | PubMany {
   return { screen: "summary", step: 9, teams: d.teams.map((t) => ({ name: t.name, color: t.color, score: t.total })),
     game: { key: "roulette", title: "Russian Roulette", leg: 3, of: 3, wins: d.pts, pts: d.pts, index: 7, count: 8, keys: KEYS8 },
     summary: { wins: d.pts, pts: d.pts, places: d.places, award: d.award, spins: d.spins } } as unknown as PubMany;
+}
+/* (3 Dec) Standard Trivia's result for the game-show studio: 2 teams, a round's score (3 to 1); 3 to 8, its rounds'
+   result, two teams tied for second and two on 0 */
+function headPubQuiz(k: number): Pub | PubMany {
+  const name = (t: number) => (t % 2 ? "MMMMMMMMMMMM" : "WWWWWWWWWWWW");
+  if (k === 2) return { screen: "roundScore", step: 9, r: 1, N: 6, mode: "host", theme: null, teams: [{ name: name(0), score: 14 }, { name: name(1), score: 9 }], roundPts: [3, 1],
+    pips: Array.from({ length: 8 }, (_, i) => ({ kind: i % 2 ? "mini" : "std", state: i < 3 ? "done" : i === 3 ? "now" : "next" })) } as unknown as Pub;
+  const pts = [5, 4, 4, 3, 2, 2, 0, 0].slice(0, k), places = [1, 2, 2, 4, 5, 5, 7, 7].slice(0, k), award = [10, 7, 7, 5, 3, 3, 0, 0].slice(0, k), before = [48, 52, 41, 44, 37, 39, 30, 27];
+  return { screen: "summary", step: 9, teams: pts.map((_, t) => ({ name: name(t), color: MANY_COLORS[t], score: before[t] + award[t] })),
+    game: { key: "quiz", title: "Rounds 1 and 2", leg: 5, of: 5, wins: pts, pts, index: 1, count: 8, keys: KEYS8 },
+    summary: { wins: pts, pts, places, award } } as unknown as PubMany;
 }
 /* a phone with no TV, its own header on top as in a game (your name, the room, the scores bar; held sideways, the column on
    the left), the moment over the rest */

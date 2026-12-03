@@ -411,7 +411,8 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
            Dish's is its bar's, as its winner comes up (components/DishBar.tsx) */
         /* (nor Guess the Flag's, its medal night's own sounds: components/FlagNight.tsx, 3 Dec; a split for the host to call
            keeps the fanfare) */
-        else if ((/Summary$/.test(f.go) && f.go !== "dishSummary" && f.go !== "rouletteSummary" && !(f.go === "flagSummary" && !miniState(s.g, "flag")?.verdict?.needsHost)) || f.go === "roundScore") playSound("win");
+        /* (a round's score is now Standard Trivia's game-show studio, which plays its own fanfare at its buzzer: components/QuizShow.tsx, 3 Dec) */
+        else if (/Summary$/.test(f.go) && f.go !== "dishSummary" && f.go !== "rouletteSummary" && !(f.go === "flagSummary" && !miniState(s.g, "flag")?.verdict?.needsHost)) playSound("win");
         /* (Russian Roulette's too: High Noon plays its own as the places come up, components/HighNoon.tsx, 3 Dec) */
       }
       if (f.go) {

@@ -29,7 +29,9 @@ import { DishTv } from "./DishGame";
 import { answerLast, SentLine, TeamCalls, WrongAloud, type CallTeam } from "./TeamCalls";
 import { BEAT_MS, DECIDED, FLY_MS, flyAt, poss, possEnd, SD_MISS, showKm, TIE_SCREENS } from "@/lib/game";
 import { dishPlan } from "@/lib/dishBar";
-import { AuctionPaddles, BattleShields, RoundLecterns, TWO_LOOKS, TwoResult, twoDone } from "./TwoResults";
+import { AuctionPaddles, BattleShields, TWO_LOOKS, TwoResult, twoDone } from "./TwoResults";
+import { QuizShowTv, quizOfTwo } from "./QuizShow";
+import { qzsPlan } from "@/lib/quizShow";
 import { FoolResult, FoolTv } from "./Fool";
 import { foolDone } from "@/lib/fool";
 import { LeadBanner, useFlyingPoints, useScreenAt, useToastOn } from "./Motion";
@@ -171,7 +173,7 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
       {MASCOT_SCREENS.includes(pub.screen) && <MascotCorners colors={[MANY_COLORS[0], MANY_COLORS[1]]} moods={moods2(pub, revealed)} away={strolling} show={inPlay2(pub)} low={(pub.screen === "ask" || pub.screen === "steal") && !!pub.theme} />}
       <MascotParade game={withThemes(gameOf2(pub), pub)} walkers={winners.map((t) => ({ t, kind: t ? k1 : k0, color: MANY_COLORS[t] }))} side={winners.length === 1 && winners[0] === 1 ? "r" : "l"} on={winners.length > 0 && !pub.intro && !fs}
         big={/Summary$/.test(pub.screen) || pub.screen === "auctionResult" || pub.screen === "final"} onAway={(ts) => setStrolling(ts?.[0] ?? null)} key={"walk" + key}
-        first={pub.screen === "rouletteSummary" ? 4600 : undefined} /* (High Noon: once its places are up, as with 3 to 8 teams, 3 Dec) */ />
+        first={pub.screen === "roundScore" ? Math.round(qzsPlan(2).end * 1000) + 400 : pub.screen === "rouletteSummary" ? 4600 : undefined} /* (the studio and High Noon: once they end or their places are up, as with 3 to 8 teams, 3 Dec) */ />
       {/* the two mascots that ride the points up, drawn once out of sight (components/Motion.tsx ride) */}
       <span className="rider-tpl" aria-hidden>{([0, 1] as const).map((t) => <span key={t} data-rider={t}><Mascot kind={t ? k1 : k0} color={MANY_COLORS[t]} mood="right" size={40} /></span>)}</span>
       {/* (the owner's pick, 29 Nov: the team answering peeks over the poster, the flag, the map, the photo, the picture, the
@@ -238,13 +240,9 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
           </div>
         </div>)}
 
-        {/* the end of a round: the game-show lecterns, each lit with the round's points (the owner, 31 Oct: the same
-            layout as every game's result); the night's totals are in the header */}
-        {pub.screen === "roundScore" && (() => { const p = pub.roundPts ?? [0, 0], w = p[0] === p[1] ? null : p[0] > p[1] ? 0 : 1; return (<>
-          <div className="display text-44 leading-none slam" style={{ color: "var(--color-gold)" }}>Round {pub.r + 1}</div>
-          <RoundLecterns pub={pub} />
-          <div className="rv display text-52" style={{ color: tc(w), animationDelay: twoDone(w) + "s" }}>{w == null ? (p[0] ? "A tied round" : "No points this round") : `${T[w].name} win the round`}</div>
-        </>); })()}
+        {/* the end of a round: the game-show studio, under the header, its points flying into the header's totals
+            (components/QuizShow.tsx, 3 Dec, the owner's pick) */}
+        {pub.screen === "roundScore" && quizOfTwo(pub) && <QuizShowTv d={quizOfTwo(pub)!} sound={sound} />}
 
         {pub.screen === "sudden" && pub.sudden && (!pub.sudden.ready ? (<>
           <div className="display slam" style={{ fontSize: 120, color: "var(--color-gold)" }}>Sudden death</div>

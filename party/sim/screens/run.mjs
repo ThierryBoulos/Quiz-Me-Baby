@@ -95,7 +95,7 @@ const TV_MEASURE = () => {
   /* (and the openings: the curtains slide off the stage and the spotlights reach past it, on purpose, then go: 28 Nov) */
   /* (and the last round's background, fuse and bomb, and its title while it slams in from big: last:k and lastph:k
      check the title at rest: 2 Dec) */
-  const skip = (el) => el.closest(".fgs-fly,.fgs-fw,.fgs-flash,.fgs-beam,.fgs-mast,.hn-fly,.hn-pop,.hn-bang,.hn-burst,.hn-dust,.hn-smk,.hn-curl,.hn-flash,.hn-tumble,.skt-fly,.skt-cone,.skt-mv,.skt-pool,.skt-spot,.db-fly,.db-conf,.db-champw,.lr .bgA,.lr .lr-up,.lr .flash,.lr:not(.still) .ttl,.op-curtains,.op-lights,.msc-walk,.moment,.rider,.rider-tpl,.fly-many,.peek,.hud-plus,.fly,.tv-glow,.confetti,.confetti-late,.win-flash,.win-ring,.lead-banner,.tv-cover,[aria-hidden=\"true\"] svg,.mq-beam,.mq-world,.mq-dust,.mq-floor,.ko-deco,.ko-m .cone,.ko-conf,.plane-ico,.lectern-spot,.see-frame img,.fool-flap-b,.bgx,.cbs .sun,.cbs .floor,.cbs-pk,.sdo .rope,.sdo .bar,.sdo .strip,.sdo:not(.hold)")
+  const skip = (el) => el.closest(".fgs-fly,.fgs-fw,.fgs-flash,.fgs-beam,.fgs-mast,.hn-fly,.hn-pop,.hn-bang,.hn-burst,.hn-dust,.hn-smk,.hn-curl,.hn-flash,.hn-tumble,.qzs-x,.skt-fly,.skt-cone,.skt-mv,.skt-pool,.skt-spot,.db-fly,.db-conf,.db-champw,.lr .bgA,.lr .lr-up,.lr .flash,.lr:not(.still) .ttl,.op-curtains,.op-lights,.msc-walk,.moment,.rider,.rider-tpl,.fly-many,.peek,.hud-plus,.fly,.tv-glow,.confetti,.confetti-late,.win-flash,.win-ring,.lead-banner,.tv-cover,[aria-hidden=\"true\"] svg,.mq-beam,.mq-world,.mq-dust,.mq-floor,.ko-deco,.ko-m .cone,.ko-conf,.plane-ico,.lectern-spot,.see-frame img,.fool-flap-b,.bgx,.cbs .sun,.cbs .floor,.cbs-pk,.sdo .rope,.sdo .bar,.sdo .strip,.sdo:not(.hold)")
     || (el.tagName === "svg" && el.closest("svg") !== el);
   const name = (el) => (el.className && typeof el.className === "string" ? "." + el.className.trim().split(/\s+/).slice(0, 3).join(".") : el.tagName.toLowerCase()) + ' "' + (el.textContent || "").trim().slice(0, 40) + '"';
   for (const el of scope.querySelectorAll("*")) {
@@ -111,7 +111,7 @@ const TV_MEASURE = () => {
     /* (an ellipsis or a line clamp is meant: a long name ends in "…") */
     if (/(hidden|clip)/.test(cs.overflow + cs.overflowX + cs.overflowY) && el.children.length + (el.textContent || "").length > 0 && cs.textOverflow !== "ellipsis" && !(cs.webkitLineClamp > 0)
       && !/line-clamp|flap-|roll-win/.test(el.className || "") && (el.scrollHeight > el.clientHeight + 3 || el.scrollWidth > el.clientWidth + 3)
-      && !el.matches(".tv-stage,.tv-wrap,.spot,.picker,.see-frame,.twerk,.skt,.skt-tvw,.fgs,.fgs-tvw,.hn,.hn-tvw") && el.clientHeight > 0
+      && !el.matches(".tv-stage,.tv-wrap,.spot,.picker,.see-frame,.twerk,.skt,.skt-tvw,.fgs,.fgs-tvw,.hn,.hn-tvw,.qzs,.qzs-tvw") && el.clientHeight > 0
       /* (the display font's letters stand a few pixels taller than their line: not a cut) */
       && !(el.matches(".display, .display *") && el.scrollWidth <= el.clientWidth + 3 && el.scrollHeight - el.clientHeight <= 10))
       bad.push("CLIP " + (el.scrollWidth - el.clientWidth) + "x" + (el.scrollHeight - el.clientHeight) + " " + name(el));
@@ -160,15 +160,15 @@ const PHONE_MEASURE = () => {
   if (side && getComputedStyle(side).display !== "contents" && side.scrollHeight > side.clientHeight + 3) bad.push("SIDE " + (side.scrollHeight - side.clientHeight) + "px below the left column");
   const name = (el) => (el.className && typeof el.className === "string" ? "." + el.className.trim().split(/\s+/).slice(0, 3).join(".") : el.tagName.toLowerCase()) + ' "' + (el.textContent || "").trim().slice(0, 40) + '"';
   /* (the night's intro, or a window over the setup (Timers, Repeat a theme): only it shows, so only it counts) */
-  const cover = document.querySelector(".db-ph, .skt-ph, .fgs-ph, .hn-ph, .night-intro, [role=dialog][aria-modal=true], .cbs-ph, .lr-ph");
-  const skip = (el) => el.closest(".fgs-fly,.fgs-fw,.fgs-flash,.fgs-beam,.fgs-mast,.hn-fly,.hn-pop,.hn-bang,.hn-burst,.hn-dust,.hn-smk,.hn-curl,.hn-flash,.hn-tumble,.skt-fly,.skt-cone,.skt-mv,.skt-pool,.skt-spot,.db-fly,.db-conf,.db-champw,.lr .bgA,.lr .lr-up,.lr .flash,.lr:not(.still) .ttl,.confetti,.confetti-back,.win-flash,.win-ring,.ko-deco,.ko-m .cone,.ko-conf,svg *,canvas,.face.back,.plane-ico,.lectern-spot,.see-frame img,.fool-flap-b,.bgx,.cbs .sun,.cbs .floor,.cbs-pk,.sdo .rope,.sdo .bar,.sdo .strip,.sdo:not(.hold)") || (cover && !cover.contains(el)) || [...(function* () { for (let e = el; e; e = e.parentElement) yield e; })()].some((e) => getComputedStyle(e).position === "sticky");
+  const cover = document.querySelector(".db-ph, .skt-ph, .fgs-ph, .hn-ph, .qzs-ph, .night-intro, [role=dialog][aria-modal=true], .cbs-ph, .lr-ph");
+  const skip = (el) => el.closest(".fgs-fly,.fgs-fw,.fgs-flash,.fgs-beam,.fgs-mast,.hn-fly,.hn-pop,.hn-bang,.hn-burst,.hn-dust,.hn-smk,.hn-curl,.hn-flash,.hn-tumble,.qzs-x,.skt-fly,.skt-cone,.skt-mv,.skt-pool,.skt-spot,.db-fly,.db-conf,.db-champw,.lr .bgA,.lr .lr-up,.lr .flash,.lr:not(.still) .ttl,.confetti,.confetti-back,.win-flash,.win-ring,.ko-deco,.ko-m .cone,.ko-conf,svg *,canvas,.face.back,.plane-ico,.lectern-spot,.see-frame img,.fool-flap-b,.bgx,.cbs .sun,.cbs .floor,.cbs-pk,.sdo .rope,.sdo .bar,.sdo .strip,.sdo:not(.hold)") || (cover && !cover.contains(el)) || [...(function* () { for (let e = el; e; e = e.parentElement) yield e; })()].some((e) => getComputedStyle(e).position === "sticky");
   const scroller = (el) => { for (let e = el.parentElement; e; e = e.parentElement) { const cs = getComputedStyle(e); if (/(auto|scroll|hidden|clip)/.test(cs.overflowX)) return e; } return null; };
   for (const el of document.querySelectorAll("main *")) {
     if (skip(el)) continue; const cs = getComputedStyle(el); if (cs.visibility === "hidden" || cs.display === "none" || +cs.opacity === 0 || cs.position === "fixed") continue;
     const r = el.getBoundingClientRect(); if (r.width < 2 || r.height < 2) continue;
     if ((r.right > W + 2 || r.left < -2) && !scroller(el)) bad.push("OFF " + Math.round(Math.max(r.right - W, -r.left)) + "px " + name(el));
     /* (the lead change's twerk: a whole-screen picture that crops what moves past its edges, on purpose: 2 Dec) */
-    if (/(hidden|clip)/.test(cs.overflow + cs.overflowX + cs.overflowY) && (el.textContent || "").trim() && cs.textOverflow !== "ellipsis" && !(cs.webkitLineClamp > 0) && !/clamp|truncate|line-clamp|roll-win|flap-|pk-body|\btwerk\b|\bskt\b|skt-ph|\bfgs\b|fgs-ph|\bhn\b|hn-ph/.test(el.className || "")
+    if (/(hidden|clip)/.test(cs.overflow + cs.overflowX + cs.overflowY) && (el.textContent || "").trim() && cs.textOverflow !== "ellipsis" && !(cs.webkitLineClamp > 0) && !/clamp|truncate|line-clamp|roll-win|flap-|pk-body|\btwerk\b|\bskt\b|skt-ph|\bfgs\b|fgs-ph|\bhn\b|hn-ph|\bqzs\b|qzs-ph/.test(el.className || "")
       && el.clientHeight > 0 && (el.scrollHeight > el.clientHeight + 3 || el.scrollWidth > el.clientWidth + 3)) bad.push("CLIP " + (el.scrollWidth - el.clientWidth) + "x" + (el.scrollHeight - el.clientHeight) + " " + name(el));
   }
   /* a word spilling over the edge of its button or chip (28 Nov, the owner: "Medium" ran over its level chip's
@@ -224,7 +224,7 @@ const PHONE_MEASURE = () => {
 /* (the end of a night: the recap at about 7 s, then up to 8 awards, 1.7 s apart, onto their shelf: 30 Nov) */
 /* (sudden death's card: after the standoff's 5 s and the card's opening, 2 Dec; the standoff playing is never measured, its held
    pictures sd:n:k and sdph:n:k are) */
-const waitFor = (k) => (/\.final/.test(k) ? 26000 : /^[a-z]+\d*w?\.(sudden|intro\.sudden)\./.test(k) ? 9500 : /foolReveal|reveal\.fool/.test(k) ? 45000 : /stakesSummary|summary\.stakes|flagSummary|summary\.flag/.test(k) ? 11500 : /[Rr]eveal\.(stakes|roulette)/.test(k) ? 8000 : /Reveal|reveal|suddenMiss|Result|Summary|summary|roundScore|Review|decided|\.intro/.test(k) ? 6000 : /^lobby/.test(k) ? 3500 : 2500);
+const waitFor = (k) => (/\.final/.test(k) ? 26000 : /^[a-z]+\d*w?\.(sudden|intro\.sudden)\./.test(k) ? 9500 : /foolReveal|reveal\.fool/.test(k) ? 45000 : /stakesSummary|summary\.stakes|flagSummary|summary\.flag/.test(k) ? 11500 : /roundScore|summary\.quiz|^qzs/.test(k) ? 9000 : /[Rr]eveal\.(stakes|roulette)/.test(k) ? 8000 : /Reveal|reveal|suddenMiss|Result|Summary|summary|roundScore|Review|decided|\.intro/.test(k) ? 6000 : /^lobby/.test(k) ? 3500 : 2500);
 const file = (s) => s.replace(/[^a-z0-9]+/gi, "_");
 /* the Comeback's montage at its end (2 Dec), over each setup's announcement: the night's own teams in it, and with 8
    teams one, three and seven in it too (cbs: the TV, cbsph: a phone with no TV) */
@@ -277,6 +277,8 @@ const SKTPH = [...[2, 3, 4, 5, 6, 7, 8].map((t) => `sktph:${t}`), "sktph:2::full
 const FGSPH = [...[2, 3, 4, 5, 6, 7, 8].map((t) => `fgsph:${t}`), "fgsph:2:tie", "fgsph:2::full", "fgsph:8::full"];
 /* (3 Dec) Russian Roulette's High Noon, the same way */
 const RRSPH = [...[2, 3, 4, 5, 6, 7, 8].map((t) => `rrsph:${t}`), "rrsph:2::full", "rrsph:8::full"];
+/* (Standard Trivia's game-show studio with no TV, 3 Dec: 2 to 8 teams, and full screen) */
+const QZSPH = [...[2, 3, 4, 5, 6, 7, 8].map((t) => `qzsph:${t}`), "qzsph:2::full", "qzsph:8::full"];
 if (want("tv")) {
   /* (the lobby: a filter matching one team count runs them all) */
   const lobbies = [2, 3, 4, 5, 8].map((t) => `lobby:${t}`), kicks = [2, 3, 8].map((t) => `kick:${t}`), twerks = [2, 3, 8].map((t) => `twerk:${t}`), lasts = [2, 3, 5, 8].map((t) => `last:${t}`), dishes = [2, 3, 5, 8].map((t) => `dish:${t}`);
@@ -285,9 +287,11 @@ if (want("tv")) {
   /* (Guess the Flag's medal night, 3 Dec: at its end, 2 teams (and tied) to 8; and full screen) */
   const fgss = [...[2, 3, 4, 5, 6, 7, 8].map((t) => `fgs:${t}`), "fgs:2:tie", "fgs:2::full", "fgs:8::full"];
   const rrss = [...[2, 3, 4, 5, 6, 7, 8].map((t) => `rrs:${t}`), "rrs:2::full", "rrs:8::full"];
+  /* (Standard Trivia's game-show studio, 3 Dec: at its end, 2 to 8 teams; and full screen, the switch off) */
+  const qzss = [...[2, 3, 4, 5, 6, 7, 8].map((t) => `qzs:${t}`), "qzs:2::full", "qzs:8::full"];
   /* (2 Dec) sudden death's standoff, at its end: n teams, the first k tied */
   const sds = ["sd:2:2", "sd:3:3", "sd:8:2", "sd:8:3", "sd:8:4", "sd:8:8"];
-  const jobs = [...(lobbies.some(match) ? lobbies : []), ...(kicks.some(match) ? kicks : []), ...(twerks.some(match) ? twerks : []), ...(sds.some(match) ? sds : []), ...(lasts.some(match) ? lasts : []), ...(dishes.some(match) ? dishes : []), ...(skts.some(match) ? skts : []), ...(fgss.some(match) ? fgss : []), ...(rrss.some(match) ? rrss : []), ...inPlay.map((k) => `tv:${k}`), ...cbsJobs("cbs")].map((h) => ({ id: "tv " + h, hash: h, key: h.replace(/^tv:/, "") }));
+  const jobs = [...(lobbies.some(match) ? lobbies : []), ...(kicks.some(match) ? kicks : []), ...(twerks.some(match) ? twerks : []), ...(sds.some(match) ? sds : []), ...(lasts.some(match) ? lasts : []), ...(dishes.some(match) ? dishes : []), ...(skts.some(match) ? skts : []), ...(fgss.some(match) ? fgss : []), ...(rrss.some(match) ? rrss : []), ...(qzss.some(match) ? qzss : []), ...inPlay.map((k) => `tv:${k}`), ...cbsJobs("cbs")].map((h) => ({ id: "tv " + h, hash: h, key: h.replace(/^tv:/, "") }));
   mkdirSync(join(out, "tv"), { recursive: true });
   await pool(jobs, 5, async (j) => {
     const { ctx, p } = await page(j, { viewport: { width: 1440, height: 900 } });
@@ -321,7 +325,7 @@ if (want("phones")) {
   for (const [dev, w, h] of PHONES) for (const s of setupJobs)
     jobs.push({ id: `${dev} ${s}`, hash: s, key: s, dev, w, h });
   /* the lobby's new phone screens (28 Nov): the captain's mascot pick, and Pick a side, with 2 and 8 teams */
-  for (const [dev, w, h] of PHONES) for (const s of ["pick:2", "pick:4", "pick:8", "side:2", "side:4", "side:8", "panel:host", "panel:host:sound", "panel:host:host", "panel:cap", "panel:cap:host", "panel:many", "panel:many:host", "agree:a", "agree:b", "kickph:2", "kickph:8", "twerkph:2", "twerkph:3", "twerkph:8", "sdph:2:2", "sdph:3:3", "sdph:8:2", "sdph:8:3", "sdph:8:4", "sdph:8:8", "lastph:2", "lastph:3", "lastph:5", "lastph:8", "dishph:2", "dishph:3", "dishph:8", ...SKTPH, ...FGSPH, ...RRSPH].filter((x) => !filter || SKTPH.some(match) && SKTPH.includes(x) || FGSPH.some(match) && FGSPH.includes(x) || RRSPH.some(match) && RRSPH.includes(x) || match(x)))
+  for (const [dev, w, h] of PHONES) for (const s of ["pick:2", "pick:4", "pick:8", "side:2", "side:4", "side:8", "panel:host", "panel:host:sound", "panel:host:host", "panel:cap", "panel:cap:host", "panel:many", "panel:many:host", "agree:a", "agree:b", "kickph:2", "kickph:8", "twerkph:2", "twerkph:3", "twerkph:8", "sdph:2:2", "sdph:3:3", "sdph:8:2", "sdph:8:3", "sdph:8:4", "sdph:8:8", "lastph:2", "lastph:3", "lastph:5", "lastph:8", "dishph:2", "dishph:3", "dishph:8", ...SKTPH, ...FGSPH, ...RRSPH, ...QZSPH].filter((x) => !filter || SKTPH.some(match) && SKTPH.includes(x) || FGSPH.some(match) && FGSPH.includes(x) || RRSPH.some(match) && RRSPH.includes(x) || QZSPH.some(match) && QZSPH.includes(x) || match(x)))
     jobs.push({ id: `${dev} ${s}`, hash: s, key: s, dev, w, h });
   for (const [dev, w, h] of PHONES) for (const s of cbsJobs("cbsph")) jobs.push({ id: `${dev} no-tv ${s}`, hash: s, key: s, dev, w, h });
   for (const [dev] of PHONES) mkdirSync(join(out, dev), { recursive: true });
