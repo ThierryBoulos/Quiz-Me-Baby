@@ -26,7 +26,7 @@ html.skt-full .hud.phone .hud-team, html.skt-full .hud.phone .hs { visibility: v
 /* (the room drawn once and kept; the wheel's little window drawn again as it turns; each bokeh light kept, its brightness
    moving: the same picture, light to play) */
 .skt > .skt-room { will-change: transform; }
-.skt-roomw { position: absolute; z-index: 0; overflow: hidden; will-change: transform; }
+.skt-roomw { position: absolute; z-index: 0; contain: paint; will-change: transform; }
 .skt-bokeh { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 .skt-bokeh > svg { position: absolute; animation: sktTw var(--d) ease-in-out var(--dl) infinite alternate; }
 @keyframes sktTw { from { opacity: var(--o0); } to { opacity: var(--o1); } }
