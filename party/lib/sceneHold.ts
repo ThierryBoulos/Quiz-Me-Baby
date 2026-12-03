@@ -9,6 +9,7 @@ import { useShowOn } from "./showHold";
    (html.scene-held: app/globals.css). tag: its name for lib/showHold.ts (nothing moves on while it plays);
    store: its sessionStorage prefix; secs: how long it plays */
 export type SceneShow = { show: boolean; held: boolean; again: boolean };
+const SCENES = ".skt-ph, .fgs-ph, .hn-ph, .qzs-ph, .el-ph, .db-ph";
 const OFF: SceneShow = { show: false, held: false, again: false };
 export function useSceneShow(tag: string, store: string, id: string | null, on: boolean, secs: number): SceneShow {
   const [st, setSt] = useState<SceneShow>(OFF);
@@ -22,12 +23,33 @@ export function useSceneShow(tag: string, store: string, id: string | null, on: 
     return () => clearTimeout(t);
   }, [on, id]);   // eslint-disable-line react-hooks/exhaustive-deps
   useShowOn(tag, st.show && !st.held);   // (never cut short while it plays: lib/showHold.ts)
-  useEffect(() => {
-    if (!st.held) return;
-    const h = document.documentElement; h.classList.add("scene-held");
-    return () => h.classList.remove("scene-held");
-  }, [st.held]);
+  useHeldRoom(st.held);
   return st;
+}
+
+/* while a scene is held on a phone: html.scene-held, and the room its controls take at the bottom */
+export function useHeldRoom(held: boolean) {
+  useEffect(() => {
+    if (!held) return;
+    const h = document.documentElement; h.classList.add("scene-held");
+    /* the room the scene leaves at the bottom: from the top of the controls over it (Next, the reaction taps) to the
+       screen's bottom, measured, as their height changes with the phone, the role and the reactions */
+    let raf = 0;
+    const measure = () => { raf = 0;
+      const sc = document.querySelector(SCENES)?.getBoundingClientRect();
+      let top = window.innerHeight;
+      document.querySelectorAll(".rx-pad, .dock, .dock-group").forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.height > 0 && (!sc || r.right > sc.left + 4)) top = Math.min(top, r.top);
+      });
+      h.style.setProperty("--sh-room", Math.max(0, Math.round(window.innerHeight - top + (top < window.innerHeight ? 8 : 0))) + "px");
+    };
+    const soon = () => { if (!raf) raf = requestAnimationFrame(measure); };
+    soon();
+    const mo = new MutationObserver(soon); mo.observe(document.body, { childList: true, subtree: true });
+    window.addEventListener("resize", soon);
+    return () => { h.classList.remove("scene-held"); h.style.removeProperty("--sh-room"); mo.disconnect(); window.removeEventListener("resize", soon); if (raf) cancelAnimationFrame(raf); };
+  }, [held]);
 }
 
 /* on the TV, the same scene held after its points land (it already stays until Next): its mascots go on jumping */

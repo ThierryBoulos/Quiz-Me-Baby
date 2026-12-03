@@ -2881,19 +2881,15 @@ html.scene-held .dock, html.scene-held .dock-group { position: fixed; left: max(
 html.scene-held .rx-pad { position: fixed; left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right)); bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 99;
   background: rgba(11, 16, 48, .94); }
 html.scene-held body:has(.dock, .dock-group) .rx-pad { bottom: calc(84px + env(safe-area-inset-bottom)); }
-/* (the scene moves up out of their way, so nothing of it is hidden: its own fitting does the rest, as on any phone) */
-html.scene-held:has(.rx-pad) { --sh-room: calc(106px + env(safe-area-inset-bottom)); }
-html.scene-held:has(.dock, .dock-group) { --sh-room: calc(80px + env(safe-area-inset-bottom)); }
-html.scene-held:has(.rx-pad):has(.dock, .dock-group) { --sh-room: calc(178px + env(safe-area-inset-bottom)); }
+/* (the scene moves up out of their way, so nothing of it is hidden: --sh-room is measured, lib/sceneHold.ts; its own fitting does the rest) */
 html.scene-held :is(.skt-ph, .fgs-ph, .hn-ph, .qzs-ph, .el-ph, .db-ph) { bottom: var(--sh-room, 0px); }
 html.scene-held:has(.rx-pad, .dock, .dock-group)::after { content: ""; position: fixed; left: 0; right: 0; top: auto; bottom: 0; height: var(--sh-room, 0px); z-index: 98; background: var(--color-bg); pointer-events: none; }
-/* (held sideways: the scene has the right of the screen to itself, so Next and the reaction taps go in the left column,
-   under the scores, the column's width; the scene keeps its full height) */
+/* (held sideways: Next goes in the left column, under the scores; the reaction taps under the scene, all 10 in one row) */
 @media (orientation: landscape) and (max-height: 500px) {
-  html.scene-held:has(.screen.split) { --sh-room: 0px; }
-  html.scene-held:has(.screen.split)::after { display: none; }
-  html.scene-held:has(.screen.split) :is(.dock, .dock-group, .rx-pad) { left: calc(16px + env(safe-area-inset-left)); right: auto; width: clamp(250px, 38vw, 340px); }
-  html.scene-held:has(.screen.split) .rx-pad { padding-block: 6px; }
+  html.scene-held:has(.screen.split) :is(.dock, .dock-group) { left: calc(16px + env(safe-area-inset-left)); right: auto; width: clamp(250px, 38vw, 340px); }
+  html.scene-held:has(.screen.split) .rx-pad,
+  html.scene-held:has(.screen.split) body:has(.dock, .dock-group) .rx-pad { left: calc(16px + env(safe-area-inset-left) + clamp(250px, 38vw, 340px) + 26px); right: max(12px, env(safe-area-inset-right));
+    bottom: calc(8px + env(safe-area-inset-bottom)); padding: 6px; }
   html.scene-held:has(.screen.split) .rx-pad .rx-pad-head { display: none; }
-  html.scene-held:has(.screen.split) body:has(.dock, .dock-group) .rx-pad { bottom: calc(76px + env(safe-area-inset-bottom)); }
+  html.scene-held:has(.screen.split) .rx-pad .rx-pad-grid { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; }
 }

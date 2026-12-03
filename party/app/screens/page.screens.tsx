@@ -49,6 +49,8 @@ import { Snd } from "@/lib/sound";
 import type { Pub } from "@/lib/game";
 import { AgreeCard } from "@/components/PhoneGame";
 import { LeaderboardBoard } from "@/components/Leaderboard";
+import { GameEndReact } from "@/components/Reactions";
+import { useHeldRoom } from "@/lib/sceneHold";
 import { FinalShow, FinalShowPhone } from "@/components/FinalShow";
 
 const JOIN = { url: "https://quizmebaby.app/join/ABCD", code: "ABCD" };
@@ -490,7 +492,11 @@ function headPubElection(d: ElectionData): Pub | PubMany {
 /* a phone with no TV, its own header on top as in a game (your name, the room, the scores bar; held sideways, the column on
    the left), the moment over the rest */
 function PhoneHead({ pub, children }: { pub: Pub | PubMany; children: React.ReactNode }) {
-  const many = !("r" in pub);
+  const many = !("r" in pub), held = typeof location !== "undefined" && location.hash.endsWith(":held");
+  /* (held: once the scene has played, as in a game) */
+  const [late, setLate] = useState(false);
+  useEffect(() => { if (!held) return; const t = setTimeout(() => setLate(true), 10500); return () => clearTimeout(t); }, [held]);
+  useHeldRoom(late);
   return (
     <NoTv.Provider value><OnPhone.Provider value><MyTeam.Provider value={0}>
       <main className="screen split">
@@ -501,7 +507,9 @@ function PhoneHead({ pub, children }: { pub: Pub | PubMany; children: React.Reac
           </header>
           {many ? <HudMany pub={pub as PubMany} size="phone" me={0} /> : <Hud pub={pub as Pub} size="phone" me={0} />}
         </div>
-        <div className="main">{children}</div>
+        <div className="main">{children}
+          {/* (":held" at the end: the scene held after it plays, with the real reaction taps and a Next, as in a game) */}
+          {late && <><GameEndReact on k="fx" code="ABCD" name="Maximilianoo" /><button type="button" className="btn btn-gold btn-lg btn-block mt-auto dock">Next</button></>}</div>
       </main>
     </MyTeam.Provider></OnPhone.Provider></NoTv.Provider>);
 }
