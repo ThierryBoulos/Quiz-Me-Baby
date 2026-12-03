@@ -10,8 +10,9 @@ import { foolDone } from "@/lib/fool";
 import { dishPlan, useDishHold } from "@/lib/dishBar";
 import { sktPlan } from "@/lib/stakesTable";
 import { fgsPlan } from "@/lib/flagNight";
+import { highNoonOfMany, hnPlan, hnShotsOf } from "@/lib/highNoon";
 import { CodeTiles, motionOff } from "../Marquee";
-import { createContext, Fragment, useContext, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { createContext, Fragment, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { IntroFrame, Roll } from "../GameParts";
 import { FitLine } from "../Fit";
 import { SD_MISS, showKm } from "@/lib/game";
@@ -353,7 +354,9 @@ export const resultDone = (pub: PubMany) => (pub.game?.key === "comeback" && pub
   /* (Secret Stakes' casino table, components/StakesTable.tsx, 3 Dec: its last points land 1.5 s after this) */
   : pub.game?.key === "stakes" && pub.stakes?.sum ? Math.max(0, sktPlan(pub.teams.length).landed - 1.5)
   /* (Guess the Flag's medal night, components/FlagNight.tsx, 3 Dec: its first points land 1.5 s after this) */
-  : pub.game?.key === "flag" && pub.summary ? Math.max(0, fgsPlan({ places: pub.summary.places, award: pub.summary.award }).first - 1.5) : revealOf(pub.summary!, pub.teams.length).done);
+  : pub.game?.key === "flag" && pub.summary ? Math.max(0, fgsPlan({ places: pub.summary.places, award: pub.summary.award }).first - 1.5)
+  /* (Russian Roulette's High Noon, components/HighNoon.tsx, 3 Dec: its last points land 1.5 s after this) */
+  : pub.game?.key === "roulette" && highNoonOfMany(pub) ? Math.max(0, hnPlan(pub.teams.length, hnShotsOf(highNoonOfMany(pub)!)).landed - 1.5) : revealOf(pub.summary!, pub.teams.length).done);
 /* under each one: its place, its name, what the place pays the night */
 export function Caption({ pub, t, dense }: { pub: PubMany; t: number; dense: boolean }) {
   const S = pub.summary!, T = pub.teams, paid = S.award[t] > 0, lit = paid && S.places[t] === 1, picks = useMascotPicks(), two = T.length === 2;
@@ -374,58 +377,6 @@ export function Caption({ pub, t, dense }: { pub: PubMany; t: number; dense: boo
 }
 /* ---- the owner's picks for the results (13 Nov): each game's own object in the middle, moving as the result comes in;
    the number on top, the place, name and points under, the order, the reveal and the light on the winner as before ---- */
-
-/* Russian Roulette: each team's barrel, a chamber filled for each spin: +2 or +3 in its colour, the bullet in brass (+5)
-   or red (−3), an empty ring for a miss. The barrel spins to its first chamber, which fills, then clicks round a chamber
-   for each spin after; the labels stay upright. Motion off: the barrel stands, filled */
-export function BarrelsMany({ pub }: { pub: PubMany }) {
-  const S = pub.summary!, T = pub.teams, k = T.length, dense = k > 4, big = k <= 3, size = dense ? 124 : big ? 176 : 150, cw = dense ? 124 : big ? 200 : 180;
-  const order = byPlace(S, k), rv = revealOf(S, k);
-  return (
-    <div className="flex items-end justify-center w-full max-w-[1168px]" style={{ gap: dense ? 16 : 28 }} role="list" aria-label={"Points this game: " + [...order].reverse().map((t) => `${T[t].name} ${S.pts[t]}`).join(", ")}>
-      {order.map((t) => { const at = rv.at(t), paid = S.award[t] > 0; return (
-        <div key={t} role="listitem" className="rv flex flex-col items-center gap-1 min-w-0" style={{ width: cw, animationDelay: at + "s" }}>
-          <div className="display leading-none" style={{ fontSize: dense ? 30 : 40, color: T[t].color }}>{S.pts[t]}</div>
-          <div className="w-full flex items-end justify-center" style={{ height: size }}>
-            <Barrel spins={S.spins?.[t] ?? []} color={T[t].color} size={size} at={at + 0.15} paid={paid} lit={paid && S.places[t] === 1} />
-          </div>
-          <Caption pub={pub} t={t} dense={dense} />
-        </div>); })}
-    </div>);
-}
-/* when spin j's chamber comes round to the top, after the barrel starts (s): one spin, then a click a spin (globals.css, .rb-cyl) */
-const RB_LAND = (j: number) => 0.45 + 0.3 * j;
-/* (six chambers: two teams tied into a 7th or 8th spin, the last chamber holds what the spins from the 6th on added up to, so the barrel still adds up: 14 Nov) */
-function Barrel({ spins, color, size, at, paid, lit }: { spins: number[]; color: string; size: number; at: number; paid: boolean; lit: boolean }) {
-  const id = "rb" + useId().replace(/[^a-zA-Z0-9]/g, ""), sp = spins.length > 6 ? [...spins.slice(0, 5), spins.slice(5).reduce((a, b) => a + b, 0)] : spins, n = " n" + Math.max(1, sp.length);
-  const pos = (j: number) => { const a = ((-90 + 60 * j) * Math.PI) / 180; return [100 + 56 * Math.cos(a), 100 + 56 * Math.sin(a)]; };
-  return (
-    <svg width={size} height={size} viewBox="0 0 200 200" aria-hidden style={{ overflow: "visible", opacity: paid ? 1 : 0.4, filter: lit ? `drop-shadow(0 0 16px ${color})` : undefined }}>
-      <defs>
-        <radialGradient id={id + "s"} cx="40%" cy="34%" r="78%"><stop offset="0" stopColor="#4b5180" /><stop offset=".55" stopColor="#252a4c" /><stop offset="1" stopColor="#10132b" /></radialGradient>
-        <radialGradient id={id + "b"} cx="36%" cy="30%" r="72%"><stop offset="0" stopColor="#fff1b8" /><stop offset=".5" stopColor="#e2b24a" /><stop offset="1" stopColor="#8a6420" /></radialGradient>
-      </defs>
-      <g className={"rb-cyl" + n} style={{ animationDelay: at + "s" }}>
-        <circle cx="100" cy="100" r="94" fill={`url(#${id}s)`} stroke="#9aa2c8" strokeWidth="3" />
-        {[0, 1, 2, 3, 4, 5].map((j) => <rect key={"f" + j} x="95.5" y="7" width="9" height="20" rx="4.5" fill="#0b0e24" opacity=".8" transform={`rotate(${60 * j - 30} 100 100)`} />)}
-        {[0, 1, 2, 3, 4, 5].map((j) => { const [x, y] = pos(j); return <circle key={"h" + j} cx={x} cy={y} r="25" fill="#05060f" stroke="#5a6088" strokeWidth="2.5" />; })}
-        {sp.map((v, j) => { const [x, y] = pos(j), d = at + RB_LAND(j); return (
-          <Fragment key={j}>
-            <g className="rb-pop" style={{ animationDelay: d + "s" }}>
-              {v === 5 ? <><circle cx={x} cy={y} r="23" fill={`url(#${id}b)`} /><circle cx={x} cy={y} r="9" fill="#d9b25a" stroke="#8a6420" strokeWidth="2" /></>
-                : v < 0 ? <circle cx={x} cy={y} r="23" fill="#ff5566" stroke="#e2b24a" strokeWidth="3" />
-                : v > 0 ? <circle cx={x} cy={y} r="23" fill={color} /> : <circle cx={x} cy={y} r="20" fill="none" stroke={color} strokeWidth="3" opacity=".6" />}
-            </g>
-            {/* (turned back as the barrel turns, so the number reads upright) */}
-            <g className={"rb-up" + n} style={{ animationDelay: at + "s" }}>
-              <text x={x} y={y + 9} className="rb-fade" style={{ animationDelay: d + "s", fontFamily: "var(--font-display)" }} textAnchor="middle" fontSize="27" fill={v === 0 ? "#8a92b8" : "#fff"}
-                stroke="rgba(6,8,28,.85)" strokeWidth="5" strokeLinejoin="round" paintOrder="stroke">{signedPts(v)}</text>
-            </g>
-          </Fragment>); })}
-        <circle cx="100" cy="100" r="13" fill="#9aa2c8" /><circle cx="100" cy="100" r="5" fill="#05060f" />
-      </g>
-    </svg>);
-}
 
 /* Majority Rules: each team's ballot box, a vote for every 5% right, dropping through the slot one by one and piling up */
 export function BallotsMany({ pub }: { pub: PubMany }) {

@@ -15,6 +15,8 @@ TARGET = {"s-tick": -36, "s-tick-last": -32, "s-coin": -34, "s-soft": -32, "s-po
           "a-casino": -38, "s-deal": -32, "s-chips": -30, "s-clink": -30, "s-lighter": -33}
 # (Guess the Flag's medal night, 3 Dec: the stadium a bed under it all; the flashbulbs small)
 TARGET.update({"a-stadium": -38, "s-flashbulbs": -32})
+# (Russian Roulette's High Noon, 3 Dec: the street a bed under it; a can hit and a ricochet small, several at once)
+TARGET.update({"a-western": -38, "s-can": -31, "s-ricochet": -32})
 DEFAULT = -26
 
 def level(path, target):

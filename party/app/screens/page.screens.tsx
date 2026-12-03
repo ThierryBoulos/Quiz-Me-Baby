@@ -41,6 +41,8 @@ import { DishBarPhone, DishBarTv, type DishBarData } from "@/components/DishBar"
 import { SktWay, StakesTablePhone, StakesTableTv, type StakesTableData } from "@/components/StakesTable";
 import { FlagNightPhone, FlagNightTv } from "@/components/FlagNight";
 import type { FlagNightData } from "@/lib/flagNight";
+import { HnWay, HighNoonPhone, HighNoonTv } from "@/components/HighNoon";
+import type { HighNoonData } from "@/lib/highNoon";
 import { Snd } from "@/lib/sound";
 import type { Pub } from "@/lib/game";
 import { AgreeCard } from "@/components/PhoneGame";
@@ -184,6 +186,15 @@ export default function Screens() {
     return mode[0] === "last" ? <TvStage><div className="hud tv" style={{ height: 120 }} /><LastRoundTv teams={teams} hold /></TvStage>
       : <PhoneHead pub={headPub(teams.map((t) => ({ ...t, total: t.score })), "intro")}><LastRoundPhone teams={teams} hold /></PhoneHead>;
   }
+  /* (3 Dec) Russian Roulette's High Noon, at its end: rrs:k on the TV, rrsph:k on a phone with no TV (Team A's); the widest
+     names; :run, played (:snd, with its sounds); :full, the scene's switch off (the whole screen, the header's score boxes
+     on top) */
+  if (mode[0] === "rrs" || mode[0] === "rrsph") {
+    const k = Number(mode[1] || 2), run = mode.includes("run"), full = mode.includes("full"), d = rrsDemo(k), hp = headPubRoulette(d);
+    if (mode[0] === "rrsph") return <PhoneHead pub={hp}><HighNoonPhone d={d} hold={!run} under={!full} /></PhoneHead>;
+    return <TvStage><div className="relative flex flex-col h-full">{k === 2 ? <Hud pub={hp as Pub} size="tv" code="ABCD" /> : <HudMany pub={hp as PubMany} size="tv" code="ABCD" />}</div>
+      <HighNoonTv d={d} sound={mode.includes("snd")} hold={!run} under={!full} /></TvStage>;
+  }
   /* (3 Dec) Secret Stakes' casino table, at its end: skt:k on the TV, sktph:k on a phone with no TV (Team A's); the widest
      names; :run, played (:snd, with its sounds); :full, the scene's switch off (the whole screen, the header's score boxes
      on top) */
@@ -313,8 +324,8 @@ export default function Screens() {
   /* (the TV's own screens as they stay: the Comeback's montage, seen; it has its own pictures, #cbs above) */
   if (mode[0] === "tv") try { sessionStorage.setItem("qmb-cb:" + JOIN.code, "1"); } catch { /* none */ }
   const key = mode[mode.length - 1] || "";
-  if (mode[0] === "tv") return <SktWay.Provider value={sktWay}><TvStage>{many ? <TvMany pub={pub} join={JOIN} host="Nour" sound={snd} />
-    : <TvGame pub={pub} onExit={() => {}} onAgain={() => {}} join={JOIN} sound={snd} host={key.startsWith("h.") || key.startsWith("hw.") ? "Nour" : undefined} />}</TvStage></SktWay.Provider>;
+  if (mode[0] === "tv") return <HnWay.Provider value={sktWay}><SktWay.Provider value={sktWay}><TvStage>{many ? <TvMany pub={pub} join={JOIN} host="Nour" sound={snd} />
+    : <TvGame pub={pub} onExit={() => {}} onAgain={() => {}} join={JOIN} sound={snd} host={key.startsWith("h.") || key.startsWith("hw.") ? "Nour" : undefined} />}</TvStage></SktWay.Provider></HnWay.Provider>;
 
   const role = mode[1], noTv = mode[0] === "pn";
   const me = { room: "ABCD", user_id: "me", name: role === "host" ? "Nour" : role === "cap" ? "Rami" : "Maya", team: (role === "host" ? null : 0) as 0 | null,
@@ -326,7 +337,7 @@ export default function Screens() {
      who'll fall for it, as in a real game */
   if (many && role === "cap" && pub.fool?.opts && typeof window !== "undefined") { const lie = secret?.typed?.[0]; try { if (lie) localStorage.setItem("qmb.fool.lie.ABCD." + pub.qid, lie); } catch { /* none */ } }
   return (
-    <SktWay.Provider value={sktWay}><NoTv.Provider value={noTv}><OnPhone.Provider value>
+    <HnWay.Provider value={sktWay}><SktWay.Provider value={sktWay}><NoTv.Provider value={noTv}><OnPhone.Provider value>
       <main className="screen split">
         <div className="side">
           <header className="flex items-center justify-between gap-3">
@@ -347,7 +358,7 @@ export default function Screens() {
         </div>
         </SideSlot.Provider>
       </main>
-    </OnPhone.Provider></NoTv.Provider></SktWay.Provider>
+    </OnPhone.Provider></NoTv.Provider></SktWay.Provider></HnWay.Provider>
   );
 }
 
@@ -405,6 +416,27 @@ function headPubFlag(d: FlagNightData): Pub | PubMany {
   return { screen: "summary", step: 9, teams: d.teams.map((t) => ({ name: t.name, color: t.color, score: t.total })),
     game: { key: "flag", title: "Guess the Flag", leg: 6, of: 6, wins: d.num, pts: d.num, index: 3, count: 8, keys: KEYS8 },
     summary: { wins: d.num, pts: d.num, places: d.places, award: d.award } } as unknown as PubMany;
+}
+/* (3 Dec) Russian Roulette's result for High Noon: three spins a team, every kind of shot (a can's 2 and 3, a miss, the
+   bullet's +5 and its backfire, −3); 2 teams: a winner; 3 to 8: two teams tied for a place, and a tie-breaker's spins
+   (five shots) with 8 */
+function rrsDemo(k: number): HighNoonData {
+  const S2 = [[3, 5, 0], [2, -3, 3]];
+  const S8 = [[3, 5, 0, 2, 3], [2, 2, 3, 2, 0], [5, 0, 2], [-3, 3, 3], [0, 0, 2], [3, 0, -3], [0, 0, 0], [2, 3, 0]];
+  const spins = k === 2 ? S2 : k === 8 ? S8 : S8.slice(0, k).map((r) => r.slice(0, 3));
+  const pts = spins.map((r) => r.reduce((a, b) => a + b, 0));
+  const places = pts.map((p) => 1 + pts.filter((q) => q > p).length), pay = [0, 6, 4, 2];
+  const award = k === 2 ? places.map((p) => (p === 1 ? 3 : 0)) : places.map((p) => pay[p] ?? 0), before = k === 2 ? [17, 20] : [48, 52, 41, 44, 37, 39, 30, 27];
+  return { teams: spins.map((_, t) => ({ name: t % 2 ? "MMMMMMMMMMMM" : "WWWWWWWWWWWW", color: MANY_COLORS[t], total: before[t] + award[t] })), spins, pts, places, award, two: k === 2 };
+}
+function headPubRoulette(d: HighNoonData): Pub | PubMany {
+  const k = d.teams.length;
+  if (k === 2) return { screen: "rouletteSummary", step: 9, r: 5, N: 6, mode: "host", theme: null, teams: d.teams.map((t) => ({ name: t.name, score: t.total })),
+    pips: Array.from({ length: 8 }, (_, i) => ({ kind: i % 2 ? "mini" : "std", state: i < 7 ? "done" : "now" })),
+    mini: { key: "roulette", title: "Russian Roulette", wins: d.pts, pts: 3, of: 3, leg: 3 }, summary: { wins: d.pts, winner: d.places[0] === 1 ? 0 : 1, award: d.award, spins: d.spins } } as unknown as Pub;
+  return { screen: "summary", step: 9, teams: d.teams.map((t) => ({ name: t.name, color: t.color, score: t.total })),
+    game: { key: "roulette", title: "Russian Roulette", leg: 3, of: 3, wins: d.pts, pts: d.pts, index: 7, count: 8, keys: KEYS8 },
+    summary: { wins: d.pts, pts: d.pts, places: d.places, award: d.award, spins: d.spins } } as unknown as PubMany;
 }
 /* a phone with no TV, its own header on top as in a game (your name, the room, the scores bar; held sideways, the column on
    the left), the moment over the rest */

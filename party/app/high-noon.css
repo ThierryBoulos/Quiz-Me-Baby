@@ -1,0 +1,118 @@
+/* ---- RUSSIAN ROULETTE'S RESULT: HIGH NOON (components/HighNoon.tsx, 3 Dec, the owner's pick). Drawn in px of its own:
+   the TV's 1280-wide stage, a phone's 360 (scaled to fit). Only transform and opacity move: no filters, no blend modes ---- */
+/* on the TV: under the game's own header (or, the switch off, the whole stage); under the game's walkers ("Close
+   enough!", z 80) and riders, so they go on as they are; the header, the room's reactions and the leaderboard stay in sight */
+.hn-tvw { position: absolute; left: 0; right: 0; bottom: 0; z-index: 79; overflow: hidden; }
+.hn-tvw.full { top: 0; }
+.hn-tvw > .hn { position: absolute; left: 0; bottom: 0; }
+.tv-stage.hn-on > :not(.hn-tvw):not(.hn-sky) { visibility: hidden; }
+.tv-stage.hn-on .rx-layer, .tv-stage.hn-on .lb-tv, .tv-stage.hn-on .hud { visibility: visible; }
+.tv-stage.hn-on > :is(.msc-walk, .rider):not(.hn-tvw):not(.hn-sky) { visibility: visible; }
+.tv-stage.hn-full .hud { visibility: hidden; position: relative; z-index: 82; }
+.tv-stage.hn-full .hud .hud-team { visibility: visible; }
+/* the sky the points fly in, over the whole screen, header and all */
+.hn-sky { position: absolute; inset: 0; z-index: 86; pointer-events: none; overflow: hidden; }
+.hn-skyl { position: fixed; inset: 0; z-index: 98; pointer-events: none; }
+/* with no TV: the phone's screen under its header (held sideways, beside it) */
+.hn-ph { position: fixed; right: 0; bottom: 0; z-index: 97; background: #2b1020; overflow: hidden; }
+.hn-ph .hn-sc { position: absolute; left: 50%; transform-origin: 50% 0; }
+html.hn-full .hud.phone { position: relative; z-index: 99; visibility: hidden; }
+html.hn-full .hud.phone .hud-team, html.hn-full .hud.phone .hs { visibility: visible; }
+
+.hn { position: relative; overflow: hidden; isolation: isolate; background: #2b1020; color: #fff; font-family: var(--font-body); }
+.hn-town { position: absolute; left: 0; top: 0; z-index: 0; }
+.hn-act { position: absolute; left: 0; z-index: 2; }
+.hn-act > *, .hn-team > *, .hn-team > div:not([class]) > * { position: absolute; }
+.hn-team, .hn-team > div:not([class]) { position: static !important; }
+
+/* the sign over the street, swinging a little on its chains */
+.hn-sign { z-index: 1; line-height: 0; transform-origin: 50% calc(-1 * var(--ch)); animation: hnSwing 2.2s ease-in-out infinite alternate; }
+.hn-sign svg { overflow: visible; position: absolute; left: 0; top: 0; }
+.hn-sign > span { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: max-content; font-family: var(--font-display); color: #f6e3b4; line-height: 1;
+  letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; text-shadow: 0 2px 0 #3a2210; }
+@keyframes hnSwing { from { transform: rotate(-1.5deg); } to { transform: rotate(1.5deg); } }
+
+/* each team: walking on to its spot; the fence, the cans */
+.hn-m { line-height: 0; animation: hnIn .5s cubic-bezier(.2,1.2,.4,1) var(--sd) both; }
+.hn-m .msc { display: block; width: 100%; }
+.hn-m .msc svg { overflow: visible; }
+@keyframes hnIn { from { transform: translateX(var(--fx)); opacity: 0; } to { transform: none; opacity: 1; } }
+.hn-fence { overflow: visible; }
+.hn-can { line-height: 0; }
+.hn-can svg { display: block; }
+/* a can knocked flying: up and away, spinning */
+.hn-can.off { animation: hnOff .6s cubic-bezier(.3,.6,.5,1) var(--a) forwards; }
+@keyframes hnOff { from { transform: none; opacity: 1; } 40% { transform: translate(var(--dx), var(--up)) rotate(200deg); opacity: 1; } to { transform: translate(calc(var(--dx) * 1.9), calc(var(--up) * -.25)) rotate(420deg); opacity: 0; } }
+/* the gold can blown to bits */
+.hn-can.pop { animation: hnGone .12s ease-out var(--a) forwards; }
+@keyframes hnGone { to { transform: scale(1.4); opacity: 0; } }
+.hn-burst { opacity: 0; line-height: 0; animation: hnBurst .9s cubic-bezier(.2,.7,.4,1) var(--a) forwards; }
+.hn-burst svg { display: block; overflow: visible; }
+@keyframes hnBurst { 0% { opacity: 1; transform: scale(.3) rotate(0); } 60% { opacity: 1; } 100% { opacity: 0; transform: scale(1.7) rotate(40deg); } }
+/* a miss: the can wobbles, a puff of dust behind it */
+.hn-can.wob { transform-origin: 50% 100%; animation: hnWob .4s ease-out var(--a); }
+@keyframes hnWob { 0% { transform: none; } 30% { transform: rotate(-12deg); } 65% { transform: rotate(8deg); } 100% { transform: none; } }
+.hn-dust { opacity: 0; border-radius: 50%; background: radial-gradient(#d8a878, rgba(200,150,100,.4) 60%, transparent 70%); animation: hnDust .7s ease-out var(--a) forwards; }
+@keyframes hnDust { from { opacity: .9; transform: scale(.4); } to { opacity: 0; transform: translateY(-6px) scale(1.6); } }
+/* the backfire: the can left standing, dimmed; a puff of pale smoke off the gun, drifting up and away (never over the eyes) */
+.hn-can.dim { animation: hnDim .3s ease var(--a) forwards; }
+@keyframes hnDim { to { opacity: .4; } }
+.hn-smk { opacity: 0; border-radius: 50%; background: radial-gradient(#e9e4da, rgba(210,205,195,.45) 55%, transparent 70%); animation: hnSmk 1s ease-out var(--a) forwards; }
+@keyframes hnSmk { from { opacity: .9; transform: scale(.4); } to { opacity: 0; transform: translate(40%, -70%) scale(1.5); } }
+/* the shot: the revolver kicks, the muzzle flashes (a shot at a time: base none, each animation on its own) */
+.hn-gun { transform-box: view-box; transform-origin: 88px 70px; }
+@keyframes hnKick { 0% { transform: none; } 30% { transform: rotate(-16deg); } 100% { transform: none; } }
+.hn-flash { opacity: 0; border-radius: 50%; background: radial-gradient(#fff, #ffd84a 35%, rgba(255,120,30,.6) 55%, transparent 70%); }
+@keyframes hnFlash { from { opacity: 1; transform: scale(.4); } to { opacity: 0; transform: scale(1.4); } }
+/* BANG! for the bullet */
+.hn-bang { opacity: 0; transform: translate(-50%, -50%); font-family: var(--font-display); color: #2a1405; background: #ffd84a; border: 3px solid #2a1405; border-radius: 6px; padding: .1em .35em; white-space: nowrap; line-height: 1;
+  animation: hnBang .95s ease-out var(--a) both; }
+@keyframes hnBang { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.3) rotate(-14deg); } 30% { opacity: 1; transform: translate(-50%, -50%) scale(1.1) rotate(-8deg); }
+  80% { opacity: 1; transform: translate(-50%, -50%) rotate(-8deg); } 100% { opacity: 0; transform: translate(-50%, -50%) rotate(-8deg); } }
+/* the points over the can */
+.hn-pop { opacity: 0; font-family: var(--font-display); line-height: 1; white-space: nowrap; text-shadow: 0 2px 4px #000, 0 0 2px #000; animation: hnPop .95s ease-out var(--a) both; }
+@keyframes hnPop { 0% { opacity: 0; transform: translate(-50%, -20%) scale(.5); } 25% { opacity: 1; transform: translate(-50%, -60%); } 75% { opacity: 1; transform: translate(-50%, -90%); } 100% { opacity: 0; transform: translate(-50%, -110%); } }
+/* the winner's barrel, smoking */
+.hn-curl { opacity: 0; border-radius: 50%; background: radial-gradient(#e9e4da, rgba(200,195,185,.4) 60%, transparent 70%); animation: hnCurl 1.2s ease-out var(--a) forwards; }
+@keyframes hnCurl { from { opacity: .8; transform: scale(.6); } to { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(2.2); } }
+/* the sheriff's star */
+.hn-star { transform-box: fill-box; transform-origin: 50% 50%; animation: hnStar .45s cubic-bezier(.3,1.6,.5,1) var(--a, 0s) both; }
+@keyframes hnStar { from { opacity: 0; transform: scale(2.5) rotate(-60deg); } to { opacity: 1; transform: none; } }
+
+/* its name on a plank at its feet */
+.hn-plank { transform: translate(-50%, -50%); font-weight: 800; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; line-height: 1.15; padding: .15em .55em; text-align: center;
+  background: linear-gradient(#3b2414, #22140a); border: 1.5px solid #120a04; border-radius: 2px; box-shadow: 0 2px 4px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,210,150,.15); }
+/* its total over its head (it pops as it changes; at the places, down a little and smaller) */
+.hn-tal { transform: translate(-50%, -50%); font-family: var(--font-display); line-height: 1; white-space: nowrap; text-shadow: 0 3px 6px #000, 0 0 3px #000; }
+.hn-tal span { display: inline-block; animation: hnTick .3s ease-out; }
+.hn-tal.fin { animation: hnDown .3s ease-out forwards; }
+.hn-tal.fin span { animation: none; }
+@keyframes hnTick { from { transform: scale(1.45); } to { transform: none; } }
+@keyframes hnDown { to { transform: translate(-50%, -50%) translateY(var(--dn)) scale(.8); } }
+/* its place and what it adds */
+.hn-tag { opacity: 0; transform: translate(-50%, -100%); display: flex; gap: .3em; align-items: center; white-space: nowrap; line-height: 1; animation: hnTag .35s cubic-bezier(.3,1.3,.5,1) var(--a) forwards; }
+.hn-tag b { font-family: var(--font-display); font-weight: 400; color: #1b1405; background: linear-gradient(#ffe27a, #e0ac12); border-radius: 4px; padding: .12em .4em; box-shadow: 0 2px 5px rgba(0,0,0,.6); }
+.hn-tag i { font-style: normal; font-family: var(--font-display); color: #3ddc97; background: rgba(6,8,20,.9); border: 2px solid #3ddc97; border-radius: 999px; padding: .1em .45em; }
+@keyframes hnTag { from { opacity: 0; transform: translate(-50%, -100%) scale(.5); } to { opacity: 1; transform: translate(-50%, -100%); } }
+/* the tumbleweed */
+.hn-tumble { z-index: 2; opacity: 0; animation: hnRoll 2.6s linear var(--a) both; }
+@keyframes hnRoll { 0% { opacity: 1; transform: translateX(0) rotate(0); } 100% { opacity: 1; transform: translateX(var(--dx)) rotate(720deg); } }
+
+/* ride the points: a dark pill in the team's colour with its points, its mascot on it, arcing up into its box */
+.hn-fly { --u1: var(--fu, 1px); position: absolute; left: 0; top: 0; z-index: 8; display: flex; align-items: center; gap: calc(4 * var(--u1));
+  padding: calc(3 * var(--u1)) calc(12 * var(--u1)) calc(3 * var(--u1)) calc(4 * var(--u1)); border-radius: 999px; background: rgba(6,8,20,.92); border: calc(3 * var(--u1)) solid var(--c);
+  box-shadow: 0 0 calc(18 * var(--u1)) var(--c); font: 400 calc(26 * var(--u1))/1 var(--font-display); color: #3ddc97; white-space: nowrap;
+  animation: hnRide var(--dur, .86s) cubic-bezier(.45,0,.4,1) var(--at) both; }
+.hn-fly.big { font-size: calc(32 * var(--u1)); }
+.hn-fly.wait { visibility: hidden; --x0: 50%; --y0: 50%; --x1: 50%; --y1: 0; --mx: 50%; --my: 20%; }
+.hn-rd { display: block; width: calc(30 * var(--u1)); }
+.hn-rd .msc { display: block; width: 100%; }
+@keyframes hnRide { 0% { opacity: 0; transform: translate(var(--x0), var(--y0)) translate(-50%, -50%) scale(.4); }
+  15% { opacity: 1; transform: translate(var(--x0), calc(var(--y0) - 10 * var(--u1))) translate(-50%, -50%) scale(1.15); }
+  60% { opacity: 1; transform: translate(var(--mx), var(--my)) translate(-50%, -50%); } 92% { opacity: 1; transform: translate(var(--x1), var(--y1)) translate(-50%, -50%) scale(.55); }
+  100% { opacity: 0; transform: translate(var(--x1), var(--y1)) translate(-50%, -50%) scale(.3); } }
+
+/* motion off, or held still (the screen check): the last picture, at once */
+.hn.still *, html[data-motion="off"] .hn * { animation-delay: 0s !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+.hn.still .hn-tumble, html[data-motion="off"] .hn .hn-tumble { display: none; }
+.hn.still .msc .bod, .hn.still .msc .lid { animation: none !important; }
