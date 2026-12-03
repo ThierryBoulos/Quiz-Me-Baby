@@ -244,6 +244,8 @@ export type SoundName = "alarm" | "whoosh" | "drumroll" | "tick" | "correct" | "
 /* the owner's new sounds, with no built-in tone before them (each only its file; nothing when it isn't there) */
 const PICKED = { open: "s-open", spotlight: "s-spotlight", nobody: "s-nobody", everybody: "s-everybody", buzzer: "s-buzzer", gavel: "s-gavel", bet: "s-bet",
   double: "s-double", phone: "s-phone", reveal: "s-reveal", lie: "s-lie", pin: "s-pin", boxing: "s-boxing", comeback: "s-comeback", jinx: "s-jinx", dropaway: "s-dropaway", rimshot: "s-rimshot",
+  /* (Standard Trivia's result, the game-show studio, 3 Dec: components/QuizShow.tsx) */
+  cannon: "s-cannon", counter: "s-counter", applause: "c-applause",
   /* (Secret Stakes' result, the casino table, 3 Dec: components/StakesTable.tsx) */
   deal: "s-deal", chips: "s-chips", clink: "s-clink", lighter: "s-lighter", happy: "m-happy", sad: "m-sad", ride: "m-ride", cheer: "c-cheer" } as const;
 export type Picked = keyof typeof PICKED;
@@ -268,7 +270,7 @@ export function titleSound(kind: "lights" | "curtains") {
 /* A BED OF SOUND UNDER A MOMENT (3 Dec: the casino's room under Secret Stakes' result, components/StakesTable.tsx): the
    owner's pick, looped, faded in, held and faded out by secs; the stop it returns fades it out at once (the moment gone
    early). Nothing when nothing is picked or this screen doesn't play sounds. */
-const BEDS = { casino: "a-casino" } as const;
+const BEDS = { casino: "a-casino", studio: "a-studio" } as const;
 export function playBed(n: keyof typeof BEDS, secs: number): (() => void) | null {
   const id = BEDS[n];
   if (!SFX[id]) return null;

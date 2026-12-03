@@ -12,7 +12,9 @@ sounds = json.load(open(os.path.join(party, "data/voice/sounds.json")))["sounds"
 # each kind of sound's loudness, in dB of the loud part (the quiet ones quieter: the tick, a coin, a soft tap)
 TARGET = {"s-tick": -36, "s-tick-last": -32, "s-coin": -34, "s-soft": -32, "s-point": -29, "s-click": -30, "s-pin": -30, "s-reveal": -30,
           # (Secret Stakes' casino table, 3 Dec: the room a bed under it all; the deal, the chips, the glass, the lighter small)
-          "a-casino": -38, "s-deal": -32, "s-chips": -30, "s-clink": -30, "s-lighter": -33}
+          "a-casino": -38, "s-deal": -32, "s-chips": -30, "s-clink": -30, "s-lighter": -33,
+          # (Standard Trivia's game-show studio, 3 Dec: the audience a bed under it; the counters small, the cannons a pop)
+          "a-studio": -38, "s-counter": -31, "s-cannon": -28}
 DEFAULT = -26
 
 def level(path, target):

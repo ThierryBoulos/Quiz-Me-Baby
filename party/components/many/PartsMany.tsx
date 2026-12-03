@@ -9,6 +9,7 @@ import { QMB } from "@/lib/engine";
 import { foolDone } from "@/lib/fool";
 import { dishPlan, useDishHold } from "@/lib/dishBar";
 import { sktPlan } from "@/lib/stakesTable";
+import { qzsPlan } from "@/lib/quizShow";
 import { CodeTiles, motionOff } from "../Marquee";
 import { createContext, Fragment, useContext, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { IntroFrame, Roll } from "../GameParts";
@@ -349,6 +350,8 @@ export function revealOf(S: { places: number[] }, k: number) {
    totals' do after every other result; the phones' result comes up once its winner is in) */
 export const resultDone = (pub: PubMany) => (pub.game?.key === "comeback" && pub.comeback ? cbResultDone(pub.comeback) : pub.game?.key === "fool" && pub.summary ? foolDone(pub.summary.places, pub.teams.length)
   : pub.game?.key === "dish" && pub.summary ? Math.max(0, dishPlan({ got: pub.summary.wins, places: pub.summary.places, award: pub.summary.award }).winLand - 1.5)
+  /* (Standard Trivia's game-show studio, components/QuizShow.tsx, 3 Dec: its last points land 1.5 s after this) */
+  : pub.game?.key === "quiz" && pub.summary ? Math.max(0, qzsPlan(pub.teams.length).landed - 1.5)
   /* (Secret Stakes' casino table, components/StakesTable.tsx, 3 Dec: its last points land 1.5 s after this) */
   : pub.game?.key === "stakes" && pub.stakes?.sum ? Math.max(0, sktPlan(pub.teams.length).landed - 1.5) : revealOf(pub.summary!, pub.teams.length).done);
 /* under each one: its place, its name, what the place pays the night */
@@ -669,28 +672,7 @@ export function WordsMany({ pub }: { pub: PubMany }) {
           </div>); })}
     </div>);
 }
-/* a question round: a game show's lecterns, a team's score lit on each; the winner's under a spotlight */
-export function LecternsMany({ pub }: { pub: PubMany }) {
-  const S = pub.summary!, T = pub.teams, k = T.length, dense = k > 4, order = byPlace(S, k), w = dense ? 130 : 176;
-  const rv = revealOf(S, k);
-  return (
-    <div className="flex items-end justify-center w-full max-w-[1168px]" style={{ gap: dense ? 10 : 26 }} role="list" aria-label={(S.plus ? "Points this round: " : "Points this game: ") + [...order].reverse().map((t) => `${T[t].name} ${S.pts[t]}`).join(", ")}>
-      {order.map((t) => { const lit = S.award[t] > 0 && S.places[t] === 1, paid = S.award[t] > 0; return (
-        <div key={t} role="listitem" className="lectern-in relative flex flex-col items-center min-w-0" style={{ width: w, animationDelay: rv.at(t) + "s" }}>
-          {lit && <span className="lectern-spot" aria-hidden />}
-          {lit && <span className="text-28 leading-none mb-1 relative" role="img" aria-label="takes it">🏆</span>}
-          {/* the score panel, lit in the team's colour */}
-          <div className="relative w-full grid place-items-center rounded-t-[14px] border-2" style={{ height: dense ? 74 : 100, background: "#05060c", borderColor: T[t].color, boxShadow: paid ? `0 0 24px color-mix(in srgb, ${T[t].color} 55%, transparent) inset` : undefined }}>
-            <span className="display leading-none" style={{ fontSize: dense ? 44 : 64, color: paid ? T[t].color : "var(--color-ink-3)", textShadow: paid ? `0 0 18px ${T[t].color}` : undefined }}>{S.plus && S.pts[t] > 0 ? "+" + S.pts[t] : S.pts[t]}</span>
-          </div>
-          {/* the front, narrowing to the floor, the team's name plate on it */}
-          {/* padded in from the sloping sides, so a name never runs under them */}
-          <div className="w-[86%] flex flex-col items-center justify-start pt-2 gap-1 px-[6%]" style={{ height: dense ? 92 : 112, background: `linear-gradient(180deg, color-mix(in srgb, ${T[t].color} 30%, #10142e), #0b0e24)`, clipPath: "polygon(0 0, 100% 0, 92% 100%, 8% 100%)" }}>
-            <Caption pub={pub} t={t} dense={dense} />
-          </div>
-        </div>); })}
-    </div>);
-}
+/* (a question round's result: the game-show studio since 3 Dec, components/QuizShow.tsx) */
 
 /* ---- Guess the Flag's result on the TV (the owner's pick, 30 Oct): one pole, every team's flag hoisted on it in
    place order, the winner's at the top with the trophy; the longer the flag, the more points; each flag carries its

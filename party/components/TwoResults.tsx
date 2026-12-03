@@ -2,14 +2,14 @@
 /* A two-team result in the look the 3-8 team night gave each game (the owner, 31 Oct; 13 Nov): the ballot boxes, the
    flag pole, the ruler, the dartboard, the pins on the map, the flap tiles, the glasses, the word cards, the
    barrels, the photo piles; and for the two-team night's own
-   games, the Auction's bidding paddles, the Battle's two shields, and a round's game-show lecterns. Every one in the
+   games, the Auction's bidding paddles and the Battle's two shields. Every one in the
    same layout: the title, the picture with each team's place and what it adds under it, then the line the coins fly
    from. It makes plain that these numbers are this game's (or this round's), not the night's. */
 import { Fragment } from "react";
 import type { Pub, Two } from "@/lib/game";
 import { MANY_COLORS } from "@/lib/many/logic";
 import type { PubMany } from "@/lib/many/view";
-import { BallotsMany, BarrelsMany, BubblesMany, PilesMany, WordsMany, Caption, DartboardMany, FlagPoleMany, FlapsMany, GlassesMany, LecternsMany, PinsMapMany, revealOf } from "./many/PartsMany";
+import { BallotsMany, BarrelsMany, BubblesMany, PilesMany, WordsMany, Caption, DartboardMany, FlagPoleMany, FlapsMany, GlassesMany, PinsMapMany, revealOf } from "./many/PartsMany";
 import { PinMap } from "./PinMap";
 import { Ruler } from "./Ruler";
 
@@ -47,12 +47,7 @@ export function TwoResult({ pub, sound = false }: { pub: Pub; sound?: boolean })
   return S.words ? <WordsMany pub={P} /> : <BubblesMany pub={P} />;
 }
 
-/* the end of a round of questions: the question-round lecterns, each lit with what the team scored this round,
-   written "+2", so it reads as points added, not the night's total (the owner, 31 Oct) */
-export function RoundLecterns({ pub }: { pub: Pub }) {
-  const p = (pub.roundPts ?? [0, 0]) as Two<number>, w = p[0] === p[1] ? null : p[0] > p[1] ? 0 : 1;
-  return <LecternsMany pub={two(pub, p, w, [...p], { noAward: true, plus: true })} />;
-}
+/* (the end of a round of questions: the game-show studio since 3 Dec, components/QuizShow.tsx) */
 
 /* the Auction: a bidding paddle a team, the lots it won on it; the winner's held up high, the trophy on it */
 export function AuctionPaddles({ pub }: { pub: Pub }) {

@@ -65,6 +65,7 @@ import { FinalShowPhone, useFinalShow } from "../FinalShow";
 import { StandoffPhoneShow, useStandoff } from "../Standoff";
 import { DishBarPhone, dishOfMany, useDishBarShow, useDishNextHold } from "../DishBar";
 import { StakesTablePhone, stakesOfMany, useStakesNextHold, useStakesTableShow } from "../StakesTable";
+import { QuizShowPhone, quizOfMany, useQuizNextHold, useQuizShow } from "../QuizShow";
 import { PhoneMomentsMany, PhonePeeks } from "../PhoneStage";
 import { AwardShelf } from "../AwardShelf";
 import { reactScreenMany } from "@/lib/react";
@@ -166,6 +167,12 @@ function StakesMany({ pub, code }: { pub: PubMany; code: string }) {
   const on = useStakesTableShow(`${code}:${pub.step}`, !!d && !pub.paused, d);
   return on && d ? <StakesTablePhone d={d} /> : null;
 }
+/* Standard Trivia's result, with no TV, on every phone, under the phone's header (components/QuizShow.tsx, 3 Dec) */
+function QuizMany({ pub, code }: { pub: PubMany; code: string }) {
+  const noTv = useNoTv(), d = noTv ? quizOfMany(pub) : null;
+  const on = useQuizShow(`${code}:${pub.step}`, !!d && !pub.paused, d);
+  return on && d ? <QuizShowPhone d={d} /> : null;
+}
 export function PhoneMany(p: { pub: PubMany; me: Member; code: string; members?: Member[] }) {
   const lb = useLeaderboard(p.code, p.pub.screen, p.pub.screen === "summary", p.pub.screen === "intro", p.pub.teams);
   /* with no TV, the last round after the leaderboard, as the night's last game opens; the game's opening waits for it
@@ -174,7 +181,7 @@ export function PhoneMany(p: { pub: PubMany; me: Member; code: string; members?:
   return <OpeningHold.Provider value={lr.hold}>{p.pub.losers && !p.pub.intro && LOSERS_SCREENS.includes(p.pub.screen)
     ? <LosersPhone L={p.pub.losers} teams={p.pub.teams} mine={p.me.team as number | null} captain={p.me.role === "captain"} deadline={p.pub.deadline} left={p.pub.left}
         send={(move) => sendAction(p.code, "next", { move, step: p.pub.step, on: p.pub.screen })} />
-    : <PhoneManyBody {...p} />}<GameEndReact on={reactScreenMany(p.pub.screen) && p.me.role !== "host"} k={p.pub.screen + ":" + p.pub.step} code={p.code} reacts={p.pub.reacts} name={p.me.name} /><LeaderboardPhone rows={lb} /><SuddenMany pub={p.pub} code={p.code} wait={!!lb} />{lr.show && <LastRoundPhoneShow teams={p.pub.teams.map((t) => ({ name: t.name, score: t.score, color: t.color }))} />}<FinalMany pub={p.pub} code={p.code} /><DishMany pub={p.pub} code={p.code} me={p.me.team as number | null} /><StakesMany pub={p.pub} code={p.code} /><PhoneMomentsMany pub={p.pub} /></OpeningHold.Provider>;
+    : <PhoneManyBody {...p} />}<GameEndReact on={reactScreenMany(p.pub.screen) && p.me.role !== "host"} k={p.pub.screen + ":" + p.pub.step} code={p.code} reacts={p.pub.reacts} name={p.me.name} /><LeaderboardPhone rows={lb} /><SuddenMany pub={p.pub} code={p.code} wait={!!lb} />{lr.show && <LastRoundPhoneShow teams={p.pub.teams.map((t) => ({ name: t.name, score: t.score, color: t.color }))} />}<FinalMany pub={p.pub} code={p.code} /><DishMany pub={p.pub} code={p.code} me={p.me.team as number | null} /><StakesMany pub={p.pub} code={p.code} /><QuizMany pub={p.pub} code={p.code} /><PhoneMomentsMany pub={p.pub} /></OpeningHold.Provider>;
 }
 function PhoneManyBody({ pub, me, code, members = [] }: { pub: PubMany; me: Member; code: string; members?: Member[] }) {
   const host = me.role === "host", cap = me.role === "captain", mine = me.team as number | null;
@@ -292,7 +299,9 @@ function PhoneManyBody({ pub, me, code, members = [] }: { pub: PubMany; me: Memb
      the totals: components/DishBar.tsx, 2 Dec) */
   const dishD = g?.key === "dish" ? dishOfMany(pub) : null, dishOn = useDishNextHold(dishD && g ? `${g.key}:${g.index}` : null, dishD);
   /* (and Secret Stakes' casino table, until its points have landed: components/StakesTable.tsx, 3 Dec) */
-  const skD = g?.key === "stakes" ? stakesOfMany(pub) : null, skOn = useStakesNextHold(skD && g ? `${g.key}:${g.index}` : null, skD), dishHeld = dishOn || skOn;
+  const skD = g?.key === "stakes" ? stakesOfMany(pub) : null, skOn = useStakesNextHold(skD && g ? `${g.key}:${g.index}` : null, skD);
+  /* (and Standard Trivia's game-show studio: components/QuizShow.tsx, 3 Dec) */
+  const qzD = g?.key === "quiz" ? quizOfMany(pub) : null, qzOn = useQuizNextHold(qzD && g ? `${g.key}:${g.index}` : null, qzD), dishHeld = dishOn || skOn || qzOn;
 
   /* the Cocktail or Dish's card: the question's, and the reveal's in the same place, every ingredient now, the answer
      coming in under it (2 Dec, the owner) */

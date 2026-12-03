@@ -28,7 +28,8 @@ import { DishTv } from "./DishGame";
 import { answerLast, SentLine, TeamCalls, WrongAloud, type CallTeam } from "./TeamCalls";
 import { BEAT_MS, DECIDED, FLY_MS, flyAt, poss, possEnd, SD_MISS, showKm, TIE_SCREENS } from "@/lib/game";
 import { dishPlan } from "@/lib/dishBar";
-import { AuctionPaddles, BattleShields, RoundLecterns, TWO_LOOKS, TwoResult, twoDone } from "./TwoResults";
+import { AuctionPaddles, BattleShields, TWO_LOOKS, TwoResult, twoDone } from "./TwoResults";
+import { QuizShowTv, quizOfTwo } from "./QuizShow";
 import { FoolResult, FoolTv } from "./Fool";
 import { foolDone } from "@/lib/fool";
 import { LeadBanner, useFlyingPoints, useScreenAt, useToastOn } from "./Motion";
@@ -234,13 +235,9 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
           </div>
         </div>)}
 
-        {/* the end of a round: the game-show lecterns, each lit with the round's points (the owner, 31 Oct: the same
-            layout as every game's result); the night's totals are in the header */}
-        {pub.screen === "roundScore" && (() => { const p = pub.roundPts ?? [0, 0], w = p[0] === p[1] ? null : p[0] > p[1] ? 0 : 1; return (<>
-          <div className="display text-44 leading-none slam" style={{ color: "var(--color-gold)" }}>Round {pub.r + 1}</div>
-          <RoundLecterns pub={pub} />
-          <div className="rv display text-52" style={{ color: tc(w), animationDelay: twoDone(w) + "s" }}>{w == null ? (p[0] ? "A tied round" : "No points this round") : `${T[w].name} win the round`}</div>
-        </>); })()}
+        {/* the end of a round: the game-show studio, under the header, its points flying into the header's totals
+            (components/QuizShow.tsx, 3 Dec, the owner's pick) */}
+        {pub.screen === "roundScore" && quizOfTwo(pub) && <QuizShowTv d={quizOfTwo(pub)!} sound={sound} />}
 
         {pub.screen === "sudden" && pub.sudden && (!pub.sudden.ready ? (<>
           <div className="display slam" style={{ fontSize: 120, color: "var(--color-gold)" }}>Sudden death</div>

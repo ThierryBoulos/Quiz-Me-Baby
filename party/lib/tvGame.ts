@@ -409,7 +409,8 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
         if (f.go === "answer" || f.go === "suddenMiss" || f.go === "dishReveal" || f.go === "auctionLeg") playSound("drumroll");
         /* a game's result, and a round's score: the fanfare, as with 3 to 8 teams (22 Nov, the owner); the Cocktail or
            Dish's is its bar's, as its winner comes up (components/DishBar.tsx) */
-        else if ((/Summary$/.test(f.go) && f.go !== "dishSummary") || f.go === "roundScore") playSound("win");
+        /* (a round's score is now Standard Trivia's game-show studio, which plays its own fanfare at its buzzer: components/QuizShow.tsx, 3 Dec) */
+        else if (/Summary$/.test(f.go) && f.go !== "dishSummary") playSound("win");
       }
       if (f.go) {
         const was = s.screen;

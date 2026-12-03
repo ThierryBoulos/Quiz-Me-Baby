@@ -825,10 +825,6 @@ html[data-motion="off"] .flag-cloth::after { display: none; }
 .bubble-pop { animation: bubblePop .5s cubic-bezier(.34,1.56,.64,1) both; }
 @keyframes bubblePop { from { opacity: 0; transform: scale(.2); } to { opacity: 1; transform: none; } }
 .lectern-in { animation: flagHoist .6s var(--ease) both; }
-/* (the light comes down from above the header and fades in, with no straight edge where it starts: 11 Nov, the owner) */
-.lectern-spot { position: absolute; left: 50%; top: -220px; width: 240%; height: calc(100% + 220px); transform: translateX(-50%); pointer-events: none;
-  background: radial-gradient(ellipse 50% 75% at 50% 18%, rgba(255,236,170,.26), transparent 72%);
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 45%); mask-image: linear-gradient(to bottom, transparent, #000 45%); }
 /* a result's reveal: a team comes in at its turn (the last place first, the winner last), and the line under the picture after */
 .rv { animation: rvIn .55s var(--ease) both; }
 @keyframes rvIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
