@@ -48,6 +48,8 @@ import { AirportNightTv, airportOfTwo } from "./AirportNight";
 import { apPlan } from "@/lib/airportNight";
 import { GalleryNightTv, galleryOfTwo } from "./GalleryNight";
 import { glPlan } from "@/lib/galleryNight";
+import { PinNightTv, pinOfTwo } from "./PinNight";
+import { pnPlan } from "@/lib/pinNight";
 import { PeekLayer } from "./Peek";
 import { motionOff } from "./Marquee";
 import { ReactLayer } from "./Reactions";
@@ -646,7 +648,9 @@ function TvMini({ pub, join, sound = false }: { pub: Pub; join?: Join; sound?: b
       /* (Guess the Airport: the departures hall's own points fly into the header: components/AirportNight.tsx, 3 Dec) */
       : m.key === "airport" && !motionOff() && airportOfTwo(pub) ? String(Math.max(0, Math.round(apPlan(airportOfTwo(pub)!).first * 1000 - flyAt(sc) - FLY_MS)))
       /* (What Do You See?: the gallery's own points fly into the header: components/GalleryNight.tsx, 3 Dec) */
-      : m.key === "see" && !motionOff() && galleryOfTwo(pub) ? String(Math.max(0, Math.round(glPlan(galleryOfTwo(pub)!).first * 1000 - flyAt(sc) - FLY_MS))) : undefined;
+      : m.key === "see" && !motionOff() && galleryOfTwo(pub) ? String(Math.max(0, Math.round(glPlan(galleryOfTwo(pub)!).first * 1000 - flyAt(sc) - FLY_MS)))
+      /* (Drop the Pin: the skydive's own points fly into the header: components/PinNight.tsx, 3 Dec) */
+      : m.key === "pin" && !motionOff() && pinOfTwo(pub) ? String(Math.max(0, Math.round(pnPlan(pinOfTwo(pub)!).first * 1000 - flyAt(sc) - FLY_MS))) : undefined;
     return (<>
       <MiniTitle title={m.title} />
       {/* the game's own look (the 3-8 team night's), or the board for Auction and Battle */}
@@ -659,6 +663,8 @@ function TvMini({ pub, join, sound = false }: { pub: Pub; join?: Join; sound?: b
         : m.key === "airport" && airportOfTwo(pub) ? <AirportNightTv d={airportOfTwo(pub)!} sound={sound} />
         /* (What Do You See?: opening night at the gallery, under the header while the result is up: components/GalleryNight.tsx, 3 Dec) */
         : m.key === "see" && galleryOfTwo(pub) ? <GalleryNightTv d={galleryOfTwo(pub)!} sound={sound} />
+        /* (Drop the Pin: the skydive, under the header while the result is up: components/PinNight.tsx, 3 Dec) */
+        : m.key === "pin" && pinOfTwo(pub) ? <PinNightTv d={pinOfTwo(pub)!} sound={sound} />
         : TWO_LOOKS.includes(m.key) ? <TwoResult pub={pub} sound={sound} /> : <ScoreBoard pub={pub} w={S.wins} win={S.winner} size="tv" />}
       <div className="rv display text-52" style={{ color: tc(S.winner), animationDelay: lineAt + "s" }}>
         {S.needsHost ? "Still tied: the host decides" : S.winner == null ? <span data-fly-src={(S.award?.[0] ?? 0) > 0 ? "0 1" : undefined} data-fly-at={flyAt2}>{(S.award?.[0] ?? 0) > 0 ? pointsEach(S.award![0]) : "Nobody scores"}</span>

@@ -1,0 +1,95 @@
+/* ---- DROP THE PIN'S RESULT: THE SKYDIVE (components/PinNight.tsx, 3 Dec, the owner's pick). Drawn in px of its own: the
+   TV's 1280-wide stage, a phone's 360 (scaled to fit). Only transform and opacity move ---- */
+/* on the TV: under the game's own header (or, the switch off, the whole stage); under the game's walkers and riders */
+.pn-tvw { position: absolute; left: 0; right: 0; bottom: 0; z-index: 79; overflow: hidden; }
+.pn-tvw.full { top: 0; }
+.pn-tvw > .pn { position: absolute; left: 0; bottom: 0; }
+.tv-stage.pn-on > :not(.pn-tvw):not(.pn-sky) { visibility: hidden; }
+.tv-stage.pn-on .rx-layer, .tv-stage.pn-on .lb-tv, .tv-stage.pn-on .hud { visibility: visible; }
+.tv-stage.pn-on > :is(.msc-walk, .rider):not(.pn-tvw):not(.pn-sky) { visibility: visible; }
+.tv-stage.pn-full .hud { visibility: hidden; position: relative; z-index: 82; }
+.tv-stage.pn-full .hud .hud-team { visibility: visible; }
+/* the sky the points fly in, over the whole screen, header and all */
+.pn-sky { position: absolute; inset: 0; z-index: 86; pointer-events: none; overflow: hidden; }
+.pn-skyl { position: fixed; inset: 0; z-index: 98; pointer-events: none; }
+/* with no TV: the phone's screen under its header (held sideways, beside it) */
+.pn-ph { position: fixed; right: 0; bottom: 0; z-index: 97; background: #4f9e3e; overflow: hidden; }
+.pn-ph .pn-sc { position: absolute; left: 50%; transform-origin: 50% 0; }
+html.pn-full .hud.phone { position: relative; z-index: 99; visibility: hidden; }
+html.pn-full .hud.phone .hud-team, html.pn-full .hud.phone .hs { visibility: visible; }
+
+.pn { position: relative; overflow: hidden; isolation: isolate; background: #4f9e3e; color: #fff; font-family: var(--font-body); }
+.pn .msc { display: block; width: 100%; }
+.pn-field { position: absolute; left: 0; top: 0; z-index: 0; will-change: transform; }
+.pn-act { position: absolute; left: 0; z-index: 2; }
+.pn-act > * { position: absolute; }
+.pn-tgt { left: 0; top: 0; z-index: 1; }
+@keyframes pnOn { from { opacity: 0; } to { opacity: 1; } }
+
+/* the crowd: bobbing, a few waving; all cheering when the winner lands */
+.pn-fan { animation: pnHop var(--d) ease-in-out var(--dl) infinite alternate; }
+@keyframes pnHop { from { transform: none; } to { transform: translateY(-1.5px); } }
+.pn-sockf { transform-box: fill-box; transform-origin: 0 50%; animation: pnSock 1.3s ease-in-out infinite alternate; }
+@keyframes pnSock { from { transform: rotate(-3deg) scaleX(.94); } to { transform: rotate(5deg) scaleX(1.03); } }
+
+/* the plane across the sky, a gentle bob, the propeller turning; its shadow over the grass */
+.pn-plane { z-index: 3; left: 0; line-height: 0; animation: pnCross var(--dur) linear var(--at) both; }
+@keyframes pnCross { from { transform: translateX(var(--x0)); } to { transform: translateX(var(--x1)); visibility: hidden; } }
+.pn-bob { animation: pnBob 1.1s ease-in-out infinite alternate; }
+@keyframes pnBob { from { transform: translateY(-2px) rotate(-.6deg); } to { transform: translateY(2px) rotate(.6deg); } }
+.pn-prop { transform-box: fill-box; transform-origin: 50% 50%; animation: pnProp .07s linear infinite; }
+@keyframes pnProp { from { transform: scaleY(1); } to { transform: scaleY(-1); } }
+.pn-shadow { z-index: 1; left: 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(20,50,15,.35), rgba(20,50,15,0)); animation: pnCross var(--dur) linear var(--at) both; }
+
+/* a skydiver: out of the door (small, far up), its canopy open, swaying down onto its spot */
+.pn-g { width: 0; height: 0; opacity: 0; animation: pnFall var(--dur) linear var(--at) both; }
+@keyframes pnFall {
+  0% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.35); }
+  4% { opacity: 1; transform: translate(var(--dx), var(--dy)) scale(.38); }
+  12% { opacity: 1; transform: translate(calc(var(--dx) * .96), calc(var(--dy) * .9)) scale(.42) rotate(-4deg); }
+  34% { transform: translate(calc(var(--dx) * .66 + var(--sw)), calc(var(--dy) * .62)) scale(.56) rotate(6deg); }
+  58% { transform: translate(calc(var(--dx) * .36 - var(--sw)), calc(var(--dy) * .35)) scale(.72) rotate(-5deg); }
+  80% { transform: translate(calc(var(--dx) * .13 + var(--sw) * .4), calc(var(--dy) * .12)) scale(.88) rotate(2deg); }
+  100% { opacity: 1; transform: none; } }
+.pn-can { position: absolute; z-index: 0; transform-origin: 50% 100%; opacity: 0;
+  animation: pnOpen .4s cubic-bezier(.2,1.4,.4,1) var(--open) forwards, pnFold .55s ease-in var(--land) forwards; }
+@keyframes pnOpen { from { opacity: 0; transform: scale(.1,.2); } to { opacity: 1; transform: none; } }
+@keyframes pnFold { 0% { opacity: 1; transform: none; } 55% { opacity: .9; transform: translateY(40%) scale(1.15,.4) rotate(6deg); } 100% { opacity: 0; transform: translateY(55%) scale(1.2,.2); } }
+.pn-m { position: absolute; z-index: 1; }
+.pn-g .pn-m { animation: pnSquash .3s ease-out var(--land); }
+@keyframes pnSquash { 40% { transform: scale(1.1,.86); transform-origin: 50% 100%; } }
+
+/* once down: the dust, its number (green, with a "+": the owner), its place, its name */
+.pn-lab { position: absolute; inset: 0; pointer-events: none; }
+.pn-lab > * { position: absolute; transform: translate(-50%, -50%); opacity: 0; animation: pnOn .25s ease var(--at) forwards; }
+.pn-dust { z-index: 3; border-radius: 50%; background: radial-gradient(closest-side, rgba(240,226,190,.95), rgba(240,226,190,0)); animation: pnDust .65s ease-out var(--at) both !important; }
+@keyframes pnDust { 0% { opacity: .95; transform: translate(-50%,-50%) scale(.3); } 100% { opacity: 0; transform: translate(-50%,-62%) scale(1.6); } }
+.pn-num { font-family: var(--font-display); line-height: 1; white-space: nowrap; color: #fff; -webkit-text-stroke: .05em #0c2410; paint-order: stroke fill; text-shadow: 0 .06em 0 rgba(0,0,0,.5), 0 0 .3em rgba(0,0,0,.5); }
+.pn-num.up { color: #4be38a; }
+.pn-plc { padding: .16em .55em .1em; border-radius: 99px; font-family: var(--font-display); letter-spacing: .06em; text-transform: uppercase; line-height: 1; white-space: nowrap;
+  color: #f2efe6; background: rgba(18,26,20,.85); border: 1px solid rgba(255,255,255,.35); }
+.pn-plc.first { color: #1b1405; background: linear-gradient(#ffe58a, #e0ac12); border-color: #fff3c2; }
+.pn-plate { padding: .2em .55em .14em; border-radius: .3em; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; text-align: center; line-height: 1.1;
+  background: linear-gradient(#18221a, #0c140e); border: .09em solid #e8e2c8; box-shadow: 0 .12em .3em rgba(0,0,0,.45); overflow: hidden; }
+
+/* the winner: the bull lights up, the giant pin drops in beside it, it jumps for joy */
+.pn-bull { z-index: 2; border-radius: 50%; opacity: 0; pointer-events: none; background: radial-gradient(closest-side, rgba(255,240,160,.95), rgba(255,220,90,.35) 55%, rgba(255,220,90,0)); animation: pnOn .4s ease var(--wat) forwards; }
+.pn-pin { line-height: 0; transform-origin: 50% 100%; opacity: 0; animation: pnDrop .6s cubic-bezier(.5,0,.8,.6) calc(var(--wat) + .25s) forwards; }
+@keyframes pnDrop { 0% { opacity: 1; transform: translateY(-700px); } 70% { opacity: 1; transform: none; } 82% { transform: scale(1.06,.9); } 100% { opacity: 1; transform: none; } }
+
+/* ride the points: a gold "+N" arcs up to its box in the header, its mascot on it */
+.pn-fly { --u1: var(--fu, 1px); position: absolute; left: var(--x0); top: var(--y0); z-index: 8; font: 400 calc(26 * var(--u1))/1 var(--font-display); white-space: nowrap;
+  color: #1b1405; background: radial-gradient(circle at 50% 38%, #ffe58a, #e0ac12 62%, #a8780a); border: calc(2.4 * var(--u1)) solid #fff6d6; border-radius: 99px; padding: calc(5 * var(--u1)) calc(13 * var(--u1)) calc(4 * var(--u1));
+  box-shadow: 0 0 0 calc(1.5 * var(--u1)) #8a650f, 0 0 calc(18 * var(--u1)) rgba(255,200,80,.6); animation: pnRide var(--dur, .8s) cubic-bezier(.4,0,.6,1) var(--at) both; }
+.pn-fly.big { font-size: calc(32 * var(--u1)); }
+.pn-fly.wait { visibility: hidden; --x0: 50%; --y0: 50%; --x1: 50%; --y1: 0; --mx: 50%; --my: 20%; }
+@keyframes pnRide { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.8); } 15% { opacity: 1; transform: translate(-50%, calc(-50% - 8 * var(--u1))) scale(1.1); }
+  60% { opacity: 1; transform: translate(calc(-50% + var(--mx) - var(--x0)), calc(-50% + var(--my) - var(--y0))) scale(1); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--x1) - var(--x0)), calc(-50% + var(--y1) - var(--y0))) scale(.45); } }
+.pn-rd { position: absolute; left: 50%; bottom: 80%; width: calc(34 * var(--u1)); translate: -50% 0; }
+.pn-rd .msc { display: block; width: 100%; }
+
+/* motion off, or held still (the screen check): the last picture, at once (the plane gone) */
+.pn.still *, html[data-motion="off"] .pn * { animation-delay: 0s !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+.pn.still .msc .bod, .pn.still .msc .lid, .pn.still .pn-fan, .pn.still .pn-sockf, .pn.still .pn-bob { animation: none !important; }
+.pn.still .pn-plane, .pn.still .pn-shadow, .pn.still .pn-dust { display: none; }

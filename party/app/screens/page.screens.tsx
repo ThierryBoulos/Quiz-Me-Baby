@@ -42,6 +42,7 @@ import { SktWay, StakesTablePhone, StakesTableTv, type StakesTableData } from "@
 import { FlagNightPhone, FlagNightTv } from "@/components/FlagNight";
 import { AirportNightPhone, AirportNightTv } from "@/components/AirportNight";
 import { GalleryNightPhone, GalleryNightTv, type GalleryNightData } from "@/components/GalleryNight";
+import { PinNightPhone, PinNightTv } from "@/components/PinNight";
 import type { FlagNightData } from "@/lib/flagNight";
 import { HnWay, HighNoonPhone, HighNoonTv } from "@/components/HighNoon";
 import type { HighNoonData } from "@/lib/highNoon";
@@ -222,6 +223,14 @@ export default function Screens() {
      the widest names; :run, played (:snd, with its sounds); :full, the scene's switch off; :tie, the 2 teams tied */
   /* (3 Dec) What Do You See?'s gallery, at its end: gls:k on the TV, glsph:k on a phone with no TV (Team A's); the widest
      names, real pictures (one a dark canvas); :run, played (:snd, with its sounds); :full, the switch off; :tie, 2 tied */
+  /* (3 Dec) Drop the Pin's skydive, at its end: pns:k on the TV, pnsph:k on a phone with no TV (Team A's); the widest names;
+     :run, played (:snd, with its sounds); :full, the switch off; :tie, the 2 teams tied */
+  if (mode[0] === "pns" || mode[0] === "pnsph") {
+    const k = Number(mode[1] || 2), run = mode.includes("run"), full = mode.includes("full"), d = fgsDemo(k, mode.includes("tie")), hp = headPubFlag(d, "pin");
+    if (mode[0] === "pnsph") return <PhoneHead pub={hp}><PinNightPhone d={d} hold={!run} under={!full} /></PhoneHead>;
+    return <TvStage><div className="relative flex flex-col h-full">{k === 2 ? <Hud pub={hp as Pub} size="tv" code="ABCD" /> : <HudMany pub={hp as PubMany} size="tv" code="ABCD" />}</div>
+      <PinNightTv d={d} sound={mode.includes("snd")} hold={!run} under={!full} /></TvStage>;
+  }
   if (mode[0] === "gls" || mode[0] === "glsph") {
     const k = Number(mode[1] || 2), run = mode.includes("run"), full = mode.includes("full"), d = glsDemo(k, mode.includes("tie")), hp = headPubFlag(d, "see", d.got);
     if (mode[0] === "glsph") return <PhoneHead pub={hp}><GalleryNightPhone d={d} hold={!run} under={!full} /></PhoneHead>;
@@ -457,8 +466,8 @@ function glsDemo(k: number, tie = false): GalleryNightData {
   const got = wins.map((w, t) => Array.from({ length: w }, (_, i) => (t === 0 && i === w - 1 ? "" : SEE_PICS[n++ % SEE_PICS.length])).filter(Boolean));
   return { ...f, got, frames: wins.slice() };
 }
-function headPubFlag(d: FlagNightData, key: "flag" | "airport" | "see" = "flag", got?: string[][]): Pub | PubMany {
-  const title = key === "flag" ? "Guess the Flag" : key === "airport" ? "Guess the Airport" : "What Do You See?";
+function headPubFlag(d: FlagNightData, key: "flag" | "airport" | "see" | "pin" = "flag", got?: string[][]): Pub | PubMany {
+  const title = key === "flag" ? "Guess the Flag" : key === "airport" ? "Guess the Airport" : key === "pin" ? "Drop the Pin" : "What Do You See?";
   const k = d.teams.length;
   if (k === 2) return { screen: key + "Summary", step: 9, r: 5, N: 6, mode: "host", theme: null, teams: d.teams.map((t) => ({ name: t.name, score: t.total })),
     pips: Array.from({ length: 8 }, (_, i) => ({ kind: i % 2 ? "mini" : "std", state: i < 7 ? "done" : "now" })),

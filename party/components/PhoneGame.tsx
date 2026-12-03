@@ -11,6 +11,8 @@ import { AirportNightPhone, airportOfTwo, useAirportNextHold, useAirportNightSho
 import { apPlan } from "@/lib/airportNight";
 import { GalleryNightPhone, galleryOfTwo, useGalleryNextHold, useGalleryNightShow } from "./GalleryNight";
 import { glPlan } from "@/lib/galleryNight";
+import { PinNightPhone, pinOfTwo, usePinNextHold, usePinNightShow } from "./PinNight";
+import { pnPlan } from "@/lib/pinNight";
 import { HighNoonPhone, highNoonOfTwo, useHighNoonNextHold, useHighNoonShow } from "./HighNoon";
 import { hnPlan, hnShotsOf } from "@/lib/highNoon";
 import { QuizShowPhone, quizOfTwo, useQuizNextHold, useQuizShow } from "./QuizShow";
@@ -265,6 +267,12 @@ function Flag2({ pub, code }: { pub: Pub; code?: string }) {
 }
 /* Guess the Airport's result, the departures hall, with no TV, on every phone, under the phone's header (components/AirportNight.tsx, 3 Dec) */
 /* What Do You See?'s result, opening night at the gallery, with no TV, on every phone, under the phone's header (components/GalleryNight.tsx, 3 Dec) */
+/* Drop the Pin's result, the skydive, with no TV, on every phone, under the phone's header (components/PinNight.tsx, 3 Dec) */
+function Pin2({ pub, code }: { pub: Pub; code?: string }) {
+  const noTv = useNoTv(), d = noTv ? pinOfTwo(pub) : null;
+  const s = usePinNightShow(code ? `${code}:${pub.step}` : null, !!d && !pub.paused, d);
+  return s.show && d ? <PinNightPhone d={d} hold={s.again} /> : null;
+}
 function See2({ pub, code }: { pub: Pub; code?: string }) {
   const noTv = useNoTv(), d = noTv ? galleryOfTwo(pub) : null;
   const s = useGalleryNightShow(code ? `${code}:${pub.step}` : null, !!d && !pub.paused, d);
@@ -298,7 +306,7 @@ function Losers2({ pub, me, code }: { pub: Pub; me?: Member; code?: string }) {
     send={(move) => (code ? sendAction(code, "next", { move, step: pub.step, on: pub.screen, tap: newTap() }) : undefined)} />;
 }
 export function HostGame(p: { pub: Pub; secret: Secret; send: Send; busy: boolean; fire?: Send }) {
-  return <>{losersOn(p.pub) ? <Losers2 pub={p.pub} /> : <HostGameBody {...p} />}<Lb2 pub={p.pub}><Final2 pub={p.pub} /><Dish2 pub={p.pub} /><Stakes2 pub={p.pub} /><Flag2 pub={p.pub} /><Airport2 pub={p.pub} /><See2 pub={p.pub} /><Roulette2 pub={p.pub} /><Quiz2 pub={p.pub} /><Election2 pub={p.pub} /><PhoneMoments2 pub={p.pub} /></Lb2></>;
+  return <>{losersOn(p.pub) ? <Losers2 pub={p.pub} /> : <HostGameBody {...p} />}<Lb2 pub={p.pub}><Final2 pub={p.pub} /><Dish2 pub={p.pub} /><Stakes2 pub={p.pub} /><Flag2 pub={p.pub} /><Airport2 pub={p.pub} /><See2 pub={p.pub} /><Pin2 pub={p.pub} /><Roulette2 pub={p.pub} /><Quiz2 pub={p.pub} /><Election2 pub={p.pub} /><PhoneMoments2 pub={p.pub} /></Lb2></>;
 }
 function HostGameBody({ pub, secret: raw, send, busy, fire = send }: { pub: Pub; secret: Secret; send: Send; busy: boolean; fire?: Send }) {
   const noTv = useNoTv(), sideways = useSideways();
@@ -1094,13 +1102,15 @@ function useTwoHold(pub: Pub) {
   const ap = sc === "airportSummary" ? airportOfTwo(pub) : null, apAt = ap ? apPlan(ap).first - 1.5 : null;
   /* (and What Do You See?'s gallery: components/GalleryNight.tsx, 3 Dec) */
   const gl = sc === "seeSummary" ? galleryOfTwo(pub) : null, glAt = gl ? glPlan(gl).first - 1.5 : null;
+  /* (and Drop the Pin's skydive: components/PinNight.tsx, 3 Dec) */
+  const pn = sc === "pinSummary" ? pinOfTwo(pub) : null, pnAt = pn ? pnPlan(pn).first - 1.5 : null;
   /* (Russian Roulette's High Noon on the TV: once its last points are on their way in, components/HighNoon.tsx, 3 Dec) */
   const hn = sc === "rouletteSummary" ? highNoonOfTwo(pub) : null, rrAt = hn ? hnPlan(2, hnShotsOf(hn)).landed - 1.5 : null;
   /* (and Standard Trivia's game-show studio at the end of a round, components/QuizShow.tsx, 3 Dec) */
   const qzAt = sc === "roundScore" ? qzsPlan(2).landed - 1.5 : null;
   /* (Majority Rules' election night on the TV: once its last points are on their way in, components/ElectionNight.tsx) */
   const el = sc === "majoritySummary" ? electionOfTwo(pub) : null, elAt = el ? Math.max(0, elPlan(el).landed - 1.5) : null;
-  return useRevealHold(holdKey, (foolAt ?? dishAt ?? skAt ?? flAt ?? apAt ?? glAt ?? rrAt ?? qzAt ?? elAt ?? twoDone(won)) + 0.3);
+  return useRevealHold(holdKey, (foolAt ?? dishAt ?? skAt ?? flAt ?? apAt ?? glAt ?? pnAt ?? rrAt ?? qzAt ?? elAt ?? twoDone(won)) + 0.3);
 }
 
 /* the Cocktail or Dish's result, with a TV: Next waits until the cocktail bar's points have landed (components/DishBar.tsx) */
@@ -1118,6 +1128,9 @@ function useDishNext2(pub: Pub) {
   /* (and What Do You See?'s gallery, components/GalleryNight.tsx, 3 Dec) */
   const gl = pub.screen === "seeSummary" ? galleryOfTwo(pub) : null;
   const glHeld = useGalleryNextHold(gl ? `${pub.screen}:${pub.r}` : null, gl);
+  /* (and Drop the Pin's skydive, components/PinNight.tsx, 3 Dec) */
+  const pn = pub.screen === "pinSummary" ? pinOfTwo(pub) : null;
+  const pnHeld = usePinNextHold(pn ? `${pub.screen}:${pub.r}` : null, pn);
   /* (and Russian Roulette's High Noon: until its points have landed, components/HighNoon.tsx, 3 Dec) */
   const hn = pub.screen === "rouletteSummary" ? highNoonOfTwo(pub) : null;
   const hnHeld = useHighNoonNextHold(hn ? `${pub.screen}:${pub.r}` : null, hn);
@@ -1126,7 +1139,7 @@ function useDishNext2(pub: Pub) {
   /* (and Majority Rules' election night: until its points have landed, components/ElectionNight.tsx, 3 Dec) */
   const el = pub.screen === "majoritySummary" ? electionOfTwo(pub) : null;
   const elHeld = useElectionNextHold(el ? `${pub.screen}:${pub.r}:${el.pending ? "p" : "d"}` : null, el);
-  return useDishNextHold(d ? `${pub.screen}:${pub.r}` : null, d) || skHeld || flHeld || apHeld || glHeld || hnHeld || qzHeld || elHeld;
+  return useDishNextHold(d ? `${pub.screen}:${pub.r}` : null, d) || skHeld || flHeld || apHeld || glHeld || pnHeld || hnHeld || qzHeld || elHeld;
 }
 /* (in Next's place meanwhile) */
 const NEXT_WAITS = <p className="text-center text-13 text-[var(--color-ink-3)] mt-auto" role="status">{SHOW_WAIT}</p>;
@@ -1560,7 +1573,7 @@ function status(pub: Pub, me: Member, noTv = false) {
    answer to the captain. Players never answer directly. */
 /* (the room's reactions on a game's result, under everything: components/Reactions.tsx) */
 export function PlayerGame(p: { pub: Pub; me: Member; members: Member[]; code: string }) {
-  return <>{losersOn(p.pub) ? <Losers2 pub={p.pub} me={p.me} code={p.code} /> : <PlayerGameBody {...p} />}<GameEndReact on={reactScreen2(p.pub.screen)} k={rxKey2Pub(p.pub)} code={p.code} reacts={p.pub.reacts} name={p.me.name} /><Lb2 pub={p.pub} code={p.code}><Final2 pub={p.pub} code={p.code} /><Dish2 pub={p.pub} code={p.code} me={p.me.team as number | null} /><Stakes2 pub={p.pub} code={p.code} /><Flag2 pub={p.pub} code={p.code} /><Airport2 pub={p.pub} code={p.code} /><See2 pub={p.pub} code={p.code} /><Roulette2 pub={p.pub} code={p.code} /><Quiz2 pub={p.pub} code={p.code} /><Election2 pub={p.pub} code={p.code} /><PhoneMoments2 pub={p.pub} /></Lb2></>;
+  return <>{losersOn(p.pub) ? <Losers2 pub={p.pub} me={p.me} code={p.code} /> : <PlayerGameBody {...p} />}<GameEndReact on={reactScreen2(p.pub.screen)} k={rxKey2Pub(p.pub)} code={p.code} reacts={p.pub.reacts} name={p.me.name} /><Lb2 pub={p.pub} code={p.code}><Final2 pub={p.pub} code={p.code} /><Dish2 pub={p.pub} code={p.code} me={p.me.team as number | null} /><Stakes2 pub={p.pub} code={p.code} /><Flag2 pub={p.pub} code={p.code} /><Airport2 pub={p.pub} code={p.code} /><See2 pub={p.pub} code={p.code} /><Pin2 pub={p.pub} code={p.code} /><Roulette2 pub={p.pub} code={p.code} /><Quiz2 pub={p.pub} code={p.code} /><Election2 pub={p.pub} code={p.code} /><PhoneMoments2 pub={p.pub} /></Lb2></>;
 }
 function PlayerGameBody({ pub, me, members, code }: { pub: Pub; me: Member; members: Member[]; code: string }) {
   const noTv = useNoTv();
@@ -1724,7 +1737,7 @@ export function AgreeCard({ pub, mine, busy, act }: { pub: Pub; mine: 0 | 1; bus
 }
 
 export function CaptainGame(p: { pub: Pub; me: Member; members: Member[]; code: string; hold?: boolean }) {
-  return <>{losersOn(p.pub) ? <Losers2 pub={p.pub} me={p.me} code={p.code} /> : <CaptainGameBody {...p} />}<GameEndReact on={reactScreen2(p.pub.screen)} k={rxKey2Pub(p.pub)} code={p.code} reacts={p.pub.reacts} name={p.me.name} /><Lb2 pub={p.pub} code={p.code}><Final2 pub={p.pub} code={p.code} /><Dish2 pub={p.pub} code={p.code} me={p.me.team as number | null} /><Stakes2 pub={p.pub} code={p.code} /><Flag2 pub={p.pub} code={p.code} /><Airport2 pub={p.pub} code={p.code} /><See2 pub={p.pub} code={p.code} /><Roulette2 pub={p.pub} code={p.code} /><Quiz2 pub={p.pub} code={p.code} /><Election2 pub={p.pub} code={p.code} /><PhoneMoments2 pub={p.pub} /></Lb2></>;
+  return <>{losersOn(p.pub) ? <Losers2 pub={p.pub} me={p.me} code={p.code} /> : <CaptainGameBody {...p} />}<GameEndReact on={reactScreen2(p.pub.screen)} k={rxKey2Pub(p.pub)} code={p.code} reacts={p.pub.reacts} name={p.me.name} /><Lb2 pub={p.pub} code={p.code}><Final2 pub={p.pub} code={p.code} /><Dish2 pub={p.pub} code={p.code} me={p.me.team as number | null} /><Stakes2 pub={p.pub} code={p.code} /><Flag2 pub={p.pub} code={p.code} /><Airport2 pub={p.pub} code={p.code} /><See2 pub={p.pub} code={p.code} /><Pin2 pub={p.pub} code={p.code} /><Roulette2 pub={p.pub} code={p.code} /><Quiz2 pub={p.pub} code={p.code} /><Election2 pub={p.pub} code={p.code} /><PhoneMoments2 pub={p.pub} /></Lb2></>;
 }
 function CaptainGameBody({ pub, me, members, code, hold = false }: { pub: Pub; me: Member; members: Member[]; code: string; hold?: boolean }) {
   const noTv = useNoTv();
