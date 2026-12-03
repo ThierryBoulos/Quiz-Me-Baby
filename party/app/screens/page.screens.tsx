@@ -39,6 +39,7 @@ import { StandoffPhoneShow, StandoffTv } from "@/components/Standoff";
 import { LastRoundPhone, LastRoundTv } from "@/components/LastRound";
 import { DishBarPhone, DishBarTv, type DishBarData } from "@/components/DishBar";
 import { SktWay, StakesTablePhone, StakesTableTv, type StakesTableData } from "@/components/StakesTable";
+import { ElectionPhone, ElectionTv, type ElectionData } from "@/components/ElectionNight";
 import { Snd } from "@/lib/sound";
 import type { Pub } from "@/lib/game";
 import { AgreeCard } from "@/components/PhoneGame";
@@ -190,6 +191,15 @@ export default function Screens() {
     if (mode[0] === "sktph") return <PhoneHead pub={hp}><StakesTablePhone d={d} hold={!run} under={!full} /></PhoneHead>;
     return <TvStage><div className="relative flex flex-col h-full">{k === 2 ? <Hud pub={hp as Pub} size="tv" code="ABCD" /> : <HudMany pub={hp as PubMany} size="tv" code="ABCD" />}</div>
       <StakesTableTv d={d} sound={mode.includes("snd")} hold={!run} under={!full} /></TvStage>;
+  }
+  /* (3 Dec) Majority Rules' election night, at its end: mjs:k on the TV, mjsph:k on a phone with no TV (Team A's); the
+     widest names, two teams tied; :run, played (:snd, with its sounds); :full, the scene's switch off (the whole screen,
+     the header's score boxes on top) */
+  if (mode[0] === "mjs" || mode[0] === "mjsph") {
+    const k = Number(mode[1] || 2), run = mode.includes("run"), full = mode.includes("full"), d = mjsDemo(k), hp = headPubElection(d);
+    if (mode[0] === "mjsph") return <PhoneHead pub={hp}><ElectionPhone d={d} hold={!run} under={!full} /></PhoneHead>;
+    return <TvStage><div className="relative flex flex-col h-full">{k === 2 ? <Hud pub={hp as Pub} size="tv" code="ABCD" /> : <HudMany pub={hp as PubMany} size="tv" code="ABCD" />}</div>
+      <ElectionTv d={d} sound={mode.includes("snd")} hold={!run} under={!full} /></TvStage>;
   }
   /* (2 Dec) the Cocktail or Dish's cocktail bar, at its end: dish:k on the TV, dishph:k on a phone with no TV (Team A's);
      the widest names; :run, played */
@@ -374,6 +384,23 @@ function headPubStakes(d: StakesTableData): Pub | PubMany {
   return { screen: "summary", step: 9, teams: d.teams.map((t) => ({ name: t.name, color: t.color, score: t.total })),
     game: { key: "stakes", title: "Secret Stakes", leg: 3, of: 3, wins: d.teams.map(() => 0), pts: d.teams.map(() => 0), index: 7, count: 8, keys: KEYS8 },
     summary: { wins: d.teams.map(() => 0), pts: d.teams.map(() => 0), places: d.teams.map(() => 1), award: d.teams.map(() => 0), noAward: true }, stakes: sk } as unknown as PubMany;
+}
+/* (3 Dec) Majority Rules' result for election night: every share from all to none, two teams tied (2nd), the longest
+   names in the game's line */
+function mjsDemo(k: number): ElectionData {
+  const sh8 = [0.85, 0.7, 0.7, 0.55, 0.45, 0.3, 0.15, 0], pl8 = [1, 2, 2, 4, 5, 6, 7, 8], aw8 = [10, 8, 8, 5, 4, 3, 3, 3], before = [48, 52, 41, 44, 37, 39, 30, 27];
+  const shares = k === 2 ? [0.65, 0.4] : sh8.slice(0, k), places = k === 2 ? [1, 2] : pl8.slice(0, k), award = k === 2 ? [5, 0] : aw8.slice(0, k);
+  return { title: "Majority Rules", teams: shares.map((_, t) => ({ name: t % 2 ? "MMMMMMMMMMMM" : "WWWWWWWWWWWW", color: MANY_COLORS[t], total: (k === 2 ? [20, 12][t] : before[t]) + award[t] })),
+    shares, places, award, two: k === 2, line: "Most right: Maximilianoo, Christopherr & Alexandraaa, 9 of 10. Least right: Bartholomeww 2 of 10." };
+}
+function headPubElection(d: ElectionData): Pub | PubMany {
+  const k = d.teams.length, pc = d.shares.map((x) => Math.round(x * 100));
+  if (k === 2) return { screen: "majoritySummary", step: 9, r: 5, N: 6, mode: "host", theme: null, teams: d.teams.map((t) => ({ name: t.name, score: t.total })),
+    pips: Array.from({ length: 8 }, (_, i) => ({ kind: i % 2 ? "mini" : "std", state: i < 7 ? "done" : "now" })),
+    mini: { key: "majority", title: "Majority Rules", wins: pc, pct: true, pts: 5, of: 10, leg: 10 }, summary: { wins: pc, winner: 0, award: d.award, who: d.line } } as unknown as Pub;
+  return { screen: "summary", step: 9, teams: d.teams.map((t) => ({ name: t.name, color: t.color, score: t.total })),
+    game: { key: "majority", title: "Majority Rules", leg: 10, of: 10, wins: pc, pts: pc, shares: d.shares, index: 7, count: 8, keys: KEYS8 },
+    summary: { wins: pc, pts: pc, shares: d.shares, places: d.places, award: d.award, line: d.line } } as unknown as PubMany;
 }
 /* a phone with no TV, its own header on top as in a game (your name, the room, the scores bar; held sideways, the column on
    the left), the moment over the rest */

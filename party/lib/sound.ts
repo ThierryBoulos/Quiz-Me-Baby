@@ -245,7 +245,9 @@ export type SoundName = "alarm" | "whoosh" | "drumroll" | "tick" | "correct" | "
 const PICKED = { open: "s-open", spotlight: "s-spotlight", nobody: "s-nobody", everybody: "s-everybody", buzzer: "s-buzzer", gavel: "s-gavel", bet: "s-bet",
   double: "s-double", phone: "s-phone", reveal: "s-reveal", lie: "s-lie", pin: "s-pin", boxing: "s-boxing", comeback: "s-comeback", jinx: "s-jinx", dropaway: "s-dropaway", rimshot: "s-rimshot",
   /* (Secret Stakes' result, the casino table, 3 Dec: components/StakesTable.tsx) */
-  deal: "s-deal", chips: "s-chips", clink: "s-clink", lighter: "s-lighter", happy: "m-happy", sad: "m-sad", ride: "m-ride", cheer: "c-cheer" } as const;
+  deal: "s-deal", chips: "s-chips", clink: "s-clink", lighter: "s-lighter", happy: "m-happy", sad: "m-sad", ride: "m-ride", cheer: "c-cheer",
+  /* (Majority Rules' result, election night, 3 Dec: components/ElectionNight.tsx) */
+  thud: "s-thud", balloons: "s-balloons", ballots: "s-shuffle" } as const;
 export type Picked = keyof typeof PICKED;
 export const playSound = (n: SoundName, at = 0, vol = 1) => { try { if (n in PICKED) { Snd.resume(); pick(PICKED[n as Picked], at, { vol }); } else (Snd[n as Exclude<SoundName, Picked>] as (a?: number) => void)(at || undefined); } catch { /* no audio */ } };
 /* THE NIGHT'S FIRST TITLE (2 Dec): the kick-off show says the night has started; the first game's opening then plays the
@@ -268,7 +270,7 @@ export function titleSound(kind: "lights" | "curtains") {
 /* A BED OF SOUND UNDER A MOMENT (3 Dec: the casino's room under Secret Stakes' result, components/StakesTable.tsx): the
    owner's pick, looped, faded in, held and faded out by secs; the stop it returns fades it out at once (the moment gone
    early). Nothing when nothing is picked or this screen doesn't play sounds. */
-const BEDS = { casino: "a-casino" } as const;
+const BEDS = { casino: "a-casino", count: "a-count" } as const;
 export function playBed(n: keyof typeof BEDS, secs: number): (() => void) | null {
   const id = BEDS[n];
   if (!SFX[id]) return null;

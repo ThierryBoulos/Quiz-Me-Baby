@@ -1,0 +1,101 @@
+/* ---- MAJORITY RULES' RESULT: ELECTION NIGHT (components/ElectionNight.tsx, 3 Dec, the owner's pick). Drawn in px of
+   its own: the TV's 1280-wide stage, a phone's 360 (scaled to fit). Light on the device: the hall is one still picture;
+   what moves only moves (transform) or fades (opacity); the balloons and the confetti fall as a few whole sheets; no
+   filters and no blending on anything that moves ---- */
+/* on the TV: under the game's own header (or, the switch off, the whole stage); under the game's walkers (z 80) and
+   riders, so they go on as they are; the header, the room's reactions and the leaderboard stay in sight */
+.el-tvw { position: absolute; left: 0; right: 0; bottom: 0; z-index: 79; overflow: hidden; }
+.el-tvw.full { top: 0; }
+.el-tvw > .el { position: absolute; left: 0; bottom: 0; }
+.tv-stage.el-on > :not(.el-tvw):not(.el-sky) { visibility: hidden; }
+.tv-stage.el-on .rx-layer, .tv-stage.el-on .lb-tv, .tv-stage.el-on .hud { visibility: visible; }
+.tv-stage.el-on > :is(.msc-walk, .rider):not(.el-tvw):not(.el-sky) { visibility: visible; }
+.tv-stage.el-full .hud { visibility: hidden; position: relative; z-index: 82; }
+.tv-stage.el-full .hud .hud-team { visibility: visible; }
+.tv-stage.el-full .hud .pip, html.el-full .hud.phone .pip { transition: none; }   /* (the dots' own fade would keep them in sight a beat) */
+/* the sky the points fly in, over the whole screen, header and all */
+.el-sky { position: absolute; inset: 0; z-index: 86; pointer-events: none; overflow: hidden; }
+.el-skyl { position: fixed; inset: 0; z-index: 98; pointer-events: none; }
+/* with no TV: the phone's screen under its header (held sideways, beside it) */
+.el-ph { position: fixed; right: 0; bottom: 0; z-index: 97; background: #070a18; overflow: hidden; }
+.el-ph .el-sc { position: absolute; left: 50%; transform-origin: 50% 0; }
+html.el-full .hud.phone { position: relative; z-index: 99; visibility: hidden; }
+html.el-full .hud.phone .hud-team, html.el-full .hud.phone .hs { visibility: visible; }
+
+.el { position: relative; overflow: hidden; isolation: isolate; background: #070a18; color: #fff; font-family: var(--font-body); }
+.el-hall { position: absolute; left: 0; top: 0; z-index: 0; }
+.el-act { position: absolute; left: 0; z-index: 2; }
+.el-act > * { position: absolute; }
+.el-slot { left: 0; top: 0; }
+.el-slot > * { position: absolute; }
+
+/* the TV lights, swaying over the hall while the count and the declaration go (then still: light on the device) */
+.el-beam > svg { display: block; }
+.el-beam { top: 0; z-index: 1; pointer-events: none; transform-origin: 50% 0; will-change: transform;
+  animation: elSway var(--d) ease-in-out var(--dl) 3 alternate both; }
+@keyframes elSway { from { transform: rotate(var(--a0)); } to { transform: rotate(var(--a1)); } }
+/* the nets of balloons under the roof: they open at the declaration */
+.el-nets { z-index: 1; animation: elGo .35s ease var(--a0) forwards; }
+@keyframes elGo { to { opacity: 0; } }
+
+/* the banner: the game's name */
+.el-banner { z-index: 2; display: flex; align-items: center; justify-content: center; }
+.el-banner > svg { position: absolute; inset: 0; }
+.el-banner b { position: relative; font-family: var(--font-display); font-weight: 400; color: #ffe08a; letter-spacing: .08em; text-transform: uppercase; line-height: 1; white-space: nowrap; text-shadow: 0 .06em 0 #3a2a00; }
+
+/* each team: its counting table, its stack of ballots (a whole stack, stepping up as each bundle lands), the bundle
+   landing, its share on its card; its mascot in its rosette, its name on its plate */
+.el-table { z-index: 1; }
+.el-clip { z-index: 2; overflow: hidden; }
+.el-stack { left: 0; bottom: 0; will-change: transform; }
+.el-drop { z-index: 3; opacity: 0; will-change: transform, opacity; }
+.el-m { z-index: 4; animation: elIn .45s cubic-bezier(.2,1.2,.4,1) var(--sd) both; }
+.el-m .msc { display: block; width: 100%; }
+@keyframes elIn { from { transform: translateX(var(--fx)); opacity: 0; } to { transform: none; opacity: 1; } }
+.el-pct { z-index: 6; transform: translate(-50%, -50%); font-family: var(--font-display); color: #14182c; background: #f7f3e6; border-radius: .18em; padding: .1em .35em .06em; line-height: 1; white-space: nowrap;
+  box-shadow: 0 .1em .25em rgba(0,0,0,.6); border: .07em solid #c9b98a; animation: elFade .2s ease var(--a0) both; }
+.el-pct.win { background: #ffe27a; border-color: #b8860b; transition: background .3s; }
+.el-pct > span { display: inline-block; will-change: transform; }
+@keyframes elFade { from { opacity: 0; } to { opacity: 1; } }
+.el-plate { z-index: 7; transform: translate(-50%, -50%); padding: .16em .6em .12em; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; line-height: 1.15; white-space: nowrap; text-align: center;
+  background: linear-gradient(#141a36, #0a0d1e); border: .08em solid #c9a24a; border-radius: .2em; box-shadow: 0 .12em .3em rgba(0,0,0,.6); }
+/* the winner in the spotlight */
+.el-spot { z-index: 3; pointer-events: none; opacity: 0; background: linear-gradient(rgba(255,244,210,.03), rgba(255,240,200,.3)); clip-path: polygon(43% 0, 57% 0, 100% 100%, 0 100%); animation: elOn .3s ease var(--a0) forwards; }
+.el-pool { z-index: 3; pointer-events: none; opacity: 0; border-radius: 50%; background: radial-gradient(ellipse, rgba(255,240,200,.42), rgba(255,240,200,0) 70%); animation: elOn .3s ease var(--a0) forwards; }
+@keyframes elOn { to { opacity: 1; } }
+/* each team's place and what it adds */
+.el-tag { z-index: 8; transform: translate(-50%, -50%); display: flex; gap: .3em; align-items: center; white-space: nowrap; line-height: 1; animation: elPop .35s cubic-bezier(.3,1.5,.5,1) var(--a0) both; }
+.el-tag b { font-family: var(--font-display); font-weight: 400; color: #1b1405; background: linear-gradient(#ffe27a, #e0ac12); border-radius: .18em; padding: .12em .4em .08em; box-shadow: 0 .1em .25em rgba(0,0,0,.6); }
+.el-tag i { font-style: normal; font-family: var(--font-display); color: var(--color-ok, #3ddc97); background: rgba(6,8,20,.9); border: .09em solid currentColor; border-radius: 99px; padding: .1em .45em .06em; }
+@keyframes elPop { from { opacity: 0; transform: translate(-50%, -50%) scale(.5); } to { opacity: 1; transform: translate(-50%, -50%); } }
+
+/* the balloons pour down, the confetti after them: whole sheets falling */
+.el-fall { left: 0; top: 0; z-index: 10; pointer-events: none; will-change: transform; transform: translateY(var(--y0)); animation: elFall var(--d) cubic-bezier(.35,0,.6,1) var(--a0) both; }
+.el-fall.cf { z-index: 11; animation-timing-function: cubic-bezier(.25,.2,.55,1); }
+@keyframes elFall { 0% { transform: translate(0, var(--y0)); } 35% { transform: translate(var(--sx), calc(var(--y0) + (var(--y1) - var(--y0)) * .33)); }
+  70% { transform: translate(calc(var(--sx) * -.6), calc(var(--y0) + (var(--y1) - var(--y0)) * .7)); } 100% { transform: translate(0, var(--y1)); } }
+
+/* the game's line, on the lower third, like the news */
+.el-third { z-index: 12; left: 50%; bottom: 0; transform: translateX(-50%); display: flex; align-items: stretch; line-height: 1.25; font-weight: 700; text-align: center;
+  border-top: .1em solid #ffe08a; box-shadow: 0 -.2em .7em rgba(0,0,0,.5); transform-origin: 50% 100%; animation: elWipe .4s cubic-bezier(.2,.8,.3,1) var(--a0) both; }
+.el-third::before { content: ""; flex: none; width: 1.2em; background: linear-gradient(#c21a34, #8c1022); }
+.el-third span { flex: 1; min-width: 0; background: #13214f; padding: .3em .8em; }
+@keyframes elWipe { from { opacity: 0; transform: translateX(-50%) scaleX(0); } to { opacity: 1; transform: translateX(-50%); } }
+
+/* ride the points: each team's "+10" arcs up to its box in the header, its mascot riding it */
+.el-fly { --u1: var(--fu, 1px); position: absolute; left: 0; top: 0; z-index: 8; will-change: transform, opacity; translate: -50% -50%; display: flex; align-items: center; gap: calc(3 * var(--u1));
+  font: 400 calc(24 * var(--u1))/1 var(--font-display); white-space: nowrap; color: var(--color-ok, #3ddc97); background: rgba(6,8,20,.92); border: calc(2.6 * var(--u1)) solid var(--c);
+  border-radius: 99px; padding: calc(3 * var(--u1)) calc(12 * var(--u1)) calc(3 * var(--u1)) calc(3 * var(--u1)); box-shadow: 0 0 0 calc(2 * var(--u1)) rgba(6,8,20,.6);
+  animation: elRide var(--dur, .9s) cubic-bezier(.45,0,.4,1) var(--at) both; }
+.el-fly.big { font-size: calc(30 * var(--u1)); }
+.el-fly .msc { display: block; width: calc(30 * var(--u1)); }
+.el-fly .msc * { animation: none !important; }   /* (still while it flies: the layer moves, never repaints) */
+.el-fly.big .msc { width: calc(38 * var(--u1)); }
+.el-fly.wait { visibility: hidden; --x0: 50%; --y0: 50%; --x1: 50%; --y1: 0; --mx: 50%; --my: 20%; }
+@keyframes elRide { 0% { opacity: 0; transform: translate(var(--x0), var(--y0)) scale(.4); } 15% { opacity: 1; transform: translate(var(--x0), calc(var(--y0) - 10 * var(--u1))) scale(1.15); }
+  60% { opacity: 1; transform: translate(var(--mx), var(--my)) scale(1); } 92% { opacity: 1; transform: translate(var(--x1), var(--y1)) scale(.55); } 100% { opacity: 0; transform: translate(var(--x1), var(--y1)) scale(.3); } }
+
+/* motion off, or held still (the screen check): the last picture, at once */
+.el.still *, html[data-motion="off"] .el * { animation-delay: 0s !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+.el.still .el-fall, html[data-motion="off"] .el .el-fall { display: none; }
+.el.still .msc .bod, .el.still .msc .lid { animation: none !important; }
