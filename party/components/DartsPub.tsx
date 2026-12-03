@@ -48,15 +48,17 @@ const WALK_ROOM = 96;   // (the TV's bottom strip, kept clear for the game's wal
 type Z = { m: number; sl: number; num: number; plc: number; lab: number };
 type Spot = { x: number; y: number; w: number };
 
-/* with many teams (the TV 5 to 8, a phone upright 3 to 8): how they stand. "rows", two rows (today); the options for the
+/* with many teams (the TV 5 to 8, a phone upright 3 to 8): how they stand. "rows", two rows (the first build); the options for the
    owner (3 Dec, "I dont like the 2 rows of mascots... suggest and show me"): "row", one row, a slate over each; "chalk",
    one row, the scores on a big chalkboard by the board; "doors", one row, the scores on the cabinet's open doors */
 export type DpLay = "rows" | "row" | "chalk" | "doors";
 type Panel = { x: number; y: number; w: number; h: number; ts: number[] };
 
-function geo(W: number, H: number, d: DartsPubData, up: boolean, lay: DpLay = "rows") {
+function geo(W: number, H: number, d: DartsPubData, up: boolean, lay0?: DpLay) {
   const k = d.teams.length, two = k === 2, P = dpPlan(d);
   const many = up ? k >= 3 : k >= 5;
+  /* (the owner's pick, 3 Dec: "Option 3 on tv but 2 on phone": the TV, and a phone held sideways, the cabinet doors; a phone upright, the chalkboard) */
+  const lay: DpLay = lay0 ?? (up ? "chalk" : "doors");
   if (many && lay !== "rows") return geoRow(W, H, d, up, lay, P);
   const f = up ? 1 : clamp(H / 577, 0.72, 1.08);
   const Z: Z = up ? (two ? { m: 100, sl: 64, num: 26, plc: 11, lab: 11 } : { m: 54, sl: 46, num: 18, plc: 9, lab: 9 })
@@ -111,7 +113,7 @@ function geoRow(W: number, H: number, d: DartsPubData, up: boolean, lay: DpLay, 
   else if (lay === "chalk") {
     if (up) {
       /* a phone: the chalkboard across the wall under the board, a line a team */
-      lh = clamp((roof - top0) * 0.34 / k, 15, 22); const ch = lh * k + 22;
+      lh = clamp((roof - top0) * 0.34 / k, 15, k <= 4 ? 30 : 22); const ch = lh * k + 22;
       panels.push({ x: 14, y: roof - ch, w: W - 28, h: ch, ts: [...P.rank] });
       C = Math.min((roof - ch - 10 - top0) / 2, W * 0.42);
       const R = C / 1.32, by = top0 + C + Math.max(0, (roof - ch - 10 - top0 - 2 * C) / 2);
@@ -409,7 +411,7 @@ export function DartsPub({ d, W, H, top = 0, up = false, sound, hold, sky, aim, 
               {g.letters ? <span>{LETTERS[t]}</span> : <FitLine min={0.5} style={{ color: tm.color }}><bdi>{tm.name}</bdi></FitLine>}</span>
           </div>); })}
         {/* (the options) the chalkboard, or the cabinet's open doors: a line a team, written in as its dart goes in */}
-        {g.panels.map((pn, n) => { const door = lay === "doors", u = up ? 1 : f, small = up && door;
+        {g.panels.map((pn, n) => { const door = g.panels.length === 2, u = up ? 1 : f, small = up && door;
           return (<div key={"pn" + n} className={"dp-ch" + (door ? " door" : "")} style={{ left: px(pn.x), top: px(pn.y), width: px(pn.w), height: px(pn.h), padding: px((up ? 8 : 16) * u) }}>
             {pn.ts.map((t) => (<div key={t} className={"dp-ln" + (door && !up ? " two" : "")} style={{ height: px(g.lh), fontSize: px(clamp(g.lh * (door && !up ? 0.3 : 0.6), 9, up ? 14 : 24 * f)), ["--at" as string]: S(P.hit(t)) } as CSSProperties}>
               <span className="lt" style={{ background: T[t].color }}>{LETTERS[t]}</span>
