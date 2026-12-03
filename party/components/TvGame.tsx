@@ -30,6 +30,7 @@ import { BEAT_MS, DECIDED, FLY_MS, flyAt, poss, possEnd, SD_MISS, showKm, TIE_SC
 import { dishPlan } from "@/lib/dishBar";
 import { AuctionPaddles, BattleShields, TWO_LOOKS, TwoResult, twoDone } from "./TwoResults";
 import { QuizShowTv, quizOfTwo } from "./QuizShow";
+import { qzsPlan } from "@/lib/quizShow";
 import { FoolResult, FoolTv } from "./Fool";
 import { foolDone } from "@/lib/fool";
 import { LeadBanner, useFlyingPoints, useScreenAt, useToastOn } from "./Motion";
@@ -168,7 +169,7 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
           the team that scores walks out and celebrates; nobody scores, nobody walks */}
       {MASCOT_SCREENS.includes(pub.screen) && <MascotCorners colors={[MANY_COLORS[0], MANY_COLORS[1]]} moods={moods2(pub, revealed)} away={strolling} show={inPlay2(pub)} low={(pub.screen === "ask" || pub.screen === "steal") && !!pub.theme} />}
       <MascotParade game={withThemes(gameOf2(pub), pub)} walkers={winners.map((t) => ({ t, kind: t ? k1 : k0, color: MANY_COLORS[t] }))} side={winners.length === 1 && winners[0] === 1 ? "r" : "l"} on={winners.length > 0 && !pub.intro && !fs}
-        big={/Summary$/.test(pub.screen) || pub.screen === "auctionResult" || pub.screen === "final"} onAway={(ts) => setStrolling(ts?.[0] ?? null)} key={"walk" + key} />
+        big={/Summary$/.test(pub.screen) || pub.screen === "auctionResult" || pub.screen === "final"} first={pub.screen === "roundScore" ? Math.round(qzsPlan(2).end * 1000) + 400 : undefined} onAway={(ts) => setStrolling(ts?.[0] ?? null)} key={"walk" + key} />
       {/* the two mascots that ride the points up, drawn once out of sight (components/Motion.tsx ride) */}
       <span className="rider-tpl" aria-hidden>{([0, 1] as const).map((t) => <span key={t} data-rider={t}><Mascot kind={t ? k1 : k0} color={MANY_COLORS[t]} mood="right" size={40} /></span>)}</span>
       {/* (the owner's pick, 29 Nov: the team answering peeks over the poster, the flag, the map, the photo, the picture, the

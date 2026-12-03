@@ -32,6 +32,7 @@ import { RouletteTv } from "../Roulette";
 import { StakesTv } from "../Stakes";
 import { StakesTableTv, stakesOfMany } from "../StakesTable";
 import { QuizShowTv, quizOfMany } from "../QuizShow";
+import { qzsPlan } from "@/lib/quizShow";
 import { FoolResult, FoolTv } from "../Fool";
 import { BuzzLine, SeeCredit, SeePicture, SeeTv, seeWho } from "../See";
 import { outOf } from "@/lib/see";
@@ -112,7 +113,7 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
         : pub.screen === "summary" && pub.summary ? shownTeams(pub).filter((t) => pub.summary!.places?.[t.i] === 1)
         /* (the night's end: no march, the winner's moment has had its celebration: 30 Nov, the owner) */
         : []).map((t) => ({ t: t.i, kind: mascotOf(picks, t.i), color: t.color }))}
-        on={!pub.intro && !pub.paused && !fs && ["reveal", "summary", "final"].includes(pub.screen)} big={pub.screen !== "reveal"} first={4600} key={"walk" + pub.screen + (g?.key ?? "") + (g?.leg ?? "")} />
+        on={!pub.intro && !pub.paused && !fs && ["reveal", "summary", "final"].includes(pub.screen)} big={pub.screen !== "reveal"} first={g?.key === "quiz" && pub.screen === "summary" ? Math.round(qzsPlan(pub.teams.length).end * 1000) + 400 : 4600} key={"walk" + pub.screen + (g?.key ?? "") + (g?.leg ?? "")} />
       {/* (the owner's pick, 29 Nov: each team's "+N" flies up to its number in "This game" with its mascot riding it) */}
       <RideChips id={"rc" + pub.screen + (g?.key ?? "") + (pub.qid ?? "")} on={!pub.paused && !pub.intro && pub.screen === "reveal" && !!g && g.key !== "stakes"}
         teams={shownTeams(pub).map((t) => ({ t: t.i, kind: mascotOf(picks, t.i), color: t.color }))} />
