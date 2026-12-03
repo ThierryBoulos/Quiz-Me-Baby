@@ -32,8 +32,9 @@ html.qzs-full .hud.phone .hud-team, html.qzs-full .hud.phone .hs { visibility: v
   will-change: transform; animation: qzsSheen 3.2s linear infinite; }
 @keyframes qzsSheen { from { transform: translateX(-110%); } to { transform: translateX(380%); } }
 /* the beams from the truss, sweeping */
-.qzs-beam { position: absolute; z-index: 2; pointer-events: none; transform-origin: 50% 0; clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%); opacity: .55;
+.qzs-beam { position: absolute; z-index: 2; pointer-events: none; transform-origin: 50% 0; opacity: .55;
   will-change: transform; animation: qzsSweep var(--d) ease-in-out var(--dl) infinite alternate; }
+.qzs-beam svg { display: block; }
 @keyframes qzsSweep { from { transform: rotate(var(--a0)); } to { transform: rotate(var(--a1)); } }
 .qzs-act { position: absolute; left: 0; z-index: 3; }
 .qzs-act > * { position: absolute; }

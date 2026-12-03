@@ -364,9 +364,12 @@ export function QuizShow({ d, W, H, top = 0, up = false, sound, hold, sky, aim }
       <Studio g={g} top={top} id={id + "s"} />
       {/* (a sheen across the wall, the beams from the truss: moving by transform only) */}
       <div className="qzs-sheen qzs-x" style={{ top: px(top), height: px(g.horizon) }}><i /></div>
-      {Array.from({ length: up ? 4 : 6 }, (_, i) => { const n = up ? 4 : 6, x = (W * (i + 0.5)) / n, L = top + H * 0.98, wd = up ? 70 : 150, col = ["169,139,255", "255,210,122", "127,215,255"][i % 3];
-        return <div key={i} className="qzs-beam qzs-x" style={{ left: px(x - wd / 2), top: px(top + (up ? 16 : 26)), width: px(wd), height: px(L), background: `linear-gradient(rgba(${col},.2), rgba(${col},.05) 70%, transparent)`,
-          ["--a0" as string]: (i % 2 ? -20 : 14) + "deg", ["--a1" as string]: (i % 2 ? 16 : -18) + "deg", ["--d" as string]: S(2.4 + rnd(i) * 1.4), ["--dl" as string]: S(-rnd(i + 4) * 2) } as CSSProperties} />; })}
+      {Array.from({ length: up ? 4 : 6 }, (_, i) => { const n = up ? 4 : 6, x = (W * (i + 0.5)) / n, L = H * 0.9, wd = up ? 70 : 150, col = ["169,139,255", "255,210,122", "127,215,255"][i % 3];
+        return <div key={i} className="qzs-beam qzs-x" style={{ left: px(x - wd / 2), top: px(top + (up ? 16 : 26)), width: px(wd), height: px(L),
+          ["--a0" as string]: (i % 2 ? -20 : 14) + "deg", ["--a1" as string]: (i % 2 ? 16 : -18) + "deg", ["--d" as string]: S(2.4 + rnd(i) * 1.4), ["--dl" as string]: S(-rnd(i + 4) * 2) } as CSSProperties}>
+          {/* (the cone drawn once, a still picture the sweep turns: no clip to redo as it moves) */}
+          <svg width={N(wd)} height={N(L)} viewBox={`0 0 ${N(wd)} ${N(L)}`} aria-hidden><defs><linearGradient id={id + "b" + i} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor={`rgb(${col})`} stopOpacity=".2" /><stop offset=".7" stopColor={`rgb(${col})`} stopOpacity=".05" /><stop offset="1" stopColor={`rgb(${col})`} stopOpacity="0" /></linearGradient></defs>
+            <path d={`M${N(wd * 0.44)} 0 H${N(wd * 0.56)} L${N(wd)} ${N(L)} H0 Z`} fill={`url(#${id}b${i})`} /></svg></div>; })}
       <div className="qzs-act" style={{ top: px(top), width: px(W), height: px(H) }}>
         {/* the round, then the result, on the LED wall */}
         <div className="qzs-wall" style={{ left: px(W / 2), top: px(g.wallY), fontSize: px(Z.wall), maxWidth: px(W - 24), color: wallText.color }}>
