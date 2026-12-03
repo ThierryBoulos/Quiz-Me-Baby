@@ -51,8 +51,8 @@ html.qzs-full .hud.phone .hud-team, html.qzs-full .hud.phone .hs { visibility: v
 @keyframes qzsRise { from { transform: translateY(45%); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes qzsSlam { 0% { transform: none; } 40% { transform: translateY(5%); } 100% { transform: none; } }
 .qzs-podw { left: 0; top: 0; animation: qzsIn .4s ease-out var(--sd) both; }
-.qzs-pod { position: absolute; overflow: visible; }
 @keyframes qzsIn { from { transform: translateY(12px); opacity: 0; } to { transform: none; opacity: 1; } }
+.qzs-pod { position: absolute; overflow: visible; }
 /* the winner's podium: its buzzer gold and pressed, its bulbs chasing gold */
 .qzs-pod .qzs-btn { transform-box: fill-box; transform-origin: 50% 100%; }
 .qzs-pod.win .qzs-btn { fill: #ffd447; animation: qzsPress .3s ease-out both; }
@@ -61,10 +61,11 @@ html.qzs-full .hud.phone .hud-team, html.qzs-full .hud.phone .hs { visibility: v
 @keyframes qzsChase { 0% { opacity: 1; } 50% { opacity: .35; } }
 /* its name on its plate: its colour on black, a steel edge */
 .qzs-plate { z-index: 7; transform: translate(-50%, -50%); font-weight: 800; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; line-height: 1.15; text-align: center;
-  background: #05060c; border: .09em solid #8e97ad; border-radius: .2em; padding: .12em .45em; box-shadow: inset 0 1px 0 rgba(255,255,255,.18); animation: qzsIn .4s ease-out var(--sd) both; }
+  background: #05060c; border: .09em solid #8e97ad; border-radius: .2em; padding: .12em .45em; box-shadow: inset 0 1px 0 rgba(255,255,255,.18); animation: qzsPlate .4s ease-out var(--sd) both; }
+@keyframes qzsPlate { from { transform: translate(-50%, calc(-50% + 12px)); opacity: 0; } to { transform: translate(-50%, -50%); opacity: 1; } }
 /* the display: amber digits */
 .qzs-dig { z-index: 7; transform: translate(-50%, -50%); font-family: var(--font-display); color: #ffb52e; line-height: 1; white-space: nowrap;
-  text-shadow: 0 0 .18em rgba(255,170,40,.85), 0 0 .03em #ffcf6a; animation: qzsIn .4s ease-out var(--sd) both; }
+  text-shadow: 0 0 .18em rgba(255,170,40,.85), 0 0 .03em #ffcf6a; animation: qzsPlate .4s ease-out var(--sd) both; }
 .qzs-dig.win { color: #fff3c4; }
 /* its place and what it adds, over its head */
 .qzs-tag { z-index: 20; transform: translate(-50%, -50%); white-space: nowrap; display: flex; gap: .35em; align-items: center; line-height: 1; opacity: 0;

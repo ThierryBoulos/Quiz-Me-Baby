@@ -81,13 +81,14 @@ const MS_WIDE: Record<number, [number, number, number]> = { 3: [150, 204, 158], 
    walk-on mascots walk along it) */
 function geoWide(W: number, H: number, k: number): Geo {
   const f = clamp(H / 590, 0.72, 1.12), two = k === 2;
-  const [ms0, pw0, ph0] = two ? [168, 236, 168] : MS_WIDE[k] ?? MS_WIDE[8];
+  const [ms0, pw0, ph0] = two ? [160, 236, 156] : MS_WIDE[k] ?? MS_WIDE[8];
   const ms = ms0 * f, pw = Math.min(pw0 * f, (W - 40) / k - 10), ph = ph0 * f, base = H - 128 * f;
   const span = two ? W * 0.38 : Math.min(W - 40 - pw, (pw + (k > 6 ? 18 : 34)) * (k - 1));
   const seats = Array.from({ length: k }, (_, t) => ({ t, x: W / 2 + (k === 1 ? 0 : (t / (k - 1) - 0.5) * span), base, pw, ph, ms, row: 0 }));
   const Z: Z = two ? { tag: 26 * f, plate: 19 * f, wall: 46 * f } : { tag: (k <= 5 ? 20 : 17) * f, plate: (k <= 4 ? 14 : 12) * f, wall: 40 * f };
   const tagTop = base - ph - mh(ms) * 0.8 - Z.tag * 1.6;
-  return { W, H, up: false, seats, horizon: base - ph * 0.55, wallY: clamp(tagTop * 0.46, Z.wall * 0.8, tagTop - Z.wall * 0.7), Z, riser: null, cannon: { x: 30 * f, y: H - 58 * f, s: f } };
+  /* (the wall's line clear of the lamps on the truss above it, and of the place tags below it) */
+  return { W, H, up: false, seats, horizon: base - ph * 0.55, wallY: Math.min(tagTop - Z.wall * 0.7, Math.max(22 + 46 * f + Z.wall * 0.55, tagTop * 0.46)), Z, riser: null, cannon: { x: 30 * f, y: H - 58 * f, s: f } };
 }
 /* a phone held upright (360 wide): 2 or 3 side by side; 4 to 8 on two tiers, the back row on a riser */
 function geoUp(W: number, H: number, k: number): Geo {
@@ -119,6 +120,8 @@ const bulbs = (x0: number, x1: number, y: number, gap: number, r: number, off = 
 function Studio({ g, top, id }: { g: Geo; top: number; id: string }) {
   const { W, H, up } = g, HT = top + H, wb = top + g.horizon, wt = top + (up ? 14 : 22), cell = up ? 12 : 20, bs = up ? 11 : 18, br = up ? 2 : 3.2;
   const lamps = up ? 4 : 8, ty = top + (up ? 0 : 2), th = up ? 9 : 14;
+  /* (full screen, the scene under the header's score boxes: the LED wall goes up behind them, a little dimmer there) */
+  const w0 = top > 0 ? 0 : wt;
   /* the truss: a lattice girder across the top */
   let truss = `M0 ${N(ty)} H${N(W)} M0 ${N(ty + th)} H${N(W)}`;
   for (let x = 0; x < W; x += th) truss += ` M${N(x)} ${N(ty)} L${N(x + th)} ${N(ty + th)} M${N(x + th)} ${N(ty)} L${N(x)} ${N(ty + th)}`;
@@ -132,14 +135,16 @@ function Studio({ g, top, id }: { g: Geo; top: number; id: string }) {
         <radialGradient id={id + "g"} cx=".5" cy=".55" r=".65"><stop offset="0" stopColor="#7b55ff" stopOpacity=".5" /><stop offset=".6" stopColor="#3a20a0" stopOpacity=".18" /><stop offset="1" stopColor="#000" stopOpacity="0" /></radialGradient>
         <linearGradient id={id + "f"} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#191538" /><stop offset=".35" stopColor="#0b0a1c" /><stop offset="1" stopColor="#030208" /></linearGradient>
         <linearGradient id={id + "r"} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#6a52ff" stopOpacity=".35" /><stop offset="1" stopColor="#6a52ff" stopOpacity="0" /></linearGradient>
+        <linearGradient id={id + "h"} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#05040d" stopOpacity=".75" /><stop offset="1" stopColor="#05040d" stopOpacity=".35" /></linearGradient>
         <linearGradient id={id + "t"} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#9aa1b8" /><stop offset="1" stopColor="#4d5266" /></linearGradient>
       </defs>
       <rect width={N(W)} height={N(HT)} fill="#05040d" />
       {/* the LED wall */}
-      <rect x="0" y={N(wt)} width={N(W)} height={N(wb - wt)} fill="#0b0720" />
-      <rect x="0" y={N(wt)} width={N(W)} height={N(wb - wt)} fill={`url(#${id}c)`} />
-      <rect x="0" y={N(wt)} width={N(W)} height={N(wb - wt)} fill={`url(#${id}d)`} opacity=".8" />
-      <rect x="0" y={N(wt)} width={N(W)} height={N(wb - wt)} fill={`url(#${id}g)`} />
+      <rect x="0" y={N(w0)} width={N(W)} height={N(wb - w0)} fill="#0b0720" />
+      <rect x="0" y={N(w0)} width={N(W)} height={N(wb - w0)} fill={`url(#${id}c)`} />
+      <rect x="0" y={N(w0)} width={N(W)} height={N(wb - w0)} fill={`url(#${id}d)`} opacity=".8" />
+      <rect x="0" y={N(w0)} width={N(W)} height={N(wb - w0)} fill={`url(#${id}g)`} />
+      {top > 0 && <rect x="0" y="0" width={N(W)} height={N(wt)} fill={`url(#${id}h)`} />}
       {/* its frame, steel, top and bottom */}
       <rect x="0" y={N(wt - (up ? 4 : 6))} width={N(W)} height={up ? 4 : 6} fill="#2b2f3f" />
       <rect x="0" y={N(wb)} width={N(W)} height={up ? 4 : 6} fill="#2b2f3f" />
