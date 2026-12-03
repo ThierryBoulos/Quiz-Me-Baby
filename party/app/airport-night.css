@@ -1,0 +1,84 @@
+/* ---- GUESS THE AIRPORT'S RESULT: THE DEPARTURES HALL (components/AirportNight.tsx, 3 Dec, the owner's pick). Drawn in
+   px of its own: the TV's 1280-wide stage, a phone's 360 (scaled to fit). Only transform and opacity move ---- */
+/* on the TV: under the game's own header (or, the switch off, the whole stage); under the game's walkers and riders */
+.ap-tvw { position: absolute; left: 0; right: 0; bottom: 0; z-index: 79; overflow: hidden; }
+.ap-tvw.full { top: 0; }
+.ap-tvw > .ap { position: absolute; left: 0; bottom: 0; }
+.tv-stage.ap-on > :not(.ap-tvw):not(.ap-sky) { visibility: hidden; }
+.tv-stage.ap-on .rx-layer, .tv-stage.ap-on .lb-tv, .tv-stage.ap-on .hud { visibility: visible; }
+.tv-stage.ap-on > :is(.msc-walk, .rider):not(.ap-tvw):not(.ap-sky) { visibility: visible; }
+.tv-stage.ap-full .hud { visibility: hidden; position: relative; z-index: 82; }
+.tv-stage.ap-full .hud .hud-team { visibility: visible; }
+/* the sky the points fly in, over the whole screen, header and all */
+.ap-sky { position: absolute; inset: 0; z-index: 86; pointer-events: none; overflow: hidden; }
+.ap-skyl { position: fixed; inset: 0; z-index: 98; pointer-events: none; }
+/* with no TV: the phone's screen under its header (held sideways, beside it) */
+.ap-ph { position: fixed; right: 0; bottom: 0; z-index: 97; background: #0b0c14; overflow: hidden; }
+.ap-ph .ap-sc { position: absolute; left: 50%; transform-origin: 50% 0; }
+html.ap-full .hud.phone { position: relative; z-index: 99; visibility: hidden; }
+html.ap-full .hud.phone .hud-team, html.ap-full .hud.phone .hs { visibility: visible; }
+
+.ap { position: relative; overflow: hidden; isolation: isolate; background: #0b0c14; color: #fff; font-family: var(--font-body); }
+.ap .msc { display: block; width: 100%; }
+.ap-hall { position: absolute; left: 0; top: 0; z-index: 0; will-change: transform; }
+.ap-back { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.ap-act { position: absolute; left: 0; z-index: 2; }
+.ap-act > * { position: absolute; }
+.ap-seats { left: 0; top: 0; }
+@keyframes apOn { from { opacity: 0; } to { opacity: 1; } }
+
+/* the runway lights, twinkling; the plane taking off outside */
+.ap-lt { animation: apLt 1.4s ease-in-out var(--dl) infinite alternate; }
+@keyframes apLt { from { opacity: .3; } to { opacity: 1; } }
+.ap-plane { position: absolute; line-height: 0; opacity: .92; animation: apTake 2.6s cubic-bezier(.45,0,.7,1) var(--at) both; }
+.ap-plane svg { display: block; width: 100%; height: auto; }
+@keyframes apTake { 0% { transform: none; } 45% { transform: translateX(var(--tx1)); } 100% { transform: translate(var(--tx2), var(--ty)) rotate(-14deg); visibility: hidden; } }
+
+/* the departures board, hanging from the ceiling */
+.ap-cable { width: 2px; background: #3a3c44; z-index: 4; }
+.ap-board { z-index: 5; transform-origin: 50% 0; background: linear-gradient(#141518, #0a0a0c); border: 3px solid #2a2c32; border-radius: 6px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.6), inset 0 0 0 1px #000; white-space: nowrap; }
+.ap-row { display: flex; align-items: center; }
+.ap-chip { display: inline-block; border-radius: 2px; flex: none; }
+.ap-col { display: inline-flex; flex: none; }
+/* (between the columns: a gap, and a thin rule down the middle of it, so the name, the number and the status stand apart) */
+.ap-rule { align-self: stretch; flex: none; position: relative; }
+.ap-rule::after { content: ""; position: absolute; left: 50%; top: -2px; bottom: -2px; width: 2px; margin-left: -1px; background: #2e3038; }
+.ap-c { position: relative; display: inline-flex; align-items: center; justify-content: center; flex: none; margin-right: 1px; border-radius: 2px; overflow: hidden;
+  background: linear-gradient(#26272c 0 49%, #0d0d10 49% 51%, #1d1e22 51%); font-family: var(--font-display, Anton, Impact, sans-serif); line-height: 1; text-transform: uppercase;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+.ap-c > i { font-style: normal; display: block; }
+.ap-c > i.fl { animation: apFlip .06s linear; }
+@keyframes apFlip { from { transform: scaleY(.2); } to { transform: none; } }
+/* Boarding blinks, once the board has landed */
+.ap.landed .ap-row.boarding .ap-col.st { animation: apBlink .8s steps(2, jump-none) infinite; }
+@keyframes apBlink { 50% { opacity: .25; } }
+.ap.landed .ap-row.boarding { animation: apGlow .6s ease-out; }
+@keyframes apGlow { 50% { opacity: .75; } }
+
+/* the mascots sit down; the winner's jumps up, its suitcase with it */
+.ap-m { opacity: 0; animation: apSit .4s ease-out var(--at) forwards; }
+@keyframes apSit { from { opacity: 0; transform: translateY(-14%); } to { opacity: 1; transform: none; } }
+.ap-m.win { animation: apSit .4s ease-out var(--at) forwards, apJump .55s cubic-bezier(.3,0,.5,1) var(--hop) 2; }
+@keyframes apJump { 0%, 100% { transform: none; } 45% { transform: translateY(-22%); } }
+.ap-case { line-height: 0; }
+.ap-case svg { display: block; width: 100%; height: 100%; }
+.ap-case.win { animation: apCase .55s cubic-bezier(.3,0,.5,1) var(--at) 2; }
+@keyframes apCase { 0%, 100% { transform: none; } 45% { transform: translateY(-14%) rotate(-6deg); } }
+
+/* ride the points: a gold "+N" arcs up to its box in the header, its mascot on it */
+.ap-fly { --u1: var(--fu, 1px); position: absolute; left: var(--x0); top: var(--y0); z-index: 8; font: 400 calc(26 * var(--u1))/1 var(--font-display); white-space: nowrap;
+  color: #1b1405; background: radial-gradient(circle at 50% 38%, #ffe58a, #e0ac12 62%, #a8780a); border: calc(2.4 * var(--u1)) solid #fff6d6; border-radius: 99px; padding: calc(5 * var(--u1)) calc(13 * var(--u1)) calc(4 * var(--u1));
+  box-shadow: 0 0 0 calc(1.5 * var(--u1)) #8a650f, 0 0 calc(18 * var(--u1)) rgba(255,200,80,.6); animation: apRide var(--dur, .8s) cubic-bezier(.4,0,.6,1) var(--at) both; }
+.ap-fly.big { font-size: calc(32 * var(--u1)); }
+.ap-fly.wait { visibility: hidden; --x0: 50%; --y0: 50%; --x1: 50%; --y1: 0; --mx: 50%; --my: 20%; }
+@keyframes apRide { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.8); } 15% { opacity: 1; transform: translate(-50%, calc(-50% - 8 * var(--u1))) scale(1.1); }
+  60% { opacity: 1; transform: translate(calc(-50% + var(--mx) - var(--x0)), calc(-50% + var(--my) - var(--y0))) scale(1); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--x1) - var(--x0)), calc(-50% + var(--y1) - var(--y0))) scale(.45); } }
+.ap-rd { position: absolute; left: 50%; bottom: 80%; width: calc(34 * var(--u1)); translate: -50% 0; }
+.ap-rd .msc { display: block; width: 100%; }
+
+/* motion off, or held still (the screen check): the last picture, at once (Boarding lit, not blinking) */
+.ap.still *, html[data-motion="off"] .ap * { animation-delay: 0s !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+.ap.still .msc .bod, .ap.still .msc .lid, .ap.still .ap-lt { animation: none !important; }
+.ap.still .ap-plane { display: none; }

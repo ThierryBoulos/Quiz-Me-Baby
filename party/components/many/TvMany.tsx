@@ -51,6 +51,7 @@ import { BarsMany, PilesMany, WordsMany, BoardMany, BubblesMany, byDistance, Dar
 import { MomentLayer } from "../Moments";
 import { DishBarTv, dishOfMany } from "../DishBar";
 import { FlagNightTv, flagOfMany } from "../FlagNight";
+import { AirportNightTv, airportOfMany } from "../AirportNight";
 import { PeekLayer } from "../Peek";
 import { RideChips } from "../RideChips";
 import { ReactLayer } from "../Reactions";
@@ -301,6 +302,7 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
             : g.key === "closest" ? <Ruler ans={0} scale teams={T.map((t, i) => ({ name: t.name, color: t.color, letter: LETTERS[i], guess: pub.summary!.pts[i], win: pub.summary!.places[i] === 1 && pub.summary!.award[i] > 0, pts: pub.summary!.award[i] }))} />
             : g.key === "pin" ? <DartboardMany pub={pub} />
             : g.key === "map" ? <PinsMapMany pub={pub} map={<PinMap marks={[]} interactive={false} height="100%" label="The world" bare />} />
+            : g.key === "airport" && airportOfMany(pub) ? <AirportNightTv d={airportOfMany(pub)!} sound={sound} />   /* (Guess the Airport: the departures hall, components/AirportNight.tsx, 3 Dec) */
             : g.key === "airport" ? <FlapsMany pub={pub} />
             /* (the Cocktail or Dish: the cocktail bar, over the whole screen while the result is up: components/DishBar.tsx, 2 Dec) */
             : g.key === "dish" && dishOfMany(pub) ? <DishBarTv d={dishOfMany(pub)!} sound={sound} />

@@ -40,6 +40,7 @@ import { LastRoundPhone, LastRoundTv } from "@/components/LastRound";
 import { DishBarPhone, DishBarTv, type DishBarData } from "@/components/DishBar";
 import { SktWay, StakesTablePhone, StakesTableTv, type StakesTableData } from "@/components/StakesTable";
 import { FlagNightPhone, FlagNightTv } from "@/components/FlagNight";
+import { AirportNightPhone, AirportNightTv } from "@/components/AirportNight";
 import type { FlagNightData } from "@/lib/flagNight";
 import { HnWay, HighNoonPhone, HighNoonTv } from "@/components/HighNoon";
 import type { HighNoonData } from "@/lib/highNoon";
@@ -215,6 +216,14 @@ export default function Screens() {
     if (mode[0] === "fgsph") return <PhoneHead pub={hp}><FlagNightPhone d={d} hold={!run} under={!full} /></PhoneHead>;
     return <TvStage><div className="relative flex flex-col h-full">{k === 2 ? <Hud pub={hp as Pub} size="tv" code="ABCD" /> : <HudMany pub={hp as PubMany} size="tv" code="ABCD" />}</div>
       <FlagNightTv d={d} sound={mode.includes("snd")} hold={!run} under={!full} /></TvStage>;
+  }
+  /* (3 Dec) Guess the Airport's departures hall, at its end: aps:k on the TV, apsph:k on a phone with no TV (Team A's);
+     the widest names; :run, played (:snd, with its sounds); :full, the scene's switch off; :tie, the 2 teams tied */
+  if (mode[0] === "aps" || mode[0] === "apsph") {
+    const k = Number(mode[1] || 2), run = mode.includes("run"), full = mode.includes("full"), d = fgsDemo(k, mode.includes("tie")), hp = headPubFlag(d, "airport");
+    if (mode[0] === "apsph") return <PhoneHead pub={hp}><AirportNightPhone d={d} hold={!run} under={!full} /></PhoneHead>;
+    return <TvStage><div className="relative flex flex-col h-full">{k === 2 ? <Hud pub={hp as Pub} size="tv" code="ABCD" /> : <HudMany pub={hp as PubMany} size="tv" code="ABCD" />}</div>
+      <AirportNightTv d={d} sound={mode.includes("snd")} hold={!run} under={!full} /></TvStage>;
   }
   /* (3 Dec) Standard Trivia's game-show studio, at the end of a round (2 teams) or of its rounds (3 to 8): qzs:k on the TV,
      qzsph:k on a phone with no TV (Team A's); the widest names; :run, played (:snd, with its sounds); :full, the scene's
@@ -430,14 +439,15 @@ function fgsDemo(k: number, tie = false): FlagNightData {
   const before = [48, 52, 41, 44, 37, 39, 30, 27];
   return { teams: P.map((_, t) => ({ name: t % 2 ? "MMMMMMMMMMMM" : "WWWWWWWWWWWW", color: MANY_COLORS[t], total: before[t] + award[t] })), num: P, places, award, two: false };
 }
-function headPubFlag(d: FlagNightData): Pub | PubMany {
+function headPubFlag(d: FlagNightData, key: "flag" | "airport" = "flag"): Pub | PubMany {
+  const title = key === "flag" ? "Guess the Flag" : "Guess the Airport";
   const k = d.teams.length;
-  if (k === 2) return { screen: "flagSummary", step: 9, r: 5, N: 6, mode: "host", theme: null, teams: d.teams.map((t) => ({ name: t.name, score: t.total })),
+  if (k === 2) return { screen: key + "Summary", step: 9, r: 5, N: 6, mode: "host", theme: null, teams: d.teams.map((t) => ({ name: t.name, score: t.total })),
     pips: Array.from({ length: 8 }, (_, i) => ({ kind: i % 2 ? "mini" : "std", state: i < 7 ? "done" : "now" })),
-    mini: { key: "flag", title: "Guess the Flag", wins: d.num, pts: 2, of: 6, leg: 6 },
+    mini: { key, title, wins: d.num, pts: 2, of: 6, leg: 6 },
     summary: { wins: d.num, winner: d.places[0] === d.places[1] ? null : d.places[0] === 1 ? 0 : 1, needsHost: false, note: "", award: d.award } } as unknown as Pub;
   return { screen: "summary", step: 9, teams: d.teams.map((t) => ({ name: t.name, color: t.color, score: t.total })),
-    game: { key: "flag", title: "Guess the Flag", leg: 6, of: 6, wins: d.num, pts: d.num, index: 3, count: 8, keys: KEYS8 },
+    game: { key, title, leg: 6, of: 6, wins: d.num, pts: d.num, index: 3, count: 8, keys: KEYS8 },
     summary: { wins: d.num, pts: d.num, places: d.places, award: d.award } } as unknown as PubMany;
 }
 /* (3 Dec) Russian Roulette's result for High Noon: three spins a team, every kind of shot (a can's 2 and 3, a miss, the

@@ -253,7 +253,9 @@ const PICKED = { open: "s-open", spotlight: "s-spotlight", nobody: "s-nobody", e
   /* (Russian Roulette's result, High Noon, 3 Dec: components/HighNoon.tsx; its shot and bang at a level of their own) */
   can: "s-can", ricochet: "s-ricochet", pistol: "s-shot", boom: "s-bang",
   /* (Majority Rules' result, election night, 3 Dec: components/ElectionNight.tsx) */
-  thud: "s-thud", balloons: "s-balloons", ballots: "s-shuffle" } as const;
+  thud: "s-thud", balloons: "s-balloons", ballots: "s-shuffle",
+  /* (Guess the Airport's result, the departures hall, 3 Dec: components/AirportNight.tsx) */
+  flaps: "s-flaps", climb: "s-climb" } as const;
 export type Picked = keyof typeof PICKED;
 export const playSound = (n: SoundName, at = 0, vol = 1) => { try { if (n in PICKED) { Snd.resume(); pick(PICKED[n as Picked], at, { vol }); } else (Snd[n as Exclude<SoundName, Picked>] as (a?: number) => void)(at || undefined); } catch { /* no audio */ } };
 /* THE NIGHT'S FIRST TITLE (2 Dec): the kick-off show says the night has started; the first game's opening then plays the

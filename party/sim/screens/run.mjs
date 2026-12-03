@@ -279,6 +279,7 @@ const FGSPH = [...[2, 3, 4, 5, 6, 7, 8].map((t) => `fgsph:${t}`), "fgsph:2:tie",
 const RRSPH = [...[2, 3, 4, 5, 6, 7, 8].map((t) => `rrsph:${t}`), "rrsph:2::full", "rrsph:8::full"];
 /* (Standard Trivia's game-show studio with no TV, 3 Dec: 2 to 8 teams, and full screen) */
 const QZSPH = [...[2, 3, 4, 5, 6, 7, 8].map((t) => `qzsph:${t}`), "qzsph:2::full", "qzsph:8::full"];
+const APSPH = [...[2, 3, 4, 5, 6, 7, 8].map((t) => `apsph:${t}`), "apsph:2:tie", "apsph:2::full", "apsph:8::full"];
 const MJSPH = [...[2, 3, 4, 5, 6, 7, 8].map((t) => `mjsph:${t}`), "mjsph:2::full", "mjsph:8::full"];
 if (want("tv")) {
   /* (the lobby: a filter matching one team count runs them all) */
@@ -290,10 +291,12 @@ if (want("tv")) {
   const rrss = [...[2, 3, 4, 5, 6, 7, 8].map((t) => `rrs:${t}`), "rrs:2::full", "rrs:8::full"];
   /* (Standard Trivia's game-show studio, 3 Dec: at its end, 2 to 8 teams; and full screen, the switch off) */
   const qzss = [...[2, 3, 4, 5, 6, 7, 8].map((t) => `qzs:${t}`), "qzs:2::full", "qzs:8::full"];
+  /* (Guess the Airport's departures hall, 3 Dec: at its end, 2 teams (and tied) to 8; and full screen) */
+  const apss = [...[2, 3, 4, 5, 6, 7, 8].map((t) => `aps:${t}`), "aps:2:tie", "aps:2::full", "aps:8::full"];
   const mjss = [...[2, 3, 4, 5, 6, 7, 8].map((t) => `mjs:${t}`), "mjs:2::full", "mjs:8::full"];
   /* (2 Dec) sudden death's standoff, at its end: n teams, the first k tied */
   const sds = ["sd:2:2", "sd:3:3", "sd:8:2", "sd:8:3", "sd:8:4", "sd:8:8"];
-  const jobs = [...(lobbies.some(match) ? lobbies : []), ...(kicks.some(match) ? kicks : []), ...(twerks.some(match) ? twerks : []), ...(sds.some(match) ? sds : []), ...(lasts.some(match) ? lasts : []), ...(dishes.some(match) ? dishes : []), ...(skts.some(match) ? skts : []), ...(fgss.some(match) ? fgss : []), ...(rrss.some(match) ? rrss : []), ...(qzss.some(match) ? qzss : []), ...(mjss.some(match) ? mjss : []), ...inPlay.map((k) => `tv:${k}`), ...cbsJobs("cbs")].map((h) => ({ id: "tv " + h, hash: h, key: h.replace(/^tv:/, "") }));
+  const jobs = [...(lobbies.some(match) ? lobbies : []), ...(kicks.some(match) ? kicks : []), ...(twerks.some(match) ? twerks : []), ...(sds.some(match) ? sds : []), ...(lasts.some(match) ? lasts : []), ...(dishes.some(match) ? dishes : []), ...(skts.some(match) ? skts : []), ...(fgss.some(match) ? fgss : []), ...(rrss.some(match) ? rrss : []), ...(qzss.some(match) ? qzss : []), ...(mjss.some(match) ? mjss : []), ...(apss.some(match) ? apss : []), ...inPlay.map((k) => `tv:${k}`), ...cbsJobs("cbs")].map((h) => ({ id: "tv " + h, hash: h, key: h.replace(/^tv:/, "") }));
   mkdirSync(join(out, "tv"), { recursive: true });
   await pool(jobs, 5, async (j) => {
     const { ctx, p } = await page(j, { viewport: { width: 1440, height: 900 } });
@@ -327,7 +330,7 @@ if (want("phones")) {
   for (const [dev, w, h] of PHONES) for (const s of setupJobs)
     jobs.push({ id: `${dev} ${s}`, hash: s, key: s, dev, w, h });
   /* the lobby's new phone screens (28 Nov): the captain's mascot pick, and Pick a side, with 2 and 8 teams */
-  for (const [dev, w, h] of PHONES) for (const s of ["pick:2", "pick:4", "pick:8", "side:2", "side:4", "side:8", "panel:host", "panel:host:sound", "panel:host:host", "panel:cap", "panel:cap:host", "panel:many", "panel:many:host", "agree:a", "agree:b", "kickph:2", "kickph:8", "twerkph:2", "twerkph:3", "twerkph:8", "sdph:2:2", "sdph:3:3", "sdph:8:2", "sdph:8:3", "sdph:8:4", "sdph:8:8", "lastph:2", "lastph:3", "lastph:5", "lastph:8", "dishph:2", "dishph:3", "dishph:8", ...SKTPH, ...FGSPH, ...RRSPH, ...QZSPH, ...MJSPH].filter((x) => !filter || SKTPH.some(match) && SKTPH.includes(x) || FGSPH.some(match) && FGSPH.includes(x) || RRSPH.some(match) && RRSPH.includes(x) || QZSPH.some(match) && QZSPH.includes(x) || MJSPH.some(match) && MJSPH.includes(x) || match(x)))
+  for (const [dev, w, h] of PHONES) for (const s of ["pick:2", "pick:4", "pick:8", "side:2", "side:4", "side:8", "panel:host", "panel:host:sound", "panel:host:host", "panel:cap", "panel:cap:host", "panel:many", "panel:many:host", "agree:a", "agree:b", "kickph:2", "kickph:8", "twerkph:2", "twerkph:3", "twerkph:8", "sdph:2:2", "sdph:3:3", "sdph:8:2", "sdph:8:3", "sdph:8:4", "sdph:8:8", "lastph:2", "lastph:3", "lastph:5", "lastph:8", "dishph:2", "dishph:3", "dishph:8", ...SKTPH, ...FGSPH, ...RRSPH, ...QZSPH, ...MJSPH, ...APSPH].filter((x) => !filter || SKTPH.some(match) && SKTPH.includes(x) || FGSPH.some(match) && FGSPH.includes(x) || RRSPH.some(match) && RRSPH.includes(x) || QZSPH.some(match) && QZSPH.includes(x) || MJSPH.some(match) && MJSPH.includes(x) || APSPH.some(match) && APSPH.includes(x) || match(x)))
     jobs.push({ id: `${dev} ${s}`, hash: s, key: s, dev, w, h });
   for (const [dev, w, h] of PHONES) for (const s of cbsJobs("cbsph")) jobs.push({ id: `${dev} no-tv ${s}`, hash: s, key: s, dev, w, h });
   for (const [dev] of PHONES) mkdirSync(join(out, dev), { recursive: true });

@@ -44,6 +44,8 @@ import { MomentLayer } from "./Moments";
 import { DishBarTv, dishOfTwo } from "./DishBar";
 import { FlagNightTv, flagOfTwo } from "./FlagNight";
 import { fgsPlan } from "@/lib/flagNight";
+import { AirportNightTv, airportOfTwo } from "./AirportNight";
+import { apPlan } from "@/lib/airportNight";
 import { PeekLayer } from "./Peek";
 import { motionOff } from "./Marquee";
 import { ReactLayer } from "./Reactions";
@@ -638,7 +640,9 @@ function TvMini({ pub, join, sound = false }: { pub: Pub; join?: Join; sound?: b
     const flyAt2 = fool ? String(Math.max(0, Math.round(lineAt * 1000 - flyAt(sc))))
       : dishD ? String(Math.max(0, Math.round(dishPlan(dishD).land(S.winner ?? 0) * 1000 - flyAt(sc) - FLY_MS)))
       /* (Guess the Flag: medal night's own points fly into the header; its totals roll as they land: components/FlagNight.tsx, 3 Dec) */
-      : m.key === "flag" && !motionOff() && flagOfTwo(pub) ? String(Math.max(0, Math.round(fgsPlan(flagOfTwo(pub)!).first * 1000 - flyAt(sc) - FLY_MS))) : undefined;
+      : m.key === "flag" && !motionOff() && flagOfTwo(pub) ? String(Math.max(0, Math.round(fgsPlan(flagOfTwo(pub)!).first * 1000 - flyAt(sc) - FLY_MS)))
+      /* (Guess the Airport: the departures hall's own points fly into the header: components/AirportNight.tsx, 3 Dec) */
+      : m.key === "airport" && !motionOff() && airportOfTwo(pub) ? String(Math.max(0, Math.round(apPlan(airportOfTwo(pub)!).first * 1000 - flyAt(sc) - FLY_MS))) : undefined;
     return (<>
       <MiniTitle title={m.title} />
       {/* the game's own look (the 3-8 team night's), or the board for Auction and Battle */}
@@ -647,6 +651,8 @@ function TvMini({ pub, join, sound = false }: { pub: Pub; join?: Join; sound?: b
         : m.key === "dish" && dishOfTwo(pub) ? <DishBarTv d={dishOfTwo(pub)!} sound={sound} />
         /* (Guess the Flag: medal night, under the header while the result is up: components/FlagNight.tsx, 3 Dec) */
         : m.key === "flag" && flagOfTwo(pub) ? <FlagNightTv d={flagOfTwo(pub)!} sound={sound} />
+        /* (Guess the Airport: the departures hall, under the header while the result is up: components/AirportNight.tsx, 3 Dec) */
+        : m.key === "airport" && airportOfTwo(pub) ? <AirportNightTv d={airportOfTwo(pub)!} sound={sound} />
         : TWO_LOOKS.includes(m.key) ? <TwoResult pub={pub} sound={sound} /> : <ScoreBoard pub={pub} w={S.wins} win={S.winner} size="tv" />}
       <div className="rv display text-52" style={{ color: tc(S.winner), animationDelay: lineAt + "s" }}>
         {S.needsHost ? "Still tied: the host decides" : S.winner == null ? <span data-fly-src={(S.award?.[0] ?? 0) > 0 ? "0 1" : undefined} data-fly-at={flyAt2}>{(S.award?.[0] ?? 0) > 0 ? pointsEach(S.award![0]) : "Nobody scores"}</span>
