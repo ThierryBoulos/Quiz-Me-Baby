@@ -28,6 +28,7 @@ import type { Pub } from "@/lib/game";
 import { hush, playSound, Snd } from "@/lib/sound";
 import { useRevealHold } from "./WatchTv";
 import { useShowOn } from "@/lib/showHold";
+import { useSceneShow, useTvSceneHeld, type SceneShow } from "@/lib/sceneHold";
 import { useUnderHeader } from "./NoTv";
 
 export type DishBarData = {
@@ -262,6 +263,7 @@ export function DishBarTv({ d, sound, hold }: { d: DishBarData; sound?: boolean;
   const [busy, setBusy] = useState(true);
   useEffect(() => { const t = window.setTimeout(() => setBusy(false), (dishPlan(d).counted + 0.3) * 1000); return () => clearTimeout(t); }, []);   // eslint-disable-line react-hooks/exhaustive-deps
   useShowOn("dishBar", busy);
+  useTvSceneHeld(stage, !busy);   // (then its mascots jump on until Next: lib/sceneHold.ts)
   /* where the header ends, in the stage's own pixels (again if it changes height) */
   useLayoutEffect(() => {
     if (!stage) return;
@@ -275,20 +277,9 @@ export function DishBarTv({ d, sound, hold }: { d: DishBarData; sound?: boolean;
 
 /* with no TV, on every phone, the whole screen: once per result on each phone (a reload doesn't play it again), for
    its length, then the phone's result as before (the sound only on the phone running the game: lib/sound.ts) */
-export function useDishBarShow(id: string | null, on: boolean, d: DishBarData | null) {
-  const [show, setShow] = useState(false);
-  const secs = d ? dishPlan(d).end + 0.4 : 0;   // (about 7 s)
-  useLayoutEffect(() => {
-    if (!on) { setShow(false); return; }
-    let seen = false;
-    try { if (id) { seen = sessionStorage.getItem("qmb-db:" + id) === "1"; sessionStorage.setItem("qmb-db:" + id, "1"); } } catch { /* fine: it plays */ }
-    if (seen) return;
-    setShow(true);
-    const t = window.setTimeout(() => setShow(false), secs * 1000);
-    return () => clearTimeout(t);
-  }, [on, id]);   // eslint-disable-line react-hooks/exhaustive-deps
-  useShowOn("dishBar", show);   // (never cut short: lib/showHold.ts)
-  return show;
+export function useDishBarShow(id: string | null, on: boolean, d: DishBarData | null): SceneShow {
+  const secs = d ? dishPlan(d).end + 0.4 : 0;
+  return useSceneShow("dishBar", "qmb-db:", id, on, secs);   // (then held until Next: lib/sceneHold.ts)
 }
 /* with a TV, the Next on the result (the host's; with no host, the captain's) waits until the bar's points have landed
    in the totals, so a tap can't cut the winner's moment short (2 Dec: a Next 2 s in had the TV move on with the

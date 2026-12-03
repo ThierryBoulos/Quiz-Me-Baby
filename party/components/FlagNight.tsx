@@ -36,6 +36,7 @@ import { place } from "./many/PartsMany";
 import { useUnderHeader } from "./NoTv";
 import { useRevealHold } from "./WatchTv";
 import { useShowOn } from "@/lib/showHold";
+import { useKeptH, useSceneShow, useTvSceneHeld, type SceneShow } from "@/lib/sceneHold";
 import { setDishHold } from "@/lib/dishBar";
 import { hush, playBed, playSound, Snd } from "@/lib/sound";
 import { fgsPlan, fgsSecs, type FlagNightData } from "@/lib/flagNight";
@@ -440,6 +441,7 @@ export function FlagNightTv({ d, sound, hold, under: under0 }: { d: FlagNightDat
   const [busy, setBusy] = useState(true);
   useEffect(() => { const t = window.setTimeout(() => setBusy(false), fgsSecs(d) * 1000); return () => clearTimeout(t); }, []);   // eslint-disable-line react-hooks/exhaustive-deps
   useShowOn("flagNight", busy && !hold);
+  useTvSceneHeld(stage, !busy && !hold);   // (then its mascots jump on until Next: lib/sceneHold.ts)
   useLayoutEffect(() => {
     if (!stage) return;
     const bar = stage.querySelector<HTMLElement>(".hud");
@@ -455,20 +457,9 @@ export function FlagNightTv({ d, sound, hold, under: under0 }: { d: FlagNightDat
 
 /* with no TV, on every phone: once per result on each phone (a reload doesn't play it again), for its 8 seconds, then
    the phone's result as before (the sound only on the phone running the game: lib/sound.ts) */
-export function useFlagNightShow(id: string | null, on: boolean, d: FlagNightData | null) {
-  const [show, setShow] = useState(false);
+export function useFlagNightShow(id: string | null, on: boolean, d: FlagNightData | null): SceneShow {
   const secs = d ? fgsSecs(d) + 0.3 : 0;
-  useLayoutEffect(() => {
-    if (!on) { setShow(false); return; }
-    let seen = false;
-    try { if (id) { seen = sessionStorage.getItem("qmb-fgs:" + id) === "1"; sessionStorage.setItem("qmb-fgs:" + id, "1"); } } catch { /* fine: it plays */ }
-    if (seen) return;
-    setShow(true);
-    const t = window.setTimeout(() => setShow(false), secs * 1000);
-    return () => clearTimeout(t);
-  }, [on, id]);   // eslint-disable-line react-hooks/exhaustive-deps
-  useShowOn("flagNight", show);   // (never cut short: lib/showHold.ts)
-  return show;
+  return useSceneShow("flagNight", "qmb-fgs:", id, on, secs);   // (then held until Next: lib/sceneHold.ts)
 }
 /* with a TV, the Next on the result waits until the scene's points have landed, so a tap can't cut it short */
 export function useFlagNextHold(key: string | null, d: FlagNightData | null) {
@@ -477,6 +468,7 @@ export function useFlagNextHold(key: string | null, d: FlagNightData | null) {
 /* with no TV: under the phone's own header (your name, the room, the scores bar: never covered, its totals the ones the
    points fly into); held sideways, beside the header's column, the TV's picture */
 export function FlagNightPhone({ d, hold, under: under0 }: { d: FlagNightData; hold?: boolean; under?: boolean }) {
+  const kh = useKeptH();
   const way = useContext(SktWay), under = under0 ?? way ?? FGS_UNDER;
   const wide = useWide(), box = useUnderHeader(wide), [sky, setSky] = useState<HTMLDivElement | null>(null);
   const [size, setSize] = useState<{ w: number; h: number } | null>(null), ref = useRef<HTMLDivElement>(null);
@@ -490,9 +482,9 @@ export function FlagNightPhone({ d, hold, under: under0 }: { d: FlagNightData; h
   let inner: ReactNode = null;
   if (size && size.w > 0 && size.h > 0) {
     const topPx = under ? 0 : box?.top ?? 0;
-    if (wide) { const H = clamp((1280 * (size.h - topPx)) / size.w, 440, 1200), s = Math.min(size.w / 1280, (size.h - topPx) / H), tp = topPx / s;
+    if (wide) { const H = kh(wide, clamp((1280 * (size.h - topPx)) / size.w, 440, 1200)), s = Math.min(size.w / 1280, (size.h - topPx) / H), tp = topPx / s;
       inner = <div className="fgs-sc" style={{ transform: `translate(-50%, 0) scale(${N(s * 1000) / 1000})`, top: 0 }}><FlagNight d={d} W={1280} H={H} top={tp} sound={!hold} hold={hold} sky={sky} aim={(t) => headerTotal(document, t)} /></div>; }
-    else { const H = clamp((360 * (size.h - topPx)) / size.w, 480, 840), s = Math.min(size.w / 360, (size.h - topPx) / H), tp = topPx / s;
+    else { const H = kh(wide, clamp((360 * (size.h - topPx)) / size.w, 480, 840)), s = Math.min(size.w / 360, (size.h - topPx) / H), tp = topPx / s;
       inner = <div className="fgs-sc" style={{ transform: `translate(-50%, 0) scale(${N(s * 1000) / 1000})`, top: 0 }}><FlagNight d={d} W={360} H={H} top={tp} up sound={!hold} hold={hold} sky={sky} aim={(t) => headerTotal(document, t)} /></div>; }
   }
   return (<>

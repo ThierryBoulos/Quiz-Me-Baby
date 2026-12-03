@@ -244,38 +244,38 @@ function Final2({ pub, code }: { pub: Pub; code?: string }) {
 /* the Cocktail or Dish's result, with no TV, on every phone, the whole screen (components/DishBar.tsx, 2 Dec) */
 function Dish2({ pub, code, me }: { pub: Pub; code?: string; me?: number | null }) {
   const noTv = useNoTv(), d = noTv ? dishOfTwo(pub) : null;
-  const on = useDishBarShow(code ? `${code}:${pub.step}` : null, !!d && !pub.paused, d);
-  return on && d ? <DishBarPhone d={d} me={me} /> : null;
+  const s = useDishBarShow(code ? `${code}:${pub.step}` : null, !!d && !pub.paused, d);
+  return s.show && d ? <DishBarPhone d={d} me={me} hold={s.again} /> : null;
 }
 /* Secret Stakes' result, with no TV, on every phone, under the phone's header (components/StakesTable.tsx, 3 Dec) */
 function Stakes2({ pub, code }: { pub: Pub; code?: string }) {
   const noTv = useNoTv(), d = noTv ? stakesOfTwo(pub) : null;
-  const on = useStakesTableShow(code ? `${code}:${pub.step}` : null, !!d && !pub.paused, d);
-  return on && d ? <StakesTablePhone d={d} /> : null;
+  const s = useStakesTableShow(code ? `${code}:${pub.step}` : null, !!d && !pub.paused, d);
+  return s.show && d ? <StakesTablePhone d={d} hold={s.again} /> : null;
 }
 /* Guess the Flag's result, medal night, with no TV, on every phone, under the phone's header (components/FlagNight.tsx, 3 Dec) */
 function Flag2({ pub, code }: { pub: Pub; code?: string }) {
   const noTv = useNoTv(), d = noTv ? flagOfTwo(pub) : null;
-  const on = useFlagNightShow(code ? `${code}:${pub.step}` : null, !!d && !pub.paused, d);
-  return on && d ? <FlagNightPhone d={d} /> : null;
+  const s = useFlagNightShow(code ? `${code}:${pub.step}` : null, !!d && !pub.paused, d);
+  return s.show && d ? <FlagNightPhone d={d} hold={s.again} /> : null;
 }
 /* Russian Roulette's result, High Noon, with no TV, on every phone, under the phone's header (components/HighNoon.tsx, 3 Dec) */
 function Roulette2({ pub, code }: { pub: Pub; code?: string }) {
   const noTv = useNoTv(), d = noTv ? highNoonOfTwo(pub) : null;
-  const on = useHighNoonShow(code ? `${code}:${pub.step}` : null, !!d && !pub.paused, d);
-  return on && d ? <HighNoonPhone d={d} /> : null;
+  const s = useHighNoonShow(code ? `${code}:${pub.step}` : null, !!d && !pub.paused, d);
+  return s.show && d ? <HighNoonPhone d={d} hold={s.again} /> : null;
 }
 /* the end of a round of Standard Trivia, with no TV, on every phone, under the phone's header (components/QuizShow.tsx, 3 Dec) */
 function Quiz2({ pub, code }: { pub: Pub; code?: string }) {
   const noTv = useNoTv(), d = noTv ? quizOfTwo(pub) : null;
-  const on = useQuizShow(code ? `${code}:${pub.step}` : null, !!d && !pub.paused, d);
-  return on && d ? <QuizShowPhone d={d} /> : null;
+  const s = useQuizShow(code ? `${code}:${pub.step}` : null, !!d && !pub.paused, d);
+  return s.show && d ? <QuizShowPhone d={d} hold={s.again} /> : null;
 }
 /* Majority Rules' result, election night, with no TV, on every phone, under the phone's header (components/ElectionNight.tsx, 3 Dec) */
 function Election2({ pub, code }: { pub: Pub; code?: string }) {
   const noTv = useNoTv(), d = noTv ? electionOfTwo(pub) : null;
-  const on = useElectionShow(code ? `${code}:${pub.step}:${d?.pending ? "p" : "d"}` : null, !!d && !pub.paused, d);
-  return on && d ? <ElectionPhone key={d.pending ? "p" : "d"} d={d} /> : null;
+  const s = useElectionShow(code ? `${code}:${pub.step}:${d?.pending ? "p" : "d"}` : null, !!d && !pub.paused, d);
+  return s.show && d ? <ElectionPhone key={d.pending ? "p" : "d"} d={d} hold={s.again} /> : null;
 }
 function Losers2({ pub, me, code }: { pub: Pub; me?: Member; code?: string }) {
   return <LosersPhone L={pub.losers!} teams={pub.teams} mine={me?.team ?? null} captain={me?.role === "captain"} deadline={pub.deadline} left={pub.left} timeUp={pub.timeUp}

@@ -161,38 +161,38 @@ function SuddenMany({ pub, code, wait }: { pub: PubMany; code: string; wait: boo
 /* the Cocktail or Dish's result, with no TV, on every phone, the whole screen (components/DishBar.tsx, 2 Dec) */
 function DishMany({ pub, code, me }: { pub: PubMany; code: string; me: number | null }) {
   const noTv = useNoTv(), d = noTv ? dishOfMany(pub) : null;
-  const on = useDishBarShow(`${code}:${pub.step}`, !!d && !pub.paused, d);
-  return on && d ? <DishBarPhone d={d} me={me} /> : null;
+  const s = useDishBarShow(`${code}:${pub.step}`, !!d && !pub.paused, d);
+  return s.show && d ? <DishBarPhone d={d} me={me} hold={s.again} /> : null;
 }
 /* Secret Stakes' result, with no TV, on every phone, under the phone's header (components/StakesTable.tsx, 3 Dec) */
 function StakesMany({ pub, code }: { pub: PubMany; code: string }) {
   const noTv = useNoTv(), d = noTv ? stakesOfMany(pub) : null;
-  const on = useStakesTableShow(`${code}:${pub.step}`, !!d && !pub.paused, d);
-  return on && d ? <StakesTablePhone d={d} /> : null;
+  const s = useStakesTableShow(`${code}:${pub.step}`, !!d && !pub.paused, d);
+  return s.show && d ? <StakesTablePhone d={d} hold={s.again} /> : null;
 }
 /* Guess the Flag's result, medal night, with no TV, on every phone, under the phone's header (components/FlagNight.tsx, 3 Dec) */
 function FlagMany({ pub, code }: { pub: PubMany; code: string }) {
   const noTv = useNoTv(), d = noTv ? flagOfMany(pub) : null;
-  const on = useFlagNightShow(`${code}:${pub.step}`, !!d && !pub.paused, d);
-  return on && d ? <FlagNightPhone d={d} /> : null;
+  const s = useFlagNightShow(`${code}:${pub.step}`, !!d && !pub.paused, d);
+  return s.show && d ? <FlagNightPhone d={d} hold={s.again} /> : null;
 }
 /* Russian Roulette's result, High Noon, with no TV, on every phone, under the phone's header (components/HighNoon.tsx, 3 Dec) */
 function RouletteMany({ pub, code }: { pub: PubMany; code: string }) {
   const noTv = useNoTv(), d = noTv ? highNoonOfMany(pub) : null;
-  const on = useHighNoonShow(`${code}:${pub.step}`, !!d && !pub.paused, d);
-  return on && d ? <HighNoonPhone d={d} /> : null;
+  const s = useHighNoonShow(`${code}:${pub.step}`, !!d && !pub.paused, d);
+  return s.show && d ? <HighNoonPhone d={d} hold={s.again} /> : null;
 }
 /* Standard Trivia's result, with no TV, on every phone, under the phone's header (components/QuizShow.tsx, 3 Dec) */
 function QuizMany({ pub, code }: { pub: PubMany; code: string }) {
   const noTv = useNoTv(), d = noTv ? quizOfMany(pub) : null;
-  const on = useQuizShow(`${code}:${pub.step}`, !!d && !pub.paused, d);
-  return on && d ? <QuizShowPhone d={d} /> : null;
+  const s = useQuizShow(`${code}:${pub.step}`, !!d && !pub.paused, d);
+  return s.show && d ? <QuizShowPhone d={d} hold={s.again} /> : null;
 }
 /* Majority Rules' result, election night, with no TV, on every phone, under the phone's header (components/ElectionNight.tsx, 3 Dec) */
 function ElectionMany({ pub, code }: { pub: PubMany; code: string }) {
   const noTv = useNoTv(), d = noTv ? electionOfMany(pub) : null;
-  const on = useElectionShow(`${code}:${pub.step}`, !!d && !pub.paused, d);
-  return on && d ? <ElectionPhone d={d} /> : null;
+  const s = useElectionShow(`${code}:${pub.step}`, !!d && !pub.paused, d);
+  return s.show && d ? <ElectionPhone d={d} hold={s.again} /> : null;
 }
 export function PhoneMany(p: { pub: PubMany; me: Member; code: string; members?: Member[] }) {
   const lb = useLeaderboard(p.code, p.pub.screen, p.pub.screen === "summary", p.pub.screen === "intro", p.pub.teams);

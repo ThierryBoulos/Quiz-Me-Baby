@@ -2867,3 +2867,33 @@ html[data-motion="off"] .sdo .weed, .sdo.hold .weed, html[data-motion="off"] .sd
 html[data-motion="off"] .sdo .garm, .sdo.hold .garm { transform: rotate(-80deg); }
 html[data-motion="off"] .sdo .sign, .sdo.hold .sign { translate: -50% 0; }
 /* ==== (end of the standoff) ==== */
+
+/* A game's result scene, held after its points land until Next (3 Dec, the owner: "keep the last scene of the mascot
+   jumping", every game: lib/sceneHold.ts). Its mascots jump on the spot, one after another (each has its own --dl);
+   the sad ones stay sad. (Not the ones riding the points: those are gone by now.) */
+:is(.tv-stage.scene-held, html.scene-held) :is(.skt-tvw, .fgs-tvw, .hn-tvw, .qzs-tvw, .el-tvw, .db-tvw, .skt-ph, .fgs-ph, .hn-ph, .qzs-ph, .el-ph, .db-ph)
+  .msc:not(.sad):not(.wrong):not(.still) > svg { transform-origin: 50% 100%; animation: sceneHop .9s cubic-bezier(.3,0,.5,1) infinite; animation-delay: calc(var(--dl, 0s) * .6); }
+@keyframes sceneHop { 0%, 100% { transform: none; } 12% { transform: scale(1.06, .9); } 45% { transform: translateY(-16%) scale(.96, 1.05); } 70% { transform: none; } 80% { transform: scale(1.04, .94); } }
+html[data-motion="off"] :is(.skt-tvw, .fgs-tvw, .hn-tvw, .qzs-tvw, .el-tvw, .db-tvw, .skt-ph, .fgs-ph, .hn-ph, .qzs-ph, .el-ph, .db-ph) .msc > svg { animation: none !important; }
+/* with no TV: the phone's Next (the host's, or the captain's) and its reaction taps over the held scene */
+html.scene-held .dock, html.scene-held .dock-group { position: fixed; left: max(16px, env(safe-area-inset-left)); right: max(16px, env(safe-area-inset-right)); width: auto;
+  bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 99; }
+html.scene-held .rx-pad { position: fixed; left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right)); bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 99;
+  background: rgba(11, 16, 48, .94); }
+html.scene-held body:has(.dock, .dock-group) .rx-pad { bottom: calc(84px + env(safe-area-inset-bottom)); }
+/* (the scene moves up out of their way, so nothing of it is hidden: its own fitting does the rest, as on any phone) */
+html.scene-held:has(.rx-pad) { --sh-room: calc(106px + env(safe-area-inset-bottom)); }
+html.scene-held:has(.dock, .dock-group) { --sh-room: calc(80px + env(safe-area-inset-bottom)); }
+html.scene-held:has(.rx-pad):has(.dock, .dock-group) { --sh-room: calc(178px + env(safe-area-inset-bottom)); }
+html.scene-held :is(.skt-ph, .fgs-ph, .hn-ph, .qzs-ph, .el-ph, .db-ph) { bottom: var(--sh-room, 0px); }
+html.scene-held:has(.rx-pad, .dock, .dock-group)::after { content: ""; position: fixed; left: 0; right: 0; top: auto; bottom: 0; height: var(--sh-room, 0px); z-index: 98; background: var(--color-bg); pointer-events: none; }
+/* (held sideways: the scene has the right of the screen to itself, so Next and the reaction taps go in the left column,
+   under the scores, the column's width; the scene keeps its full height) */
+@media (orientation: landscape) and (max-height: 500px) {
+  html.scene-held:has(.screen.split) { --sh-room: 0px; }
+  html.scene-held:has(.screen.split)::after { display: none; }
+  html.scene-held:has(.screen.split) :is(.dock, .dock-group, .rx-pad) { left: calc(16px + env(safe-area-inset-left)); right: auto; width: clamp(250px, 38vw, 340px); }
+  html.scene-held:has(.screen.split) .rx-pad { padding-block: 6px; }
+  html.scene-held:has(.screen.split) .rx-pad .rx-pad-head { display: none; }
+  html.scene-held:has(.screen.split) body:has(.dock, .dock-group) .rx-pad { bottom: calc(76px + env(safe-area-inset-bottom)); }
+}

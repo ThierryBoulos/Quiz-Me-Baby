@@ -32,6 +32,7 @@ import { headerTotal } from "./DishBar";
 import { useUnderHeader } from "./NoTv";
 import { useRevealHold } from "./WatchTv";
 import { useShowOn } from "@/lib/showHold";
+import { useKeptH, useSceneShow, useTvSceneHeld, type SceneShow } from "@/lib/sceneHold";
 import { setDishHold } from "@/lib/dishBar";
 import { hush, playBed, playSound, Snd } from "@/lib/sound";
 import { signedPts } from "@/lib/stakes";
@@ -377,6 +378,7 @@ export function HighNoonTv({ d, sound, hold, under: under0 }: { d: HighNoonData;
   const [busy, setBusy] = useState(true);
   useEffect(() => { const t = window.setTimeout(() => setBusy(false), hnSecs(d) * 1000); return () => clearTimeout(t); }, []);   // eslint-disable-line react-hooks/exhaustive-deps
   useShowOn("highNoon", busy && !hold);
+  useTvSceneHeld(stage, !busy && !hold);   // (then its mascots jump on until Next: lib/sceneHold.ts)
   useLayoutEffect(() => {
     if (!stage) return;
     const bar = stage.querySelector<HTMLElement>(".hud");
@@ -392,20 +394,9 @@ export function HighNoonTv({ d, sound, hold, under: under0 }: { d: HighNoonData;
 
 /* with no TV, on every phone: once per result on each phone (a reload doesn't play it again), for its 8 seconds, then
    the phone's result as before (the sound only on the phone running the game: lib/sound.ts) */
-export function useHighNoonShow(id: string | null, on: boolean, d: HighNoonData | null) {
-  const [show, setShow] = useState(false);
+export function useHighNoonShow(id: string | null, on: boolean, d: HighNoonData | null): SceneShow {
   const secs = d ? hnSecs(d) + 0.3 : 0;
-  useLayoutEffect(() => {
-    if (!on) { setShow(false); return; }
-    let seen = false;
-    try { if (id) { seen = sessionStorage.getItem("qmb-hn:" + id) === "1"; sessionStorage.setItem("qmb-hn:" + id, "1"); } } catch { /* fine: it plays */ }
-    if (seen) return;
-    setShow(true);
-    const t = window.setTimeout(() => setShow(false), secs * 1000);
-    return () => clearTimeout(t);
-  }, [on, id]);   // eslint-disable-line react-hooks/exhaustive-deps
-  useShowOn("highNoon", show);   // (never cut short: lib/showHold.ts)
-  return show;
+  return useSceneShow("highNoon", "qmb-hn:", id, on, secs);   // (then held until Next: lib/sceneHold.ts)
 }
 /* with a TV, the Next on the result waits until the points have landed, so a tap can't cut it short */
 export function useHighNoonNextHold(key: string | null, d: HighNoonData | null) {
@@ -414,6 +405,7 @@ export function useHighNoonNextHold(key: string | null, d: HighNoonData | null) 
 /* with no TV: under the phone's own header (your name, the room, the scores bar: never covered, its totals the ones the
    points fly into); held sideways, beside the header's column, the TV's picture */
 export function HighNoonPhone({ d, hold, under: under0 }: { d: HighNoonData; hold?: boolean; under?: boolean }) {
+  const kh = useKeptH();
   const way = useContext(HnWay), under = under0 ?? way ?? HN_UNDER;
   const wide = useWide(), box = useUnderHeader(wide), [sky, setSky] = useState<HTMLDivElement | null>(null);
   const [size, setSize] = useState<{ w: number; h: number } | null>(null), ref = useRef<HTMLDivElement>(null);
@@ -427,9 +419,9 @@ export function HighNoonPhone({ d, hold, under: under0 }: { d: HighNoonData; hol
   let inner: ReactNode = null;
   if (size && size.w > 0 && size.h > 0) {
     const topPx = under ? 0 : box?.top ?? 0;
-    if (wide) { const H = clamp((1280 * (size.h - topPx)) / size.w, 440, 1200), s = Math.min(size.w / 1280, (size.h - topPx) / H), tp = topPx / s;
+    if (wide) { const H = kh(wide, clamp((1280 * (size.h - topPx)) / size.w, 440, 1200)), s = Math.min(size.w / 1280, (size.h - topPx) / H), tp = topPx / s;
       inner = <div className="hn-sc" style={{ transform: `translate(-50%, 0) scale(${N(s * 1000) / 1000})`, top: 0 }}><HighNoon d={d} W={1280} H={H} top={tp} sound={!hold} hold={hold} sky={sky} aim={(t) => headerTotal(document, t)} /></div>; }
-    else { const H = clamp((360 * (size.h - topPx)) / size.w, 480, 840), s = Math.min(size.w / 360, (size.h - topPx) / H), tp = topPx / s;
+    else { const H = kh(wide, clamp((360 * (size.h - topPx)) / size.w, 480, 840)), s = Math.min(size.w / 360, (size.h - topPx) / H), tp = topPx / s;
       inner = <div className="hn-sc" style={{ transform: `translate(-50%, 0) scale(${N(s * 1000) / 1000})`, top: 0 }}><HighNoon d={d} W={360} H={H} top={tp} up sound={!hold} hold={hold} sky={sky} aim={(t) => headerTotal(document, t)} /></div>; }
   }
   return (<>
