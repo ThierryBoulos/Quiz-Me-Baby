@@ -227,7 +227,8 @@ export function buildView(s: TvState, mem: Member[]): [Pub, Secret] | null {
     p.auction = { cat: a.q?.question || "", notes: a.q?.notes, bid: a.bid, by: a.by, turn: a.turn, count: a.count, leg: a.leg, n: a.n, wins: [...a.wins] as Two<number>,
       bids: (() => { const b = (s.bids.leg === a.leg ? [...s.bids.by] : [null, null]) as Two<number | null>; if (a.by != null && a.bid > 0) b[a.by as 0 | 1] = a.bid; return b; })(),
       last: s.screen === "auctionLeg" && last ? { bid: last.bid, by: last.by, count: last.count, made: last.made, won: last.won } : undefined,
-      winner: a.done ? a.winner : null, award: a.award };
+      winner: a.done ? a.winner : null, award: a.award,
+      lots: s.screen === "auctionResult" ? a.legs.map((l: { won: 0 | 1 }) => l.won) : undefined };
     /* who counts: the host, or with no host the other captain — named, so the room can call it out */
     if (a.by != null) { const h = mem.find((m) => m.role === "host"); p.auction.countedBy = s.nohost ? p.captains?.[other(a.by as 0 | 1)] || undefined : h ? iso(h.name) : undefined; }
     p.turn = a.turn;

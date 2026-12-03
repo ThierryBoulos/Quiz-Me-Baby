@@ -119,6 +119,7 @@ export type Pub = {
   map?: { id: string; reveal: boolean; hint?: string; title?: string; rev?: string };   // rev: the reveal drawing's file, at the reveal
   auction?: { cat: string; notes?: string; bid: number; by: 0 | 1 | null; turn: 0 | 1; count: number; leg: number; n: number; wins: Two<number>; bids?: Two<number | null>;
     last?: { bid: number; by: 0 | 1; count: number; made: boolean; won: 0 | 1 }; winner?: 0 | 1 | null; award?: Two<number>;
+    lots?: (0 | 1)[];   // at the result: who took each leg, in order (the auction house: components/AuctionHouse.tsx, 3 Dec)
     countedBy?: string };   // who taps +1 while the bidder names them (the host, or with no host the other captain)
   battle?: { cap: 0 | 1; i: number; n: number; score: Two<number>; last?: { answer: string; got: boolean | null } | null;
     tb?: number; winner?: 0 | 1 | null; note?: string; award?: Two<number>;

@@ -50,6 +50,8 @@ import { GalleryNightTv, galleryOfTwo } from "./GalleryNight";
 import { glPlan } from "@/lib/galleryNight";
 import { PinNightTv, pinOfTwo } from "./PinNight";
 import { DartsPubTv, closestOfTwo } from "./DartsPub";
+import { AuctionHouseTv, auctionOfTwo } from "./AuctionHouse";
+import { ahPlan } from "@/lib/auctionHouse";
 import { dpPlan } from "@/lib/dartsPub";
 import { pnPlan } from "@/lib/pinNight";
 import { PeekLayer } from "./Peek";
@@ -582,11 +584,15 @@ function TvMini({ pub, join, sound = false }: { pub: Pub; join?: Join; sound?: b
         </div>
       </div>
     </>); }
-    if (sc === "auctionResult") return (<>
+    if (sc === "auctionResult") { const ah = auctionOfTwo(pub);
+      /* (the auction house: the scene's own points fly into the header; the header's totals roll as they land: components/AuctionHouse.tsx, 3 Dec) */
+      const ahFly = ah && !motionOff() ? String(Math.max(0, Math.round(ahPlan(ah).first * 1000 - flyAt(sc) - FLY_MS))) : undefined;
+      return (<>
       <MiniTitle title="The Auction" />
-      <AuctionPaddles pub={pub} />
-      {A.winner != null && <div className="rv display text-52" style={{ color: tc(A.winner), animationDelay: twoDone(A.winner) + "s" }}><span data-fly-src={A.winner}>{T[A.winner].name} +{A.award?.[A.winner] ?? m.pts}</span></div>}
-    </>);
+      {/* (the auction house, under the header while the result is up: components/AuctionHouse.tsx, 3 Dec) */}
+      {ah ? <AuctionHouseTv d={ah} sound={sound} /> : <AuctionPaddles pub={pub} />}
+      {A.winner != null && <div className="rv display text-52" style={{ color: tc(A.winner), animationDelay: (ah ? 0 : twoDone(A.winner)) + "s" }}><span data-fly-src={A.winner} data-fly-at={ahFly}>{T[A.winner].name} +{A.award?.[A.winner] ?? m.pts}</span></div>}
+    </>); }
   }
   /* Don't Say the Same as Me: one copy for every setup (components/SayGame.tsx): the 3-to-8 design (24 Nov, the owner) */
   if (sc === "sayQ") return <SayTv question={pub.question} clock={<Clock deadline={pub.deadline} left={pub.left} timeUp={pub.timeUp} size={130} />} sent={<Sent pub={pub} />} />;

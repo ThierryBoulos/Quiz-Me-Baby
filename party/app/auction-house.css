@@ -1,0 +1,100 @@
+/* ---- THE AUCTION'S RESULT: THE AUCTION HOUSE (components/AuctionHouse.tsx, 3 Dec, the owner's pick). Drawn in px of
+   its own: the TV's 1280-wide stage, a phone's 360 (scaled to fit). Only transform and opacity move ---- */
+/* on the TV: under the game's own header (or, the switch off, the whole stage); under the game's walkers and riders */
+.ah-tvw { position: absolute; left: 0; right: 0; bottom: 0; z-index: 79; overflow: hidden; }
+.ah-tvw.full { top: 0; }
+.ah-tvw > .ah { position: absolute; left: 0; bottom: 0; }
+.tv-stage.ah-on > :not(.ah-tvw):not(.ah-sky) { visibility: hidden; }
+.tv-stage.ah-on .rx-layer, .tv-stage.ah-on .lb-tv, .tv-stage.ah-on .hud { visibility: visible; }
+.tv-stage.ah-on > :is(.msc-walk, .rider):not(.ah-tvw):not(.ah-sky) { visibility: visible; }
+.tv-stage.ah-full .hud { visibility: hidden; position: relative; z-index: 82; }
+.tv-stage.ah-full .hud .hud-team { visibility: visible; }
+.ah-sky { position: absolute; inset: 0; z-index: 86; pointer-events: none; overflow: hidden; }
+.ah-skyl { position: fixed; inset: 0; z-index: 98; pointer-events: none; }
+/* with no TV: the phone's screen under its header (held sideways, beside it) */
+.ah-ph { position: fixed; right: 0; bottom: 0; z-index: 97; background: #1a0508; overflow: hidden; }
+.ah-ph .ah-sc { position: absolute; left: 50%; transform-origin: 50% 0; }
+html.ah-full .hud.phone { position: relative; z-index: 99; visibility: hidden; }
+html.ah-full .hud.phone .hud-team, html.ah-full .hud.phone .hs { visibility: visible; }
+
+.ah { position: relative; overflow: hidden; isolation: isolate; background: #1a0508; color: #fff; font-family: var(--font-body); }
+.ah .msc { display: block; width: 100%; }
+.ah-room { position: absolute; left: 0; top: 0; z-index: 0; }
+.ah-act { position: absolute; left: 0; z-index: 2; }
+.ah-act > *, .ah-team > * { position: absolute; }
+.ah-team { position: absolute; inset: 0; pointer-events: none; }
+
+/* the chandelier: its flames flicker, its crystals twinkle */
+.ah-chand { z-index: 1; line-height: 0; }
+.ah-flame { transform-box: fill-box; transform-origin: 50% 100%; animation: ahFlame .5s ease-in-out var(--dl, 0s) infinite alternate; }
+@keyframes ahFlame { from { transform: scaleY(.85); opacity: .85; } to { transform: scaleY(1.12); opacity: 1; } }
+.ah-drop { animation: ahTw 1.6s ease-in-out var(--dl, 0s) infinite alternate; }
+@keyframes ahTw { from { opacity: .45; } to { opacity: 1; } }
+.ah-easel { z-index: 3; line-height: 0; }
+
+/* the picture lights over each team's hooks: on as a painting is hung under them */
+.ah-light { z-index: 4; height: 0; }
+.ah-light .bar { position: absolute; left: 0; right: 0; top: 0; height: 5px; border-radius: 3px; background: linear-gradient(#f0d27a, #9a6a16); box-shadow: 0 2px 3px rgba(0,0,0,.5); }
+.ah .up .ah-light .bar, .ah.up .ah-light .bar { height: 3px; }
+.ah-light .beam { position: absolute; left: -12%; right: -12%; top: 4px; opacity: 0; transition: opacity .35s ease;
+  background: linear-gradient(rgba(255,230,160,.55), rgba(255,220,140,0)); clip-path: polygon(14% 0, 86% 0, 100% 100%, 0 100%); }
+.ah-light.on .beam { opacity: 1; }
+
+/* the rostrum, the auctioneer's arm and gavel; the bang at each sale */
+.ah-ros { z-index: 6; line-height: 0; filter: drop-shadow(0 6px 8px rgba(0,0,0,.55)); }
+.ah-armw { z-index: 8; overflow: hidden; pointer-events: none; }
+.ah-arm { position: absolute; line-height: 0; }
+.ah-bang { z-index: 7; border-radius: 50%; opacity: 0; pointer-events: none;
+  background: radial-gradient(circle, rgba(255,240,190,.95) 0 12%, rgba(255,200,90,.5) 13% 30%, rgba(255,200,90,0) 60%); animation: ahBang .5s ease-out var(--at) both; }
+@keyframes ahBang { 0% { opacity: 0; transform: scale(.3); } 20% { opacity: 1; transform: scale(1.1); } 100% { opacity: 0; transform: scale(1.6); } }
+
+/* the teams: the chair, the mascot (it sits down as the room opens), the paddle */
+.ah-chair { z-index: 8; line-height: 0; filter: drop-shadow(0 5px 6px rgba(0,0,0,.5)); }
+.ah-m { z-index: 9; opacity: 0; animation: ahIn .45s ease-out var(--in) forwards; transform-origin: 50% 100%; }
+@keyframes ahIn { from { opacity: 0; transform: translateY(18%); } to { opacity: 1; transform: none; } }
+.ah-m.win > .msc { animation: ahJump .5s cubic-bezier(.3,0,.5,1) .15s 2; }
+@keyframes ahJump { 0%, 100% { transform: none; } 45% { transform: translateY(-18%); } }
+.ah-pad { z-index: 10; line-height: 0; transform-origin: 50% 100%; transform: rotate(calc(var(--s) * 24deg)); transition: transform .32s cubic-bezier(.3,1.4,.5,1); }
+.ah-pad.up { transform: translateY(var(--lift)) rotate(calc(var(--s) * -6deg)); }
+.ah-pad.up svg { animation: ahWave .5s ease-in-out .3s infinite alternate; transform-origin: 50% 100%; }
+@keyframes ahWave { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+.ah-plate { z-index: 11; transform: translate(-50%, -50%); padding: .2em .6em .14em; border-radius: .3em; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; text-align: center; line-height: 1.1;
+  background: linear-gradient(#2a0a10, #12040a); border: .09em solid #c99a3e; box-shadow: 0 .12em .3em rgba(0,0,0,.6); overflow: hidden; opacity: 0; animation: ahOn .3s ease var(--in) forwards; }
+@keyframes ahOn { from { opacity: 0; } to { opacity: 1; } }
+
+/* the lots: the stack on the easel (the ones behind a little darker); lit as each comes up; carried up to its buyer's wall */
+.ah-lot { transform-origin: 50% 50%; transition: transform .55s cubic-bezier(.45,0,.25,1), filter .4s ease; line-height: 0; }
+.ah-lot.back { filter: brightness(.72); }
+.ah-lot.lit { filter: drop-shadow(0 0 18px rgba(255,214,120,.55)); }
+.ah-lot.gone { filter: drop-shadow(0 4px 6px rgba(0,0,0,.55)); }
+.ah-lot.gone svg text { opacity: 0; }
+.ah-sold { position: absolute; right: -2%; top: -6%; border-radius: 50%; display: grid; place-items: center; font: 400 1em/1 var(--font-display); letter-spacing: .06em; color: #fff;
+  background: radial-gradient(circle at 38% 34%, #ff5a5a, #c4141c 62%, #8a0a10); border: .14em solid #fff; box-shadow: 0 .2em .5em rgba(0,0,0,.5);
+  opacity: 0; transform: scale(2.2) rotate(-30deg); transition: opacity .12s ease, transform .22s cubic-bezier(.3,1.6,.5,1); }
+.ah-sold.on { opacity: 1; transform: rotate(-14deg); }
+
+/* the end: the room dims round the winner's spotlight; gold glitter falls on it */
+.ah-spot { top: 0; z-index: 25; pointer-events: none; opacity: 0; transition: opacity .5s ease;
+  background: linear-gradient(rgba(255,236,170,.32), rgba(255,226,150,.1) 70%, rgba(255,226,150,.18)); clip-path: polygon(36% 0, 64% 0, 100% 100%, 0 100%); mix-blend-mode: screen; }
+.ah.won .ah-spot { opacity: 1; }
+.ah-glit { z-index: 40; width: 6px; height: 9px; background: linear-gradient(#fff4b8, #d9a62a); border-radius: 1px; opacity: 0;
+  animation: ahGlit var(--dur) linear var(--dl) forwards; }
+@keyframes ahGlit { 0% { opacity: 0; transform: none; } 10% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; transform: translateY(var(--fall)) rotate(var(--r)); } }
+
+/* ride the points: a gold "+N" arcs up to its box in the header, its mascot on it */
+.ah-fly { --u1: var(--fu, 1px); position: absolute; left: var(--x0); top: var(--y0); z-index: 8; font: 400 calc(26 * var(--u1))/1 var(--font-display); white-space: nowrap;
+  color: #1b1405; background: radial-gradient(circle at 50% 38%, #ffe58a, #e0ac12 62%, #a8780a); border: calc(2.4 * var(--u1)) solid #fff6d6; border-radius: 99px; padding: calc(5 * var(--u1)) calc(13 * var(--u1)) calc(4 * var(--u1));
+  box-shadow: 0 0 0 calc(1.5 * var(--u1)) #8a650f, 0 0 calc(18 * var(--u1)) rgba(255,200,80,.6); animation: ahRide var(--dur, .8s) cubic-bezier(.4,0,.6,1) var(--at) both; }
+.ah-fly.big { font-size: calc(32 * var(--u1)); }
+.ah-fly.wait { visibility: hidden; --x0: 50%; --y0: 50%; --x1: 50%; --y1: 0; --mx: 50%; --my: 20%; }
+@keyframes ahRide { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.8); } 15% { opacity: 1; transform: translate(-50%, calc(-50% - 8 * var(--u1))) scale(1.1); }
+  60% { opacity: 1; transform: translate(calc(-50% + var(--mx) - var(--x0)), calc(-50% + var(--my) - var(--y0))) scale(1); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--x1) - var(--x0)), calc(-50% + var(--y1) - var(--y0))) scale(.45); } }
+.ah-rd { position: absolute; left: 50%; bottom: 80%; width: calc(34 * var(--u1)); translate: -50% 0; }
+.ah-rd .msc { display: block; width: 100%; }
+
+/* motion off, or held still (the screen check): the last picture, at once */
+.ah.still *, html[data-motion="off"] .ah * { animation-delay: 0s !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition: none !important; }
+.ah.still .msc .bod, .ah.still .msc .lid, .ah.still .ah-flame, .ah.still .ah-drop, .ah.still .ah-pad.up svg { animation: none !important; }
+.ah.still .ah-bang, .ah.still .ah-glit { display: none; }
+.ah-block { z-index: 7; line-height: 0; }

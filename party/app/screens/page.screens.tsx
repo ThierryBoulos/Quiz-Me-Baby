@@ -44,6 +44,7 @@ import { AirportNightPhone, AirportNightTv } from "@/components/AirportNight";
 import { GalleryNightPhone, GalleryNightTv, type GalleryNightData } from "@/components/GalleryNight";
 import { PinNightPhone, PinNightTv } from "@/components/PinNight";
 import { DartsPubPhone, DartsPubTv } from "@/components/DartsPub";
+import { AuctionHousePhone, AuctionHouseTv, auctionOfTwo } from "@/components/AuctionHouse";
 import type { FlagNightData } from "@/lib/flagNight";
 import { HnWay, HighNoonPhone, HighNoonTv } from "@/components/HighNoon";
 import type { HighNoonData } from "@/lib/highNoon";
@@ -228,6 +229,22 @@ export default function Screens() {
      :run, played (:snd, with its sounds); :full, the switch off; :tie, the 2 teams tied */
   /* (3 Dec) Closest To Wins' darts pub, at its end: dps:k on the TV, dpsph:k on a phone with no TV (Team A's); the widest names;
      :run, played (:snd, with its sounds); :full, the switch off; :tie, the 2 teams tied */
+  /* (3 Dec) The Auction's auction house, at its end (2 teams only): ahs on the TV, ahsph on a phone with no TV (Team A's); the
+     widest names; :run, played (:snd, with its sounds); :full, the switch off; :2 / :3, the lots played (3: won 2-1, the
+     default; 2: stopped at 2-0; :sweep, 3-0, the rest played for fun) */
+  if (mode[0] === "ahs" || mode[0] === "ahsph") {
+    const run = mode.includes("run"), full = mode.includes("full");
+    const lots: (0 | 1)[] = mode.includes("sweep") ? [1, 1, 1] : mode.includes("2") ? [1, 1] : [1, 0, 1];
+    const wins = [lots.filter((b) => b === 0).length, lots.filter((b) => b === 1).length], award = [0, 2];
+    const hp = { screen: "auctionResult", step: 9, r: 5, N: 6, mode: "host", theme: null, teams: [0, 1].map((t) => ({ name: t ? "MMMMMMMMMMMM" : "WWWWWWWWWWWW", score: [18, 21][t] + award[t] })),
+      pips: Array.from({ length: 8 }, (_, i) => ({ kind: i % 2 ? "mini" : "std", state: i < 7 ? "done" : "now" })),
+      mini: { key: "auction", title: "The Auction", wins, pts: 2, of: 3, leg: 3 },
+      auction: { cat: "", bid: 0, by: null, turn: 0, count: 0, leg: 3, n: 3, wins, winner: 1, award, lots } } as unknown as Pub;
+    const d = auctionOfTwo(hp)!;
+    if (mode[0] === "ahsph") return <PhoneHead pub={hp}><AuctionHousePhone d={d} hold={!run} under={!full} /></PhoneHead>;
+    return <TvStage><div className="relative flex flex-col h-full"><Hud pub={hp} size="tv" code="ABCD" /></div>
+      <AuctionHouseTv d={d} sound={mode.includes("snd")} hold={!run} under={!full} /></TvStage>;
+  }
   if (mode[0] === "dps" || mode[0] === "dpsph") {
     const k = Number(mode[1] || 2), run = mode.includes("run"), full = mode.includes("full"), d = fgsDemo(k, mode.includes("tie")), hp = headPubFlag(d, "closest");
     /* (3 Dec, the options for many teams: :row, :chalk, :doors) */

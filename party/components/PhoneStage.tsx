@@ -31,6 +31,7 @@ import { apPlan } from "@/lib/airportNight";
 import { glPlan } from "@/lib/galleryNight";
 import { pnPlan } from "@/lib/pinNight";
 import { dpPlan } from "@/lib/dartsPub";
+import { ahPlan, auctionOfTwo } from "@/lib/auctionHouse";
 import { highNoonOfMany, highNoonOfTwo, hnSecs } from "@/lib/highNoon";
 import { qzsPlan } from "@/lib/quizShow";
 import { electionOfMany, electionOfTwo, elPlan } from "@/lib/electionNight";
@@ -86,6 +87,7 @@ export function PhoneMoments2({ pub }: { pub: Pub }) {
   const aps = noTv && pub.screen === "airportSummary" && !!pub.summary && !pub.summary.needsHost;
   const gls = noTv && pub.screen === "seeSummary" && !!pub.summary && !pub.summary.needsHost;
   const dps = noTv && pub.screen === "miniSummary" && pub.mini?.key === "closest" && !!pub.summary && !pub.summary.needsHost;   // (Closest To Wins' darts pub: components/DartsPub.tsx, 3 Dec)
+  const ahs = noTv ? (pub.screen === "auctionResult" ? auctionOfTwo(pub) : null) : null;   // (The Auction's auction house: components/AuctionHouse.tsx, 3 Dec)
   const pns = noTv && pub.screen === "pinSummary" && !!pub.summary && !pub.summary.needsHost;   // (Drop the Pin's skydive: components/PinNight.tsx, 3 Dec)   // (What Do You See?'s gallery: components/GalleryNight.tsx, 3 Dec)
   /* (and Russian Roulette's High Noon, the same way: components/HighNoon.tsx, 3 Dec) */
   const hn = noTv ? highNoonOfTwo(pub) : null;
@@ -93,9 +95,9 @@ export function PhoneMoments2({ pub }: { pub: Pub }) {
   const el = noTv && pub.screen === "majoritySummary" ? electionOfTwo(pub) : null;
   /* a game's opening: a round's intro (the spotlights), a mini-game's (the curtains) */
   const open = pub.paused || pub.intro ? null : pub.screen === "roundIntro" ? "lights" : /Intro$/.test(pub.screen) && pub.mini ? "curtains" : null;
-  return (<>{open && <PhoneOpening kind={open} key={"op" + key} />}{mine != null && !dishBar && !skt && !fgs && !aps && !gls && !pns && !dps && !hn && !el && <PhoneRide v={pub.teams[mine]?.score} sel={`.hud.phone [data-score="${mine}"]`} color={MANY_COLORS[mine]} />}<PhoneStage>
+  return (<>{open && <PhoneOpening kind={open} key={"op" + key} />}{mine != null && !dishBar && !skt && !fgs && !aps && !gls && !pns && !dps && !ahs && !hn && !el && <PhoneRide v={pub.teams[mine]?.score} sel={`.hud.phone [data-score="${mine}"]`} color={MANY_COLORS[mine]} />}<PhoneStage>
     <MomentLayer id={"pmo" + key} m={m} fast={m?.k === "steal"} />
-    <MascotParade game={withThemes(gameOf2(pub), pub)} walkers={w.map((t) => ({ t, kind: t ? k1 : k0, color: MANY_COLORS[t] }))} on={w.length > 0} big first={skt ? Math.round((pub.screen === "roundScore" ? qzsPlan(2) : sktPlan(2)).end * 1000) + 400 : fgs || aps || gls || pns || dps ? Math.round((fgs ? fgsPlan : aps ? apPlan : gls ? glPlan : pns ? pnPlan : dpPlan)({ places: pub.summary!.winner == null ? [1, 1] : [1, 2], award: pub.summary!.award ?? (pub.summary!.winner == null ? [1, 1] : [1, 0]) }).end * 1000) + 400 : hn ? Math.round(hnSecs(hn) * 1000) + 400 : el ? Math.round(elPlan(el).end * 1000) + 400 : 1600} narrow={1280 / 2.2} key={"pwalk" + key} />
+    <MascotParade game={withThemes(gameOf2(pub), pub)} walkers={w.map((t) => ({ t, kind: t ? k1 : k0, color: MANY_COLORS[t] }))} on={w.length > 0} big first={skt ? Math.round((pub.screen === "roundScore" ? qzsPlan(2) : sktPlan(2)).end * 1000) + 400 : fgs || aps || gls || pns || dps ? Math.round((fgs ? fgsPlan : aps ? apPlan : gls ? glPlan : pns ? pnPlan : dpPlan)({ places: pub.summary!.winner == null ? [1, 1] : [1, 2], award: pub.summary!.award ?? (pub.summary!.winner == null ? [1, 1] : [1, 0]) }).end * 1000) + 400 : ahs ? Math.round(ahPlan(ahs).end * 1000) + 400 : hn ? Math.round(hnSecs(hn) * 1000) + 400 : el ? Math.round(elPlan(el).end * 1000) + 400 : 1600} narrow={1280 / 2.2} key={"pwalk" + key} />
   </PhoneStage></>);
 }
 

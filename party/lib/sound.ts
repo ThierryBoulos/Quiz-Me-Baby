@@ -255,7 +255,9 @@ const PICKED = { open: "s-open", spotlight: "s-spotlight", nobody: "s-nobody", e
   /* (Majority Rules' result, election night, 3 Dec: components/ElectionNight.tsx) */
   thud: "s-thud", balloons: "s-balloons", ballots: "s-shuffle",
   /* (Guess the Airport's result, the departures hall, 3 Dec: components/AirportNight.tsx) */
-  flaps: "s-flaps", climb: "s-climb" } as const;
+  flaps: "s-flaps", climb: "s-climb",
+  /* (The Auction's result, the auction house, 3 Dec: components/AuctionHouse.tsx; a lot carried off) */
+  curtain: "s-curtain" } as const;
 export type Picked = keyof typeof PICKED;
 export const playSound = (n: SoundName, at = 0, vol = 1) => { try { if (n in PICKED) { Snd.resume(); pick(PICKED[n as Picked], at, { vol }); } else (Snd[n as Exclude<SoundName, Picked>] as (a?: number) => void)(at || undefined); } catch { /* no audio */ } };
 /* THE NIGHT'S FIRST TITLE (2 Dec): the kick-off show says the night has started; the first game's opening then plays the
