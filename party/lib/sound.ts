@@ -62,7 +62,7 @@ function preload() { for (const id of Object.keys(SFX)) load(id); }
 /* a sound held back for a moment (two sounds that would land on each other: the second waits its turn or isn't played) */
 const hushed: Record<string, number> = {};
 export const hush = (ids: string[], ms: number) => { const until = Date.now() + ms; ids.forEach((id) => { hushed[id] = Math.max(hushed[id] || 0, until); }); };
-type FOpt = { rate?: number; offset?: number; force?: boolean };
+type FOpt = { rate?: number; offset?: number; force?: boolean; vol?: number };   // (vol: a moment playing several at once, a little quieter)
 /* play the owner's pick for this sound, at (seconds from now): true when it has one (played, or being fetched), so the
    built-in tone stays quiet; false when nothing is picked (the tone plays) */
 function pick(id: string, at = 0, o: FOpt = {}): boolean {
@@ -72,7 +72,7 @@ function pick(id: string, at = 0, o: FOpt = {}): boolean {
   const go = (b: AudioBuffer | null, late = 0) => {
     if (!b || !ctx || !bus || !on || !here) return;
     const src = ctx.createBufferSource(), g = ctx.createGain(); src.buffer = b; if (o.rate) src.playbackRate.value = o.rate;
-    g.gain.value = SFX[id].g; src.connect(g); g.connect(bus);
+    g.gain.value = SFX[id].g * (o.vol ?? 1); src.connect(g); g.connect(bus);
     const off = (o.offset || 0) + Math.max(0, late - at);
     if (off >= b.duration) return;
     src.start(ctx.currentTime + Math.max(0, at - late), off);
@@ -179,7 +179,7 @@ export const Snd = {
     if (SFX["s-wrong.f"] && SFX["s-wrong.e"] ? pick(wrongN++ % 2 ? "s-wrong.e" : "s-wrong.f") : pick("s-wrong")) return; note(311.13, 0, 0.4, { type: "sine", gain: 0.12 }); note(233.08, 0.11, 0.6, { type: "sine", gain: 0.1 }); },
   /* points landing on a team's total: a soft "coin in a jar" (the owner's pick, 31 Oct): two quick coin taps, a
      little shimmer after */
-  point(force = false) { this.resume(); if (pick("s-point", 0, { force })) return; if (!force && (hushed["s-point"] || 0) > Date.now()) return; note(1568, 0, 0.14, { type: "triangle", gain: 0.05, att: 0.004 }); note(2093, 0.085, 0.55, { type: "triangle", gain: 0.05, att: 0.004 });
+  point(force = false, vol = 1) { this.resume(); if (pick("s-point", 0, { force, vol })) return; if (!force && (hushed["s-point"] || 0) > Date.now()) return; note(1568, 0, 0.14, { type: "triangle", gain: 0.05, att: 0.004 }); note(2093, 0.085, 0.55, { type: "triangle", gain: 0.05, att: 0.004 });
     note(4186, 0.1, 0.4, { type: "sine", gain: 0.012, att: 0.01 }); note(3520, 0.16, 0.35, { type: "sine", gain: 0.008, att: 0.01 }); },
   /* a glass filling (the Cocktail or Dish result, the owner's pick, 31 Oct): a soft pour whose note climbs as the
      glass fills, a few small bubbles in it; about as long as the glass takes */
@@ -208,7 +208,7 @@ export const Snd = {
     note(80, 0, 0.8, { type: "sine", gain: 0.42, att: 0.004, to: 34, glide: 0.5 });
     noise(0.22, 0.6, { type: "lowpass", f0: 900, f1: 200, gain: 0.12, att: 0.01 }); },
   /* a coin landing on the score (a mini-game's points, one coin each) */
-  coin(k = 0) { this.resume(); if (pick("s-coin", 0, { rate: Math.pow(2, Math.min(k, 7) / 12) })) return; const f = 1046.5 * Math.pow(2, Math.min(k, 7) / 12); note(f, 0, 0.12, { type: "triangle", gain: 0.07 }); note(f * 2, 0.01, 0.08, { type: "sine", gain: 0.025 }); },
+  coin(k = 0, vol = 1) { this.resume(); if (pick("s-coin", 0, { rate: Math.pow(2, Math.min(k, 7) / 12), vol })) return; const f = 1046.5 * Math.pow(2, Math.min(k, 7) / 12); note(f, 0, 0.12, { type: "triangle", gain: 0.07 }); note(f * 2, 0.01, 0.08, { type: "sine", gain: 0.025 }); },
   /* ---- the owner's picks (30 Nov, the sound page: A for each, Lounge for the losers pick) ---- */
   /* the leaderboard, "Shuffle and ding": a quick run of ticks as the rows swap, then a bright bell as the leader settles
      (at: when the rows start to move) */
@@ -240,7 +240,7 @@ const PICKED = { open: "s-open", spotlight: "s-spotlight", nobody: "s-nobody", e
   /* (Secret Stakes' result, the casino table, 3 Dec: components/StakesTable.tsx) */
   deal: "s-deal", chips: "s-chips", clink: "s-clink", lighter: "s-lighter", happy: "m-happy", sad: "m-sad", ride: "m-ride", cheer: "c-cheer" } as const;
 export type Picked = keyof typeof PICKED;
-export const playSound = (n: SoundName, at = 0) => { try { if (n in PICKED) { Snd.resume(); pick(PICKED[n as Picked], at); } else (Snd[n as Exclude<SoundName, Picked>] as (a?: number) => void)(at || undefined); } catch { /* no audio */ } };
+export const playSound = (n: SoundName, at = 0, vol = 1) => { try { if (n in PICKED) { Snd.resume(); pick(PICKED[n as Picked], at, { vol }); } else (Snd[n as Exclude<SoundName, Picked>] as (a?: number) => void)(at || undefined); } catch { /* no audio */ } };
 /* THE NIGHT'S FIRST TITLE (2 Dec): the kick-off show says the night has started; the first game's opening then plays the
    show's opening sting (s-open, the owner's pick: "right before the MC line welcoming the game, overlapping by
    milliseconds") in place of its title sound, and the welcome comes as it ends (components/McVoice.tsx) */

@@ -224,7 +224,7 @@ const PHONE_MEASURE = () => {
 /* (the end of a night: the recap at about 7 s, then up to 8 awards, 1.7 s apart, onto their shelf: 30 Nov) */
 /* (sudden death's card: after the standoff's 5 s and the card's opening, 2 Dec; the standoff playing is never measured, its held
    pictures sd:n:k and sdph:n:k are) */
-const waitFor = (k) => (/\.final/.test(k) ? 26000 : /^[a-z]+\d*w?\.(sudden|intro\.sudden)\./.test(k) ? 9500 : /foolReveal|reveal\.fool/.test(k) ? 45000 : /stakesSummary|summary\.stakes/.test(k) ? 10000 : /[Rr]eveal\.(stakes|roulette)/.test(k) ? 8000 : /Reveal|reveal|Result|Summary|summary|roundScore|Review|decided|\.intro/.test(k) ? 6000 : /^lobby/.test(k) ? 3500 : 2500);
+const waitFor = (k) => (/\.final/.test(k) ? 26000 : /^[a-z]+\d*w?\.(sudden|intro\.sudden)\./.test(k) ? 9500 : /foolReveal|reveal\.fool/.test(k) ? 45000 : /stakesSummary|summary\.stakes/.test(k) ? 11500 : /[Rr]eveal\.(stakes|roulette)/.test(k) ? 8000 : /Reveal|reveal|Result|Summary|summary|roundScore|Review|decided|\.intro/.test(k) ? 6000 : /^lobby/.test(k) ? 3500 : 2500);
 const file = (s) => s.replace(/[^a-z0-9]+/gi, "_");
 /* the Comeback's montage at its end (2 Dec), over each setup's announcement: the night's own teams in it, and with 8
    teams one, three and seven in it too (cbs: the TV, cbsph: a phone with no TV) */
@@ -319,7 +319,7 @@ if (want("phones")) {
   for (const [dev] of PHONES) mkdirSync(join(out, dev), { recursive: true });
   await pool(jobs, 7, async (j) => {
     const { ctx, p } = await page(j, { viewport: { width: j.w, height: j.h }, hasTouch: true, isMobile: true });
-    await settle(p, j.key, Math.min(waitFor(j.key), /foolReveal|reveal\.fool/.test(j.key) ? 45000 : /\.final/.test(j.key) ? 26000 : /stakesSummary|summary\.stakes/.test(j.key) ? 10000 : 9000));   // (Fool Me Twice: its cards first, 30 Nov)
+    await settle(p, j.key, Math.min(waitFor(j.key), /foolReveal|reveal\.fool/.test(j.key) ? 45000 : /\.final/.test(j.key) ? 26000 : /stakesSummary|summary\.stakes/.test(j.key) ? 11500 : 9000));   // (Fool Me Twice: its cards first, 30 Nov)
     report[j.id] = await p.evaluate(PHONE_MEASURE);
     await p.screenshot({ path: join(out, j.dev, file(j.hash) + ".png"), fullPage: true }); await ctx.close();
   });

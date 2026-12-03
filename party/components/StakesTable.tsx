@@ -497,21 +497,23 @@ export function StakesTable({ d, W, H, top = 0, up = false, sound, hold, sky, ai
     if (still) { playSound("win"); return; }
     const ts: number[] = [], at = (s: number, f: () => void) => ts.push(window.setTimeout(() => { try { f(); } catch { /* no audio */ } }, s * 1000));
     hush(["s-point"], P.end * 1000);
+    /* (never too loud, even at full volume with several at once: the coin, the chips, the lighter and the points a little
+       quieter than elsewhere, the chips taken back just after the coin, the cheer and the ride under the points landing) */
     const bed = playBed("casino", P.landed + 0.4);
     for (let n = 0; n < nR; n++) {
       for (let j = 0; j < Math.min(k, 3); j++) at(R(n) + P.at.deal + j * Math.max(P.dealGap, 0.09) * (k > 3 ? k / 3 : 1), () => playSound("deal"));
-      at(R(n) + P.at.push, () => playSound("chips"));
+      at(R(n) + P.at.push, () => playSound("chips", 0, 0.7));
       const won = T.some((_, t) => d.rounds[t][n].delta > 0), lost = T.some((_, t) => d.rounds[t][n].delta < 0);
-      if (won) at(R(n) + P.at.settle, () => Snd.coin(n * 2));
-      if (lost) at(R(n) + P.at.settle + (won ? 0.12 : 0), () => playSound("dropaway"));
+      if (won) at(R(n) + P.at.settle, () => Snd.coin(n * 2, 0.3));
+      if (lost) at(R(n) + P.at.settle + (won ? 0.3 : 0), () => playSound("dropaway"));
     }
     if (ranks.length) at(P.fin, () => playSound("happy")); else if (d.net.some((v) => v < 0)) at(P.fin, () => playSound("sad"));
     if (ranks.length && d.net.some((v) => v < 0)) at(P.fin + 0.5, () => playSound("sad"));
     const cig = ranks.findIndex((t) => propsOf(ranks.indexOf(t), d.two).includes("cigar")), wsk = ranks.findIndex((t) => propsOf(ranks.indexOf(t), d.two).includes("whisky"));
-    if (cig >= 0) at(P.fin + 0.2 + cig * 0.16, () => playSound("lighter"));
+    if (cig >= 0) at(P.fin + 0.2 + cig * 0.16, () => playSound("lighter", 0, 0.7));
     if (wsk >= 0) at(P.fin + 0.15 + wsk * 0.16 + 0.55, () => playSound("clink"));
-    if (topNet > 0) { at(P.fin + 0.3, () => playSound("win", 0)); at(P.fin + 0.45, () => playSound("cheer")); }
-    if (order.length) { at(P.fly, () => playSound("ride")); at(P.land(0), () => Snd.point(true)); if (order.length > 2) at(P.land(order.length - 1), () => Snd.point(true)); }
+    if (topNet > 0) { at(P.fin + 0.3, () => playSound("win", 0)); at(P.fin + 0.45, () => playSound("cheer", 0, 0.7)); }
+    if (order.length) { at(P.fly, () => playSound("ride", 0, 0.7)); at(P.land(0), () => Snd.point(true, 0.7)); if (order.length > 2) at(P.land(order.length - 1), () => Snd.point(true, 0.7)); }
     return () => { ts.forEach(clearTimeout); bed?.(); };
   }, [sound, still]);   // eslint-disable-line react-hooks/exhaustive-deps
 
