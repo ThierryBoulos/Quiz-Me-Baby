@@ -24,7 +24,7 @@
    then the phone's result as before. Every setup, 2 to 8 teams; a phone upright: the table's far side curves round into
    a horseshoe from 4 teams (each team behind its own bit of rail), held sideways the TV's picture. Never skipped. Motion
    off: the last picture, still. */
-import { createContext, memo, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { createContext, Fragment, memo, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import "@/app/stakes-table.css";
 import { Mascot, mascotOf, useMascotPicks, type Mood } from "./Mascot";
@@ -216,6 +216,12 @@ function Chips({ n, w, seed = 0, white, at, cls, style }: { n: number; w: number
     </svg>);
 }
 const ChipsM = memo(Chips);
+/* a bet or a pay on the move: the chips in a box of their own size (the box moves in, the chips inside it move out) */
+function MoveChips({ n, w, seed, white, at, cls, style }: { n: number; w: number; seed?: number; white?: boolean; at: Pt; cls: string; style?: CSSProperties }) {
+  const B = chipsBox(Math.max(1, n), w);
+  return (<div className={cls} style={{ left: px(at[0] - B.W / 2), top: px(at[1] - B.base - B.ry), width: px(B.W), height: px(B.H), ...style }} aria-hidden>
+    <Chips n={n} w={w} seed={seed} white={white} at={[B.W / 2, B.base + B.ry]} /></div>);
+}
 
 /* a heavy cut-crystal tumbler, amber whisky, an ice cube, its light on the felt */
 function Whisky({ w, at, style }: { w: number; at: Pt; style?: CSSProperties }) {
@@ -589,6 +595,25 @@ export function StakesTable({ d, W, H, top = 0, up = false, sound, hold, sky, ai
   const from = (a: Pt, b: Pt, extra?: Record<string, string>) => ({ ["--fx" as string]: px(a[0] - b[0]), ["--fy" as string]: px(a[1] - b[1]), ...extra }) as CSSProperties;
   const to = (a: Pt, b: Pt, extra?: Record<string, string>) => ({ ["--tx" as string]: px(b[0] - a[0]), ["--ty" as string]: px(b[1] - a[1]), ...extra }) as CSSProperties;
 
+  /* a hand on the table: the first from the start (with the scene, as before), the others from their own start; each until the
+     next is under way (by then it's all gone: its card, its chips, its tags); the last until the end. Held still, none (all gone). */
+  const handOn = (n: number) => !still && (n === 0 || now >= R(n)) && now < (n + 1 < nR ? R(n + 1) + P.at.push : P.fin);
+  /* (a hand put on the table later keeps the scene's own clock: its motions start when the scene started, as if it had been
+     there all along, so each comes exactly when it did) */
+  const t0 = useRef<number | null>(null), onKey = Array.from({ length: nR }, (_, n) => (handOn(n) ? "1" : "0")).join("");
+  useLayoutEffect(() => {
+    const el = root.current; if (still || !el || typeof el.getAnimations !== "function") return;
+    if (t0.current == null) {
+      t0.current = Number(document.timeline?.currentTime ?? 0);
+      const a = el.querySelector('[data-skt-r="0"]')?.getAnimations({ subtree: true })[0];
+      a?.ready.then(() => { if (a.startTime != null) t0.current = Number(a.startTime); }).catch(() => {});
+      return;
+    }
+    for (let n = 1; n < nR; n++) if (onKey[n] === "1") el.querySelectorAll('[data-skt-r="' + n + '"]').forEach((h) => {
+      if ((h as HTMLElement).dataset.sktT0) return; (h as HTMLElement).dataset.sktT0 = "1";
+      h.getAnimations({ subtree: true }).forEach((a) => { a.startTime = t0.current; }); });
+  }, [onKey, still]);   // eslint-disable-line react-hooks/exhaustive-deps
+
   const flyIn = useMemo(() => still || !sky ? null : (
     <div className={"skt-sky" + (up ? " up" : "")} aria-hidden>{order.map((t, n) => (
       <div key={t} className={"skt-fly" + (d.net[t] < 0 ? " neg" : "") + (n === 0 && d.net[t] > 0 ? " big" : "") + (aimAt[t] ? "" : " wait")} style={{ ["--at" as string]: S(P.flyAt(n)), ["--dur" as string]: S(P.ride), ...aimAt[t] } as CSSProperties}>
@@ -608,26 +633,27 @@ export function StakesTable({ d, W, H, top = 0, up = false, sound, hold, sky, ai
       {/* each seat: its name on its plate */}
       {seats.map((s) => <div key={"pl" + s.t} className="skt-plate" style={{ left: px(s.plate[0]), top: px(s.plate[1]), fontSize: px(Z.plate * (s.sc > 1 ? Math.min(1.08, s.sc) : 1)), maxWidth: px(s.plateW) }}>
         <FitLine min={0.55} style={{ color: T[s.t].color }}><bdi>{T[s.t].name}</bdi></FitLine></div>)}</>,
-    hands: seats.map((s) => { const t = s.t, cw = chipW(s); return d.rounds[t].slice(0, nR).map((r, n) => {
+    /* (by hand: each played only while it's on the table, see below) */
+    hands: Array.from({ length: nR }, (_, n) => seats.map((s) => { const t = s.t, cw = chipW(s), r = d.rounds[t][n]; {
           const Rn = R(n), u = units(r.level), won = r.delta > 0, lost = r.delta < 0, easy = r.level === "easy";
           const dealAt = Rn + P.at.deal + s.t * P.dealGap, settle = Rn + P.at.settle, home = Rn + P.at.sweep;
           const nearChips: Pt = [s.deal[0] - Math.sign(s.deal[0] - W / 2 || 1) * 30, H + cw];
           const betAt: Pt = [s.circle[0], s.circle[1] + cw * 0.18];
-          return (<div key={"h" + t + ":" + n} className="skt-hand">
+          return (<div key={"h" + t + ":" + n} className="skt-hand" data-skt-r={n}>
             {/* the card, face down, from the near edge; back to it as the hand ends */}
             <div className="skt-card" style={{ left: px(s.card[0] - cardW(s) / 2), top: px(s.card[1] - (cardW(s) * 0.7) / 2), width: px(cardW(s)), height: px(cardW(s) * 0.7), ["--r" as string]: N(s.rot + (rnd(t * 7 + n) - 0.5) * 10) + "deg",
               ["--a0" as string]: S(dealAt), ["--a1" as string]: S(lost ? settle + 0.1 : home), ...from(s.deal, s.card), ...to(s.card, lost ? nearChips : s.deal) } as CSSProperties} />
             {/* the bet, from its stack into its circle; its level on a tag */}
-            <Chips n={easy ? 1 : u * PER} w={cw} white={easy} seed={t + n * 5} at={betAt} cls="skt-mv skt-bet"
+            <MoveChips n={easy ? 1 : u * PER} w={cw} white={easy} seed={t + n * 5} at={betAt} cls="skt-mv skt-bet"
               style={{ ["--a0" as string]: S(Rn + P.at.push + s.t * 0.02), ["--a1" as string]: S(lost ? settle + 0.1 : home), ...from(s.bank, betAt), ...to(betAt, lost ? nearChips : s.bank), ["--d1" as string]: lost ? ".38s" : ".25s" } as CSSProperties} />
-            <div className="skt-tag" style={{ left: px(s.tag[0]), top: px(s.tag[1]), fontSize: px(Z.tag), ["--a0" as string]: S(Rn + P.at.push + 0.25), ["--a1" as string]: S(settle - 0.08) } as CSSProperties}>{skLevelWord(r.level)}</div>
+            <div className="skt-tag" style={{ left: px(s.tag[0]), top: px(s.tag[1]), fontSize: px(Z.tag), ["--a0" as string]: S(Rn + P.at.push + 0.25), ["--a1" as string]: S(settle - 0.08) } as CSSProperties}><span>{skLevelWord(r.level)}</span></div>
             {/* won: the dealer pays beside it, then it all goes home to its stack */}
-            {won && <Chips n={u * PER} w={cw} seed={t + n * 9 + 3} at={[betAt[0] + cw * 1.02, betAt[1]]} cls="skt-mv skt-pay"
+            {won && <MoveChips n={u * PER} w={cw} seed={t + n * 9 + 3} at={[betAt[0] + cw * 1.02, betAt[1]]} cls="skt-mv skt-pay"
               style={{ ["--a0" as string]: S(settle), ["--a1" as string]: S(home), ...from(nearChips, [betAt[0] + cw * 1.02, betAt[1]]), ...to([betAt[0] + cw * 1.02, betAt[1]], s.bank) } as CSSProperties} />}
             {/* "Hard +6" */}
             <div className="skt-pill" style={{ left: px(s.pill[0]), top: px(s.pill[1]), fontSize: px(Z.pill), color: tone(r.delta), ["--a0" as string]: S(settle), ["--a1" as string]: S(Rn + P.at.done) } as CSSProperties}>
-              {g.shoe ? signedPts(r.delta) : `${skLevelWord(r.level)} ${signedPts(r.delta)}`}</div>
-          </div>); }); }),
+              <span>{g.shoe ? signedPts(r.delta) : `${skLevelWord(r.level)} ${signedPts(r.delta)}`}</span></div>
+          </div>); } })),
     end: <>
       {/* the end: the whisky slid across to the winners that have one; the biggest winner in the light */}
       {seats.map((s) => { const r = ranks.indexOf(s.t); if (r < 0 || !propsOf(r, d.two).includes("whisky")) return null; const w = chipW(s) * 1.05;
@@ -647,8 +673,9 @@ export function StakesTable({ d, W, H, top = 0, up = false, sound, hold, sky, ai
         {fixed.table}
         {/* each seat's stack */}
         {seats.map((s) => <ChipsM key={"bk" + s.t + ":" + bankAt(s.t)} n={bankAt(s.t)} w={chipW(s)} seed={s.t} at={s.bank} cls={"skt-bank" + (now >= P.fin ? (d.net[s.t] > 0 ? " big" : d.net[s.t] < 0 ? " small" : "") : "")} />)}
-        {/* the three hands */}
-        {fixed.hands}
+        {/* the three hands (each on the table from its start until the next is under way, all of it gone by then; held still, none:
+            the same picture as before, less to play) */}
+        {fixed.hands.map((h, n) => handOn(n) ? <Fragment key={"r" + n}>{h}</Fragment> : null)}
         {fixed.end}
         {/* over each head, its run so far */}
         {seats.map((s) => { const v = now >= P.fin ? d.net[s.t] : runAt(s.t);

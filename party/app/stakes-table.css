@@ -62,8 +62,12 @@ html.skt-full .hud.phone .hud-team, html.skt-full .hud.phone .hs { visibility: v
 .skt-bank.small { animation: sktSmall .5s ease both; transform-origin: 50% 85%; }
 @keyframes sktBig { from { transform: scale(.88); } to { transform: none; } }
 @keyframes sktSmall { from { transform: none; } to { transform: scale(.94); filter: brightness(.82); } }
-.skt-mv { z-index: 6; animation: sktIn .3s cubic-bezier(.2,.75,.3,1) var(--a0) both, sktOut var(--d1, .28s) cubic-bezier(.5,0,.5,1) var(--a1) forwards; }
-.skt-pay { animation-duration: .32s, .25s; }
+/* (a bet or a pay that moves: in, then out; the two motions on two boxes, one in the other, so each runs on its own: the same
+   motion, light to play) */
+.skt-mv { z-index: 6; animation: sktIn .3s cubic-bezier(.2,.75,.3,1) var(--a0) both; }
+.skt-mv > .skt-chips { position: absolute; left: 0; top: 0; animation: sktOut var(--d1, .28s) cubic-bezier(.5,0,.5,1) var(--a1) forwards; }
+.skt-pay { animation-duration: .32s; }
+.skt-pay > .skt-chips { animation-duration: .25s; }
 @keyframes sktIn { from { transform: translate(var(--fx), var(--fy)) scale(.85); opacity: 0; } 18% { opacity: 1; } to { transform: none; opacity: 1; } }
 @keyframes sktOut { from { transform: none; opacity: 1; } 75% { opacity: 1; } to { transform: translate(var(--tx), var(--ty)) scale(.82); opacity: 0; } }
 .skt-card { z-index: 5; border-radius: 10% / 14%; border: max(1px, .045em) solid #f1ead6; font-size: 40px;
@@ -78,10 +82,13 @@ html.skt-full .hud.phone .hud-team, html.skt-full .hud.phone .hs { visibility: v
 @keyframes sktCollect { from { transform: rotate(var(--r)); opacity: 1; } 70% { opacity: 1; } to { transform: translate(var(--tx), var(--ty)) rotate(calc(var(--r) + 50deg)); opacity: 0; box-shadow: 0 1px 0 #a9a290, 0 14px 16px rgba(0,0,0,.4); } }
 
 /* a bet's level on its tag; the hand's "Hard +6" */
-.skt-tag { z-index: 7; transform: translate(-50%, -50%); font-weight: 800; color: #1b1405; background: linear-gradient(#ffe48a, #dca614); border-radius: .3em; padding: .06em .45em; white-space: nowrap; line-height: 1.25;
-  box-shadow: 0 .12em .3em rgba(0,0,0,.6); animation: sktPop .22s cubic-bezier(.3,1.5,.5,1) var(--a0) both, sktFade .12s ease var(--a1) forwards; }
-.skt-pill { z-index: 8; transform: translate(-50%, -50%); font-family: var(--font-display); line-height: 1; letter-spacing: .03em; white-space: nowrap; padding: .22em .6em .18em; border-radius: 99px;
-  background: rgba(6,10,8,.82); border: .09em solid currentColor; box-shadow: 0 .15em .5em rgba(0,0,0,.6); animation: sktPop .26s cubic-bezier(.3,1.5,.5,1) var(--a0) both, sktFade .12s ease var(--a1) forwards; }
+/* (each: its pop on the box, its fade on the tag inside it, so each runs on its own) */
+.skt-tag { z-index: 7; transform: translate(-50%, -50%); white-space: nowrap; animation: sktPop .22s cubic-bezier(.3,1.5,.5,1) var(--a0) both; }
+.skt-tag > span { display: block; font-weight: 800; color: #1b1405; background: linear-gradient(#ffe48a, #dca614); border-radius: .3em; padding: .06em .45em; white-space: nowrap; line-height: 1.25;
+  box-shadow: 0 .12em .3em rgba(0,0,0,.6); animation: sktFade .12s ease var(--a1) forwards; }
+.skt-pill { z-index: 8; transform: translate(-50%, -50%); font-family: var(--font-display); line-height: 1; letter-spacing: .03em; white-space: nowrap; animation: sktPop .26s cubic-bezier(.3,1.5,.5,1) var(--a0) both; }
+.skt-pill > span { display: block; white-space: nowrap; padding: .22em .6em .18em; border-radius: 99px;
+  background: rgba(6,10,8,.82); border: .09em solid currentColor; box-shadow: 0 .15em .5em rgba(0,0,0,.6); animation: sktFade .12s ease var(--a1) forwards; }
 @keyframes sktPop { from { opacity: 0; transform: translate(-50%, -50%) scale(.45); } to { opacity: 1; transform: translate(-50%, -50%); } }
 @keyframes sktFade { to { opacity: 0; } }
 
