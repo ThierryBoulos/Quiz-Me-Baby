@@ -24,7 +24,7 @@ html.fgs-full .hud.phone .hud-team, html.fgs-full .hud.phone .hs { visibility: v
 
 .fgs { position: relative; overflow: hidden; isolation: isolate; background: #04060f; color: #fff; font-family: var(--font-body); }
 .fgs .msc { display: block; width: 100%; }
-.fgs-std { position: absolute; left: 0; top: 0; z-index: 0; }
+.fgs-std { position: absolute; left: 0; top: 0; z-index: 0; will-change: transform; }   /* (a layer of its own: drawn once, never again as things move over it) */
 .fgs-back { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
 .fgs-back > * { position: absolute; }
 .fgs-act { position: absolute; left: 0; z-index: 2; }

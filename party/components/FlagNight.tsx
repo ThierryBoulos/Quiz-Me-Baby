@@ -126,14 +126,17 @@ const numAt = (s: Spot, Z: Z) => s.y - s.mH * 0.95 - (s.blk ? Z.num : Z.num * 0.
 function Stadium({ W, H, top, g, id }: { W: number; H: number; top: number; g: Geo; id: string }) {
   const { up, hz, trackTop, Z } = g, f = Z.f, Y = (v: number) => top + v, BH = top + H;
   const sTop = Math.max(top * 0.4, 0) + (up ? 30 : 34 * f), rows = up ? 12 : 16, rh = (Y(hz) - sTop) / rows;
-  const stars: ReactNode[] = [], crowd: ReactNode[] = [], lanes: ReactNode[] = [], stripes: ReactNode[] = [];
+  const stars: ReactNode[] = [], crowd: ReactNode[] = [], pats: ReactNode[] = [], lanes: ReactNode[] = [], stripes: ReactNode[] = [];
   for (let i = 0; i < (up ? 18 : 40); i++) stars.push(<circle key={i} cx={N(rnd(i) * W)} cy={N(rnd(i + 50) * (sTop - 20) + 2)} r={N(0.6 + rnd(i + 9) * 1.1)} fill="#fff" opacity={N(0.25 + rnd(i + 3) * 0.5)} />);
   const cols = ["#e8d5c4", "#c58c6a", "#8a5a3c", "#f1c27d", "#3a2a22", "#ff5a6e", "#4fa3ff", "#ffd35a", "#ffffff", "#7ce35b", "#b98cff"];
   for (let r = 0; r < rows; r++) {
     const y = sTop + r * rh, sp = up ? 6 + r * 0.25 : 8 + r * 0.42, rr = N(sp * 0.36);
     crowd.push(<rect key={"r" + r} x="0" y={N(y)} width={N(W)} height={N(rh + 0.5)} fill={r % 2 ? "#141a33" : "#10152b"} />);
-    for (let x = (r % 2) * sp * 0.5, i = 0; x < W + sp; x += sp, i++)
-      crowd.push(<circle key={r + ":" + i} cx={N(x)} cy={N(y + rh * 0.55)} r={rr} fill={cols[Math.floor(rnd(r * 131 + i * 7) * cols.length)]} opacity=".5" />);
+    /* (a row of heads: a stretch of 17, its pattern repeated along the row: one picture, not a piece a head) */
+    const n = 17, pw = sp * n;
+    pats.push(<pattern key={r} id={id + "c" + r} patternUnits="userSpaceOnUse" x={N((r % 2) * sp * 0.5 - sp / 2)} y={N(y)} width={N(pw)} height={N(rh + 0.5)}>
+      {Array.from({ length: n }, (_, i) => <circle key={i} cx={N(sp / 2 + i * sp)} cy={N(rh * 0.55)} r={rr} fill={cols[Math.floor(rnd(r * 131 + i * 7) * cols.length)]} opacity=".5" />)}</pattern>);
+    crowd.push(<rect key={"h" + r} x="0" y={N(y)} width={N(W)} height={N(rh + 0.5)} fill={`url(#${id}c${r})`} />);
   }
   for (let i = 0; i < 9; i++) stripes.push(<rect key={i} x={N((i * W) / 8 - W / 16)} y={N(Y(hz))} width={N(W / 16)} height={N(Y(trackTop) - Y(hz))} fill="#fff" opacity=".04" />);
   const lg = up ? 34 : 40 * f;
@@ -147,6 +150,7 @@ function Stadium({ W, H, top, g, id }: { W: number; H: number; top: number; g: G
         <linearGradient id={id + "sk"} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#02030a" /><stop offset="1" stopColor="#101a44" /></linearGradient>
         <linearGradient id={id + "fd"} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#1c6b34" /><stop offset="1" stopColor="#11502a" /></linearGradient>
         <linearGradient id={id + "tr"} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#9a3a24" /><stop offset="1" stopColor="#4e190e" /></linearGradient>
+        {pats}
         <linearGradient id={id + "hz"} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#9fb4ff" stopOpacity="0" /><stop offset="1" stopColor="#9fb4ff" stopOpacity=".16" /></linearGradient>
       </defs>
       <rect width={N(W)} height={N(BH)} fill={`url(#${id}sk)`} />{stars}
