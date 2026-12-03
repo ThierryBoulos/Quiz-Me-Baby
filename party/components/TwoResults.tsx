@@ -9,7 +9,7 @@ import { Fragment } from "react";
 import type { Pub, Two } from "@/lib/game";
 import { MANY_COLORS } from "@/lib/many/logic";
 import type { PubMany } from "@/lib/many/view";
-import { BallotsMany, BubblesMany, PilesMany, WordsMany, Caption, DartboardMany, FlapsMany, GlassesMany, PinsMapMany, revealOf } from "./many/PartsMany";
+import { BubblesMany, PilesMany, WordsMany, Caption, DartboardMany, FlapsMany, GlassesMany, PinsMapMany, revealOf } from "./many/PartsMany";
 import { PinMap } from "./PinMap";
 import { Ruler } from "./Ruler";
 
@@ -17,7 +17,8 @@ import { Ruler } from "./Ruler";
 export const twoDone = (winner: 0 | 1 | null | undefined) => revealOf({ places: winner == null ? [1, 1] : [1, 2] }, 2).done;
 
 /* the mini-games with a look of their own (Guess the Flag's is medal night since 3 Dec: components/FlagNight.tsx) */
-export const TWO_LOOKS = ["majority", "closest", "pin", "map", "airport", "dish", "saysame", "see"];   // (Russian Roulette: High Noon, components/HighNoon.tsx, 3 Dec)
+/* (Majority Rules' result is election night: components/ElectionNight.tsx, 3 Dec) */
+export const TWO_LOOKS = ["closest", "pin", "map", "airport", "dish", "saysame", "see"];   // (Russian Roulette: High Noon, components/HighNoon.tsx, 3 Dec)
 
 /* a two-team result, as the 3-8 team pieces read it: each team's points (or share), its place (a tie shares 1st),
    and what the place adds to the night */
@@ -34,7 +35,6 @@ export function TwoResult({ pub, sound = false }: { pub: Pub; sound?: boolean })
   const key = pub.mini?.key, S0 = pub.summary;
   if (!S0 || !key || !TWO_LOOKS.includes(key)) return null;
   const P = two(pub, S0.wins, S0.winner, awardOf(pub, S0.winner, S0.award), { pct: !!pub.mini?.pct, spins: S0.spins, got: S0.got, words: S0.words }), S = P.summary!;
-  if (key === "majority") return <BallotsMany pub={P} />;
   if (key === "see") return <PilesMany pub={P} />;
   if (key === "closest") return <Ruler ans={0} scale teams={P.teams.map((t, i) => ({ name: t.name, color: t.color, letter: "AB"[i], guess: S.pts[i], win: S.places[i] === 1 && S.award[i] > 0, pts: S.award[i] || undefined }))} />;
   if (key === "pin") return <DartboardMany pub={P} />;

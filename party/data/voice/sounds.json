@@ -2461,6 +2461,196 @@
    "picked": "b"
   },
   {
+   "id": "a-count",
+   "name": "The count hall",
+   "when": "Majority Rules' result, election night: the count hall under it, faded in and out.",
+   "group": "Inside the mini-games",
+   "kind": "effect",
+   "replaces": "new",
+   "seconds": 8,
+   "options": [
+    {
+     "k": "a",
+     "make": "Election count hall, a busy murmuring crowd and paper shuffling, no clear words, seamless loop, about 8 seconds",
+     "file": "party/public/sounds/a-count.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-03 13:25",
+       "make": "Election count hall, a busy murmuring crowd and paper shuffling, no clear words, seamless loop, about 8 seconds",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 8.2,
+       "credits": 80
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Election count hall, a busy murmuring crowd and paper shuffling, no clear words, seamless loop, about 8 seconds",
+     "file": "party/public/sounds/a-count.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-03 13:25",
+       "make": "Election count hall, a busy murmuring crowd and paper shuffling, no clear words, seamless loop, about 8 seconds",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 8.2,
+       "credits": 80
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Election count hall, a busy murmuring crowd and paper shuffling, no clear words, seamless loop, about 8 seconds",
+     "file": "party/public/sounds/a-count.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-03 13:25",
+       "make": "Election count hall, a busy murmuring crowd and paper shuffling, no clear words, seamless loop, about 8 seconds",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 8.2,
+       "credits": 80
+      }
+     ]
+    }
+   ],
+   "picked": "a"
+  },
+  {
+   "id": "s-thud",
+   "name": "A ballot bundle lands",
+   "when": "Majority Rules' result, election night: a bundle of ballots lands on a team's counting table.",
+   "group": "Inside the mini-games",
+   "kind": "effect",
+   "replaces": "new",
+   "seconds": 0.5,
+   "options": [
+    {
+     "k": "a",
+     "make": "A bundle of paper ballots dropped on a wooden counting table, a soft papery thud, about 0.4 seconds",
+     "file": "party/public/sounds/s-thud.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-03 13:25",
+       "make": "A bundle of paper ballots dropped on a wooden counting table, a soft papery thud, about 0.4 seconds",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 0.52,
+       "credits": 5
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "A bundle of paper ballots dropped on a wooden counting table, a soft papery thud, about 0.4 seconds",
+     "file": "party/public/sounds/s-thud.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-03 13:25",
+       "make": "A bundle of paper ballots dropped on a wooden counting table, a soft papery thud, about 0.4 seconds",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 0.52,
+       "credits": 5
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "A bundle of paper ballots dropped on a wooden counting table, a soft papery thud, about 0.4 seconds",
+     "file": "party/public/sounds/s-thud.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-03 13:25",
+       "make": "A bundle of paper ballots dropped on a wooden counting table, a soft papery thud, about 0.4 seconds",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 0.52,
+       "credits": 5
+      }
+     ]
+    }
+   ],
+   "single": true,
+   "picked": "c"
+  },
+  {
+   "id": "s-balloons",
+   "name": "The balloon drop",
+   "when": "Majority Rules' result, election night: the nets open and the balloons pour down on the winner.",
+   "group": "Inside the mini-games",
+   "kind": "effect",
+   "replaces": "new",
+   "seconds": 2,
+   "options": [
+    {
+     "k": "a",
+     "make": "Hundreds of balloons released from a ceiling net, a rustling rubbery cascade with a few squeaks, about 2 seconds",
+     "file": "party/public/sounds/s-balloons.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-03 13:25",
+       "make": "Hundreds of balloons released from a ceiling net, a rustling rubbery cascade with a few squeaks, about 2 seconds",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.19,
+       "credits": 20
+      }
+     ]
+    },
+    {
+     "k": "b",
+     "make": "Hundreds of balloons released from a ceiling net, a rustling rubbery cascade with a few squeaks, about 2 seconds",
+     "file": "party/public/sounds/s-balloons.b.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-03 13:25",
+       "make": "Hundreds of balloons released from a ceiling net, a rustling rubbery cascade with a few squeaks, about 2 seconds",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.14,
+       "credits": 20
+      }
+     ]
+    },
+    {
+     "k": "c",
+     "make": "Hundreds of balloons released from a ceiling net, a rustling rubbery cascade with a few squeaks, about 2 seconds",
+     "file": "party/public/sounds/s-balloons.c.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-03 13:25",
+       "make": "Hundreds of balloons released from a ceiling net, a rustling rubbery cascade with a few squeaks, about 2 seconds",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 2.19,
+       "credits": 20
+      }
+     ]
+    }
+   ],
+   "picked": "b"
+  },
+  {
    "id": "s-lie",
    "name": "LIE! stamp",
    "when": "Fool Me Twice: LIE! is stamped on a card.",

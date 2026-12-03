@@ -251,7 +251,9 @@ const PICKED = { open: "s-open", spotlight: "s-spotlight", nobody: "s-nobody", e
   /* (Secret Stakes' result, the casino table, 3 Dec: components/StakesTable.tsx) */
   deal: "s-deal", chips: "s-chips", clink: "s-clink", lighter: "s-lighter", happy: "m-happy", sad: "m-sad", ride: "m-ride", cheer: "c-cheer",
   /* (Russian Roulette's result, High Noon, 3 Dec: components/HighNoon.tsx; its shot and bang at a level of their own) */
-  can: "s-can", ricochet: "s-ricochet", pistol: "s-shot", boom: "s-bang" } as const;
+  can: "s-can", ricochet: "s-ricochet", pistol: "s-shot", boom: "s-bang",
+  /* (Majority Rules' result, election night, 3 Dec: components/ElectionNight.tsx) */
+  thud: "s-thud", balloons: "s-balloons", ballots: "s-shuffle" } as const;
 export type Picked = keyof typeof PICKED;
 export const playSound = (n: SoundName, at = 0, vol = 1) => { try { if (n in PICKED) { Snd.resume(); pick(PICKED[n as Picked], at, { vol }); } else (Snd[n as Exclude<SoundName, Picked>] as (a?: number) => void)(at || undefined); } catch { /* no audio */ } };
 /* THE NIGHT'S FIRST TITLE (2 Dec): the kick-off show says the night has started; the first game's opening then plays the
@@ -275,7 +277,8 @@ export function titleSound(kind: "lights" | "curtains") {
    owner's pick, looped, faded in, held and faded out by secs; the stop it returns fades it out at once (the moment gone
    early). Nothing when nothing is picked or this screen doesn't play sounds. */
 const BEDS = { casino: "a-casino", studio: "a-studio" /* (Standard Trivia's game-show studio, 3 Dec) */,
-  stadium: "a-stadium" /* (Guess the Flag's medal night, 3 Dec) */, western: "a-western" /* (Russian Roulette's High Noon, 3 Dec) */ } as const;
+  stadium: "a-stadium" /* (Guess the Flag's medal night, 3 Dec) */, western: "a-western" /* (Russian Roulette's High Noon, 3 Dec) */,
+  count: "a-count" /* (Majority Rules' election night, 3 Dec) */ } as const;
 export function playBed(n: keyof typeof BEDS, secs: number): (() => void) | null {
   const id = BEDS[n];
   if (!SFX[id]) return null;

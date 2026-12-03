@@ -17,6 +17,8 @@ import { RouletteTv } from "./Roulette";
 import { StakesTv } from "./Stakes";
 import { StakesTableTv, stakesOfTwo } from "./StakesTable";
 import { HighNoonTv, highNoonOfTwo } from "./HighNoon";
+import { ElectionTv, electionOfTwo } from "./ElectionNight";
+import { useDishHold } from "@/lib/dishBar";
 import { takeText, TeamRows as Rows, TwoTeamTv } from "./many/PartsMany";
 import { SeeTv } from "./See";
 import { AirportRevealTv, AirportTv } from "./Airport";
@@ -114,6 +116,9 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
   const screenAt = useScreenAt(key);
   const root = useRef<HTMLDivElement>(null);
   const shown = useFlyingPoints(root, pub, screenAt, sound);
+  /* (a result scene holding the header's totals until its points land, Majority Rules' election night: the lead's band
+     waits for them too: lib/dishBar.ts, 3 Dec) */
+  const dh = useDishHold(), leadShown = ([0, 1] as const).map((t) => (dh.held(t) ? dh.of(t, pub.teams[t].score) : shown[t])) as typeof shown;
   /* a message shows for four seconds, then goes. Not the points or who took a leg: the screen itself shows those */
   const toastShown = useToastOn(pub.toast);
   const said = / \+\d+ points?( — |$)| takes? (leg|map|flag|board|landmark|number|picture) \d+\.$| takes? the tie-breaker\.$|^(Nobody got it\.|Tie — a point each\.|Tied — a point each\.|No pins — no point\.|Both got it — a point each\.|Nobody answered — no point\.)$/.test(pub.toast?.text || "");
@@ -304,7 +309,7 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
       <AwayFlags pub={pub} />
       {/* between questions: a soft glow in the leader's colour (29 Oct); it fades out when a question comes up */}
       <div className="tv-glow" style={{ ["--c" as string]: pub.glow != null ? tc(pub.glow) : "transparent", opacity: pub.glow != null ? 1 : 0 }} aria-hidden />
-      <LeadBanner shown={shown} names={[T[0].name, T[1].name]} sound={sound} lift={!ANSWER_CARD(pub.screen)} />
+      <LeadBanner shown={leadShown} names={[T[0].name, T[1].name]} sound={sound} lift={!ANSWER_CARD(pub.screen)} />
       {/* the strip along the bottom, kept clear of the screen's content: news (a call changed, the host is away,
           a refused tap) and who taps Next, small, on the right */}
       <div className={"tv-foot" + (pub.screen === "final" && (onAgain || onExit) ? " end" : "")} role="status" aria-live="polite">
@@ -450,6 +455,8 @@ function TvMini({ pub, join, sound = false }: { pub: Pub; join?: Join; sound?: b
   /* Secret Stakes: the themes and who has bet; "Bets are in" while each team answers on its own phones; the reveal */
   /* (its result: the casino table, under the header, its points flying into the header's totals: components/StakesTable.tsx, 3 Dec) */
   if (sc === "stakesSummary" && stakesOfTwo(pub)) return <StakesTableTv d={stakesOfTwo(pub)!} sound={sound} />;
+  /* (Majority Rules' result: election night, under the header, its points flying into the header's totals: components/ElectionNight.tsx, 3 Dec) */
+  if (sc === "majoritySummary" && electionOfTwo(pub)) { const d = electionOfTwo(pub)!; return <ElectionTv key={d.pending ? "p" : "d"} d={d} sound={sound} />; }
   if (/^stakes(Pick|Q|Reveal)$/.test(sc) && pub.stakes) return (
     <StakesTv sk={pub.stakes} screen={sc} teams={([0, 1] as const).map((t) => ({ name: T[t].name, color: `var(--color-${t ? "b" : "a"})`, letter: "AB"[t] }))} sent={pub.sent}
       clock={<Clock deadline={pub.deadline} left={pub.left} timeUp={pub.timeUp} size={sc === "stakesQ" ? 150 : 110} />} />);

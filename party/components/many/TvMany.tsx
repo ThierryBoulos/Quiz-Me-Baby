@@ -34,6 +34,7 @@ import { StakesTableTv, stakesOfMany } from "../StakesTable";
 import { HighNoonTv, highNoonOfMany } from "../HighNoon";
 import { QuizShowTv, quizOfMany } from "../QuizShow";
 import { qzsPlan } from "@/lib/quizShow";
+import { ElectionTv, electionOfMany } from "../ElectionNight";
 import { FoolResult, FoolTv } from "../Fool";
 import { BuzzLine, SeeCredit, SeePicture, SeeTv, seeWho } from "../See";
 import { outOf } from "@/lib/see";
@@ -46,7 +47,7 @@ import { PinRevealTv, PinTv } from "../Pin";
 import { FlagTv } from "../Flag";
 import { answerLast, SentLine, TeamCalls } from "../TeamCalls";
 import { ComebackIntro, ComebackQTv, ComebackResult, ComebackRevealTv } from "../Comeback";
-import { BallotsMany, BarsMany, PilesMany, WordsMany, BoardMany, BubblesMany, byDistance, DartboardMany, FlapsMany, GlassesMany, PinsMapMany, finalCols, HudMany, IntroMany, kmOf, leader, paid, RowsMany, takes, resultDone } from "./PartsMany";
+import { BarsMany, PilesMany, WordsMany, BoardMany, BubblesMany, byDistance, DartboardMany, FlapsMany, GlassesMany, PinsMapMany, finalCols, HudMany, IntroMany, kmOf, leader, paid, RowsMany, takes, resultDone } from "./PartsMany";
 import { MomentLayer } from "../Moments";
 import { DishBarTv, dishOfMany } from "../DishBar";
 import { FlagNightTv, flagOfMany } from "../FlagNight";
@@ -216,6 +217,8 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
             last place first; what each team won or lost */}
         {/* (its result: the casino table, under the header, its points flying into the header's totals: components/StakesTable.tsx, 3 Dec) */}
         {g && g.key === "stakes" && pub.screen === "summary" && stakesOfMany(pub) && <StakesTableTv d={stakesOfMany(pub)!} sound={sound} />}
+        {/* (Majority Rules' result: election night, under the header, its points flying into the header's totals: components/ElectionNight.tsx, 3 Dec) */}
+        {g && g.key === "majority" && pub.screen === "summary" && electionOfMany(pub) && <ElectionTv d={electionOfMany(pub)!} sound={sound} />}
         {g && g.key === "stakes" && pub.stakes && ["pick", "q", "reveal"].includes(pub.screen) && (
           <StakesTv sk={pub.stakes} screen={({ pick: "stakesPick", q: "stakesQ", reveal: "stakesReveal" } as Record<string, string>)[pub.screen]}
             teams={T.map((t, i) => ({ name: t.name, color: t.color, letter: LETTERS[i] }))} sent={pub.sent}
@@ -287,13 +290,12 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
         {/* (Standard Trivia's result: the game-show studio, under the header, its points flying into the header's totals:
             components/QuizShow.tsx, 3 Dec) */}
         {g && g.key === "quiz" && pub.screen === "summary" && quizOfMany(pub) && <QuizShowTv d={quizOfMany(pub)!} sound={sound} />}
-        {pub.screen === "summary" && g && g.key !== "stakes" && g.key !== "quiz" && !(g.key === "roulette" && highNoonOfMany(pub)) && pub.summary && (<>
+        {pub.screen === "summary" && g && g.key !== "stakes" && g.key !== "quiz" && g.key !== "majority" && !(g.key === "roulette" && highNoonOfMany(pub)) && pub.summary && (<>
           {/* five teams or more with the bars: a size smaller, so it all sits under the tracker */}
           {/* (one size for every game's result, every setup: 44, as with 2 teams: 23 Nov, the owner) */}
           <div className={"display leading-none slam " + (dense ? "text-40" : "text-44")} style={{ color: "var(--color-gold)" }}>{g.title}</div>
           {/* each game's points in a look of its own, never the totals' row (the owner, 30 Oct) */}
-          {g.key === "majority" ? <BallotsMany pub={pub} />
-            : g.key === "see" ? <PilesMany pub={pub} />
+          {g.key === "see" ? <PilesMany pub={pub} />
             /* (Guess the Flag: medal night, under the header while the result is up: components/FlagNight.tsx, 3 Dec) */
             : g.key === "flag" && flagOfMany(pub) ? <FlagNightTv d={flagOfMany(pub)!} sound={sound} />
             : g.key === "closest" ? <Ruler ans={0} scale teams={T.map((t, i) => ({ name: t.name, color: t.color, letter: LETTERS[i], guess: pub.summary!.pts[i], win: pub.summary!.places[i] === 1 && pub.summary!.award[i] > 0, pts: pub.summary!.award[i] }))} />

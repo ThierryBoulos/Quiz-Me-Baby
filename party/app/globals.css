@@ -825,9 +825,6 @@ html[data-motion="off"] .bar-grow { animation: none; }
    Settings, each stands as it ends (the rule above takes every animation to its end at once) ---- */
 .rb-fade { animation: rbFade .22s ease-out both; }
 @keyframes rbFade { from { opacity: 0; } to { opacity: 1; } }
-/* Majority Rules' ballot box: each vote drops through the slot onto the pile */
-.mr-slip { animation: mrSlip .36s cubic-bezier(.55,0,.6,1.25) both; }
-@keyframes mrSlip { 0% { transform: translate(var(--dx), var(--dy)); opacity: 0; } 14% { opacity: 1; } 100% { transform: none; opacity: 1; } }
 /* Guess the Airport's flap tiles: a tile flips each time its number changes; the winner's light up */
 .fl-tiles { display: flex; gap: 5px; justify-content: center; }
 .fl-tile { position: relative; border-radius: 7px; background: linear-gradient(#1d2140 0 50%, #151830 50% 100%); border: 2px solid #2f3350; color: #fbf3dc; text-align: center; }
@@ -858,7 +855,7 @@ html[data-motion="off"] .bar-grow { animation: none; }
 .ph-pile.lit { animation: phLit .6s ease-out both; animation-delay: var(--g); }
 @keyframes phLit { from { filter: none; } to { filter: drop-shadow(0 0 18px var(--c)); } }
 /* motion off: each stands as it ends, at once (the winner's board lit, no plane) */
-html[data-motion="off"] .rb-fade, html[data-motion="off"] .mr-slip,
+html[data-motion="off"] .rb-fade,
 html[data-motion="off"] .fl-flip, html[data-motion="off"] .ph-print, html[data-motion="off"] .ph-print img, html[data-motion="off"] .ph-pile.lit, html[data-motion="off"] .dt-dart, html[data-motion="off"] .dt-hit, html[data-motion="off"] .dt-shake, html[data-motion="off"] .dt-glow { animation: none; }
 html[data-motion="off"] .dt-glow, html[data-motion="off"] .ph-pile.lit { filter: drop-shadow(0 0 22px var(--c)); }
 html[data-motion="off"] .fl-plane { display: none; }

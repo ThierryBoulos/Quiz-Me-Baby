@@ -68,6 +68,7 @@ import { StakesTablePhone, stakesOfMany, useStakesNextHold, useStakesTableShow }
 import { FlagNightPhone, flagOfMany, useFlagNextHold, useFlagNightShow } from "../FlagNight";
 import { HighNoonPhone, highNoonOfMany, useHighNoonNextHold, useHighNoonShow } from "../HighNoon";
 import { QuizShowPhone, quizOfMany, useQuizNextHold, useQuizShow } from "../QuizShow";
+import { ElectionPhone, electionOfMany, useElectionNextHold, useElectionShow } from "../ElectionNight";
 import { PhoneMomentsMany, PhonePeeks } from "../PhoneStage";
 import { AwardShelf } from "../AwardShelf";
 import { reactScreenMany } from "@/lib/react";
@@ -187,6 +188,12 @@ function QuizMany({ pub, code }: { pub: PubMany; code: string }) {
   const on = useQuizShow(`${code}:${pub.step}`, !!d && !pub.paused, d);
   return on && d ? <QuizShowPhone d={d} /> : null;
 }
+/* Majority Rules' result, election night, with no TV, on every phone, under the phone's header (components/ElectionNight.tsx, 3 Dec) */
+function ElectionMany({ pub, code }: { pub: PubMany; code: string }) {
+  const noTv = useNoTv(), d = noTv ? electionOfMany(pub) : null;
+  const on = useElectionShow(`${code}:${pub.step}`, !!d && !pub.paused, d);
+  return on && d ? <ElectionPhone d={d} /> : null;
+}
 export function PhoneMany(p: { pub: PubMany; me: Member; code: string; members?: Member[] }) {
   const lb = useLeaderboard(p.code, p.pub.screen, p.pub.screen === "summary", p.pub.screen === "intro", p.pub.teams);
   /* with no TV, the last round after the leaderboard, as the night's last game opens; the game's opening waits for it
@@ -195,7 +202,7 @@ export function PhoneMany(p: { pub: PubMany; me: Member; code: string; members?:
   return <OpeningHold.Provider value={lr.hold}>{p.pub.losers && !p.pub.intro && LOSERS_SCREENS.includes(p.pub.screen)
     ? <LosersPhone L={p.pub.losers} teams={p.pub.teams} mine={p.me.team as number | null} captain={p.me.role === "captain"} deadline={p.pub.deadline} left={p.pub.left}
         send={(move) => sendAction(p.code, "next", { move, step: p.pub.step, on: p.pub.screen })} />
-    : <PhoneManyBody {...p} />}<GameEndReact on={reactScreenMany(p.pub.screen) && p.me.role !== "host"} k={p.pub.screen + ":" + p.pub.step} code={p.code} reacts={p.pub.reacts} name={p.me.name} /><LeaderboardPhone rows={lb} /><SuddenMany pub={p.pub} code={p.code} wait={!!lb} />{lr.show && <LastRoundPhoneShow teams={p.pub.teams.map((t) => ({ name: t.name, score: t.score, color: t.color }))} />}<FinalMany pub={p.pub} code={p.code} /><DishMany pub={p.pub} code={p.code} me={p.me.team as number | null} /><StakesMany pub={p.pub} code={p.code} /><FlagMany pub={p.pub} code={p.code} /><RouletteMany pub={p.pub} code={p.code} /><QuizMany pub={p.pub} code={p.code} /><PhoneMomentsMany pub={p.pub} /></OpeningHold.Provider>;
+    : <PhoneManyBody {...p} />}<GameEndReact on={reactScreenMany(p.pub.screen) && p.me.role !== "host"} k={p.pub.screen + ":" + p.pub.step} code={p.code} reacts={p.pub.reacts} name={p.me.name} /><LeaderboardPhone rows={lb} /><SuddenMany pub={p.pub} code={p.code} wait={!!lb} />{lr.show && <LastRoundPhoneShow teams={p.pub.teams.map((t) => ({ name: t.name, score: t.score, color: t.color }))} />}<FinalMany pub={p.pub} code={p.code} /><DishMany pub={p.pub} code={p.code} me={p.me.team as number | null} /><StakesMany pub={p.pub} code={p.code} /><FlagMany pub={p.pub} code={p.code} /><RouletteMany pub={p.pub} code={p.code} /><QuizMany pub={p.pub} code={p.code} /><ElectionMany pub={p.pub} code={p.code} /><PhoneMomentsMany pub={p.pub} /></OpeningHold.Provider>;
 }
 function PhoneManyBody({ pub, me, code, members = [] }: { pub: PubMany; me: Member; code: string; members?: Member[] }) {
   const host = me.role === "host", cap = me.role === "captain", mine = me.team as number | null;
@@ -319,7 +326,9 @@ function PhoneManyBody({ pub, me, code, members = [] }: { pub: PubMany; me: Memb
   /* (and Russian Roulette's High Noon, until its points have landed: components/HighNoon.tsx, 3 Dec) */
   const hnD = g?.key === "roulette" ? highNoonOfMany(pub) : null, hnOn = useHighNoonNextHold(hnD && g ? `${g.key}:${g.index}` : null, hnD);
   /* (and Standard Trivia's game-show studio: components/QuizShow.tsx, 3 Dec) */
-  const qzD = g?.key === "quiz" ? quizOfMany(pub) : null, qzOn = useQuizNextHold(qzD && g ? `${g.key}:${g.index}` : null, qzD), dishHeld = dishOn || skOn || flOn || hnOn || qzOn;
+  const qzD = g?.key === "quiz" ? quizOfMany(pub) : null, qzOn = useQuizNextHold(qzD && g ? `${g.key}:${g.index}` : null, qzD);
+  /* (and Majority Rules' election night, until its points have landed: components/ElectionNight.tsx, 3 Dec) */
+  const elD = g?.key === "majority" ? electionOfMany(pub) : null, elOn = useElectionNextHold(elD && g ? `${g.key}:${g.index}` : null, elD), dishHeld = dishOn || skOn || flOn || hnOn || qzOn || elOn;
 
   /* the Cocktail or Dish's card: the question's, and the reveal's in the same place, every ingredient now, the answer
      coming in under it (2 Dec, the owner) */

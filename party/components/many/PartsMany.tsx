@@ -12,6 +12,7 @@ import { sktPlan } from "@/lib/stakesTable";
 import { fgsPlan } from "@/lib/flagNight";
 import { highNoonOfMany, hnPlan, hnShotsOf } from "@/lib/highNoon";
 import { qzsPlan } from "@/lib/quizShow";
+import { electionOfMany, elPlan } from "@/lib/electionNight";
 import { CodeTiles, motionOff } from "../Marquee";
 import { createContext, Fragment, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { IntroFrame, Roll } from "../GameParts";
@@ -359,6 +360,8 @@ export const resultDone = (pub: PubMany) => (pub.game?.key === "comeback" && pub
   /* (Guess the Flag's medal night, components/FlagNight.tsx, 3 Dec: its first points land 1.5 s after this) */
   : pub.game?.key === "flag" && pub.summary ? Math.max(0, fgsPlan({ places: pub.summary.places, award: pub.summary.award }).first - 1.5)
   /* (Russian Roulette's High Noon, components/HighNoon.tsx, 3 Dec: its last points land 1.5 s after this) */
+  /* (Majority Rules' election night, components/ElectionNight.tsx, 3 Dec: its last points land 1.5 s after this) */
+  : pub.game?.key === "majority" && electionOfMany(pub) ? Math.max(0, elPlan(electionOfMany(pub)!).landed - 1.5)
   : pub.game?.key === "roulette" && highNoonOfMany(pub) ? Math.max(0, hnPlan(pub.teams.length, hnShotsOf(highNoonOfMany(pub)!)).landed - 1.5) : revealOf(pub.summary!, pub.teams.length).done);
 /* under each one: its place, its name, what the place pays the night */
 export function Caption({ pub, t, dense }: { pub: PubMany; t: number; dense: boolean }) {
@@ -380,40 +383,6 @@ export function Caption({ pub, t, dense }: { pub: PubMany; t: number; dense: boo
 }
 /* ---- the owner's picks for the results (13 Nov): each game's own object in the middle, moving as the result comes in;
    the number on top, the place, name and points under, the order, the reveal and the light on the winner as before ---- */
-
-/* Majority Rules: each team's ballot box, a vote for every 5% right, dropping through the slot one by one and piling up */
-export function BallotsMany({ pub }: { pub: PubMany }) {
-  const S = pub.summary!, T = pub.teams, k = T.length, dense = k > 4, W = dense ? 124 : 180, H = dense ? 140 : 150, sh = (t: number) => S.shares?.[t] ?? 0;
-  const order = byPlace(S, k), rv = revealOf(S, k);
-  return (
-    <div className="flex items-end justify-center w-full max-w-[1168px]" style={{ gap: dense ? 16 : 28 }} role="list" aria-label={"Share right: " + [...order].reverse().map((t) => `${T[t].name} ${pct(sh(t))}`).join(", ")}>
-      {order.map((t) => { const at = rv.at(t), paid = S.award[t] > 0; return (
-        <div key={t} role="listitem" className="rv flex flex-col items-center gap-1 min-w-0" style={{ width: W, animationDelay: at + "s" }}>
-          <div className="display leading-none" style={{ fontSize: dense ? 30 : 40, color: T[t].color }}>{pct(sh(t))}</div>
-          <Ballot share={sh(t)} color={T[t].color} W={W} H={H} at={at + 0.15} paid={paid} lit={paid && S.places[t] === 1} />
-          <Caption pub={pub} t={t} dense={dense} />
-        </div>); })}
-    </div>);
-}
-function Ballot({ share, color, W, H, at, paid, lit }: { share: number; color: string; W: number; H: number; at: number; paid: boolean; lit: boolean }) {
-  const x0 = W * 0.12, bw = W * 0.76, yT = H * 0.2, yB = H - 3, bh = yB - yT, rh = (bh - 6) / 10, sw = (bw - 14) / 2, h = rh - 2, n = Math.max(0, Math.min(20, Math.round(share * 20)));
-  return (
-    <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} aria-hidden style={{ overflow: "visible", display: "block", opacity: paid ? 1 : 0.4, filter: lit ? `drop-shadow(0 0 16px ${color})` : undefined }}>
-      <rect x={x0} y={yT} width={bw} height={bh} rx="8" fill="rgba(255,255,255,.045)" stroke="rgba(255,255,255,.32)" strokeWidth="2" />
-      {Array.from({ length: n }, (_, i) => { const r = Math.floor(i / 2), x = x0 + 5 + (i % 2) * (sw + 4), y = yB - 4 - (r + 1) * rh + 1, rot = (((i * 37) % 7) - 3) * 1.4;
-        return (
-          <g key={i} transform={`rotate(${rot} ${x + sw / 2} ${y + h / 2})`}>
-            <g className="mr-slip" style={{ animationDelay: (at + i * 0.045).toFixed(3) + "s", ["--dx" as string]: (W / 2 - (x + sw / 2)).toFixed(1) + "px", ["--dy" as string]: (yT - 30 - y).toFixed(1) + "px" }}>
-              <rect x={x} y={y} width={sw} height={h} rx="2" fill={color} />
-              <path d={`M${x + sw * 0.36},${y + h * 0.5} l${sw * 0.09},${h * 0.26} l${sw * 0.2},${-h * 0.52}`} fill="none" stroke="#04050e" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" opacity=".65" />
-            </g>
-          </g>); })}
-      {/* the lid and its slot, then the glass front */}
-      <rect x={x0 - 5} y={yT - 9} width={bw + 10} height="11" rx="4" fill="#262b4d" stroke="rgba(255,255,255,.38)" strokeWidth="1.5" />
-      <rect x={W / 2 - bw * 0.24} y={yT - 5.5} width={bw * 0.48} height="4" rx="2" fill="#05060f" />
-      <rect x={x0 + 6} y={yT + 7} width="5" height={bh - 16} rx="2.5" fill="#fff" opacity=".13" />
-    </svg>);
-}
 
 /* What Do You See? (the owner, 13 Nov): each team's own pile of the pictures it took, like printed photos dealt onto a
    table: the more it got, the higher its pile; none, an empty frame. Its points on top, its place, name and what it
