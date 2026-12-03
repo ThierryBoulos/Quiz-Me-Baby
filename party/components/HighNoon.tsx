@@ -61,7 +61,7 @@ type Geo = { W: number; H: number; up: boolean; two: boolean; Z: Z; slots: Slot[
   sign: { w: number; h: number; y: number }; tw: number };
 /* the strip along the bottom of the TV kept for the walk-on celebration (its mascots, about 90 px tall) */
 const WALK = 100;
-function geo(W: number, H: number, k: number, up: boolean, walk: boolean): Geo {
+function geo(W: number, H: number, k: number, up: boolean, walk: boolean, n = 3): Geo {
   const two = k === 2;
   let Z: Z, floor: number, padX: number;
   if (up) {
@@ -75,7 +75,12 @@ function geo(W: number, H: number, k: number, up: boolean, walk: boolean): Geo {
   const mH0 = (Z.msc * 128) / 112, rowH = mH0 * 0.94 + Z.tal * 0.5 + Z.tag * 1.7 + Z.plank * 2.2 + 8;
   const backY = up && !two ? floor - rowH : floor;
   const slots: Slot[] = [];
-  if (!up || two) { const w = (W - padX * 2) / k; for (let t = 0; t < k; t++) slots.push({ t, x: padX + w * (t + 0.5), y: floor, w, sc: 1, row: 0 }); }
+  /* (3 to 8 teams on a wide screen: the row fits from the first team's hat to the last team's fence, 3 Dec, the screen
+     check: each team's mascot sits 0.2 of its spot left of the middle, its fence 0.24 right, as the actors draw them) */
+  if (!up && !two) { const cw = Z.can * (n <= 3 ? 1 : 0.82), fw = cw * ((n <= 3 ? 1.3 : 1.15) * (n - 1) + 1) + cw * 0.6, L = Z.msc * 0.62, m = 6;
+    const w = (W - 2 * m - L - fw / 2) / (k - 0.56), a = m + L + 0.2 * w;
+    for (let t = 0; t < k; t++) slots.push({ t, x: a + w * t, y: floor, w, sc: 1, row: 0 }); }
+  else if (!up || two) { const w = (W - padX * 2) / k; for (let t = 0; t < k; t++) slots.push({ t, x: padX + w * (t + 0.5), y: floor, w, sc: 1, row: 0 }); }
   else {
     const back = Math.ceil(k / 2), front = k - back, wb = (W - padX * 2) / back, wf = (W - padX * 2) / Math.max(front, 1);
     for (let i = 0; i < back; i++) slots.push({ t: i, x: padX + wb * (i + 0.5), y: backY, w: wb, sc: 0.86, row: 1 });
@@ -195,7 +200,7 @@ export function HighNoon({ d, W, H, top = 0, up = false, walk = false, sound, ho
   sound?: boolean; hold?: boolean; sky?: HTMLElement | null; aim?: (t: number) => Element | null }) {
   const id = "hn" + useId().replace(/[^a-zA-Z0-9]/g, ""), picks = useMascotPicks();
   const T = d.teams, k = T.length, shots = useMemo(() => d.spins.map(hnShots), [d]), n = hnShotsOf(d), P = hnPlan(k, n);
-  const g = useMemo(() => geo(W, H, k, up, walk), [W, H, k, up, walk]);
+  const g = useMemo(() => geo(W, H, k, up, walk, n), [W, H, k, up, walk, n]);
   const { Z } = g, small = up && !g.two;
   const [still, setStill] = useState(!!hold);
   useEffect(() => { if (motionOff()) setStill(true); }, []);
@@ -302,9 +307,11 @@ export function HighNoon({ d, W, H, top = 0, up = false, walk = false, sound, ho
           <rect x="0" y="2" width="100" height="12" fill="#7a5232" /><rect x="0" y="45" width="100" height="10" fill="#6b462a" /><ellipse cx="50" cy="99" rx="54" ry="3" fill="rgba(0,0,0,.35)" /></svg>
         {sh.map((v, q) => { const cx = fx + (q - (nn - 1) / 2) * cw * sp, cy = rail - cw * 0.7, a = P.hit(q), gold = hnBullet(v) && q < 5;
           const kindCls = v > 0 ? (v === 5 ? " pop" : " off") : v < 0 ? " dim" : " wob";
+          /* (a can knocked flying, and the gold can's shards, are gone by the places: off the page, not just out of sight) */
+          const gone = v > 0 && now >= P.fin;
           return (<div key={"c" + q}>
-            <div className={"hn-can" + kindCls} style={{ left: px(cx - cw / 2), top: px(rail - cw * 1.35), zIndex: z(5), ["--a" as string]: S(a), ["--dx" as string]: px(cw * (1.4 + rnd(t + q) * 0.6)), ["--up" as string]: px(-cw * 2.4) } as CSSProperties}><Can gold={gold} w={cw} /></div>
-            {v === 5 && <div className="hn-burst" style={{ left: px(cx - cw * 2), top: px(cy - cw * 2), width: px(cw * 4), height: px(cw * 4), zIndex: z(6), ["--a" as string]: S(a) } as CSSProperties}><Burst w={cw * 4} /></div>}
+            {!gone && <div className={"hn-can" + kindCls} style={{ left: px(cx - cw / 2), top: px(rail - cw * 1.35), zIndex: z(5), ["--a" as string]: S(a), ["--dx" as string]: px(cw * (1.4 + rnd(t + q) * 0.6)), ["--up" as string]: px(-cw * 2.4) } as CSSProperties}><Can gold={gold} w={cw} /></div>}
+            {v === 5 && !gone && <div className="hn-burst" style={{ left: px(cx - cw * 2), top: px(cy - cw * 2), width: px(cw * 4), height: px(cw * 4), zIndex: z(6), ["--a" as string]: S(a) } as CSSProperties}><Burst w={cw * 4} /></div>}
             {v === 0 && <div className="hn-dust" style={{ left: px(cx - cw), top: px(cy - cw * 1.2), width: px(cw * 2), height: px(cw * 1.4), zIndex: z(3), ["--a" as string]: S(a) } as CSSProperties} />}
             {v < 0 && <div className="hn-smk" style={{ left: px(gun[0] - size * 0.2), top: px(gun[1] - size * 0.28), width: px(size * 0.42), height: px(size * 0.36), zIndex: z(13), ["--a" as string]: S(a - 0.1) } as CSSProperties} />}
             {hnBullet(v) && <div className="hn-bang" style={{ left: px(mx), top: px(my + mH * 0.52), fontSize: px(fs * 1.05), zIndex: 15, ["--a" as string]: S(P.fire(q) - 0.02) } as CSSProperties}>BANG!</div>}
