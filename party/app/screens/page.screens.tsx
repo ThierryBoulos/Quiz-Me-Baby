@@ -41,6 +41,7 @@ import { DishBarPhone, DishBarTv, type DishBarData } from "@/components/DishBar"
 import { SktWay, StakesTablePhone, StakesTableTv, type StakesTableData } from "@/components/StakesTable";
 import { FlagNightPhone, FlagNightTv } from "@/components/FlagNight";
 import { AirportNightPhone, AirportNightTv } from "@/components/AirportNight";
+import { GalleryNightPhone, GalleryNightTv, type GalleryNightData } from "@/components/GalleryNight";
 import type { FlagNightData } from "@/lib/flagNight";
 import { HnWay, HighNoonPhone, HighNoonTv } from "@/components/HighNoon";
 import type { HighNoonData } from "@/lib/highNoon";
@@ -219,6 +220,14 @@ export default function Screens() {
   }
   /* (3 Dec) Guess the Airport's departures hall, at its end: aps:k on the TV, apsph:k on a phone with no TV (Team A's);
      the widest names; :run, played (:snd, with its sounds); :full, the scene's switch off; :tie, the 2 teams tied */
+  /* (3 Dec) What Do You See?'s gallery, at its end: gls:k on the TV, glsph:k on a phone with no TV (Team A's); the widest
+     names, real pictures (one a dark canvas); :run, played (:snd, with its sounds); :full, the switch off; :tie, 2 tied */
+  if (mode[0] === "gls" || mode[0] === "glsph") {
+    const k = Number(mode[1] || 2), run = mode.includes("run"), full = mode.includes("full"), d = glsDemo(k, mode.includes("tie")), hp = headPubFlag(d, "see", d.got);
+    if (mode[0] === "glsph") return <PhoneHead pub={hp}><GalleryNightPhone d={d} hold={!run} under={!full} /></PhoneHead>;
+    return <TvStage><div className="relative flex flex-col h-full">{k === 2 ? <Hud pub={hp as Pub} size="tv" code="ABCD" /> : <HudMany pub={hp as PubMany} size="tv" code="ABCD" />}</div>
+      <GalleryNightTv d={d} sound={mode.includes("snd")} hold={!run} under={!full} /></TvStage>;
+  }
   if (mode[0] === "aps" || mode[0] === "apsph") {
     const k = Number(mode[1] || 2), run = mode.includes("run"), full = mode.includes("full"), d = fgsDemo(k, mode.includes("tie")), hp = headPubFlag(d, "airport");
     if (mode[0] === "apsph") return <PhoneHead pub={hp}><AirportNightPhone d={d} hold={!run} under={!full} /></PhoneHead>;
@@ -439,16 +448,25 @@ function fgsDemo(k: number, tie = false): FlagNightData {
   const before = [48, 52, 41, 44, 37, 39, 30, 27];
   return { teams: P.map((_, t) => ({ name: t % 2 ? "MMMMMMMMMMMM" : "WWWWWWWWWWWW", color: MANY_COLORS[t], total: before[t] + award[t] })), num: P, places, award, two: false };
 }
-function headPubFlag(d: FlagNightData, key: "flag" | "airport" = "flag"): Pub | PubMany {
-  const title = key === "flag" ? "Guess the Flag" : "Guess the Airport";
+/* (3 Dec) What Do You See?'s result for the gallery: the pictures each team got (real ones; Team A's last, a dark canvas) */
+const SEE_PICS = ["002367469d091fc5", "00622e90b30c21c0", "00e2eb0c418cf6e1", "011c533af245cdfe", "015917236e248cca", "017d319c16b57e50", "0276f11b24db07d1", "02ea45900b92ff09",
+  "03253e48abbc1623", "0336bd1678118ce1", "052dcb089a7629ae", "05ccbba31287e075", "073fbfae98082e60", "07bcf54e4361f6a6", "0837aeb9b9d63e3d"];
+function glsDemo(k: number, tie = false): GalleryNightData {
+  const f = fgsDemo(k, tie), wins = k === 2 ? f.num : [4, 3, 3, 2, 2, 1, 1, 0].slice(0, k);
+  let n = 0;
+  const got = wins.map((w, t) => Array.from({ length: w }, (_, i) => (t === 0 && i === w - 1 ? "" : SEE_PICS[n++ % SEE_PICS.length])).filter(Boolean));
+  return { ...f, got, frames: wins.slice() };
+}
+function headPubFlag(d: FlagNightData, key: "flag" | "airport" | "see" = "flag", got?: string[][]): Pub | PubMany {
+  const title = key === "flag" ? "Guess the Flag" : key === "airport" ? "Guess the Airport" : "What Do You See?";
   const k = d.teams.length;
   if (k === 2) return { screen: key + "Summary", step: 9, r: 5, N: 6, mode: "host", theme: null, teams: d.teams.map((t) => ({ name: t.name, score: t.total })),
     pips: Array.from({ length: 8 }, (_, i) => ({ kind: i % 2 ? "mini" : "std", state: i < 7 ? "done" : "now" })),
     mini: { key, title, wins: d.num, pts: 2, of: 6, leg: 6 },
-    summary: { wins: d.num, winner: d.places[0] === d.places[1] ? null : d.places[0] === 1 ? 0 : 1, needsHost: false, note: "", award: d.award } } as unknown as Pub;
+    summary: { wins: d.num, winner: d.places[0] === d.places[1] ? null : d.places[0] === 1 ? 0 : 1, needsHost: false, note: "", award: d.award, got } } as unknown as Pub;
   return { screen: "summary", step: 9, teams: d.teams.map((t) => ({ name: t.name, color: t.color, score: t.total })),
     game: { key, title, leg: 6, of: 6, wins: d.num, pts: d.num, index: 3, count: 8, keys: KEYS8 },
-    summary: { wins: d.num, pts: d.num, places: d.places, award: d.award } } as unknown as PubMany;
+    summary: { wins: d.num, pts: d.num, places: d.places, award: d.award, got } } as unknown as PubMany;
 }
 /* (3 Dec) Russian Roulette's result for High Noon: three spins a team, every kind of shot (a can's 2 and 3, a miss, the
    bullet's +5 and its backfire, −3); 2 teams: a winner; 3 to 8: two teams tied for a place, and a tie-breaker's spins

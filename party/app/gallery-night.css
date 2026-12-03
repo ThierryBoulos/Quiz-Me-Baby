@@ -1,0 +1,92 @@
+/* ---- WHAT DO YOU SEE?'S RESULT: OPENING NIGHT AT THE GALLERY (components/GalleryNight.tsx, 3 Dec, the owner's pick).
+   Drawn in px of its own: the TV's 1280-wide stage, a phone's 360 (scaled to fit). Only transform and opacity move ---- */
+/* on the TV: under the game's own header (or, the switch off, the whole stage); under the game's walkers and riders */
+.gl-tvw { position: absolute; left: 0; right: 0; bottom: 0; z-index: 79; overflow: hidden; }
+.gl-tvw.full { top: 0; }
+.gl-tvw > .gl { position: absolute; left: 0; bottom: 0; }
+.tv-stage.gl-on > :not(.gl-tvw):not(.gl-sky) { visibility: hidden; }
+.tv-stage.gl-on .rx-layer, .tv-stage.gl-on .lb-tv, .tv-stage.gl-on .hud { visibility: visible; }
+.tv-stage.gl-on > :is(.msc-walk, .rider):not(.gl-tvw):not(.gl-sky) { visibility: visible; }
+.tv-stage.gl-full .hud { visibility: hidden; position: relative; z-index: 82; }
+.tv-stage.gl-full .hud .hud-team { visibility: visible; }
+/* the sky the points fly in, over the whole screen, header and all */
+.gl-sky { position: absolute; inset: 0; z-index: 86; pointer-events: none; overflow: hidden; }
+.gl-skyl { position: fixed; inset: 0; z-index: 98; pointer-events: none; }
+/* with no TV: the phone's screen under its header (held sideways, beside it) */
+.gl-ph { position: fixed; right: 0; bottom: 0; z-index: 97; background: #16151a; overflow: hidden; }
+.gl-ph .gl-sc { position: absolute; left: 50%; transform-origin: 50% 0; }
+html.gl-full .hud.phone { position: relative; z-index: 99; visibility: hidden; }
+html.gl-full .hud.phone .hud-team, html.gl-full .hud.phone .hs { visibility: visible; }
+
+.gl { position: relative; overflow: hidden; isolation: isolate; background: #16151a; color: #fff; font-family: var(--font-body); }
+.gl .msc { display: block; width: 100%; }
+.gl-room { position: absolute; left: 0; top: 0; z-index: 0; will-change: transform; }
+.gl-act { position: absolute; left: 0; z-index: 2; }
+.gl-act > * { position: absolute; }
+@keyframes glOn { from { opacity: 0; } to { opacity: 1; } }
+
+/* the pools of light on the wall: round and soft, coming up with their beams */
+.gl-pool { z-index: 1; border-radius: 50%; opacity: 0; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255,236,196,.34), rgba(255,236,196,.16) 55%, rgba(255,236,196,0)); animation: glLit .5s ease-out var(--at) forwards; }
+/* the frames: gold, a cream mat, the picture dark until its light comes on */
+.gl-fr { z-index: 2; border-radius: 2px; background: linear-gradient(135deg, #f3d98a, #b88a2a 40%, #e8c66a 60%, #8f6a1c); box-shadow: 0 6px 14px rgba(0,0,0,.6); }
+.gl-fr > i { position: absolute; background: #efe7d4; box-shadow: inset 0 0 0 1px rgba(0,0,0,.25); }
+.gl-fr > img, .gl-fr > .bl { position: absolute; object-fit: cover; display: block; }
+.gl-fr > .bl { background: radial-gradient(circle at 40% 35%, #2c2a33, #121116); }
+.gl-dim { position: absolute; inset: 0; background: #0a0a0d; opacity: .72; animation: glOff .45s ease-out var(--at) forwards; }
+@keyframes glOff { to { opacity: 0; } }
+/* the beams: each a soft cone (its shape and its fading in the drawing), clunking on with a flicker, then breathing */
+.gl-beam { position: absolute; z-index: 4; pointer-events: none; opacity: 0; transform-origin: 50% 0;
+  animation: glLit .55s linear var(--at) forwards, glBreathe 2.6s ease-in-out calc(var(--at) + .6s) infinite alternate; }
+@keyframes glLit { 0% { opacity: 0; } 12% { opacity: .9; } 22% { opacity: .25; } 38% { opacity: 1; } 100% { opacity: 1; } }
+@keyframes glBreathe { from { opacity: 1; } to { opacity: .82; } }
+.gl-track { z-index: 5; left: 0; top: 0; }
+
+/* each wall's name (its team's colour), its number (green, with a "+": the owner), its place */
+.gl-lab { z-index: 3; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; text-align: center; line-height: 1.1; }
+.gl-lab .n { max-width: 100%; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; text-shadow: 0 1px 4px #000; }
+.gl-lab .v { font-family: var(--font-display); line-height: 1.05; color: #e8e4dc; text-shadow: 0 2px 6px #000; }
+.gl-lab .v.up { color: #4be38a; }
+.gl-lab .v.pop { animation: glPop .25s ease-out; }
+@keyframes glPop { 50% { transform: scale(1.22); } }
+.gl-lab .p { margin-top: .25em; padding: .16em .6em .1em; border-radius: 99px; font-family: var(--font-display); letter-spacing: .06em; text-transform: uppercase; line-height: 1;
+  color: #e6e1d6; background: #24232a; border: 1px solid #4a4752; opacity: 0; transform: scale(.6); animation: glPlace .35s cubic-bezier(.3,1.5,.5,1) var(--fin) forwards; }
+.gl-lab .p.first { color: #1b1405; background: linear-gradient(#ffe58a, #e0ac12); border-color: #fff3c2; }
+@keyframes glPlace { to { opacity: 1; transform: none; } }
+
+/* the winner's wall glows as the press arrive */
+.gl-glow { z-index: 1; pointer-events: none; opacity: 0; background: radial-gradient(ellipse 60% 55% at 50% 40%, rgba(255,214,120,.18), rgba(255,214,120,0)); animation: glOn .6s ease var(--fin) forwards; }
+/* the mascots walk in; the winner jumps, its glass raised */
+.gl-m { z-index: 6; opacity: 0; animation: glIn .45s ease-out var(--at) forwards; }
+@keyframes glIn { from { opacity: 0; transform: translateX(var(--gx)); } to { opacity: 1; transform: none; } }
+.gl-m.win { animation: glIn .45s ease-out var(--at) forwards, glJump .55s cubic-bezier(.3,0,.5,1) var(--fin) 2; }
+@keyframes glJump { 0%, 100% { transform: none; } 45% { transform: translateY(-16%); } }
+.gl-m.win .gl-glass { transform-box: view-box; transform-origin: 97px 82px; animation: glToast .5s ease-out var(--fin) forwards; }
+@keyframes glToast { to { transform: translate(2px, -12px) rotate(-14deg); } }
+.gl-bub { animation: glBub 1.2s linear var(--dl) infinite; }
+@keyframes glBub { from { transform: translateY(4px); opacity: 0; } 30% { opacity: 1; } to { transform: translateY(-8px); opacity: 0; } }
+/* the 1st rosette pinned on the winner's wall */
+.gl-rose { z-index: 5; line-height: 0; transform: translate(-50%, 0); opacity: 0; animation: glPin .45s cubic-bezier(.3,1.6,.5,1) calc(var(--fin) + .1s) forwards; }
+@keyframes glPin { from { opacity: 0; transform: translate(-50%, -30%) scale(1.8) rotate(-20deg); } to { opacity: 1; transform: translate(-50%, 0) rotate(-6deg); } }
+/* the press: camera flashes */
+.gl-press { position: absolute; inset: 0; z-index: 7; pointer-events: none; }
+.gl-press > i { position: absolute; width: 120px; height: 120px; border-radius: 50%; opacity: 0;
+  background: radial-gradient(closest-side, #fff, rgba(255,255,255,.5) 30%, rgba(255,255,255,0)); animation: glFlash .25s linear var(--at) both; }
+@keyframes glFlash { 0% { opacity: 0; transform: scale(.5); } 30% { opacity: 1; } 100% { opacity: 0; transform: scale(1.1); } }
+
+/* ride the points: a gold "+N" arcs up to its box in the header, its mascot on it */
+.gl-fly { --u1: var(--fu, 1px); position: absolute; left: var(--x0); top: var(--y0); z-index: 8; font: 400 calc(26 * var(--u1))/1 var(--font-display); white-space: nowrap;
+  color: #1b1405; background: radial-gradient(circle at 50% 38%, #ffe58a, #e0ac12 62%, #a8780a); border: calc(2.4 * var(--u1)) solid #fff6d6; border-radius: 99px; padding: calc(5 * var(--u1)) calc(13 * var(--u1)) calc(4 * var(--u1));
+  box-shadow: 0 0 0 calc(1.5 * var(--u1)) #8a650f, 0 0 calc(18 * var(--u1)) rgba(255,200,80,.6); animation: glRide var(--dur, .8s) cubic-bezier(.4,0,.6,1) var(--at) both; }
+.gl-fly.big { font-size: calc(32 * var(--u1)); }
+.gl-fly.wait { visibility: hidden; --x0: 50%; --y0: 50%; --x1: 50%; --y1: 0; --mx: 50%; --my: 20%; }
+@keyframes glRide { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.8); } 15% { opacity: 1; transform: translate(-50%, calc(-50% - 8 * var(--u1))) scale(1.1); }
+  60% { opacity: 1; transform: translate(calc(-50% + var(--mx) - var(--x0)), calc(-50% + var(--my) - var(--y0))) scale(1); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--x1) - var(--x0)), calc(-50% + var(--y1) - var(--y0))) scale(.45); } }
+.gl-rd { position: absolute; left: 50%; bottom: 80%; width: calc(34 * var(--u1)); translate: -50% 0; }
+.gl-rd .msc { display: block; width: 100%; }
+
+/* motion off, or held still (the screen check): the last picture, at once (no flashes) */
+.gl.still *, html[data-motion="off"] .gl * { animation-delay: 0s !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+.gl.still .msc .bod, .gl.still .msc .lid, .gl.still .gl-bub { animation: none !important; }
+.gl.still .gl-press { display: none; }

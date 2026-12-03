@@ -52,6 +52,7 @@ import { MomentLayer } from "../Moments";
 import { DishBarTv, dishOfMany } from "../DishBar";
 import { FlagNightTv, flagOfMany } from "../FlagNight";
 import { AirportNightTv, airportOfMany } from "../AirportNight";
+import { GalleryNightTv, galleryOfMany } from "../GalleryNight";
 import { PeekLayer } from "../Peek";
 import { RideChips } from "../RideChips";
 import { ReactLayer } from "../Reactions";
@@ -296,7 +297,8 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
           {/* (one size for every game's result, every setup: 44, as with 2 teams: 23 Nov, the owner) */}
           <div className={"display leading-none slam " + (dense ? "text-40" : "text-44")} style={{ color: "var(--color-gold)" }}>{g.title}</div>
           {/* each game's points in a look of its own, never the totals' row (the owner, 30 Oct) */}
-          {g.key === "see" ? <PilesMany pub={pub} />
+          {g.key === "see" && galleryOfMany(pub) ? <GalleryNightTv d={galleryOfMany(pub)!} sound={sound} />   /* (What Do You See?: opening night at the gallery, components/GalleryNight.tsx, 3 Dec) */
+            : g.key === "see" ? <PilesMany pub={pub} />
             /* (Guess the Flag: medal night, under the header while the result is up: components/FlagNight.tsx, 3 Dec) */
             : g.key === "flag" && flagOfMany(pub) ? <FlagNightTv d={flagOfMany(pub)!} sound={sound} />
             : g.key === "closest" ? <Ruler ans={0} scale teams={T.map((t, i) => ({ name: t.name, color: t.color, letter: LETTERS[i], guess: pub.summary!.pts[i], win: pub.summary!.places[i] === 1 && pub.summary!.award[i] > 0, pts: pub.summary!.award[i] }))} />

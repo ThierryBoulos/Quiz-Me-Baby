@@ -281,7 +281,7 @@ export function useTvMany(code: string, isTv: boolean, room: Room | null, member
         if (s.screen === "reveal") playSound("drumroll");
         /* (nor Guess the Flag's: its medal night's own sounds, components/FlagNight.tsx, 3 Dec) */
         /* (Standard Trivia's result is its game-show studio, with its own fanfare at its buzzer: components/QuizShow.tsx, 3 Dec) */
-        else if (s.screen === "summary" && miniOf(s)?.key !== "dish" && miniOf(s)?.key !== "flag" && miniOf(s)?.key !== "airport" && miniOf(s)?.key !== "roulette" && miniOf(s)?.key !== "quiz") playSound("win");   // (Russian Roulette's: High Noon's own, components/HighNoon.tsx, 3 Dec)
+        else if (s.screen === "summary" && miniOf(s)?.key !== "dish" && miniOf(s)?.key !== "flag" && miniOf(s)?.key !== "airport" && miniOf(s)?.key !== "see" && miniOf(s)?.key !== "roulette" && miniOf(s)?.key !== "quiz") playSound("win");   // (Russian Roulette's: High Noon's own, components/HighNoon.tsx, 3 Dec)
       }
       /* (Guess the Map's hint: the soft chime, as with 2 teams: 24 Nov, the owner) */
       if (h && h.screen === "q" && s.screen === "q" && s.mapHint && !h.hint) playSound("soft");
