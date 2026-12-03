@@ -9,7 +9,7 @@
    - 4.7 s: the places: the winner gets the sheriff's star, a tumbleweed rolls through, each team's place and what it
      adds;
    - 5.8 s: each team's points fly up into its total in the game's own header, the most first, and its box lights up as
-     they land (the totals wait until then); all in by 7.5 s. */
+     they land (the totals wait until then); all in by 7.4 s. */
 import type { Pub } from "./game";
 import type { PubMany } from "./many/view";
 import { MANY_COLORS } from "./many/logic";
@@ -54,7 +54,7 @@ export function hnPlan(k: number, n = 3) {
   const fly = fin + 1.15, gap = k > 4 ? 0.1 : 0.12, ride = 0.86;
   /* i: its place in the order they fly (the most first) */
   const flyAt = (i: number) => fly + i * gap, land = (i: number) => flyAt(i) + ride;
-  const landed = land(k - 1);                          // the last in (6.9 s with 2 teams, 7.5 with 8)
+  const landed = land(k - 1);                          // the last in (6.8 s with 2 teams, 7.4 with 8)
   return { R0, RD, n, shot, fire, hit, fin, fly, gap, ride, flyAt, land, landed, end: landed + 0.35 };
 }
 export type HnPlan = ReturnType<typeof hnPlan>;
