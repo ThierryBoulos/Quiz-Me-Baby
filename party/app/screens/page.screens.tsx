@@ -39,7 +39,8 @@ import { ComebackShowScreen, ComebackShowTv } from "@/components/ComebackShow";
 import { StandoffPhoneShow, StandoffTv } from "@/components/Standoff";
 import { LastRoundPhone, LastRoundTv } from "@/components/LastRound";
 import { DishBarPhone, DishBarTv, type DishBarData } from "@/components/DishBar";
-import { StakesTablePhone, StakesTableTv, type StakesTableData } from "@/components/StakesTable";
+import { SktWay, StakesTablePhone, StakesTableTv, type StakesTableData } from "@/components/StakesTable";
+import { Snd } from "@/lib/sound";
 import type { Pub } from "@/lib/game";
 import { AgreeCard } from "@/components/PhoneGame";
 import { LeaderboardBoard } from "@/components/Leaderboard";
@@ -82,6 +83,10 @@ export default function Screens() {
     window.addEventListener("screens:go", go);
     return () => window.removeEventListener("screens:go", go);
   }, []);
+  /* (#tv:snd:<key>, #pn:<role>:snd:<key>: the game's screen with its sounds, for the recordings; the sounds' player woken
+     at once, as on a TV that has played all night; :full, Secret Stakes' casino table the other way: 3 Dec) */
+  const snd = mode.includes("snd"), sktWay = mode.includes("full") ? false : null;
+  useEffect(() => { if (snd) Snd.resume(); }, [snd]);
 
   /* (1 Dec, the owner) behind your name during the game: the TV's sound and Skip this game; panel:host, panel:cap (Team
      A's captain, no host), panel:many (the host, 3-8 teams); agree:k, the other captain asked to agree (2 teams, no host) */
@@ -305,8 +310,9 @@ export default function Screens() {
   }
   /* (the TV's own screens as they stay: the Comeback's montage, seen; it has its own pictures, #cbs above) */
   if (mode[0] === "tv") try { sessionStorage.setItem("qmb-cb:" + JOIN.code, "1"); } catch { /* none */ }
-  if (mode[0] === "tv") return <TvStage>{many ? <TvMany pub={pub} join={JOIN} host="Nour" />
-    : <TvGame pub={pub} onExit={() => {}} onAgain={() => {}} join={JOIN} host={mode[1]?.startsWith("h.") || mode[1]?.startsWith("hw.") ? "Nour" : undefined} />}</TvStage>;
+  const key = mode[mode.length - 1] || "";
+  if (mode[0] === "tv") return <SktWay.Provider value={sktWay}><TvStage>{many ? <TvMany pub={pub} join={JOIN} host="Nour" sound={snd} />
+    : <TvGame pub={pub} onExit={() => {}} onAgain={() => {}} join={JOIN} sound={snd} host={key.startsWith("h.") || key.startsWith("hw.") ? "Nour" : undefined} />}</TvStage></SktWay.Provider>;
 
   const role = mode[1], noTv = mode[0] === "pn";
   const me = { room: "ABCD", user_id: "me", name: role === "host" ? "Nour" : role === "cap" ? "Rami" : "Maya", team: (role === "host" ? null : 0) as 0 | null,
@@ -318,7 +324,7 @@ export default function Screens() {
      who'll fall for it, as in a real game */
   if (many && role === "cap" && pub.fool?.opts && typeof window !== "undefined") { const lie = secret?.typed?.[0]; try { if (lie) localStorage.setItem("qmb.fool.lie.ABCD." + pub.qid, lie); } catch { /* none */ } }
   return (
-    <NoTv.Provider value={noTv}><OnPhone.Provider value>
+    <SktWay.Provider value={sktWay}><NoTv.Provider value={noTv}><OnPhone.Provider value>
       <main className="screen split">
         <div className="side">
           <header className="flex items-center justify-between gap-3">
@@ -339,7 +345,7 @@ export default function Screens() {
         </div>
         </SideSlot.Provider>
       </main>
-    </OnPhone.Provider></NoTv.Provider>
+    </OnPhone.Provider></NoTv.Provider></SktWay.Provider>
   );
 }
 

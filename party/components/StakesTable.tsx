@@ -24,7 +24,7 @@
    then the phone's result as before. Every setup, 2 to 8 teams; a phone upright: the table's far side curves round into
    a horseshoe from 4 teams (each team behind its own bit of rail), held sideways the TV's picture. Never skipped. Motion
    off: the last picture, still. */
-import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import "@/app/stakes-table.css";
 import { Mascot, mascotOf, useMascotPicks, type Mood } from "./Mascot";
@@ -45,6 +45,8 @@ export { stakesOfMany, stakesOfTwo, type StakesTableData } from "@/lib/stakesTab
    and of the header only its score boxes stay, on top; the table and everything on it stay under the header's band
    either way. */
 export const SKT_UNDER = true;
+/* (the screen check's page only: one screen the other way, to see and record it both ways; the game never sets it) */
+export const SktWay = createContext<boolean | null>(null);
 
 const N = (v: number) => Math.round(v * 100) / 100;
 const S = (v: number) => N(v) + "s";
@@ -622,7 +624,8 @@ function useWide() {
 /* on the TV: under its own header (the game's, 2 teams or 3 to 8, never covered: its totals are the ones the points fly
    into), over the rest of the stage, while the result is up; SKT_UNDER false: the whole stage, the header's score
    boxes on top */
-export function StakesTableTv({ d, sound, hold, under = SKT_UNDER }: { d: StakesTableData; sound?: boolean; hold?: boolean; under?: boolean }) {
+export function StakesTableTv({ d, sound, hold, under: under0 }: { d: StakesTableData; sound?: boolean; hold?: boolean; under?: boolean }) {
+  const way = useContext(SktWay), under = under0 ?? way ?? SKT_UNDER;
   const [stage, setStage] = useState<HTMLElement | null>(null), [anchor, setAnchor] = useState<HTMLSpanElement | null>(null), [top, setTop] = useState<number | null>(null);
   useLayoutEffect(() => { setStage((anchor?.closest(".tv-stage") as HTMLElement | null) ?? null); }, [anchor]);
   useEffect(() => { if (!stage) return; stage.classList.add("skt-on"); if (!under) stage.classList.add("skt-full"); return () => stage.classList.remove("skt-on", "skt-full"); }, [stage, under]);
@@ -666,7 +669,8 @@ export function useStakesNextHold(key: string | null, d: StakesTableData | null)
 }
 /* with no TV: under the phone's own header (your name, the room, the scores bar: never covered, its totals the ones the
    points fly into); held sideways, beside the header's column, the TV's picture */
-export function StakesTablePhone({ d, hold, under = SKT_UNDER }: { d: StakesTableData; hold?: boolean; under?: boolean }) {
+export function StakesTablePhone({ d, hold, under: under0 }: { d: StakesTableData; hold?: boolean; under?: boolean }) {
+  const way = useContext(SktWay), under = under0 ?? way ?? SKT_UNDER;
   const wide = useWide(), box = useUnderHeader(wide), [sky, setSky] = useState<HTMLDivElement | null>(null);
   const [size, setSize] = useState<{ w: number; h: number } | null>(null), ref = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
