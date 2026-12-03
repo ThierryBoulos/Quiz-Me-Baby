@@ -6,7 +6,9 @@
 .skt-tvw.full { top: 0; }
 .skt-tvw > .skt { position: absolute; left: 0; bottom: 0; }
 .tv-stage.skt-on > :not(.skt-tvw):not(.skt-sky) { visibility: hidden; }
-.tv-stage.skt-on .rx-layer, .tv-stage.skt-on .lb-tv, .tv-stage.skt-on .hud, .tv-stage.skt-on .msc-walk, .tv-stage.skt-on .rider { visibility: visible; }
+.tv-stage.skt-on .rx-layer, .tv-stage.skt-on .lb-tv, .tv-stage.skt-on .hud { visibility: visible; }
+/* (the walkers and riders sit straight on the stage: as strong as the rule above, to stay in sight) */
+.tv-stage.skt-on > :is(.msc-walk, .rider):not(.skt-tvw):not(.skt-sky) { visibility: visible; }
 /* (the full screen: of the header, only its score boxes, over the room) */
 .tv-stage.skt-full .hud { visibility: hidden; position: relative; z-index: 82; }
 .tv-stage.skt-full .hud .hud-team { visibility: visible; }

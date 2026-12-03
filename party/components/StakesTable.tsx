@@ -77,8 +77,8 @@ const SPAN_WIDE: Record<number, number> = { 2: 600, 3: 760, 4: 900, 5: 990, 6: 1
 /* the TV, and a phone held sideways: the far side of a big oval table, every seat along it */
 function geoWide(W: number, H: number, k: number): Geo {
   const two = k === 2, f = two ? clamp(H / 578, 0.72, 1.05) : clamp(H / 520, 0.74, 1.05);
-  const Z: Z = two ? { chip: 54 * f, card: 58 * f, plate: 19 * f, tally: 44 * f, pill: 22 * f, tag: 15 * f, rail: 24 * f, apron: 40 * f, sign: 19 * f }
-    : { chip: 31 * f, card: 36 * f, plate: 12.5 * f, tally: 26 * f, pill: 14 * f, tag: 11 * f, rail: 18 * f, apron: 38 * f, sign: 16 * f };
+  const Z: Z = two ? { chip: 54 * f, card: 58 * f, plate: 19 * f, tally: 44 * f, pill: 22 * f, tag: 18 * f, rail: 24 * f, apron: 40 * f, sign: 19 * f }
+    : { chip: 31 * f, card: 36 * f, plate: 12.5 * f, tally: 26 * f, pill: 14 * f, tag: 13 * f, rail: 18 * f, apron: 38 * f, sign: 16 * f };
   const ms = (MS_WIDE[k] ?? 100) * f, span = ((SPAN_WIDE[k] ?? 1124) * W) / 1280, mH0 = (ms * 128) / 112;
   const y0 = 4 + Z.tally * 0.9 + WAIST * mH0, apronY = H - Z.apron;
   const cx = W / 2, rx = W * 0.8, cy = H * 1.1, ry = cy - y0;
@@ -119,8 +119,8 @@ function signAt(W: number, H: number, Z: Z) { const w = signW(W, Z), h = Z.sign 
 function geoUp(W: number, H: number, k: number): Geo {
   if (k <= 3) {
     const two = k === 2;
-    const Z: Z = two ? { chip: 30, card: 32, plate: 12, tally: 26, pill: 14, tag: 10.5, rail: 13, apron: 26, sign: 12 }
-      : { chip: 22, card: 24, plate: 10, tally: 19, pill: 11.5, tag: 9, rail: 11, apron: 24, sign: 11 };
+    const Z: Z = two ? { chip: 30, card: 32, plate: 12, tally: 26, pill: 14, tag: 12, rail: 13, apron: 26, sign: 12 }
+      : { chip: 22, card: 24, plate: 10, tally: 19, pill: 11.5, tag: 10, rail: 11, apron: 24, sign: 11 };
     const ms = two ? 112 : 84, mH0 = (ms * 128) / 112, y0 = 4 + Z.tally * 0.9 + WAIST * mH0, apronY = H - Z.apron;
     const cx = W / 2, rx = two ? 330 : 300, cy = H * 1.12, ry = cy - y0, xs = two ? [97, 263] : [66, 180, 294];
     const seats = xs.map((x, j) => {
@@ -135,7 +135,7 @@ function geoUp(W: number, H: number, k: number): Geo {
       sign: signAt(W, H, Z), horizon: y0 - mH0 * 0.1 };
   }
   /* the horseshoe: a seat or two at the far end, the rest down the sides, each in a bay of rail of its own */
-  const Z: Z = { chip: 16, card: 18, plate: 8.6, tally: 15, pill: 10, tag: 8, rail: 9, apron: 22, sign: 10.5 };
+  const Z: Z = { chip: 16, card: 18, plate: 8.6, tally: 15, pill: 10, tag: 9, rail: 9, apron: 22, sign: 10.5 };
   const topN = k % 2 === 0 ? 2 : 1, sideN = (k - topN) / 2, apronY = H - Z.apron;
   const fx0 = 102, fx1 = W - 102, cx = W / 2, rxC = (fx1 - fx0) / 2, ryC = 70;
   const ms0 = 50, mH0 = (ms0 * 128) / 112, capTop = 4 + Z.tally * 0.9 + WAIST * mH0, capCy = capTop + ryC;
@@ -679,7 +679,7 @@ export function StakesTablePhone({ d, hold, under = SKT_UNDER }: { d: StakesTabl
   let inner: ReactNode = null;
   if (size && size.w > 0 && size.h > 0) {
     const topPx = under ? 0 : box?.top ?? 0;
-    if (wide) { const H = clamp((1280 * (size.h - topPx)) / size.w, 440, 720), s = Math.min(size.w / 1280, (size.h - topPx) / H), tp = topPx / s;
+    if (wide) { const H = clamp((1280 * (size.h - topPx)) / size.w, 440, 1200), s = Math.min(size.w / 1280, (size.h - topPx) / H), tp = topPx / s;
       inner = <div className="skt-sc" style={{ transform: `translate(-50%, 0) scale(${N(s * 1000) / 1000})`, top: 0 }}><StakesTable d={d} W={1280} H={H} top={tp} sound={!hold} hold={hold} sky={sky} aim={(t) => headerTotal(document, t)} /></div>; }
     else { const H = clamp((360 * (size.h - topPx)) / size.w, 480, 840), s = Math.min(size.w / 360, (size.h - topPx) / H), tp = topPx / s;
       inner = <div className="skt-sc" style={{ transform: `translate(-50%, 0) scale(${N(s * 1000) / 1000})`, top: 0 }}><StakesTable d={d} W={360} H={H} top={tp} up sound={!hold} hold={hold} sky={sky} aim={(t) => headerTotal(document, t)} /></div>; }
