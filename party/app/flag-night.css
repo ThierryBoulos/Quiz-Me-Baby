@@ -96,3 +96,5 @@ html.fgs-full .hud.phone .hud-team, html.fgs-full .hud.phone .hs { visibility: v
 /* motion off, or held still (the screen check): the last picture, at once */
 .fgs.still *, html[data-motion="off"] .fgs * { animation-delay: 0s !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 .fgs.still .msc .bod, .fgs.still .msc .lid, .fgs.still .fgs-wave { animation: none !important; }
+/* the points over the heads: green, with a "+" (3 Dec, the owner) */
+.fgs-num.up { color: #4be38a; }

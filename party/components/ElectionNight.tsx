@@ -58,7 +58,9 @@ type Slot = { t: number; x: number; y: number; w: number; sc: number; row: numbe
 type Geo = { W: number; H: number; up: boolean; Z: Z; slots: Slot[]; stageY: number; banner: { y: number; w: number; h: number }; third: { w: number; fs: number }; f: number };
 const MS_WIDE: Record<number, number> = { 2: 168, 3: 140, 4: 128, 5: 116, 6: 108, 7: 104, 8: 100 };
 
-function geo(W: number, H: number, k: number, up: boolean): Geo {
+function geo(W: number, H: number, k: number, up: boolean, boxes = false): Geo {
+  /* (upright, the most-right and least-right boxes take more of the bottom than the one band did: the stage starts higher) */
+  const lift = up && boxes ? 66 : 0;
   const two = k === 2;
   if (!up) {
     /* the TV, and a phone held sideways: every team in a row along the stage; the stage's front (about two fifths of the
@@ -72,11 +74,11 @@ function geo(W: number, H: number, k: number, up: boolean): Geo {
   }
   /* a phone held upright (360 wide): 2 teams side by side; 3 to 8 in two rows, the back one a little smaller */
   if (two) {
-    const Z: Z = { msc: 112, bw: 52, bh: 12, pct: 16, plate: 12, tag: 17 }, floor = H - 100, w = (W - 8) / 2;
+    const Z: Z = { msc: 112, bw: 52, bh: 12, pct: 16, plate: 12, tag: 17 }, floor = H - 100 - lift, w = (W - 8) / 2;
     const slots: Slot[] = [0, 1].map((t) => { const x = 4 + w * (t + 0.5); return { t, x, y: floor, w, sc: 1, row: 0, mx: x - w * 0.18, ms: Z.msc, tx: x + w * 0.25, bw: Z.bw, bh: Z.bh }; });
     return { W, H, up, Z, slots, stageY: floor - 16, banner: { y: 26, w: 230, h: 34 }, third: { w: W - 8, fs: 11 }, f: 1 };
   }
-  const Z: Z = { msc: 64, bw: 28, bh: 7, pct: 11, plate: 8.5, tag: 11.5 }, floor = H - 96;
+  const Z: Z = { msc: 64, bw: 28, bh: 7, pct: 11, plate: 8.5, tag: 11.5 }, floor = H - 96 - lift;
   const mH0 = Z.msc * MH, rowH = Math.max(mH0 * FEET, 10 * Z.bh + Z.bh * 2.2 + Z.pct * 1.4) + Z.tag * 1.8 + Z.plate * 2.2 + 6;
   const back = Math.ceil(k / 2), front = k - back, backY = floor - rowH, slots: Slot[] = [];
   const row = (n: number, i: number, t: number, y: number, sc: number, r: number) => { const w = (W - 8) / n, x = 4 + w * (i + 0.5), ms = Z.msc * sc;
@@ -208,7 +210,7 @@ export function Election({ d, W, H, top = 0, up = false, sound, hold, sky, aim }
   sound?: boolean; hold?: boolean; sky?: HTMLElement | null; aim?: (t: number) => Element | null }) {
   const id = "el" + useId().replace(/[^a-zA-Z0-9]/g, ""), picks = useMascotPicks();
   const T = d.teams, k = T.length, P = elPlan(d);
-  const g = useMemo(() => geo(W, H, k, up), [W, H, k, up]);
+  const boxes = !!(d.line && elCards(d.line)), g = useMemo(() => geo(W, H, k, up, boxes), [W, H, k, up, boxes]);
   const { Z } = g;
   const [still, setStill] = useState(!!hold);
   useEffect(() => { if (motionOff()) setStill(true); }, []);
@@ -361,10 +363,22 @@ export function Election({ d, W, H, top = 0, up = false, sound, hold, sky, aim }
                 <b>{place(d.places[t])}</b>{d.award[t] > 0 && <i data-el-aw={t}>+{d.award[t]}</i>}</div>}
             </div>); })}
         {!d.pending && <Falls g={g} top={top} at={P.R} />}
-        {d.line && <div className="el-third" style={{ width: px(g.third.w), fontSize: px(g.third.fs), ["--a0" as string]: S(P.line) } as CSSProperties}><span><bdi>{d.line}</bdi></span></div>}
+        {d.line && (() => { const C = elCards(d.line);
+          /* (the most right and the least right in two boxes of their own, like the night's awards: 3 Dec, the owner) */
+          if (C) return <div className={"el-cards" + (up ? " up" : "")} style={{ width: px(g.third.w), fontSize: px(g.third.fs), ["--a0" as string]: S(P.line) } as CSSProperties}>
+            {C.map((c, i) => <div key={i} className={"el-card" + (c.boo ? " boo" : "")}><b>{c.t}</b><span><bdi>{c.who}</bdi></span>{c.n && <i>{c.n}</i>}</div>)}</div>;
+          return <div className="el-third" style={{ width: px(g.third.w), fontSize: px(g.third.fs), ["--a0" as string]: S(P.line) } as CSSProperties}><span><bdi>{d.line}</bdi></span></div>; })()}
       </div>
       {fly}
     </div>);
+}
+
+/* the game's line ("Most right: Lea & Rita, 8 of 10. Least right: Sam, 2 of 10.", lib/minis/majority.ts) as its two
+   boxes: who, and their score under it; any other line ("Everyone got 5 of 10.") stays the one band */
+function elCards(line: string): { t: string; who: string; n: string | null; boo?: boolean }[] | null {
+  const m = /^Most right: (.+)\. Least right: (.+)\.$/.exec(line); if (!m) return null;
+  const part = (x: string) => { const k = /^(.*?),? (\d+ of \d+)$/.exec(x); return k && !/\d+ of \d+/.test(k[1]) ? { who: k[1], n: k[2] } : { who: x, n: null }; };
+  return [{ t: "Most right", ...part(m[1]) }, { t: "Least right", ...part(m[2]), boo: true }];
 }
 
 /* ---------- where it goes ---------- */

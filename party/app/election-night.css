@@ -99,3 +99,18 @@ html.el-full .hud.phone .hud-team, html.el-full .hud.phone .hs { visibility: vis
 .el.still *, html[data-motion="off"] .el * { animation-delay: 0s !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 .el.still .el-fall, html[data-motion="off"] .el .el-fall { display: none; }
 .el.still .msc .bod, .el.still .msc .lid { animation: none !important; }
+
+/* the most right and the least right: two boxes like the night's awards (3 Dec, the owner), at the bottom of the stage */
+.el-cards { position: absolute; z-index: 12; left: 50%; bottom: .5em; transform: translateX(-50%); display: flex; gap: .7em; justify-content: center;
+  animation: elCardsIn .5s cubic-bezier(.3,1.2,.5,1) var(--a0) both; }
+.el-card { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: .12em; padding: .45em .7em .5em;
+  border-radius: .8em; background: #10143a; box-shadow: 0 0 0 .08em rgba(245,197,24,.6), 0 .5em 1.4em rgba(0,0,0,.6); line-height: 1.15; }
+.el-card b { font-size: .8em; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #f5c518; }
+.el-card.boo b { color: #ff9aa0; }
+.el-card span { font-size: 1.45em; font-weight: 800; color: #fff; overflow-wrap: anywhere; }
+.el-card i { font-style: normal; font-size: 1em; font-weight: 700; color: #c9cfe6; }
+.el-cards.up { bottom: .4em; gap: .5em; }
+.el-cards.up .el-card { padding: .35em .45em .4em; border-radius: .7em; }
+@keyframes elCardsIn { from { opacity: 0; transform: translateX(-50%) translateY(40%) scale(.85); } to { opacity: 1; transform: translateX(-50%); } }
+html[data-motion="off"] .el-cards { animation: none; }
+.el-cards.up .el-card b { font-size: .9em; }

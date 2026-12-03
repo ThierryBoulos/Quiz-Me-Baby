@@ -27,7 +27,7 @@
 import { Fragment, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import "@/app/flag-night.css";
-import { Mascot, mascotOf, useMascotPicks, type Mood } from "./Mascot";
+import { Mascot, mascotBody, mascotOf, useMascotPicks, type Mood } from "./Mascot";
 import { FitLine } from "./Fit";
 import { motionOff } from "./Marquee";
 import { headerTotal } from "./DishBar";
@@ -236,18 +236,29 @@ function MastPole({ m, Z, team }: { m: Mast; Z: Z; team: string }) {
   </>);
 }
 
-/* the medal, worn: its ribbon round the mascot's neck (navy, a white stripe), the medal on its chest; drawn in its body,
-   so it moves with it */
-const Medal = ({ p, at }: { p: number; at: number }) => (
+/* the medal, worn (3 Dec, the owner: "not properly fitting the entire body/neck... too short, and don't curve
+   naturally"): a wide navy ribbon with a white stripe from the mascot's sides, curving down round its front to the medal
+   on its chest; cut to the mascot's own shape, so it wraps round every body and goes behind at the sides. Drawn in its
+   body, so it moves with it */
+const Medal = ({ p, at, kind }: { p: number; at: number; kind: number }) => {
+  const id = useId().replace(/:/g, ""), band = "M0 42 C6 70 28 80 44.5 80.5 M100 42 C94 70 72 80 55.5 80.5";
+  return (
   <g className="fgs-medal" style={{ ["--at" as string]: S(at) } as CSSProperties}>
-    <path d="M32.5 70 L46.5 84.5 M67.5 70 L53.5 84.5" stroke="#1d2a6e" strokeWidth="5.6" strokeLinecap="round" fill="none" />
-    <path d="M32.5 70 L46.5 84.5 M67.5 70 L53.5 84.5" stroke="#fff" strokeWidth="1.5" strokeLinecap="round" fill="none" opacity=".9" />
-    <rect x="45" y="82" width="10" height="5" rx="1.4" fill="#b9a25a" />
-    <circle cx="50" cy="92" r="9.4" fill={medalOf(p)} stroke="rgba(0,0,0,.5)" strokeWidth="1.5" />
-    <circle cx="50" cy="92" r="6.3" fill="none" stroke="rgba(255,255,255,.6)" strokeWidth=".9" />
-    <text x="50" y="95.6" textAnchor="middle" fontFamily="Anton, Impact, sans-serif" fontSize="9.6" fill="rgba(0,0,0,.5)">{p}</text>
-    <path d="M44 87 Q46 84 50 83.4" stroke="#fff" strokeWidth="1.3" fill="none" opacity=".75" strokeLinecap="round" />
-  </g>);
+    <defs><clipPath id={id + "c"}><path d={mascotBody(kind)} /></clipPath></defs>
+    <g clipPath={`url(#${id}c)`}>
+      <path d={band} stroke="rgba(0,0,0,.28)" strokeWidth="9" strokeLinecap="round" fill="none" transform="translate(0 1.6)" />
+      <path d={band} stroke="#1d2a6e" strokeWidth="8" strokeLinecap="round" fill="none" />
+      <path d={band} stroke="#c21a34" strokeWidth="4.2" strokeLinecap="round" fill="none" opacity=".9" />
+      <path d={band} stroke="#fff" strokeWidth="1.5" strokeLinecap="round" fill="none" />
+      <path d="M1 40 C7 66 28 76 44.5 77" stroke="rgba(255,255,255,.28)" strokeWidth="1" fill="none" />
+    </g>
+    <path d="M44 78 L50 83 L56 78" stroke="#1d2a6e" strokeWidth="6" strokeLinejoin="round" fill="none" />
+    <rect x="44.5" y="77.5" width="11" height="5.4" rx="1.5" fill="#d8bf6a" stroke="rgba(0,0,0,.35)" strokeWidth=".8" />
+    <circle cx="50" cy="89.5" r="10.5" fill={medalOf(p)} stroke="rgba(0,0,0,.5)" strokeWidth="1.6" />
+    <circle cx="50" cy="89.5" r="7.2" fill="none" stroke="rgba(255,255,255,.6)" strokeWidth="1" />
+    <text x="50" y="93.5" textAnchor="middle" fontFamily="Anton, Impact, sans-serif" fontSize="11" fill="rgba(0,0,0,.5)">{p}</text>
+    <path d="M43.5 84.5 Q46 81 50 80.6" stroke="#fff" strokeWidth="1.4" fill="none" opacity=".75" strokeLinecap="round" />
+  </g>); };
 /* a little flag of its own, held up in its right hand (its arm raised to hold it: flag-night.css) */
 const HandFlag = ({ color }: { color: string }) => (
   <g className="fgs-hf">
@@ -395,7 +406,7 @@ export function FlagNight({ d, W, H, top = 0, up = false, sound, hold, sky, aim 
               ["--hp" as string]: S(dl + walk), ["--n" as string]: Math.max(2, Math.round(walk / 0.16) * 2) } as CSSProperties}>
               <div className="fgs-mi"><div className="fgs-st">
                 <Mascot kind={kind} color={T[t].color} mood={moodOf(t)} size={0} delay={t * 0.37}
-                  wear={s.blk ? (medalled(t) ? <Medal p={d.places[t]} at={medalAt(t)} /> : undefined) : <HandFlag color={T[t].color} />} />
+                  wear={s.blk ? (medalled(t) ? <Medal p={d.places[t]} at={medalAt(t)} kind={kind} /> : undefined) : <HandFlag color={T[t].color} />} />
               </div></div>
             </div>); })}
         {/* the blocks, in front of the podium's feet (white, the place in gold, silver, bronze) */}
@@ -414,8 +425,8 @@ export function FlagNight({ d, W, H, top = 0, up = false, sound, hold, sky, aim 
           </Fragment>); })}
         {/* over each head, its number counting up */}
         {T.map((_, t) => { const s = spots[t]; if (!s) return null;
-          return <div key={"n" + t} className="fgs-num" data-fgs-num={t} style={{ left: px(s.x), top: gy(numAt(s, Z)), fontSize: px(s.blk ? Z.num : Z.num * 0.8), ["--at" as string]: S(P.count) } as CSSProperties}>
-            <Count to={d.num[t]} at={P.count} dur={P.countDur} still={still} /></div>; })}
+          return <div key={"n" + t} className={"fgs-num" + (d.num[t] > 0 ? " up" : "")} data-fgs-num={t} style={{ left: px(s.x), top: gy(numAt(s, Z)), fontSize: px(s.blk ? Z.num : Z.num * 0.8), ["--at" as string]: S(P.count) } as CSSProperties}>
+            {d.num[t] > 0 && "+"}<Count to={d.num[t]} at={P.count} dur={P.countDur} still={still} /></div>; })}
       </div>
       {fly}
     </div>);
