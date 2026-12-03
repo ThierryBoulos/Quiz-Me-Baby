@@ -2299,10 +2299,20 @@ html[data-motion="off"] .msc-gp, html[data-motion="off"] .msc-fx, html[data-moti
 /* what each one does as it rises */
 .rx-up .rx-lol svg { animation: rxShake .22s ease-in-out infinite alternate; }
 .rx-up .rx-fire svg { animation: rxFlick .18s ease-in-out infinite alternate; transform-origin: 50% 100%; }
-.rx-up .rx-clap .rx-hl { animation: rxClapL .22s ease-in-out infinite alternate; }
-.rx-up .rx-clap .rx-hr { animation: rxClapR .22s ease-in-out infinite alternate; }
-@keyframes rxClapL { from { transform: rotate(-16deg); } to { transform: rotate(0); } }
-@keyframes rxClapR { from { transform: rotate(16deg); } to { transform: rotate(0); } }
+/* the clap, "Encore" (3 Dec, the owner's pick): clap, clap, CLAP every 1.2 s; the big one squashes the hands and throws
+   the stars. Still (the pad, motion off): no stars, the marks shown */
+.rx-clap .cl-hb { transform-origin: 24.5px 34.5px; } .rx-clap .cl-hf { transform-origin: 29px 36.8px; } .rx-clap .cl-pk { transform-origin: 25px 37px; }
+.rx-clap .cl-st { opacity: 0; transform-origin: 20px 14px; } .rx-clap .cl-bu { opacity: .9; transform-origin: 20px 12px; }
+.rx-up .rx-clap .cl-hb { animation: rxClB 1.2s ease-in-out infinite; }
+.rx-up .rx-clap .cl-hf { animation: rxClF 1.2s ease-in-out infinite; }
+.rx-up .rx-clap .cl-pk { animation: rxClP 1.2s ease-out infinite; }
+.rx-up .rx-clap .cl-st { animation: rxClS 1.2s ease-out infinite; }
+.rx-up .rx-clap .cl-bu { animation: rxClW 1.2s ease-out infinite; }
+@keyframes rxClB { 0%, 16%, 33% { transform: rotate(0deg); } 8%, 25% { transform: rotate(-4deg); } 44% { transform: rotate(-9deg); } 54% { transform: rotate(0deg); } 70%, 100% { transform: rotate(-3deg); } }
+@keyframes rxClF { 0%, 16%, 33% { transform: rotate(0deg); } 8%, 25% { transform: rotate(13deg); } 44% { transform: rotate(30deg); } 54% { transform: rotate(0deg); } 70%, 100% { transform: rotate(9deg); } }
+@keyframes rxClP { 0%, 52% { transform: scale(1); } 57% { transform: scale(1.14, .9); } 64% { transform: scale(.97, 1.04); } 74%, 100% { transform: scale(1); } }
+@keyframes rxClS { 0%, 53% { opacity: 0; transform: scale(.35) rotate(-20deg); } 58% { opacity: 1; transform: scale(.95) rotate(0deg); } 84% { opacity: 1; transform: scale(1.12) rotate(8deg); } 100% { opacity: 0; transform: scale(1.2) rotate(10deg); } }
+@keyframes rxClW { 0%, 2% { opacity: .9; transform: scale(1); } 8% { opacity: 0; transform: scale(.7); } 15%, 18% { opacity: .9; transform: scale(1); } 24% { opacity: 0; transform: scale(.7); } 31%, 34% { opacity: .9; transform: scale(1); } 40%, 100% { opacity: 0; transform: scale(.7); } }
 .rx-up .rx-wow svg { animation: rxPop .5s cubic-bezier(.3,1.6,.5,1) both, rxShake .12s ease-in-out .5s 6 alternate; }
 .rx-up .rx-twerk .msc svg { animation: mscTwerk .17s ease-in-out infinite alternate; transform-origin: 50% 22%; }
 .rx-up .rx-twerk .msc .bk { display: inline; animation: mscJig .085s linear infinite alternate; transform-box: fill-box; transform-origin: 50% 0; }
