@@ -9,7 +9,8 @@ import { createPortal } from "react-dom";
 import { Mascot, mascotOf, useMascotPicks } from "./Mascot";
 import { MANY_COLORS } from "@/lib/many/logic";
 import { REACTIONS, REACT_MAX, REACT_MS, type ReactId, type Reaction } from "@/lib/react";
-import { sendAction } from "@/lib/supabase";
+import { newTap, sendAction } from "@/lib/supabase";
+import { hearReacts, sayReact } from "@/lib/liveCount";
 import { MyTeam } from "./PhoneMascot";
 import { useNoTv } from "./NoTv";
 
@@ -73,7 +74,7 @@ export function ReactIcon({ id, team, size, still }: { id: ReactId; team: number
 
 /* the pad, on a player's or a captain's phone (the host has no team): ten, five a row. A fifth tap still clicks, but
    isn't sent (30 Nov, the owner: "let them click, but don't make it go up… no need to mention the limit") */
-export function ReactPad({ code, k }: { code: string; k: string }) {
+export function ReactPad({ code, k, name }: { code: string; k: string; name: string }) {
   const team = useContext(MyTeam);
   const [used, setUsed] = useState<{ k: string; n: number }>({ k, n: 0 });
   const n = used.k === k ? used.n : 0;
@@ -81,7 +82,10 @@ export function ReactPad({ code, k }: { code: string; k: string }) {
   const tap = (r: ReactId) => {
     setUsed({ k, n: n + 1 });
     if (n >= REACT_MAX) return;
-    void sendAction(code, "react", { r, k }).catch(() => { /* a reaction lost is nothing: no message */ });
+    /* (said on the quick line at once, and sent to the game as before: the same tag on both, 2 Dec) */
+    const tap = newTap();
+    sayReact({ tap, r, k, team, name: name.slice(0, 18) });
+    void sendAction(code, "react", { r, k, tap }).catch(() => { /* a reaction lost is nothing: no message */ });
   };
   return (<div className="rx-pad" role="group" aria-label="React">
     <div className="rx-pad-head"><span>React</span></div>
@@ -91,26 +95,51 @@ export function ReactPad({ code, k }: { code: string; k: string }) {
   </div>);
 }
 
-/* the reactions rising: on the TV's stage (stage), or over a phone's whole screen with no TV (phone) */
-export function ReactLayer({ reacts, phone }: { reacts?: Reaction[]; phone?: boolean }) {
-  const [up, setUp] = useState<(Reaction & { x: number })[]>([]);
-  const seen = useRef(new Set<number>()), anchor = useRef<HTMLSpanElement>(null);
+/* the reactions rising: on the TV's stage (stage), or over a phone's whole screen with no TV (phone). Each comes the
+   quick way (the tapping phone's own word, for this result: k) or in the game's next screen, whichever is first; the
+   second is nothing (2 Dec) */
+type Up = Reaction & { x: number; key: string };
+const upKey = (r: Reaction) => r.tap ? "t" + r.tap : "n" + r.id;
+const lane = (team: number, n: number) => 8 + ((team * 23 + n % 17) % 84);
+export function ReactLayer({ reacts, phone, k, on }: { reacts?: Reaction[]; phone?: boolean; k?: string; on?: boolean }) {
+  const [up, setUp] = useState<Up[]>([]);
+  const seen = useRef(new Set<string>()), anchor = useRef<HTMLSpanElement>(null), per = useRef<{ k: string; n: Record<string, number> }>({ k: "", n: {} });
+  const timers = useRef<number[]>([]);
+  useEffect(() => () => { timers.current.forEach(clearTimeout); }, []);
+  const show = (list: Up[]) => {
+    setUp((cur) => [...cur, ...list]);
+    const keys = list.map((r) => r.key);
+    timers.current.push(window.setTimeout(() => setUp((cur) => cur.filter((x) => !keys.includes(x.key))), REACT_MS));
+  };
+  /* the quick way: on this result only, four a player at most (as the game counts them) */
+  const live = useRef({ k, on }); live.current = { k, on };
+  useEffect(() => hearReacts((x) => {
+    const L = live.current;
+    if (!L.on || !L.k || x.k !== L.k) return;
+    const key = "t" + x.tap;
+    if (seen.current.has(key)) return;
+    if (per.current.k !== x.k) per.current = { k: x.k, n: {} };
+    const who = x.team + "|" + x.name;
+    if ((per.current.n[who] ?? 0) >= REACT_MAX) return;
+    per.current.n[who] = (per.current.n[who] ?? 0) + 1;
+    seen.current.add(key);
+    let h = 0; for (const c of x.tap) h = (h * 31 + c.charCodeAt(0)) % 9973;
+    show([{ id: 0, r: x.r, team: x.team, name: x.name, at: Date.now(), tap: x.tap, key, x: lane(x.team, h) }]);
+  }), []);
   const [stage, setStage] = useState<HTMLElement | null>(null);
   useEffect(() => { setStage(phone ? document.body : (anchor.current?.closest(".tv-stage") as HTMLElement | null) ?? null); }, [phone]);
   useEffect(() => {
-    const fresh = (reacts || []).filter((r) => !seen.current.has(r.id));
+    const fresh = (reacts || []).filter((r) => !seen.current.has(upKey(r)));
     if (!fresh.length) return;
-    fresh.forEach((r) => seen.current.add(r.id));
+    fresh.forEach((r) => seen.current.add(upKey(r)));
     /* (each team its own lane across the screen, a little either way) */
-    setUp((cur) => [...cur, ...fresh.map((r) => ({ ...r, x: 8 + ((r.team * 23 + (r.id * 37) % 17) % 84) }))]);
-    const ids = fresh.map((r) => r.id), t = window.setTimeout(() => setUp((cur) => cur.filter((x) => !ids.includes(x.id))), REACT_MS);
-    return () => clearTimeout(t);
+    show(fresh.map((r) => ({ ...r, key: upKey(r), x: lane(r.team, r.id * 37) })));
   }, [reacts]);
   /* (a new screen: whatever's up goes) */
   useEffect(() => { if (!reacts?.length && seen.current.size > 200) seen.current.clear(); }, [reacts]);
   return (<span ref={anchor} hidden>{stage && up.length > 0 && createPortal(
     <div className={"rx-layer" + (phone ? " phone" : "")} aria-hidden>
-      {up.map((r) => (<span key={r.id} className="rx-up" style={{ left: r.x + "%" }}>
+      {up.map((r) => (<span key={r.key} className="rx-up" style={{ left: r.x + "%" }}>
         <ReactIcon id={r.r} team={r.team} size={phone ? 54 : 78} />
         <span className="rx-name" style={{ color: MANY_COLORS[r.team] }}>{r.name}</span>
       </span>))}
@@ -119,7 +148,7 @@ export function ReactLayer({ reacts, phone }: { reacts?: Reaction[]; phone?: boo
 
 /* on a phone: the pad on a game's result (a player's or a captain's: the host has no team), and with no TV what the
    room taps, rising over the screen. A step behind (k): the TV and this phone agree which result it's for */
-export function GameEndReact({ on, k, code, reacts }: { on: boolean; k: string; code: string; reacts?: Reaction[] }) {
+export function GameEndReact({ on, k, code, reacts, name }: { on: boolean; k: string; code: string; reacts?: Reaction[]; name: string }) {
   const noTv = useNoTv();
-  return <>{on && <ReactPad code={code} k={k} />}{noTv && on && <ReactLayer reacts={reacts} phone />}</>;
+  return <>{on && <ReactPad code={code} k={k} name={name} />}{noTv && on && <ReactLayer reacts={reacts} phone k={k} on={on} />}</>;
 }

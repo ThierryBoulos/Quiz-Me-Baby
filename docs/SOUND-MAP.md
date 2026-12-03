@@ -11,9 +11,9 @@ layers were brought up to date.
 
 ## How to read it
 
-The night is split into 40 moments, in the order they come: the lobby, the kick-off, Let's go, a question, the clock,
-an answer, a steal, a mini-game's reveal, a result, the leaderboard, the twerk, half-time, the Comeback, the last round,
-sudden death, the winner, the end of the night. Each moment has:
+The night is split into 39 moments, in the order they come: the lobby, the kick-off, Let's go, a question, the clock,
+an answer, a steal, a mini-game's reveal, a result, the leaderboard, the twerk, the Comeback, the last round, sudden
+death, the winner, the end of the night (half-time is gone: the owner, 2 Dec night). Each moment has:
 
 - **when**: what makes it happen.
 - **length_s**: how long it lasts, in seconds (empty when it depends on the game).
@@ -26,7 +26,7 @@ sudden death, the winner, the end of the night. Each moment has:
     option, its file, its length, the owner's note). For the MC, the lines written or made for this moment that
     nothing says yet. Each one says its status: "wired in", "picked, not wired in yet" (and why), "not picked yet"
     (with all its options), or "removed by the owner".
-- **fixed**: the clashes put right on the evening of 2 Dec, and how.
+- **fixed**: the clashes put right on the evening of 2 Dec (and that night, marked "2 Dec night"), and how.
 - **clashes**: the overlaps still there, from the timings: two layers starting within about 300 ms of each other, the MC
   over a sound or music at full level, the tick against "Ten seconds!", a sound that plays before or after what it
   belongs to on the screen.
@@ -48,19 +48,27 @@ moment is silent until it is.
   iPhones too, and only where the game's sounds play. The files are fetched once, at the first tap. Their levels are
   evened out by `python3 party/scripts/sfx-picks.py`, which writes `party/lib/sfxPicks.ts` from the sounds page's picks:
   run it after the owner picks. A built-in tone plays only where nothing is picked; a sound the owner removed plays
-  nothing. The wrong answer: F and E take turns.
-- **The MC never talks over himself.** His lines wait their turn, a quarter of a second apart (after a roast, the
-  rimshot first). So two lines never overlap, but a line can come late, after the picture it was meant for.
+  nothing. The wrong answer: F and E take turns. A phone flagged (it left the game screen) gets the soft tap, never the
+  wrong answer's "nope" (2 Dec night).
+- **The MC never talks over himself, and never too often (2 Dec night, the owner: "too many and too close").** At most
+  one line in any 4 seconds, and two in any 10 (`lib/mcVoice.ts`, MC_GAP, MC_WINDOW). A line isn't said late: when two
+  come together the one that matters most is said and the other left out (a lead change, a steal, then right, time's
+  up, nobody or everybody, a round's score, last place, then wrong and "Ten seconds!", then a roast and the lobby's
+  lines); the lines that must be heard wait for their turn instead: the welcome, a round's number, a game won or tied,
+  the Comeback, the last round, sudden death and the standoff, the night's end, the kick-off's. A roast now takes the
+  wrong answer's place (one line, then the rimshot), and a steal is one line, "Steal time!", its outcome a second line
+  only when it comes 4 s or more later. No wrong-answer line while a call is being contested. A line is only said when
+  it's new: lines older than 4 s when a screen first sees them (a reload, a new night, a phone taking over) are not
+  said again.
 - **When the MC speaks.** A beat after his screen is seen, and after that screen's own sounds: an answer card 1.9 s
   (2.9 s where points land, 3.7 s after a steal), a game's result 3.4 s (3 to 8 teams 2.6 s), a reveal with the
   tumbleweed or the confetti 3 s, a game's title 2.6 s (the night's welcome 3 s, as the opening sting ends), time's up
-  1.8 s, anything else 0.9 s. Never under one of the night's moments (the leaderboard and the twerk, half-time, the last
-  round, the Comeback's montage, the standoff, the cocktail bar, the winner's moment): his screen's lines wait for it to
+  1.8 s, anything else 0.9 s. Never under one of the night's moments (the leaderboard and the twerk, the last round, the Comeback's montage, the standoff, the cocktail bar, the winner's moment): his screen's lines wait for it to
   go, then come 0.9 s after.
 - **Music under the MC.** The music dips to 30% while he speaks (the kick-off and twerk music to 45%).
 - **The research recommendation** (no music under the rules, the question or the reveal; music dips under the MC; the
-  tick only in the last 10 seconds): the owner's thinking music plays under a running clock, very quiet (12% of the
-  music level), and is gone before the last 10 seconds, at the reveal and while paused; nothing under the rules (with no
+  tick only in the last 10 seconds): the owner's thinking music plays under a running clock, at 40% of the music level
+  (just under the MC and the sounds; it was 12%, far too low: the owner, 2 Dec night), and is gone before the last 10 seconds, at the reveal and while paused; nothing under the rules (with no
   TV, the phone reading How to Play stops its lobby music).
 
 ## Massacre or not: which line, when
@@ -79,6 +87,29 @@ massacre when the losing team got nothing at all (2-0, 3-0, 5-0) or lost by 3 or
 (3-2, 3-1, 2-1) is "Game over. Did that hurt? It looked like it hurt." Before, every won 2-team game was "a massacre",
 even 3 legs to 2, and with 3 to 8 teams "That's a massacre!" was never said.
 
+## What changed on the night of 2 Dec (the owner's notes on the sounds)
+
+- **The thinking music** under a running clock: 40% of the music level, up from 12% (far too low); it still dips
+  under the MC, goes before the last 10 seconds and fades at the reveal.
+- **The clock's tick**: one tick for all of the last 10 seconds, the one that played in the last 3 (s-tick-last C);
+  the other tick (s-tick A) is gone.
+- **The MC, not too many, not too close**: one line in any 4 seconds, two in any 10; the one that matters more is
+  said, the other left out, never said late. A steal: "Steal time!" alone (no wrong-answer line or roast before it),
+  and its outcome only 4 s or more after it. A roast takes the wrong line's place.
+- **Never a "nope" on a flag or a contest**: a flagged phone gets the soft tap, not the wrong answer's sound; while a
+  call is contested no wrong-answer line is said.
+- **"Plot twist, new leaders!" on the first screen**: the TV said again whatever lines it had last, when its screen
+  came up (a new night after Play again, a reload, a phone taking over with no TV). Lines are now only said when
+  they're new (4 s at most), a new night starts with none, and a new leader is only said where points are won: not on
+  a game's opening or its leaderboard (the twerk says it there), not on the final, not when the scores are set by hand
+  or a game is skipped.
+- **Half-time is gone**, with its music, its lines and its screen checks. The Comeback's montage, which waited for it,
+  now starts the moment the leaderboard at its intro goes: the same point in the night, without half-time.
+- **The last round** starts 1 s before the leaderboard there goes, over it: the last round first, then the game's
+  title (the title used to show first).
+- **The standoff's shot**: a cartoon western revolver shot (s-shot, made with ElevenLabs: A, B, C on the sounds page;
+  A picked: the sharpest crack, one shot, the shortest tail) at the exact moment the mascots fire, 2.98 s.
+
 ## What changed on the evening of 2 Dec
 
 **The owner's picks, in the game.** Effects: the show's opening sting (the night's first game), the title's sting and
@@ -87,7 +118,7 @@ seconds' tick, time's up, the points' chime and the coins, a game won, the tumbl
 lead change banner's, the buzzer, the gavel, the bets, Double Points, Call a Friend, Fool Me Twice's cards, its LIE!
 stamps and the truth's trumpet, the thief, the barrel's spin, the click and the bang, the pours, the Battle's bell, the
 rimshot after a roast, the soft tap. Music: the leaderboard's, the winner's moment's (in place of the fanfare), the
-thinking music, sudden death's, the standoff's, half-time's, the last round's, the Comeback montage's (A).
+thinking music, sudden death's, the standoff's, the last round's, the Comeback montage's (A).
 Removed, nothing plays: the fanfare, the lobby's tap as a player joins, and the rest the owner removed.
 **Not wired in yet** (each says why in the map): a team climbing the leaderboard (it would land with the board's music
 as the rows move), the pins landing, the departure board's flaps, the jinx, an answer dropping away, the Comeback's
@@ -102,7 +133,7 @@ sound after a WRONG stamp; 6, the first tick waits for "Ten seconds!"; 8, the le
 on Next left out; 10, the sudden death line after the standoff; 11, "The last round!" 0.6 s after the bang; 12, the
 fanfare gone, the winner's music in its place, the MC after the moment, the end music after him; 13, the cocktail
 bar's sounds with its own winner and points, the MC after it; 14, the losers music after the leaderboard; 15, no music
-under How to Play. Still there: 9 (the steal's lines, up to about 10 s of talking over the steal's clock), and 16.
+under How to Play. Put right that night: 9 (the steal: one line, "Steal time!"). Still there: 16.
 
 ## The main clashes found (2 Dec, before the evening's changes)
 
@@ -140,13 +171,11 @@ under How to Play. Still there: 9 (the steal's lines, up to about 10 s of talkin
     the win tone, the pours and the MC all at once.
 14. **The losers pick**: its music starts at once under the leaderboard, with the leaderboard's sounds and line over it.
 15. **How to Play with no TV**: the phone running the game keeps its lobby music and lobby lines going under the rules.
-16. **Unsure, worth a recording**: the Comeback's montage may start under the leaderboard and before half-time (the
-    code checks half-time's start a moment too early). And "Time's up! Somewhere, a snail is laughing." has a file only
-    0.94 s long: it may be cut off.
+16. **Unsure, worth a recording**: "Time's up! Somewhere, a snail is laughing." has a file only 0.94 s long: it may be
+    cut off. (The Comeback's montage under the leaderboard: put right on 2 Dec night, it starts as the board goes.)
 
 ## Silent today, by design or because something isn't made
 
-- Half-time has its music now; both its MC lines are still to be made.
 - The Comeback's announcement line isn't made; the montage's "It's comeback time!" is.
 - The lifelines: the game asks for a lifeline line but none are wired in (they're made and waiting).
 - With 3 to 8 teams the MC says nothing on a single right or wrong answer: only nobody or everybody at a reveal.
@@ -156,6 +185,6 @@ under How to Play. Still there: 9 (the steal's lines, up to about 10 s of talkin
 
 ## Keeping it right
 
-The map describes the code as it was on the evening of 2 Dec. When a moment's sound, music or MC changes, its entry here changes too
+The map describes the code as it was on the night of 2 Dec. When a moment's sound, music or MC changes, its entry here changes too
 (the timings, the conditions, and whether a line is made). The lines' words and whether they're made come from
 `party/data/voice/mc-lines.json` and `party/public/voice/mc/`; the picks from `party/data/voice/sounds.json`.

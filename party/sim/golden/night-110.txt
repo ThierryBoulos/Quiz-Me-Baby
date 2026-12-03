@@ -1,0 +1,35 @@
+0.00 room lobby
+1.25 room playing
+1.25 roundIntro | 1 | 0-0 |  |  | 
+5.00 roundIntro | 2 | 0-0 |  |  | 
+6.75 ask | 3 | 0-0 |  |  | 
+7.50 ask | 3 | 0-0 |  | Lions used Double Dip. | 
+9.50 answer | 4 | 1-0 |  | Lions +1 point | 
+10.25 ask | 5 | 1-0 |  | Lions +1 point | 
+12.00 steal | 6 | 1-0 |  | Lions +1 point | 
+14.00 answer | 7 | 1-0 |  | Lions +1 point | 
+14.75 roundScore | 8 | 1-0 |  | Lions +1 point | 
+15.75 roundIntro | 9 | 1-0 |  | Lions +1 point | 
+17.50 ask | 10 | 1-0 |  | Lions +1 point | 
+19.25 answer | 11 | 2-0 |  | Lions +1 point | 
+20.25 ask | 12 | 2-0 |  | Lions +1 point | 
+22.00 answer | 13 | 2-2 |  | Owls +2 points | 
+23.00 answer | 13 | 2-2 |  |  | 
+24.75 steal | 14 | 2-0 |  | Lions steal a new question. | 
+26.50 answer | 15 | 2-0 |  | Lions steal a new question. | 
+27.50 roundScore | 16 | 2-0 |  | Lions steal a new question. | 
+(the scores set tied, 2-2)
+28.25 roundScore | 16 | 2-2 |  | The host set the scores: ⁨Lions⁩ 2, ⁨Owls⁩ 2. | 
+29.25 sudden | 17 | 2-2 |  | The host set the scores: ⁨Lions⁩ 2, ⁨Owls⁩ 2. | 
+30.00 sudden | 18 | 2-2 |  | The host set the scores: ⁨Lions⁩ 2, ⁨Owls⁩ 2. | 
+(said out loud: the host turns down Lions)
+39.00 sudden | 19 | 2-2 |  | ⁨Lions⁩ are out of this one. ⁨Owls⁩, it's yours to get. | 
+(…sudden: ok)
+(said out loud: the host turns down Owls)
+42.75 suddenMiss | 20 | 2-2 |  | ⁨Lions⁩ are out of this one. ⁨Owls⁩, it's yours to get. | 
+(…suddenMiss: ok)
+43.50 sudden | 21 | 2-2 |  | ⁨Lions⁩ are out of this one. ⁨Owls⁩, it's yours to get. | 
+(said out loud: the host agrees with Lions)
+46.25 final | 22 | 3-2 |  | ⁨Lions⁩ are out of this one. ⁨Owls⁩, it's yours to get. | 
+(…final: ok)
+recap: {"margin":1,"sudden":true,"leadChanges":0,"steals":[0,0],"minis":[0,0],"chart":[[0,0],[0,0],[1,0],[2,0],[2,2],[2,0],[2,2],[3,2]],"segs":[{"label":"R1","pts":[[1,0]]},{"label":"R2","pts":[[2,0],[2,2],[2,0],[2,2]]},{"label":"Sudden death","pts":[[3,2]]}],"awards":[{"t":"Down to the wire","who":"Settled in sudden death","team":0}]}

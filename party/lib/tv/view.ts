@@ -95,6 +95,8 @@ export function buildView(s: TvState, mem: Member[]): [Pub, Secret] | null {
   { const st = getSettings(); p.snd = { mc: st.mc, sound: st.sound, tick: st.tick, music: st.music, fx: st.fx ?? 1 }; }
   /* with a host: the typed answer rides with the screen (the host's phone shows it at once; the app's opinion follows with the secret) */
   if (!s.nohost && ["ask", "steal", "dishQ", "battleQ", "sudden", "battleTie"].includes(s.screen)) { p.said = [s.typed[0], s.typed[1]]; if (s.typedLate != null) p.saidLate = s.typedLate; }
+  /* (the buzzer with a host: the host's call on an answer said out loud, nothing typed: 2 Dec, the owner) */
+  if (!s.nohost && (s.heard || []).some((x) => x != null) && ["seeQ", "seeReveal", "airportQ", "airportReveal", "dishQ", "sudden"].includes(s.screen)) p.heard = [s.heard[0], s.heard[1]];
   /* the next pictures, fetched ahead on every screen (the TV takes the whole deck at the intro) */
   /* (one rule for every setup: lib/game.ts preloadOf) */
   { const sc = s.screen, all = /Intro$/.test(sc), at = ([["flag", g.flagGame], ["map", g.mapGame], ["pin", g.pinGame], ["see", g.seeGame]] as [string, G][]).find(([k, x]) => x && sc.startsWith(k));

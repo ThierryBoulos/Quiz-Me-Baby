@@ -118,7 +118,7 @@ export function callsOf(s: TvState): Call[] {
     const t = g.comeback.teams[0] as 0 | 1;
     out.push({ id: "t" + t, team: t, text: said(s.typed[t]), ok: !!s.ok[t], ...(s.app[t] != null && s.ok[t] != null && s.app[t] !== s.ok[t] ? { changed: true } : {}) });
   } else if (sc === "dishReveal") {
-    (s.legLog || []).forEach((e, i) => out.push({ id: "d" + i, team: e.team, text: e.text, ok: e.ok }));
+    (s.legLog || []).forEach((e, i) => out.push({ id: "d" + i, team: e.team, text: e.text, ok: e.ok, ...(e.aloud ? { aloud: true } : {}) }));
   } else if (sc === "battleReview" && g.battle) {
     (g.battle.log as G[][]).forEach((L, cap) => (L || []).forEach((e: G, i: number) => {
       if (e) out.push({ id: `b${cap}-${i}`, team: cap as 0 | 1, text: e.said || "", ok: !!e.got, note: String(i + 1), answer: e.q?.answer });
@@ -127,7 +127,7 @@ export function callsOf(s: TvState): Call[] {
     /* (sudden death: the question just won, on the final; one nobody got, on its own screen before the next, which
        starts clean: 2 Dec, the owner) */
     const last = sc === "battleTie";
-    s.sdLog.calls.forEach((e, i) => out.push({ id: "s" + i, team: e.team, text: e.text, ok: e.ok, note: last ? "last question" : undefined }));
+    s.sdLog.calls.forEach((e, i) => out.push({ id: "s" + i, team: e.team, text: e.text, ok: e.ok, note: last ? "last question" : undefined, ...(e.aloud ? { aloud: true } : {}) }));
   }
   for (const c of out) { if (!c.text || (s.contested || []).includes(c.id)) c.done = true; if ((s.changedIds || []).includes(c.id) && !c.skipped) c.changed = true; }
   return out;

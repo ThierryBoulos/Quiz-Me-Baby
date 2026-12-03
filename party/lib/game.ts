@@ -52,7 +52,7 @@ export type Pub = {
   decided?: { key: MiniKey; title: string; winner: 0 | 1; spare: number; pts: number };
   /* the app's calls on this screen (answer card, reveals, Battle review), and one being contested:
      with no host the other captain agrees or not before `until` (then the call stands); with a host, the host decides */
-  calls?: { id: string; team: 0 | 1; text: string; ok: boolean; done?: boolean; note?: string; answer?: string; changed?: boolean; skipped?: boolean }[];
+  calls?: { id: string; team: 0 | 1; text: string; ok: boolean; done?: boolean; note?: string; answer?: string; changed?: boolean; skipped?: boolean; aloud?: boolean }[];
   contest?: { id: string; by: 0 | 1; team: 0 | 1; text: string; ok: boolean; until: number } | null;
   /* no host: a captain's request (new total scores a–b, or a new question: what = "flag", "landmark"…) the other
      captain agrees to before `until`, or nothing changes */
@@ -63,6 +63,9 @@ export type Pub = {
   snd?: SoundNow;
   /* with a host: what the captain typed (never the answer), so the host's phone shows it the moment it lands */
   said?: Two<string[] | null>;
+  /* the buzzer with a host (2 Dec, the owner): the host's call on what a team said out loud with nothing typed (false:
+     "Wrong answer" where its typed answer would be; true: the right answer went in as theirs) */
+  heard?: Two<boolean | null>;
   missed?: { said: string[] | null };   // the steal: what the first team said (null: no answer in time), every setup (30 Nov, option A)
   /* pictures coming up next (flags under their public/fx names, map ids, landmark photos), fetched ahead so they show at once */
   preload?: { flags?: string[]; maps?: string[]; pins?: string[]; sees?: string[]; world?: boolean };
@@ -139,7 +142,7 @@ export type Pub = {
   nextOpenAt?: number;       // ...and from when the other captain may tap it too
   nextOther?: string | null; // that other captain
   intro?: import("./intro").IntroPub;   // the night's intro, before the first round (until Let's go)
-  mc?: { id: number; lines: string[] };   // the MC's latest lines (lib/mcLines.ts), said by the TV or the phone running the game
+  mc?: { id: number; lines: string[]; at?: number };   // (at: when they were picked) the MC's latest lines (lib/mcLines.ts), said by the TV or the phone running the game
   fire?: Two<boolean>;
   mrFire?: { name: string; n: number }[];   // Majority Rules: players right ten (or more) in a row            // on fire: three right in a row in the rounds, four legs in a row in a mini-game (29 Oct)
   glow?: 0 | 1 | null;            // between questions: a soft glow in the leader's colour; never during a question

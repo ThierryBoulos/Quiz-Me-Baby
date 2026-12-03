@@ -30,7 +30,7 @@ const R = 22;
 export const OpeningHold = createContext(false);
 /* plays once, from when the screen comes up (and nothing covers it); gone when it's done. Its sound with it (2 Dec, the
    sound map): the title's sound plays as the opening is seen, not as the screen comes up under the leaderboard (or the
-   twerk, half-time, the last round...: lib/showHold.ts), where it used to play unseen; with motion off, the sound alone.
+   twerk, the last round...: lib/showHold.ts), where it used to play unseen; with motion off, the sound alone.
    quiet: no title sound (sudden death's card: the standoff before it has its music) */
 export function useOpening(ms: number, kind: "lights" | "curtains", quiet = false) {
   const [on, setOn] = useState(false), hold = useContext(OpeningHold), done = useRef(false), clear = useShowsClear(null);

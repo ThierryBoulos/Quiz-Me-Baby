@@ -203,7 +203,7 @@ export default function TvRoom() {
       {isTv && <LobbyAudio on={room.status === "lobby" && !noTvNow} players={members.filter((m) => m.team != null).length}
         firstNames={Array.from({ length: teamCount }, (_, t) => (room.state?.teamNames as string[] | undefined)?.[t] || "Team " + "ABCDEFGH"[t]).some((x) => /^Team [A-H]$/.test(x))}
         allCaptains={Array.from({ length: teamCount }, (_, t) => members.some((m) => m.team === t && m.role === "captain")).every(Boolean)} />}
-      {isTv && room.status !== "lobby" && <McVoice mc={(pubMany || pub)?.mc} screen={(pubMany || pub)?.screen} />}
+      {isTv && room.status !== "lobby" && <McVoice mc={(pubMany || pub)?.mc} screen={(pubMany || pub)?.screen} contest={!!(pubMany || pub)?.contest} />}
     </TvStage>
     {/* opened on a phone, the TV's lobby is tiny: the same choice, phone-sized, along the bottom */}
     {isTv && room.status === "lobby" && (

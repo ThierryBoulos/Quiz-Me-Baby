@@ -10,6 +10,11 @@ import { colsFor, Dot, place } from "./many/PartsMany";
 import { Mascot, MascotAt, mascotOf, useMascotPicks } from "./Mascot";
 import { LETTERS } from "@/lib/many/logic";
 import { FitLine } from "./Fit";
+import { SAID_WRONG } from "@/lib/see";
+
+/* the buzzer with a host (2 Dec, the owner): an answer said out loud that the host turned down, nothing typed: "Wrong
+   answer", in italic grey, where the typed answer would be. One piece for every screen and setup */
+export const WrongAloud = () => <span className="italic font-normal" style={{ color: "var(--color-ink-3)" }}>{SAID_WRONG}</span>;
 
 export type CallTeam = { i: number; name: string; color: string };
 /* 3 teams or more, a mascot wears its team's letter (29 Nov, the owner: "people can't recognise colours, they need
@@ -68,17 +73,18 @@ export const answerLast = (k: number) => { const step = k <= 2 ? 0.12 : 0.08, ro
 
 /* callsAt (seconds, the TV): the teams' answers come in first and the calls (the stamps, the points) only that much later,
    once the answer has been shown (Don't Say the Same, 28 Nov: the answers, then the secret answer, then who said it) */
-export function TeamCalls({ teams: T, ok, typed, pts, places, word, size = "tv", delay, column, empty = "No answer", callsAt, mascots }: {
+/* aloud: the team's answer was said out loud and the host turned it down, nothing typed ("Wrong answer", WrongAloud) */
+export function TeamCalls({ teams: T, ok, typed, pts, places, word, size = "tv", delay, column, empty = "No answer", callsAt, mascots, aloud }: {
   teams: CallTeam[]; ok: (i: number) => boolean | null | undefined; typed: (i: number) => string | null | undefined;
   pts?: (i: number) => number | undefined; places?: (i: number) => number | null | undefined; word?: (i: number) => string | undefined;
-  size?: "tv" | "phone"; delay?: (n: number) => CSSProperties; column?: boolean; empty?: string; callsAt?: number; mascots?: boolean;
+  size?: "tv" | "phone"; delay?: (n: number) => CSSProperties; column?: boolean; empty?: string; callsAt?: number; mascots?: boolean; aloud?: (i: number) => boolean;
 }) {
   const picks = useMascotPicks();
   const k = T.length, tv = size === "tv", n = column ? 1 : tv ? colsFor(k) : k > 4 ? 2 : 1, dense = k > 4;
   const long = T.some((t) => t.name.length > 10);
   return (
     <div className="grid w-full" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))`, gap: tv ? "12px 24px" : "12px 10px", maxWidth: tv ? Math.min(1168, n * (dense ? 300 : 390)) : undefined, ["--beat" as string]: ".4s", ...(tv && callsAt != null ? { ["--calls" as string]: callsAt + "s" } : null) }}>
-      {T.map((t) => { const v = ok(t.i), x = typed(t.i), p = pts?.(t.i) ?? 0, pl = places?.(t.i); return (
+      {T.map((t) => { const v = ok(t.i), said = !typed(t.i) && !!aloud?.(t.i), x = typed(t.i) || (said ? <WrongAloud /> : null), p = pts?.(t.i) ?? 0, pl = places?.(t.i); return (
         <div key={t.i} className={"flex flex-col items-center gap-1 min-w-0 " + (tv ? "beat" : "")} style={delay?.(t.i)}>
           {/* (the TV: RIGHT or WRONG, "+3" and "1st right" on one middle line, the word in the middle of its box: 24 Nov,
               the owner) */}
@@ -95,7 +101,7 @@ export function TeamCalls({ teams: T, ok, typed, pts, places, word, size = "tv",
                 <FitLine className="display leading-tight min-w-0 max-w-full" min={0.6} style={{ color: t.color }}><bdi>{t.name}</bdi></FitLine>
               </span>)
             : <span className={tv ? "display basis-full text-center whitespace-normal leading-tight clamp2" : "eyebrow truncate" + (dense ? " basis-full text-center" : "")} style={{ color: t.color, ...(!tv && dense ? { letterSpacing: ".1em", fontSize: 12 } : {}) }}><bdi>{t.name}</bdi></span>}
-            {v != null && <Verdict v={v} stamp={tv} size={tv ? undefined : 14} word={word?.(t.i) ?? (v ? undefined : !x ? "No answer" : undefined)} />}
+            {v != null && <Verdict v={v} stamp={tv} size={tv ? undefined : 14} word={said ? undefined : word?.(t.i) ?? (v ? undefined : !x ? "No answer" : undefined)} />}
             {v && p > 0 && <b data-gain-src={tv ? t.i : undefined} className={"display" + (tv && callsAt != null ? " calls-late" : "")} style={{ color: "var(--color-ok)", fontSize: tv ? (dense ? 20 : 26) : 14 }}>+{p}</b>}
             {/* why that many: the order the right answers came in (the 4 Nov audit, 3.8: +4, +3, +2 said nothing) */}
             {v && p > 0 && pl && <span className={"shrink-0" + (tv && callsAt != null ? " calls-late" : "")} style={{ color: "var(--color-ink-3)", fontSize: tv ? (dense ? 18 : 20) : 12 }}>{place(pl)} right</span>}

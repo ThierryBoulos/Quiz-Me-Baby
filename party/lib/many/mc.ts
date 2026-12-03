@@ -12,8 +12,11 @@ function say(s: StateM, moments: string[]) {
   if (!getSettings().mc || !moments.length) return;
   const used = (s.mcUsed = s.mcUsed || []), out: string[] = [];
   for (const m of moments) { const id = m.startsWith("mc-") ? m : nextMc(m, () => used, rnd); if (id) out.push(id); }
-  if (out.length) s.mc = { id: (s.mcN = (s.mcN || 0) + 1), lines: out.slice(0, 3) };
+  if (out.length) s.mc = { id: (s.mcN = (s.mcN || 0) + 1), lines: out.slice(0, 3), at: Date.now() };
 }
+/* the leader as the scores stand now, without a word (scores set by hand, a game skipped: 2 Dec night) */
+const leaderOf = (s: StateM) => { const T = s.teams, top = Math.max(...T.map((x) => x.score)); return T.filter((x) => x.score === top).length === 1 && top > 0 ? T.findIndex((x) => x.score === top) : null; };
+export function mcLeaderSyncM(s: StateM) { const l = leaderOf(s); if (l != null) s.mcLeader = l; }
 
 /* A MASSACRE with 3 to 8 teams (2 Dec, as with 2 teams, lib/tv/mc.ts massacre): the winner's points this game against the
    next best: every other team got nothing (the winner 2 or more), or the winner got twice the next best and 3 or more
@@ -53,6 +56,8 @@ export function mcMany(s: StateM) {
   }
   const T = s.teams, top = Math.max(...T.map((x) => x.score)), lead = T.filter((x) => x.score === top).length === 1 ? T.findIndex((x) => x.score === top) : null;
   if (s.screen === "final" && !once.final) { once.final = true; moments.push(...(lead == null ? ["finaltie", "goodnight"] : ["final", "losers", "goodnight"])); }
-  else if (lead != null && top > 0) { if (s.mcLeader != null && s.mcLeader !== lead) moments.push("lead"); s.mcLeader = lead; }
+  /* (a new leader, as points are won: never on a game's opening, under its leaderboard, where the twerk says it; nor for
+     scores set by hand or a game skipped, mcLeaderSyncM: 2 Dec night) */
+  else if (lead != null && top > 0) { if (s.mcLeader != null && s.mcLeader !== lead && s.screen !== "intro") moments.push("lead"); s.mcLeader = lead; }
   say(s, moments);
 }

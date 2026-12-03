@@ -49,6 +49,7 @@ export type PubMany = {
   /* the buzzer, up to 4 teams (What Do You See?, the Cocktail or Dish, the Airport: 29 Nov, the owner): who buzzed, who on
      it hit BUZZ, when its seconds to type run out; out: the teams out of this one */
   bz?: { buzz: number | null; by: string | null; typeBy: number | null };
+  heard?: (boolean | null)[];                     // ...and the host's call on what a team said out loud, nothing typed (false: "Wrong answer", 2 Dec)
   reacts?: Reaction[];                            // the room's reactions on a game's result, while they're up (lib/react.ts)
   roulette?: RrPub;                               // Russian Roulette: the barrel, each team's chamber and question (what's behind them at the reveal)
   see?: SePub;                                    // What Do You See?: the picture and how it clears; at the reveal what it was, the fastest right guess
@@ -88,7 +89,7 @@ export type PubMany = {
   mrNot?: { name: string; why: "off" | "back" }[];
   foolSecs?: [number, number];                    // Fool Me Twice's intro: seconds to write a lie, and to pick   // ...after Start: on the list but not counted on this question, and why
   mrFire?: { name: string; n: number }[];         // ...a player right every question so far, at the reveal
-  mc?: { id: number; lines: string[] };   // the MC's latest lines (lib/mcLines.ts), said by the TV or the phone running the game
+  mc?: { id: number; lines: string[]; at?: number };   // (at: when they were picked) the MC's latest lines (lib/mcLines.ts), said by the TV or the phone running the game
   skip?: string;                                  // Skip game (1 Dec): the game on now can be skipped (its name), the host's phone
   snd?: SoundNow;                                 // the four sound switches and the sounds-and-music slider as the TV has them, for the host's phone
   flags?: FlagM[];                                // left the screen during a question, or pasted (the host's list; no host: the captains')
@@ -178,6 +179,7 @@ export function buildMany(s: StateM, t?: { stakesPick: number; stakes: number; r
     if (buzzOn(s) && !rev) { const T = m.key === "see" ? SEE_TYPE : getSettings().tDishType;
       pub.bz = { buzz: s.buzz ?? null, by: s.buzz != null ? s.buzzBy ?? null : null, typeBy: s.buzz != null && s.buzzAt && s.typed[s.buzz] == null ? s.buzzAt + T * 1000 : null };
       pub.out = s.teams.map((_, t) => !!s.out?.[t]); }
+    if (buzzOn(s) && s.heard?.some((x) => x != null)) pub.heard = [...s.heard];
     if (m.key === "quiz" && q.theme) pub.theme = q.theme;
     /* its level: the poster's rating (tonight's bill, 28 Nov) */
     if (m.key === "quiz" && levelOf(q.difficulty)) pub.level = q.difficulty;

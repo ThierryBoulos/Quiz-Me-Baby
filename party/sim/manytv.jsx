@@ -178,6 +178,26 @@ async function buzzers(k, phone, tag) {
       send("c2", "buzz", {}); await tick(300); send("c2", "answer", { text: ansOf(), k: kq() }); await tick(400);
       check(`${tag} ${key}: right: the reveal, the team that buzzed takes it`, pub().screen === "reveal" && (pub().reveal?.winners || []).join() === "2", `${pub().screen} ${JSON.stringify(pub().reveal?.winners)}`);
     }
+    /* said out loud (2 Dec, the owner: "they can type it OR shout and the host press agree"): the host's Right or Wrong
+       on what the team that buzzed said, nothing typed, as a typed answer's */
+    for (const key of ["see", "dish", "airport"]) {
+      await setup(k, phone, [key]); await judge("m/start"); await tick(400);
+      const kq = () => `${pub().qid}|q`;
+      send("c1", "buzz", {}); await tick(300);
+      await judge("m/heard", { t: 1, v: false });
+      check(`${tag} ${key}: said out loud, turned down: out, "Wrong answer", the clock goes on`, pub().screen === "q" && !!pub().out?.[1] && pub().heard?.[1] === false && pub().bz?.buzz == null && pub().deadline != null && !pub().sent[1],
+        `${pub().screen} ${JSON.stringify(pub().out)} ${JSON.stringify(pub().heard)}`);
+      send("c1", "answer", { text: ansOf(), k: kq() }); await tick(300);
+      check(`${tag} ${key}: ...and nothing typed is taken from that team after`, pub().screen === "q" && !pub().sent[1]);
+      send("c2", "buzz", {}); await tick(300);
+      await judge("m/heard", { t: 0, v: true });
+      check(`${tag} ${key}: the host's call for a team that didn't buzz does nothing`, pub().screen === "q" && pub().bz?.buzz === 2);
+      await judge("m/heard", { t: 2, v: true });
+      const R = pub().reveal;
+      check(`${tag} ${key}: said out loud, agreed: the reveal, that team takes it with the right answer, on a typed right one's points`,
+        pub().screen === "reveal" && (R?.winners || []).join() === "2" && R?.typed?.[2] === ansOf() && R?.pts?.[2] === k && pub().heard?.[1] === false && R?.typed?.[1] == null,
+        `${pub().screen} ${JSON.stringify(R?.winners)} ${JSON.stringify(R?.typed)} ${JSON.stringify(R?.pts)} ${JSON.stringify(pub().heard)}`);
+    }
     return;
   }
   for (const key of ["see", "dish", "airport"]) {

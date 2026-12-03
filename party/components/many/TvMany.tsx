@@ -48,9 +48,8 @@ import { DishBarTv, dishOfMany } from "../DishBar";
 import { PeekLayer } from "../Peek";
 import { RideChips } from "../RideChips";
 import { ReactLayer } from "../Reactions";
+import { reactScreenMany } from "@/lib/react";
 import { LeaderboardTv, useLeaderboard } from "../Leaderboard";
-import { HalftimeTv } from "../Halftime";
-import { halftimeMany } from "@/lib/halftime";
 import { withThemes } from "../gameCheers";
 
 /* a mini-game's reveal: no drumroll, so its pieces land straight away (the same moves, a shorter beat) */
@@ -86,7 +85,7 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
   const sdTied = g?.key === "sudden" ? g.only ?? [] : [];
   const sd = useStandoff(join?.code ? join.code + ":sdm" : null, pub.screen === "intro" && g?.key === "sudden" && sdTied.length > 1 && !pub.intro && !lb);
   /* the last round, once, as the night's last game opens: after the leaderboard, before its opening (components/LastRound.tsx, 2 Dec) */
-  const lr = useLastRound(lastId(join?.code, (g?.key ?? "") + (g?.index ?? ""), T.map((t) => t.score)), lastGameM(pub), !!lb || !!pub.intro || ko);
+  const lr = useLastRound(lastId(join?.code, (g?.key ?? "") + (g?.index ?? ""), T.map((t) => t.score)), lastGameM(pub), !!pub.intro || ko, !!lb);
   /* the winner's moment first (components/FinalShow.tsx, 30 Nov, the owner); tied at the top: as before */
   const fsOrder = pub.final ? [...pub.final.order].sort((a, b) => a.place - b.place) : [];
   const fs = useFinalShow(join?.code ? `${join.code}:${pub.step}` : null, pub.screen === "final" && fsOrder.filter((o) => o.place === 1).length === 1, () => { setAfterFs(true); setRecap(true); });
@@ -121,10 +120,8 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
           : { t: t.i, kind: mascotOf(picks, t.i), color: t.color, in: !!pub.sent[t.i] })} />
       {/* (idea 7, the owner's picks, 29 Nov: nobody gets it, a tumbleweed; every team gets it, the confetti; no steals with 3 to 8) */}
       {/* the room's reactions, rising (29 Nov, the owner: components/Reactions.tsx) */}
-      <ReactLayer reacts={pub.reacts} />
+      <ReactLayer reacts={pub.reacts} k={pub.screen + ":" + pub.step} on={reactScreenMany(pub.screen)} />
       <LeaderboardTv rows={lb} />
-      {/* half-time, once a night, straight after the leaderboard at the night's halfway point (components/Halftime.tsx) */}
-      <HalftimeTv code={join?.code} when={halftimeMany(pub)} />
       <MomentLayer id={"mo" + pub.screen + (g?.key ?? "") + (pub.qid ?? "")} m={pub.screen === "reveal" && R && !pub.paused && g && !["majority", "fool", "stakes"].includes(g.key) && R.winners
         ? (R.winners.length === 0 ? { k: "none" } : shownTeams(pub).length > 1 && shownTeams(pub).every((t) => R.winners!.includes(t.i)) ? { k: "all" } : null) : null} />
       {/* the night's intro, before the first game: the plan, until the host's Let's go */}
@@ -354,7 +351,7 @@ function Sent({ pub, column, mascots, roomy }: { pub: PubMany; column?: boolean;
 function FlagRowsMany({ pub, size, delay, callsAt, mascots }: { pub: PubMany; size: "tv" | "phone"; delay?: (i: number) => React.CSSProperties; callsAt?: number; mascots?: boolean }) {
   const R = pub.reveal!, say = pub.game?.key === "say";
   return <TeamCalls teams={shownTeams(pub)} size={size} delay={delay} callsAt={callsAt} ok={(i) => R.ok?.[i]} typed={(i) => R.typed?.[i]} pts={(i) => R.pts?.[i]} places={(i) => (say ? null : R.places?.[i])}
-    word={say ? (i) => sayWord(R.ok?.[i], R.typed?.[i], R.why?.[i]) : undefined} mascots={mascots} />;
+    word={say ? (i) => sayWord(R.ok?.[i], R.typed?.[i], R.why?.[i]) : undefined} mascots={mascots} aloud={(i) => pub.heard?.[i] === false} />;
 }
 
 /* a game's name in lines that fit its stretch of the chart (a capital about 0.7 of the size wide, with the spacing) */

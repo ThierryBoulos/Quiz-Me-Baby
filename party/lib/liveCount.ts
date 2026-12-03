@@ -7,6 +7,8 @@
 import { useEffect, useState } from "react";
 import type { RealtimeChannel } from "@supabase/supabase-js";
 import { sb } from "./supabase";
+import { LIVE_LINES } from "./liveLines";
+import { isReact, type ReactId } from "./react";
 
 type Live = { leg: string; n: number; at: number };
 const subs = new Set<(l: Live) => void>();
@@ -20,7 +22,8 @@ export function useLiveRoom(code: string | undefined) {
       if (ch) void sb().removeChannel(ch);
       room = code;
       ch = sb().channel("count:" + code, { config: { broadcast: { self: false } } })
-        .on("broadcast", { event: "count" }, (m) => { const l = m.payload as Live | undefined; if (l && typeof l.n === "number") subs.forEach((f) => f({ ...l, at: Date.now() })); });
+        .on("broadcast", { event: "count" }, (m) => { const l = m.payload as Live | undefined; if (l && typeof l.n === "number") subs.forEach((f) => f({ ...l, at: Date.now() })); })
+        .on("broadcast", { event: "react" }, (m) => { const x = quick(m.payload); if (x) rxSubs.forEach((f) => f(x)); });
       ch.subscribe();
     }
     users++;
@@ -43,4 +46,28 @@ export function useLiveCount(leg: string, official: number) {
   /* a number that never got confirmed doesn't stay: after 3 s the game's count stands */
   useEffect(() => { if (!live) return; const t = setTimeout(() => setLive(null), 3000); return () => clearTimeout(t); }, [live]);
   return live && live.leg === leg ? live.n : official;
+}
+
+/* THE REACTIONS, QUICK (2 Dec, the owner: "one lands on the TV about 2 seconds after the tap"). The same way as the
+   count: the tapping phone says its reaction on the room's live channel the moment it's tapped, and the TV (with no TV,
+   every phone, and the tapping phone itself at once) puts it up straight away: one hop, about a tenth of a second,
+   instead of phone to database to TV, then the TV's next write (a second's wait, so a room full of taps goes out
+   together) and back. The tap still goes to the game as before (the TV counts four a player and keeps the record), and
+   whichever copy lands first goes up; the other is nothing (its tag). Off with the live lines (LIVE_LINES = false). */
+export type QuickReact = { tap: string; r: ReactId; k: string; team: number; name: string };
+const rxSubs = new Set<(x: QuickReact) => void>();
+function quick(p: unknown): QuickReact | null {
+  const x = p as Partial<QuickReact> | undefined;
+  if (!x || typeof x.tap !== "string" || !isReact(x.r) || typeof x.k !== "string" || typeof x.team !== "number" || !(x.team >= 0 && x.team < 8) || typeof x.name !== "string") return null;
+  return { tap: x.tap.slice(0, 12), r: x.r, k: x.k.slice(0, 80), team: x.team, name: x.name.slice(0, 18) };
+}
+export function sayReact(x: QuickReact) {
+  if (!LIVE_LINES) return;
+  rxSubs.forEach((f) => f(x));
+  if (!ch) return;
+  void ch.send({ type: "broadcast", event: "react", payload: x }).catch(() => { /* the game's copy still comes */ });
+}
+export function hearReacts(f: (x: QuickReact) => void): () => void {
+  rxSubs.add(f);
+  return () => { rxSubs.delete(f); };
 }

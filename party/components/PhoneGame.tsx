@@ -21,6 +21,8 @@ import { FOOL } from "@/lib/minis/fool";
 import { MAP } from "@/lib/minis/map";
 import { MapAnswer } from "./MapGame";
 import { HostCalls } from "./HostCalls";
+import { WrongAloud } from "./TeamCalls";
+import { HEARD_HOST, SAID_WRONG } from "@/lib/see";
 import { SAY } from "@/lib/minis/say";
 import { DISH } from "@/lib/minis/dish";
 import { CLOSEST } from "@/lib/minis/closest";
@@ -217,7 +219,7 @@ function MajorityList({ pub, me, act, during }: { pub: Pub; me: Member; act?: (m
    components/LastRound.tsx, 2 Dec) */
 function Lb2({ pub, code, children }: { pub: Pub; code?: string; children?: ReactNode }) {
   const rows = useLeaderboard(code, pub.screen, isResult2(pub.screen), /Intro$/.test(pub.screen), pub.teams.map((t, i) => ({ name: t.name, score: t.score, color: MANY_COLORS[i] })));
-  const noTv = useNoTv(), lr = useLastRound(lastId(code, pub.screen + pub.r, pub.teams.map((t) => t.score)), noTv && lastGame2(pub), !!rows);
+  const noTv = useNoTv(), lr = useLastRound(lastId(code, pub.screen + pub.r, pub.teams.map((t) => t.score)), noTv && lastGame2(pub), false, !!rows);
   return <OpeningHold.Provider value={lr.hold}><LeaderboardPhone rows={rows} />{lr.show && <LastRoundPhoneShow teams={pub.teams.map((t, i) => ({ name: t.name, score: t.score, color: MANY_COLORS[i] }))} />}{children}</OpeningHold.Provider>;
 }
 /* the losers pick (30 Nov, the owner): the picking captain's menu; everyone else the line (components/LosersPick.tsx) */
@@ -303,7 +305,8 @@ function HostGameBody({ pub, secret: raw, send, busy, fire = send }: { pub: Pub;
     return <WhoAnswered head={`${ts.filter((t) => pub.sent?.[t]).length} of ${ts.length} teams answered`} oneCol
       rows={ts.map((t) => { const x = typed(t), on = !!pub.sent?.[t]; return { key: t, name: T[t].name, color: tc(t), dot: <Dot t={t} color={tc(t)} size={14} />, lit: on,
         status: on ? "✓ in" : "waiting", statusColor: on ? "var(--color-ok)" : "var(--color-ink-3)",
-        typed: x?.length ? <div className="text-14 font-bold leading-snug pl-[22px] break-words"><bdi>{x.join("  /  ")}</bdi>{pub.saidLate === t && <span className="text-13 font-semibold text-[var(--color-ink-3)]"> (after time&rsquo;s up)</span>}</div> : null }; })} />; };
+        typed: x?.length ? <div className="text-14 font-bold leading-snug pl-[22px] break-words"><bdi>{x.join("  /  ")}</bdi>{pub.saidLate === t && <span className="text-13 font-semibold text-[var(--color-ink-3)]"> (after time&rsquo;s up)</span>}</div>
+          : !nums && pub.heard?.[t] === false ? <div className="text-14 leading-snug pl-[22px]"><WrongAloud /></div> : null }; })} />; };
   const Typed = ({ t }: { t: 0 | 1 }) => {
     /* what they typed comes with the screen itself, so it shows before the secret (the answer, the app's call) lands */
     const x = (loading ? null : secret.typed?.[t]) ?? pub.said?.[t];
@@ -312,8 +315,12 @@ function HostGameBody({ pub, secret: raw, send, busy, fire = send }: { pub: Pub;
   /* RIGHT / WRONG under the answer, once there IS an answer (or the clock ran out with none: then the
      app suggests WRONG). The app's call is pre-selected; either button rules. `aloud`: the Battle with a
      host is answered out loud, so the buttons are there from the start, with no suggestion. */
-  const Judge = ({ t, right, wrong, aloud }: { t: 0 | 1; right: Record<string, unknown>; wrong: Record<string, unknown>; aloud?: boolean }) => {
+  /* `heard`: the buzzer (2 Dec, the owner): the team that buzzed can say it out loud instead of typing it, so the buttons
+     are there from the buzz, with no suggestion, and rule on what was said (ui/heard); once something's typed, on that */
+  const Judge = ({ t, right, wrong, aloud, heard }: { t: 0 | 1; right: Record<string, unknown>; wrong: Record<string, unknown>; aloud?: boolean; heard?: boolean }) => {
     const x = !loading && !!secret.typed?.[t], late = !x && !!pub.timeUp;
+    if (heard && !x && !(pub.said?.[t]?.length)) return (<><p className="text-center text-13 text-[var(--color-ink-2)]">{HEARD_HOST}</p>
+      <RulingPicker value={null} app={null} busy={busy || loading} label={`Rule on ${poss(T[t].name)} answer`} onPick={(v) => send({ type: "ui/heard", t, v })} /></>);
     if (!x && !late && !aloud) return null;
     const app = x ? secret.match?.[t] ?? null : late ? false : null;
     return (<>{app != null && <p className="text-center text-13 text-[var(--color-ink-2)]">The game&rsquo;s call is filled in. Tap one to rule.</p>}
@@ -324,7 +331,7 @@ function HostGameBody({ pub, secret: raw, send, busy, fire = send }: { pub: Pub;
   /* (only: the teams with a call, the Comeback's; its type "ui/flip" turns its call over, by the call's id: 25 Nov) */
   const Rulings = ({ type, say, sub, neg, only }: { type: string; say?: boolean; empty?: string; sub?: (t: 0 | 1) => React.ReactNode; neg?: (t: 0 | 1) => string | undefined; only?: number[] }) =>
     <HostCalls say={say} busy={busy} calls={([0, 1] as const).filter((t) => !only || only.includes(t)).map((t) => { const k = pickKey(t), v = k in picked ? picked[k] : pub.reveal?.ok?.[t];
-      return { t, name: T[t].name, color: tc(t), typed: pub.reveal?.typed?.[t]?.[0], value: v, app: pub.reveal?.app?.[t], sub: sub?.(t), neg: neg?.(t),
+      return { t, name: T[t].name, color: tc(t), typed: pub.reveal?.typed?.[t]?.[0], value: v, app: pub.reveal?.app?.[t], sub: sub?.(t), neg: neg?.(t), aloud: pub.heard?.[t] === false,
         onPick: (nv: boolean) => { const id = type === "ui/flip" ? (pub.calls || []).find((c) => c.team === t)?.id : null; if (type === "ui/flip" && id == null) return;
           setPicked((c) => ({ ...c, [k]: nv })); setTimeout(() => setPicked((c) => { if (!(k in c)) return c; const n = { ...c }; delete n[k]; return n; }), 8000); fire(type === "ui/flip" ? { type, id, v: nv } : { type, t, v: nv }); } }; })} />;
   /* a results screen: exactly what the players see, and the host's button */
@@ -420,7 +427,7 @@ function HostGameBody({ pub, secret: raw, send, busy, fire = send }: { pub: Pub;
         {pub.sudden.buzz ? (pub.buzz != null ? (<div className="flex flex-col gap-2 mt-auto">
           <div className="display text-26 text-center" style={{ color: tc(pub.buzz) }}>{T[pub.buzz].name} buzzed</div>
           <Typed t={pub.buzz} />
-          <Judge t={pub.buzz} right={{ type: "ui/sdRight" }} wrong={{ type: "ui/sdWrong" }} />
+          <Judge t={pub.buzz} right={{ type: "ui/sdRight" }} wrong={{ type: "ui/sdWrong" }} heard />
           {!secret.typed?.[pub.buzz] && pub.sudden.typeBy && <div className="flex items-center justify-center gap-3 text-14 text-[var(--color-ink-2)]"><Clock deadline={pub.sudden.typeBy} size={48} />to type it</div>}
         </div>) : (<>
           <Line>Waiting for a buzz…{[0, 1].filter((t) => pub.out?.[t]).map((t) => ` ${T[t].name} are out.`).join("")}</Line>
@@ -531,7 +538,10 @@ function HostGameBody({ pub, secret: raw, send, busy, fire = send }: { pub: Pub;
         {(() => { const bz = pub.buzz ?? null; return <WhoAnswered oneCol head={bz != null ? <><bdi>{T[bz].name}</bdi> buzzed: saying it out loud, and typing it</> : "Waiting for a buzz…"}
           rows={([0, 1] as const).map((t) => { const x = (loading ? null : secret.typed?.[t]) ?? pub.said?.[t], out = !!pub.see?.out?.[t], on = bz === t;
             return { key: t, name: T[t].name, color: tc(t), dot: <Dot t={t} color={tc(t)} size={14} />, lit: on, statusColor: out ? "var(--color-no)" : on ? "var(--color-ok)" : "var(--color-ink-3)",
-              status: out ? "✗ out" : on ? "buzzed!" : "can buzz", typed: x?.length ? <div className="text-14 font-bold leading-snug pl-[22px] break-words"><bdi>{x.join("  /  ")}</bdi></div> : null }; })} />; })()}
+              status: out ? "✗ out" : on ? "buzzed!" : "can buzz", typed: x?.length ? <div className="text-14 font-bold leading-snug pl-[22px] break-words"><bdi>{x.join("  /  ")}</bdi></div>
+                : pub.heard?.[t] === false ? <div className="text-14 leading-snug pl-[22px]"><WrongAloud /></div> : null }; })} />; })()}
+        {/* (said out loud: the host's Right or Wrong from the buzz, no need to type: 2 Dec, the owner) */}
+        {pub.buzz != null && <Judge t={pub.buzz} heard right={{ type: "ui/heard", t: pub.buzz, v: true }} wrong={{ type: "ui/heard", t: pub.buzz, v: false }} />}
         {/* (no Pause or Change picture while a team that buzzed is answering: the clock is stopped for it already) */}
         <div className="flex gap-2 justify-center mt-auto">{pub.buzz == null && <Pause />}{pub.buzz == null && <Small ghost label="Change picture" move={{ type: "see/swap" }} />}<Small label="Reveal now" move={{ type: "ui/reveal" }} /></div>
       </div>);
@@ -596,6 +606,10 @@ function HostGameBody({ pub, secret: raw, send, busy, fire = send }: { pub: Pub;
         <ToSide order={2}><div className="grid place-items-center main-clock"><Clock deadline={pub.deadline} left={pub.left} timeUp={pub.timeUp} size={sideways ? 64 : 90} /></div></ToSide>
         <AnswerCard />
         <Who />
+        {/* (said out loud: who buzzed, and the host's Right or Wrong from the buzz, no need to type: 2 Dec, the owner) */}
+        {pub.buzz != null && <div className="flex flex-col gap-2">
+          <div className="display text-26 text-center" style={{ color: tc(pub.buzz) }}>{T[pub.buzz].name} buzzed</div>
+          <Judge t={pub.buzz} heard right={{ type: "ui/heard", t: pub.buzz, v: true }} wrong={{ type: "ui/heard", t: pub.buzz, v: false }} /></div>}
         {/* (no Pause or Change board while a team that buzzed is answering, as What Do You See?: 29 Nov) */}
         <div className="flex flex-wrap gap-2 justify-center mt-auto">{pub.buzz == null && <Pause />}{pub.buzz == null && <Small ghost label={AIRPORT.change} move={{ type: "airport/swap" }} />}<Small label="Reveal now" move={{ type: "ui/reveal" }} /></div>
       </div>);
@@ -678,7 +692,7 @@ function HostGameBody({ pub, secret: raw, send, busy, fire = send }: { pub: Pub;
         {pub.buzz != null ? (<div className="flex flex-col gap-2 mt-auto">
           <div className="display text-26 text-center" style={{ color: tc(pub.buzz) }}>{T[pub.buzz].name} buzzed</div>
           <Typed t={pub.buzz} />
-          <Judge t={pub.buzz} right={{ type: "dish/right" }} wrong={{ type: "dish/wrong" }} />
+          <Judge t={pub.buzz} right={{ type: "dish/right" }} wrong={{ type: "dish/wrong" }} heard />
           {!secret.typed?.[pub.buzz] && pub.dish?.typeBy && <div className="flex items-center justify-center gap-3 text-14 text-[var(--color-ink-2)]"><Clock deadline={pub.dish.typeBy} size={48} />to type it</div>}
         </div>) : (<>
           <Line>{pub.dish?.late != null ? `Time's up for ${T[pub.dish.late].name}. ` : ""}Waiting for a buzz…{[0, 1].filter((t) => pub.out?.[t]).map((t) => ` ${T[t].name} are out.`).join("")}</Line>
@@ -691,7 +705,7 @@ function HostGameBody({ pub, secret: raw, send, busy, fire = send }: { pub: Pub;
         <OnScreen pub={pub} small />
         <Result pub={pub} host headOnly />
         <HostCalls intro="Tap a call to change it." busy={busy} calls={([0, 1] as const).map((t) => { const c = C.find((x) => x.team === t);
-          return { t, name: T[t].name, color: tc(t), typed: c?.text, value: c?.ok, onPick: (v: boolean) => { if (c && v !== c.ok) send({ type: "ui/flip", id: c.id }); } }; })} />
+          return { t, name: T[t].name, color: tc(t), typed: c?.text, value: c?.ok, aloud: !!c?.aloud && !c.text, onPick: (v: boolean) => { if (c && v !== c.ok) send({ type: "ui/flip", id: c.id }); } }; })} />
         {(() => { const w = pub.reveal?.w; const h = takeText(w === 0 || w === 1 ? [w] : [], ([0, 1] as const).map((t) => ({ name: T[t].name, color: tc(t) }))); return <Big text={h.text} color={h.color} size={32} />; })()}
         <Calls pub={pub} host cardOnly busy={busy} act={send} />
         <Main label="Next" move={{ type: "dish/next" }} />
@@ -951,7 +965,7 @@ function Calls({ pub, mine, host, busy, act, cardOnly, card }: { pub: Pub; mine?
         style={{ gridTemplateColumns: "auto minmax(0, 1fr) auto" }}>
         {lastQ && <div className="eyebrow text-center col-span-3">The last question</div>}
         {C.map((c, i) => { const dim = { opacity: K && K.id !== c.id ? 0.6 : 1 }, grouped = C.length > 4, head = grouped && (i === 0 || C[i - 1].team !== c.team);
-          const col = c.skipped ? "var(--color-ink-2)" : c.ok ? "var(--color-ok)" : "var(--color-no)", said = c.text || (c.ok && c.answer) || (say ? "" : "No answer"); return (
+          const col = c.skipped ? "var(--color-ink-2)" : c.ok ? "var(--color-ok)" : "var(--color-no)", said = c.text || (c.ok && c.answer) || (c.aloud ? SAID_WRONG : say ? "" : "No answer"); return (
           <Fragment key={c.id}>
             {head && <div className={"col-span-3 font-bold text-13 eyebrow" + (i ? " mt-2" : "")} style={{ color: tc(c.team) }}>{T[c.team].name}</div>}
             {/* the name cut short, the answer whole: this list is the only place a captain sees what was typed (29 Oct) */}
@@ -1092,7 +1106,7 @@ function ResultBody({ pub, mine, headOnly, part, host = false, act }: { pub: Pub
     if (headOnly) return <>{top}</>;
     /* a row for each team that answered: the team asked, then the steal */
     /* (the host: Change in each row, which flips the call, as the list under it used to) */
-    const rows = (pub.calls || []).map((c) => row(c.team, c.text || "No answer", c.text && !c.skipped ? c.ok : null, <Pts n={by === c.team && c.ok ? Rr.pts : 0} />,
+    const rows = (pub.calls || []).map((c) => row(c.team, c.text || (c.aloud ? <WrongAloud /> : "No answer"), (c.text || c.aloud) && !c.skipped ? c.ok : null, <Pts n={by === c.team && c.ok ? Rr.pts : 0} />,
       /* (wraps under the answer on a narrow phone: on a 360-wide one it ran over the points, 11 Nov) */
       host && act ? <span className="flex flex-wrap items-center gap-x-2">{c.note && <span>{c.note}</span>}{c.changed && <span style={{ color: "var(--color-gold)" }}>host&rsquo;s call</span>}
         <button type="button" className="text-13 font-bold underline underline-offset-4 min-h-[44px] min-w-[44px] px-2" style={{ color: "var(--color-ink-2)" }} onClick={() => act({ type: "ui/flip", id: c.id })}>Change</button></span> : c.note));
@@ -1132,7 +1146,7 @@ function ResultBody({ pub, mine, headOnly, part, host = false, act }: { pub: Pub
       {top}
       {/* (Guess the Flag: the point each flag pays, "+1", in a Pts column, as with 3 to 8 teams: 23 Nov, the owner) */}
       <ResultTable head={["Said", "Pts"]} rows={([0, 1] as const).map((t) => { const v = ok(t), x = pub.reveal?.typed?.[t]?.[0];
-        return row(t, x ?? "No answer", x ? v : null, <Pts n={w === t || w === "tie" ? 1 : 0} />,
+        return row(t, x ?? (pub.heard?.[t] === false ? <WrongAloud /> : "No answer"), x || pub.heard?.[t] === false ? v : null, <Pts n={w === t || w === "tie" ? 1 : 0} />,
           say && x && !v ? (pub.reveal?.offList?.[t] ? SAY.why.off : v === pub.reveal?.app?.[t] ? SAY.why.said : SAY.noScore) : undefined); })} /></>);
   }
   if (sc === "comebackReveal" && pub.reveal && pub.comeback) { const t = pub.comeback.teams[0] as 0 | 1, x = pub.reveal.typed?.[t]?.[0];
@@ -1155,7 +1169,7 @@ function ResultBody({ pub, mine, headOnly, part, host = false, act }: { pub: Pub
   if (sc === "dishReveal" && pub.reveal) { const w = pub.reveal.w, C = pub.calls || [];
     if (headOnly && host) return <>{P}</>;
     return <>{P}<ResultTable head={["Said", "Pts"]} rows={([0, 1] as const).map((t) => { const c = C.find((x) => x.team === t);
-      return row(t, c?.text || "No answer", c?.text ? c.ok : null, <Pts n={w === t ? 1 : 0} />); })} /></>; }
+      return row(t, c?.text || (c?.aloud ? <WrongAloud /> : "No answer"), c?.text || c?.aloud ? c?.ok : null, <Pts n={w === t ? 1 : 0} />); })} /></>; }
   if (sc === "auctionLeg" && pub.auction?.last) { const L = pub.auction.last; return (<>
     {/* one headline (who takes the leg); the how, small; the legs, as a board */}
     <div className="text-center flex flex-col items-center gap-2" role="status" aria-live="polite">
@@ -1415,14 +1429,14 @@ function status(pub: Pub, me: Member, noTv = false) {
     case "foolPick": return pub.sent?.[mine] ? "Picked. Wait for the reveal." : cap ? "Which one is the truth?" : "Your captain picks the truth.";
     case "foolReveal": return "The reveal";
     case "seeQ": { const by = pub.see?.by, me1 = !!by && by === me.name;
-      return pub.see?.out?.[mine] ? (!pub.sent?.[mine] ? "Time's up. You're out of this picture." : cap ? "Wrong. You're out of this picture." : "Your team guessed wrong: out of this picture.")   // ("your team", not "your captain": 23 Nov, the owner)
+      return pub.see?.out?.[mine] ? (!pub.sent?.[mine] && pub.heard?.[mine] !== false ? "Time's up. You're out of this picture." : cap ? "Wrong. You're out of this picture." : "Your team guessed wrong: out of this picture.")   // ("your team", not "your captain": 23 Nov, the owner)
       : pub.buzz === mine ? (pub.sent?.[mine] ? "Answer sent. The game checks it."
         : cap ? `${me1 || !by ? "You" : "Your team"} buzzed! Say it out loud and type it.` : `${me1 ? "You" : "Your team"} buzzed! Say it out loud: your captain types it.`)
       : pub.buzz != null ? `${T[pub.buzz].name} buzzed` : "Know it? BUZZ!"; }
     case "pinQ": return cap ? PIN.topCaptain : PIN.topPlayer;
     /* (a buzzer, as What Do You See?: 29 Nov, the owner) */
     case "airportQ": { const by = pub.by, me1 = !!by && by === me.name;
-      return pub.out?.[mine] ? (!pub.sent?.[mine] ? "Time's up. You're out of this board." : cap ? "Wrong. You're out of this board." : "Your team guessed wrong: out of this board.")
+      return pub.out?.[mine] ? (!pub.sent?.[mine] && pub.heard?.[mine] !== false ? "Time's up. You're out of this board." : cap ? "Wrong. You're out of this board." : "Your team guessed wrong: out of this board.")
       : pub.buzz === mine ? (pub.sent?.[mine] ? "Answer sent. The game checks it."
         : cap ? `${me1 || !by ? "You" : "Your team"} buzzed! Say it out loud and type it.` : `${me1 ? "You" : "Your team"} buzzed! Say it out loud: your captain types it.`)
       : pub.buzz != null ? `${T[pub.buzz].name} buzzed` : AIRPORT.topCaptainBuzz; }
@@ -1454,7 +1468,7 @@ function status(pub: Pub, me: Member, noTv = false) {
    answer to the captain. Players never answer directly. */
 /* (the room's reactions on a game's result, under everything: components/Reactions.tsx) */
 export function PlayerGame(p: { pub: Pub; me: Member; members: Member[]; code: string }) {
-  return <>{losersOn(p.pub) ? <Losers2 pub={p.pub} me={p.me} code={p.code} /> : <PlayerGameBody {...p} />}<GameEndReact on={reactScreen2(p.pub.screen)} k={rxKey2Pub(p.pub)} code={p.code} reacts={p.pub.reacts} /><Lb2 pub={p.pub} code={p.code}><Final2 pub={p.pub} code={p.code} /><Dish2 pub={p.pub} code={p.code} me={p.me.team as number | null} /><PhoneMoments2 pub={p.pub} /></Lb2></>;
+  return <>{losersOn(p.pub) ? <Losers2 pub={p.pub} me={p.me} code={p.code} /> : <PlayerGameBody {...p} />}<GameEndReact on={reactScreen2(p.pub.screen)} k={rxKey2Pub(p.pub)} code={p.code} reacts={p.pub.reacts} name={p.me.name} /><Lb2 pub={p.pub} code={p.code}><Final2 pub={p.pub} code={p.code} /><Dish2 pub={p.pub} code={p.code} me={p.me.team as number | null} /><PhoneMoments2 pub={p.pub} /></Lb2></>;
 }
 function PlayerGameBody({ pub, me, members, code }: { pub: Pub; me: Member; members: Member[]; code: string }) {
   const noTv = useNoTv();
@@ -1618,7 +1632,7 @@ export function AgreeCard({ pub, mine, busy, act }: { pub: Pub; mine: 0 | 1; bus
 }
 
 export function CaptainGame(p: { pub: Pub; me: Member; members: Member[]; code: string; hold?: boolean }) {
-  return <>{losersOn(p.pub) ? <Losers2 pub={p.pub} me={p.me} code={p.code} /> : <CaptainGameBody {...p} />}<GameEndReact on={reactScreen2(p.pub.screen)} k={rxKey2Pub(p.pub)} code={p.code} reacts={p.pub.reacts} /><Lb2 pub={p.pub} code={p.code}><Final2 pub={p.pub} code={p.code} /><Dish2 pub={p.pub} code={p.code} me={p.me.team as number | null} /><PhoneMoments2 pub={p.pub} /></Lb2></>;
+  return <>{losersOn(p.pub) ? <Losers2 pub={p.pub} me={p.me} code={p.code} /> : <CaptainGameBody {...p} />}<GameEndReact on={reactScreen2(p.pub.screen)} k={rxKey2Pub(p.pub)} code={p.code} reacts={p.pub.reacts} name={p.me.name} /><Lb2 pub={p.pub} code={p.code}><Final2 pub={p.pub} code={p.code} /><Dish2 pub={p.pub} code={p.code} me={p.me.team as number | null} /><PhoneMoments2 pub={p.pub} /></Lb2></>;
 }
 function CaptainGameBody({ pub, me, members, code, hold = false }: { pub: Pub; me: Member; members: Member[]; code: string; hold?: boolean }) {
   const noTv = useNoTv();

@@ -9,44 +9,182 @@
 14.00 steal | 7 | 0-2 |  | Owls +2 points — steal | 
 15.75 answer | 8 | 0-2 |  | Owls +2 points — steal | 
 16.50 roundScore | 9 | 0-2 |  | Owls +2 points — steal | 
-17.50 roundIntro | 10 | 0-2 |  | Owls +2 points — steal | 
-18.50 ask | 11 | 0-2 |  | Owls +2 points — steal | 
-20.25 answer | 12 | 1-2 |  | Lions +1 point | 
-21.00 answer | 12 | 1-2 |  |  | 
-22.00 answer | 12 | 1-2 |  | The host keeps the call. | 
-23.00 ask | 13 | 1-2 |  | The host keeps the call. | 
-24.75 answer | 14 | 1-3 |  | Owls +1 point | 
-25.50 answer | 14 | 1-3 |  |  | 
-26.50 steal | 15 | 1-2 |  | Lions steal a new question. | 
-28.25 answer | 16 | 2-2 |  | Lions +1 point — steal | 
-29.25 roundScore | 17 | 2-2 |  | Lions +1 point — steal | 
-30.00 roundIntro | 18 | 2-2 |  | Lions +1 point — steal | 
-32.00 ask | 19 | 2-2 |  | Lions +1 point — steal | 
-33.75 steal | 20 | 2-2 |  | Lions +1 point — steal | 
-35.50 answer | 21 | 2-3 |  | Owls +1 point — steal | 
-36.50 ask | 22 | 2-3 |  | Owls +1 point — steal | 
-38.25 answer | 23 | 2-4 |  | Owls +1 point | 
-39.00 answer | 23 | 2-4 |  |  | 
-40.00 steal | 24 | 2-3 |  | Lions steal a new question. | 
-41.75 answer | 25 | 2-3 |  | Lions steal a new question. | 
-42.75 answer | 25 | 2-3 |  |  | 
-43.50 answer | 25 | 3-3 |  | Call changed: Lions +1 point. | 
-44.50 roundScore | 26 | 3-3 |  | Call changed: Lions +1 point. | 
-45.50 roundIntro | 27 | 3-3 |  | Call changed: Lions +1 point. | 
-46.25 ask | 28 | 3-3 |  | Call changed: Lions +1 point. | 
-47.25 ask | 28 | 3-3 |  | Lions used Call a Friend. | 
-50.75 ask | 29 | 3-3 |  | Lions used Call a Friend. | 
-52.50 answer | 30 | 4-3 |  | Lions +1 point | 
-53.50 ask | 31 | 4-3 |  | Lions +1 point | 
-55.25 steal | 32 | 4-3 |  | Lions +1 point | 
-57.00 answer | 33 | 5-3 |  | Lions +1 point — steal | 
-58.00 roundScore | 34 | 5-3 |  | Lions +1 point — steal | 
-(the scores set tied, 5-5)
-59.00 roundScore | 34 | 5-5 |  | The host set the scores: ⁨Lions⁩ 5, ⁨Owls⁩ 5. | 
-59.75 sudden | 35 | 5-5 |  | The host set the scores: ⁨Lions⁩ 5, ⁨Owls⁩ 5. | 
-60.75 sudden | 36 | 5-5 |  | The host set the scores: ⁨Lions⁩ 5, ⁨Owls⁩ 5. | 
-64.25 sudden | 37 | 5-5 |  | ⁨Owls⁩ are out of this one. ⁨Lions⁩, it's yours to get. | 
-67.00 suddenMiss | 38 | 5-5 |  | ⁨Owls⁩ are out of this one. ⁨Lions⁩, it's yours to get. | 
-68.00 suddenMiss | 38 | 5-5 |  |  | 
-68.75 final | 39 | 5-6 |  | Call changed: ⁨Owls⁩ win the night. | 
-recap: {"margin":1,"sudden":true,"leadChanges":2,"steals":[3,2],"minis":[0,0],"chart":[[0,0],[0,0],[0,2],[1,2],[1,3],[1,2],[2,2],[2,3],[2,4],[2,3],[3,3],[4,3],[5,3],[5,5],[5,6]],"segs":[{"label":"R1","pts":[[0,2]]},{"label":"R2","pts":[[1,2],[1,3],[1,2],[2,2]]},{"label":"R3","pts":[[2,3],[2,4],[2,3],[3,3]]},{"label":"R4","pts":[[4,3],[5,3],[5,5]]},{"label":"Sudden death","pts":[[5,6]]}],"awards":[{"t":"Down to the wire","who":"Settled in sudden death","team":1},{"t":"Best thief","who":"Lions, 3 steals","team":0}]}
+17.50 airportIntro | 10 | 0-2 | 0-0 | Owls +2 points — steal | 
+18.50 airportQ | 11 | 0-2 | 0-0 | Owls +2 points — steal | 
+(said out loud: the host turns down Lions)
+25.50 airportQ | 12 | 0-2 | 0-0 | ⁨Lions⁩ guessed wrong: out of this board. ⁨Owls⁩ can still buzz. | 
+(…airportQ: ok)
+(said out loud: the host agrees with Owls)
+27.50 airportReveal | 13 | 0-2 | 0-1 | ⁨Lions⁩ guessed wrong: out of this board. ⁨Owls⁩ can still buzz. | 
+(…airportReveal: ok)
+28.25 airportQ | 14 | 0-2 | 0-1 | Owls take board 1. | 
+(said out loud: the host turns down Lions)
+32.75 airportQ | 15 | 0-2 | 0-1 | ⁨Lions⁩ guessed wrong: out of this board. ⁨Owls⁩ can still buzz. | 
+(…airportQ: ok)
+(said out loud: the host agrees with Owls)
+34.50 airportReveal | 16 | 0-2 | 0-2 | ⁨Lions⁩ guessed wrong: out of this board. ⁨Owls⁩ can still buzz. | 
+(…airportReveal: ok)
+35.50 airportReveal | 16 | 0-2 | 0-2 |  | 
+36.50 airportReveal | 16 | 0-2 | 0-1 | Call changed: ⁨Owls⁩ WRONG. | 
+37.25 airportQ | 17 | 0-2 | 0-1 | Nobody got it. | 
+(said out loud: the host turns down Lions)
+40.00 airportQ | 18 | 0-2 | 0-1 | ⁨Lions⁩ guessed wrong: out of this board. ⁨Owls⁩ can still buzz. | 
+(…airportQ: ok)
+(said out loud: the host agrees with Owls)
+44.50 airportReveal | 19 | 0-2 | 0-2 | ⁨Lions⁩ guessed wrong: out of this board. ⁨Owls⁩ can still buzz. | 
+(…airportReveal: ok)
+45.50 airportReveal | 19 | 0-2 | 0-2 |  | 
+51.75 airportQ | 20 | 0-2 | 0-2 | Owls take board 3. | 
+(said out loud: the host turns down Owls)
+53.50 airportQ | 21 | 0-2 | 0-2 | ⁨Owls⁩ guessed wrong: out of this board. ⁨Lions⁩ can still buzz. | 
+(…airportQ: ok)
+(said out loud: the host agrees with Lions)
+55.25 airportReveal | 22 | 0-2 | 1-2 | ⁨Owls⁩ guessed wrong: out of this board. ⁨Lions⁩ can still buzz. | 
+(…airportReveal: ok)
+56.25 airportReveal | 22 | 0-2 | 1-2 |  | 
+57.00 airportReveal | 22 | 0-2 | 1-2 | The host keeps the call. | 
+58.00 airportQ | 23 | 0-2 | 1-2 | Lions take board 4. | 
+(said out loud: the host turns down Owls)
+59.75 airportQ | 24 | 0-2 | 1-2 | ⁨Owls⁩ guessed wrong: out of this board. ⁨Lions⁩ can still buzz. | 
+(…airportQ: ok)
+(said out loud: the host agrees with Lions)
+62.50 airportReveal | 25 | 0-2 | 2-2 | ⁨Owls⁩ guessed wrong: out of this board. ⁨Lions⁩ can still buzz. | 
+(…airportReveal: ok)
+63.50 airportTie | 26 | 0-2 | 2-2 |  | 
+64.25 airportQ | 27 | 0-2 | 2-2 |  | 
+(said out loud: the host turns down Lions)
+66.00 airportQ | 28 | 0-2 | 2-2 | ⁨Lions⁩ guessed wrong: out of this board. ⁨Owls⁩ can still buzz. | 
+(…airportQ: ok)
+(said out loud: the host agrees with Owls)
+70.50 airportReveal | 29 | 0-2 | 2-3 | ⁨Lions⁩ guessed wrong: out of this board. ⁨Owls⁩ can still buzz. | 
+(…airportReveal: ok)
+71.50 airportSummary | 30 | 0-4 | 2-3 | Owls take board 6. | 
+72.50 dishIntro | 31 | 0-4 | 0-0 | Owls take board 6. | 
+73.25 dishQ | 32 | 0-4 | 0-0 | Owls take board 6. | 
+(said out loud: the host turns down Lions)
+75.00 dishQ | 33 | 0-4 | 0-0 | Lions are out of this one. Owls, it's yours to get. | 
+(…dishQ: ok)
+(said out loud: the host agrees with Owls)
+77.00 dishReveal | 34 | 0-4 | 0-1 | Owls take number 1. | 
+(…dishReveal: ok)
+77.75 dishQ | 35 | 0-4 | 0-1 | Owls take number 1. | 
+(said out loud: the host turns down Lions)
+79.50 dishQ | 36 | 0-4 | 0-1 | Lions are out of this one. Owls, it's yours to get. | 
+(…dishQ: ok)
+(said out loud: the host agrees with Owls)
+81.50 dishReveal | 37 | 0-4 | 0-2 | Owls take number 2. | 
+(…dishReveal: ok)
+82.25 dishQ | 38 | 0-4 | 0-2 | Owls take number 2. | 
+(said out loud: the host turns down Lions)
+84.00 dishQ | 39 | 0-4 | 0-2 | Lions are out of this one. Owls, it's yours to get. | 
+(…dishQ: ok)
+(said out loud: the host agrees with Owls)
+86.00 dishReveal | 40 | 0-4 | 0-3 | Owls take number 3. | 
+(…dishReveal: ok)
+86.75 decided | 41 | 0-6 | 0-3 |  | 
+87.75 comebackIntro | 42 | 0-6 |  |  | 
+88.50 comebackQ | 43 | 0-6 |  |  | 
+89.50 comebackReveal | 43 | 0-6 |  |  | 
+90.50 comebackSummary | 44 | 0-6 |  |  | 
+91.25 roundIntro | 45 | 0-6 |  |  | 
+92.25 ask | 46 | 0-6 |  |  | 
+94.00 answer | 47 | 1-6 |  | Lions +1 point | 
+95.00 ask | 48 | 1-6 |  | Lions +1 point | 
+96.75 answer | 49 | 1-7 |  | Owls +1 point | 
+97.50 roundScore | 50 | 1-7 |  | Owls +1 point | 
+98.50 seeIntro | 51 | 1-7 | 0-0 | Owls +1 point | 
+99.50 seeQ | 52 | 1-7 | 0-0 | Owls +1 point | 
+(said out loud: the host turns down Lions)
+101.25 seeQ | 53 | 1-7 | 0-0 | ⁨Lions⁩ guessed wrong: out of this picture. ⁨Owls⁩ can still buzz. | 
+(…seeQ: ok)
+(said out loud: the host agrees with Owls)
+106.50 seeReveal | 54 | 1-7 | 0-1 | ⁨Lions⁩ guessed wrong: out of this picture. ⁨Owls⁩ can still buzz. | 
+(…seeReveal: ok)
+107.50 seeQ | 55 | 1-7 | 0-1 | Owls take picture 1. | 
+(said out loud: the host turns down Lions)
+109.25 seeQ | 56 | 1-7 | 0-1 | ⁨Lions⁩ guessed wrong: out of this picture. ⁨Owls⁩ can still buzz. | 
+(…seeQ: ok)
+(said out loud: the host agrees with Owls)
+119.25 seeReveal | 57 | 1-7 | 0-2 | ⁨Lions⁩ guessed wrong: out of this picture. ⁨Owls⁩ can still buzz. | 
+(…seeReveal: ok)
+120.00 seeQ | 58 | 1-7 | 0-2 | Owls take picture 2. | 
+(said out loud: the host turns down Lions)
+122.75 seeQ | 59 | 1-7 | 0-2 | ⁨Lions⁩ guessed wrong: out of this picture. ⁨Owls⁩ can still buzz. | 
+(…seeQ: ok)
+(said out loud: the host agrees with Owls)
+124.50 seeReveal | 60 | 1-7 | 0-3 | ⁨Lions⁩ guessed wrong: out of this picture. ⁨Owls⁩ can still buzz. | 
+(…seeReveal: ok)
+125.50 seeQ | 61 | 1-7 | 0-3 | Owls take picture 3. | 
+(said out loud: the host turns down Owls)
+129.00 seeQ | 62 | 1-7 | 0-3 | ⁨Owls⁩ guessed wrong: out of this picture. ⁨Lions⁩ can still buzz. | 
+(…seeQ: ok)
+(said out loud: the host agrees with Lions)
+131.75 seeReveal | 63 | 1-7 | 1-3 | ⁨Owls⁩ guessed wrong: out of this picture. ⁨Lions⁩ can still buzz. | 
+(…seeReveal: ok)
+132.75 seeQ | 64 | 1-7 | 1-3 | Lions take picture 4. | 
+(said out loud: the host turns down Owls)
+136.25 seeQ | 65 | 1-7 | 1-3 | ⁨Owls⁩ guessed wrong: out of this picture. ⁨Lions⁩ can still buzz. | 
+(…seeQ: ok)
+(said out loud: the host agrees with Lions)
+139.00 seeReveal | 66 | 1-7 | 2-3 | ⁨Owls⁩ guessed wrong: out of this picture. ⁨Lions⁩ can still buzz. | 
+(…seeReveal: ok)
+140.00 seeQ | 67 | 1-7 | 2-3 | Lions take picture 5. | 
+(said out loud: the host turns down Lions)
+142.50 seeQ | 68 | 1-7 | 2-3 | ⁨Lions⁩ guessed wrong: out of this picture. ⁨Owls⁩ can still buzz. | 
+(…seeQ: ok)
+(said out loud: the host agrees with Owls)
+146.25 seeReveal | 69 | 1-7 | 2-4 | ⁨Lions⁩ guessed wrong: out of this picture. ⁨Owls⁩ can still buzz. | 
+(…seeReveal: ok)
+147.00 seeQ | 70 | 1-7 | 2-4 | Owls take picture 6. | 
+(said out loud: the host turns down Owls)
+154.25 seeQ | 71 | 1-7 | 2-4 | ⁨Owls⁩ guessed wrong: out of this picture. ⁨Lions⁩ can still buzz. | 
+(…seeQ: ok)
+(said out loud: the host agrees with Lions)
+162.50 seeReveal | 72 | 1-7 | 3-4 | ⁨Owls⁩ guessed wrong: out of this picture. ⁨Lions⁩ can still buzz. | 
+(…seeReveal: ok)
+163.25 seeReveal | 72 | 1-7 | 3-4 |  | 
+164.25 seeReveal | 72 | 1-7 | 2-4 | Call changed: ⁨Lions⁩ WRONG. | 
+165.00 seeQ | 73 | 1-7 | 2-4 | Nobody got it. | 
+(said out loud: the host turns down Owls)
+167.00 seeQ | 74 | 1-7 | 2-4 | ⁨Owls⁩ guessed wrong: out of this picture. ⁨Lions⁩ can still buzz. | 
+(…seeQ: ok)
+(said out loud: the host agrees with Lions)
+168.75 seeReveal | 75 | 1-7 | 3-4 | ⁨Owls⁩ guessed wrong: out of this picture. ⁨Lions⁩ can still buzz. | 
+(…seeReveal: ok)
+169.50 seeReveal | 75 | 1-7 | 3-4 |  | 
+172.25 seeReveal | 75 | 1-7 | 3-4 | The host keeps the call. | 
+173.25 seeQ | 76 | 1-7 | 3-4 | Lions take picture 8. | 
+(said out loud: the host turns down Lions)
+175.00 seeQ | 77 | 1-7 | 3-4 | ⁨Lions⁩ guessed wrong: out of this picture. ⁨Owls⁩ can still buzz. | 
+(…seeQ: ok)
+(said out loud: the host agrees with Owls)
+178.50 seeReveal | 78 | 1-7 | 3-5 | ⁨Lions⁩ guessed wrong: out of this picture. ⁨Owls⁩ can still buzz. | 
+(…seeReveal: ok)
+179.50 seeQ | 79 | 1-7 | 3-5 | Owls take picture 9. | 
+(said out loud: the host turns down Owls)
+184.00 seeQ | 80 | 1-7 | 3-5 | ⁨Owls⁩ guessed wrong: out of this picture. ⁨Lions⁩ can still buzz. | 
+(…seeQ: ok)
+(said out loud: the host agrees with Lions)
+187.50 seeReveal | 81 | 1-7 | 4-5 | ⁨Owls⁩ guessed wrong: out of this picture. ⁨Lions⁩ can still buzz. | 
+(…seeReveal: ok)
+188.50 seeQ | 82 | 1-7 | 4-5 | Lions take picture 10. | 
+(said out loud: the host turns down Owls)
+190.25 seeQ | 83 | 1-7 | 4-5 | ⁨Owls⁩ guessed wrong: out of this picture. ⁨Lions⁩ can still buzz. | 
+(…seeQ: ok)
+(said out loud: the host agrees with Lions)
+194.75 seeReveal | 84 | 1-7 | 5-5 | ⁨Owls⁩ guessed wrong: out of this picture. ⁨Lions⁩ can still buzz. | 
+(…seeReveal: ok)
+195.75 seeReveal | 84 | 1-7 | 5-5 |  | 
+197.50 seeReveal | 84 | 1-7 | 5-5 | The host keeps the call. | 
+198.50 seeQ | 85 | 1-7 | 5-5 | Lions take picture 11. | 
+(said out loud: the host turns down Lions)
+201.00 seeQ | 86 | 1-7 | 5-5 | ⁨Lions⁩ guessed wrong: out of this picture. ⁨Owls⁩ can still buzz. | 
+(…seeQ: ok)
+(said out loud: the host agrees with Owls)
+208.25 seeReveal | 87 | 1-7 | 5-6 | ⁨Lions⁩ guessed wrong: out of this picture. ⁨Owls⁩ can still buzz. | 
+(…seeReveal: ok)
+209.25 seeReveal | 87 | 1-7 | 5-6 |  | 
+211.00 seeReveal | 87 | 1-7 | 5-6 | The host keeps the call. | 
+212.00 seeSummary | 88 | 1-9 | 5-6 | Owls take picture 12. | 
+212.75 final | 89 | 1-9 |  | Owls take picture 12. | 
+recap: {"margin":8,"sudden":false,"leadChanges":0,"steals":[0,1],"minis":[0,3],"best":{"title":"Guess the Cocktail or Dish","team":1,"legs":[0,3]},"chart":[[0,0],[0,0],[0,2],[0,4],[0,6],[1,6],[1,7],[1,9]],"segs":[{"label":"R1","pts":[[0,2]]},{"label":"Guess the Airport","pts":[[0,4]]},{"label":"Guess the Cocktail or Dish","pts":[[0,6]]},{"label":"The Comeback","pts":[]},{"label":"R2","pts":[[1,6],[1,7]]},{"label":"What Do You See?","pts":[[1,9]]}],"awards":[{"t":"Best thief","who":"Owls, 1 steal","team":1},{"t":"Whitewash","who":"Guess the Cocktail or Dish, Owls 3–0","team":1},{"t":"Frequent flyer, Guess the Airport","who":"Owls, 3 boards","team":1},{"t":"Master chef, Cocktail or Dish","who":"Owls, 3 dishes","team":1},{"t":"Eagle eye, What Do You See?","who":"Owls, 6 pictures","team":1}]}

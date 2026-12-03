@@ -105,8 +105,11 @@ function pinNear(g, bot) {
    takeoverOn: the same, but another device takes over from the server's copy instead (19 Nov)
    mc: the MC's lines written into the trace, every line the game picks (27 Nov with Imad; 1 Dec, the MC's voice)
    naps: screens (e.g. "flagQ") where the TV's screen goes out of sight 30 s the first time each is up with its clock
-     running: the game pauses, and picks up with the clock where it was (27 Nov, the owner: every game) */
-export async function night({ seed, minis, rounds = 6, host = false, again = false, slow = 0, reload = 0, reloadOn = null, sleep = 0, chaos = 0, events = [], net = null, simul = false, edge = false, check = null, crowd = 0, absent = null, tieMore = 0, battleLevel = false, themes = null, seeKinds = null, lifelines = true, phone = false, comeback = null, comebackSwap = false, takeoverOn = null, mrLeave = null, comebackPause = false, badBet = false, mc = false, naps = null, losers = null, store = null, watch = null, lobby = null, cfgMore = null, sdMiss = 0 }) {
+     running: the game pauses, and picks up with the clock where it was (27 Nov, the owner: every game)
+   aloud: with a host, the team that buzzed says it out loud and the host taps Right or Wrong, nothing typed (2 Dec, the
+     owner): the first agreed, the next turned down, and so on ("no": the first turned down), in every buzzer game. The screen after each must show it
+     (agreed: that team's answer right, as a typed right one; turned down: "Wrong answer" for it, pub.heard or its call) */
+export async function night({ seed, minis, rounds = 6, host = false, aloud = false, again = false, slow = 0, reload = 0, reloadOn = null, sleep = 0, chaos = 0, events = [], net = null, simul = false, edge = false, check = null, crowd = 0, absent = null, tieMore = 0, battleLevel = false, themes = null, seeKinds = null, lifelines = true, phone = false, comeback = null, comebackSwap = false, takeoverOn = null, mrLeave = null, comebackPause = false, badBet = false, mc = false, naps = null, losers = null, store = null, watch = null, lobby = null, cfgMore = null, sdMiss = 0 }) {
   fake.reset(); resetClock(); localStorage.clear(); seedRandom(seed); phoneMode = phone;
   /* the settings check (sim/settings-check.jsx): what this TV has stored before the night (its Settings, what it has played) */
   if (store) for (const [k, v] of Object.entries(store)) localStorage.setItem(k, typeof v === "string" ? v : JSON.stringify(v));
@@ -186,6 +189,8 @@ export async function night({ seed, minis, rounds = 6, host = false, again = fal
   /* comebackPause (25 Nov): the comeback's first question is paused; the other captain answers (refused, in the 3-8
      words), its captain answers (kept); on Resume it's revealed. badBet: a captain's first bet has no level (refused) */
   const cbP = { step: 0 }, bb = { sent: false }; let cbPauseBad = "";
+  /* aloud: the host's calls on answers said out loud (one waiting to be seen on the next screen), and how many so far */
+  let heardChk = null, heardN = 0; const heardAt = new Set();
   const armed = new Set(), asked = new Set(), edged = new Set(), contested = new Set(), contestSeen = new Set(), voted = new Set(), dropped = new Set();
   let contestSilent = false;
   /* while the TV is off, the phones still tap: a captain answers or buzzes what they see */
@@ -257,6 +262,15 @@ export async function night({ seed, minis, rounds = 6, host = false, again = fal
     if (chaos) checkAcks();
     if (check && pub) { const bad = check(pub, clock(), document.visibilityState, fake.db.secrets[0]?.data); if (bad) { outcome = "broken"; stuckOn = bad; break; } }
     if (cbPauseBad) { outcome = "broken"; stuckOn = cbPauseBad; break; }
+    /* aloud: the screen after the host's call says it (agreed: right, with the right answer as theirs; turned down:
+       "Wrong answer", nothing typed) */
+    if (heardChk && pub && pub.step !== heardChk.step) {
+      const H = heardChk, said = (c) => c.team === H.t; heardChk = null;
+      const ok = H.v ? (pub.reveal?.ok?.[H.t] === true && !!pub.reveal?.typed?.[H.t]?.[0]) || (pub.calls || []).some((c) => said(c) && c.ok && !!c.text)
+        : pub.heard?.[H.t] === false || (pub.calls || []).some((c) => said(c) && c.aloud && !c.ok && !c.text);
+      trace.push(`(…${pub.screen}: ${ok ? "ok" : "WRONG"})`);
+      if (!ok) { outcome = "broken"; stuckOn = `said out loud, ${H.v ? "agreed" : "turned down"} on ${H.sc}: ${pub.screen} doesn't show it`; break; }
+    }
     if (!pub || !g) continue;
     /* chaos: now and then a captain taps something at the wrong moment */
     if (chaos && bot() < chaos) {
@@ -410,6 +424,16 @@ export async function night({ seed, minis, rounds = 6, host = false, again = fal
         else if (C(1 - K.by)) send(C(1 - K.by), "next", { move: { type: "ui/contestOk", v }, step });
       }
       continue;
+    }
+    /* aloud (2 Dec, the owner): the team that buzzed says it out loud and the host taps Right or Wrong; its captain
+       types nothing meanwhile */
+    else if (aloud && heardChk && pub.step === heardChk.step) { /* (waiting for the host's call to land) */ }
+    else if (aloud && host && !gone.has("host") && pub.buzz != null && !pub.sent?.[pub.buzz] && (["seeQ", "airportQ", "dishQ"].includes(sc) || (sc === "sudden" && pub.sudden?.buzz)) && !heardAt.has(sc + step)) {
+      /* (sdMiss: sudden death's first questions turned down, so a said-out-loud miss reaches its answer screen: 2 Dec) */
+      heardAt.add(sc + step); const t = pub.buzz, v = sc === "sudden" && sdMiss && (pub.sudden?.n || 0) <= sdMiss ? false : (heardN++ + (aloud === "no" ? 1 : 0)) % 2 === 0;
+      heardChk = { t, v, step, sc };
+      trace.push(`(said out loud: the host ${v ? "agrees with" : "turns down"} ${["Lions", "Owls"][t]})`);
+      next(0, "ui/heard", { t, v });
     }
     /* a lifeline card up (Call a Friend): the team starts the call, then closes it (or its clock does) */
     else if (pub.lifeline) { if (pub.lifeline.wait) { if (bot() < 0.6) next(pub.turn ?? 0, "ui/startCall"); } else if (bot() < 0.4) next(pub.turn ?? 0, "ui/closeLifeline"); }

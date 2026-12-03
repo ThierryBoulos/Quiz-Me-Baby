@@ -646,7 +646,7 @@ async function sound() {
   Snd.resume();
   for (let i = 0; i < 20; i++) await Promise.resolve();   // (the files "fetched": the clock here is the check's own)
   /* (2 Dec: the owner's picks play from their files, in place of the built-in tones; a removed one plays nothing) */
-  check("The owner's picked sounds are loaded from their files (the right answer: s-correct.b)", fetched.includes("/sounds/s-correct.b.mp3") && fetched.includes("/sounds/s-tick.a.mp3"), `${fetched.length} files`);
+  check("The owner's picked sounds are loaded from their files (the right answer: s-correct.b)", fetched.includes("/sounds/s-correct.b.mp3") && fetched.includes("/sounds/s-tick-last.c.mp3") && !fetched.includes("/sounds/s-tick.a.mp3"), `${fetched.length} files`);
   const count = (n) => { made = 0; playSound(n); return made; };
   check("Sound on: the chimes play", count("correct") > 0 && count("alarm") > 0);
   check("Sound on, tick on: the last seconds tick", count("tick") > 0);

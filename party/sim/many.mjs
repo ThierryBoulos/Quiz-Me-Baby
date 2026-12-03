@@ -138,6 +138,67 @@ for (const [k, crowd, seed] of [[3, 9, 1], [5, 20, 2], [8, 40, 3]]) {
     console.log(`many ${k} teams, ${L.MANY_TITLES?.[key] ?? key}, the buzzer (${L.miniOf(s)?.qs.length ?? s.minis[0]?.qs.length}): ${s.teams.map((x) => x.score).join("-")} — ${verdict}`);
   }
 }
+/* SAID OUT LOUD (2 Dec, the owner: "they can type it OR shout and the host press agree. Once the host agrees, just move
+   on… no need to type"): 3 and 4 teams, every buzzer game and sudden death. Each leg: a team buzzes and the host turns
+   down what it said (out of this one, "Wrong answer" on every screen, the clock going on), then another buzzes and the
+   host agrees (the reveal, that team right with the right answer as theirs, 1st on as many points as a typed right one);
+   now and then a team types instead, as before. A host's call on a buzz that's over, or once something's typed, does
+   nothing; a typed answer after the host's call isn't taken */
+{
+  for (const [k, seed, key] of [[3, 21, "see"], [4, 22, "see"], [3, 23, "dish"], [4, 24, "dish"], [3, 25, "airport"], [4, 26, "airport"], [3, 27, "sudden"], [4, 28, "sudden"]]) {
+    const r = rng(seed), teams = Array.from({ length: k }, (_, t) => ({ name: L.defaultName(t), captain: "Cap" + t }));
+    const sudden = key === "sudden";
+    const s = sudden ? L.newNight(teams, { quiz: decks.quiz.slice(0, 6), sudden: decks.quiz.slice(6, 12) }, ["quiz"]) : L.newNight(teams, decks, [key]), trace = [];
+    let now = 0, odd = "";
+    L.startMini(s, now, T, []);
+    if (sudden) { while (s.screen !== "summary") { if (s.screen === "q") L.reveal(s); L.next(s, 0, T); } s.teams.forEach((x) => { x.score = 10; }); L.next(s, 0, T); L.startMini(s, 0, T, []); }
+    for (let guard = 0; guard < 100 && s.screen !== "final"; guard++) {
+      if (s.screen === "q") {
+        if (!L.buzzOn(s)) { odd ||= "not a buzzer"; break; }
+        const q = L.qOf(s), order = [...Array(k).keys()].sort(() => r() - 0.5), calls = [];
+        for (let j = 0; j < order.length && s.screen === "q"; j++) {
+          const t = order[j]; now += 1000 + Math.floor(r() * 2000);
+          if (L.heardIt(s, t, true, now)) odd ||= "a host's call taken with no buzz";
+          if (L.buzzSee(s, t, now) !== true) { odd ||= "a buzz refused"; continue; }
+          const last = j === order.length - 1, typeIt = r() < 0.2;
+          /* the first team turned down; then agreed (or, now and then, a typed answer instead, as before) */
+          if (typeIt) { L.captainAnswer(s, t, { text: r() < 0.5 ? q.answer : "Atlantis" }, undefined, now); if (L.heardIt(s, t, true, now)) odd ||= "a host's call taken over a typed answer"; calls.push(`${L.LETTERS[t]} typed`); continue; }
+          const v = j > 0 || last;
+          if (!L.heardIt(s, t, v, now)) { odd ||= "the host's call refused"; continue; }
+          const pub = V.buildMany(s).pub;
+          calls.push(`${L.LETTERS[t]} ${v ? "agreed" : "turned down"}`);
+          if (L.captainAnswer(s, t, { text: q.answer }, undefined, now) === true) odd ||= "a typed answer taken after the host's call";
+          if (!v) {
+            if (s.screen === "q" && (!s.out[t] || s.buzz != null || s.deadline == null)) odd ||= "turned down, but the team isn't out or the clock stopped";
+            if (pub.heard?.[t] !== false) odd ||= "turned down, but the screens don't say Wrong answer";
+            if (s.typed[t] != null) odd ||= "turned down, but something went in as typed";
+          } else {
+            if (s.screen !== "reveal") odd ||= "agreed, but no reveal";
+            if (!s.ok[t] || s.typed[t] !== String(q.answer) || pub.reveal?.typed?.[t] !== String(q.answer)) odd ||= "agreed, but the team isn't right with the answer";
+            const pl = L.legPlaces(s), pts = L.legPoints(s);
+            if (pl[t] !== 1 || (!sudden && pts[t] !== k)) odd ||= "agreed, but not 1st on a typed right answer's points";
+            if (s.teams.some((_, u) => u !== t && pts[u] !== 0)) odd ||= "another team scored";
+          }
+        }
+        if (s.screen === "q") L.reveal(s);
+        const right = s.teams.map((_, t) => !!s.ok[t]), said = s.teams.map((_, t) => s.heard?.[t] === false);
+        const pub = V.buildMany(s).pub;
+        if (said.some((x, t) => x && (pub.heard?.[t] !== false || pub.reveal?.typed?.[t] != null))) odd ||= "the reveal doesn't say Wrong answer";
+        trace.push(`${key} ${L.miniOf(s).i + 1}: ${calls.join(", ")} | ${s.teams.map((_, t) => (right[t] ? "right" : said[t] ? "said, wrong" : s.typed[t] != null ? "typed, wrong" : "-")).join(" ")} | pts ${L.legPoints(s).join(",")}`);
+        L.next(s, now, T); continue;
+      }
+      if (s.screen === "summary") { trace.push(`summary award ${L.miniOf(s).award.join(",")}`); L.next(s, now, T); continue; }
+      if (s.screen === "reveal") { L.next(s, now, T); continue; }
+    }
+    const file = join(here, `golden/many-aloud-${key}-${k}.txt`), text = trace.join("\n") + "\n";
+    let verdict;
+    if (s.screen !== "final") { verdict = "NEVER ENDED"; bad++; }
+    else if (odd) { verdict = "WRONG: " + odd; bad++; }
+    else if (update || !existsSync(file)) { writeFileSync(file, text); verdict = "saved"; }
+    else { const want = readFileSync(file, "utf8"); verdict = want === text ? "same as golden" : "DIFFERS"; if (want !== text) bad++; }
+    console.log(`many ${k} teams, ${L.MANY_TITLES?.[key] ?? key}, said out loud: ${s.teams.map((x) => x.score).join("-")} — ${verdict}`);
+  }
+}
 /* What Do You See? typed, 5 to 8 teams (29 Nov, the owner): no buzzer; every captain one guess, the faster right the
    higher; a wrong guess is that team's go, the picture goes on for the others */
 {
@@ -750,6 +811,8 @@ for (const [k, crowd, seed] of [[3, 9, 1], [5, 20, 2], [8, 40, 3]]) {
     ["up while fresh", X.liveReactions(box, "summary:7", 1200).length === 5],
     ["gone after their time", X.liveReactions(box, "summary:7", 1200 + X.REACT_MS).length === 0],
     ["a new result counts again", X.takeReaction(box, "summary:9", "u1", "fire", 2, "Rami", 9000) === true && X.liveReactions(box, "summary:7", 9000).length === 0],
+    /* (2 Dec: each carries the phone's tag, so a screen that showed it the quick way doesn't show it twice) */
+    ["the phone's tag goes with it", X.takeReaction(box, "summary:11", "u4", "clap", 3, "Lea", 9100, "ab12cd34") === true && X.liveReactions(box, "summary:11", 9200).at(-1)?.tap === "ab12cd34"],
     ["the screens: results only", X.reactScreen2("flagSummary") && X.reactScreen2("roundScore") && !X.reactScreen2("flagQ") && X.reactScreenMany("summary") && !X.reactScreenMany("q")],
   ];
   const wrong = cases.filter(([, ok]) => !ok);

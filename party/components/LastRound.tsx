@@ -24,6 +24,7 @@ import { motionOff } from "./Marquee";
 import { cuePlay, mcPlay } from "@/lib/mcVoice";
 import { Snd } from "@/lib/sound";
 import { useUnderHeader } from "./NoTv";
+import { lbLeft } from "./Leaderboard";
 
 export const LR_MS = 4600, LR_STILL_MS = 2000, LR_BOOM = 3300;
 export type LrTeam = { name: string; score: number; color: string };
@@ -34,16 +35,21 @@ export type LrTeam = { name: string; score: number; color: string };
    (true from the intro's first frame, so the curtains never start underneath) */
 const KEY = "qmb-lr:";
 const seenOf = (id: string) => { try { return sessionStorage.getItem(KEY + id) === "1"; } catch { return false; } };
-export function useLastRound(id: string | null, on: boolean, blocked: boolean) {
+/* (it starts this long before the leaderboard there goes, over it: the last round first, then the game's title, never
+   the title first: the owner, 2 Dec night) */
+export const LR_LEAD = 1000;
+export function useLastRound(id: string | null, on: boolean, blocked: boolean, board = false) {
   const [st, setSt] = useState<{ id: string; p: "show" | "done" } | null>(null);
   const live = on && !!id;
   const p = !live ? null : st?.id === id ? st.p : seenOf(id!) ? "done" : "wait";
   useEffect(() => {
     if (p !== "wait" || blocked || !id) return;
-    /* (a beat first: the leaderboard comes up in the same moment as the intro) */
-    const t = window.setTimeout(() => { try { sessionStorage.setItem(KEY + id, "1"); } catch { /* fine: it plays */ } setSt({ id, p: "show" }); }, 80);
+    /* (a beat first: the leaderboard comes up in the same moment as the intro; under the board, a second before it goes) */
+    const left = board ? lbLeft() : 0;
+    if (board && !left) return;
+    const t = window.setTimeout(() => { try { sessionStorage.setItem(KEY + id, "1"); } catch { /* fine: it plays */ } setSt({ id, p: "show" }); }, Math.max(80, left - LR_LEAD));
     return () => clearTimeout(t);
-  }, [p, blocked, id]);
+  }, [p, blocked, board, id]);
   useEffect(() => {
     if (p !== "show" || !id) return;
     const t = window.setTimeout(() => setSt({ id, p: "done" }), motionOff() ? LR_STILL_MS : LR_MS);

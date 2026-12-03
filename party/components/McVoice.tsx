@@ -11,8 +11,8 @@
    - a game's result, a round's score: after the win sound and the points landing (3.4 s; 3 to 8 teams 2.6 s);
    - a reveal with the tumbleweed or the confetti: after its sound (3 s); time's up, after the bells (1.8 s);
    - the final screen: after the winner's moment (or at 4.5 s with none); the end music once he's done. */
-import { useEffect } from "react";
-import { mcIdle, mcPlay, musicPlay, musicStop } from "@/lib/mcVoice";
+import { useEffect, useRef } from "react";
+import { mcContest, mcIdle, mcPlay, musicPlay, musicStop } from "@/lib/mcVoice";
 import { MC_POOLS } from "@/lib/mcLines";
 
 const inPool = (id: string | undefined, ...m: string[]) => !!id && m.some((k) => (MC_POOLS[k] || []).includes(id));
@@ -29,9 +29,21 @@ export function mcAt(screen: string, lines: string[]) {
   return { delay: 900, after: 900 };
 }
 
-export function McVoice({ mc, screen }: { mc?: { id: number; lines: string[] } | null; screen?: string | null }) {
-  const id = mc?.id ?? null;
-  useEffect(() => { if (mc && mc.lines.length) { const a = mcAt(screen || "", mc.lines); mcPlay(mc.lines, a.delay, true, a.after); } }, [id]);   // eslint-disable-line react-hooks/exhaustive-deps
+/* lines older than this when this screen first sees them aren't said: they were said already, or belong to a moment
+   gone by (2 Dec night: "Plot twist, new leaders!" on the night's first screen was the last night's, or the last
+   screen's before a reload, said again as the screen came up) */
+export const MC_STALE_MS = 4000;
+export function McVoice({ mc, screen, contest = false }: { mc?: { id: number; lines: string[]; at?: number } | null; screen?: string | null; contest?: boolean }) {
+  const id = mc?.id ?? null, first = useRef(true);
+  useEffect(() => {
+    const wasFirst = first.current; first.current = false;
+    if (!mc || !mc.lines.length) return;
+    if ((wasFirst || mc.at) && !(mc.at && Math.abs(Date.now() - mc.at) < MC_STALE_MS)) return;
+    const a = mcAt(screen || "", mc.lines); mcPlay(mc.lines, a.delay, true, a.after);
+  }, [id]);   // eslint-disable-line react-hooks/exhaustive-deps
+  /* (a contest open: no wrong-answer line, 2 Dec night) */
+  useEffect(() => { mcContest(contest); }, [contest]);
+  useEffect(() => () => mcContest(false), []);
   const final = screen === "final";
   useEffect(() => {
     if (!final) { musicStop("end"); return; }

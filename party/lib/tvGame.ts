@@ -30,7 +30,7 @@ import { callsOf, closestW, currentQ, leadOf, matchQ, mrTally, okWin, sayWin, sa
 import { buildView, qk, screenQid, skipKey, skipName } from "./tv/view";
 import { inboxMark, useInbox } from "./tv/useInbox";
 import { usePresent } from "./tv/usePresent";
-import { fireLeg, mcNarrate, mcOnToast, mcSay } from "./tv/mc";
+import { fireLeg, mcLeaderSync, mcNarrate, mcOnToast, mcSay } from "./tv/mc";
 import { newState, type TvState } from "./tv/state";
 import { setTeams } from "./many/useTvMany";
 import { saveLobbyDraft, useLobbyShare } from "./tv/lobbyShare";
@@ -84,8 +84,8 @@ const canPlay = () => typeof window !== "undefined" && !!(window.AudioContext ||
    goes on and the other team can buzz. Nobody right by time's up: the next question, as before. No host: the typed
    race, as before (the app checks each answer). The Battle's tie-breaker stays typed. */
 const sdBuzzer = (s: TvState) => s.screen === "sudden" && !!s.g?.sdReady && !s.nohost;
-function sdRecord(s: TvState, team: 0 | 1, ok: boolean) {
-  s.sdCur = [...s.sdCur, { team, text: (s.typed[team] || []).join(" / "), ok }];
+function sdRecord(s: TvState, team: 0 | 1, ok: boolean, aloud = false) {
+  s.sdCur = [...s.sdCur, { team, text: (s.typed[team] || []).join(" / "), ok, ...(aloud ? { aloud: true } : {}) }];
   if (ok || s.sdOut[other(team)]) { s.sdLog = { kind: s.screen === "battleTie" ? "battleTie" : "sudden", calls: s.sdCur }; s.contested = []; s.contest = null; }
   return true;
 }
@@ -305,7 +305,7 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
         else {
           const save = JSON.stringify({ build: BUILD_ID, shape: SAVE_SHAPE, g: s.g, nohost: s.nohost, step: s.step, screen: s.screen, deadline: s.deadline, left: s.left, timeUp: s.timeUp,
             noLl: !!s.g?.noLl, total: s.total, lifeline: s.lifeline, typed: s.typed, guesses: s.guesses, pins: s.pins, mrList: s.mrList, mrOut: s.mrOut, mrOff: s.mrOff, mrAway: s.mrAway, mrAsk: s.mrAsk, agree: s.agree, votes: s.votes, predict: s.predict, streak: s.streak, ok: s.ok, sdBuzz: s.sdBuzz, sdOut: s.sdOut, pending: s.pending, autoAt: s.autoAt, paused: s.paused, custom: s.custom, waitSince: s.waitSince, flags: s.flags, flagN: s.flagN, tvAway: s.tvAway, awayPaused: s.awayPaused, bids: s.bids,
-            app: s.app, buzzAt: s.buzzAt, late: s.late, typedLate: s.typedLate, lastAns: s.lastAns, decided: s.decided, contest: s.contest, contested: s.contested, changedIds: s.changedIds, legLog: s.legLog, drafts: s.drafts, sdCur: s.sdCur, sdQ: s.sdQ, sdLog: s.sdLog, offList: s.offList, seeAt: s.seeAt, seeOut: s.seeOut, seeBuzz: s.seeBuzz, seeBy: s.seeBy, qkeys: s.qkeys, scoreLog: s.scoreLog, segLog: s.segLog, skipFrom: s.skipFrom,
+            app: s.app, buzzAt: s.buzzAt, late: s.late, typedLate: s.typedLate, lastAns: s.lastAns, decided: s.decided, contest: s.contest, contested: s.contested, changedIds: s.changedIds, legLog: s.legLog, drafts: s.drafts, sdCur: s.sdCur, sdQ: s.sdQ, sdLog: s.sdLog, offList: s.offList, seeAt: s.seeAt, seeOut: s.seeOut, seeBuzz: s.seeBuzz, seeBy: s.seeBy, heard: s.heard, qkeys: s.qkeys, scoreLog: s.scoreLog, segLog: s.segLog, skipFrom: s.skipFrom,
             /* Fool Me Twice's lies, picks and answers, and the Roulette spin (19 Nov review: a refresh on the picks froze the night) */
             foolLies: s.foolLies, foolPicks: s.foolPicks, fool: s.fool, spinAt: s.spinAt });
           if (save !== lastSave.current) {
@@ -418,7 +418,7 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
         /* no host: a tie (the Cocktail or Dish and the Map end here straight from the engine) or a game decided early takes its default after 10 s */
         else if (s.nohost && PICK_DEFAULT(f.go)) s.autoAt = now + T_PICK * 1000;
         /* a fresh question: nothing typed yet (a steal keeps the first team's answer to show at the reveal) */
-        if (["ask", "roundIntro", "miniQ", "flagQ", "dishQ", "mapQ", "sudden", "sayQ", "pinQ", "airportQ", "majorityQ", "rouletteQ", "stakesPick", "stakesQ", "seeQ", "foolWrite", "battleQ", "battleTie", "comebackQ"].includes(f.go)) { s.foolLies = [null, null]; s.foolPicks = [null, null]; s.fool = null; s.seeAt = [null, null]; s.seeOut = [false, false]; s.seeBuzz = null; s.seeBy = null; s.typed = [null, null]; s.guesses = [null, null]; s.pins = [null, null]; s.votes = {}; s.ok = [null, null]; s.app = [null, null]; s.buzzAt = 0; s.late = null; s.drafts = [null, null]; s.typedLate = null; s.changedIds = []; }
+        if (["ask", "roundIntro", "miniQ", "flagQ", "dishQ", "mapQ", "sudden", "sayQ", "pinQ", "airportQ", "majorityQ", "rouletteQ", "stakesPick", "stakesQ", "seeQ", "foolWrite", "battleQ", "battleTie", "comebackQ"].includes(f.go)) { s.foolLies = [null, null]; s.foolPicks = [null, null]; s.fool = null; s.seeAt = [null, null]; s.seeOut = [false, false]; s.seeBuzz = null; s.seeBy = null; s.heard = [null, null]; s.typed = [null, null]; s.guesses = [null, null]; s.pins = [null, null]; s.votes = {}; s.ok = [null, null]; s.app = [null, null]; s.buzzAt = 0; s.late = null; s.drafts = [null, null]; s.typedLate = null; s.changedIds = []; }
         if (f.go === "dishQ") s.legLog = [];
         /* sudden death, a question nobody got (2 Dec, the owner): its answer and every wrong answer on their own screen,
            the Standard Trivia answer's; the next question starts clean (nothing of this one shows there) */
@@ -535,7 +535,8 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
     else if (s.screen === "majorityQ") s.screen = "majorityReveal";
     else if (s.screen === "flagQ" || s.screen === "airportQ") {
       const flag = s.screen === "flagQ", q = flag ? g.flagGame.qs[g.flagGame.i] : g.airportGame.qs[g.airportGame.i];
-      s.ok = [0, 1].map((t) => !!matchQ(s.typed[t], q)) as Two<boolean>;
+      /* (the Airport's buzzer: an answer said out loud that the host agreed with is right: 2 Dec, the owner) */
+      s.ok = [0, 1].map((t) => !!matchQ(s.typed[t], q) || (!flag && s.heard[t] === true)) as Two<boolean>;
       s.app = [...s.ok] as Two<boolean>;
       if (!flag) { s.seeBuzz = null; s.seeBy = null; s.buzzAt = 0; }
       s.screen = flag ? "flagReveal" : "airportReveal";
@@ -553,7 +554,7 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
       /* What Do You See?: each answer was checked as it landed (a wrong one put its team out). The calls can be changed
          here as Guess the Flag's (the host, or a contest), and the fastest right one takes it */
       const q = g.seeGame.qs[g.seeGame.i];
-      s.ok = [0, 1].map((t) => !!s.typed[t] && !!matchQ(s.typed[t], q)) as Two<boolean>;
+      s.ok = [0, 1].map((t) => (!!s.typed[t] && !!matchQ(s.typed[t], q)) || s.heard[t] === true) as Two<boolean>;
       s.app = [...s.ok] as Two<boolean>;
       s.seeBuzz = null; s.seeBy = null; s.buzzAt = 0;
       s.screen = "seeReveal";
@@ -781,7 +782,8 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
     const name = skipName(s);
     s.contest = null; s.agree = null; s.lifeline = null; s.pending = null; s.paused = false; s.skipHostQ = false;
     applyFx([{ timer: "stop" }]);
-    play({ type: "night/skip", key: k, scores: from.scores });
+    s.g.mcQuiet = true;   // (the scores put back: no "new leader" for it, 2 Dec night)
+    play({ type: "night/skip", key: k, scores: from.scores }); mcLeaderSync(s);
     /* (the one small line on the TV, on the next game's opening: 1 Dec, the owner; no request shown while it's asked) */
     s.toast = { id: ++s.toastN, text: `${by}: ${name} skipped, no points.` };
     return true;
@@ -804,6 +806,35 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
     /* (v: the call the host tapped, set rather than turned over, so a lost tap or a contest decided meanwhile can't make
        the next tap do the opposite: 25 Nov; an older phone sends no v, and the call turns over) */
     else if (t === "ui/flip") { const c = callsOf(s).find((x) => x.id === move.id); if (c && (typeof move.v !== "boolean" || !!c.ok !== move.v)) applyCall(c.id, !c.ok); }
+    /* SAID OUT LOUD (2 Dec, the owner: "they can type it OR shout and the host press agree. Once the host agrees, just
+       move on… no need to type"): with a host, in every buzzer game (What Do You See?, the Cocktail or Dish, the
+       Airport, sudden death), the team that buzzed can type its answer as before, or say it out loud and the host taps
+       Right or Wrong. Right: the right answer goes in as theirs (the screens show it as usual) and the game moves on, as
+       with a typed right answer. Wrong with nothing typed: "Wrong answer" where the typed one would be; the team is
+       out of this one, as with a typed wrong answer. Score, steal, sounds and the MC: the typed answer's own paths. A
+       tap for a buzz that's over (a typed answer landed first, time ran out) does nothing */
+    else if (t === "ui/heard" && !s.nohost) {
+      const sc = s.screen, v = move.v === true;
+      const b = sc === "dishQ" ? g.dishGame.leg.buzz : sc === "seeQ" || sc === "airportQ" ? s.seeBuzz : sdBuzzer(s) ? s.sdBuzz : null;
+      if (b == null || move.t !== b || s.pending) return;
+      const typed = !!s.typed[b], q = current();
+      /* (What Do You See? and the Airport: a typed answer was checked the moment it landed: nothing left to rule on) */
+      if (typed && (sc === "seeQ" || sc === "airportQ")) return;
+      if (!typed) { s.heard[b] = v; if (v) s.typed[b] = [String(q?.answer ?? "")]; }
+      if (sc === "dishQ") {
+        s.legLog = [...s.legLog, { team: b, text: (s.typed[b] || []).join(" / "), ok: v, ...(typed ? {} : { aloud: true }) }];
+        play({ type: v ? "dish/right" : "dish/wrong" });
+        if (!v) { s.typed[b] = null; s.buzzAt = 0; }
+      } else if (sc === "seeQ" || sc === "airportQ") { s.buzzAt = 0; if (v) reveal(); else seeMiss(b, false); }
+      else if (v) { sdRecord(s, b, true, !typed); play({ type: "sudden/win", w: b }); }
+      else {
+        sdRecord(s, b, false, !typed);
+        const o = other(b);
+        s.sdOut[b] = true; s.typed[b] = null; s.sdBuzz = null; s.buzzAt = 0;
+        if (s.sdOut[o]) play({ type: "sudden/win", w: "none" });
+        else { applyFx([{ sound: "wrong" }, { timer: "resume" }]); s.toast = { id: ++s.toastN, text: `${iso(g.teams[b].name)} are out of this one. ${iso(g.teams[o].name)}, it's yours to get.` }; }
+      }
+    }
     else if ((t === "dish/right" || t === "dish/wrong") && g.dishGame.leg.buzz != null && !s.nohost) {
       const b = g.dishGame.leg.buzz as 0 | 1;
       s.legLog = [...s.legLog, { team: b, text: (s.typed[b] || []).join(" / "), ok: t === "dish/right" }];
@@ -815,7 +846,7 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
     else if (t === "ui/setScore") {
       const n = (x: unknown) => Math.max(0, Math.min(999, Math.floor(Number(x))));
       if (!Number.isFinite(Number(move.a)) || !Number.isFinite(Number(move.b))) return;
-      g.teams[0].score = n(move.a); g.teams[1].score = n(move.b); reStake();
+      g.teams[0].score = n(move.a); g.teams[1].score = n(move.b); reStake(); mcLeaderSync(s);
       s.toast = { id: ++s.toastN, text: `The host set the scores: ${iso(g.teams[0].name)} ${g.teams[0].score}, ${iso(g.teams[1].name)} ${g.teams[1].score}.` };
     }
     else if (t === "ui/timeUp") { s.deadline = null; s.left = 0; s.timeUp = true; }
@@ -950,7 +981,7 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
     else if (t === "battle/tbWin") play({ ...move, byHost: true });
     else play(move);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [applyFx, play, reveal, closeContest, applyCall]);
+  }, [applyFx, play, reveal, seeMiss, current, closeContest, applyCall]);
 
   /* ---- a captain's own moves: answers, buzzes, lifelines (no step bump:
      a captain typing doesn't change what the host is deciding) ---- */
@@ -1317,7 +1348,7 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
       /* points won since the request was made would be wiped out: nothing changes, ask again */
       else if (g.teams[0].score !== A.from[0] || g.teams[1].score !== A.from[1]) s.toast = { id: ++s.toastN, text: "The scores changed meanwhile, so they stay as they are. Ask again if they're still wrong." };
       else {
-        g.teams[0].score = A.a; g.teams[1].score = A.b; reStake();
+        g.teams[0].score = A.a; g.teams[1].score = A.b; reStake(); mcLeaderSync(s);
         s.toast = { id: ++s.toastN, text: `Both captains agreed: ${iso(g.teams[0].name)} ${A.a}, ${iso(g.teams[1].name)} ${A.b}.` };
       }
       return true;
@@ -1396,7 +1427,7 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
     /* a reaction, on a game's result (29 Nov, the owner: lib/react.ts): anyone on a team, four each */
     if (a.kind === "react") {
       if (s.g && from && from.role !== "host" && (from.team === 0 || from.team === 1) && reactScreen2(s.screen)
-        && takeReaction(s.rx, rxKey2(s), a.user_id, a.payload.r, from.team, from.name, Date.now())) took.current = true;
+        && takeReaction(s.rx, rxKey2(s), a.user_id, a.payload.r, from.team, from.name, Date.now(), a.payload.tap)) took.current = true;
       return;
     }
     /* what a captain has typed but not sent, for the question on screen: kept, in case the clock runs out first */
@@ -1505,7 +1536,7 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
       g.nightIntro = true;
       /* lifelines off for the night (Setup, the owner, 15 Nov): none left for either team from the start, and none shown */
       if (cfgIn.lifelines === false) { g.noLl = true; g.teams.forEach((t: { ll: Record<string, boolean> }) => { t.ll = { friend: false, dip: false, dbl: false }; }); }
-      s.g = g; s.screen = ""; s.lifeline = null; s.pending = null; s.autoAt = null; s.step = 1; s.scoreLog = []; s.segLog = []; s.skipFrom = null; s.agree = null;
+      s.g = g; s.screen = ""; s.lifeline = null; s.pending = null; s.mc = null; s.mcQ = []; s.autoAt = null; s.step = 1; s.scoreLog = []; s.segLog = []; s.skipFrom = null; s.agree = null;
       g.rounds.forEach((r: G) => r.q.forEach((q: G) => applyFx([{ used: q }])));
       play({ type: "game/start" });
       await sb().from("rooms").update({ status: "playing", mode: s.nohost ? "nohost" : "host" }).eq("code", code);
@@ -1761,7 +1792,7 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
     const label = s.screen === "sudden" ? "Sudden death" : mk ? MINI_TITLES[mk] : rd ? `Round ${g.r + 1} · ${rd.theme}` : "A question";
     const f = { id: ++s.flagN, name: m.name, team: m.team, label, qid, ms, kind };
     s.flags = [...s.flags, f].slice(-60);
-    playSound("wrong");                              // the red flag, bottom left, says who
+    playSound("soft");                               // the red flag, bottom left, says who (a soft tap: never the wrong answer's "nope", the owner, 2 Dec night)
     return f.id;
   };
   /* a phone's note: "I left the screen", "I'm back" (and for how long, by

@@ -24,7 +24,7 @@ import { FlagTv } from "./Flag";
 import { MapRevealTv, MapTv } from "./MapGame";
 import { SayRevealTv, SayTv, sayWord } from "./SayGame";
 import { DishTv } from "./DishGame";
-import { answerLast, SentLine, TeamCalls, type CallTeam } from "./TeamCalls";
+import { answerLast, SentLine, TeamCalls, WrongAloud, type CallTeam } from "./TeamCalls";
 import { BEAT_MS, DECIDED, FLY_MS, flyAt, poss, possEnd, SD_MISS, showKm, TIE_SCREENS } from "@/lib/game";
 import { dishPlan } from "@/lib/dishBar";
 import { AuctionPaddles, BattleShields, RoundLecterns, TWO_LOOKS, TwoResult, twoDone } from "./TwoResults";
@@ -40,9 +40,8 @@ import { DishBarTv, dishOfTwo } from "./DishBar";
 import { PeekLayer } from "./Peek";
 import { motionOff } from "./Marquee";
 import { ReactLayer } from "./Reactions";
+import { reactScreen2 } from "@/lib/react";
 import { LeaderboardTv, isResult2, useLeaderboard } from "./Leaderboard";
-import { HalftimeTv } from "./Halftime";
-import { halftime2 } from "@/lib/halftime";
 import { LOSERS_SCREENS, LosersTv } from "./LosersPick";
 import { FinalShowTv, useFinalShow } from "./FinalShow";
 import { KickoffTv, useKickoff } from "./Kickoff";
@@ -147,7 +146,7 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
   /* sudden death: the standoff, once, before the card (components/Standoff.tsx, 2 Dec) */
   const sd = useStandoff(join?.code ? join.code + ":sd" + (pub.sudden?.n ?? 1) : null, pub.screen === "sudden" && !!pub.sudden && !pub.sudden.ready && !pub.intro);
   /* the last round, once, as the night's last game opens: after the leaderboard, before its opening (components/LastRound.tsx, 2 Dec) */
-  const lr = useLastRound(lastId(join?.code, pub.screen + pub.r, pub.teams.map((t) => t.score)), lastGame2(pub), !!lb || !!pub.intro || ko);
+  const lr = useLastRound(lastId(join?.code, pub.screen + pub.r, pub.teams.map((t) => t.score)), lastGame2(pub), !!pub.intro || ko, !!lb);
   /* the winner's moment first (components/FinalShow.tsx, 30 Nov, the owner), then the final screen as it was */
   const fs = useFinalShow(join?.code ? `${join.code}:${pub.step}` : null, pub.screen === "final" && (pub.winner === 0 || pub.winner === 1), () => { setAfterFs(true); setRecap(true); });
   /* (after the moment: straight into the chart, no winner's sign again: the owner, 30 Nov) */
@@ -177,10 +176,8 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
           : { t, kind: t ? k1 : k0, color: MANY_COLORS[t], in: !!pub.sent?.[t as 0 | 1] || (pub.screen === "ask" || pub.screen === "steal" ? !!pub.pending : false) })} />
       {/* (idea 7, the owner's picks: nobody scores, a tumbleweed; both get it, the confetti; a steal, the thief: 29 Nov) */}
       {/* the room's reactions, rising (29 Nov, the owner: components/Reactions.tsx) */}
-      <ReactLayer reacts={pub.reacts} />
+      <ReactLayer reacts={pub.reacts} k={pub.screen + ":" + pub.step} on={reactScreen2(pub.screen)} />
       <LeaderboardTv rows={lb} />
-      {/* half-time, once a night, straight after the leaderboard at the night's halfway point (components/Halftime.tsx) */}
-      <HalftimeTv code={join?.code} when={halftime2(pub, MANY_COLORS)} />
       <MomentLayer id={"mo" + key + (pub.qid ?? "")} m={ANSWER_CARD(pub.screen) && pub.result ? (pub.result.by == null ? { k: "none" }
           : pub.result.stolen ? { k: "steal", thief: { kind: pub.result.by ? k1 : k0, color: MANY_COLORS[pub.result.by] }, victim: { kind: pub.result.by ? k0 : k1, color: MANY_COLORS[1 - pub.result.by] } } : null)
         : /Reveal$/.test(pub.screen) && pub.screen !== "majorityReveal" && pub.screen !== "foolReveal" ? (pub.reveal?.w === "none" ? { k: "none" } : pub.reveal?.w === "tie" ? { k: "all" } : null) : null} />
@@ -224,7 +221,7 @@ export function TvGame({ pub, onExit, onAgain, join, sound = false, host }: { pu
           {/* the fun fact goes with the answer */}
           {pub.result.notes && <div className="text-22 text-[var(--color-ink-2)] max-w-[900px] -mt-2 beat" style={d(0.25)}>{pub.result.notes}</div>}
           {/* what each team said, and the app's call on it (contestable until Next) */}
-          {(pub.calls || []).map((c, i) => <div key={c.id} className="text-24 flex items-center gap-3 justify-center beat" style={d(0.1 + i * 0.12)}><b style={{ color: tc(c.team) }}>{T[c.team].name}{c.note === "steal" ? " (steal)" : c.note ? ` (${c.note})` : ""}:</b> {c.text || "no answer"} {c.skipped ? <span className="text-[var(--color-ink-2)]">— skipped, nobody judged it</span> : <Verdict v={c.ok} size={20} stamp />}{c.changed && <span className="text-18 text-[var(--color-gold)]">{pub.mode === "host" ? "host’s call" : "changed"}</span>}</div>)}
+          {(pub.calls || []).map((c, i) => <div key={c.id} className="text-24 flex items-center gap-3 justify-center beat" style={d(0.1 + i * 0.12)}><b style={{ color: tc(c.team) }}>{T[c.team].name}{c.note === "steal" ? " (steal)" : c.note ? ` (${c.note})` : ""}:</b> {c.text || (c.aloud ? <WrongAloud /> : "no answer")} {c.skipped ? <span className="text-[var(--color-ink-2)]">— skipped, nobody judged it</span> : <Verdict v={c.ok} size={20} stamp />}{c.changed && <span className="text-18 text-[var(--color-gold)]">{pub.mode === "host" ? "host’s call" : "changed"}</span>}</div>)}
           {[0, 1].map((t) => !(pub.calls || []).some((c) => c.team === t) && silent(pub, t as 0 | 1) ? <div key={t} className="text-24 text-[var(--color-ink-2)] beat" style={d(0.1)}><b style={{ color: tc(t as 0 | 1) }}>{T[t].name}:</b> {silent(pub, t as 0 | 1)}</div> : null)}
           <div className="display text-44 beat flex items-center gap-4" style={{ ...d(0.35), color: pub.result.by == null ? "var(--color-ink-2)" : tc(pub.result.by) }}>
             {pub.result.by == null ? (pub.screen === "suddenMiss" ? SD_MISS : (pub.calls || []).some((c) => c.skipped) ? "Skipped · nobody scores" : "Nobody scores") : <span data-fly-src={pub.result.by}>{`${T[pub.result.by].name} +${pub.result.pts}`}</span>}
@@ -501,7 +498,7 @@ function TvMini({ pub, join, sound = false }: { pub: Pub; join?: Join; sound?: b
     under={<><Buzzed pub={pub} />{pub.dish.typeBy && pub.buzz != null && <div className="flex items-center gap-4 text-24"><Clock deadline={pub.dish.typeBy} size={80} /><span>to type it</span></div>}</>} />;
   if (sc === "dishReveal" && pub.dish && pub.reveal) { const R = pub.reveal, C = pub.calls || [], c = (t: number) => C.find((x) => x.team === t);
     return <DishTv dish={pub.dish} rev={{ answer: R.answer || "",
-      rows: <TeamCalls teams={both(pub)} empty="No answer" callsAt={answerLast(2).calls} delay={(t) => d(t * 0.12)} ok={(t) => !!c(t)?.ok} typed={(t) => c(t)?.text || null} pts={(t) => (R.w === t ? 1 : 0)} mascots />,
+      rows: <TeamCalls teams={both(pub)} empty="No answer" callsAt={answerLast(2).calls} delay={(t) => d(t * 0.12)} ok={(t) => !!c(t)?.ok} typed={(t) => c(t)?.text || null} pts={(t) => (R.w === t ? 1 : 0)} mascots aloud={(t) => !!c(t)?.aloud} />,
       head: takeText(R.w === 0 || R.w === 1 ? [R.w] : [], ([0, 1] as const).map((t) => ({ name: T[t].name, color: tc(t) }))) }} />; }
   /* Guess the Map: one copy for every setup (components/MapGame.tsx): the map with its key, the question, the clock and
      who has answered; at the reveal the 3-to-8 design, the title on its tile, the fact, the calls, who takes it (24 Nov,
@@ -658,7 +655,7 @@ function MiniTitle({ title }: { title?: string }) {
 function TeamRows({ pub, say, empty, small, callsAt }: { pub: Pub; say?: boolean; empty: string; small?: boolean; callsAt?: number }) {
   const R = pub.reveal, x = (t: number) => R?.typed?.[t]?.[0];
   /* small: a side column, so one team above the other */
-  return <TeamCalls teams={both(pub)} column={small} empty={empty} callsAt={callsAt} delay={(t) => d(t * 0.12)} ok={(t) => R?.ok?.[t]} typed={x} mascots
+  return <TeamCalls teams={both(pub)} column={small} empty={empty} callsAt={callsAt} delay={(t) => d(t * 0.12)} ok={(t) => R?.ok?.[t]} typed={x} mascots aloud={(t) => pub.heard?.[t] === false}
     pts={say ? (t) => (R?.w === t || R?.w === "tie" ? 1 : 0) : undefined}
     word={(t) => (say ? sayWord(R?.ok?.[t], x(t), R?.offList?.[t] ? "off" : R?.ok?.[t] === R?.app?.[t] ? "said" : null) : R?.ok?.[t] ? undefined : !x(t) ? "No answer" : undefined)} />;
 }
@@ -672,7 +669,7 @@ function SdCalls({ pub }: { pub: Pub }) {
   return (
     <div className="text-22 flex flex-wrap gap-x-8 gap-y-1 justify-center items-baseline max-w-[1300px]">
       <span className="eyebrow text-16">{C[0].note === "last question" ? "Last question" : "How it was won"}</span>
-      {C.map((c) => <span key={c.id} className="flex items-baseline gap-2"><b style={{ color: tc(c.team) }}>{T[c.team].name}:</b> {c.text || "no answer"} <Verdict v={c.ok} size={16} /></span>)}
+      {C.map((c) => <span key={c.id} className="flex items-baseline gap-2"><b style={{ color: tc(c.team) }}>{T[c.team].name}:</b> {c.text || (c.aloud ? <WrongAloud /> : "no answer")} <Verdict v={c.ok} size={16} /></span>)}
     </div>);
 }
 

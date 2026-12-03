@@ -1,0 +1,44 @@
+0.00 room lobby
+1.25 room playing
+1.25 roundIntro | 1 | 0-0 |  |  | 
+5.00 roundIntro | 2 | 0-0 |  |  | 
+6.75 ask | 3 | 0-0 |  |  | 
+7.50 steal | 3 | 0-0 |  |  | 
+8.50 answer | 3 | 0-1 |  | Owls +1 point — steal | 
+9.50 ask | 4 | 0-1 |  | Owls +1 point — steal | 
+10.25 answer | 4 | 0-2 |  | Owls +1 point | 
+11.25 roundScore | 5 | 0-2 |  | Owls +1 point | 
+12.00 roundIntro | 6 | 0-2 |  | Owls +1 point | 
+14.00 ask | 7 | 0-2 |  | Owls +1 point | 
+14.75 answer | 7 | 1-2 |  | Lions +1 point | 
+15.75 ask | 8 | 1-2 |  | Lions +1 point | 
+16.50 ask | 8 | 1-2 |  | Owls used Double Dip. | 
+17.50 answer | 8 | 1-4 |  | Owls +2 points | 
+18.50 roundScore | 9 | 1-4 |  | Owls +2 points | 
+19.25 roundIntro | 10 | 1-4 |  | Owls +2 points | 
+20.25 ask | 11 | 1-4 |  | Owls +2 points | 
+21.00 steal | 11 | 1-4 |  | Owls +2 points | 
+22.00 answer | 11 | 1-5 |  | Owls +1 point — steal | 
+23.00 ask | 12 | 1-5 |  | Owls +1 point — steal | 
+23.75 answer | 12 | 1-6 |  | Owls +1 point | 
+24.75 roundScore | 13 | 1-6 |  | Owls +1 point | 
+25.50 roundIntro | 14 | 1-6 |  | Owls +1 point | 
+26.50 ask | 15 | 1-6 |  | Owls +1 point | 
+27.50 answer | 15 | 2-6 |  | Lions +1 point | 
+28.25 answer | 15 | 2-6 |  |  | 
+29.25 answer | 15 | 2-6 |  | ⁨Rami⁩ doesn't agree: the call stands. | 
+30.00 ask | 16 | 2-6 |  | ⁨Rami⁩ doesn't agree: the call stands. | 
+31.00 answer | 16 | 2-7 |  | Owls +1 point | 
+32.00 roundScore | 17 | 2-7 |  | Owls +1 point | 
+(the scores set tied, 7-7)
+33.75 roundScore | 17 | 7-7 |  | Both captains agreed: ⁨Lions⁩ 7, ⁨Owls⁩ 7. | 
+33.75 sudden | 18 | 7-7 |  | Both captains agreed: ⁨Lions⁩ 7, ⁨Owls⁩ 7. | 
+34.50 sudden | 19 | 7-7 |  | Both captains agreed: ⁨Lions⁩ 7, ⁨Owls⁩ 7. | 
+35.50 sudden | 19 | 7-7 |  | ⁨Lions⁩: wrong. ⁨Owls⁩ can still win it. | 
+36.50 suddenMiss | 19 | 7-7 |  | ⁨Lions⁩: wrong. ⁨Owls⁩ can still win it. | 
+37.25 suddenMiss | 19 | 7-7 |  |  | 
+38.25 suddenMiss | 19 | 7-7 |  | ⁨Lea⁩ doesn't agree: the call stands. | 
+39.00 sudden | 20 | 7-7 |  | ⁨Lea⁩ doesn't agree: the call stands. | 
+40.00 sudden | 20 | 7-7 |  | ⁨Lions⁩: wrong. ⁨Owls⁩ can still win it. | 
+41.00 final | 20 | 7-8 |  | ⁨Lions⁩: wrong. ⁨Owls⁩ can still win it. | 
+recap: {"margin":1,"sudden":true,"leadChanges":0,"steals":[0,2],"minis":[0,0],"chart":[[0,0],[0,0],[0,1],[0,2],[1,2],[1,4],[1,5],[1,6],[2,6],[2,7],[7,7],[7,8]],"segs":[{"label":"R1","pts":[[0,1],[0,2]]},{"label":"R2","pts":[[1,2],[1,4]]},{"label":"R3","pts":[[1,5],[1,6]]},{"label":"R4","pts":[[2,6],[2,7],[7,7]]},{"label":"Sudden death","pts":[[7,8]]}],"awards":[{"t":"Down to the wire","who":"Settled in sudden death","team":1},{"t":"Best thief","who":"Owls, 2 steals","team":1}]}

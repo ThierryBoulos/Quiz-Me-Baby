@@ -119,6 +119,9 @@ export type StateM = {
      answer, or none in time) */
   buzz?: number | null; buzzAt?: number; out?: boolean[];
   buzzBy?: string | null;                       // ...and who on that team hit BUZZ (any player can; the captain types the answer)
+  /* the buzzer (2 Dec, the owner): the host's call on what the team that buzzed said out loud, nothing typed (true: agreed,
+     the right answer went in as theirs; false: disagreed, "Wrong answer" where the typed one would be) */
+  heard?: (boolean | null)[];
   ok: (boolean | null)[];                       // this leg's call per team (the app's, then the host's)
   roster: { name: string; team: number; off?: boolean }[];     // Majority Rules: who plays (fixed at its start; off: not counted on the question up)
   mrOff?: string[]; mrAway?: string[];          // ...after Start: taken off by the host, and gone from the room (both count from the next question)
@@ -151,7 +154,7 @@ export type StateM = {
   mrList?: { name: string; team: number; here: boolean; out?: boolean }[];   // ...every team's list as it stands, for the screens (the TV fills it)
   mapHint?: boolean;                            // Guess the Map: the host showed this map's hint (8 Nov: as with two teams)
   /* the MC (lib/many/mc.ts): his latest lines (to be said), what he's said tonight, what's been said once */
-  mc?: { id: number; lines: string[] }; mcN?: number; mcUsed?: string[]; mcOnce?: Record<string, boolean>; mcLeader?: number | null;
+  mc?: { id: number; lines: string[]; at?: number }; mcN?: number; mcUsed?: string[]; mcOnce?: Record<string, boolean>; mcLeader?: number | null;
 };
 export type FlagM = { id: number; name: string; team: number | null; label: string; qid?: string; ms: number | null; kind: "away" | "paste" };
 /* seconds to answer (the Cocktail or Dish: each ingredient's, and the last one's) */
@@ -292,7 +295,7 @@ export function lineup(rounds: number, games: ManyKey[]): ManyKey[] {
 export function nightOrder(games: number, picked: ManyKey[]): ManyKey[] {
   return [...lineup(games, picked.filter((x) => x !== "quiz" && x !== "stakes")), ...(picked.includes("stakes") ? ["stakes" as ManyKey] : [])];
 }
-const clear = (s: StateM) => { const k = s.teams.length; s.typed = Array(k).fill(null); s.nums = Array(k).fill(null); s.pins = Array(k).fill(null); s.ok = Array(k).fill(null); s.why = Array(k).fill(null); s.at = Array(k).fill(null); s.ms = Array(k).fill(null); s.buzz = null; s.buzzAt = 0; s.buzzBy = null; s.out = Array(k).fill(false); s.votes = {}; s.shown = 1; s.contest = null; s.contested = []; s.mapHint = false; s.fool = null; };
+const clear = (s: StateM) => { const k = s.teams.length; s.typed = Array(k).fill(null); s.nums = Array(k).fill(null); s.pins = Array(k).fill(null); s.ok = Array(k).fill(null); s.why = Array(k).fill(null); s.at = Array(k).fill(null); s.ms = Array(k).fill(null); s.buzz = null; s.buzzAt = 0; s.buzzBy = null; s.out = Array(k).fill(false); s.heard = Array(k).fill(null); s.votes = {}; s.shown = 1; s.contest = null; s.contested = []; s.mapHint = false; s.fool = null; };
 const toast = (s: StateM, text: string) => { s.toast = { id: ++s.toastN, text }; };
 
 /* the host taps Start on a game's intro: its first question */
@@ -445,6 +448,18 @@ export function seeMiss(s: StateM, team: number, now: number, late = false) {
   toast(s, (late ? `Time's up. ${s.teams[team].name} are ${o}.` : `${s.teams[team].name} guessed wrong: ${o}.`) + " The others can still buzz.");
   if (!s.away) { s.deadline = now + s.left * 1000; s.left = 0; }   // (the game phone asleep: the clock starts when it's back)
 }
+/* SAID OUT LOUD (2 Dec, the owner: "they can type it OR shout and the host press agree. Once the host agrees, just move
+   on… no need to type"): the team that buzzed can type its answer as before, or say it out loud and the host taps Right
+   or Wrong. Right: the right answer goes in as theirs, and it's the reveal, as a typed right answer is; Wrong: that team
+   is out of this one, as a typed wrong answer puts it ("Wrong answer" where its typed answer would be). A tap for a buzz
+   that's over (a typed answer landed first, its seconds ran out) does nothing */
+export function heardIt(s: StateM, team: number, v: boolean, now = Date.now()): boolean {
+  const m = miniOf(s); if (!m || !buzzOn(s) || s.screen !== "q" || s.buzz == null || s.buzz !== team || s.typed[team] != null) return false;
+  (s.heard ||= Array(s.teams.length).fill(null))[team] = v;
+  if (v) { s.typed[team] = String(qOf(s)?.answer ?? ""); s.at[team] = ++s.seq; reveal(s); }
+  else seeMiss(s, team, now);
+  return true;
+}
 /* ---- Fool Me Twice (16 Nov, the owner), with 3 to 8 teams: each captain writes a lie for the fact's blank (screen
    "q"), then picks the truth among the lies, a few of ours and the truth, and says which team will fall for its own
    lie ("pick"); then the reveal. At Next the points (the engine's foolScore): +2 for the truth, +1 for each team a
@@ -515,7 +530,7 @@ export function appCalls(s: StateM): (boolean | null)[] | null {
   const m = miniOf(s), q = qOf(s); if (!m || !q) return null;
   if (m.key === "roulette") return s.typed.map((x, t) => (x == null ? false : !!matchQ([x], rrQ(q, t))));   // (each team its own chamber's question)
   if (m.key === "stakes") return s.typed.map((x, t) => (x == null ? false : !!matchQ([x], skQm(s, t))));     // (each team the question it bet on)
-  if (typedKey(m.key) && m.key !== "say") return s.typed.map((x) => (x == null ? false : rightOf(m.key, x, q)));
+  if (typedKey(m.key) && m.key !== "say") return s.typed.map((x, t) => s.heard?.[t] === true || (x == null ? false : rightOf(m.key, x, q)));
   return null;
 }
 /* the reveal: the app's calls (the host can flip any typed answer's) */

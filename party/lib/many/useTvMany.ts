@@ -24,14 +24,14 @@ import { DISH_LAST, poss, T_AWAY, T_GRACE_MS, T_LOBBY_AWAY } from "../game";
 import { SEE_TYPE } from "../see";
 import type { Action, G } from "../tv/rules";
 import { playSound } from "../sound";
-import { MANY_LEGS, MANY_MAX, qidOf, quizGames, quizSizes, MANY_ROUNDS, MANY_THEMES, MANY_MINIS, MANY_PLAYERS, allIn, answered, titleOf, buzzSee, buzzOn, captainAnswer, seeMiss, contestCall, decideContest, setScores, toggleMrOut, showMapHint, defaultName, dishShown, flip, foolAllIn, foolOpen, foolReveal, legWinners, lockStakes, losersAsk, losersOfferM, losersShow, miniOf, newNight, nightOrder, next, pause, qOf, reveal, skipComeback, skipGame, skQm, stakesBet, startMini, swapQ, vote, type LatLon, type ManyKey, type StateM, type Timers } from "./logic";
+import { MANY_LEGS, MANY_MAX, qidOf, quizGames, quizSizes, MANY_ROUNDS, MANY_THEMES, MANY_MINIS, MANY_PLAYERS, allIn, answered, titleOf, buzzSee, buzzOn, captainAnswer, heardIt, seeMiss, contestCall, decideContest, setScores, toggleMrOut, showMapHint, defaultName, dishShown, flip, foolAllIn, foolOpen, foolReveal, legWinners, lockStakes, losersAsk, losersOfferM, losersShow, miniOf, newNight, nightOrder, next, pause, qOf, reveal, skipComeback, skipGame, skQm, stakesBet, startMini, swapQ, vote, type LatLon, type ManyKey, type StateM, type Timers } from "./logic";
 import { buildMany, type PubMany } from "./view";
 import { MAJ, mrBackOn } from "../minis/majority";
 import { SK_THEMES_CHANGED } from "../stakes";
 import { FOOL } from "../minis/fool";
 import { useFreshLeftShare } from "../freshLeft";
 import { useKeepNoTv } from "@/components/NoTv";
-import { mcMany } from "./mc";
+import { mcLeaderSyncM, mcMany } from "./mc";
 import { reactScreenMany, takeReaction } from "../react";
 import { movesOn, SHOW_GAP, SHOW_WAIT, showing } from "../showHold";
 
@@ -42,7 +42,7 @@ function flagIt(s: StateM, m: Member, qid: string | undefined, ms: number | null
   const id = (s.flagN = (s.flagN || 0) + 1);
   s.flags = [...(s.flags || []), { id, name: m.name, team: m.team, label: titleOf(s.minis, s.mi) || "A question", qid, ms, kind }].slice(-60);
   s.toast = { id: ++s.toastN, text: kind === "paste" ? `${m.name} tried to paste an answer.` : `${m.name} left the game screen during the question.` };
-  playSound("wrong");
+  playSound("soft");   // (a soft tap: never the wrong answer's "nope", the owner, 2 Dec night)
   return id;
 }
 
@@ -603,13 +603,16 @@ export function useTvMany(code: string, isTv: boolean, room: Room | null, member
       else if (t === "m/reveal" && s.screen === "q") ok = reveal(s);
       else if (t === "m/next") ok = next(s, Date.now(), timers());
       else if (t === "m/flip") ok = flip(s, Number(mv.t), typeof mv.v === "boolean" ? mv.v : undefined);
+      /* (the buzzer: the host's Right or Wrong on what the team that buzzed said out loud, no need to type: 2 Dec, the owner;
+         its sounds as a typed answer's) */
+      else if (t === "m/heard") { ok = heardIt(s, Number(mv.t), mv.v === true); if (ok && s.screen === "q") playSound("wrong"); }
       else if (t === "m/contestOk") { ok = decideContest(s, !!mv.v); }
       else if (t === "m/hint") ok = showMapHint(s);
-      else if (t === "m/setScores") ok = setScores(s, mv.scores);
+      else if (t === "m/setScores") { ok = setScores(s, mv.scores); if (ok) mcLeaderSyncM(s); }   // (no "new leader" for it, 2 Dec night)
       else if (t === "m/mrOut") ok = toggleMrOut(s, mv.name);
       else if (t === "m/pause") { ok = pause(s, Date.now()); if (ok && !s.paused) resumed(s); }
       else if (t === "m/cbSkip") ok = skipComeback(s);
-      else if (t === "m/skip") ok = skipGame(s, Date.now(), timers());
+      else if (t === "m/skip") { ok = skipGame(s, Date.now(), timers()); if (ok) mcLeaderSyncM(s); }
       else if (t === "m/swap") { const r = swapQ(s, Date.now(), timers()); ok = r === true; if (typeof r === "string") { reply(r); publish(); return; } }
       else if (t === "m/exit") { s.exit = true; ok = true; try { localStorage.removeItem(saveKey); } catch { /* fine */ } void sb().from("rooms").update({ status: "done" }).eq("code", code).then(() => {}); }   // (a query only goes out once something waits on it: Exit left the room "playing", 27 Nov, the big test)
       else if (t === "m/again") {
@@ -642,7 +645,7 @@ export function useTvMany(code: string, isTv: boolean, room: Room | null, member
     /* a reaction, on a game's result (29 Nov, the owner: lib/react.ts): anyone on a team, four each */
     if (a.kind === "react") {
       if (from.role !== "host" && from.team != null && reactScreenMany(s.screen)
-        && takeReaction(s.rx ||= { key: "", n: {}, list: [], seq: 0 }, `${s.screen}:${s.step}`, a.user_id, a.payload.r, from.team as number, from.name, Date.now())) { reply("+"); publishSoon(); return; }
+        && takeReaction(s.rx ||= { key: "", n: {}, list: [], seq: 0 }, `${s.screen}:${s.step}`, a.user_id, a.payload.r, from.team as number, from.name, Date.now(), a.payload.tap)) { reply("+"); publishSoon(); return; }
       reply("-"); return;
     }
     if (a.kind === "buzz") {

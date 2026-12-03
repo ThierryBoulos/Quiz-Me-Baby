@@ -172,8 +172,9 @@ export const Snd = {
     note(82, 0.82, 0.7, { type: "sine", gain: 0.3 });
     noise(0.82, 1.1, { type: "highpass", f0: 3000, gain: 0.09, att: 0.01 });
   },
-  /* (n: the seconds left; the last 3 have their own, the owner's pick) */
-  tick(n = 10) { if (!cfg().tick) return; if (n <= 3 ? pick("s-tick-last") || pick("s-tick") : pick("s-tick")) return; note(1320, 0, 0.07, { type: "sine", gain: 0.095 }); note(2640, 0, 0.04, { type: "sine", gain: 0.03 }); },
+  /* (each of the last 10 seconds: the last seconds' tick, the owner's pick, from 10 on; the old tick was too much: the
+     owner, 2 Dec night) */
+  tick() { if (!cfg().tick) return; if (pick("s-tick-last")) return;note(1320, 0, 0.07, { type: "sine", gain: 0.095 }); note(2640, 0, 0.04, { type: "sine", gain: 0.03 }); },
   correct() { this.resume(); if (pick("s-correct")) return; note(659.25, 0, 0.42, { type: "triangle", gain: 0.14 }); note(987.77, 0.09, 0.6, { type: "triangle", gain: 0.11 }); },
   wrong() { this.resume(); hush(["s-nobody"], 1500);   // (the tumbleweed's sound doesn't follow the wrong one: the WRONG stamp says it)
     if (SFX["s-wrong.f"] && SFX["s-wrong.e"] ? pick(wrongN++ % 2 ? "s-wrong.e" : "s-wrong.f") : pick("s-wrong")) return; note(311.13, 0, 0.4, { type: "sine", gain: 0.12 }); note(233.08, 0.11, 0.6, { type: "sine", gain: 0.1 }); },
@@ -207,6 +208,12 @@ export const Snd = {
     noise(0, 0.9, { type: "lowpass", f0: 2400, f1: 220, gain: 0.45, att: 0.004 });
     note(80, 0, 0.8, { type: "sine", gain: 0.42, att: 0.004, to: 34, glide: 0.5 });
     noise(0.22, 0.6, { type: "lowpass", f0: 900, f1: 200, gain: 0.12, att: 0.01 }); },
+  /* sudden death's standoff: the mascots fire (the owner, 2 Dec night: a cartoon western revolver shot, s-shot; with
+     none picked, a short crack and a boom) */
+  shot(at = 0) { this.resume(); if (pick("s-shot", at)) return;
+    noise(at, 0.08, { type: "bandpass", f0: 3400, q: 0.8, gain: 0.45, att: 0.002 });
+    noise(at, 0.5, { type: "lowpass", f0: 2200, f1: 240, gain: 0.35, att: 0.004 });
+    note(90, at, 0.45, { type: "sine", gain: 0.32, att: 0.004, to: 40, glide: 0.3 }); },
   /* a coin landing on the score (a mini-game's points, one coin each) */
   coin(k = 0) { this.resume(); if (pick("s-coin", 0, { rate: Math.pow(2, Math.min(k, 7) / 12) })) return; const f = 1046.5 * Math.pow(2, Math.min(k, 7) / 12); note(f, 0, 0.12, { type: "triangle", gain: 0.07 }); note(f * 2, 0.01, 0.08, { type: "sine", gain: 0.025 }); },
   /* ---- the owner's picks (30 Nov, the sound page: A for each, Lounge for the losers pick) ---- */
@@ -232,7 +239,7 @@ export const Snd = {
   sneaky() { this.resume(); if (pick("s-sneaky")) return; [64, 67, 64, 67, 64, 67].forEach((n, i) => note(midi(n - 12), i * 0.14, 0.1, { type: "triangle", gain: 0.1, att: 0.003 }));
     chord([midi(72), midi(76), midi(79)], 1.1, 1, { type: "triangle", gain: 0.09 }); },
 };
-export type SoundName = "alarm" | "whoosh" | "drumroll" | "tick" | "correct" | "wrong" | "point" | "win" | "soft" | "coin" | "pour" | "spin" | "click" | "bang" | "stab" | "fanfare" | "sneaky" | "trumpet"
+export type SoundName = "alarm" | "whoosh" | "drumroll" | "tick" | "correct" | "wrong" | "point" | "win" | "soft" | "coin" | "pour" | "spin" | "click" | "bang" | "stab" | "fanfare" | "sneaky" | "trumpet" | "shot"
   | Picked;
 /* the owner's new sounds, with no built-in tone before them (each only its file; nothing when it isn't there) */
 const PICKED = { open: "s-open", spotlight: "s-spotlight", nobody: "s-nobody", everybody: "s-everybody", buzzer: "s-buzzer", gavel: "s-gavel", bet: "s-bet",
