@@ -411,9 +411,9 @@ export function DartsPub({ d, W, H, top = 0, up = false, sound, hold, sky, aim, 
               {g.letters ? <span>{LETTERS[t]}</span> : <FitLine min={0.5} style={{ color: tm.color }}><bdi>{tm.name}</bdi></FitLine>}</span>
           </div>); })}
         {/* (the options) the chalkboard, or the cabinet's open doors: a line a team, written in as its dart goes in */}
-        {g.panels.map((pn, n) => { const door = g.panels.length === 2, u = up ? 1 : f, small = up && door;
+        {g.panels.map((pn, n) => { const door = g.panels.length === 2, u = up ? 1 : f, small = up && door, lk = door && !up ? 0.3 : 0.6;   // (each line's letters: a share of its height)
           return (<div key={"pn" + n} className={"dp-ch" + (door ? " door" : "")} style={{ left: px(pn.x), top: px(pn.y), width: px(pn.w), height: px(pn.h), padding: px((up ? 8 : 16) * u) }}>
-            {pn.ts.map((t) => (<div key={t} className={"dp-ln" + (door && !up ? " two" : "")} style={{ height: px(g.lh), fontSize: px(clamp(g.lh * (door && !up ? 0.3 : 0.6), 9, up ? 14 : 24 * f)), ["--at" as string]: S(P.hit(t)) } as CSSProperties}>
+            {pn.ts.map((t) => (<div key={t} className={"dp-ln" + (door && !up ? " two" : "")} style={{ height: px(g.lh), fontSize: px(clamp(g.lh * lk, 9, up ? 14 : 24 * f)), ["--at" as string]: S(P.hit(t)) } as CSSProperties}>
               <span className="lt" style={{ background: T[t].color }}>{LETTERS[t]}</span>
               {!small && <span className="nm" style={{ color: T[t].color }}><FitLine min={0.5} style={{ color: T[t].color }}><bdi>{T[t].name}</bdi></FitLine></span>}
               <b className={"dp-num" + (d.num[t] > 0 ? " up" : "")} data-dp-num={t}>{fmt(d.num[t])}</b>
