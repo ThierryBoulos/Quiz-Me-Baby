@@ -191,6 +191,7 @@ Cleared each morning once the owner has the report.
 - Secret Stakes and Majority Rules results: no second win sound from the game (lib/tvGame.ts, lib/many/useTvMany.ts)
 - 8 s at most: Secret Stakes with 5-8 teams (lib/stakesTable.ts), the Auction with 4-5 lots (lib/auctionHouse.ts)
 - The owner's scene-sound picks (3-4 Dec) applied: s-cannon B, s-thud B, A for a-studio, a-stadium, s-balloons, s-can, s-chips, s-clink, s-deal, s-flashbulbs, s-ricochet
+- MC review, evening: What Do You See? (v5), How many can you name? (v4), Round twenty-three (v3) made again; the owner's short-list answers written into the plan (data/voice/soundmap.json, docs/SOUND-MAP.md). Data only, nothing in the game's code changed
 - Tonight: the full run; listen to the Stakes, Majority and Auction scenes in a 2-team and an 8-team night
 
 
