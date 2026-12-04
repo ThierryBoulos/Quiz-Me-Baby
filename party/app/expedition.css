@@ -1,0 +1,96 @@
+/* ---- GUESS THE MAP'S RESULT: THE EXPEDITION MAP (components/MapNight.tsx, 4 Dec, the owner's pick). Drawn in px of its
+   own: the TV's 1280-wide stage, a phone's 360 (scaled to fit). Only transform and opacity move (and the red ink of the
+   winner's circle drawing itself) ---- */
+/* on the TV: under the game's own header (or, the switch off, the whole stage); under the game's walkers and riders */
+.ex-tvw { position: absolute; left: 0; right: 0; bottom: 0; z-index: 79; overflow: hidden; background: #24160c; }
+.ex-tvw.full { top: 0; }
+.ex-tvw > .ex { position: absolute; left: 0; bottom: 0; }
+.tv-stage.ex-on > :not(.ex-tvw):not(.ex-sky) { visibility: hidden; }
+.tv-stage.ex-on .rx-layer, .tv-stage.ex-on .lb-tv, .tv-stage.ex-on .hud { visibility: visible; }
+.tv-stage.ex-on > :is(.msc-walk, .rider):not(.ex-tvw):not(.ex-sky) { visibility: visible; }
+.tv-stage.ex-full .hud { visibility: hidden; position: relative; z-index: 82; }
+.tv-stage.ex-full .hud .hud-team { visibility: visible; }
+/* the sky the points fly in, over the whole screen, header and all */
+.ex-sky { position: absolute; inset: 0; z-index: 86; pointer-events: none; overflow: hidden; }
+.ex-skyl { position: fixed; inset: 0; z-index: 98; pointer-events: none; }
+/* with no TV: the phone's screen under its header (held sideways, beside it) */
+.ex-ph { position: fixed; right: 0; bottom: 0; z-index: 97; background: #24160c; overflow: hidden; }
+.ex-ph .ex-sc { position: absolute; left: 50%; transform-origin: 50% 0; }
+html.ex-full .hud.phone { position: relative; z-index: 99; visibility: hidden; }
+html.ex-full .hud.phone .hud-team, html.ex-full .hud.phone .hs { visibility: visible; }
+
+.ex { position: relative; overflow: hidden; isolation: isolate; background: #24160c; color: #3a2412; font-family: var(--font-body); }
+.ex .msc { display: block; width: 100%; }
+.ex-chart { position: absolute; left: 0; top: 0; z-index: 0; will-change: transform; }
+.ex-act { position: absolute; left: 0; z-index: 2; }
+.ex-act > *, .ex-camp > * { position: absolute; }
+.ex-camp { inset: 0; pointer-events: none; }
+@keyframes exOn { from { opacity: 0; } to { opacity: 1; } }
+
+/* the serpent swims, the galleon rides the swell; the compass rose (its needle spins round to the winner) */
+.ex-deco { z-index: 1; line-height: 0; pointer-events: none; }
+.ex-swim { animation: exSwim 2.6s ease-in-out infinite alternate; }
+@keyframes exSwim { from { transform: translate(-4px, 1px); } to { transform: translate(4px, -2px); } }
+.ex-bob { transform-origin: 50% 85%; animation: exBob 2.8s ease-in-out infinite alternate; }
+@keyframes exBob { from { transform: rotate(-3deg); } to { transform: rotate(3deg) translateY(2px); } }
+.ex-rose { z-index: 1; line-height: 0; }
+.ex-needle { animation: exSpin 1.1s cubic-bezier(.2,.8,.3,1) var(--at) both; }
+@keyframes exSpin { from { transform: rotate(0); } to { transform: rotate(var(--aim)); } }
+
+/* the trail: each dot inked in as the mascot passes; the pins go in at each stop; the tents at the camps */
+.ex-trail { left: 0; top: 0; z-index: 2; overflow: visible; }
+.ex-dot { transform-box: fill-box; transform-origin: center; animation: exDot .16s ease-out var(--at) both; }
+@keyframes exDot { from { opacity: 0; transform: scale(0); } to { opacity: 1; transform: none; } }
+.ex-tent { z-index: 3; line-height: 0; animation: exUp .4s ease-out var(--at) both; }
+.ex-pin { z-index: 3; line-height: 0; animation: exPin .25s cubic-bezier(.3,1.6,.5,1) var(--at) both; }
+@keyframes exPin { from { opacity: 0; transform: translateY(-100%); } to { opacity: 1; transform: none; } }
+@keyframes exUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+/* the winner: gold light, the red ink circle drawing itself round it */
+.ex-glow { z-index: 4; border-radius: 50%; pointer-events: none; opacity: 0; background: radial-gradient(circle, rgba(255,214,90,.75), rgba(255,190,60,.25) 45%, transparent 70%);
+  animation: exGlow .5s ease-out var(--flare) forwards; }
+@keyframes exGlow { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
+.ex-ring { left: 0; top: 0; z-index: 5; overflow: visible; pointer-events: none; }
+.ex-ring path { stroke-dashoffset: var(--len); animation: exInk .5s ease-out calc(var(--flare) + .15s) forwards; }
+@keyframes exInk { to { stroke-dashoffset: 0; } }
+
+/* the mascots: in at their camps, hopping stop to stop (a hop a wrapper), the winner jumping for joy */
+.ex-m { z-index: 6; animation: exUp .4s ease-out var(--at) both; }
+.ex-hop { animation: exHop var(--dur) ease-in-out var(--at) both; }
+@keyframes exHop { 0% { transform: none; } 50% { transform: translate(calc(var(--dx) / 2), calc(var(--dy) / 2 + var(--lift))); } 100% { transform: translate(var(--dx), var(--dy)); } }
+.ex-joy { position: relative; }
+.ex-joy.on { animation: exJoy .46s ease-in-out calc(var(--flare) + .1s) 2; }
+@keyframes exJoy { 50% { transform: translateY(var(--j)); } }
+/* its count, on a parchment tag over its head (each number over the one before) */
+.ex-tag { position: absolute; transform: translate(-50%, -100%); display: grid; font-family: var(--font-display); line-height: 1; color: #3a2412; white-space: nowrap; }
+.ex-tag b { grid-area: 1 / 1; font-weight: 400; text-align: center; background: linear-gradient(#fbecc4, #e6c98a); border: .07em solid #7a5530; border-radius: .14em; padding: .12em .42em .06em;
+  box-shadow: 0 .08em .16em rgba(60,30,0,.45); animation: exTag .24s ease-out var(--at) both; }
+.ex-tag b.was { animation: exTag .24s ease-out var(--at) both, exOff .01s linear var(--off) forwards; }   /* (gone once the next is on: the screen check) */
+@keyframes exOff { to { opacity: 0; visibility: hidden; } }
+@keyframes exTag { 0% { opacity: 0; transform: scale(1.35); } 30% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+
+/* its name on an ink banner; its place on a wax seal, pressed on */
+.ex-ban { z-index: 9; transform: translate(-50%, -50%); padding: .22em .8em .18em; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; text-align: center; line-height: 1.1; overflow: hidden;
+  background: linear-gradient(#3a2814, #20150a); border: .09em solid #a07c44; border-radius: .1em; box-shadow: 0 .12em .3em rgba(40,20,0,.5);
+  clip-path: polygon(0 0, 100% 0, 96% 50%, 100% 100%, 0 100%, 4% 50%); }
+.ex-seal { z-index: 10; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-display); line-height: 1; letter-spacing: .02em; opacity: 0;
+  color: #fbe9d0; background: radial-gradient(circle at 35% 30%, #d8544a, #a3241c 60%, #6e140e); box-shadow: 0 2px 4px rgba(40,10,0,.5), inset 0 0 0 .12em rgba(80,10,5,.45);
+  animation: exSeal .3s cubic-bezier(.3,1.5,.5,1) var(--at) forwards; }
+.ex-seal.gold { color: #4a2c00; background: radial-gradient(circle at 35% 30%, #fff3b0, #f2c230 55%, #a87a10); box-shadow: 0 2px 4px rgba(40,10,0,.5), inset 0 0 0 .12em rgba(120,80,0,.4); }
+@keyframes exSeal { from { opacity: 0; transform: scale(2) rotate(-25deg); } to { opacity: 1; transform: none; } }
+
+/* ride the points: a gold "+N" arcs up to its box in the header, its mascot on it */
+.ex-fly { --u1: var(--fu, 1px); position: absolute; left: var(--x0); top: var(--y0); z-index: 8; font: 400 calc(26 * var(--u1))/1 var(--font-display); white-space: nowrap;
+  color: #1b1405; background: radial-gradient(circle at 50% 38%, #ffe58a, #e0ac12 62%, #a8780a); border: calc(2.4 * var(--u1)) solid #fff6d6; border-radius: 99px; padding: calc(5 * var(--u1)) calc(13 * var(--u1)) calc(4 * var(--u1));
+  box-shadow: 0 0 0 calc(1.5 * var(--u1)) #8a650f, 0 0 calc(18 * var(--u1)) rgba(255,200,80,.6); animation: exRide var(--dur, .8s) cubic-bezier(.4,0,.6,1) var(--at) both; }
+.ex-fly.big { font-size: calc(32 * var(--u1)); }
+.ex-fly.wait { visibility: hidden; --x0: 50%; --y0: 50%; --x1: 50%; --y1: 0; --mx: 50%; --my: 20%; }
+@keyframes exRide { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.8); } 15% { opacity: 1; transform: translate(-50%, calc(-50% - 8 * var(--u1))) scale(1.1); }
+  60% { opacity: 1; transform: translate(calc(-50% + var(--mx) - var(--x0)), calc(-50% + var(--my) - var(--y0))) scale(1); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--x1) - var(--x0)), calc(-50% + var(--y1) - var(--y0))) scale(.45); } }
+.ex-rd { position: absolute; left: 50%; bottom: 80%; width: calc(34 * var(--u1)); translate: -50% 0; }
+.ex-rd .msc { display: block; width: 100%; }
+
+/* motion off, or held still (the screen check): the last picture, at once */
+.ex.still *, html[data-motion="off"] .ex * { animation-delay: 0s !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+.ex.still .msc .bod, .ex.still .msc .lid, .ex.still .ex-swim, .ex.still .ex-bob, .ex.still .ex-joy { animation: none !important; }

@@ -58,6 +58,8 @@ import { psPlan } from "@/lib/pirateShip";
 import { ahPlan } from "@/lib/auctionHouse";
 import { dpPlan } from "@/lib/dartsPub";
 import { pnPlan } from "@/lib/pinNight";
+import { MapNightTv, mapOfTwo } from "./MapNight";
+import { mxPlan } from "@/lib/mapNight";
 import { PeekLayer } from "./Peek";
 import { motionOff } from "./Marquee";
 import { ReactLayer } from "./Reactions";
@@ -676,6 +678,8 @@ function TvMini({ pub, join, sound = false }: { pub: Pub; join?: Join; sound?: b
       : m.key === "see" && !motionOff() && galleryOfTwo(pub) ? String(Math.max(0, Math.round(glPlan(galleryOfTwo(pub)!).first * 1000 - flyAt(sc) - FLY_MS)))
       /* (Drop the Pin: the skydive's own points fly into the header: components/PinNight.tsx, 3 Dec) */
       : m.key === "pin" && !motionOff() && pinOfTwo(pub) ? String(Math.max(0, Math.round(pnPlan(pinOfTwo(pub)!).first * 1000 - flyAt(sc) - FLY_MS)))
+      /* (Guess the Map: the expedition map's own points fly into the header: components/MapNight.tsx, 4 Dec) */
+      : m.key === "map" && !motionOff() && mapOfTwo(pub) ? String(Math.max(0, Math.round(mxPlan(mapOfTwo(pub)!).first * 1000 - flyAt(sc) - FLY_MS)))
       /* (Closest To Wins: the darts pub's own points fly into the header: components/DartsPub.tsx, 3 Dec) */
       : m.key === "closest" && !motionOff() && closestOfTwo(pub) ? String(Math.max(0, Math.round(dpPlan(closestOfTwo(pub)!).first * 1000 - flyAt(sc) - FLY_MS))) : undefined;
     return (<>
@@ -694,6 +698,8 @@ function TvMini({ pub, join, sound = false }: { pub: Pub; join?: Join; sound?: b
         : m.key === "see" && galleryOfTwo(pub) ? <GalleryNightTv d={galleryOfTwo(pub)!} sound={sound} />
         /* (Drop the Pin: the skydive, under the header while the result is up: components/PinNight.tsx, 3 Dec) */
         : m.key === "pin" && pinOfTwo(pub) ? <PinNightTv d={pinOfTwo(pub)!} sound={sound} />
+        /* (Guess the Map: the expedition map, under the header while the result is up: components/MapNight.tsx, 4 Dec) */
+        : m.key === "map" && mapOfTwo(pub) ? <MapNightTv d={mapOfTwo(pub)!} sound={sound} />
         /* (Closest To Wins: the darts pub, under the header while the result is up: components/DartsPub.tsx, 3 Dec) */
         : m.key === "closest" && closestOfTwo(pub) ? <DartsPubTv d={closestOfTwo(pub)!} sound={sound} />
         : TWO_LOOKS.includes(m.key) ? <TwoResult pub={pub} sound={sound} /> : <ScoreBoard pub={pub} w={S.wins} win={S.winner} size="tv" />}

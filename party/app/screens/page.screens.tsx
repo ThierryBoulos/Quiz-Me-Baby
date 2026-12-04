@@ -43,6 +43,7 @@ import { FlagNightPhone, FlagNightTv } from "@/components/FlagNight";
 import { AirportNightPhone, AirportNightTv } from "@/components/AirportNight";
 import { GalleryNightPhone, GalleryNightTv, type GalleryNightData } from "@/components/GalleryNight";
 import { PinNightPhone, PinNightTv } from "@/components/PinNight";
+import { MapNightPhone, MapNightTv, type MapNightData } from "@/components/MapNight";
 import { DartsPubPhone, DartsPubTv } from "@/components/DartsPub";
 import { AuctionHousePhone, AuctionHouseTv, auctionOfTwo } from "@/components/AuctionHouse";
 import { InterrogationPhone, InterrogationTv, type InterrogationData } from "@/components/Interrogation";
@@ -286,6 +287,14 @@ export default function Screens() {
     return <TvStage><div className="relative flex flex-col h-full">{k === 2 ? <Hud pub={hp as Pub} size="tv" code="ABCD" /> : <HudMany pub={hp as PubMany} size="tv" code="ABCD" />}</div>
       <PinNightTv d={d} sound={mode.includes("snd")} hold={!run} under={!full} /></TvStage>;
   }
+  /* (4 Dec) Guess the Map's expedition map, at its end: exs:k on the TV, exsph:k on a phone with no TV (Team A's); the widest
+     names; :run, played (:snd, with its sounds); :full, the switch off; :tie, the 2 teams tied */
+  if (mode[0] === "exs" || mode[0] === "exsph") {
+    const k = Number(mode[1] || 2), run = mode.includes("run"), full = mode.includes("full"), d = exsDemo(k, mode.includes("tie")), hp = headPubMap(d);
+    if (mode[0] === "exsph") return <PhoneHead pub={hp}><MapNightPhone d={d} hold={!run} under={!full} /></PhoneHead>;
+    return <TvStage><div className="relative flex flex-col h-full">{k === 2 ? <Hud pub={hp as Pub} size="tv" code="ABCD" /> : <HudMany pub={hp as PubMany} size="tv" code="ABCD" />}</div>
+      <MapNightTv d={d} sound={mode.includes("snd")} hold={!run} under={!full} /></TvStage>;
+  }
   if (mode[0] === "gls" || mode[0] === "glsph") {
     const k = Number(mode[1] || 2), run = mode.includes("run"), full = mode.includes("full"), d = glsDemo(k, mode.includes("tie")), hp = headPubFlag(d, "see", d.got);
     if (mode[0] === "glsph") return <PhoneHead pub={hp}><GalleryNightPhone d={d} hold={!run} under={!full} /></PhoneHead>;
@@ -520,6 +529,27 @@ function glsDemo(k: number, tie = false): GalleryNightData {
   let n = 0;
   const got = wins.map((w, t) => Array.from({ length: w }, (_, i) => (t === 0 && i === w - 1 ? "" : SEE_PICS[n++ % SEE_PICS.length])).filter(Boolean));
   return { ...f, got, frames: wins.slice() };
+}
+/* (4 Dec) Guess the Map's result for the expedition map: three maps; 2 teams, 1 and 3 right (tied: 2 each); 3 to 8, every
+   count from 0 to 3, the places by the points (the faster right answers first) */
+function exsDemo(k: number, tie = false): MapNightData {
+  if (k === 2) {
+    const got = tie ? [2, 2] : [1, 3], places = tie ? [1, 1] : [2, 1], award = tie ? [2, 2] : [0, 2];
+    return { teams: [0, 1].map((t) => ({ name: t % 2 ? "MMMMMMMMMMMM" : "WWWWWWWWWWWW", color: MANY_COLORS[t], total: [18, 21][t] + award[t] })), got, of: 3, places, award, two: true };
+  }
+  const got = [3, 2, 3, 1, 2, 0, 1, 2].slice(0, k), pts = [17, 12, 15, 6, 10, 0, 5, 9].slice(0, k), places = pts.map((v) => 1 + pts.filter((x) => x > v).length), award = places.map((p) => PLACE_PTS[p - 1] ?? 0);
+  const before = [48, 52, 41, 44, 37, 39, 30, 27];
+  return { teams: got.map((_, t) => ({ name: t % 2 ? "MMMMMMMMMMMM" : "WWWWWWWWWWWW", color: MANY_COLORS[t], total: before[t] + award[t] })), got, of: 3, places, award, two: false };
+}
+function headPubMap(d: MapNightData): Pub | PubMany {
+  const k = d.teams.length;
+  if (k === 2) return { screen: "mapSummary", step: 9, r: 5, N: 6, mode: "host", theme: null, teams: d.teams.map((t) => ({ name: t.name, score: t.total })),
+    pips: Array.from({ length: 8 }, (_, i) => ({ kind: i % 2 ? "mini" : "std", state: i < 7 ? "done" : "now" })),
+    mini: { key: "map", title: "Guess the Map", wins: d.got, pts: 2, of: 3, leg: 3 },
+    summary: { wins: d.got, winner: d.places[0] === d.places[1] ? null : d.places[0] === 1 ? 0 : 1, needsHost: false, note: "", award: d.award } } as unknown as Pub;
+  return { screen: "summary", step: 9, teams: d.teams.map((t) => ({ name: t.name, color: t.color, score: t.total })),
+    game: { key: "map", title: "Guess the Map", leg: 3, of: 3, wins: d.got, pts: d.got, index: 3, count: 8, keys: KEYS8 },
+    summary: { wins: d.got, pts: d.got, places: d.places, award: d.award } } as unknown as PubMany;
 }
 /* (3 Dec) Fool Me Twice's result for the interrogation room: five facts (2 teams) or four, each team's points fact by fact */
 function irsDemo(k: number, tie = false): InterrogationData {

@@ -69,6 +69,7 @@ import { FlagNightPhone, flagOfMany, useFlagNextHold, useFlagNightShow } from ".
 import { AirportNightPhone, airportOfMany, useAirportNextHold, useAirportNightShow } from "../AirportNight";
 import { GalleryNightPhone, galleryOfMany, useGalleryNextHold, useGalleryNightShow } from "../GalleryNight";
 import { PinNightPhone, pinOfMany, usePinNextHold, usePinNightShow } from "../PinNight";
+import { MapNightPhone, mapOfMany, useMapNextHold, useMapNightShow } from "../MapNight";
 import { DartsPubPhone, closestOfMany, useDartsNextHold, useDartsPubShow } from "../DartsPub";
 import { InterrogationPhone, foolOfMany, useInterrogationNextHold, useInterrogationShow } from "../Interrogation";
 import { HighNoonPhone, highNoonOfMany, useHighNoonNextHold, useHighNoonShow } from "../HighNoon";
@@ -201,6 +202,12 @@ function PinMany({ pub, code }: { pub: PubMany; code: string }) {
   const s = usePinNightShow(`${code}:${pub.step}`, !!d && !pub.paused, d);
   return s.show && d ? <PinNightPhone d={d} hold={s.again} /> : null;
 }
+/* Guess the Map's result, the expedition map, with no TV, on every phone, under the phone's header (components/MapNight.tsx, 4 Dec) */
+function MapMany({ pub, code }: { pub: PubMany; code: string }) {
+  const noTv = useNoTv(), d = noTv ? mapOfMany(pub) : null;
+  const s = useMapNightShow(`${code}:${pub.step}`, !!d && !pub.paused, d);
+  return s.show && d ? <MapNightPhone d={d} hold={s.again} /> : null;
+}
 function SeeMany({ pub, code }: { pub: PubMany; code: string }) {
   const noTv = useNoTv(), d = noTv ? galleryOfMany(pub) : null;
   const s = useGalleryNightShow(`${code}:${pub.step}`, !!d && !pub.paused, d);
@@ -237,7 +244,7 @@ export function PhoneMany(p: { pub: PubMany; me: Member; code: string; members?:
   return <OpeningHold.Provider value={lr.hold}>{p.pub.losers && !p.pub.intro && LOSERS_SCREENS.includes(p.pub.screen)
     ? <LosersPhone L={p.pub.losers} teams={p.pub.teams} mine={p.me.team as number | null} captain={p.me.role === "captain"} deadline={p.pub.deadline} left={p.pub.left}
         send={(move) => sendAction(p.code, "next", { move, step: p.pub.step, on: p.pub.screen })} />
-    : <PhoneManyBody {...p} />}<GameEndReact on={reactScreenMany(p.pub.screen) && p.me.role !== "host"} k={p.pub.screen + ":" + p.pub.step} code={p.code} reacts={p.pub.reacts} name={p.me.name} /><LeaderboardPhone rows={lb} /><SuddenMany pub={p.pub} code={p.code} wait={!!lb} />{lr.show && <LastRoundPhoneShow teams={p.pub.teams.map((t) => ({ name: t.name, score: t.score, color: t.color }))} />}<FinalMany pub={p.pub} code={p.code} /><DishMany pub={p.pub} code={p.code} me={p.me.team as number | null} /><StakesMany pub={p.pub} code={p.code} /><FlagMany pub={p.pub} code={p.code} /><AirportMany pub={p.pub} code={p.code} /><SeeMany pub={p.pub} code={p.code} /><PinMany pub={p.pub} code={p.code} /><ClosestMany pub={p.pub} code={p.code} /><FoolMany pub={p.pub} code={p.code} /><RouletteMany pub={p.pub} code={p.code} /><QuizMany pub={p.pub} code={p.code} /><ElectionMany pub={p.pub} code={p.code} /><PhoneMomentsMany pub={p.pub} /></OpeningHold.Provider>;
+    : <PhoneManyBody {...p} />}<GameEndReact on={reactScreenMany(p.pub.screen) && p.me.role !== "host"} k={p.pub.screen + ":" + p.pub.step} code={p.code} reacts={p.pub.reacts} name={p.me.name} /><LeaderboardPhone rows={lb} /><SuddenMany pub={p.pub} code={p.code} wait={!!lb} />{lr.show && <LastRoundPhoneShow teams={p.pub.teams.map((t) => ({ name: t.name, score: t.score, color: t.color }))} />}<FinalMany pub={p.pub} code={p.code} /><DishMany pub={p.pub} code={p.code} me={p.me.team as number | null} /><StakesMany pub={p.pub} code={p.code} /><FlagMany pub={p.pub} code={p.code} /><AirportMany pub={p.pub} code={p.code} /><SeeMany pub={p.pub} code={p.code} /><PinMany pub={p.pub} code={p.code} /><MapMany pub={p.pub} code={p.code} /><ClosestMany pub={p.pub} code={p.code} /><FoolMany pub={p.pub} code={p.code} /><RouletteMany pub={p.pub} code={p.code} /><QuizMany pub={p.pub} code={p.code} /><ElectionMany pub={p.pub} code={p.code} /><PhoneMomentsMany pub={p.pub} /></OpeningHold.Provider>;
 }
 function PhoneManyBody({ pub, me, code, members = [] }: { pub: PubMany; me: Member; code: string; members?: Member[] }) {
   const host = me.role === "host", cap = me.role === "captain", mine = me.team as number | null;
@@ -364,6 +371,8 @@ function PhoneManyBody({ pub, me, code, members = [] }: { pub: PubMany; me: Memb
   const glD = g?.key === "see" ? galleryOfMany(pub) : null, glOn = useGalleryNextHold(glD && g ? `${g.key}:${g.index}` : null, glD);
   /* (and Drop the Pin's skydive: components/PinNight.tsx, 3 Dec) */
   const pnD = g?.key === "pin" ? pinOfMany(pub) : null, pnOn = usePinNextHold(pnD && g ? `${g.key}:${g.index}` : null, pnD);
+  /* (and Guess the Map's expedition map: components/MapNight.tsx, 4 Dec) */
+  const mxD = g?.key === "map" ? mapOfMany(pub) : null, mxOn = useMapNextHold(mxD && g ? `${g.key}:${g.index}` : null, mxD);
   /* (and Closest To Wins' darts pub: components/DartsPub.tsx, 3 Dec) */
   const dpD = g?.key === "closest" ? closestOfMany(pub) : null, dpOn = useDartsNextHold(dpD && g ? `${g.key}:${g.index}` : null, dpD);
   /* (and Fool Me Twice's interrogation room: components/Interrogation.tsx, 3 Dec) */
@@ -373,7 +382,7 @@ function PhoneManyBody({ pub, me, code, members = [] }: { pub: PubMany; me: Memb
   /* (and Standard Trivia's game-show studio: components/QuizShow.tsx, 3 Dec) */
   const qzD = g?.key === "quiz" ? quizOfMany(pub) : null, qzOn = useQuizNextHold(qzD && g ? `${g.key}:${g.index}` : null, qzD);
   /* (and Majority Rules' election night, until its points have landed: components/ElectionNight.tsx, 3 Dec) */
-  const elD = g?.key === "majority" ? electionOfMany(pub) : null, elOn = useElectionNextHold(elD && g ? `${g.key}:${g.index}` : null, elD), dishHeld = dishOn || skOn || flOn || apOn || glOn || pnOn || dpOn || irOn || hnOn || qzOn || elOn;
+  const elD = g?.key === "majority" ? electionOfMany(pub) : null, elOn = useElectionNextHold(elD && g ? `${g.key}:${g.index}` : null, elD), dishHeld = dishOn || skOn || flOn || apOn || glOn || pnOn || mxOn || dpOn || irOn || hnOn || qzOn || elOn;
 
   /* the Cocktail or Dish's card: the question's, and the reveal's in the same place, every ingredient now, the answer
      coming in under it (2 Dec, the owner) */

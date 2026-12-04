@@ -30,6 +30,7 @@ import { fgsPlan } from "@/lib/flagNight";
 import { apPlan } from "@/lib/airportNight";
 import { glPlan } from "@/lib/galleryNight";
 import { pnPlan } from "@/lib/pinNight";
+import { mapOfMany, mapOfTwo, mxSecs } from "@/lib/mapNight";
 import { dpPlan } from "@/lib/dartsPub";
 import { foolOfMany, foolOfTwo, irSecs } from "@/lib/interrogation";
 import { ahPlan, auctionOfTwo } from "@/lib/auctionHouse";
@@ -92,6 +93,7 @@ export function PhoneMoments2({ pub }: { pub: Pub }) {
   const irs = noTv ? foolOfTwo(pub) : null;   // (Fool Me Twice's interrogation room: components/Interrogation.tsx, 3 Dec)
   const ahs = noTv ? (pub.screen === "auctionResult" ? auctionOfTwo(pub) : null) : null;
   const pss = noTv ? battleOfTwo(pub) : null;   // (Battle of the Captains' pirate ship: components/PirateShip.tsx, 4 Dec)   // (The Auction's auction house: components/AuctionHouse.tsx, 3 Dec)
+  const mxs = noTv ? mapOfTwo(pub) : null;   // (Guess the Map's expedition map: components/MapNight.tsx, 4 Dec)
   const pns = noTv && pub.screen === "pinSummary" && !!pub.summary && !pub.summary.needsHost;   // (Drop the Pin's skydive: components/PinNight.tsx, 3 Dec)   // (What Do You See?'s gallery: components/GalleryNight.tsx, 3 Dec)
   /* (and Russian Roulette's High Noon, the same way: components/HighNoon.tsx, 3 Dec) */
   const hn = noTv ? highNoonOfTwo(pub) : null;
@@ -99,9 +101,9 @@ export function PhoneMoments2({ pub }: { pub: Pub }) {
   const el = noTv && pub.screen === "majoritySummary" ? electionOfTwo(pub) : null;
   /* a game's opening: a round's intro (the spotlights), a mini-game's (the curtains) */
   const open = pub.paused || pub.intro ? null : pub.screen === "roundIntro" ? "lights" : /Intro$/.test(pub.screen) && pub.mini ? "curtains" : null;
-  return (<>{open && <PhoneOpening kind={open} key={"op" + key} />}{mine != null && !dishBar && !skt && !fgs && !aps && !gls && !pns && !dps && !irs && !ahs && !pss && !hn && !el && <PhoneRide v={pub.teams[mine]?.score} sel={`.hud.phone [data-score="${mine}"]`} color={MANY_COLORS[mine]} />}<PhoneStage>
+  return (<>{open && <PhoneOpening kind={open} key={"op" + key} />}{mine != null && !dishBar && !skt && !fgs && !aps && !gls && !pns && !mxs && !dps && !irs && !ahs && !pss && !hn && !el && <PhoneRide v={pub.teams[mine]?.score} sel={`.hud.phone [data-score="${mine}"]`} color={MANY_COLORS[mine]} />}<PhoneStage>
     <MomentLayer id={"pmo" + key} m={m} fast={m?.k === "steal"} />
-    <MascotParade game={withThemes(gameOf2(pub), pub)} walkers={w.map((t) => ({ t, kind: t ? k1 : k0, color: MANY_COLORS[t] }))} on={w.length > 0} big first={skt ? Math.round((pub.screen === "roundScore" ? qzsPlan(2) : sktPlan(2)).end * 1000) + 400 : fgs || aps || gls || pns || dps ? Math.round((fgs ? fgsPlan : aps ? apPlan : gls ? glPlan : pns ? pnPlan : dpPlan)({ places: pub.summary!.winner == null ? [1, 1] : [1, 2], award: pub.summary!.award ?? (pub.summary!.winner == null ? [1, 1] : [1, 0]) }).end * 1000) + 400 : ahs ? Math.round(ahPlan(ahs).end * 1000) + 400 : pss ? Math.round(psSecs(pss) * 1000) + 400 : irs ? Math.round(irSecs(irs) * 1000) + 400 : hn ? Math.round(hnSecs(hn) * 1000) + 400 : el ? Math.round(elPlan(el).end * 1000) + 400 : 1600} narrow={1280 / 2.2} key={"pwalk" + key} />
+    <MascotParade game={withThemes(gameOf2(pub), pub)} walkers={w.map((t) => ({ t, kind: t ? k1 : k0, color: MANY_COLORS[t] }))} on={w.length > 0} big first={skt ? Math.round((pub.screen === "roundScore" ? qzsPlan(2) : sktPlan(2)).end * 1000) + 400 : fgs || aps || gls || pns || dps ? Math.round((fgs ? fgsPlan : aps ? apPlan : gls ? glPlan : pns ? pnPlan : dpPlan)({ places: pub.summary!.winner == null ? [1, 1] : [1, 2], award: pub.summary!.award ?? (pub.summary!.winner == null ? [1, 1] : [1, 0]) }).end * 1000) + 400 : ahs ? Math.round(ahPlan(ahs).end * 1000) + 400 : pss ? Math.round(psSecs(pss) * 1000) + 400 : irs ? Math.round(irSecs(irs) * 1000) + 400 : mxs ? Math.round(mxSecs(mxs) * 1000) + 400 : hn ? Math.round(hnSecs(hn) * 1000) + 400 : el ? Math.round(elPlan(el).end * 1000) + 400 : 1600} narrow={1280 / 2.2} key={"pwalk" + key} />
   </PhoneStage></>);
 }
 
@@ -127,14 +129,15 @@ export function PhoneMomentsMany({ pub }: { pub: PubMany }) {
   const gls = noTv && pub.screen === "summary" && g?.key === "see" && !!pub.summary;
   const dps = noTv && pub.screen === "summary" && g?.key === "closest" && !!pub.summary;   // (Closest To Wins' darts pub: components/DartsPub.tsx, 3 Dec)
   const irs = noTv ? foolOfMany(pub) : null;   // (Fool Me Twice's interrogation room: components/Interrogation.tsx, 3 Dec)
+  const mxs = noTv ? mapOfMany(pub) : null;   // (Guess the Map's expedition map: components/MapNight.tsx, 4 Dec)
   const pns = noTv && pub.screen === "summary" && g?.key === "pin" && !!pub.summary;   // (Drop the Pin's skydive: components/PinNight.tsx, 3 Dec)   // (What Do You See?'s gallery: components/GalleryNight.tsx, 3 Dec)   // (Guess the Airport's departures hall: components/AirportNight.tsx, 3 Dec)
   const el = noTv && g?.key === "majority" ? electionOfMany(pub) : null;
   const qzs = noTv && pub.screen === "summary" && g?.key === "quiz";   // (Standard Trivia's game-show studio: components/QuizShow.tsx, 3 Dec)
   const open = pub.paused || pub.intro || pub.screen !== "intro" || !g ? null : g.key === "quiz" ? "lights" : "curtains";
-  return (<>{open && <PhoneOpening kind={open} quiet={g?.key === "sudden"} key={"op" + key} />}{mine != null && !dishBar && !skt && !fgs && !aps && !gls && !pns && !dps && !irs && !hn && !qzs && !el && <PhoneRide key={inGame ? "g" + (g?.key ?? "") : "n"} v={v} sel={`.hud.phone [data-pscore="${mine}"]`} color={pub.teams[mine]?.color ?? MANY_COLORS[mine]} />}<PhoneStage>
+  return (<>{open && <PhoneOpening kind={open} quiet={g?.key === "sudden"} key={"op" + key} />}{mine != null && !dishBar && !skt && !fgs && !aps && !gls && !pns && !mxs && !dps && !irs && !hn && !qzs && !el && <PhoneRide key={inGame ? "g" + (g?.key ?? "") : "n"} v={v} sel={`.hud.phone [data-pscore="${mine}"]`} color={pub.teams[mine]?.color ?? MANY_COLORS[mine]} />}<PhoneStage>
     <MomentLayer id={"pmo" + key} m={momentMany(pub)} />
     <MascotParade game={g ? (g.key === "quiz" ? (pub.theme ? "t:" + pub.theme : null) : withThemes(g.key, pub)) : null}
-      walkers={w.map((t) => ({ t: t.i, kind: mascotOf(picks, t.i), color: t.color }))} on={w.length > 0} big first={qzs ? Math.round(qzsPlan(pub.teams.length).end * 1000) + 400 : skt ? Math.round(sktPlan(pub.teams.length).end * 1000) + 400 : fgs ? Math.round(fgsPlan(pub.summary!).end * 1000) + 400 : aps ? Math.round(apPlan(pub.summary!).end * 1000) + 400 : gls ? Math.round(glPlan(pub.summary!).end * 1000) + 400 : pns ? Math.round(pnPlan(pub.summary!).end * 1000) + 400 : dps ? Math.round(dpPlan(pub.summary!).end * 1000) + 400 : irs ? Math.round(irSecs(irs) * 1000) + 400 : hn ? Math.round(hnSecs(hn) * 1000) + 400 : el ? Math.round(elPlan(el).end * 1000) + 400 : 1600} narrow={1280 / 2.2} key={"pwalk" + key} />
+      walkers={w.map((t) => ({ t: t.i, kind: mascotOf(picks, t.i), color: t.color }))} on={w.length > 0} big first={qzs ? Math.round(qzsPlan(pub.teams.length).end * 1000) + 400 : skt ? Math.round(sktPlan(pub.teams.length).end * 1000) + 400 : fgs ? Math.round(fgsPlan(pub.summary!).end * 1000) + 400 : aps ? Math.round(apPlan(pub.summary!).end * 1000) + 400 : gls ? Math.round(glPlan(pub.summary!).end * 1000) + 400 : pns ? Math.round(pnPlan(pub.summary!).end * 1000) + 400 : dps ? Math.round(dpPlan(pub.summary!).end * 1000) + 400 : irs ? Math.round(irSecs(irs) * 1000) + 400 : mxs ? Math.round(mxSecs(mxs) * 1000) + 400 : hn ? Math.round(hnSecs(hn) * 1000) + 400 : el ? Math.round(elPlan(el).end * 1000) + 400 : 1600} narrow={1280 / 2.2} key={"pwalk" + key} />
   </PhoneStage></>);
 }
 

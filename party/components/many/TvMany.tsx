@@ -54,6 +54,7 @@ import { FlagNightTv, flagOfMany } from "../FlagNight";
 import { AirportNightTv, airportOfMany } from "../AirportNight";
 import { GalleryNightTv, galleryOfMany } from "../GalleryNight";
 import { PinNightTv, pinOfMany } from "../PinNight";
+import { MapNightTv, mapOfMany } from "../MapNight";
 import { DartsPubTv, closestOfMany } from "../DartsPub";
 import { InterrogationTv, foolOfMany } from "../Interrogation";
 import { PeekLayer } from "../Peek";
@@ -308,6 +309,7 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
             : g.key === "closest" ? <Ruler ans={0} scale teams={T.map((t, i) => ({ name: t.name, color: t.color, letter: LETTERS[i], guess: pub.summary!.pts[i], win: pub.summary!.places[i] === 1 && pub.summary!.award[i] > 0, pts: pub.summary!.award[i] }))} />
             : g.key === "pin" && pinOfMany(pub) ? <PinNightTv d={pinOfMany(pub)!} sound={sound} />   /* (Drop the Pin: the skydive, components/PinNight.tsx, 3 Dec) */
             : g.key === "pin" ? <DartboardMany pub={pub} />
+            : g.key === "map" && mapOfMany(pub) ? <MapNightTv d={mapOfMany(pub)!} sound={sound} />   /* (Guess the Map: the expedition map, components/MapNight.tsx, 4 Dec) */
             : g.key === "map" ? <PinsMapMany pub={pub} map={<PinMap marks={[]} interactive={false} height="100%" label="The world" bare />} />
             : g.key === "airport" && airportOfMany(pub) ? <AirportNightTv d={airportOfMany(pub)!} sound={sound} />   /* (Guess the Airport: the departures hall, components/AirportNight.tsx, 3 Dec) */
             : g.key === "airport" ? <FlapsMany pub={pub} />
