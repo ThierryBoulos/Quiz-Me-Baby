@@ -14,6 +14,7 @@ import { apPlan } from "@/lib/airportNight";
 import { glPlan } from "@/lib/galleryNight";
 import { pnPlan } from "@/lib/pinNight";
 import { dpPlan } from "@/lib/dartsPub";
+import { irPlan } from "@/lib/interrogation";
 import { highNoonOfMany, hnPlan, hnShotsOf } from "@/lib/highNoon";
 import { qzsPlan } from "@/lib/quizShow";
 import { electionOfMany, elPlan } from "@/lib/electionNight";
@@ -355,7 +356,8 @@ export function revealOf(S: { places: number[] }, k: number) {
    lie detector draws its pens first (lib/fool.ts) */
 /* (the Cocktail or Dish's cocktail bar, components/DishBar.tsx: its winner's points land 1.5 s after this, as the
    totals' do after every other result; the phones' result comes up once its winner is in) */
-export const resultDone = (pub: PubMany) => (pub.game?.key === "comeback" && pub.comeback ? cbResultDone(pub.comeback) : pub.game?.key === "fool" && pub.summary ? foolDone(pub.summary.places, pub.teams.length)
+export const resultDone = (pub: PubMany) => (pub.game?.key === "comeback" && pub.comeback ? cbResultDone(pub.comeback) : pub.game?.key === "fool" && pub.summary?.fool?.tally.length ? Math.max(0, irPlan({ sum: pub.summary.fool, places: pub.summary.places, award: pub.summary.award, two: pub.teams.length === 2 }).first - 1.5)   /* (the interrogation room, components/Interrogation.tsx, 3 Dec) */
+  : pub.game?.key === "fool" && pub.summary ? foolDone(pub.summary.places, pub.teams.length)
   : pub.game?.key === "dish" && pub.summary ? Math.max(0, dishPlan({ got: pub.summary.wins, places: pub.summary.places, award: pub.summary.award }).winLand - 1.5)
   /* (Standard Trivia's game-show studio, components/QuizShow.tsx, 3 Dec: its last points land 1.5 s after this) */
   : pub.game?.key === "quiz" && pub.summary ? Math.max(0, qzsPlan(pub.teams.length).landed - 1.5)

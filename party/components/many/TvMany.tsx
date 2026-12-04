@@ -55,6 +55,7 @@ import { AirportNightTv, airportOfMany } from "../AirportNight";
 import { GalleryNightTv, galleryOfMany } from "../GalleryNight";
 import { PinNightTv, pinOfMany } from "../PinNight";
 import { DartsPubTv, closestOfMany } from "../DartsPub";
+import { InterrogationTv, foolOfMany } from "../Interrogation";
 import { PeekLayer } from "../Peek";
 import { RideChips } from "../RideChips";
 import { ReactLayer } from "../Reactions";
@@ -316,6 +317,8 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
             : g.key === "say" ? (pub.summary.words ? <WordsMany pub={pub} /> : <BubblesMany pub={pub} />)
             : g.key === "comeback" && pub.comeback ? <ComebackResult teams={T.map((t) => ({ name: t.name, color: t.color }))} c={pub.comeback} tv />
             /* Fool Me Twice: the lie detector, and its four awards (16 Nov, the owner's pick) */
+            /* (now the interrogation room, under the header while the result is up: components/Interrogation.tsx, 3 Dec) */
+            : g.key === "fool" && foolOfMany(pub) ? <InterrogationTv d={foolOfMany(pub)!} sound={sound} />
             : g.key === "fool" && pub.summary.fool ? <FoolResult teams={T.map((t) => ({ name: t.name, color: t.color }))} sum={pub.summary.fool} pts={pub.summary.pts} places={pub.summary.places} award={pub.summary.award} />
             : <BarsMany pub={pub} />}
           {/* the line comes once the last team (the winner) is in */}

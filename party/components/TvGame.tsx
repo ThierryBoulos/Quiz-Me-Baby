@@ -35,6 +35,8 @@ import { QuizShowTv, quizOfTwo } from "./QuizShow";
 import { qzsPlan } from "@/lib/quizShow";
 import { FoolResult, FoolTv } from "./Fool";
 import { foolDone } from "@/lib/fool";
+import { InterrogationTv, foolOfTwo } from "./Interrogation";
+import { irPlan } from "@/lib/interrogation";
 import { useFlyingPoints, useScreenAt, useToastOn } from "./Motion";
 import { d, PausedTv, WinSign } from "./TvBits";
 import { AwardShelf } from "./AwardShelf";
@@ -649,7 +651,10 @@ function TvMini({ pub, join, sound = false }: { pub: Pub; join?: Join; sound?: b
     /* (the Cocktail or Dish: the cocktail bar's own points fly into the header's totals; the header's coins clink, and its
        totals count up from there, as they land: components/DishBar.tsx, 2 Dec) */
     const dishD = m.key === "dish" && !motionOff() ? dishOfTwo(pub) : null;
-    const flyAt2 = fool ? String(Math.max(0, Math.round(lineAt * 1000 - flyAt(sc))))
+    /* (Fool Me Twice: the interrogation room's own points fly into the header: components/Interrogation.tsx, 3 Dec) */
+    const irD = fool ? foolOfTwo(pub) : null;
+    const flyAt2 = irD ? (motionOff() ? undefined : String(Math.max(0, Math.round(irPlan(irD).first * 1000 - flyAt(sc) - FLY_MS))))
+      : fool ? String(Math.max(0, Math.round(lineAt * 1000 - flyAt(sc))))
       : dishD ? String(Math.max(0, Math.round(dishPlan(dishD).land(S.winner ?? 0) * 1000 - flyAt(sc) - FLY_MS)))
       /* (Guess the Flag: medal night's own points fly into the header; its totals roll as they land: components/FlagNight.tsx, 3 Dec) */
       : m.key === "flag" && !motionOff() && flagOfTwo(pub) ? String(Math.max(0, Math.round(fgsPlan(flagOfTwo(pub)!).first * 1000 - flyAt(sc) - FLY_MS)))
@@ -664,7 +669,9 @@ function TvMini({ pub, join, sound = false }: { pub: Pub; join?: Join; sound?: b
     return (<>
       <MiniTitle title={m.title} />
       {/* the game's own look (the 3-8 team night's), or the board for Auction and Battle */}
-      {fool ? <FoolResult two teams={([0, 1] as const).map((t) => ({ name: T[t].name, color: tc(t) }))} sum={S.fool!} pts={[...S.wins]} places={places} award={[S.award?.[0] ?? 0, S.award?.[1] ?? 0]} />
+      {/* (Fool Me Twice: the interrogation room, under the header while the result is up: components/Interrogation.tsx, 3 Dec) */}
+      {irD ? <InterrogationTv d={irD} sound={sound} />
+        : fool ? <FoolResult two teams={([0, 1] as const).map((t) => ({ name: T[t].name, color: tc(t) }))} sum={S.fool!} pts={[...S.wins]} places={places} award={[S.award?.[0] ?? 0, S.award?.[1] ?? 0]} />
         /* (the Cocktail or Dish: the cocktail bar, over the whole screen while the result is up: components/DishBar.tsx, 2 Dec) */
         : m.key === "dish" && dishOfTwo(pub) ? <DishBarTv d={dishOfTwo(pub)!} sound={sound} />
         /* (Guess the Flag: medal night, under the header while the result is up: components/FlagNight.tsx, 3 Dec) */

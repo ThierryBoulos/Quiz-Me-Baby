@@ -45,6 +45,7 @@ import { GalleryNightPhone, GalleryNightTv, type GalleryNightData } from "@/comp
 import { PinNightPhone, PinNightTv } from "@/components/PinNight";
 import { DartsPubPhone, DartsPubTv } from "@/components/DartsPub";
 import { AuctionHousePhone, AuctionHouseTv, auctionOfTwo } from "@/components/AuctionHouse";
+import { InterrogationPhone, InterrogationTv, type InterrogationData } from "@/components/Interrogation";
 import type { FlagNightData } from "@/lib/flagNight";
 import { HnWay, HighNoonPhone, HighNoonTv } from "@/components/HighNoon";
 import type { HighNoonData } from "@/lib/highNoon";
@@ -244,6 +245,14 @@ export default function Screens() {
     if (mode[0] === "ahsph") return <PhoneHead pub={hp}><AuctionHousePhone d={d} hold={!run} under={!full} /></PhoneHead>;
     return <TvStage><div className="relative flex flex-col h-full"><Hud pub={hp} size="tv" code="ABCD" /></div>
       <AuctionHouseTv d={d} sound={mode.includes("snd")} hold={!run} under={!full} /></TvStage>;
+  }
+  /* (3 Dec) Fool Me Twice's interrogation room, at its end: irs:k on the TV, irsph:k on a phone with no TV (Team A's); the
+     widest names; :run, played (:snd, with its sounds); :full, the switch off; :tie, the 2 teams tied */
+  if (mode[0] === "irs" || mode[0] === "irsph") {
+    const k = Number(mode[1] || 2), run = mode.includes("run"), full = mode.includes("full"), d = irsDemo(k, mode.includes("tie")), hp = headPubFool(d);
+    if (mode[0] === "irsph") return <PhoneHead pub={hp}><InterrogationPhone d={d} hold={!run} under={!full} /></PhoneHead>;
+    return <TvStage><div className="relative flex flex-col h-full">{k === 2 ? <Hud pub={hp as Pub} size="tv" code="ABCD" /> : <HudMany pub={hp as PubMany} size="tv" code="ABCD" />}</div>
+      <InterrogationTv d={d} sound={mode.includes("snd")} hold={!run} under={!full} /></TvStage>;
   }
   if (mode[0] === "dps" || mode[0] === "dpsph") {
     const k = Number(mode[1] || 2), run = mode.includes("run"), full = mode.includes("full"), d = fgsDemo(k, mode.includes("tie")), hp = headPubFlag(d, "closest");
@@ -493,6 +502,28 @@ function glsDemo(k: number, tie = false): GalleryNightData {
   let n = 0;
   const got = wins.map((w, t) => Array.from({ length: w }, (_, i) => (t === 0 && i === w - 1 ? "" : SEE_PICS[n++ % SEE_PICS.length])).filter(Boolean));
   return { ...f, got, frames: wins.slice() };
+}
+/* (3 Dec) Fool Me Twice's result for the interrogation room: five facts (2 teams) or four, each team's points fact by fact */
+function irsDemo(k: number, tie = false): InterrogationData {
+  const per2 = tie ? [[1, 0], [0, 2], [2, 1], [0, 1], [1, 0]] : [[1, 0], [0, 2], [0, 1], [2, 1], [0, 2]];
+  const per8 = [[2, 0, 1, 0, 1, 0, 0, 1], [1, 2, 0, 1, 0, 2, 0, 0], [0, 1, 2, 2, 0, 0, 1, 0], [2, 1, 0, 0, 1, 0, 0, 1]];
+  const per = k === 2 ? per2 : per8.map((r) => r.slice(0, k));
+  const tally: number[][] = []; per.forEach((r, i) => tally.push(r.map((v, t) => (i ? tally[i - 1][t] : 0) + v)));
+  const fin = tally[tally.length - 1], places = fin.map((v) => 1 + fin.filter((x) => x > v).length);
+  const award = k === 2 ? places.map((p) => (tie ? 2 : p === 1 ? 2 : 0)) : places.map((p) => PLACE_PTS[p - 1] ?? 0), before = k === 2 ? [18, 21] : [48, 52, 41, 44, 37, 39, 30, 27];
+  const pick = (a: number[]) => Array.from({ length: k }, (_, t) => a[t % a.length]);
+  const sum = { tally, truths: pick([3, 2, 4, 1, 2, 3, 1, 0]), fooled: pick([2, 3, 1, 2, 0, 1, 2, 1]), falls: pick([1, 2, 3, 0, 2, 1, 4, 2]), called: pick([1, 0, 2, 1, 0, 1, 0, 1]) };
+  return { teams: fin.map((_, t) => ({ name: t % 2 ? "MMMMMMMMMMMM" : "WWWWWWWWWWWW", color: MANY_COLORS[t], total: before[t] + award[t] })), sum, places, award, two: k === 2 };
+}
+function headPubFool(d: InterrogationData): Pub | PubMany {
+  const k = d.teams.length, fin = d.sum.tally[d.sum.tally.length - 1];
+  if (k === 2) return { screen: "foolSummary", step: 9, r: 5, N: 6, mode: "host", theme: null, teams: d.teams.map((t) => ({ name: t.name, score: t.total })),
+    pips: Array.from({ length: 8 }, (_, i) => ({ kind: i % 2 ? "mini" : "std", state: i < 7 ? "done" : "now" })),
+    mini: { key: "fool", title: "Fool Me Twice", wins: fin, pts: 2, of: 5, leg: 5 },
+    summary: { wins: fin, winner: d.places[0] === d.places[1] ? null : d.places[0] === 1 ? 0 : 1, needsHost: false, note: "", award: d.award, fool: d.sum } } as unknown as Pub;
+  return { screen: "summary", step: 9, teams: d.teams.map((t) => ({ name: t.name, color: t.color, score: t.total })),
+    game: { key: "fool", title: "Fool Me Twice", leg: 4, of: 4, wins: fin, pts: fin, index: 3, count: 8, keys: KEYS8 },
+    summary: { wins: fin, pts: fin, places: d.places, award: d.award, fool: d.sum } } as unknown as PubMany;
 }
 function headPubFlag(d: FlagNightData, key: "flag" | "airport" | "see" | "pin" | "closest" = "flag", got?: string[][]): Pub | PubMany {
   const title = key === "flag" ? "Guess the Flag" : key === "airport" ? "Guess the Airport" : key === "pin" ? "Drop the Pin" : key === "closest" ? "Closest To Wins" : "What Do You See?";
