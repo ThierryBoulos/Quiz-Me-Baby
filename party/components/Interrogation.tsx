@@ -370,7 +370,7 @@ export function Interrogation({ d, W, H, top = 0, up = false, sound, hold, sky, 
   { const ys = C.lines.map((l) => ({ t: l.t, y: l.end[1] })).sort((a, b) => a.y - b.y), gap = lab * 1.05;
     for (let i = 1; i < ys.length; i++) if (ys[i].y - ys[i - 1].y < gap) ys[i].y = ys[i - 1].y + gap;
     const over = ys.length ? ys[ys.length - 1].y - (pap.h - lab * 0.6) : 0; if (over > 0) ys.forEach((x) => (x.y -= over));
-    ys.forEach((x) => (labY[x.t] = Math.max(lab * 0.6, x.y))); }
+    ys.forEach((x) => (labY[x.t] = Math.max(lab * (two ? 0.95 : 0.6), x.y))); }
   const order = [...T.keys()].sort((a, b) => C.last[a] - C.last[b] || b - a);
   const penW = up ? (two ? 3.2 : 2.2) : (two ? 5 : 3.4) * f, holes = up ? 12 : 20 * f;
 
