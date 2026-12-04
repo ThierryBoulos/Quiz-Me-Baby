@@ -1751,7 +1751,7 @@
    "id": "mc-what-do-you-see",
    "line": "What Do You See?",
    "when": "The What Do You See opens, as its curtains part.",
-   "style": "Upbeat",
+   "style": "Hype",
    "from": "the game's title",
    "batch": "2 (2 Dec)",
    "needsName": false,
@@ -1780,10 +1780,16 @@
      "v": 4,
      "at": "2026-12-04 12:30",
      "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Bright and upbeat, quick, keeping the show moving, a smile in the voice. Smooth and flowing: all four words joined in one quick breath, like a single word, no gap or pause between them, no stress on any one word. (the owner, 4 Dec: \"too broken down, make it flow\"): What Do You See?",
+     "file": "mc-what-do-you-see.v4.mp3"
+    },
+    {
+     "v": 5,
+     "at": "2026-12-04 16:20",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels. Announce the game's title like \"Guess the Flag!\": one natural spoken question, the four words running together the way people really say it, no pause and no stress between the words, rising at the end. (the owner, 4 Dec: \"too broken down, make it flow\"; then \"still no\"): What Do You See?",
      "file": "mc-what-do-you-see.mp3"
     }
    ],
-   "also": "Smooth and flowing: all four words joined in one quick breath, like a single word, no gap or pause between them, no stress on any one word. (the owner, 4 Dec: \"too broken down, make it flow\")"
+   "also": "Announce the game's title like \"Guess the Flag!\": one natural spoken question, the four words running together the way people really say it, no pause and no stress between the words, rising at the end. (the owner, 4 Dec: \"too broken down, make it flow\"; then \"still no\")"
   },
   {
    "n": 84,
@@ -2278,7 +2284,7 @@
    "id": "mc-how-many-can-you-name-place-your-bids",
    "line": "How many can you name? Place your bids!",
    "when": "The Auction: once, as the game's first question goes up.",
-   "style": "Hype",
+   "style": "Upbeat",
    "from": "new",
    "batch": "2 (2 Dec)",
    "needsName": false,
@@ -2301,10 +2307,16 @@
      "v": 3,
      "at": "2026-12-04 12:30",
      "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels. Say \"How many can you name?\" fast and punchy, no stretching; then \"Place your bids!\" quick and short. (the owner, 4 Dec: the first part faster; \"Place your bids\" is perfect): How many can you name? Place your bids!",
+     "file": "mc-how-many-can-you-name-place-your-bids.v3.mp3"
+    },
+    {
+     "v": 4,
+     "at": "2026-12-04 16:21",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Bright and upbeat, quick, keeping the show moving, a smile in the voice. Two parts. \"How many can you name?\" quick and plain, matter-of-fact, no excitement at all. Then straight away \"Place your bids!\" with big excitement, like an auctioneer opening the bidding. (the owner, 4 Dec: the first part faster with no excitement, \"Place your bids\" with excitement): How many can you name? Place your bids!",
      "file": "mc-how-many-can-you-name-place-your-bids.mp3"
     }
    ],
-   "also": "Say \"How many can you name?\" fast and punchy, no stretching; then \"Place your bids!\" quick and short. (the owner, 4 Dec: the first part faster; \"Place your bids\" is perfect)"
+   "also": "Two parts. \"How many can you name?\" quick and plain, matter-of-fact, no excitement at all. Then straight away \"Place your bids!\" with big excitement, like an auctioneer opening the bidding. (the owner, 4 Dec: the first part faster with no excitement, \"Place your bids\" with excitement)"
   },
   {
    "n": 107,
@@ -3934,7 +3946,7 @@
    "id": "mc-round-twenty-three",
    "line": "Round twenty-three!",
    "when": "Round 23 opens (a night has up to 14 rounds; 15 to 24 are spares).",
-   "style": "Hype",
+   "style": "Upbeat",
    "from": "new",
    "batch": "3 (3 Dec), with the team names",
    "needsName": false,
@@ -3951,10 +3963,16 @@
      "v": 2,
      "at": "2026-12-04 12:31",
      "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels. Short and punchy, quick, like \"Round ten!\": no stretching, no long vowels. (the owner, 4 Dec: too long): Round twenty-three!",
+     "file": "mc-round-twenty-three.v2.mp3"
+    },
+    {
+     "v": 3,
+     "at": "2026-12-04 16:21",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Bright and upbeat, quick, keeping the show moving, a smile in the voice. Say only these words, nothing else, fast and punchy, under two seconds: no stretching, no long vowels. (the owner, 4 Dec: too long; then \"nooo\"): Round twenty-three!",
      "file": "mc-round-twenty-three.mp3"
     }
    ],
-   "also": "Short and punchy, quick, like \"Round ten!\": no stretching, no long vowels. (the owner, 4 Dec: too long)"
+   "also": "Say only these words, nothing else, fast and punchy, under two seconds: no stretching, no long vowels. (the owner, 4 Dec: too long; then \"nooo\")"
   },
   {
    "n": 184,

@@ -204,6 +204,17 @@ Added the same evening (4 Dec): Don't Say the Same as Me's scene, the fortune te
 and a new MC line for sudden death's later questions, "Still tied! Another question." (mc-still-tied-another-question:
 the opening line now plays on the first question only).
 
+The owner's answers on the short list (4 Dec, evening): left out c-aww, c-boo, c-laugh, m-giggle, m-snore, s-climb,
+mc-buzz and mc-captains-lock-it-in; kept as rare fillers m-peek (a game's first peek, 1 game in 3), m-gasp (a missed
+steal, at most twice a night), m-oops (a mascot trips in a walk-on, once a night at most) and m-dance (one mascot
+dances in a march, once a night at most); the two "[team name] …" digs at the last team kept, at most one sting a
+night. "Is it Chad?" goes on any flag at random, even mid-guess, never on Chad or Romania. The Auction's "30 seconds"
+line when time runs out before the bidder has named them all. Lines made again: What Do You See? (v5), How many can
+you name? (v4: the question plain, "Place your bids!" excited), Round twenty-three (v3).
+
+For later (the owner: "good idea, note it"): one music bed per game (a western feel under Roulette, a casino under
+Secret Stakes, and so on); one bed for now.
+
 ## Keeping it right
 
 The map describes the code as it was on the night of 2 Dec. When a moment's sound, music or MC changes, its entry here changes too

@@ -8445,9 +8445,9 @@
     "made": true,
     "secs": 3.34,
     "moment": "minigame-question",
-    "when": "Guess the Flag: a flag goes up, from the 2nd flag on.",
+    "when": "Guess the Flag: any flag, at random, even while the teams are guessing; never when the flag is Chad or Romania (the owner, 4 Dec: \"it's funny\").",
     "often": "Once a game at most, 1 game in 2.",
-    "t": "0.9 s",
+    "t": "any time while the flag is up",
     "status": "placed, to build"
    },
    {
@@ -8481,7 +8481,7 @@
     "when": "A buzzer game: a team buzzes.",
     "often": "1 buzz in 3, never two in a row.",
     "t": "0.3 s after the buzzer",
-    "status": "placed, to build"
+    "status": "left out (the owner, 4 Dec)"
    },
    {
     "id": "mc-too-slow-on-the-buzzer",
@@ -8976,7 +8976,7 @@
     "when": "5 s left, a captain hasn't sent an answer.",
     "often": "In place of \"Ten seconds!\" on that question; once a game at most.",
     "t": "at 5 s left",
-    "status": "placed, to build"
+    "status": "left out (the owner, 4 Dec)"
    },
    {
     "id": "mc-name-take-the-lead",
@@ -9105,7 +9105,7 @@
     "made": true,
     "secs": 3.79,
     "moment": "auction",
-    "when": "The Auction: the bidder runs out of time before naming them all.",
+    "when": "The Auction: time runs out before the bidder has named them all (the owner, 4 Dec: yes, say it then).",
     "often": "Always when it happens (takes turns with the line below).",
     "t": "1.2 s after time's up",
     "status": "placed, to build"
@@ -9304,7 +9304,7 @@
     "secs": null,
     "moment": "leaderboard",
     "when": "Now and then, to the team in last place.",
-    "often": "Last place, the last third of the night: once a night (one of 4 taking turns).",
+    "often": "At most one of these stings a night (the owner, 4 Dec: \"limit the amount of stings\"), never twice to the same team.",
     "t": "",
     "status": "waiting: needs the team names said live (your yes for the database)"
    },
@@ -9315,7 +9315,7 @@
     "secs": null,
     "moment": "leaderboard",
     "when": "Now and then, to the team in last place.",
-    "often": "As above.",
+    "often": "At most one of these stings a night (the owner, 4 Dec: \"limit the amount of stings\"), never twice to the same team.",
     "t": "",
     "status": "waiting: needs the team names said live (your yes for the database)"
    },
@@ -9682,7 +9682,7 @@
     "when": "A team climbs the leaderboard (kept in the Airport scene).",
     "often": "",
     "t": "",
-    "status": "leave out (my recommendation)",
+    "status": "left out (the owner, 4 Dec)",
     "picked": "c",
     "why": "Over the leaderboard's music the rows already move with it; you asked to check the clash: it clashes."
    },
@@ -10054,10 +10054,10 @@
     "name": "Mascot peeks up",
     "kind": "effect",
     "moment": "question",
-    "when": "A mascot peeks.",
-    "often": "",
-    "t": "",
-    "status": "leave out (my recommendation)",
+    "when": "A mascot peeks over the question: now and then, not on every peek.",
+    "often": "The first peek of a game, 1 game in 3; never two games in a row.",
+    "t": "as the mascot's head comes up",
+    "status": "filler, placed (the owner, 4 Dec: \"a filler somewhere, could be\")",
     "picked": null,
     "why": "The peeks are silent on purpose: they happen on every lock-in; a sound each time would be constant."
    },
@@ -10102,7 +10102,7 @@
     "when": "Winners giggle.",
     "often": "",
     "t": "",
-    "status": "leave out (my recommendation)",
+    "status": "left out (the owner, 4 Dec)",
     "picked": "a",
     "why": "The result scenes carry their own mascot sounds now."
    },
@@ -10110,11 +10110,11 @@
     "id": "m-gasp",
     "name": "Mascot gasps",
     "kind": "effect",
-    "moment": "wrong-steal",
-    "when": "A mascot gasps.",
-    "often": "",
-    "t": "",
-    "status": "leave out (my recommendation)",
+    "moment": "steal",
+    "when": "A steal is missed (the point floats away).",
+    "often": "1 missed steal in 2, at most twice a night.",
+    "t": "0.2 s after the miss",
+    "status": "filler, placed (the owner, 4 Dec: \"a filler somewhere, could be\")",
     "picked": null,
     "why": "The wrong stamp has its sound and the MC; a gasp is a third layer."
    },
@@ -10133,11 +10133,11 @@
     "id": "m-dance",
     "name": "Mascot dances",
     "kind": "effect",
-    "moment": "twerk",
-    "when": "Mascot dances.",
-    "often": "",
-    "t": "",
-    "status": "leave out (my recommendation)",
+    "moment": "march",
+    "when": "A celebration march: one mascot breaks into a dance.",
+    "often": "At most once a night.",
+    "t": "mid-march",
+    "status": "filler, placed (the owner, 4 Dec: \"a filler somewhere, could be\")",
     "picked": "c",
     "why": "The twerk has its own music."
    },
@@ -10149,7 +10149,7 @@
     "when": "A mascot dozes while nobody joins.",
     "often": "",
     "t": "",
-    "status": "leave out (my recommendation)",
+    "status": "left out (the owner, 4 Dec)",
     "picked": "b",
     "why": "The lobby has its music and the MC every 40 s; a snore on top is clutter."
    },
@@ -10168,11 +10168,11 @@
     "id": "m-oops",
     "name": "Mascot takes a tumble",
     "kind": "effect",
-    "moment": "roulette",
-    "when": "A mascot tumbles on the bullet.",
-    "often": "",
-    "t": "",
-    "status": "leave out (my recommendation)",
+    "moment": "walk-on",
+    "when": "The mascots walk on before a game: one trips.",
+    "often": "At most once a night, never in the first game.",
+    "t": "as it stumbles",
+    "status": "filler, placed (the owner, 4 Dec: \"a filler somewhere, could be\")",
     "picked": "a",
     "why": "The bang and \"Bang! You're out.\" already make the moment."
    },
@@ -10195,7 +10195,7 @@
     "when": "The crowd says awww.",
     "often": "",
     "t": "",
-    "status": "leave out (my recommendation)",
+    "status": "left out (the owner, 4 Dec)",
     "picked": "a",
     "why": "Nobody right has the tumbleweed and a line."
    },
@@ -10207,7 +10207,7 @@
     "when": "The crowd laughs after a roast.",
     "often": "",
     "t": "",
-    "status": "leave out (my recommendation)",
+    "status": "left out (the owner, 4 Dec)",
     "picked": "a",
     "why": "The rimshot already follows every roast."
    },
@@ -10241,7 +10241,7 @@
     "when": "The crowd boos.",
     "often": "",
     "t": "",
-    "status": "leave out (my recommendation)",
+    "status": "left out (the owner, 4 Dec)",
     "picked": null,
     "why": "Booing a team in the room feels mean at a party."
    },
@@ -10642,7 +10642,16 @@
      "k": "The background music",
      "what": "One bed for everything, or one per game (a western feel under Roulette, a casino under Stakes, and so on: 14 more tracks to make and pick)? My recommendation: one bed now, per-game later if you miss it."
     }
-   ]
+   ],
+   "answers": {
+    "leave": "The owner, 4 Dec: out: c-aww, c-boo, c-laugh, m-giggle, m-snore, s-climb, mc-buzz, mc-captains-lock-it-in. Kept as fillers: m-peek, m-gasp, m-oops, m-dance (placed, rare). Kept: the two [team name] stings, at most one a night.",
+    "unsure": [
+     "Team names said live: the owner wants them made during real games (never in tests), a few a game; my thoughts and plan sent 4 Dec, waiting for a yes.",
+     "Chad: any flag at random, even during a guess; never when the flag is Chad or Romania.",
+     "Auction 30 seconds: yes, when time runs out before the bidder has named them all.",
+     "Music: one bed for now; one per game noted for later (docs/SOUND-MAP.md)."
+    ]
+   }
   },
   "scenes": [
    {
