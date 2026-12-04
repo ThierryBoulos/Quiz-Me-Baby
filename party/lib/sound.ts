@@ -201,6 +201,10 @@ export const Snd = {
   /* Russian Roulette (9 Nov): the cylinder's ratchet as it spins and slows (about 2.5 s), a dry hammer click, and the
      bang: a short burst and a low thump, soft like everything else here */
   spin() { this.resume(); if (pick("s-spin")) return; let t = 0; for (let i = 0; i < 26; i++) { noise(t, 0.025, { type: "highpass", f0: 2600, gain: 0.05, att: 0.003 }); t += 0.035 + i * i * 0.00022; } },
+  /* Battle of the Captains' result, the pirate ship (4 Dec): two cutlasses ring together, a bright metal clang (a file
+     "s-clang" takes its place when there is one) */
+  clang() { this.resume(); if (pick("s-clang")) return; noise(0, 0.06, { type: "highpass", f0: 4200, gain: 0.14, att: 0.002 });
+    [[1, 0.55, 0.05], [2.76, 0.4, 0.035], [5.4, 0.26, 0.025], [8.93, 0.16, 0.015]].forEach(([k, d, g]) => note(560 * k, 0, d, { type: "sine", gain: g, att: 0.002 })); },
   click() { this.resume(); if (pick("s-click")) return; noise(0, 0.05, { type: "bandpass", f0: 2200, q: 3, gain: 0.16, att: 0.003 }); note(180, 0, 0.06, { type: "triangle", gain: 0.05, att: 0.003 }); },
   /* (11 Nov, the owner: a proper bang: a sharp crack, the boom under it, and its echo off the walls) */
   bang() { this.resume(); if (pick("s-bang")) return;
@@ -239,7 +243,7 @@ export const Snd = {
   sneaky() { this.resume(); if (pick("s-sneaky")) return; [64, 67, 64, 67, 64, 67].forEach((n, i) => note(midi(n - 12), i * 0.14, 0.1, { type: "triangle", gain: 0.1, att: 0.003 }));
     chord([midi(72), midi(76), midi(79)], 1.1, 1, { type: "triangle", gain: 0.09 }); },
 };
-export type SoundName = "alarm" | "whoosh" | "drumroll" | "tick" | "correct" | "wrong" | "point" | "win" | "soft" | "coin" | "pour" | "spin" | "click" | "bang" | "stab" | "fanfare" | "sneaky" | "trumpet" | "shot"
+export type SoundName = "alarm" | "whoosh" | "drumroll" | "tick" | "correct" | "wrong" | "point" | "win" | "soft" | "coin" | "pour" | "spin" | "click" | "clang" | "bang" | "stab" | "fanfare" | "sneaky" | "trumpet" | "shot"
   | Picked;
 /* the owner's new sounds, with no built-in tone before them (each only its file; nothing when it isn't there) */
 const PICKED = { open: "s-open", spotlight: "s-spotlight", nobody: "s-nobody", everybody: "s-everybody", buzzer: "s-buzzer", gavel: "s-gavel", bet: "s-bet",

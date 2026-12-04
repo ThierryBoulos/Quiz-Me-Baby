@@ -53,6 +53,8 @@ import { glPlan } from "@/lib/galleryNight";
 import { PinNightTv, pinOfTwo } from "./PinNight";
 import { DartsPubTv, closestOfTwo } from "./DartsPub";
 import { AuctionHouseTv, auctionOfTwo } from "./AuctionHouse";
+import { PirateShipTv, battleOfTwo } from "./PirateShip";
+import { psPlan } from "@/lib/pirateShip";
 import { ahPlan } from "@/lib/auctionHouse";
 import { dpPlan } from "@/lib/dartsPub";
 import { pnPlan } from "@/lib/pinNight";
@@ -631,7 +633,17 @@ function TvMini({ pub, join, sound = false }: { pub: Pub; join?: Join; sound?: b
         {calls.filter((c) => c.team === t).map((c) => <div key={c.id} className="text-20 flex items-baseline gap-3"><span className="text-[var(--color-ink-3)] w-6">{c.note}</span><span className="flex-1 truncate">{c.text || "no answer"}{c.answer && !c.ok && <span className="text-[var(--color-ink-3)]"> · {c.answer}</span>}</span><Verdict v={c.ok} size={16} /></div>)}
       </div>))}</div>
   </>); }
-  if (pub.battle && sc === "battleSummary") { const B = pub.battle; return (<>
+  if (pub.battle && sc === "battleSummary") { const B = pub.battle, ps = battleOfTwo(pub);
+    /* (the pirate ship: the scene's own points fly into the header; the header's totals roll as they land: components/PirateShip.tsx, 4 Dec) */
+    const psFly = ps && !motionOff() ? String(Math.max(0, Math.round(psPlan(ps).first * 1000 - flyAt(sc) - FLY_MS))) : undefined;
+    if (ps) return (<>
+      <MiniTitle title="Battle of the Captains" />
+      <PirateShipTv d={ps} sound={sound} />
+      <div className="rv display text-52" style={{ color: tc(B.winner), animationDelay: "0s" }}>{B.winner == null ? (B.note || "Tied") : <span data-fly-src={B.winner} data-fly-at={psFly}>{`${T[B.winner].name} +${B.award?.[B.winner] ?? m.pts}`}</span>}</div>
+      {B.predict && <div className="text-22" style={{ color: "var(--color-gold)" }}>{B.predict}</div>}
+      <SdCalls pub={pub} />
+    </>);
+    return (<>
     {B.last && <BattleAnswer last={B.last} size={24} />}
     <MiniTitle title="Battle of the Captains" />
     <BattleShields pub={pub} />

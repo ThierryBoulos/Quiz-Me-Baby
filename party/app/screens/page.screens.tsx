@@ -46,6 +46,7 @@ import { PinNightPhone, PinNightTv } from "@/components/PinNight";
 import { DartsPubPhone, DartsPubTv } from "@/components/DartsPub";
 import { AuctionHousePhone, AuctionHouseTv, auctionOfTwo } from "@/components/AuctionHouse";
 import { InterrogationPhone, InterrogationTv, type InterrogationData } from "@/components/Interrogation";
+import { PirateShipPhone, PirateShipTv, battleOfTwo } from "@/components/PirateShip";
 import type { FlagNightData } from "@/lib/flagNight";
 import { HnWay, HighNoonPhone, HighNoonTv } from "@/components/HighNoon";
 import type { HighNoonData } from "@/lib/highNoon";
@@ -248,6 +249,23 @@ export default function Screens() {
   }
   /* (3 Dec) Fool Me Twice's interrogation room, at its end: irs:k on the TV, irsph:k on a phone with no TV (Team A's); the
      widest names; :run, played (:snd, with its sounds); :full, the switch off; :tie, the 2 teams tied */
+  /* (4 Dec) Battle of the Captains' pirate ship, at its end (2 teams only): pss on the TV, pssph on a phone with no TV (Team
+     A's); the widest names; :run, played (:snd, with its sounds); :full, the switch off; :tb, won on the tie-breaker (5 each);
+     :tie, tied and called there (half the points each) */
+  if (mode[0] === "pss" || mode[0] === "pssph") {
+    const run = mode.includes("run"), full = mode.includes("full"), tb = mode.includes("tb"), tie = mode.includes("tie");
+    const marks = tb || tie ? [[1, 0, 1, 1, 0, 0, 1, 0, 1, 0], [0, 1, 1, 0, 1, 0, 0, 1, 1, 0]] : [[1, 0, 1, 1, 0, 0, 1, 0, 1, 0], [1, 1, 0, 1, 1, 0, 1, 1, 0, 1]];
+    const score = marks.map((r) => r.filter(Boolean).length), winner = tie ? null : 1, award = tie ? [1, 1] : [0, 3];
+    const hp = { screen: "battleSummary", step: 9, r: 5, N: 6, mode: "host", theme: null, teams: [0, 1].map((t) => ({ name: t ? "MMMMMMMMMMMM" : "WWWWWWWWWWWW", score: [18, 21][t] + award[t] })),
+      pips: Array.from({ length: 8 }, (_, i) => ({ kind: i % 2 ? "mini" : "std", state: i < 7 ? "done" : "now" })),
+      mini: { key: "battle", title: "Battle of the Captains", wins: score, pts: 3, of: 10, leg: 10 },
+      battle: { cap: 1, i: 10, n: 10, score, winner, award, marks: marks.map((r) => r.map(Boolean)), note: tie ? "Tied: called there, 1 point each." : undefined,
+        predict: mode.includes("pr") ? "Alexandrinaa & Bartholomew called WWWWWWWWWWWW's 5 spot on · Maximilianoo closest for MMMMMMMMMMMM: 6 (they got 7)" : undefined } } as unknown as Pub;
+    const d = battleOfTwo(hp)!;
+    if (mode[0] === "pssph") return <PhoneHead pub={hp}><PirateShipPhone d={d} hold={!run} under={!full} /></PhoneHead>;
+    return <TvStage><div className="relative flex flex-col h-full"><Hud pub={hp} size="tv" code="ABCD" /></div>
+      <PirateShipTv d={d} sound={mode.includes("snd")} hold={!run} under={!full} /></TvStage>;
+  }
   if (mode[0] === "irs" || mode[0] === "irsph") {
     const k = Number(mode[1] || 2), run = mode.includes("run"), full = mode.includes("full"), d = irsDemo(k, mode.includes("tie")), hp = headPubFool(d);
     if (mode[0] === "irsph") return <PhoneHead pub={hp}><InterrogationPhone d={d} hold={!run} under={!full} /></PhoneHead>;

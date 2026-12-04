@@ -9,7 +9,7 @@ import { useShowOn } from "./showHold";
    (html.scene-held: app/globals.css). tag: its name for lib/showHold.ts (nothing moves on while it plays);
    store: its sessionStorage prefix; secs: how long it plays */
 export type SceneShow = { show: boolean; held: boolean; again: boolean };
-const SCENES = ".skt-ph, .fgs-ph, .ap-ph, .gl-ph, .pn-ph, .dp-ph, .ir-ph, .ah-ph, .hn-ph, .qzs-ph, .el-ph, .db-ph";
+const SCENES = ".skt-ph, .fgs-ph, .ap-ph, .gl-ph, .pn-ph, .dp-ph, .ir-ph, .ah-ph, .ps-ph, .hn-ph, .qzs-ph, .el-ph, .db-ph";
 const OFF: SceneShow = { show: false, held: false, again: false };
 export function useSceneShow(tag: string, store: string, id: string | null, on: boolean, secs: number): SceneShow {
   const [st, setSt] = useState<SceneShow>(OFF);

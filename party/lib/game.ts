@@ -124,7 +124,8 @@ export type Pub = {
   battle?: { cap: 0 | 1; i: number; n: number; score: Two<number>; last?: { answer: string; got: boolean | null } | null;
     tb?: number; winner?: 0 | 1 | null; note?: string; award?: Two<number>;
     half?: { said: string; got: boolean; answer: string }[];   // half: at the handoff, the first captain's every answer
-    predict?: string };   // at the summary: the players who called their captain's score (29 Oct)
+    predict?: string;   // at the summary: the players who called their captain's score (29 Oct)
+    marks?: [(boolean | null)[], (boolean | null)[]] };   // at the summary: each captain's calls, in order (the pirate ship: components/PirateShip.tsx, 4 Dec)
   now?: number;                  // the TV's own clock when this went out (the phones' clocks follow it; at is an ordering stamp)
   pausedBy?: string;             // who paused ("The host", or a captain's name)
   skipHostQ?: boolean;           // a Know the Host answer, the host away 20 s: either captain can skip it (no points)
