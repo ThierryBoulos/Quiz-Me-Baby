@@ -7,6 +7,8 @@
 .ex-tvw > .ex { position: absolute; left: 0; bottom: 0; }
 .tv-stage.ex-on > :not(.ex-tvw):not(.ex-sky) { visibility: hidden; }
 .tv-stage.ex-on .rx-layer, .tv-stage.ex-on .lb-tv, .tv-stage.ex-on .hud { visibility: visible; }
+/* (4 Dec, the owner: the room's reactions were hidden by the rule above, which is stronger; this one is stronger still) */
+.tv-stage.ex-on > :not(.ex-tvw):not(.ex-sky):is(.rx-layer, .lb-tv) { visibility: visible; }
 .tv-stage.ex-on > :is(.msc-walk, .rider):not(.ex-tvw):not(.ex-sky) { visibility: visible; }
 .tv-stage.ex-full .hud { visibility: hidden; position: relative; z-index: 82; }
 .tv-stage.ex-full .hud .hud-team { visibility: visible; }

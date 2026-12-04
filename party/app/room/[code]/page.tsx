@@ -477,10 +477,13 @@ export default function PhoneRoom() {
       {many && room.status === "playing" && pubM?.many && pubM.hostGone && mine.role !== "host" && (
         <HostGone info={pubM.hostGone} many onClaim={() => void claim("host")} busy={busy} onTeam={mine.team != null} />)}
 
-      {pub?.tvAway && room.status !== "lobby" && (
-        <p className="text-center text-14 font-bold enter" role="status" style={{ color: "var(--color-gold)" }}>
-          {noTv ? <>{refName ? <><bdi>{refName}</bdi>&rsquo;s phone runs the game, and it&rsquo;s</> : "The phone running the game is"} asleep or on another app. Everything is paused until it&rsquo;s back.</>
-            : <>The TV has gone to sleep or out of sight. Everything is paused until it&rsquo;s back.</>}</p>)}
+      {/* the game's screen asleep or out of sight: the whole phone says only that, PAUSE big (4 Dec, the owner: "Too much
+          written"), every setup (3 to 8 teams: while a clock was running, as the game pauses then) */}
+      {((pub?.tvAway && !many) || pubM?.pausedAway) && room.status !== "lobby" && (
+        <div className="away-cover" role="status">
+          <p className="away-big">PAUSE</p>
+          <p className="away-line">{noTv ? <>{refName ? <><bdi>{refName}</bdi>&rsquo;s phone runs the game, and it&rsquo;s</> : "The phone running the game is"} asleep or on another app. Everything is paused until it&rsquo;s back.</>
+            : <>The TV has gone to sleep or out of sight. Everything is paused until it&rsquo;s back.</>}</p></div>)}
       {/* this phone runs the game: keep it on, in this app */}
       {runs && tookOver && <p className="text-center text-14 font-bold enter" role="status" style={{ color: "var(--color-gold)" }}>The phone running the game went quiet, so this one runs it now. Keep it on, on this screen.</p>}
       {runs && !tookOver && room.status !== "lobby" && <p className="text-center text-12 text-[var(--color-ink-3)]">This phone runs the game: keep it on, on this screen.</p>}

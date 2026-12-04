@@ -237,12 +237,12 @@ function ElectionMany({ pub, code }: { pub: PubMany; code: string }) {
   return s.show && d ? <ElectionPhone d={d} hold={s.again} /> : null;
 }
 export function PhoneMany(p: { pub: PubMany; me: Member; code: string; members?: Member[] }) {
-  const lb = useLeaderboard(p.code, p.pub.screen, p.pub.screen === "summary", p.pub.screen === "intro", p.pub.teams);
+  const lb = useLeaderboard(p.code, p.pub.screen, p.pub.screen === "summary", p.pub.screen === "intro" || p.pub.screen === "losersPick", p.pub.teams);
   /* with no TV, the last round after the leaderboard, as the night's last game opens; the game's opening waits for it
      (components/LastRound.tsx, 2 Dec) */
   const noTv = useNoTv(), g = p.pub.game, lr = useLastRound(lastId(p.code, (g?.key ?? "") + (g?.index ?? ""), p.pub.teams.map((t) => t.score)), noTv && lastGameM(p.pub), false, !!lb);
   return <OpeningHold.Provider value={lr.hold}>{p.pub.losers && !p.pub.intro && LOSERS_SCREENS.includes(p.pub.screen)
-    ? <LosersPhone L={p.pub.losers} teams={p.pub.teams} mine={p.me.team as number | null} captain={p.me.role === "captain"} deadline={p.pub.deadline} left={p.pub.left}
+    ? <LosersPhone L={p.pub.losers} teams={p.pub.teams} mine={p.me.team as number | null} captain={p.me.role === "captain"} deadline={p.pub.deadline} left={p.pub.left} held={!!p.pub.showing}
         send={(move) => sendAction(p.code, "next", { move, step: p.pub.step, on: p.pub.screen })} />
     : <PhoneManyBody {...p} />}<GameEndReact on={reactScreenMany(p.pub.screen) && p.me.role !== "host"} k={p.pub.screen + ":" + p.pub.step} code={p.code} reacts={p.pub.reacts} name={p.me.name} /><LeaderboardPhone rows={lb} /><SuddenMany pub={p.pub} code={p.code} wait={!!lb} />{lr.show && <LastRoundPhoneShow teams={p.pub.teams.map((t) => ({ name: t.name, score: t.score, color: t.color }))} />}<FinalMany pub={p.pub} code={p.code} /><DishMany pub={p.pub} code={p.code} me={p.me.team as number | null} /><StakesMany pub={p.pub} code={p.code} /><FlagMany pub={p.pub} code={p.code} /><AirportMany pub={p.pub} code={p.code} /><SeeMany pub={p.pub} code={p.code} /><PinMany pub={p.pub} code={p.code} /><MapMany pub={p.pub} code={p.code} /><ClosestMany pub={p.pub} code={p.code} /><FoolMany pub={p.pub} code={p.code} /><RouletteMany pub={p.pub} code={p.code} /><QuizMany pub={p.pub} code={p.code} /><ElectionMany pub={p.pub} code={p.code} /><PhoneMomentsMany pub={p.pub} /></OpeningHold.Provider>;
 }

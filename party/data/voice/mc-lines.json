@@ -4960,6 +4960,25 @@
      "file": "mc-okay-we-can-now-call-this-a-massacre-som.mp3"
     }
    ]
+  },
+  {
+   "n": 241,
+   "id": "mc-still-tied-another-question",
+   "line": "Still tied! Another question.",
+   "when": "Sudden death, every question after the first (4 Dec, the owner: the opening line only on the first).",
+   "style": "Suspense",
+   "from": "Imad",
+   "batch": "4 (4 Dec)",
+   "needsName": false,
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-04 13:01",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Building excitement before a big reveal, like a game show host leaning towards the audience; bright and thrilling, never dark, never slow.: Still tied! Another question.",
+     "file": "mc-still-tied-another-question.mp3"
+    }
+   ],
+   "status": "made"
   }
  ],
  "deleted": [

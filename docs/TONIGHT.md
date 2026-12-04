@@ -193,3 +193,13 @@ Cleared each morning once the owner has the report.
 - The owner's scene-sound picks (3-4 Dec) applied: s-cannon B, s-thud B, A for a-studio, a-stadium, s-balloons, s-can, s-chips, s-clink, s-deal, s-flashbulbs, s-ricochet
 - Tonight: the full run; listen to the Stakes, Majority and Auction scenes in a 2-team and an 8-team night
 
+
+## 4 Dec, the owner's fixes from a real game
+- Clock: with 2 teams the losers' pick no longer ticks or rings like a question clock (the ticks and the ring went on into the next screen); lib/tvGame.ts
+- Losers' pick: its 30 s start only once the leaderboard (and a twerk) has played, and the picking captain's menu waits too (both setups: lib/tvGame.ts, lib/many/useTvMany.ts, components/LosersPick.tsx, PhoneGame, PhoneMany)
+- Music a little louder next to the MC: lobby and end 0.6, the question music 0.55 (lib/mcVoice.ts LEVEL)
+- TV asleep: phones show a full-screen cover, "PAUSE" big and one line (app/room/[code]/page.tsx, .away-cover in globals.css)
+- Reactions on the TV and the no-TV phone in front of every result scene: each scene's "hide the rest" rule was stronger than the one keeping them; now a stronger one (14 scene stylesheets) and the layer at 99
+- Look at the TV before a game's rules: with the losers' pick on, phones played their own copy of the leaderboard when the next game opened (8 s or more after the TV); now with the TV, at the losers' pick (PhoneGame, PhoneMany)
+- Sudden death: the opening line on the first question only; later questions "Still tied! Another question." (new line, one take; lib/mcLines.ts, lib/tv/mc.ts, lib/many/mc.ts)
+- Tonight: a losers' night with a TV on a laptop, both setups (the clock and the board); the pause cover on phones at 360 and 440 wide

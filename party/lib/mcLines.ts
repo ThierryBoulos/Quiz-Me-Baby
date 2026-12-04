@@ -39,6 +39,8 @@ export const MC_POOLS: Record<string, string[]> = {
   lastPlace: P("last-place-somebody-bring-them-a-tissue", "at-the-bottom-of-the-table-enjoying-the", "don-t-look-at-the-scores-seriously-don-t", "last-place-but-first-place-in-our-hearts"),
   lastPlaceMany: P("some-teams-are-climbing-some-teams-are-j"),
   sudden: P("sudden-death-one-question-one-winner-one", "tied-first-right-answer-wins-it-all-no-p"),
+  /* (sudden death's next questions: the opening line only on the first, 4 Dec, the owner) */
+  suddenAgain: P("still-tied-another-question"),
   final: P("champions-unbearable-champions", "congratulations-you-proud-geek", "victory-somebody-tell-the-neighbours"),
   finaltie: P("a-draw-everybody-wins-nobody-wins"),
   losers: P("you-were-great-not-good-enough-but-great"),

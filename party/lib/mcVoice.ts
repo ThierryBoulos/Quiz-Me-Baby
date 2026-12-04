@@ -25,7 +25,8 @@ const fx = () => getSettings().fx ?? 1;   // (the sounds-and-music slider: the m
 /* each track's own level (the owner, 2 Dec: the lobby's much lower than the rest, the end of the night low; sudden
    death's tense and quiet; the thinking music under a clock, first "really muchhhhhh lower" at 12%, then far too low:
    40%, just under the MC and the sounds, 2 Dec night; it still dips under the MC and fades at the reveal) */
-const LEVEL: Partial<Record<Track, number>> = { lobby: 0.45, end: 0.6, think: 0.4, sudden: 0.3 };
+/* (4 Dec, the owner: the lobby's and the thinking music "a tiny bit" up, the MC was far above them: 0.45 and 0.4 became 0.6 and 0.55) */
+const LEVEL: Partial<Record<Track, number>> = { lobby: 0.6, end: 0.6, think: 0.55, sudden: 0.3 };
 const musicLevel = () => getSettings().volume * fx() * 0.4 * (trackName ? LEVEL[trackName] ?? 1 : 1) * (speaking ? 0.3 : 1);
 /* an audio file and its level (an iPhone's goes through the page's mixer: lib/sound.ts mediaLevel) */
 const levels = new WeakMap<HTMLAudioElement, { set: (v: number) => void; v: number }>();

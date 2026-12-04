@@ -41,6 +41,8 @@ export function mcMany(s: StateM) {
     } else if (m.key === "sudden") moments.push("sudden");
     else if (m.key === "comeback") moments.push("comeback");
   }
+  /* sudden death's next questions: "Still tied! Another question." (its opening line on the first only: 4 Dec, the owner) */
+  if (s.screen === "q" && m && m.key === "sudden" && m.i > 0 && !once["sd" + s.mi + ":" + m.i]) { once["sd" + s.mi + ":" + m.i] = true; moments.push("suddenAgain"); }
   /* a reveal: nobody right, or every team right (not the games scored by points or bets) */
   if (s.screen === "reveal" && m && !["majority", "fool", "stakes", "comeback", "closest", "pin"].includes(m.key) && !once["r" + s.mi + ":" + m.i]) {
     once["r" + s.mi + ":" + m.i] = true;

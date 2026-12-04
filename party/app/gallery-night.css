@@ -6,6 +6,8 @@
 .gl-tvw > .gl { position: absolute; left: 0; bottom: 0; }
 .tv-stage.gl-on > :not(.gl-tvw):not(.gl-sky) { visibility: hidden; }
 .tv-stage.gl-on .rx-layer, .tv-stage.gl-on .lb-tv, .tv-stage.gl-on .hud { visibility: visible; }
+/* (4 Dec, the owner: the room's reactions were hidden by the rule above, which is stronger; this one is stronger still) */
+.tv-stage.gl-on > :not(.gl-tvw):not(.gl-sky):is(.rx-layer, .lb-tv) { visibility: visible; }
 .tv-stage.gl-on > :is(.msc-walk, .rider):not(.gl-tvw):not(.gl-sky) { visibility: visible; }
 .tv-stage.gl-full .hud { visibility: hidden; position: relative; z-index: 82; }
 .tv-stage.gl-full .hud .hud-team { visibility: visible; }

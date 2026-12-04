@@ -2228,8 +2228,9 @@ html[data-motion="off"] .msc-gp, html[data-motion="off"] .msc-fx, html[data-moti
 .rx-ic.still .rx-hat, .rx-ic.still .rx-cap { top: -10%; }
 .rx-ic .rx-say { position: absolute; left: 50%; bottom: 102%; translate: -50% 0; white-space: nowrap; font-family: var(--font-display); text-transform: uppercase; font-size: 22px; line-height: 1;
   color: #15172a; background: var(--color-ivory, #fff6df); padding: 4px 9px 3px; border-radius: 10px; box-shadow: 0 3px 0 rgba(0,0,0,.3); }
-.rx-layer { position: absolute; inset: 0; z-index: 85; pointer-events: none; overflow: hidden; }
-.rx-layer.phone { position: fixed; z-index: 70; }
+/* (4 Dec, the owner: the reactions go in front of the result scenes, whose skies sit at 98; the pause cover, 120, stays on top) */
+.rx-layer { position: absolute; inset: 0; z-index: 99; pointer-events: none; overflow: hidden; }
+.rx-layer.phone { position: fixed; z-index: 99; }
 .rx-up { position: absolute; bottom: -12%; display: flex; flex-direction: column; align-items: center; gap: 4px; translate: -50% 0; animation: rxRise 4.2s cubic-bezier(.2,.7,.4,1) forwards; }
 .rx-layer.phone .rx-up .rx-say { font-size: 15px; }
 .rx-name { font-weight: 800; font-size: 15px; white-space: nowrap; text-shadow: 0 2px 6px rgba(0,0,0,.6); }
@@ -2893,3 +2894,10 @@ html.scene-held:has(.rx-pad, .dock, .dock-group)::after { content: ""; position:
   html.scene-held:has(.screen.split) .rx-pad .rx-pad-head { display: none; }
   html.scene-held:has(.screen.split) .rx-pad .rx-pad-grid { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; }
 }
+
+/* the game's screen asleep: the phone shows only PAUSE and one sentence (app/room/[code]/page.tsx, 4 Dec) */
+.away-cover { position: fixed; inset: 0; z-index: 120; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+  padding: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
+  background: var(--color-bg); text-align: center; }
+.away-big { font-family: var(--font-display); font-size: clamp(64px, 24vw, 120px); line-height: 1; letter-spacing: .04em; color: var(--color-gold); }
+.away-line { max-width: 22em; font-size: 16px; font-weight: 700; line-height: 1.4; color: var(--color-ink); }

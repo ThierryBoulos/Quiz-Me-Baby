@@ -6,6 +6,8 @@
 .ah-tvw > .ah { position: absolute; left: 0; bottom: 0; }
 .tv-stage.ah-on > :not(.ah-tvw):not(.ah-sky) { visibility: hidden; }
 .tv-stage.ah-on .rx-layer, .tv-stage.ah-on .lb-tv, .tv-stage.ah-on .hud { visibility: visible; }
+/* (4 Dec, the owner: the room's reactions were hidden by the rule above, which is stronger; this one is stronger still) */
+.tv-stage.ah-on > :not(.ah-tvw):not(.ah-sky):is(.rx-layer, .lb-tv) { visibility: visible; }
 .tv-stage.ah-on > :is(.msc-walk, .rider):not(.ah-tvw):not(.ah-sky) { visibility: visible; }
 .tv-stage.ah-full .hud { visibility: hidden; position: relative; z-index: 82; }
 .tv-stage.ah-full .hud .hud-team { visibility: visible; }

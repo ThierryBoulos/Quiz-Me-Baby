@@ -788,6 +788,7 @@ export function useTvMany(code: string, isTv: boolean, room: Room | null, member
 
   /* the clock: time up shows the reveal */
   const lastWhole = useRef<number | null>(null), alarmed = useRef<number | null>(null), graced = useRef<number | null>(null);
+  const lpHeld = useRef(false);   // the losers pick's clock, held while the leaderboard plays (4 Dec)
   /* time's up: "wait" through the second's grace (the clock says time up), then each captain's unsent draft goes in */
   const takeDrafts = (s: StateM): "wait" | "done" => {
     if (!s.deadline) return "done";
@@ -807,6 +808,11 @@ export function useTvMany(code: string, isTv: boolean, room: Room | null, member
       const s = st.current; if (!s) return;
       if (offline.current) return;                   // (no internet: nothing runs out; see publish)
       /* the losers pick: no pick in 30 seconds, one at random (at Medium); the pick shown, then its intro */
+      /* (its 30 seconds start once the leaderboard, and anything after it, has been seen: as with 2 teams, 4 Dec, the owner) */
+      if (s.screen === "losersPick" && !s.intro && s.losers && !s.losers.picked) {
+        if (showing()) { if (s.deadline) { s.deadline = null; s.left = 0; lpHeld.current = true; publish(); return; } }
+        else if (lpHeld.current && !s.deadline) { s.deadline = Date.now() + QMB.LOSERS_SECS * 1000; s.total = QMB.LOSERS_SECS; lpHeld.current = false; publish(); return; } }
+      else lpHeld.current = false;
       if (s.screen === "losersPick" && s.deadline && !s.intro && !s.paused && Date.now() >= s.deadline + T_GRACE_MS && s.losers && !s.losers.picked) { losersPickTv(s, {}, true); publish(); return; }
       if (s.screen === "losersPicked" && s.deadline && Date.now() >= s.deadline) { s.screen = "intro"; s.deadline = null; s.total = 0; s.step++; publish(); return; }
       /* What Do You See?: a buzz gets 10 seconds to say it and type it; none by then, and the team is out */

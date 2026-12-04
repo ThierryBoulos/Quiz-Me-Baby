@@ -82,8 +82,8 @@ export function LosersTv({ L, teams, deadline, left, timeUp }: { L: LosersPub; t
 
 /* A PHONE: the picking captain gets the menu; everyone else the same line as the TV (with no TV, the mascot, the clock
    and what's left too) */
-export function LosersPhone({ L, teams, mine, captain, deadline, left, timeUp, send }: { L: LosersPub; teams: Team[]; mine: number | null; captain: boolean;
-  deadline?: number | null; left?: number; timeUp?: boolean; send: (move: Record<string, unknown>) => Promise<unknown> | void }) {
+export function LosersPhone({ L, teams, mine, captain, deadline, left, timeUp, held, send }: { L: LosersPub; teams: Team[]; mine: number | null; captain: boolean;
+  deadline?: number | null; left?: number; timeUp?: boolean; held?: boolean; send: (move: Record<string, unknown>) => Promise<unknown> | void }) {
   const noTv = useNoTv(), color = MANY_COLORS[L.team], name = teams[L.team]?.name || "", kind = useMascot(L.team);
   /* (no TV: the TV's Lounge while they pick, on the phone running the game only: lib/sound) */
   const lounge = noTv && !L.picked;
@@ -96,7 +96,8 @@ export function LosersPhone({ L, teams, mine, captain, deadline, left, timeUp, s
       <PickCard p={L.picked} />
       {L.picked.auto && <p className="lp-auto">{LOSERS_RANDOM}</p>}
     </section>);
-  if (captain && mine === L.team) return <LosersMenu L={L} deadline={deadline} left={left} timeUp={timeUp} send={send} />;
+  /* (the menu once the leaderboard has been seen: its clock starts then, 4 Dec, the owner; until then, look at the TV) */
+  if (captain && mine === L.team && !held) return <LosersMenu L={L} deadline={deadline} left={left} timeUp={timeUp} send={send} />;
   return (
     <section className="lp-ph enter">
       {noTv && <div className="lp-wait"><Mascot kind={kind} color={color} mood="think" size={96} /><Clock deadline={deadline} left={left} timeUp={timeUp} size={84} /></div>}

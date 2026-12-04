@@ -223,4 +223,5 @@ export const MC_MADE: Record<string, string> = {
   "mc-town-three": "This town ain't big enough for the three of you.",
   "mc-town-all": "This town ain't big enough for all of you.",
   "mc-okay-we-can-now-call-this-a-massacre-som": "Okay, we can now call this a massacre… Someone in this room actually went to school.",
+  "mc-still-tied-another-question": "Still tied! Another question.",
 };

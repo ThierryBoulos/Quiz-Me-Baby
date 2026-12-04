@@ -4,6 +4,8 @@
 .db-tvw { position: absolute; left: 0; right: 0; bottom: 0; z-index: 83; overflow: hidden; }   /* over the game's own riders and walkers, under the leaderboard and the reactions; top: where the header ends */
 .tv-stage.db-on > :not(.db-tvw):not(.db-sky) { visibility: hidden; }
 .tv-stage.db-on .rx-layer, .tv-stage.db-on .lb-tv, .tv-stage.db-on .hud { visibility: visible; }
+/* (4 Dec, the owner: the room's reactions were hidden by the rule above, which is stronger; this one is stronger still) */
+.tv-stage.db-on > :not(.db-tvw):not(.db-sky):is(.rx-layer, .lb-tv) { visibility: visible; }
 /* (the drawing at its full height, its foot on the stage's: the top of its back wall goes under the header) */
 .db-tvw > .db { position: absolute; left: 0; right: 0; bottom: 0; height: 720px; }
 /* with no TV: the phone's screen under its header (held sideways, beside it) */

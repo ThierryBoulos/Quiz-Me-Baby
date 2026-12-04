@@ -1955,6 +1955,7 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
 
   const lastWhole = useRef<number | null>(null);
   const alarmed = useRef(0);                           // the clock whose bell has rung
+  const lpHeld = useRef(false);                        // the losers pick's clock, held while the leaderboard plays
   /* The clocks. A standard question running out is only "time's up" when
      there's a host to judge; with no host it's a wrong answer. Closest, Flag
      and Map reveal; a dish leg ends; the Auction settles. The dish ingredients
@@ -1969,11 +1970,20 @@ export function useTvGame(code: string, isTv: boolean, room: Room | null, member
       if (!g || s.tvAway || offline.current || !s.bank) return;   // asleep, cut off, or still loading the questions: nothing moves
       let changed = false;
       /* the last ten seconds tick; the bells ring at zero */
-      const whole = s.deadline ? Math.ceil((s.deadline - now) / 1000) : null;
+      /* (not the losers pick's clock, nor its "picked" show: no ticks and no bell there, as with 3 to 8 teams; they were heard
+         under the leaderboard and over the pick, 4 Dec, the owner) */
+      const lp = s.screen === "losersPick" || s.screen === "losersPicked";
+      const whole = s.deadline && !lp ? Math.ceil((s.deadline - now) / 1000) : null;
       /* (the ticks, "Ten seconds!" and the thinking music under a running clock, not under the losers pick, which has its own;
          sudden death's own: lib/mcVoice.ts clockBeat) */
-      if (whole !== lastWhole.current) { clockBeat(whole, lastWhole.current, s.screen === "losersPick" || s.screen === "losersPicked" ? null : s.screen === "sudden" ? "sudden" : "think"); lastWhole.current = whole; }
-      if (s.deadline && now >= s.deadline && alarmed.current !== s.deadline) { alarmed.current = s.deadline; playSound("alarm"); }
+      if (whole !== lastWhole.current) { clockBeat(whole, lastWhole.current, lp ? null : s.screen === "sudden" ? "sudden" : "think"); lastWhole.current = whole; }
+      if (s.deadline && !lp && now >= s.deadline && alarmed.current !== s.deadline) { alarmed.current = s.deadline; playSound("alarm"); }
+      /* the losers pick: its 30 seconds start once the leaderboard (and anything after it) has been seen; meanwhile no clock,
+         and the losers' captain is told to look at the TV (4 Dec, the owner: "start the countdown after it's completed") */
+      if (s.screen === "losersPick" && !g.nightIntro && !g.losers?.picked) {
+        if (showing()) { if (s.deadline) { s.deadline = null; s.left = 0; lpHeld.current = true; changed = true; } }
+        else if (lpHeld.current && !s.deadline) { s.deadline = now + QMB.LOSERS_SECS * 1000; s.total = QMB.LOSERS_SECS; lpHeld.current = false; changed = true; } }
+      else lpHeld.current = false;
       if (s.screen === "dishQ" && s.deadline) {
         const q = g.dishGame.qs[g.dishGame.i], L = g.dishGame.leg;
         const want = QMB.dishShownAt(q.ings.length, s.total, T().tDishStep, (s.deadline - now) / 1000) as number;   // (every setup: 27 Nov, the merge)

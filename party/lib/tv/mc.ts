@@ -83,7 +83,8 @@ export function mcNarrate(s: TvState) {
   { const w = revealW(s), mi = miniOf(sc), k = "rv:" + sc + ":" + (mi ? miniState(g, mi)?.i ?? "" : "");
     if (w === "none" || w === "tie") { if (!g.hostOnce?.[k]) { g.hostOnce = g.hostOnce || {}; g.hostOnce[k] = true; if (rnd() < 0.4) mcSay(s, w === "none" ? "nobody" : "everybody"); } } }
   if (sc === "roundScore") { const d = Math.abs(g.teams[0].score - g.teams[1].score); if (d >= 5) mcOnce(s, "rs" + g.r, "big"); else if (d === 1) mcOnce(s, "rs" + g.r, "close"); else if (d === 0) mcOnce(s, "rs" + g.r, "level"); }
-  if (sc === "sudden") mcOnce(s, "sd" + (g.sdRounds || 1), "sudden");
+  /* (the opening line on the first question only; after it, "Still tied! Another question.": 4 Dec, the owner) */
+  if (sc === "sudden") mcOnce(s, "sd" + (g.sdRounds || 1), (g.sdRounds || 1) > 1 ? "suddenAgain" : "sudden");
   if (sc === "final") mcOnce(s, "final", g.winner == null ? ["finaltie", "goodnight"] : ["final", "losers", "goodnight"]);
   const d = g.teams[0].score - g.teams[1].score, lead = d > 0 ? 0 : d < 0 ? 1 : null;
   /* (a new leader, as points are won: never on a game's opening, its leaderboard or the final, where a change of leader

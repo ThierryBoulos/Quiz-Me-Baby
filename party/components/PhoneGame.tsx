@@ -241,10 +241,12 @@ function MajorityList({ pub, me, act, during }: { pub: Pub; me: Member; act?: (m
 /* THE HOST'S PHONE: the answer always on top, one main button, judging only
    when there's something to judge. */
 /* the leaderboard on a phone (components/Leaderboard.tsx): "Look at the TV", or with no TV the board itself */
+/* (at the losers' pick too, as on the TV: it used to wait for the next game's opening, and say "Look at the TV" there
+   for 8 seconds after the TV had moved on: 4 Dec, the owner) */
 /* (and with no TV, the last round after it, as the night's last game opens; the game's opening waits for it:
    components/LastRound.tsx, 2 Dec) */
 function Lb2({ pub, code, children }: { pub: Pub; code?: string; children?: ReactNode }) {
-  const rows = useLeaderboard(code, pub.screen, isResult2(pub.screen), /Intro$/.test(pub.screen), pub.teams.map((t, i) => ({ name: t.name, score: t.score, color: MANY_COLORS[i] })));
+  const rows = useLeaderboard(code, pub.screen, isResult2(pub.screen), /Intro$/.test(pub.screen) || pub.screen === "losersPick", pub.teams.map((t, i) => ({ name: t.name, score: t.score, color: MANY_COLORS[i] })));
   const noTv = useNoTv(), lr = useLastRound(lastId(code, pub.screen + pub.r, pub.teams.map((t) => t.score)), noTv && lastGame2(pub), false, !!rows);
   return <OpeningHold.Provider value={lr.hold}><LeaderboardPhone rows={rows} />{lr.show && <LastRoundPhoneShow teams={pub.teams.map((t, i) => ({ name: t.name, score: t.score, color: MANY_COLORS[i] }))} />}{children}</OpeningHold.Provider>;
 }
@@ -342,7 +344,7 @@ function Election2({ pub, code }: { pub: Pub; code?: string }) {
   return s.show && d ? <ElectionPhone key={d.pending ? "p" : "d"} d={d} hold={s.again} /> : null;
 }
 function Losers2({ pub, me, code }: { pub: Pub; me?: Member; code?: string }) {
-  return <LosersPhone L={pub.losers!} teams={pub.teams} mine={me?.team ?? null} captain={me?.role === "captain"} deadline={pub.deadline} left={pub.left} timeUp={pub.timeUp}
+  return <LosersPhone L={pub.losers!} teams={pub.teams} mine={me?.team ?? null} captain={me?.role === "captain"} deadline={pub.deadline} left={pub.left} timeUp={pub.timeUp} held={!!pub.showing}
     send={(move) => (code ? sendAction(code, "next", { move, step: pub.step, on: pub.screen, tap: newTap() }) : undefined)} />;
 }
 export function HostGame(p: { pub: Pub; secret: Secret; send: Send; busy: boolean; fire?: Send }) {
