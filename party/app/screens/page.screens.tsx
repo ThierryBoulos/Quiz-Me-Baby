@@ -44,6 +44,7 @@ import { AirportNightPhone, AirportNightTv } from "@/components/AirportNight";
 import { GalleryNightPhone, GalleryNightTv, type GalleryNightData } from "@/components/GalleryNight";
 import { PinNightPhone, PinNightTv } from "@/components/PinNight";
 import { MapNightPhone, MapNightTv, type MapNightData } from "@/components/MapNight";
+import { FortuneTentPhone, FortuneTentTv, type FortuneData } from "@/components/FortuneTent";
 import { DartsPubPhone, DartsPubTv } from "@/components/DartsPub";
 import { AuctionHousePhone, AuctionHouseTv, auctionOfTwo } from "@/components/AuctionHouse";
 import { InterrogationPhone, InterrogationTv, type InterrogationData } from "@/components/Interrogation";
@@ -294,6 +295,15 @@ export default function Screens() {
     if (mode[0] === "exsph") return <PhoneHead pub={hp}><MapNightPhone d={d} hold={!run} under={!full} /></PhoneHead>;
     return <TvStage><div className="relative flex flex-col h-full">{k === 2 ? <Hud pub={hp as Pub} size="tv" code="ABCD" /> : <HudMany pub={hp as PubMany} size="tv" code="ABCD" />}</div>
       <MapNightTv d={d} sound={mode.includes("snd")} hold={!run} under={!full} /></TvStage>;
+  }
+  /* (4 Dec) Don't Say the Same as Me's fortune teller's tent, at its end: fts:k on the TV, ftsph:k on a phone with no TV
+     (Team A's); the widest names, long answers; :run, played (:snd, with its sounds); :full, the switch off; :tie, the 2
+     teams tied; :long, a tie-break's extra questions (8 cards) */
+  if (mode[0] === "fts" || mode[0] === "ftsph") {
+    const k = Number(mode[1] || 2), run = mode.includes("run"), full = mode.includes("full"), d = ftsDemo(k, mode.includes("tie"), mode.includes("long")), hp = headPubSay(d);
+    if (mode[0] === "ftsph") return <PhoneHead pub={hp}><FortuneTentPhone d={d} hold={!run} under={!full} /></PhoneHead>;
+    return <TvStage><div className="relative flex flex-col h-full">{k === 2 ? <Hud pub={hp as Pub} size="tv" code="ABCD" /> : <HudMany pub={hp as PubMany} size="tv" code="ABCD" />}</div>
+      <FortuneTentTv d={d} sound={mode.includes("snd")} hold={!run} under={!full} /></TvStage>;
   }
   if (mode[0] === "gls" || mode[0] === "glsph") {
     const k = Number(mode[1] || 2), run = mode.includes("run"), full = mode.includes("full"), d = glsDemo(k, mode.includes("tie")), hp = headPubFlag(d, "see", d.got);
@@ -550,6 +560,30 @@ function headPubMap(d: MapNightData): Pub | PubMany {
   return { screen: "summary", step: 9, teams: d.teams.map((t) => ({ name: t.name, color: t.color, score: t.total })),
     game: { key: "map", title: "Guess the Map", leg: 3, of: 3, wins: d.got, pts: d.got, index: 3, count: 8, keys: KEYS8 },
     summary: { wins: d.got, pts: d.got, places: d.places, award: d.award } } as unknown as PubMany;
+}
+/* (4 Dec) Don't Say the Same as Me's result for the fortune teller's tent: six questions (a tie-break: eight); each team's
+   answers, long ones among them, scored or not; 2 teams 2 and 4 (tied: 3 each); 3 to 8, the places by the count */
+const FT_WORDS = ["Leonardo DiCaprio", "Kilimanjaro", "Pineapple", "The Great Gatsby", "Saxophone", "Marie Curie", "Wolf", "Antarctica", "Rhubarb crumble", "Usain Bolt", "Cappuccino", "Mercury"];
+function ftsDemo(k: number, tie = false, long = false): FortuneData {
+  const n = long ? 8 : 6;
+  const oks2 = tie ? [[1, 0, 1, 0, 1, 0, 1, 0], [0, 1, 1, 0, 0, 1, 0, 1]] : [[0, 1, 0, 0, 1, 0, 1, 0], [1, 1, 0, 1, 1, 0, 1, 1]];
+  const ok8 = [[1, 1, 0, 1, 1, 0, 1, 1], [1, 0, 0, 1, 0, 1, 0, 0], [1, 1, 1, 0, 1, 1, 0, 1], [0, 0, 1, 0, 0, 0, 1, 0], [0, 1, 0, 1, 1, 0, 0, 1], [0, 0, 0, 0, 0, 0, 0, 0], [1, 0, 0, 0, 1, 0, 1, 0], [0, 1, 1, 1, 0, 1, 0, 0]];
+  const oks = (k === 2 ? oks2 : ok8.slice(0, k)).map((r) => r.slice(0, n));
+  const words = oks.map((r, t) => r.map((o, q) => ({ w: FT_WORDS[(q * 3 + t * 5) % FT_WORDS.length], ok: !!o })));
+  const wins = oks.map((r) => r.filter(Boolean).length), places = wins.map((v) => 1 + wins.filter((x) => x > v).length);
+  const award = k === 2 ? (places[0] === places[1] ? [0, 0] : places.map((p) => (p === 1 ? 2 : 0))) : places.map((p, t) => (wins[t] === 0 ? 0 : PLACE_PTS[p - 1] ?? 0));
+  const before = [48, 52, 41, 44, 37, 39, 30, 27];
+  return { teams: oks.map((_, t) => ({ name: t % 2 ? "MMMMMMMMMMMM" : "WWWWWWWWWWWW", color: MANY_COLORS[t], total: before[t] + award[t] })), words, places, award, two: k === 2 };
+}
+function headPubSay(d: FortuneData): Pub | PubMany {
+  const k = d.teams.length, wins = d.words.map((L) => L.filter((x) => x.ok).length);
+  if (k === 2) return { screen: "saySummary", step: 9, r: 5, N: 6, mode: "host", theme: null, teams: d.teams.map((t) => ({ name: t.name, score: t.total })),
+    pips: Array.from({ length: 8 }, (_, i) => ({ kind: i % 2 ? "mini" : "std", state: i < 7 ? "done" : "now" })),
+    mini: { key: "saysame", title: "Don't Say the Same as Me", wins, pts: 2, of: 6, leg: 6 },
+    summary: { wins, winner: d.places[0] === d.places[1] ? null : d.places[0] === 1 ? 0 : 1, needsHost: false, note: "", award: d.award, words: d.words } } as unknown as Pub;
+  return { screen: "summary", step: 9, teams: d.teams.map((t) => ({ name: t.name, color: t.color, score: t.total })),
+    game: { key: "say", title: "Don't Say the Same as Me", leg: 6, of: 6, wins, pts: wins, index: 3, count: 8, keys: KEYS8 },
+    summary: { wins, pts: wins, places: d.places, award: d.award, words: d.words } } as unknown as PubMany;
 }
 /* (3 Dec) Fool Me Twice's result for the interrogation room: five facts (2 teams) or four, each team's points fact by fact */
 function irsDemo(k: number, tie = false): InterrogationData {

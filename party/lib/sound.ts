@@ -267,7 +267,9 @@ const PICKED = { open: "s-open", spotlight: "s-spotlight", nobody: "s-nobody", e
   /* (The Auction's result, the auction house, 3 Dec: components/AuctionHouse.tsx; a lot carried off) */
   curtain: "s-curtain",
   /* (Guess the Map's result, the expedition map, 4 Dec: components/MapNight.tsx; the room as the winner's stop is circled) */
-  ooh: "c-ooh" } as const;
+  ooh: "c-ooh",
+  /* (Don't Say the Same as Me's result, the fortune teller's tent, 4 Dec: components/FortuneTent.tsx; the hum, the owner's ask) */
+  magic: "a-magic", cardflip: "s-cardflip", om: "s-om" } as const;
 export type Picked = keyof typeof PICKED;
 export const playSound = (n: SoundName, at = 0, vol = 1) => { try { if (n in PICKED) { Snd.resume(); pick(PICKED[n as Picked], at, { vol }); } else { scale = Math.max(0.0002, vol); try { (Snd[n as Exclude<SoundName, Picked>] as (a?: number) => void)(at || undefined); } finally { scale = 1; } } } catch { /* no audio */ } };
 /* THE NIGHT'S FIRST TITLE (2 Dec): the kick-off show says the night has started; the first game's opening then plays the

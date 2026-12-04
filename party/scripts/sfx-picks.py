@@ -23,6 +23,8 @@ TARGET.update({"a-studio": -38, "s-counter": -31, "s-cannon": -28})
 TARGET.update({"a-count": -38, "s-thud": -31, "s-balloons": -29})
 # (Battle of the Captains' pirate ship, 4 Dec: the swords' clash, several in a row, kept small)
 TARGET.update({"s-clang": -30})
+# (Don't Say the Same as Me's fortune teller's tent, 4 Dec: the hum and the opening under the start, the card flip soft)
+TARGET.update({"a-magic": -34, "s-cardflip": -33, "s-om": -33})
 DEFAULT = -26
 
 FULL_PEAK = {"s-coin", "s-point"}

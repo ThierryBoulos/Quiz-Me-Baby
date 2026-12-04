@@ -55,6 +55,7 @@ import { AirportNightTv, airportOfMany } from "../AirportNight";
 import { GalleryNightTv, galleryOfMany } from "../GalleryNight";
 import { PinNightTv, pinOfMany } from "../PinNight";
 import { MapNightTv, mapOfMany } from "../MapNight";
+import { FortuneTentTv, fortuneOfMany } from "../FortuneTent";
 import { DartsPubTv, closestOfMany } from "../DartsPub";
 import { InterrogationTv, foolOfMany } from "../Interrogation";
 import { PeekLayer } from "../Peek";
@@ -316,6 +317,7 @@ export function TvMany({ pub, join, host, sound = false }: { pub: PubMany; join?
             /* (the Cocktail or Dish: the cocktail bar, over the whole screen while the result is up: components/DishBar.tsx, 2 Dec) */
             : g.key === "dish" && dishOfMany(pub) ? <DishBarTv d={dishOfMany(pub)!} sound={sound} />
             : g.key === "dish" ? <GlassesMany pub={pub} sound={sound} />
+            : g.key === "say" && fortuneOfMany(pub) ? <FortuneTentTv d={fortuneOfMany(pub)!} sound={sound} />   /* (Don't Say the Same as Me: the fortune teller's tent, components/FortuneTent.tsx, 4 Dec) */
             : g.key === "say" ? (pub.summary.words ? <WordsMany pub={pub} /> : <BubblesMany pub={pub} />)
             : g.key === "comeback" && pub.comeback ? <ComebackResult teams={T.map((t) => ({ name: t.name, color: t.color }))} c={pub.comeback} tv />
             /* Fool Me Twice: the lie detector, and its four awards (16 Nov, the owner's pick) */

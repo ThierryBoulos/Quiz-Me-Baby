@@ -11787,6 +11787,86 @@
       "on_screen": "winner's points land in the header"
      }
     ]
+   },
+   {
+    "game": "Don't Say the Same as Me",
+    "component": "components/FortuneTent.tsx",
+    "when": null,
+    "plays_in": {
+     "two_teams": true,
+     "three_to_eight": true,
+     "tv": true,
+     "no_tv_phone": true,
+     "note": "No TV: plays once on every phone, but only the phone running the game makes sound (lib/sound.ts soundHere); a phone that already saw it (reload) shows it held and silent (sound={!hold}). 2 teams: no scene when the host must decide. A tie-break's extra questions: the cards turn quicker, the end stays the same."
+    },
+    "secs": {
+     "2": 7.2,
+     "8": 7.56
+    },
+    "events": [
+     {
+      "t_2teams": 0,
+      "t_8teams": 0,
+      "file": "s-om",
+      "on_screen": "the hum and the singing bowl as the tent comes up (new, one take, 4 Dec)",
+      "vol": 0.9
+     },
+     {
+      "t_2teams": 0.3,
+      "t_8teams": 0.3,
+      "file": "a-magic",
+      "on_screen": "the ball lights",
+      "vol": 0.5
+     },
+     {
+      "t_2teams": 0.45,
+      "t_8teams": 0.45,
+      "file": "s-shuffle",
+      "on_screen": "the cards are dealt from the table",
+      "vol": 0.55
+     },
+     {
+      "t_2teams": "1.55, 2.17, 2.78, 3.4, 4.02, 4.63",
+      "t_8teams": "1.55, 2.17, 2.78, 3.4, 4.02, 4.63",
+      "file": "s-cardflip",
+      "on_screen": "each question: every team's card turns over",
+      "vol": 0.8
+     },
+     {
+      "t_2teams": 5.2,
+      "t_8teams": 5.2,
+      "file": "s-win",
+      "on_screen": "the ball flares, its beam falls on the winner, the faces change"
+     },
+     {
+      "t_2teams": 5.3,
+      "t_8teams": 5.3,
+      "file": "c-applause",
+      "on_screen": "the tent applauds",
+      "vol": 0.6
+     },
+     {
+      "t_2teams": 6.0,
+      "t_8teams": 6.0,
+      "file": "m-ride",
+      "on_screen": "points fly up",
+      "vol": 0.7
+     },
+     {
+      "t_2teams": 6.8,
+      "t_8teams": 6.8,
+      "file": "s-point",
+      "on_screen": "winner's points land",
+      "vol": 0.7
+     },
+     {
+      "t_8teams": 7.16,
+      "file": "s-point",
+      "on_screen": "last points land",
+      "vol": 0.6
+     }
+    ],
+    "fixed": "4 Dec: built (the owner's pick, option 6, with the owner's last notes); the hum asked for by the owner."
    }
   ],
   "scene_notes": "Times come from each scene's own timing code on a typical case (2 teams: one winner paid; 8 teams: every team paid). The MC never speaks under a scene: its line comes 1.65-1.8 s after. No scene starts, stops or ducks the music."

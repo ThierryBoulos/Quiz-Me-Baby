@@ -14,6 +14,7 @@ import { apPlan } from "@/lib/airportNight";
 import { glPlan } from "@/lib/galleryNight";
 import { pnPlan } from "@/lib/pinNight";
 import { mxPlan } from "@/lib/mapNight";
+import { fortuneOfMany, ftPlan } from "@/lib/fortuneTent";
 import { dpPlan } from "@/lib/dartsPub";
 import { irPlan } from "@/lib/interrogation";
 import { highNoonOfMany, hnPlan, hnShotsOf } from "@/lib/highNoon";
@@ -373,6 +374,8 @@ export const resultDone = (pub: PubMany) => (pub.game?.key === "comeback" && pub
   : pub.game?.key === "pin" && pub.summary ? Math.max(0, pnPlan({ places: pub.summary.places, award: pub.summary.award }).first - 1.5)
   /* (Guess the Map's expedition map, components/MapNight.tsx, 4 Dec) */
   : pub.game?.key === "map" && pub.summary ? Math.max(0, mxPlan({ got: pub.summary.wins, of: pub.game.of, places: pub.summary.places, award: pub.summary.award }).first - 1.5)
+  /* (Don't Say the Same as Me's fortune teller's tent, components/FortuneTent.tsx, 4 Dec) */
+  : pub.game?.key === "say" && fortuneOfMany(pub) ? Math.max(0, ftPlan(fortuneOfMany(pub)!).first - 1.5)
   /* (Closest To Wins' darts pub, components/DartsPub.tsx, 3 Dec) */
   : pub.game?.key === "closest" && pub.summary ? Math.max(0, dpPlan({ places: pub.summary.places, award: pub.summary.award }).first - 1.5)
   : pub.game?.key === "see" && pub.summary ? Math.max(0, glPlan({ places: pub.summary.places, award: pub.summary.award, frames: pub.teams.map((_, t) => Math.max(pub.summary!.got?.[t]?.length ?? 0, pub.summary!.wins?.[t] ?? 0)) }).first - 1.5)

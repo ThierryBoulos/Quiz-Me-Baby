@@ -6867,6 +6867,93 @@
    ],
    "picked": "a",
    "pickNote": "one take (working lean, 3 Dec): in the game until the owner says otherwise"
+  },
+  {
+   "id": "a-magic",
+   "name": "The magician's opening",
+   "when": "Don't Say the Same as Me's result, the fortune teller's tent (components/FortuneTent.tsx): as the tent appears.",
+   "group": "Result scenes",
+   "kind": "effect",
+   "replaces": "nothing (new, 4 Dec)",
+   "seconds": 2.2,
+   "single": true,
+   "options": [
+    {
+     "k": "a",
+     "make": "A magician's opening: a whoosh, a rising harp run in a mystic scale, chimes sparkling over it, a soft reverb tail",
+     "file": "party/public/sounds/a-magic.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-04 11:50",
+       "make": "A magician's opening: a whoosh, a rising harp run in a mystic scale, chimes sparkling over it, a soft reverb tail",
+       "model": "made here (numpy), no service",
+       "seconds": 2.2
+      }
+     ]
+    }
+   ],
+   "picked": "a",
+   "pickNote": "one take (working lean, 3 Dec): in the game until the owner says otherwise"
+  },
+  {
+   "id": "s-cardflip",
+   "name": "A tarot card turned over",
+   "when": "Don't Say the Same as Me's result, the fortune teller's tent (components/FortuneTent.tsx): the cards turn over, every question.",
+   "group": "Result scenes",
+   "kind": "effect",
+   "replaces": "nothing (new, 4 Dec)",
+   "seconds": 0.4,
+   "single": true,
+   "options": [
+    {
+     "k": "a",
+     "make": "A tarot card turned over onto a cloth table: a quick papery swish and a crisp slap",
+     "file": "party/public/sounds/s-cardflip.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-04 11:50",
+       "make": "A tarot card turned over onto a cloth table: a quick papery swish and a crisp slap",
+       "model": "made here (numpy), no service",
+       "seconds": 0.4
+      }
+     ]
+    }
+   ],
+   "picked": "a",
+   "pickNote": "one take (working lean, 3 Dec): in the game until the owner says otherwise"
+  },
+  {
+   "id": "s-om",
+   "name": "The hum",
+   "when": "Don't Say the Same as Me's result, the fortune teller's tent (components/FortuneTent.tsx): a deep humming 'mmm' and a singing bowl around the start (the owner: 'a hummmmmm (yoga sound)').",
+   "group": "Result scenes",
+   "kind": "effect",
+   "replaces": "nothing (new, 4 Dec)",
+   "seconds": 2.8,
+   "single": true,
+   "options": [
+    {
+     "k": "a",
+     "make": "A deep yoga 'om' hum in one breath with a singing bowl struck under it, about 2.5 seconds",
+     "file": "party/public/sounds/s-om.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-04 13:05",
+       "make": "A deep yoga 'om' hum in one breath with a singing bowl struck under it, about 2.5 seconds",
+       "model": "made here (numpy), no service",
+       "seconds": 2.8
+      }
+     ]
+    }
+   ],
+   "picked": "a",
+   "pickNote": "one take (working lean, 3 Dec): in the game until the owner says otherwise"
   }
  ]
 }

@@ -199,6 +199,10 @@ Fixed on the way (4 Dec): the Battle's clash is a real sound now (s-clang); a le
 (the Fool clicks, the Drop the Pin whoosh played full); Secret Stakes and Majority Rules no longer get the game's win
 sound on top of their scene's own; Secret Stakes with 5 to 8 teams and the Auction with 4 or 5 lots end by 8 s; the
 owner's picks for the scene sounds (3-4 Dec) are in the game.
+Added the same evening (4 Dec): Don't Say the Same as Me's scene, the fortune teller's tent, with its sounds in
+`scenes` (the new hum, s-om, made in one take as the owner asked; a-magic; the shuffle; s-cardflip at each question);
+and a new MC line for sudden death's later questions, "Still tied! Another question." (mc-still-tied-another-question:
+the opening line now plays on the first question only).
 
 ## Keeping it right
 
