@@ -182,6 +182,24 @@ under How to Play. Put right that night: 9 (the steal: one line, "Steal time!").
   Russian Roulette's, Fool Me Twice's, Majority Rules', the Auction's, the buzzer's. Each is listed under its moment's
   "picked".
 
+## The plan (4 Dec): every sound and every MC line placed
+The owner: every sound and every line gets its place, the MC not too often and at the right moment, lines taking
+turns, and music under the quizzes. It is in `party/data/voice/soundmap.json`, under `plan`, and on the MC page's
+Sound map tab:
+- `rules`: when the MC speaks (never too close; who wins a moment; right and wrong on every other answer; roasts;
+  one filler a round; a game's opening, two lines at most; one line a leg in the mini-games; taking turns; never under
+  a scene). Each says whether it is in the game today or still to build.
+- `lines`: all 237 lines, each with its moment, when, how often and its status. `sounds`: every sound, the same way,
+  with the reason for each one left out.
+- `music`: the quiz bed (the thinking music made into a 2-minute loop, low, under every round and mini-game; it dips
+  under the MC and the stamps, and fades out before the scenes and the night's moments). To build.
+- `short`: the owner's short list: what I recommend leaving out, and the questions only the owner can answer.
+- `scenes`: each result scene's sounds, second by second, with 2 and 8 teams.
+Fixed on the way (4 Dec): the Battle's clash is a real sound now (s-clang); a level asked of a built-in sound is kept
+(the Fool clicks, the Drop the Pin whoosh played full); Secret Stakes and Majority Rules no longer get the game's win
+sound on top of their scene's own; Secret Stakes with 5 to 8 teams and the Auction with 4 or 5 lots end by 8 s; the
+owner's picks for the scene sounds (3-4 Dec) are in the game.
+
 ## Keeping it right
 
 The map describes the code as it was on the night of 2 Dec. When a moment's sound, music or MC changes, its entry here changes too

@@ -1,6 +1,6 @@
 {
  "about": "The night, moment by moment, and what plays on each layer: music, effects, the clock tick and the MC. 'today' is what the game does now, read from the code; 'picked' is what the owner has picked (data/voice/sounds.json) or what's written for the MC (data/voice/mc-lines.json) that belongs to the moment and is not wired in yet. Times (t) are seconds from the moment's start; null means it happens when something else does (said in 'when'). Where it plays: with a TV, every sound is on the TV; with no TV, on the phone running the game only, every other phone stays quiet. Since the evening of 2 Dec the owner's picked sounds are in: every effect with a pick plays its file (party/public/sounds/<id>.<option>.mp3, lib/sfxPicks.ts), through the same mixer as the rest; a built-in tone only where nothing is picked; a removed sound plays nothing. 'fixed' lists the clashes put right that evening. The MC never talks over himself, and never too often (2 Dec night): at most one line in any 4 seconds and two in any 10; of lines that come together, the one that matters most is said and the rest left out, never said late (the welcome, a round's number, a game won, sudden death, the night's end and a moment's own line wait for their turn instead). Each MC line is said a beat after its screen is seen (0.9 s, later where the screen has its own sound: the times are in each moment), and never under one of the night's moments (the leaderboard, the last round...): it waits for it to go. The music dips to 30% (a one-off piece to 45%) while the MC speaks. Levels: the MC at 115% of the volume; the music at 40% (the lobby 45% of that, the end 60%, the thinking music 40%, sudden death 30%); a one-off piece at 70%. 'made' says whether the line's sound file exists (party/public/voice/mc/<id>.mp3); a line from a list that isn't made is skipped. Built by hand from the code on 2 Dec 2026 (docs/SOUND-MAP.md says how to read it).",
- "built": "2026-12-02",
+ "built": "2026-12-04",
  "moments": [
   {
    "id": "home",
@@ -6692,5 +6692,5103 @@
     "The end music comes in after the winner's lines, not under them."
    ]
   }
- ]
+ ],
+ "plan": {
+  "about": "The whole plan, 4 Dec (the owner: every sound and every MC line given its place; the MC not too often, at the right time, taking turns; background music through the quizzes). Status says what is in the game today and what is still to build.",
+  "rules": [
+   {
+    "k": "Never too close",
+    "now": true,
+    "what": "At most one line in any 4 seconds, two in any 10. A line is never said late: when two want the same moment, the one higher on the list below is said and the other dropped."
+   },
+   {
+    "k": "Who wins a moment",
+    "now": true,
+    "what": "The night's moments first (welcome, round number, a game's title, the last round, the Comeback, sudden death, the winner, goodnight: always said, they wait their turn). Then: a steal, a lead change, a game's own big event (a bullet, a lie believed, a bid lost), nobody or everybody right, right or wrong, a roast, the clock's lines, then the fillers."
+   },
+   {
+    "k": "Right and wrong: every other answer",
+    "now": false,
+    "what": "Today (2 teams) the MC says a line on every answer card. Planned: on every other answer, taking turns: answer 1 a line, answer 2 just the stamp's sound, and so on. Always a line, whatever the turn, on a steal, a lead change, 3 right in a row, or the first answer of the night. 3 to 8 teams: no single right or wrong line (as today), only nobody or everybody."
+   },
+   {
+    "k": "Roasts",
+    "now": true,
+    "what": "One wrong line in four becomes a roast (Ouch!, a goldfish, Wow. Just wow. and the rest), followed by the rimshot. Never two roasts in a row; never on a steal."
+   },
+   {
+    "k": "Fillers: one a round",
+    "now": false,
+    "what": "The question starters (Here we go!, Next question!, Let's keep it moving!, Eyes on the screen!, Do you want a hint? Too bad., Pressure! Can you feel it?): at most one per round of questions or mini-game, on its 3rd question or later, only on a question that gets no other line. Taking turns: the same one never twice in a night until all have been said."
+   },
+   {
+    "k": "A game's opening: two lines at most",
+    "now": false,
+    "what": "The title as the curtains part (\"Guess the Flag!\"), then, on the game's first question, its first-question line (\"Which flag is this?\"). A round of questions: \"Round three!\" then its theme (\"Geography!\") straight after, as one phrase (0.3 s apart, counted as one line)."
+   },
+   {
+    "k": "Mini-games: one line a leg",
+    "now": false,
+    "what": "Each leg (a flag, a map, a bet, a fact) gets one line at most: the rarest thing that happened wins (exact beats close, close beats far; a bullet beats a click)."
+   },
+   {
+    "k": "Taking turns",
+    "now": true,
+    "what": "In every pool, a line is never said twice in a night until all its lines have been said; then they start again, in a new order."
+   },
+   {
+    "k": "Never under a scene",
+    "now": true,
+    "what": "Never under a result scene, the leaderboard, the twerk, the last round, the Comeback's montage, the standoff, the winner's moment: the screen's line waits until it's gone, then comes 0.9 s after."
+   }
+  ],
+  "lines": [
+   {
+    "id": "mc-choose-your-team-wisely-sit-next-to-some",
+    "line": "Choose your team wisely. Sit next to someone who actually went to school.",
+    "made": true,
+    "secs": 4.8,
+    "moment": "lobby",
+    "when": "The lobby, while teams join.",
+    "often": "About every 40 s, never two in a row the same.",
+    "t": "",
+    "status": "in the game",
+    "pool": "lobby"
+   },
+   {
+    "id": "mc-find-yourself-a-nerd-trust-me-you-ll-nee",
+    "line": "Find yourself a nerd. Trust me, you'll need one.",
+    "made": true,
+    "secs": 3.82,
+    "moment": "lobby",
+    "when": "The lobby, while teams join.",
+    "often": "About every 40 s, never two in a row the same.",
+    "t": "",
+    "status": "in the game",
+    "pool": "lobby"
+   },
+   {
+    "id": "mc-get-on-the-team-with-the-geek-looks-don",
+    "line": "Get on the team with the geek. Looks don't win quizzes.",
+    "made": true,
+    "secs": 4.54,
+    "moment": "lobby",
+    "when": "The lobby, while teams join.",
+    "often": "About every 40 s, never two in a row the same.",
+    "t": "",
+    "status": "in the game",
+    "pool": "lobby"
+   },
+   {
+    "id": "mc-don-t-forget-to-choose-your-team-name-ma",
+    "line": "Don't forget to choose your team name. Make it a good one.",
+    "made": true,
+    "secs": 4.13,
+    "moment": "lobby",
+    "when": "The lobby: a team still has its first name (Team A).",
+    "often": "Every third lobby line, while it's so.",
+    "t": "",
+    "status": "in the game",
+    "pool": "lobbyName"
+   },
+   {
+    "id": "mc-captains-be-ready-your-team-is-counting",
+    "line": "Captains, be ready. Your team is counting on you. Poor them.",
+    "made": true,
+    "secs": 5.38,
+    "moment": "lobby",
+    "when": "The lobby: every team has its captain.",
+    "often": "Every third lobby line, while it's so.",
+    "t": "",
+    "status": "in the game",
+    "pool": "lobbyCaptains"
+   },
+   {
+    "id": "mc-still-picking-teams-the-questions-aren-t",
+    "line": "Still picking teams? The questions aren't getting any easier.",
+    "made": true,
+    "secs": 3.86,
+    "moment": "lobby",
+    "when": "The lobby, while teams join.",
+    "often": "About every 40 s, never two in a row the same.",
+    "t": "",
+    "status": "in the game",
+    "pool": "lobby"
+   },
+   {
+    "id": "mc-grab-your-phone-and-join-a-team",
+    "line": "Grab your phone and join a team!",
+    "made": true,
+    "secs": 2.04,
+    "moment": "lobby",
+    "when": "The lobby, while teams join.",
+    "often": "About every 40 s, never two in a row the same.",
+    "t": "",
+    "status": "in the game",
+    "pool": "lobby"
+   },
+   {
+    "id": "mc-pick-your-mascot-it-might-be-the-only-th",
+    "line": "Pick your mascot. It might be the only thing you win tonight.",
+    "made": true,
+    "secs": 4.82,
+    "moment": "lobby",
+    "when": "The lobby, while teams join.",
+    "often": "About every 40 s, never two in a row the same.",
+    "t": "",
+    "status": "in the game",
+    "pool": "lobby"
+   },
+   {
+    "id": "mc-welcome-to-quiz-me-baby",
+    "line": "Welcome to Quiz Me, Baby!",
+    "made": true,
+    "secs": 4.01,
+    "moment": "first-open",
+    "when": "The night's first game opens (after the kick-off show).",
+    "often": "Once a night: one of 5, taking turns across nights.",
+    "t": "3 s, as the opening sting ends",
+    "status": "in the game",
+    "pool": "start"
+   },
+   {
+    "id": "mc-are-you-ready-to-quiz-me-baby",
+    "line": "Are you ready to Quiz Me, Baby?!",
+    "made": true,
+    "secs": 3.6,
+    "moment": "kickoff",
+    "when": "The kick-off show.",
+    "often": "Always.",
+    "t": "0.4 s",
+    "status": "in the game"
+   },
+   {
+    "id": "mc-welcome-welcome-welcome-phones-up-brains",
+    "line": "Welcome, welcome, welcome! Phones up, brains on, egos at the door.",
+    "made": true,
+    "secs": 7.46,
+    "moment": "first-open",
+    "when": "The night's first game opens (after the kick-off show).",
+    "often": "Once a night: one of 5, taking turns across nights.",
+    "t": "3 s, as the opening sting ends",
+    "status": "in the game",
+    "pool": "start"
+   },
+   {
+    "id": "mc-ladies-and-gentlemen-phones-charged-drin",
+    "line": "Ladies and gentlemen, phones charged, drinks poured? Let's quiz!",
+    "made": true,
+    "secs": 7.73,
+    "moment": "first-open",
+    "when": "The night's first game opens (after the kick-off show).",
+    "often": "Once a night: one of 5, taking turns across nights.",
+    "t": "3 s, as the opening sting ends",
+    "status": "in the game",
+    "pool": "start"
+   },
+   {
+    "id": "mc-friendships-may-end-tonight-that-s-fine",
+    "line": "Friendships may end tonight. That's fine. That's the game.",
+    "made": true,
+    "secs": 4.01,
+    "moment": "first-open",
+    "when": "The night's first game opens (after the kick-off show).",
+    "often": "Once a night: one of 5, taking turns across nights.",
+    "t": "3 s, as the opening sting ends",
+    "status": "in the game",
+    "pool": "start"
+   },
+   {
+    "id": "mc-i-ve-seen-the-questions-some-of-you-are",
+    "line": "I've seen the questions. Some of you are not ready.",
+    "made": true,
+    "secs": 3.94,
+    "moment": "first-open",
+    "when": "The night's first game opens (after the kick-off show).",
+    "often": "Once a night: one of 5, taking turns across nights.",
+    "t": "3 s, as the opening sting ends",
+    "status": "in the game",
+    "pool": "start"
+   },
+   {
+    "id": "mc-round-one",
+    "line": "Round one!",
+    "made": true,
+    "secs": 1.68,
+    "moment": "first-open",
+    "when": "Round one opens (spares from 15).",
+    "often": "Always.",
+    "t": "2.6 s, as the title lights",
+    "status": "in the game"
+   },
+   {
+    "id": "mc-round-two",
+    "line": "Round two!",
+    "made": true,
+    "secs": 1.82,
+    "moment": "first-open",
+    "when": "Round two opens (spares from 15).",
+    "often": "Always.",
+    "t": "2.6 s, as the title lights",
+    "status": "in the game"
+   },
+   {
+    "id": "mc-round-three",
+    "line": "Round three!",
+    "made": true,
+    "secs": 2.06,
+    "moment": "first-open",
+    "when": "Round three opens (spares from 15).",
+    "often": "Always.",
+    "t": "2.6 s, as the title lights",
+    "status": "in the game"
+   },
+   {
+    "id": "mc-round-four",
+    "line": "Round four!",
+    "made": true,
+    "secs": 1.92,
+    "moment": "first-open",
+    "when": "Round four opens (spares from 15).",
+    "often": "Always.",
+    "t": "2.6 s, as the title lights",
+    "status": "in the game"
+   },
+   {
+    "id": "mc-round-five",
+    "line": "Round five!",
+    "made": true,
+    "secs": 2.57,
+    "moment": "first-open",
+    "when": "Round five opens (spares from 15).",
+    "often": "Always.",
+    "t": "2.6 s, as the title lights",
+    "status": "in the game"
+   },
+   {
+    "id": "mc-round-six",
+    "line": "Round six!",
+    "made": true,
+    "secs": 2.23,
+    "moment": "first-open",
+    "when": "Round six opens (spares from 15).",
+    "often": "Always.",
+    "t": "2.6 s, as the title lights",
+    "status": "in the game"
+   },
+   {
+    "id": "mc-round-seven",
+    "line": "Round seven!",
+    "made": true,
+    "secs": 1.75,
+    "moment": "first-open",
+    "when": "Round seven opens (spares from 15).",
+    "often": "Always.",
+    "t": "2.6 s, as the title lights",
+    "status": "in the game"
+   },
+   {
+    "id": "mc-round-eight",
+    "line": "Round eight!",
+    "made": true,
+    "secs": 1.58,
+    "moment": "first-open",
+    "when": "Round eight opens (spares from 15).",
+    "often": "Always.",
+    "t": "2.6 s, as the title lights",
+    "status": "in the game"
+   },
+   {
+    "id": "mc-the-last-round",
+    "line": "The last round!",
+    "made": true,
+    "secs": 3.67,
+    "moment": "last-round",
+    "when": "The night's last game starts.",
+    "often": "Always.",
+    "t": "0.6 s after the bang (3.9 s)",
+    "status": "in the game",
+    "pool": "lastRound"
+   },
+   {
+    "id": "mc-yes-take-a-bow",
+    "line": "Yes! Take a bow!",
+    "made": true,
+    "secs": 2.66,
+    "moment": "right-answer",
+    "when": "A right answer (2 teams).",
+    "often": "Planned: every other answer (taking turns with silence); always on a lead change or 3 in a row. Today: every answer.",
+    "t": "2.9 s, after the stamp and the points' chime",
+    "status": "in the game; how often: to build",
+    "pool": "correct"
+   },
+   {
+    "id": "mc-correct-somebody-s-been-reading",
+    "line": "Correct! Somebody's been reading.",
+    "made": true,
+    "secs": 3.12,
+    "moment": "right-answer",
+    "when": "A right answer (2 teams).",
+    "often": "Planned: every other answer (taking turns with silence); always on a lead change or 3 in a row. Today: every answer.",
+    "t": "2.9 s, after the stamp and the points' chime",
+    "status": "in the game; how often: to build",
+    "pool": "correct"
+   },
+   {
+    "id": "mc-nailed-it-frame-that-answer",
+    "line": "Nailed it. Frame that answer.",
+    "made": true,
+    "secs": 2.5,
+    "moment": "right-answer",
+    "when": "A right answer (2 teams).",
+    "often": "Planned: every other answer (taking turns with silence); always on a lead change or 3 in a row. Today: every answer.",
+    "t": "2.9 s, after the stamp and the points' chime",
+    "status": "in the game; how often: to build",
+    "pool": "correct"
+   },
+   {
+    "id": "mc-ding-ding-ding",
+    "line": "Ding ding ding!",
+    "made": true,
+    "secs": 2.93,
+    "moment": "right-answer",
+    "when": "A right answer (2 teams).",
+    "often": "Planned: every other answer (taking turns with silence); always on a lead change or 3 in a row. Today: every answer.",
+    "t": "2.9 s, after the stamp and the points' chime",
+    "status": "in the game; how often: to build",
+    "pool": "correct"
+   },
+   {
+    "id": "mc-correct-mama-would-be-proud",
+    "line": "Correct! Mama would be proud.",
+    "made": true,
+    "secs": 2.9,
+    "moment": "right-answer",
+    "when": "A right answer (2 teams).",
+    "often": "Planned: every other answer (taking turns with silence); always on a lead change or 3 in a row. Today: every answer.",
+    "t": "2.9 s, after the stamp and the points' chime",
+    "status": "in the game; how often: to build",
+    "pool": "correct"
+   },
+   {
+    "id": "mc-that-s-the-one-smooth-very-smooth",
+    "line": "That's the one! Smooth. Very smooth.",
+    "made": true,
+    "secs": 3.79,
+    "moment": "right-answer",
+    "when": "A right answer (2 teams).",
+    "often": "Planned: every other answer (taking turns with silence); always on a lead change or 3 in a row. Today: every answer.",
+    "t": "2.9 s, after the stamp and the points' chime",
+    "status": "in the game; how often: to build",
+    "pool": "correct"
+   },
+   {
+    "id": "mc-oh-no-no-no-no",
+    "line": "Oh no. No, no, no.",
+    "made": true,
+    "secs": 4.18,
+    "moment": "wrong-steal",
+    "when": "A wrong answer (2 teams), no steal.",
+    "often": "Planned: every other answer (as right). 1 in 4 becomes a roast.",
+    "t": "1.9 s, after the stamp",
+    "status": "in the game; how often: to build",
+    "pool": "wrong"
+   },
+   {
+    "id": "mc-wrong-but-said-with-such-confidence",
+    "line": "Wrong! But said with such confidence.",
+    "made": true,
+    "secs": 4.01,
+    "moment": "wrong-steal",
+    "when": "A wrong answer (2 teams), no steal.",
+    "often": "Planned: every other answer (as right). 1 in 4 becomes a roast.",
+    "t": "1.9 s, after the stamp",
+    "status": "in the game; how often: to build",
+    "pool": "wrong"
+   },
+   {
+    "id": "mc-that-s-a-choice",
+    "line": "That's… a choice.",
+    "made": true,
+    "secs": 2.81,
+    "moment": "wrong-steal",
+    "when": "A wrong answer (2 teams), no steal.",
+    "often": "Planned: every other answer (as right). 1 in 4 becomes a roast.",
+    "t": "1.9 s, after the stamp",
+    "status": "in the game; how often: to build",
+    "pool": "wrong"
+   },
+   {
+    "id": "mc-incorrect-somebody-s-teacher-is-crying-s",
+    "line": "Incorrect. Somebody's teacher is crying somewhere.",
+    "made": true,
+    "secs": 5.21,
+    "moment": "wrong-steal",
+    "when": "A wrong answer (2 teams), no steal.",
+    "often": "Planned: every other answer (as right). 1 in 4 becomes a roast.",
+    "t": "1.9 s, after the stamp",
+    "status": "in the game; how often: to build",
+    "pool": "wrong"
+   },
+   {
+    "id": "mc-not-quite-not-even-the-same-continent",
+    "line": "Not quite. Not even the same continent.",
+    "made": true,
+    "secs": 4.13,
+    "moment": "minigame-reveal",
+    "when": "Drop the Pin or Guess the Flag: a guess on the wrong continent.",
+    "often": "Takes turns with the line above (the Pin); the Flag: 1 wrong in 3.",
+    "t": "0.9 s",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-wrong-you-need-to-go-back-to-school",
+    "line": "Wrong! You need to go back to school.",
+    "made": true,
+    "secs": 3.96,
+    "moment": "wrong-steal",
+    "when": "A wrong answer (2 teams), no steal.",
+    "often": "Planned: every other answer (as right). 1 in 4 becomes a roast.",
+    "t": "1.9 s, after the stamp",
+    "status": "in the game; how often: to build",
+    "pool": "wrong"
+   },
+   {
+    "id": "mc-hmm-no-hard-no",
+    "line": "Hmm. No. Hard no.",
+    "made": true,
+    "secs": 3.12,
+    "moment": "wrong-steal",
+    "when": "A wrong answer (2 teams), no steal.",
+    "often": "Planned: every other answer (as right). 1 in 4 becomes a roast.",
+    "t": "1.9 s, after the stamp",
+    "status": "in the game; how often: to build",
+    "pool": "wrong"
+   },
+   {
+    "id": "mc-ten-seconds",
+    "line": "Ten seconds!",
+    "made": true,
+    "secs": 0.86,
+    "moment": "clock",
+    "when": "Ten seconds left.",
+    "often": "Once a question, only when a team hasn't answered yet; the first tick waits for it.",
+    "t": "at 10 s left",
+    "status": "in the game",
+    "pool": "ten"
+   },
+   {
+    "id": "mc-time-the-clock-waits-for-no-one-especial",
+    "line": "Time! The clock waits for no one. Especially not you.",
+    "made": true,
+    "secs": 5.3,
+    "moment": "timeup",
+    "when": "Time's up, nobody answered.",
+    "often": "Always (it's rare).",
+    "t": "1.8 s",
+    "status": "in the game",
+    "pool": "timeup"
+   },
+   {
+    "id": "mc-too-slow",
+    "line": "Too slow!",
+    "made": true,
+    "secs": 1.66,
+    "moment": "timeup",
+    "when": "Time's up, nobody answered.",
+    "often": "Always (it's rare).",
+    "t": "1.8 s",
+    "status": "in the game",
+    "pool": "timeup"
+   },
+   {
+    "id": "mc-time-s-up-somewhere-a-snail-is-laughing",
+    "line": "Time's up.",
+    "made": true,
+    "secs": 0.94,
+    "moment": "timeup",
+    "when": "Time's up, nobody answered.",
+    "often": "Always (it's rare).",
+    "t": "1.8 s",
+    "status": "in the game",
+    "pool": "timeup"
+   },
+   {
+    "id": "mc-nobody-not-one-the-question-wins",
+    "line": "Nobody. Not one. The question wins.",
+    "made": true,
+    "secs": 3.96,
+    "moment": "wrong-nobody",
+    "when": "Nobody right (a reveal).",
+    "often": "4 in 10 (2 teams), 1 in 2 (3 to 8).",
+    "t": "3 s, after the tumbleweed",
+    "status": "in the game",
+    "pool": "nobody"
+   },
+   {
+    "id": "mc-nobody-got-it-everybody-loses-wonderful",
+    "line": "Nobody got it! Everybody loses! Wonderful!",
+    "made": true,
+    "secs": 5.59,
+    "moment": "wrong-nobody",
+    "when": "Nobody right (a reveal).",
+    "often": "4 in 10 (2 teams), 1 in 2 (3 to 8).",
+    "t": "3 s, after the tumbleweed",
+    "status": "in the game",
+    "pool": "nobody"
+   },
+   {
+    "id": "mc-wow-total-silence-beautiful",
+    "line": "Wow. Total silence.",
+    "made": true,
+    "secs": 2.62,
+    "moment": "wrong-nobody",
+    "when": "Nobody right (a reveal).",
+    "often": "4 in 10 (2 teams), 1 in 2 (3 to 8).",
+    "t": "3 s, after the tumbleweed",
+    "status": "in the game",
+    "pool": "nobody"
+   },
+   {
+    "id": "mc-everybody-got-it-look-at-you-all-geniuse",
+    "line": "Everybody got it! Look at you, all geniuses tonight.",
+    "made": true,
+    "secs": 5.47,
+    "moment": "minigame-reveal",
+    "when": "Everybody right (a reveal).",
+    "often": "4 in 10 (2 teams), always (3 to 8).",
+    "t": "3 s, after the confetti",
+    "status": "in the game",
+    "pool": "everybody"
+   },
+   {
+    "id": "mc-too-easy-the-next-one-s-going-to-hurt",
+    "line": "Too easy. The next one's going to hurt.",
+    "made": true,
+    "secs": 3.77,
+    "moment": "minigame-reveal",
+    "when": "Everybody right (a reveal).",
+    "often": "4 in 10 (2 teams), always (3 to 8).",
+    "t": "3 s, after the confetti",
+    "status": "in the game",
+    "pool": "everybody"
+   },
+   {
+    "id": "mc-steal-time",
+    "line": "Steal time!",
+    "made": true,
+    "secs": 2.28,
+    "moment": "wrong-steal",
+    "when": "A wrong answer opens a steal (2 teams, a host).",
+    "often": "Always; the wrong line is left out.",
+    "t": "1.9 s",
+    "status": "in the game",
+    "pool": "steal"
+   },
+   {
+    "id": "mc-the-door-is-open-walk-right-in",
+    "line": "The door is open. Walk right in!",
+    "made": true,
+    "secs": 3.48,
+    "moment": "wrong-steal",
+    "when": "A wrong answer opens a steal (2 teams, a host).",
+    "often": "Always; the wrong line is left out.",
+    "t": "1.9 s",
+    "status": "in the game",
+    "pool": "steal"
+   },
+   {
+    "id": "mc-stolen-daylight-robbery",
+    "line": "Stolen! Daylight robbery!",
+    "made": true,
+    "secs": 3.96,
+    "moment": "steal-result",
+    "when": "The steal is right.",
+    "often": "Always.",
+    "t": "3.7 s, after the thief",
+    "status": "in the game",
+    "pool": "stolen"
+   },
+   {
+    "id": "mc-thief-brilliant-brilliant-thief",
+    "line": "Thief! Brilliant, brilliant thief.",
+    "made": true,
+    "secs": 4.06,
+    "moment": "steal-result",
+    "when": "The steal is right.",
+    "often": "Always.",
+    "t": "3.7 s, after the thief",
+    "status": "in the game",
+    "pool": "stolen"
+   },
+   {
+    "id": "mc-missed-the-steal-the-point-floats-away-i",
+    "line": "Missed the steal. The point floats away into the night.",
+    "made": true,
+    "secs": 5.26,
+    "moment": "steal-result",
+    "when": "The steal is missed.",
+    "often": "Always.",
+    "t": "1.9 s",
+    "status": "in the game",
+    "pool": "nosteal"
+   },
+   {
+    "id": "mc-plot-twist-new-leaders",
+    "line": "Plot twist! New leaders!",
+    "made": true,
+    "secs": 2.86,
+    "moment": "lead-change",
+    "when": "A new leader, as points are won.",
+    "often": "Always (never on an opening, a leaderboard or the final).",
+    "t": "after the banner's whoosh",
+    "status": "in the game",
+    "pool": "lead"
+   },
+   {
+    "id": "mc-oh-the-tables-have-turned",
+    "line": "Oh, the tables have turned!",
+    "made": true,
+    "secs": 2.74,
+    "moment": "lead-change",
+    "when": "A new leader, as points are won.",
+    "often": "Always (never on an opening, a leaderboard or the final).",
+    "t": "after the banner's whoosh",
+    "status": "in the game",
+    "pool": "lead"
+   },
+   {
+    "id": "mc-it-s-tight-nobody-breathe",
+    "line": "It's tight! Nobody breathe.",
+    "made": true,
+    "secs": 3.62,
+    "moment": "round-score",
+    "when": "A round ends 1 point apart (2 teams).",
+    "often": "Always.",
+    "t": "0.9 s",
+    "status": "in the game",
+    "pool": "close"
+   },
+   {
+    "id": "mc-neck-and-neck-my-heart-can-t-take-this",
+    "line": "Neck and neck! My heart can't take this.",
+    "made": true,
+    "secs": 3.7,
+    "moment": "round-score",
+    "when": "A round ends 1 point apart (2 teams).",
+    "often": "Always.",
+    "t": "0.9 s",
+    "status": "in the game",
+    "pool": "close"
+   },
+   {
+    "id": "mc-tied-it-s-anybody-s-night",
+    "line": "Tied! It's anybody's night.",
+    "made": true,
+    "secs": 3.41,
+    "moment": "round-score",
+    "when": "A round ends tied (2 teams).",
+    "often": "Always.",
+    "t": "0.9 s",
+    "status": "in the game",
+    "pool": "level"
+   },
+   {
+    "id": "mc-that-s-not-a-gap-that-s-a-canyon",
+    "line": "That's not a gap. That's a canyon.",
+    "made": true,
+    "secs": 3.29,
+    "moment": "round-score",
+    "when": "A round ends 5 or more apart (2 teams).",
+    "often": "Always.",
+    "t": "0.9 s",
+    "status": "in the game",
+    "pool": "big"
+   },
+   {
+    "id": "mc-that-s-a-massacre",
+    "line": "That's a massacre!",
+    "made": true,
+    "secs": 1.61,
+    "moment": "game-result",
+    "when": "A mini-game won by a mile (the loser got nothing, or lost by 3+).",
+    "often": "Always, after the result scene.",
+    "t": "0.9 s after the scene",
+    "status": "in the game",
+    "pool": "massacre"
+   },
+   {
+    "id": "mc-game-over-did-that-hurt-it-looked-like-i",
+    "line": "Game over. Did that hurt? It looked like it hurt.",
+    "made": true,
+    "secs": 4.58,
+    "moment": "game-result",
+    "when": "A mini-game won, not a massacre.",
+    "often": "Always, after the result scene.",
+    "t": "0.9 s after the scene",
+    "status": "in the game",
+    "pool": "miniwin"
+   },
+   {
+    "id": "mc-tied-points-for-everyone-glory-for-nobod",
+    "line": "Tied! Points for everyone, glory for nobody.",
+    "made": true,
+    "secs": 4.22,
+    "moment": "game-result",
+    "when": "A mini-game tied.",
+    "often": "Always, after the result scene.",
+    "t": "0.9 s after the scene",
+    "status": "in the game",
+    "pool": "minitie"
+   },
+   {
+    "id": "mc-last-place-somebody-bring-them-a-tissue",
+    "line": "Last place. Somebody bring them a tissue.",
+    "made": true,
+    "secs": 3.58,
+    "moment": "leaderboard",
+    "when": "The leaderboard: last place (not when every team is tied).",
+    "often": "Every leaderboard (3 in 4 with 3+ teams).",
+    "t": "4.3 s, after the crown lands",
+    "status": "in the game",
+    "pool": "lastPlace"
+   },
+   {
+    "id": "mc-at-the-bottom-of-the-table-enjoying-the",
+    "line": "At the bottom of the table, enjoying the view.",
+    "made": true,
+    "secs": 3.34,
+    "moment": "leaderboard",
+    "when": "The leaderboard: last place (not when every team is tied).",
+    "often": "Every leaderboard (3 in 4 with 3+ teams).",
+    "t": "4.3 s, after the crown lands",
+    "status": "in the game",
+    "pool": "lastPlace"
+   },
+   {
+    "id": "mc-don-t-look-at-the-scores-seriously-don-t",
+    "line": "Don't look at the scores. Seriously, don't.",
+    "made": true,
+    "secs": 3.94,
+    "moment": "leaderboard",
+    "when": "The leaderboard: last place (not when every team is tied).",
+    "often": "Every leaderboard (3 in 4 with 3+ teams).",
+    "t": "4.3 s, after the crown lands",
+    "status": "in the game",
+    "pool": "lastPlace"
+   },
+   {
+    "id": "mc-last-place-but-first-place-in-our-hearts",
+    "line": "Last place… but first place in our hearts. Not really.",
+    "made": true,
+    "secs": 5.11,
+    "moment": "leaderboard",
+    "when": "The leaderboard: last place (not when every team is tied).",
+    "often": "Every leaderboard (3 in 4 with 3+ teams).",
+    "t": "4.3 s, after the crown lands",
+    "status": "in the game",
+    "pool": "lastPlace"
+   },
+   {
+    "id": "mc-some-teams-are-climbing-some-teams-are-j",
+    "line": "Some teams are climbing. Some teams are just… there.",
+    "made": true,
+    "secs": 4.9,
+    "moment": "leaderboard",
+    "when": "The leaderboard, 3+ teams.",
+    "often": "1 in 4 leaderboards, in place of a last-place line.",
+    "t": "4.3 s",
+    "status": "in the game",
+    "pool": "lastPlaceMany"
+   },
+   {
+    "id": "mc-sudden-death-one-question-one-winner-one",
+    "line": "Sudden death! One question. One winner. One very sad team.",
+    "made": true,
+    "secs": 7.56,
+    "moment": "sudden-death",
+    "when": "Sudden death.",
+    "often": "Always, after the standoff.",
+    "t": "after the standoff",
+    "status": "in the game",
+    "pool": "sudden"
+   },
+   {
+    "id": "mc-tied-first-right-answer-wins-it-all-no-p",
+    "line": "Tied! First right answer wins it all. No pressure. All the pressure.",
+    "made": true,
+    "secs": 8.78,
+    "moment": "sudden-death",
+    "when": "Sudden death.",
+    "often": "Always, after the standoff.",
+    "t": "after the standoff",
+    "status": "in the game",
+    "pool": "sudden"
+   },
+   {
+    "id": "mc-champions-unbearable-champions",
+    "line": "We have a new champion!",
+    "made": true,
+    "secs": 3.77,
+    "moment": "winner",
+    "when": "The winner of the night.",
+    "often": "Always.",
+    "t": "after the winner's moment",
+    "status": "in the game",
+    "pool": "final"
+   },
+   {
+    "id": "mc-congratulations-you-proud-geek",
+    "line": "Congratulations! You proud geek!",
+    "made": true,
+    "secs": 4.39,
+    "moment": "winner",
+    "when": "The winner of the night.",
+    "often": "Always.",
+    "t": "after the winner's moment",
+    "status": "in the game",
+    "pool": "final"
+   },
+   {
+    "id": "mc-victory-somebody-tell-the-neighbours",
+    "line": "Victory! Somebody tell the neighbours.",
+    "made": true,
+    "secs": 4.03,
+    "moment": "winner",
+    "when": "The winner of the night.",
+    "often": "Always.",
+    "t": "after the winner's moment",
+    "status": "in the game",
+    "pool": "final"
+   },
+   {
+    "id": "mc-a-draw-everybody-wins-nobody-wins",
+    "line": "A draw! Everybody wins! Nobody wins!",
+    "made": true,
+    "secs": 5.81,
+    "moment": "winner",
+    "when": "The night ends tied.",
+    "often": "Always.",
+    "t": "after the winner's moment",
+    "status": "in the game",
+    "pool": "finaltie"
+   },
+   {
+    "id": "mc-you-were-great-not-good-enough-but-great",
+    "line": "You were great. Not good enough, but great.",
+    "made": true,
+    "secs": 4.1,
+    "moment": "winner",
+    "when": "To the losing teams.",
+    "often": "Always, after the winner's line.",
+    "t": "",
+    "status": "in the game",
+    "pool": "losers"
+   },
+   {
+    "id": "mc-thank-you-for-playing-quiz-me-baby-good",
+    "line": "Thank you for playing Quiz Me, Baby! Good night!",
+    "made": true,
+    "secs": 3.74,
+    "moment": "end-of-night",
+    "when": "The end of the night.",
+    "often": "Always, last.",
+    "t": "",
+    "status": "in the game",
+    "pool": "goodnight"
+   },
+   {
+    "id": "mc-oh-that-s-embarrassing",
+    "line": "Oh, that's embarrassing.",
+    "made": true,
+    "secs": 2.33,
+    "moment": "wrong-steal",
+    "when": "In place of a wrong line, 1 in 4.",
+    "often": "Never twice in a row; the rimshot follows.",
+    "t": "1.9 s",
+    "status": "in the game",
+    "pool": "roast"
+   },
+   {
+    "id": "mc-somebody-call-their-parents",
+    "line": "Somebody call their parents.",
+    "made": true,
+    "secs": 2.28,
+    "moment": "wrong-steal",
+    "when": "In place of a wrong line, 1 in 4.",
+    "often": "Never twice in a row; the rimshot follows.",
+    "t": "1.9 s",
+    "status": "in the game",
+    "pool": "roast"
+   },
+   {
+    "id": "mc-i-m-not-angry-i-m-just-disappointed",
+    "line": "I'm not angry. I'm just disappointed.",
+    "made": true,
+    "secs": 4.03,
+    "moment": "wrong-steal",
+    "when": "In place of a wrong line, 1 in 4.",
+    "often": "Never twice in a row; the rimshot follows.",
+    "t": "1.9 s",
+    "status": "in the game",
+    "pool": "roast"
+   },
+   {
+    "id": "mc-who-taught-you-that-get-a-refund",
+    "line": "Who taught you that? Get a refund.",
+    "made": true,
+    "secs": 3.17,
+    "moment": "wrong-steal",
+    "when": "In place of a wrong line, 1 in 4.",
+    "often": "Never twice in a row; the rimshot follows.",
+    "t": "1.9 s",
+    "status": "in the game",
+    "pool": "roast"
+   },
+   {
+    "id": "mc-that-answer-should-be-illegal",
+    "line": "That answer should be illegal.",
+    "made": true,
+    "secs": 2.45,
+    "moment": "wrong-steal",
+    "when": "In place of a wrong line, 1 in 4.",
+    "often": "Never twice in a row; the rimshot follows.",
+    "t": "1.9 s",
+    "status": "in the game",
+    "pool": "roast"
+   },
+   {
+    "id": "mc-pressure-can-you-feel-it",
+    "line": "Pressure! Can you feel it?",
+    "made": true,
+    "secs": 3.77,
+    "moment": "question",
+    "when": "A big question: a steal's clock, a doubled question, sudden death's question.",
+    "often": "Filler; only then.",
+    "t": "0.9 s",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-let-s-go",
+    "line": "Let's go!",
+    "made": true,
+    "secs": 1.97,
+    "moment": "kickoff",
+    "when": "The kick-off show.",
+    "often": "Always.",
+    "t": "4.55 s, as the sign lands",
+    "status": "in the game",
+    "pool": "go"
+   },
+   {
+    "id": "mc-guess-the-flag",
+    "line": "Guess the Flag!",
+    "made": true,
+    "secs": 1.78,
+    "moment": "game-intro",
+    "when": "Guess the Flag opens, as its curtains part.",
+    "often": "Always, once a game.",
+    "t": "2.6 s, as the title lights",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-closest-to-wins",
+    "line": "Closest To Wins!",
+    "made": true,
+    "secs": 2.16,
+    "moment": "game-intro",
+    "when": "Closest To Wins opens, as its curtains part.",
+    "often": "Always, once a game.",
+    "t": "2.6 s, as the title lights",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-the-auction",
+    "line": "The Auction!",
+    "made": true,
+    "secs": 2.14,
+    "moment": "game-intro",
+    "when": "The Auction opens, as its curtains part.",
+    "often": "Always, once a game.",
+    "t": "2.6 s, as the title lights",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-what-do-you-see",
+    "line": "What Do You See?",
+    "made": true,
+    "secs": 0.96,
+    "moment": "game-intro",
+    "when": "What Do You See? opens, as its curtains part.",
+    "often": "Always, once a game.",
+    "t": "2.6 s, as the title lights",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-russian-roulette",
+    "line": "Russian Roulette!",
+    "made": true,
+    "secs": 2.4,
+    "moment": "game-intro",
+    "when": "Russian Roulette opens, as its curtains part.",
+    "often": "Always, once a game.",
+    "t": "2.6 s, as the title lights",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-battle-of-the-captains",
+    "line": "Battle of the Captains!",
+    "made": true,
+    "secs": 2.83,
+    "moment": "game-intro",
+    "when": "Battle of the Captains opens, as its curtains part.",
+    "often": "Always, once a game.",
+    "t": "2.6 s, as the title lights",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-secret-stakes",
+    "line": "Secret Stakes!",
+    "made": true,
+    "secs": 1.42,
+    "moment": "game-intro",
+    "when": "Secret Stakes opens, as its curtains part.",
+    "often": "Always, once a game.",
+    "t": "2.6 s, as the title lights",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-don-t-say-the-same-as-me",
+    "line": "Don't Say the Same as Me!",
+    "made": true,
+    "secs": 2.11,
+    "moment": "game-intro",
+    "when": "Don't Say the Same as Me opens, as its curtains part.",
+    "often": "Always, once a game.",
+    "t": "2.6 s, as the title lights",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-guess-the-map",
+    "line": "Guess the Map!",
+    "made": true,
+    "secs": 2.33,
+    "moment": "game-intro",
+    "when": "Guess the Map opens, as its curtains part.",
+    "often": "Always, once a game.",
+    "t": "2.6 s, as the title lights",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-drop-the-pin",
+    "line": "Drop the Pin!",
+    "made": true,
+    "secs": 2.93,
+    "moment": "game-intro",
+    "when": "Drop the Pin opens, as its curtains part.",
+    "often": "Always, once a game.",
+    "t": "2.6 s, as the title lights",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-guess-the-airport",
+    "line": "Guess the Airport!",
+    "made": true,
+    "secs": 1.68,
+    "moment": "game-intro",
+    "when": "Guess the Airport opens, as its curtains part.",
+    "often": "Always, once a game.",
+    "t": "2.6 s, as the title lights",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-majority-rules",
+    "line": "Majority Rules!",
+    "made": true,
+    "secs": 2.06,
+    "moment": "game-intro",
+    "when": "Majority Rules opens, as its curtains part.",
+    "often": "Always, once a game.",
+    "t": "2.6 s, as the title lights",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-guess-the-cocktail-or-dish",
+    "line": "Guess the Cocktail or Dish!",
+    "made": true,
+    "secs": 2.81,
+    "moment": "game-intro",
+    "when": "Guess the Cocktail or Dish opens, as its curtains part.",
+    "often": "Always, once a game.",
+    "t": "2.6 s, as the title lights",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-fool-me-twice",
+    "line": "Fool Me Twice!",
+    "made": true,
+    "secs": 1.58,
+    "moment": "game-intro",
+    "when": "Fool Me Twice opens, as its curtains part.",
+    "often": "Always, once a game.",
+    "t": "2.6 s, as the title lights",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-the-comeback",
+    "line": "The Comeback!",
+    "made": true,
+    "secs": 1.63,
+    "moment": "game-intro",
+    "when": "The Comeback opens, as its curtains part.",
+    "often": "Always, once a game.",
+    "t": "2.6 s, as the title lights",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-the-losers-pick",
+    "line": "Losers, pick your next game!",
+    "made": true,
+    "secs": 2.45,
+    "moment": "game-intro",
+    "when": "The losers pick opens, as its curtains part.",
+    "often": "Always, once a game.",
+    "t": "2.6 s, as the title lights",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-which-flag-is-this",
+    "line": "Which flag is this?",
+    "made": true,
+    "secs": 1.82,
+    "moment": "minigame-question",
+    "when": "Guess the Flag: the game's first flag goes up.",
+    "often": "Once a game.",
+    "t": "0.9 s",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-what-does-this-map-show",
+    "line": "What does this map show?",
+    "made": true,
+    "secs": 1.58,
+    "moment": "minigame-question",
+    "when": "Guess the Map: the first map goes up.",
+    "often": "Once a game; takes turns with \"Who paid attention in geography?\" (one game this one, the next game the other).",
+    "t": "0.9 s",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-where-in-the-world-is-this-drop-your-pin",
+    "line": "Where in the world is this? Drop your pin!",
+    "made": true,
+    "secs": 3.02,
+    "moment": "minigame-question",
+    "when": "Drop the Pin: the first photo goes up.",
+    "often": "Once a game.",
+    "t": "0.9 s",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-which-airport-is-this-board-from",
+    "line": "Which airport is this board from?",
+    "made": true,
+    "secs": 2.45,
+    "moment": "minigame-question",
+    "when": "Guess the Airport: the first board goes up.",
+    "often": "Once a game; takes turns with \"Departures! Where are we flying tonight?\".",
+    "t": "after the board's flaps settle",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-who-is-this",
+    "line": "Who is this?",
+    "made": true,
+    "secs": 0.98,
+    "moment": "minigame-question",
+    "when": "What Do You See?: the first face.",
+    "often": "Once a game; if the first picture is a face.",
+    "t": "0.9 s",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-which-logo-is-this",
+    "line": "Which logo is this?",
+    "made": true,
+    "secs": 1.61,
+    "moment": "minigame-question",
+    "when": "What Do You See?: the first logo.",
+    "often": "Once a game; if the first picture is a logo.",
+    "t": "0.9 s",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-what-are-we-looking-at",
+    "line": "What are we looking at?",
+    "made": true,
+    "secs": 1.63,
+    "moment": "minigame-question",
+    "when": "What Do You See?: the first close-up.",
+    "often": "Once a game; if the first picture is a close-up.",
+    "t": "0.9 s",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-which-cocktail-is-this",
+    "line": "Which cocktail is this?",
+    "made": true,
+    "secs": 1.46,
+    "moment": "minigame-question",
+    "when": "Cocktail or Dish: the first cocktail.",
+    "often": "Once a game; takes turns with \"I hope you ate before this.\" when the first is a dish.",
+    "t": "0.9 s",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-which-dish-is-this",
+    "line": "Which dish is this?",
+    "made": true,
+    "secs": 1.44,
+    "moment": "minigame-question",
+    "when": "Cocktail or Dish: the first dish.",
+    "often": "Once a game; takes turns with \"I hope you ate before this.\".",
+    "t": "0.9 s",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-closest-guess-wins",
+    "line": "Closest guess wins!",
+    "made": true,
+    "secs": 1.66,
+    "moment": "minigame-question",
+    "when": "Closest To Wins: the first question.",
+    "often": "Once a game.",
+    "t": "0.9 s",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-how-many-can-you-name-place-your-bids",
+    "line": "How many can you name? Place your bids!",
+    "made": true,
+    "secs": 3.43,
+    "moment": "auction",
+    "when": "The Auction: the first question.",
+    "often": "Once a game.",
+    "t": "0.9 s",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-say-something-nobody-else-will",
+    "line": "Say something nobody else will!",
+    "made": true,
+    "secs": 2.69,
+    "moment": "minigame-question",
+    "when": "Don't Say the Same as Me: the first question.",
+    "often": "Once a game.",
+    "t": "0.9 s",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-pick-what-most-people-will-pick",
+    "line": "Pick what most people will pick!",
+    "made": true,
+    "secs": 2.14,
+    "moment": "minigame-question",
+    "when": "Majority Rules: the first question.",
+    "often": "Once a game.",
+    "t": "0.9 s",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-write-a-lie-good-enough-to-fool-them",
+    "line": "Write a lie good enough to fool them!",
+    "made": true,
+    "secs": 2.93,
+    "moment": "fool",
+    "when": "Fool Me Twice: the first fact goes up for the lies.",
+    "often": "Once a game.",
+    "t": "0.9 s",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-which-one-is-the-truth",
+    "line": "Which one is the truth?",
+    "made": true,
+    "secs": 2.71,
+    "moment": "fool",
+    "when": "Fool Me Twice: the first list of answers.",
+    "often": "Once a game.",
+    "t": "0.9 s",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-acronyms",
+    "line": "Acronyms!",
+    "made": true,
+    "secs": 1.56,
+    "moment": "first-open",
+    "when": "A round of questions opens with this theme: Acronyms.",
+    "often": "Always, straight after its round number (as one phrase).",
+    "t": "0.3 s after \"Round N!\" ends",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-art-books",
+    "line": "Art & Books!",
+    "made": true,
+    "secs": 2.16,
+    "moment": "first-open",
+    "when": "A round of questions opens with this theme: Art & Books.",
+    "often": "Always, straight after its round number (as one phrase).",
+    "t": "0.3 s after \"Round N!\" ends",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-celebrities",
+    "line": "Celebrities!",
+    "made": true,
+    "secs": 1.37,
+    "moment": "first-open",
+    "when": "A round of questions opens with this theme: Celebrities.",
+    "often": "Always, straight after its round number (as one phrase).",
+    "t": "0.3 s after \"Round N!\" ends",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-disney-pixar",
+    "line": "Disney & Pixar!",
+    "made": true,
+    "secs": 2.11,
+    "moment": "first-open",
+    "when": "A round of questions opens with this theme: Disney & Pixar.",
+    "often": "Always, straight after its round number (as one phrase).",
+    "t": "0.3 s after \"Round N!\" ends",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-food-drink",
+    "line": "Food & Drink!",
+    "made": true,
+    "secs": 1.97,
+    "moment": "first-open",
+    "when": "A round of questions opens with this theme: Food & Drink.",
+    "often": "Always, straight after its round number (as one phrase).",
+    "t": "0.3 s after \"Round N!\" ends",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-friends",
+    "line": "Friends!",
+    "made": true,
+    "secs": 1.51,
+    "moment": "first-open",
+    "when": "A round of questions opens with this theme: Friends.",
+    "often": "Always, straight after its round number (as one phrase).",
+    "t": "0.3 s after \"Round N!\" ends",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-geek-gamer",
+    "line": "Geek & Gamer!",
+    "made": true,
+    "secs": 1.51,
+    "moment": "first-open",
+    "when": "A round of questions opens with this theme: Geek & Gamer.",
+    "often": "Always, straight after its round number (as one phrase).",
+    "t": "0.3 s after \"Round N!\" ends",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-geography",
+    "line": "Geography!",
+    "made": true,
+    "secs": 2.16,
+    "moment": "first-open",
+    "when": "A round of questions opens with this theme: Geography.",
+    "often": "Always, straight after its round number (as one phrase).",
+    "t": "0.3 s after \"Round N!\" ends",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-history",
+    "line": "History!",
+    "made": true,
+    "secs": 0.98,
+    "moment": "first-open",
+    "when": "A round of questions opens with this theme: History.",
+    "often": "Always, straight after its round number (as one phrase).",
+    "t": "0.3 s after \"Round N!\" ends",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-internet-memes",
+    "line": "Internet & Memes!",
+    "made": true,
+    "secs": 3.0,
+    "moment": "first-open",
+    "when": "A round of questions opens with this theme: Internet & Memes.",
+    "often": "Always, straight after its round number (as one phrase).",
+    "t": "0.3 s after \"Round N!\" ends",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-know-the-host",
+    "line": "Know the Host!",
+    "made": true,
+    "secs": 1.37,
+    "moment": "first-open",
+    "when": "A round of questions opens with this theme: Know the Host.",
+    "often": "Always, straight after its round number (as one phrase).",
+    "t": "0.3 s after \"Round N!\" ends",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-lebanon",
+    "line": "Lebanon!",
+    "made": true,
+    "secs": 1.92,
+    "moment": "first-open",
+    "when": "A round of questions opens with this theme: Lebanon.",
+    "often": "Always, straight after its round number (as one phrase).",
+    "t": "0.3 s after \"Round N!\" ends",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-movies",
+    "line": "Movies!",
+    "made": true,
+    "secs": 1.9,
+    "moment": "first-open",
+    "when": "A round of questions opens with this theme: Movies.",
+    "often": "Always, straight after its round number (as one phrase).",
+    "t": "0.3 s after \"Round N!\" ends",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-music",
+    "line": "Music!",
+    "made": true,
+    "secs": 2.3,
+    "moment": "first-open",
+    "when": "A round of questions opens with this theme: Music.",
+    "often": "Always, straight after its round number (as one phrase).",
+    "t": "0.3 s after \"Round N!\" ends",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-mythology-folklore",
+    "line": "Mythology & Folklore!",
+    "made": true,
+    "secs": 3.22,
+    "moment": "first-open",
+    "when": "A round of questions opens with this theme: Mythology & Folklore.",
+    "often": "Always, straight after its round number (as one phrase).",
+    "t": "0.3 s after \"Round N!\" ends",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-nature",
+    "line": "Nature!",
+    "made": true,
+    "secs": 2.5,
+    "moment": "first-open",
+    "when": "A round of questions opens with this theme: Nature.",
+    "often": "Always, straight after its round number (as one phrase).",
+    "t": "0.3 s after \"Round N!\" ends",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-rave-culture",
+    "line": "Rave Culture!",
+    "made": true,
+    "secs": 2.83,
+    "moment": "first-open",
+    "when": "A round of questions opens with this theme: Rave Culture.",
+    "often": "Always, straight after its round number (as one phrase).",
+    "t": "0.3 s after \"Round N!\" ends",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-science",
+    "line": "Science!",
+    "made": true,
+    "secs": 1.78,
+    "moment": "first-open",
+    "when": "A round of questions opens with this theme: Science.",
+    "often": "Always, straight after its round number (as one phrase).",
+    "t": "0.3 s after \"Round N!\" ends",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-sexy-time",
+    "line": "Sexy Time!",
+    "made": true,
+    "secs": 2.33,
+    "moment": "first-open",
+    "when": "A round of questions opens with this theme: Sexy Time.",
+    "often": "Always, straight after its round number (as one phrase).",
+    "t": "0.3 s after \"Round N!\" ends",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-sports",
+    "line": "Sports!",
+    "made": true,
+    "secs": 1.8,
+    "moment": "first-open",
+    "when": "A round of questions opens with this theme: Sports.",
+    "often": "Always, straight after its round number (as one phrase).",
+    "t": "0.3 s after \"Round N!\" ends",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-tech-business",
+    "line": "Tech & Business!",
+    "made": true,
+    "secs": 2.09,
+    "moment": "first-open",
+    "when": "A round of questions opens with this theme: Tech & Business.",
+    "often": "Always, straight after its round number (as one phrase).",
+    "t": "0.3 s after \"Round N!\" ends",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-tv-series",
+    "line": "TV Series!",
+    "made": true,
+    "secs": 2.64,
+    "moment": "first-open",
+    "when": "A round of questions opens with this theme: TV Series.",
+    "often": "Always, straight after its round number (as one phrase).",
+    "t": "0.3 s after \"Round N!\" ends",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-90s-kids",
+    "line": "90s Kids!",
+    "made": true,
+    "secs": 2.04,
+    "moment": "first-open",
+    "when": "A round of questions opens with this theme: 90s Kids.",
+    "often": "Always, straight after its round number (as one phrase).",
+    "t": "0.3 s after \"Round N!\" ends",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-general-knowledge",
+    "line": "General Knowledge!",
+    "made": true,
+    "secs": 3.05,
+    "moment": "first-open",
+    "when": "A round of questions opens with this theme: General Knowledge.",
+    "often": "Always, straight after its round number (as one phrase).",
+    "t": "0.3 s after \"Round N!\" ends",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-quotes",
+    "line": "Quotes!",
+    "made": true,
+    "secs": 0.96,
+    "moment": "first-open",
+    "when": "A round of questions opens with this theme: Quotes.",
+    "often": "Always, straight after its round number (as one phrase).",
+    "t": "0.3 s after \"Round N!\" ends",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-bang-you-re-out",
+    "line": "Bang! You're out.",
+    "made": true,
+    "secs": 1.82,
+    "moment": "roulette",
+    "when": "Russian Roulette: the bullet.",
+    "often": "Always (the bang, then the line).",
+    "t": "1.2 s after the bang",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-click-safe-for-now",
+    "line": "Safe… for now.",
+    "made": true,
+    "secs": 1.9,
+    "moment": "roulette",
+    "when": "Russian Roulette: an empty chamber.",
+    "often": "1 click in 3, never two in a row.",
+    "t": "0.6 s after the click",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-spin-that-barrel",
+    "line": "Spin that barrel!",
+    "made": true,
+    "secs": 1.92,
+    "moment": "roulette",
+    "when": "Russian Roulette: the barrel's first spin of the game.",
+    "often": "Once a game.",
+    "t": "as it starts spinning",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-gotcha",
+    "line": "Gotcha!",
+    "made": true,
+    "secs": 0.84,
+    "moment": "fool",
+    "when": "Fool Me Twice: a team believed a lie.",
+    "often": "One of 7 taking turns. Odd facts: a fooled line on the first fooled card; even facts: \"And the truth is…\" instead.",
+    "t": "on the first fooled card",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-fooled-you",
+    "line": "Fooled you!",
+    "made": true,
+    "secs": 1.73,
+    "moment": "fool",
+    "when": "Fool Me Twice: a team believed a lie.",
+    "often": "One of 7 (as above).",
+    "t": "on the first fooled card",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-and-the-truth-is",
+    "line": "And the truth is…",
+    "made": true,
+    "secs": 1.66,
+    "moment": "fool",
+    "when": "Fool Me Twice: just before the truth's card, even facts (odd facts get a fooled line).",
+    "often": "Every other fact.",
+    "t": "1.2 s before the truth's card",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-the-majority-has-spoken",
+    "line": "The majority has spoken.",
+    "made": true,
+    "secs": 2.74,
+    "moment": "minigame-reveal",
+    "when": "Majority Rules: the right answer lights up.",
+    "often": "Every other question, one of 4 taking turns (5 when most teams chose it).",
+    "t": "0.9 s after it lights",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-think-like-everyone-else-for-once",
+    "line": "Think like everyone else. For once.",
+    "made": true,
+    "secs": 3.24,
+    "moment": "minigame-question",
+    "when": "Majority Rules: the 3rd question.",
+    "often": "Once a game.",
+    "t": "0.9 s",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-bid-high-or-go-home",
+    "line": "Bid high, or go home.",
+    "made": true,
+    "secs": 2.95,
+    "moment": "auction",
+    "when": "The Auction: the bidding opens, 2nd question.",
+    "often": "Once a game.",
+    "t": "0.9 s",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-big-talk-now-prove-it",
+    "line": "Big talk. Now prove it.",
+    "made": true,
+    "secs": 2.62,
+    "moment": "auction",
+    "when": "The Auction: a team wins the bid.",
+    "often": "1 bid in 2.",
+    "t": "0.9 s",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-not-right-just-less-wrong",
+    "line": "Not right. Just less wrong.",
+    "made": true,
+    "secs": 3.26,
+    "moment": "minigame-reveal",
+    "when": "Closest To Wins: the closest team takes it but was far off (more than 20% out).",
+    "often": "Once a game at most.",
+    "t": "0.9 s",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-way-off-not-even-on-the-same-planet",
+    "line": "Way off. Not even on the same planet.",
+    "made": true,
+    "secs": 3.86,
+    "moment": "minigame-reveal",
+    "when": "Closest To Wins: a guess more than 10 times off.",
+    "often": "Takes turns with \"Not quite. Not even close.\"; one a leg.",
+    "t": "0.9 s",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-thousands-of-kilometres-off-impressive-i",
+    "line": "Thousands of kilometres off. Impressive, in a bad way.",
+    "made": true,
+    "secs": 5.5,
+    "moment": "minigame-reveal",
+    "when": "Drop the Pin: a pin 3,000 km or more off.",
+    "often": "Takes turns with \"Not even the same continent\".",
+    "t": "0.9 s",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-is-it-chad-it-s-always-chad",
+    "line": "Is it Chad? It's always Chad.",
+    "made": true,
+    "secs": 3.34,
+    "moment": "minigame-question",
+    "when": "Guess the Flag: a flag goes up, from the 2nd flag on.",
+    "often": "Once a game at most, 1 game in 2.",
+    "t": "0.9 s",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-great-minds-think-alike-don-t-be-a-great",
+    "line": "Great minds think alike. Don't be a great mind.",
+    "made": true,
+    "secs": 4.61,
+    "moment": "minigame-question",
+    "when": "Don't Say the Same as Me: the 3rd question.",
+    "often": "Once a game.",
+    "t": "0.9 s",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-captains-only-everyone-else-zip-it",
+    "line": "Captains only. Everyone else, zip it.",
+    "made": true,
+    "secs": 2.59,
+    "moment": "battle",
+    "when": "Battle of the Captains: it starts.",
+    "often": "Once a game.",
+    "t": "0.9 s",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-buzz",
+    "line": "Buzzed!",
+    "made": true,
+    "secs": 1.08,
+    "moment": "minigame-question",
+    "when": "A buzzer game: a team buzzes.",
+    "often": "1 buzz in 3, never two in a row.",
+    "t": "0.3 s after the buzzer",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-too-slow-on-the-buzzer",
+    "line": "Too slow on the buzzer!",
+    "made": true,
+    "secs": 1.75,
+    "moment": "timeup",
+    "when": "A buzzer game: nobody buzzed in time.",
+    "often": "Takes turns with the time's-up lines.",
+    "t": "1.8 s",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-bet-big-cry-big",
+    "line": "Bet big, cry big.",
+    "made": true,
+    "secs": 3.02,
+    "moment": "stakes",
+    "when": "Secret Stakes: the first bets open.",
+    "often": "Once a game.",
+    "t": "0.9 s",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-it-s-comeback-time",
+    "line": "It's comeback time!",
+    "made": true,
+    "secs": 2.11,
+    "moment": "comeback-montage",
+    "when": "The Comeback's show: its title.",
+    "often": "Always.",
+    "t": "as the title lands",
+    "status": "in the game"
+   },
+   {
+    "id": "mc-back-from-the-dead",
+    "line": "Back from the dead!",
+    "made": true,
+    "secs": 1.78,
+    "moment": "comeback-game",
+    "when": "The Comeback: a team makes it back.",
+    "often": "Always (once a night).",
+    "t": "with the Comeback's sound",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-i-hope-you-ate-before-this",
+    "line": "I hope you ate before this.",
+    "made": true,
+    "secs": 2.09,
+    "moment": "minigame-question",
+    "when": "Cocktail or Dish: the first dish.",
+    "often": "Takes turns with \"Which dish is this?\".",
+    "t": "0.9 s",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-who-paid-attention-in-geography",
+    "line": "Who paid attention in geography?",
+    "made": true,
+    "secs": 3.22,
+    "moment": "minigame-question",
+    "when": "Guess the Map: the first map goes up.",
+    "often": "Takes turns with \"What does this map show?\".",
+    "t": "0.9 s",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-departures-where-are-we-flying-tonight",
+    "line": "Departures! Where are we flying tonight?",
+    "made": true,
+    "secs": 3.17,
+    "moment": "minigame-question",
+    "when": "Guess the Airport: the first board goes up.",
+    "often": "Takes turns with \"Which airport is this board from?\".",
+    "t": "after the flaps settle",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-squint-harder",
+    "line": "Squint harder!",
+    "made": true,
+    "secs": 1.42,
+    "moment": "minigame-question",
+    "when": "What Do You See?: half the clock gone, the picture still blurry, nobody has it.",
+    "often": "Once a game.",
+    "t": "at half time",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-double-points-brave-or-foolish",
+    "line": "Double points! Brave.",
+    "made": true,
+    "secs": 2.59,
+    "moment": "lifelines",
+    "when": "Lifelines on: a team plays Double.",
+    "often": "Always (once a team a night).",
+    "t": "0.9 s",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-two-answers-greedy-i-like-it",
+    "line": "Two answers? Greedy. I like it.",
+    "made": true,
+    "secs": 4.13,
+    "moment": "lifelines",
+    "when": "Lifelines on: a team plays Double Dip.",
+    "often": "Always.",
+    "t": "0.9 s",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-calling-a-friend-hope-they-pick-up",
+    "line": "Calling a friend! Hope they pick up.",
+    "made": true,
+    "secs": 1.85,
+    "moment": "lifelines",
+    "when": "Lifelines on: a team calls a friend.",
+    "often": "Always.",
+    "t": "0.9 s",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-the-referee-has-spoken-me-i-m-the-refere",
+    "line": "The referee has spoken. Me. I'm the referee.",
+    "made": true,
+    "secs": 6.43,
+    "moment": "call-changed",
+    "when": "A contested answer is settled.",
+    "often": "Always (it's rare).",
+    "t": "0.9 s",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-both-right-a-point-each-and-nothing-sett",
+    "line": "Both right. A point each and nothing settled.",
+    "made": true,
+    "secs": 3.72,
+    "moment": "minigame-reveal",
+    "when": "2 teams, a mini-game: both right.",
+    "often": "Takes turns with the everybody lines.",
+    "t": "3 s",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-oh-they-re-feeling-confident-now",
+    "line": "Oh, they're feeling confident now.",
+    "made": true,
+    "secs": 3.02,
+    "moment": "stakes",
+    "when": "Secret Stakes: a team bets its most; or a second Double the same night.",
+    "often": "Once a game.",
+    "t": "as the bets show",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-ouch",
+    "line": "Ouch!",
+    "made": true,
+    "secs": 1.03,
+    "moment": "wrong-steal",
+    "when": "A wrong answer (joins the roasts).",
+    "often": "Roast pool: 1 wrong in 4.",
+    "t": "1.9 s",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-not-quite-not-even-close",
+    "line": "Not quite. Not even close.",
+    "made": true,
+    "secs": 2.64,
+    "moment": "minigame-reveal",
+    "when": "Closest To Wins: a guess far off.",
+    "often": "Takes turns with the line above.",
+    "t": "0.9 s",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-round-nine",
+    "line": "Round nine!",
+    "made": true,
+    "secs": 2.57,
+    "moment": "first-open",
+    "when": "Round nine opens (spares from 15).",
+    "often": "Always.",
+    "t": "2.6 s, as the title lights",
+    "status": "in the game"
+   },
+   {
+    "id": "mc-round-ten",
+    "line": "Round ten!",
+    "made": true,
+    "secs": 2.38,
+    "moment": "first-open",
+    "when": "Round ten opens (spares from 15).",
+    "often": "Always.",
+    "t": "2.6 s, as the title lights",
+    "status": "in the game"
+   },
+   {
+    "id": "mc-round-eleven",
+    "line": "Round eleven!",
+    "made": true,
+    "secs": 3.29,
+    "moment": "first-open",
+    "when": "Round eleven opens (spares from 15).",
+    "often": "Always.",
+    "t": "2.6 s, as the title lights",
+    "status": "in the game"
+   },
+   {
+    "id": "mc-round-twelve",
+    "line": "Round twelve!",
+    "made": true,
+    "secs": 2.23,
+    "moment": "first-open",
+    "when": "Round twelve opens (spares from 15).",
+    "often": "Always.",
+    "t": "2.6 s, as the title lights",
+    "status": "in the game"
+   },
+   {
+    "id": "mc-round-thirteen",
+    "line": "Round thirteen!",
+    "made": true,
+    "secs": 3.07,
+    "moment": "first-open",
+    "when": "Round thirteen opens (spares from 15).",
+    "often": "Always.",
+    "t": "2.6 s, as the title lights",
+    "status": "in the game"
+   },
+   {
+    "id": "mc-round-fourteen",
+    "line": "Round fourteen!",
+    "made": true,
+    "secs": 2.42,
+    "moment": "first-open",
+    "when": "Round fourteen opens (spares from 15).",
+    "often": "Always.",
+    "t": "2.6 s, as the title lights",
+    "status": "in the game"
+   },
+   {
+    "id": "mc-round-fifteen",
+    "line": "Round fifteen!",
+    "made": true,
+    "secs": 2.88,
+    "moment": "first-open",
+    "when": "Round fifteen opens (spares from 15).",
+    "often": "Always.",
+    "t": "2.6 s, as the title lights",
+    "status": "in the game"
+   },
+   {
+    "id": "mc-round-sixteen",
+    "line": "Round sixteen!",
+    "made": true,
+    "secs": 2.88,
+    "moment": "first-open",
+    "when": "Round sixteen opens (spares from 15).",
+    "often": "Always.",
+    "t": "2.6 s, as the title lights",
+    "status": "in the game"
+   },
+   {
+    "id": "mc-round-seventeen",
+    "line": "Round seventeen!",
+    "made": true,
+    "secs": 2.78,
+    "moment": "first-open",
+    "when": "Round seventeen opens (spares from 15).",
+    "often": "Always.",
+    "t": "2.6 s, as the title lights",
+    "status": "in the game"
+   },
+   {
+    "id": "mc-round-eighteen",
+    "line": "Round eighteen!",
+    "made": true,
+    "secs": 1.63,
+    "moment": "first-open",
+    "when": "Round eighteen opens (spares from 15).",
+    "often": "Always.",
+    "t": "2.6 s, as the title lights",
+    "status": "in the game"
+   },
+   {
+    "id": "mc-round-nineteen",
+    "line": "Round nineteen!",
+    "made": true,
+    "secs": 2.35,
+    "moment": "first-open",
+    "when": "Round nineteen opens (spares from 15).",
+    "often": "Always.",
+    "t": "2.6 s, as the title lights",
+    "status": "in the game"
+   },
+   {
+    "id": "mc-round-twenty",
+    "line": "Round twenty!",
+    "made": true,
+    "secs": 2.83,
+    "moment": "first-open",
+    "when": "Round twenty opens (spares from 15).",
+    "often": "Always.",
+    "t": "2.6 s, as the title lights",
+    "status": "in the game"
+   },
+   {
+    "id": "mc-round-twenty-one",
+    "line": "Round twenty-one!",
+    "made": true,
+    "secs": 2.38,
+    "moment": "first-open",
+    "when": "Round twenty-one opens (spares from 15).",
+    "often": "Always.",
+    "t": "2.6 s, as the title lights",
+    "status": "in the game"
+   },
+   {
+    "id": "mc-round-twenty-two",
+    "line": "Round twenty-two!",
+    "made": true,
+    "secs": 1.54,
+    "moment": "first-open",
+    "when": "Round twenty-two opens (spares from 15).",
+    "often": "Always.",
+    "t": "2.6 s, as the title lights",
+    "status": "in the game"
+   },
+   {
+    "id": "mc-round-twenty-three",
+    "line": "Round twenty-three!",
+    "made": true,
+    "secs": 2.83,
+    "moment": "first-open",
+    "when": "Round twenty-three opens (spares from 15).",
+    "often": "Always.",
+    "t": "2.6 s, as the title lights",
+    "status": "in the game"
+   },
+   {
+    "id": "mc-round-twenty-four",
+    "line": "Round twenty-four!",
+    "made": true,
+    "secs": 1.7,
+    "moment": "first-open",
+    "when": "Round twenty-four opens (spares from 15).",
+    "often": "Always.",
+    "t": "2.6 s, as the title lights",
+    "status": "in the game"
+   },
+   {
+    "id": "mc-team-a",
+    "line": "Team A!",
+    "made": true,
+    "secs": 2.35,
+    "moment": "lead-change",
+    "when": "A team still called Team A (its first name): said like any team's name, then the line.",
+    "often": "Team A to H: said in place of the live name while a team keeps its first name.",
+    "t": "",
+    "status": "waiting: needs the team names said live (your yes for the database)"
+   },
+   {
+    "id": "mc-team-b",
+    "line": "Team B!",
+    "made": true,
+    "secs": 2.3,
+    "moment": "lead-change",
+    "when": "A team still called Team B (its first name): said like any team's name, then the line.",
+    "often": "Team A to H: said in place of the live name while a team keeps its first name.",
+    "t": "",
+    "status": "waiting: needs the team names said live (your yes for the database)"
+   },
+   {
+    "id": "mc-team-c",
+    "line": "Team C!",
+    "made": true,
+    "secs": 2.28,
+    "moment": "lead-change",
+    "when": "A team still called Team C (its first name): said like any team's name, then the line.",
+    "often": "Team A to H: said in place of the live name while a team keeps its first name.",
+    "t": "",
+    "status": "waiting: needs the team names said live (your yes for the database)"
+   },
+   {
+    "id": "mc-team-d",
+    "line": "Team D!",
+    "made": true,
+    "secs": 2.9,
+    "moment": "lead-change",
+    "when": "A team still called Team D (its first name): said like any team's name, then the line.",
+    "often": "Team A to H: said in place of the live name while a team keeps its first name.",
+    "t": "",
+    "status": "waiting: needs the team names said live (your yes for the database)"
+   },
+   {
+    "id": "mc-team-e",
+    "line": "Team E!",
+    "made": true,
+    "secs": 2.14,
+    "moment": "lead-change",
+    "when": "A team still called Team E (its first name): said like any team's name, then the line.",
+    "often": "Team A to H: said in place of the live name while a team keeps its first name.",
+    "t": "",
+    "status": "waiting: needs the team names said live (your yes for the database)"
+   },
+   {
+    "id": "mc-team-f",
+    "line": "Team F!",
+    "made": true,
+    "secs": 4.03,
+    "moment": "lead-change",
+    "when": "A team still called Team F (its first name): said like any team's name, then the line.",
+    "often": "Team A to H: said in place of the live name while a team keeps its first name.",
+    "t": "",
+    "status": "waiting: needs the team names said live (your yes for the database)"
+   },
+   {
+    "id": "mc-team-g",
+    "line": "Team G!",
+    "made": true,
+    "secs": 3.12,
+    "moment": "lead-change",
+    "when": "A team still called Team G (its first name): said like any team's name, then the line.",
+    "often": "Team A to H: said in place of the live name while a team keeps its first name.",
+    "t": "",
+    "status": "waiting: needs the team names said live (your yes for the database)"
+   },
+   {
+    "id": "mc-team-h",
+    "line": "Team H!",
+    "made": true,
+    "secs": 1.92,
+    "moment": "lead-change",
+    "when": "A team still called Team H (its first name): said like any team's name, then the line.",
+    "often": "Team A to H: said in place of the live name while a team keeps its first name.",
+    "t": "",
+    "status": "waiting: needs the team names said live (your yes for the database)"
+   },
+   {
+    "id": "mc-let-s-keep-it-moving",
+    "line": "Let's keep it moving!",
+    "made": true,
+    "secs": 1.18,
+    "moment": "question",
+    "when": "Before a question (3rd on), no other line on it.",
+    "often": "Filler: one a round at most, taking turns with the 5 below.",
+    "t": "0.6 s before the question",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-here-we-go",
+    "line": "Here we go!",
+    "made": true,
+    "secs": 0.94,
+    "moment": "question",
+    "when": "As a question starts.",
+    "often": "Filler (as above).",
+    "t": "0.3 s",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-next-question",
+    "line": "Next question!",
+    "made": true,
+    "secs": 1.08,
+    "moment": "question",
+    "when": "Before the next question.",
+    "often": "Filler.",
+    "t": "0.6 s before",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-eyes-on-the-screen",
+    "line": "Eyes on the screen!",
+    "made": true,
+    "secs": 1.85,
+    "moment": "question",
+    "when": "With a TV: as a question goes up.",
+    "often": "Filler; not with no TV.",
+    "t": "0.3 s",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-captains-lock-it-in",
+    "line": "Captains, lock it in!",
+    "made": true,
+    "secs": 1.54,
+    "moment": "clock",
+    "when": "5 s left, a captain hasn't sent an answer.",
+    "often": "In place of \"Ten seconds!\" on that question; once a game at most.",
+    "t": "at 5 s left",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-name-take-the-lead",
+    "line": "[team name] … take the lead!",
+    "made": false,
+    "secs": null,
+    "moment": "lead-change",
+    "when": "The leader changes: the new leader's name, then this.",
+    "often": "In place of a plain lead line, when the name is ready.",
+    "t": "",
+    "status": "waiting: needs the team names said live (your yes for the database)"
+   },
+   {
+    "id": "mc-name-are-running-away-with-this",
+    "line": "[team name] … are running away with this.",
+    "made": false,
+    "secs": null,
+    "moment": "round-score",
+    "when": "The scores: the leader far ahead.",
+    "often": "A round ends 5+ apart: in place of the canyon line, 1 in 2.",
+    "t": "",
+    "status": "waiting: needs the team names said live (your yes for the database)"
+   },
+   {
+    "id": "mc-name-wake-up-you-re-getting-destroyed",
+    "line": "[team name] … wake up! You're getting destroyed.",
+    "made": false,
+    "secs": null,
+    "moment": "round-score",
+    "when": "The scores: to the team far behind.",
+    "often": "A round ends 5+ apart: to the team behind, taking turns with the line above.",
+    "t": "",
+    "status": "waiting: needs the team names said live (your yes for the database)"
+   },
+   {
+    "id": "mc-name-on-fire-somebody-get-water",
+    "line": "[team name] … on fire! Somebody get water.",
+    "made": false,
+    "secs": null,
+    "moment": "right-answer",
+    "when": "A team gets 3 right in a row.",
+    "often": "3 right in a row: always, in place of the right line.",
+    "t": "",
+    "status": "waiting: needs the team names said live (your yes for the database)"
+   },
+   {
+    "id": "mc-name-take-the-game",
+    "line": "[team name] … take the game!",
+    "made": false,
+    "secs": null,
+    "moment": "game-result",
+    "when": "A mini-game's winner.",
+    "often": "A mini-game won (not a massacre): 1 in 2, taking turns with \"Game over. Did that hurt?\".",
+    "t": "",
+    "status": "waiting: needs the team names said live (your yes for the database)"
+   },
+   {
+    "id": "mc-and-in-last-place-name-oof",
+    "line": "And in last place… [team name]. Oof.",
+    "made": false,
+    "secs": null,
+    "moment": "leaderboard",
+    "when": "The leaderboard: the last place's name.",
+    "often": "The leaderboard: 1 in 2, taking turns with the last-place lines.",
+    "t": "",
+    "status": "waiting: needs the team names said live (your yes for the database)"
+   },
+   {
+    "id": "mc-and-the-winner-is-name",
+    "line": "And the winner is… [team name]!",
+    "made": false,
+    "secs": null,
+    "moment": "winner",
+    "when": "The winner's moment: the name.",
+    "often": "The winner's moment: always, first.",
+    "t": "",
+    "status": "waiting: needs the team names said live (your yes for the database)"
+   },
+   {
+    "id": "mc-do-you-want-a-hint-too-bad",
+    "line": "Do you want a hint? Too bad.",
+    "made": true,
+    "secs": 4.1,
+    "moment": "question",
+    "when": "A Hard or Expert question starts.",
+    "often": "Filler; only on Hard or Expert.",
+    "t": "0.9 s",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-wow-just-wow",
+    "line": "Wow. Just wow.",
+    "made": true,
+    "secs": 2.59,
+    "moment": "wrong-steal",
+    "when": "A very wrong answer (joins the roasts).",
+    "often": "Roast pool.",
+    "t": "1.9 s",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-somebody-s-going-home-sad-tonight",
+    "line": "Somebody's going home sad tonight.",
+    "made": true,
+    "secs": 3.43,
+    "moment": "leaderboard",
+    "when": "The last third of the night: a leaderboard with the last team 5+ behind.",
+    "often": "Once a night, in place of a last-place line.",
+    "t": "4.3 s",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-i-ve-seen-better-answers-from-a-goldfish",
+    "line": "I've seen better answers from a goldfish.",
+    "made": true,
+    "secs": 3.34,
+    "moment": "wrong-steal",
+    "when": "A very wrong answer (joins the roasts).",
+    "often": "Roast pool.",
+    "t": "1.9 s",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-i-sure-did-mention-you-had-30-seconds-no",
+    "line": "I sure did mention you had 30 seconds… not a minute.",
+    "made": true,
+    "secs": 3.79,
+    "moment": "auction",
+    "when": "The Auction: the bidder runs out of time before naming them all.",
+    "often": "Always when it happens (takes turns with the line below).",
+    "t": "1.2 s after time's up",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-maybe-next-time-bid-lower-you-re-not-tha",
+    "line": "Maybe next time, bid lower? You're not that smart.",
+    "made": true,
+    "secs": 3.72,
+    "moment": "auction",
+    "when": "The Auction: the bidder falls short.",
+    "often": "Takes turns with the line above.",
+    "t": "1.2 s",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-bamboozled",
+    "line": "Bamboozled!",
+    "made": true,
+    "secs": 1.56,
+    "moment": "fool",
+    "when": "Fool Me Twice: a team believed a lie.",
+    "often": "One of 7 (as above).",
+    "t": "on the first fooled card",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-they-fell-for-it",
+    "line": "They fell for it!",
+    "made": true,
+    "secs": 3.1,
+    "moment": "fool",
+    "when": "Fool Me Twice: a team believed a lie.",
+    "often": "One of 7 (as above).",
+    "t": "on the first fooled card",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-oh-they-bought-it",
+    "line": "Oh, they bought it!",
+    "made": true,
+    "secs": 2.33,
+    "moment": "fool",
+    "when": "Fool Me Twice: a team believed a lie.",
+    "often": "One of 7 (as above).",
+    "t": "on the first fooled card",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-swallowed-it-whole",
+    "line": "Swallowed it whole!",
+    "made": true,
+    "secs": 1.73,
+    "moment": "fool",
+    "when": "Fool Me Twice: a team believed a lie.",
+    "often": "One of 7 (as above).",
+    "t": "on the first fooled card",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-tricked-you",
+    "line": "Tricked you!",
+    "made": true,
+    "secs": 1.8,
+    "moment": "fool",
+    "when": "Fool Me Twice: a team believed a lie.",
+    "often": "One of 7 (as above).",
+    "t": "on the first fooled card",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-never-trust-a-liar",
+    "line": "Never trust a liar.",
+    "made": true,
+    "secs": 2.76,
+    "moment": "fool",
+    "when": "Fool Me Twice: a team believed a lie.",
+    "often": "One of 7 (as above).",
+    "t": "on the first fooled card",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-the-people-have-spoken",
+    "line": "The people have spoken!",
+    "made": true,
+    "secs": 2.45,
+    "moment": "minigame-reveal",
+    "when": "Majority Rules: the right answer lights up.",
+    "often": "As above.",
+    "t": "0.9 s",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-most-of-you-agreed-congratulations-on-be",
+    "line": "Most of you agreed. Congratulations on being normal.",
+    "made": true,
+    "secs": 4.34,
+    "moment": "minigame-reveal",
+    "when": "Majority Rules: only when the answer most teams chose was the right one (the owner, 4 Dec).",
+    "often": "Joins the 4 above only then.",
+    "t": "0.9 s",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-the-crowd-knows-best",
+    "line": "The crowd knows best.",
+    "made": true,
+    "secs": 1.56,
+    "moment": "minigame-reveal",
+    "when": "Majority Rules: the right answer lights up.",
+    "often": "As above.",
+    "t": "0.9 s",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-majority-wins-democracy",
+    "line": "Majority wins! Democracy!",
+    "made": true,
+    "secs": 3.26,
+    "moment": "minigame-reveal",
+    "when": "Majority Rules: the right answer lights up.",
+    "often": "As above.",
+    "t": "0.9 s",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-you-must-have-been-there-cheeky",
+    "line": "You must have been there… cheeky.",
+    "made": true,
+    "secs": 2.35,
+    "moment": "minigame-reveal",
+    "when": "Drop the Pin: a pin very close.",
+    "often": "One of the close lines.",
+    "t": "0.9 s",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-damn-that-s-close",
+    "line": "Damn… that's close.",
+    "made": true,
+    "secs": 2.33,
+    "moment": "minigame-reveal",
+    "when": "Closest To Wins or Drop the Pin: very close (within 2%, or 50 km).",
+    "often": "One of the close lines, taking turns.",
+    "t": "0.9 s",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-on-point-for-this-one",
+    "line": "On point for this one!",
+    "made": true,
+    "secs": 2.21,
+    "moment": "minigame-reveal",
+    "when": "Closest To Wins or Drop the Pin: very close or exact.",
+    "often": "One of the close lines.",
+    "t": "0.9 s",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-i-know-you-cheated-there-s-no-way-you-re",
+    "line": "I know you cheated… There's no way you're that smart.",
+    "made": true,
+    "secs": 4.08,
+    "moment": "minigame-reveal",
+    "when": "Closest To Wins or Drop the Pin: exact, or nearly (within 0.5%, or 10 km).",
+    "often": "Always when exact; beats the other close lines.",
+    "t": "0.9 s",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-how-did-you-guess-that-i-didn-t-even-kno",
+    "line": "How did you guess that? I didn't even know that was a place!",
+    "made": true,
+    "secs": 4.18,
+    "moment": "minigame-reveal",
+    "when": "Guess the Flag: a Hard or Expert flag guessed right.",
+    "often": "Always when it happens, once a game.",
+    "t": "0.9 s",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-i-just-saw-random-colours-on-a-map-well",
+    "line": "I just saw random colours on a map… well done!",
+    "made": true,
+    "secs": 3.91,
+    "moment": "minigame-reveal",
+    "when": "Guess the Map: guessed right.",
+    "often": "Once a game, on its first right map.",
+    "t": "0.9 s",
+    "status": "placed, to build"
+   },
+   {
+    "id": "mc-name-you-call-that-a-team",
+    "line": "[team name] … you call that a team?",
+    "made": false,
+    "secs": null,
+    "moment": "leaderboard",
+    "when": "Now and then, to the team in last place.",
+    "often": "Last place, the last third of the night: once a night (one of 4 taking turns).",
+    "t": "",
+    "status": "waiting: needs the team names said live (your yes for the database)"
+   },
+   {
+    "id": "mc-name-are-you-even-trying",
+    "line": "[team name] … are you even trying?",
+    "made": false,
+    "secs": null,
+    "moment": "leaderboard",
+    "when": "Now and then, to the team in last place.",
+    "often": "As above.",
+    "t": "",
+    "status": "waiting: needs the team names said live (your yes for the database)"
+   },
+   {
+    "id": "mc-name-don-t-panic-okay-panic-a-little",
+    "line": "[team name] … don't panic. Okay, panic a little.",
+    "made": false,
+    "secs": null,
+    "moment": "round-score",
+    "when": "Now and then, to a team far behind.",
+    "often": "A team 5+ behind at a round's end: 1 in 3, taking turns with the line below.",
+    "t": "",
+    "status": "waiting: needs the team names said live (your yes for the database)"
+   },
+   {
+    "id": "mc-name-this-is-painful-to-watch",
+    "line": "[team name] … this is painful to watch.",
+    "made": false,
+    "secs": null,
+    "moment": "wrong-steal",
+    "when": "Now and then, a team keeps missing.",
+    "often": "A team's 3rd wrong in a row: in place of the wrong line, once a game.",
+    "t": "",
+    "status": "waiting: needs the team names said live (your yes for the database)"
+   },
+   {
+    "id": "mc-name-you-re-not-losing-you-re-just-winni",
+    "line": "[team name] … you're not losing. You're just winning backwards.",
+    "made": false,
+    "secs": null,
+    "moment": "round-score",
+    "when": "Now and then, to the team in last place.",
+    "often": "Said like any team's name, then its line.",
+    "t": "",
+    "status": "waiting: needs the team names said live (your yes for the database)"
+   },
+   {
+    "id": "mc-name-comeback-what-comeback",
+    "line": "[team name] … comeback? What comeback?",
+    "made": false,
+    "secs": null,
+    "moment": "leaderboard",
+    "when": "Now and then, the team in last place falls further behind.",
+    "often": "As above, only when last place fell further behind.",
+    "t": "",
+    "status": "waiting: needs the team names said live (your yes for the database)"
+   },
+   {
+    "id": "mc-name-still-time-technically",
+    "line": "[team name] … still time! Technically.",
+    "made": false,
+    "secs": null,
+    "moment": "round-score",
+    "when": "Now and then, to a team far behind.",
+    "often": "As above.",
+    "t": "",
+    "status": "waiting: needs the team names said live (your yes for the database)"
+   },
+   {
+    "id": "mc-town-both",
+    "line": "This town ain't big enough for the both of you.",
+    "made": true,
+    "secs": 3.53,
+    "moment": "sudden-death",
+    "when": "The standoff: This town ain't big enough for the both of you.",
+    "often": "Always (by the number of teams).",
+    "t": "0.2 s",
+    "status": "in the game"
+   },
+   {
+    "id": "mc-town-three",
+    "line": "This town ain't big enough for the three of you.",
+    "made": true,
+    "secs": 3.48,
+    "moment": "sudden-death",
+    "when": "The standoff: This town ain't big enough for the three of you.",
+    "often": "Always (by the number of teams).",
+    "t": "0.2 s",
+    "status": "in the game"
+   },
+   {
+    "id": "mc-town-all",
+    "line": "This town ain't big enough for all of you.",
+    "made": true,
+    "secs": 3.38,
+    "moment": "sudden-death",
+    "when": "The standoff: This town ain't big enough for all of you.",
+    "often": "Always (by the number of teams).",
+    "t": "0.2 s",
+    "status": "in the game"
+   },
+   {
+    "id": "mc-okay-we-can-now-call-this-a-massacre-som",
+    "line": "Okay, we can now call this a massacre… Someone in this room actually went to school.",
+    "made": true,
+    "secs": 7.94,
+    "moment": "comeback-montage",
+    "when": "The Comeback is announced.",
+    "often": "Always.",
+    "t": "as its montage ends",
+    "status": "in the game",
+    "pool": "comeback"
+   }
+  ],
+  "sounds": [
+   {
+    "id": "s-open",
+    "name": "Show opening",
+    "kind": "effect",
+    "moment": "first-open",
+    "when": "The night's first game opens.",
+    "often": "Once a night.",
+    "t": "0 s",
+    "status": "in the game",
+    "picked": "a"
+   },
+   {
+    "id": "s-stab",
+    "name": "A game's title",
+    "kind": "effect",
+    "moment": "game-intro",
+    "when": "A game's title lands.",
+    "often": "Every game.",
+    "t": "0.4 s (with the spotlights) / as the curtains part",
+    "status": "in the game",
+    "picked": "i"
+   },
+   {
+    "id": "s-curtain",
+    "name": "Curtains open",
+    "kind": "effect",
+    "moment": "game-intro",
+    "when": "Removed from the openings (you, 2 Dec); used in the Auction's scene as a lot is carried off.",
+    "often": "Auction scene only.",
+    "t": "per lot",
+    "status": "in the game: the result scenes",
+    "picked": null
+   },
+   {
+    "id": "s-spotlight",
+    "name": "Spotlights on",
+    "kind": "effect",
+    "moment": "game-intro",
+    "when": "A round of questions: the spotlights sweep.",
+    "often": "Every round of questions.",
+    "t": "0 s",
+    "status": "in the game",
+    "picked": "a"
+   },
+   {
+    "id": "s-start",
+    "name": "The game starts",
+    "kind": "effect",
+    "moment": "kickoff",
+    "when": "-",
+    "often": "-",
+    "t": "",
+    "status": "removed by you",
+    "picked": null
+   },
+   {
+    "id": "s-correct",
+    "name": "Right answer",
+    "kind": "effect",
+    "moment": "right-answer",
+    "when": "RIGHT stamp.",
+    "often": "Every right answer.",
+    "t": "0.82 s",
+    "status": "in the game",
+    "picked": "b"
+   },
+   {
+    "id": "s-wrong",
+    "name": "Wrong answer",
+    "kind": "effect",
+    "moment": "wrong-steal",
+    "when": "WRONG stamp (F and E take turns).",
+    "often": "Every wrong answer.",
+    "t": "0.82 s",
+    "status": "in the game",
+    "picked": "f"
+   },
+   {
+    "id": "s-nobody",
+    "name": "Nobody got it",
+    "kind": "effect",
+    "moment": "wrong-nobody",
+    "when": "Nobody right: the tumbleweed.",
+    "often": "Every time.",
+    "t": "0 s",
+    "status": "in the game",
+    "picked": "e"
+   },
+   {
+    "id": "s-everybody",
+    "name": "Everybody got it",
+    "kind": "effect",
+    "moment": "minigame-reveal",
+    "when": "Everybody right: the confetti.",
+    "often": "Every time.",
+    "t": "0 s",
+    "status": "in the game",
+    "picked": "c"
+   },
+   {
+    "id": "s-tick",
+    "name": "Clock tick",
+    "kind": "effect",
+    "moment": "clock",
+    "when": "-",
+    "often": "-",
+    "t": "",
+    "status": "removed by you",
+    "picked": null
+   },
+   {
+    "id": "s-tick-last",
+    "name": "The last 3 seconds",
+    "kind": "effect",
+    "moment": "clock",
+    "when": "The last 10 seconds.",
+    "often": "Every second from 10 (after \"Ten seconds!\").",
+    "t": "",
+    "status": "in the game",
+    "picked": "c"
+   },
+   {
+    "id": "s-timesup",
+    "name": "Time's up",
+    "kind": "effect",
+    "moment": "timeup",
+    "when": "Time's up.",
+    "often": "Every time.",
+    "t": "0 s",
+    "status": "in the game",
+    "picked": "b"
+   },
+   {
+    "id": "s-drumroll",
+    "name": "Drumroll",
+    "kind": "effect",
+    "moment": "right-answer",
+    "when": "The answer card: the drumroll, its hit on the stamp.",
+    "often": "Every answer card.",
+    "t": "0 to 0.82 s",
+    "status": "in the game",
+    "picked": "b"
+   },
+   {
+    "id": "s-reveal",
+    "name": "A card flips over",
+    "kind": "effect",
+    "moment": "fool",
+    "when": "A card flips (Fool Me Twice; the Darts and Map scenes).",
+    "often": "Every card.",
+    "t": "",
+    "status": "in the game",
+    "picked": "c"
+   },
+   {
+    "id": "s-dropaway",
+    "name": "A wrong answer drops away",
+    "kind": "effect",
+    "moment": "reveal-many",
+    "when": "Majority Rules and 3-8 reveals: the wrong answers drop away first, at 60%.",
+    "often": "Once a reveal (the first drop), not each one.",
+    "t": "as the first drops",
+    "status": "placed, to build",
+    "picked": "b"
+   },
+   {
+    "id": "s-lead",
+    "name": "Lead change",
+    "kind": "effect",
+    "moment": "lead-change",
+    "when": "A new leader: the banner.",
+    "often": "Every lead change.",
+    "t": "0.5 s after the chime",
+    "status": "in the game",
+    "picked": "a"
+   },
+   {
+    "id": "s-sudden",
+    "name": "Sudden death",
+    "kind": "effect",
+    "moment": "sudden-death",
+    "when": "-",
+    "often": "-",
+    "t": "",
+    "status": "removed by you",
+    "picked": null
+   },
+   {
+    "id": "s-rimshot",
+    "name": "Rimshot",
+    "kind": "effect",
+    "moment": "wrong-steal",
+    "when": "After a roast.",
+    "often": "Every roast.",
+    "t": "as the roast ends",
+    "status": "in the game",
+    "picked": "e"
+   },
+   {
+    "id": "s-point",
+    "name": "Points land",
+    "kind": "effect",
+    "moment": "right-answer",
+    "when": "Points land on a total.",
+    "often": "Every time points land (also in every result scene).",
+    "t": "2.07 s / as they land",
+    "status": "in the game",
+    "picked": "a"
+   },
+   {
+    "id": "s-coin",
+    "name": "Points count up",
+    "kind": "effect",
+    "moment": "game-result",
+    "when": "A total counts up, point by point.",
+    "often": "2 teams; the Stakes and Roulette scenes.",
+    "t": "",
+    "status": "in the game",
+    "picked": "b"
+   },
+   {
+    "id": "s-win",
+    "name": "A game won",
+    "kind": "effect",
+    "moment": "game-result",
+    "when": "A game won.",
+    "often": "Every result scene.",
+    "t": "as the winner shows",
+    "status": "in the game",
+    "picked": "b"
+   },
+   {
+    "id": "s-lose",
+    "name": "A game lost",
+    "kind": "effect",
+    "moment": "game-result",
+    "when": "-",
+    "often": "-",
+    "t": "",
+    "status": "removed by you",
+    "picked": null
+   },
+   {
+    "id": "s-shuffle",
+    "name": "Leaderboard shuffle",
+    "kind": "effect",
+    "moment": "leaderboard",
+    "when": "The leaderboard's shuffle (only with Music off); the Election scene's ballots.",
+    "often": "",
+    "t": "",
+    "status": "in the game",
+    "picked": "b"
+   },
+   {
+    "id": "s-climb",
+    "name": "A team climbs",
+    "kind": "effect",
+    "moment": "leaderboard",
+    "when": "A team climbs the leaderboard (kept in the Airport scene).",
+    "often": "",
+    "t": "",
+    "status": "leave out (my recommendation)",
+    "picked": "c",
+    "why": "Over the leaderboard's music the rows already move with it; you asked to check the clash: it clashes."
+   },
+   {
+    "id": "s-fanfare",
+    "name": "Winner of the night",
+    "kind": "effect",
+    "moment": "winner",
+    "when": "-",
+    "often": "-",
+    "t": "",
+    "status": "removed by you",
+    "picked": null
+   },
+   {
+    "id": "s-award",
+    "name": "An award lands",
+    "kind": "effect",
+    "moment": "end-of-night",
+    "when": "Removed completely (you, 2 Dec: \"no need\").",
+    "often": "-",
+    "t": "",
+    "status": "removed by you",
+    "picked": null
+   },
+   {
+    "id": "s-buzzer",
+    "name": "Buzz in",
+    "kind": "effect",
+    "moment": "minigame-question",
+    "when": "A buzzer game: a team buzzes.",
+    "often": "Every buzz.",
+    "t": "0 s",
+    "status": "in the game",
+    "picked": "c"
+   },
+   {
+    "id": "s-cannon",
+    "name": "Confetti cannons",
+    "kind": "effect",
+    "moment": "game-result",
+    "when": "Result scenes (each scene's timeline below).",
+    "often": "Every time that game's result plays.",
+    "t": "",
+    "status": "in the game: the result scenes",
+    "picked": "c"
+   },
+   {
+    "id": "s-counter",
+    "name": "The podiums' counters",
+    "kind": "effect",
+    "moment": "game-result",
+    "when": "Result scenes (each scene's timeline below).",
+    "often": "Every time that game's result plays.",
+    "t": "",
+    "status": "in the game: the result scenes",
+    "picked": "a"
+   },
+   {
+    "id": "a-studio",
+    "name": "The studio audience",
+    "kind": "effect",
+    "moment": "game-result",
+    "when": "Result scenes (each scene's timeline below).",
+    "often": "Every time that game's result plays.",
+    "t": "",
+    "status": "in the game: the result scenes",
+    "picked": "b"
+   },
+   {
+    "id": "s-trumpet",
+    "name": "The truth",
+    "kind": "effect",
+    "moment": "fool",
+    "when": "The truth's card; the Flag and Election scenes.",
+    "often": "Every fact.",
+    "t": "",
+    "status": "in the game",
+    "picked": "b"
+   },
+   {
+    "id": "a-count",
+    "name": "The count hall",
+    "kind": "effect",
+    "moment": "game-result",
+    "when": "Result scenes (each scene's timeline below).",
+    "often": "Every time that game's result plays.",
+    "t": "",
+    "status": "in the game: the result scenes",
+    "picked": "a"
+   },
+   {
+    "id": "s-thud",
+    "name": "A ballot bundle lands",
+    "kind": "effect",
+    "moment": "game-result",
+    "when": "Result scenes (each scene's timeline below).",
+    "often": "Every time that game's result plays.",
+    "t": "",
+    "status": "in the game: the result scenes",
+    "picked": "c"
+   },
+   {
+    "id": "s-balloons",
+    "name": "The balloon drop",
+    "kind": "effect",
+    "moment": "game-result",
+    "when": "Result scenes (each scene's timeline below).",
+    "often": "Every time that game's result plays.",
+    "t": "",
+    "status": "in the game: the result scenes",
+    "picked": "b"
+   },
+   {
+    "id": "s-lie",
+    "name": "LIE! stamp",
+    "kind": "effect",
+    "moment": "fool",
+    "when": "LIE! stamped.",
+    "often": "Every lie card.",
+    "t": "",
+    "status": "in the game",
+    "picked": "c"
+   },
+   {
+    "id": "s-gotcha",
+    "name": "Gotcha!",
+    "kind": "effect",
+    "moment": "fool",
+    "when": "-",
+    "often": "-",
+    "t": "",
+    "status": "removed by you",
+    "picked": null
+   },
+   {
+    "id": "s-sneaky",
+    "name": "The thief",
+    "kind": "effect",
+    "moment": "steal-result",
+    "when": "The thief steals.",
+    "often": "Every steal won.",
+    "t": "0 s",
+    "status": "in the game",
+    "picked": "c"
+   },
+   {
+    "id": "s-spin",
+    "name": "The barrel spins",
+    "kind": "effect",
+    "moment": "roulette",
+    "when": "The barrel spins.",
+    "often": "Every spin.",
+    "t": "0 s",
+    "status": "in the game",
+    "picked": "d"
+   },
+   {
+    "id": "s-click",
+    "name": "Empty chamber",
+    "kind": "effect",
+    "moment": "roulette",
+    "when": "An empty chamber (also a stop's click in the Map and Fool scenes).",
+    "often": "Every click.",
+    "t": "0 s",
+    "status": "in the game",
+    "picked": "a"
+   },
+   {
+    "id": "s-bang",
+    "name": "The bang",
+    "kind": "effect",
+    "moment": "roulette",
+    "when": "The bullet (also the fireworks in the Flag scene, quieter).",
+    "often": "Every bullet.",
+    "t": "0 s",
+    "status": "in the game",
+    "picked": "a"
+   },
+   {
+    "id": "s-shot",
+    "name": "The standoff's shot",
+    "kind": "effect",
+    "moment": "sudden-death",
+    "when": "The standoff's shot; the Roulette scene's pistol.",
+    "often": "Every standoff.",
+    "t": "2.98 s",
+    "status": "in the game",
+    "picked": "a"
+   },
+   {
+    "id": "s-pour",
+    "name": "The glass fills",
+    "kind": "effect",
+    "moment": "dish-result",
+    "when": "The cocktail bar's pours.",
+    "often": "Every Cocktail or Dish result.",
+    "t": "",
+    "status": "in the game",
+    "picked": "a"
+   },
+   {
+    "id": "s-gavel",
+    "name": "Sold!",
+    "kind": "effect",
+    "moment": "auction",
+    "when": "The Auction: the bid is won.",
+    "often": "Every bid.",
+    "t": "0 s",
+    "status": "in the game",
+    "picked": "a"
+   },
+   {
+    "id": "s-flaps",
+    "name": "The departure board",
+    "kind": "effect",
+    "moment": "minigame-question",
+    "when": "Guess the Airport: the board's flaps as each board goes up (also its result scene).",
+    "often": "Every board.",
+    "t": "as the flaps turn",
+    "status": "placed, to build",
+    "picked": "h"
+   },
+   {
+    "id": "s-pin",
+    "name": "The pin lands",
+    "kind": "effect",
+    "moment": "minigame-reveal",
+    "when": "Drop the Pin: each team's pin lands at the reveal, 0.12 s apart (also 3 scenes).",
+    "often": "Every reveal.",
+    "t": "as each pin lands",
+    "status": "placed, to build",
+    "picked": "a"
+   },
+   {
+    "id": "s-picture",
+    "name": "The picture clears",
+    "kind": "effect",
+    "moment": "minigame-question",
+    "when": "-",
+    "often": "-",
+    "t": "",
+    "status": "removed by you",
+    "picked": null
+   },
+   {
+    "id": "s-bet",
+    "name": "Bets are in",
+    "kind": "effect",
+    "moment": "stakes",
+    "when": "Secret Stakes: a bet is placed.",
+    "often": "Every bet.",
+    "t": "0 s",
+    "status": "in the game",
+    "picked": "b"
+   },
+   {
+    "id": "s-boxing",
+    "name": "The battle bell",
+    "kind": "effect",
+    "moment": "battle",
+    "when": "The Battle's bell.",
+    "often": "Every Battle.",
+    "t": "0 s",
+    "status": "in the game",
+    "picked": "b"
+   },
+   {
+    "id": "s-jinx",
+    "name": "They said the same",
+    "kind": "effect",
+    "moment": "minigame-reveal",
+    "when": "Don't Say the Same as Me: two teams said the same.",
+    "often": "Every match, once a reveal.",
+    "t": "as the match shows",
+    "status": "placed, to build",
+    "picked": "e"
+   },
+   {
+    "id": "s-comeback",
+    "name": "The Comeback",
+    "kind": "effect",
+    "moment": "comeback-game",
+    "when": "The Comeback: a team makes it back.",
+    "often": "Once a night.",
+    "t": "with \"Back from the dead!\" 0.9 s after",
+    "status": "placed, to build",
+    "picked": "a"
+   },
+   {
+    "id": "s-phone",
+    "name": "Calling a friend",
+    "kind": "effect",
+    "moment": "lifelines",
+    "when": "Call a Friend rings.",
+    "often": "Every call.",
+    "t": "0 s",
+    "status": "in the game",
+    "picked": "d"
+   },
+   {
+    "id": "s-double",
+    "name": "Double points",
+    "kind": "effect",
+    "moment": "lifelines",
+    "when": "Double Points played.",
+    "often": "Every time.",
+    "t": "0 s",
+    "status": "in the game",
+    "picked": "b"
+   },
+   {
+    "id": "s-soft",
+    "name": "Soft tap",
+    "kind": "effect",
+    "moment": "question",
+    "when": "A phone left the game (a flag), and small taps.",
+    "often": "When it happens.",
+    "t": "",
+    "status": "in the game",
+    "picked": "d"
+   },
+   {
+    "id": "s-join",
+    "name": "A player joins",
+    "kind": "effect",
+    "moment": "lobby",
+    "when": "-",
+    "often": "-",
+    "t": "",
+    "status": "removed by you",
+    "picked": null
+   },
+   {
+    "id": "m-hello",
+    "name": "Mascot says hello",
+    "kind": "effect",
+    "moment": "lobby",
+    "when": "The lobby: the second team joins (your words, 2 Dec).",
+    "often": "Once a night.",
+    "t": "as its card lands",
+    "status": "placed, to build",
+    "picked": "c"
+   },
+   {
+    "id": "m-happy",
+    "name": "Mascot cheers",
+    "kind": "effect",
+    "moment": "game-result",
+    "when": "Result scenes (each scene's timeline below).",
+    "often": "Every time that game's result plays.",
+    "t": "",
+    "status": "in the game: the result scenes",
+    "picked": "b"
+   },
+   {
+    "id": "m-sad",
+    "name": "Mascot is sad",
+    "kind": "effect",
+    "moment": "game-result",
+    "when": "Result scenes (each scene's timeline below).",
+    "often": "Every time that game's result plays.",
+    "t": "",
+    "status": "in the game: the result scenes",
+    "picked": "a"
+   },
+   {
+    "id": "m-peek",
+    "name": "Mascot peeks up",
+    "kind": "effect",
+    "moment": "question",
+    "when": "A mascot peeks.",
+    "often": "",
+    "t": "",
+    "status": "leave out (my recommendation)",
+    "picked": null,
+    "why": "The peeks are silent on purpose: they happen on every lock-in; a sound each time would be constant."
+   },
+   {
+    "id": "m-ride",
+    "name": "Riding the points",
+    "kind": "effect",
+    "moment": "game-result",
+    "when": "Result scenes (each scene's timeline below).",
+    "often": "Every time that game's result plays.",
+    "t": "",
+    "status": "in the game: the result scenes",
+    "picked": "a"
+   },
+   {
+    "id": "m-jump",
+    "name": "Mascot jumps",
+    "kind": "effect",
+    "moment": "game-result",
+    "when": "Result scenes (each scene's timeline below).",
+    "often": "Every time that game's result plays.",
+    "t": "",
+    "status": "in the game: the result scenes",
+    "picked": "a"
+   },
+   {
+    "id": "m-march",
+    "name": "Celebration march",
+    "kind": "effect",
+    "moment": "game-result",
+    "when": "Result scenes (each scene's timeline below).",
+    "often": "Every time that game's result plays.",
+    "t": "",
+    "status": "in the game: the result scenes",
+    "picked": "b"
+   },
+   {
+    "id": "m-giggle",
+    "name": "Mascot giggles",
+    "kind": "effect",
+    "moment": "game-result",
+    "when": "Winners giggle.",
+    "often": "",
+    "t": "",
+    "status": "leave out (my recommendation)",
+    "picked": "a",
+    "why": "The result scenes carry their own mascot sounds now."
+   },
+   {
+    "id": "m-gasp",
+    "name": "Mascot gasps",
+    "kind": "effect",
+    "moment": "wrong-steal",
+    "when": "A mascot gasps.",
+    "often": "",
+    "t": "",
+    "status": "leave out (my recommendation)",
+    "picked": null,
+    "why": "The wrong stamp has its sound and the MC; a gasp is a third layer."
+   },
+   {
+    "id": "m-cry",
+    "name": "Mascot cries",
+    "kind": "effect",
+    "moment": "end-of-night",
+    "when": "-",
+    "often": "-",
+    "t": "",
+    "status": "removed by you",
+    "picked": null
+   },
+   {
+    "id": "m-dance",
+    "name": "Mascot dances",
+    "kind": "effect",
+    "moment": "twerk",
+    "when": "Mascot dances.",
+    "often": "",
+    "t": "",
+    "status": "leave out (my recommendation)",
+    "picked": "c",
+    "why": "The twerk has its own music."
+   },
+   {
+    "id": "m-snore",
+    "name": "Mascot dozes off",
+    "kind": "effect",
+    "moment": "lobby",
+    "when": "A mascot dozes while nobody joins.",
+    "often": "",
+    "t": "",
+    "status": "leave out (my recommendation)",
+    "picked": "b",
+    "why": "The lobby has its music and the MC every 40 s; a snore on top is clutter."
+   },
+   {
+    "id": "m-crown",
+    "name": "Mascot takes the crown",
+    "kind": "effect",
+    "moment": "game-result",
+    "when": "Result scenes (each scene's timeline below).",
+    "often": "Every time that game's result plays.",
+    "t": "",
+    "status": "in the game: the result scenes",
+    "picked": "a"
+   },
+   {
+    "id": "m-oops",
+    "name": "Mascot takes a tumble",
+    "kind": "effect",
+    "moment": "roulette",
+    "when": "A mascot tumbles on the bullet.",
+    "often": "",
+    "t": "",
+    "status": "leave out (my recommendation)",
+    "picked": "a",
+    "why": "The bang and \"Bang! You're out.\" already make the moment."
+   },
+   {
+    "id": "c-cheer",
+    "name": "The crowd cheers",
+    "kind": "effect",
+    "moment": "game-result",
+    "when": "Result scenes (each scene's timeline below).",
+    "often": "Every time that game's result plays.",
+    "t": "",
+    "status": "in the game: the result scenes",
+    "picked": "c"
+   },
+   {
+    "id": "c-aww",
+    "name": "The crowd says awww",
+    "kind": "effect",
+    "moment": "wrong-nobody",
+    "when": "The crowd says awww.",
+    "often": "",
+    "t": "",
+    "status": "leave out (my recommendation)",
+    "picked": "a",
+    "why": "Nobody right has the tumbleweed and a line."
+   },
+   {
+    "id": "c-laugh",
+    "name": "The crowd laughs",
+    "kind": "effect",
+    "moment": "wrong-steal",
+    "when": "The crowd laughs after a roast.",
+    "often": "",
+    "t": "",
+    "status": "leave out (my recommendation)",
+    "picked": "a",
+    "why": "The rimshot already follows every roast."
+   },
+   {
+    "id": "c-ooh",
+    "name": "The crowd says oooh",
+    "kind": "effect",
+    "moment": "stakes",
+    "when": "Secret Stakes: a team bets its most (also the Map scene).",
+    "often": "Once a game at most.",
+    "t": "as the bet shows",
+    "status": "placed, to build",
+    "picked": "b"
+   },
+   {
+    "id": "c-applause",
+    "name": "Applause",
+    "kind": "effect",
+    "moment": "end-of-night",
+    "when": "The awards: after the last award lands (also 3 scenes).",
+    "often": "Once a night.",
+    "t": "0.3 s after the last award",
+    "status": "placed, to build",
+    "picked": "b"
+   },
+   {
+    "id": "c-boo",
+    "name": "A playful boo",
+    "kind": "effect",
+    "moment": "wrong-steal",
+    "when": "The crowd boos.",
+    "often": "",
+    "t": "",
+    "status": "leave out (my recommendation)",
+    "picked": null,
+    "why": "Booing a team in the room feels mean at a party."
+   },
+   {
+    "id": "mu-leaderboard",
+    "name": "The leaderboard",
+    "kind": "music",
+    "moment": "leaderboard",
+    "when": "After every mini-game and every round of questions: the leaderboard, 7.6 seconds (the bands sweep in, slide to their places at 2.2 s, the points run in, the crown drops on the leader, the bands sweep out).",
+    "often": "",
+    "t": "",
+    "status": "in the game",
+    "picked": "a"
+   },
+   {
+    "id": "mu-winner",
+    "name": "The winner's moment",
+    "kind": "music",
+    "moment": "winner",
+    "when": "The end of the night: the winner's moment, 6.8 seconds (the camera dives in on the winner, the crown, the pull back out), before the final screen and its awards; the end music comes after. It would take the place of today's fanfare there.",
+    "often": "",
+    "t": "",
+    "status": "in the game",
+    "picked": "c"
+   },
+   {
+    "id": "mu-think",
+    "name": "Thinking music",
+    "kind": "music",
+    "moment": "question",
+    "when": "Thinking music: today under a running clock only; planned: the quiz bed (below).",
+    "often": "",
+    "t": "",
+    "status": "in the game",
+    "picked": "a"
+   },
+   {
+    "id": "mu-sudden",
+    "name": "Sudden death",
+    "kind": "music",
+    "moment": "sudden-death",
+    "when": "Sudden death, while the tied teams answer: tense, quiet, under everything; it stops when 10 seconds are left and at the reveal. It loops.",
+    "often": "",
+    "t": "",
+    "status": "in the game",
+    "picked": "a"
+   },
+   {
+    "id": "mu-kickoff",
+    "name": "The kick-off show",
+    "kind": "music",
+    "moment": "kickoff",
+    "when": "Right after Start, before the night's plan: the kick-off show, 8.5 seconds (the roll call, one spotlight per team, until 4 s; at 4.4 s the Quiz Me Baby sign slams in and lights up, the confetti; the sign held until 8.5 s: the owner, 2 Dec). Plays once, in place of the lobby music.",
+    "often": "",
+    "t": "",
+    "status": "in the game",
+    "picked": "d"
+   },
+   {
+    "id": "mu-twerk",
+    "name": "The lead change twerk",
+    "kind": "music",
+    "moment": "twerk",
+    "when": "After the leaderboard, whenever a new team has taken first place: its mascot twerks, huge, about 4 seconds. A mocking 'la la la' playground taunt.",
+    "often": "",
+    "t": "",
+    "status": "in the game",
+    "picked": "b"
+   },
+   {
+    "id": "mu-home",
+    "name": "Opening music",
+    "kind": "music",
+    "moment": "lobby",
+    "when": "Moved: it is now the lobby's music (mu-lobby, version 2, accepted); no music on the home screen.",
+    "often": "",
+    "t": "",
+    "status": "in the game",
+    "picked": null
+   },
+   {
+    "id": "mu-lobby",
+    "name": "Lobby music",
+    "kind": "music",
+    "moment": "lobby",
+    "when": "The lobby's music: the opening music, 2 min 15 s, looping, low (you accepted, 3 Dec).",
+    "often": "The whole lobby.",
+    "t": "",
+    "status": "in the game",
+    "picked": null
+   },
+   {
+    "id": "mu-losers",
+    "name": "The losers pick",
+    "kind": "music",
+    "moment": "losers-pick",
+    "when": "The losers pick: while the losing team chooses (replaces today's lounge tune).",
+    "often": "",
+    "t": "",
+    "status": "in the game",
+    "picked": null
+   },
+   {
+    "id": "mu-end",
+    "name": "End of the night",
+    "kind": "music",
+    "moment": "end-of-night",
+    "when": "After the winner's moment and the awards, until the game is closed.",
+    "often": "",
+    "t": "",
+    "status": "in the game",
+    "picked": null
+   },
+   {
+    "id": "mu-standoff",
+    "name": "Sudden death's standoff",
+    "kind": "music",
+    "moment": "sudden-death",
+    "when": "Before sudden death's card: the tied teams face off as cowboys at sunset, the draw at about 3.8 s, then today's card. About 5 seconds.",
+    "often": "",
+    "t": "",
+    "status": "in the game",
+    "picked": "a"
+   },
+   {
+    "id": "mu-comeback",
+    "name": "The Comeback's montage",
+    "kind": "music",
+    "moment": "comeback-montage",
+    "when": "The teams far behind train and jump onto the podium, THE COMEBACK slams in at about 3.3 s, the leaders peek nervously. About 5 seconds, before the Comeback's announcement.",
+    "often": "",
+    "t": "",
+    "status": "in the game",
+    "picked": "a"
+   },
+   {
+    "id": "mu-lastround",
+    "name": "The last round",
+    "kind": "music",
+    "moment": "last-round",
+    "when": "Before the night's last game: a fuse burns down to a bomb, BOOM at about 3.3 s, then THE LAST ROUND. About 4.6 seconds.",
+    "often": "",
+    "t": "",
+    "status": "in the game",
+    "picked": "c"
+   },
+   {
+    "id": "a-casino",
+    "name": "The casino's room",
+    "kind": "effect",
+    "moment": "game-result",
+    "when": "Result scenes (each scene's timeline below).",
+    "often": "Every time that game's result plays.",
+    "t": "",
+    "status": "in the game: the result scenes",
+    "picked": "a"
+   },
+   {
+    "id": "s-deal",
+    "name": "A card dealt",
+    "kind": "effect",
+    "moment": "game-result",
+    "when": "Result scenes (each scene's timeline below).",
+    "often": "Every time that game's result plays.",
+    "t": "",
+    "status": "in the game: the result scenes",
+    "picked": "b"
+   },
+   {
+    "id": "s-chips",
+    "name": "Chips pushed in",
+    "kind": "effect",
+    "moment": "game-result",
+    "when": "Result scenes (each scene's timeline below).",
+    "often": "Every time that game's result plays.",
+    "t": "",
+    "status": "in the game: the result scenes",
+    "picked": "c"
+   },
+   {
+    "id": "s-clink",
+    "name": "The whisky glass",
+    "kind": "effect",
+    "moment": "game-result",
+    "when": "Result scenes (each scene's timeline below).",
+    "often": "Every time that game's result plays.",
+    "t": "",
+    "status": "in the game: the result scenes",
+    "picked": "c"
+   },
+   {
+    "id": "s-lighter",
+    "name": "The cigar lit",
+    "kind": "effect",
+    "moment": "game-result",
+    "when": "Result scenes (each scene's timeline below).",
+    "often": "Every time that game's result plays.",
+    "t": "",
+    "status": "in the game: the result scenes",
+    "picked": "a"
+   },
+   {
+    "id": "a-stadium",
+    "name": "The stadium at night",
+    "kind": "effect",
+    "moment": "game-result",
+    "when": "Result scenes (each scene's timeline below).",
+    "often": "Every time that game's result plays.",
+    "t": "",
+    "status": "in the game: the result scenes",
+    "picked": "b"
+   },
+   {
+    "id": "s-flashbulbs",
+    "name": "The flashbulbs",
+    "kind": "effect",
+    "moment": "game-result",
+    "when": "Result scenes (each scene's timeline below).",
+    "often": "Every time that game's result plays.",
+    "t": "",
+    "status": "in the game: the result scenes",
+    "picked": "b"
+   },
+   {
+    "id": "s-can",
+    "name": "A tin can hit",
+    "kind": "effect",
+    "moment": "game-result",
+    "when": "Result scenes (each scene's timeline below).",
+    "often": "Every time that game's result plays.",
+    "t": "",
+    "status": "in the game: the result scenes",
+    "picked": "c"
+   },
+   {
+    "id": "s-ricochet",
+    "name": "A ricochet",
+    "kind": "effect",
+    "moment": "game-result",
+    "when": "Result scenes (each scene's timeline below).",
+    "often": "Every time that game's result plays.",
+    "t": "",
+    "status": "in the game: the result scenes",
+    "picked": "b"
+   },
+   {
+    "id": "a-western",
+    "name": "The western street",
+    "kind": "effect",
+    "moment": "game-result",
+    "when": "Result scenes (each scene's timeline below).",
+    "often": "Every time that game's result plays.",
+    "t": "",
+    "status": "in the game: the result scenes",
+    "picked": "a"
+   },
+   {
+    "id": "s-clang",
+    "name": "Swords clash",
+    "kind": "effect",
+    "moment": "game-result",
+    "when": "Battle of the Captains' result: each clash of the cutlasses (was a tone the game made; now a real clash, one take, 4 Dec).",
+    "often": "Every Battle result.",
+    "t": "",
+    "status": "in the game: the Battle's scene",
+    "picked": "a"
+   },
+   {
+    "id": "s-cardflip",
+    "kind": "effect",
+    "moment": "game-result",
+    "name": "A tarot card turns over",
+    "when": "Don't Say the Same as Me, option 6 (the fortune teller): each card turned. Replaces the bouncy sound, as you asked.",
+    "status": "made, for option 6 (not in the game until you pick it)"
+   },
+   {
+    "id": "a-magic",
+    "kind": "effect",
+    "moment": "game-result",
+    "name": "The magician's opening",
+    "when": "Don't Say the Same as Me, option 6: the scene's start. New, as you asked.",
+    "status": "made, for option 6 (not in the game until you pick it)"
+   }
+  ],
+  "music": {
+   "today": "Music plays only at the night's big moments (lobby, kick-off, leaderboard, twerk, last round, Comeback, sudden death, winner, end) and under a running clock (mu-think). Between them, during the questions, there is silence.",
+   "plan": [
+    {
+     "k": "The quiz bed",
+     "what": "One low, steady track under every round of questions and every mini-game, from the first question to the game's last reveal: the thinking music (mu-think) made longer (a 2-minute loop, same feel), at about a quarter of the volume."
+    },
+    {
+     "k": "It steps aside",
+     "what": "It dips to half under the MC, the RIGHT/WRONG stamps and the steal, and comes back up in 1 s. It fades out (1.5 s) before a result scene, the leaderboard, the twerk and every night moment, which have their own music, and fades back in on the next question."
+    },
+    {
+     "k": "The clock",
+     "what": "In the last 10 s of a clock it gets a little louder and the ticks come in, as today; at time's up it stops dead (the horn has the moment) and comes back with the reveal."
+    },
+    {
+     "k": "The lobby and the menus",
+     "what": "Unchanged: the lobby's music; the losers' pick has its own (mu-losers)."
+    },
+    {
+     "k": "Your switch",
+     "what": "The music switch (host, and Team A's captain with no host) turns the bed off too; the phones with no TV play it only on the game phone, as today's sounds."
+    }
+   ],
+   "ask": "One bed for everything, or one per game (a western feel under Roulette, a casino under Stakes, and so on: 14 more tracks to make and pick)? My recommendation: one bed now, per-game later if you miss it."
+  },
+  "short": {
+   "leave": [
+    {
+     "id": "s-climb",
+     "name": "A team climbs",
+     "why": "Over the leaderboard's music the rows already move with it; you asked to check the clash: it clashes."
+    },
+    {
+     "id": "m-peek",
+     "name": "Mascot peeks up",
+     "why": "The peeks are silent on purpose: they happen on every lock-in; a sound each time would be constant."
+    },
+    {
+     "id": "m-giggle",
+     "name": "Mascot giggles",
+     "why": "The result scenes carry their own mascot sounds now."
+    },
+    {
+     "id": "m-gasp",
+     "name": "Mascot gasps",
+     "why": "The wrong stamp has its sound and the MC; a gasp is a third layer."
+    },
+    {
+     "id": "m-dance",
+     "name": "Mascot dances",
+     "why": "The twerk has its own music."
+    },
+    {
+     "id": "m-snore",
+     "name": "Mascot dozes off",
+     "why": "The lobby has its music and the MC every 40 s; a snore on top is clutter."
+    },
+    {
+     "id": "m-oops",
+     "name": "Mascot takes a tumble",
+     "why": "The bang and \"Bang! You're out.\" already make the moment."
+    },
+    {
+     "id": "c-aww",
+     "name": "The crowd says awww",
+     "why": "Nobody right has the tumbleweed and a line."
+    },
+    {
+     "id": "c-laugh",
+     "name": "The crowd laughs",
+     "why": "The rimshot already follows every roast."
+    },
+    {
+     "id": "c-boo",
+     "name": "A playful boo",
+     "why": "Booing a team in the room feels mean at a party."
+    },
+    {
+     "id": "mc-buzz",
+     "name": "Buzzed!",
+     "why": "Buzz!: you deleted \"Buzz, scream your answer out loud\" (people talk anyway); this is the same moment."
+    },
+    {
+     "id": "mc-name-you-call-that-a-team",
+     "name": "[team name] … you call that a team?",
+     "why": "Said to the last team on the leaderboard: in a room of friends it lands as mean, like the booing."
+    },
+    {
+     "id": "mc-name-are-you-even-trying",
+     "name": "[team name] … are you even trying?",
+     "why": "Same: a dig at the last team, twice a night would sting."
+    },
+    {
+     "id": "mc-captains-lock-it-in",
+     "name": "Captains, lock it in!",
+     "why": "The clock already has the ticks and the last 10 s; a line every clock is the clutter you want to avoid."
+    }
+   ],
+   "unsure": [
+    {
+     "k": "Saying the team names",
+     "what": "15 lines say a team's name (\"[name] take the lead!\"), and Team A to H are made. The game can say Team A to H today; the real names need them said live, which needs a change to the database (your yes). Until then: Team A to H, or keep these lines out?"
+    },
+    {
+     "k": "Is it Chad? It's always Chad.",
+     "what": "Funny only when the flag is Chad or one that looks like it (Romania, Andorra, Moldova). Say it only then, or leave it out?"
+    },
+    {
+     "k": "I sure did mention you had 30 seconds…",
+     "what": "The Auction: I'd say it when a team's time runs out before it bids. Is that the moment you meant?"
+    },
+    {
+     "k": "The background music",
+     "what": "One bed for everything, or one per game (a western feel under Roulette, a casino under Stakes, and so on: 14 more tracks to make and pick)? My recommendation: one bed now, per-game later if you miss it."
+    }
+   ]
+  },
+  "scenes": [
+   {
+    "game": "Standard Trivia",
+    "component": "components/QuizShow.tsx",
+    "when": "2 teams: every round's end (screen roundScore, 'Round N'); 3-8: the end of a Standard Trivia game (summary)",
+    "plays_in": {
+     "two_teams": true,
+     "three_to_eight": true,
+     "tv": true,
+     "no_tv_phone": true,
+     "note": "No TV: plays once on every phone, but only the phone running the game makes sound (lib/sound.ts soundHere); a phone that already saw it (reload) shows it held and silent (sound={!hold})."
+    },
+    "secs": {
+     "2": 6.28,
+     "8": 6.85
+    },
+    "events": [
+     {
+      "t_2teams": 0,
+      "t_8teams": 0,
+      "file": "a-studio",
+      "on_screen": "studio dark, lights coming up",
+      "vol": "file gain 0.093"
+     },
+     {
+      "t_2teams": 0.05,
+      "t_8teams": 0.05,
+      "file": "s-open",
+      "on_screen": "studio lights come up, podiums/mascots come in, 'Round 1' on LED wall",
+      "vol": 0.55
+     },
+     {
+      "t_2teams": 1.15,
+      "t_8teams": 1.15,
+      "file": "s-counter",
+      "on_screen": "podium displays start rolling up (from 1.0 s, 2 s)",
+      "vol": 0.8
+     },
+     {
+      "t_2teams": 2.43,
+      "t_8teams": 2.43,
+      "file": "s-drumroll",
+      "on_screen": "displays finishing"
+     },
+     {
+      "t_2teams": 3.25,
+      "t_8teams": 3.25,
+      "file": "s-buzzer",
+      "on_screen": "winner slams its buzzer, bulbs chase gold, spotlight",
+      "vol": 0.7
+     },
+     {
+      "t_2teams": 3.35,
+      "t_8teams": 3.35,
+      "file": "s-cannon",
+      "on_screen": "confetti cannons fire",
+      "vol": 0.75
+     },
+     {
+      "t_2teams": 3.55,
+      "t_8teams": 3.55,
+      "file": "s-win",
+      "on_screen": "place tags pop up over heads"
+     },
+     {
+      "t_2teams": 3.7,
+      "t_8teams": 3.7,
+      "file": "c-applause",
+      "on_screen": "result line goes up on the wall",
+      "vol": 0.55
+     },
+     {
+      "t_2teams": 3.85,
+      "t_8teams": 3.85,
+      "file": "m-sad",
+      "on_screen": "losers' sad faces",
+      "vol": 0.8
+     },
+     {
+      "t_2teams": 4.8,
+      "t_8teams": 4.8,
+      "file": "m-ride",
+      "on_screen": "points fly up to the header, winner's mascot riding",
+      "vol": 0.7
+     },
+     {
+      "t_2teams": 5.65,
+      "t_8teams": 5.65,
+      "file": "s-point",
+      "on_screen": "first (best) team's points land in header",
+      "vol": 0.7
+     },
+     {
+      "t_8teams": 6.35,
+      "file": "s-point",
+      "on_screen": "last team's points land",
+      "vol": 0.7
+     }
+    ]
+   },
+   {
+    "game": "Secret Stakes",
+    "component": "components/StakesTable.tsx",
+    "when": null,
+    "plays_in": {
+     "two_teams": true,
+     "three_to_eight": true,
+     "tv": true,
+     "no_tv_phone": true,
+     "note": "No TV: plays once on every phone, but only the phone running the game makes sound (lib/sound.ts soundHere); a phone that already saw it (reload) shows it held and silent (sound={!hold})."
+    },
+    "secs": {
+     "2": 7.75,
+     "8": 8.21
+    },
+    "events": [
+     {
+      "t_2teams": 0,
+      "t_8teams": 0,
+      "file": "s-win",
+      "on_screen": "scene starts"
+     },
+     {
+      "t_2teams": 0,
+      "t_8teams": 0,
+      "file": "a-casino",
+      "on_screen": "casino room",
+      "vol": "file gain 0.271"
+     },
+     {
+      "t_2teams": "0.58, 0.70 / 2.23, 2.35 / 3.88, 4.00",
+      "t_8teams": "0.58, 0.82, 1.06 / 2.23, 2.47, 2.71 / 3.88, 4.12, 4.36",
+      "file": "s-deal",
+      "on_screen": "dealer deals a card to each team (sign 'Round n of 3')"
+     },
+     {
+      "t_2teams": "1.05 / 2.70 / 4.35",
+      "t_8teams": "1.05 / 2.70 / 4.35",
+      "file": "s-chips",
+      "on_screen": "each team pushes its bet into its circle",
+      "vol": 0.7
+     },
+     {
+      "t_2teams": "1.50 / 3.15 / 4.80",
+      "t_8teams": "1.50 / 3.15 / 4.80",
+      "file": "s-coin",
+      "on_screen": "hand settles: dealer pays the winners",
+      "vol": 0.3
+     },
+     {
+      "t_2teams": "1.80 / 3.45 / 5.10",
+      "t_8teams": "1.80 / 3.45 / 5.10",
+      "file": "s-dropaway",
+      "on_screen": "dealer takes losers' chips and card back"
+     },
+     {
+      "t_2teams": 5.5,
+      "t_8teams": 5.5,
+      "file": "m-happy",
+      "on_screen": "end: winners happy with big stacks"
+     },
+     {
+      "t_8teams": 5.86,
+      "file": "s-lighter",
+      "on_screen": "a winner's cigar is lit",
+      "vol": 0.7
+     },
+     {
+      "t_2teams": 5.8,
+      "t_8teams": 5.8,
+      "file": "s-win",
+      "on_screen": "biggest winner in the lamp's light"
+     },
+     {
+      "t_2teams": 5.95,
+      "t_8teams": 5.95,
+      "file": "c-cheer",
+      "on_screen": "props out",
+      "vol": 0.7
+     },
+     {
+      "t_2teams": 6,
+      "t_8teams": 6,
+      "file": "m-sad",
+      "on_screen": "losers glum with small stacks"
+     },
+     {
+      "t_2teams": 6.2,
+      "t_8teams": 6.52,
+      "file": "s-clink",
+      "on_screen": "a glass of whisky slid across"
+     },
+     {
+      "t_2teams": 6.5,
+      "t_8teams": 6.5,
+      "file": "m-ride",
+      "on_screen": "points fly to the header",
+      "vol": 0.7
+     },
+     {
+      "t_2teams": 7.3,
+      "t_8teams": 7.3,
+      "file": "s-point",
+      "on_screen": "biggest winner's points land",
+      "vol": 0.7
+     },
+     {
+      "t_8teams": 7.86,
+      "file": "s-point",
+      "on_screen": "last team's points land",
+      "vol": 0.7
+     }
+    ],
+    "fixed": "4 Dec: its points leave a touch sooner with 5-8 teams (7.97 s with 8, was 8.21); the game's extra win sound at 0 s removed."
+   },
+   {
+    "game": "Russian Roulette",
+    "component": "components/HighNoon.tsx",
+    "when": null,
+    "plays_in": {
+     "two_teams": true,
+     "three_to_eight": true,
+     "tv": true,
+     "no_tv_phone": true,
+     "note": "No TV: plays once on every phone, but only the phone running the game makes sound (lib/sound.ts soundHere); a phone that already saw it (reload) shows it held and silent (sound={!hold}). 2 teams: no scene when the host must decide (S.needsHost)."
+    },
+    "secs": {
+     "2": 7.14,
+     "8": 7.72
+    },
+    "events": [
+     {
+      "t_2teams": 0,
+      "t_8teams": 0,
+      "file": "a-western",
+      "on_screen": "the street at high noon",
+      "vol": "file gain 0.143"
+     },
+     {
+      "t_2teams": "1.30 / 2.42 / 3.54",
+      "t_8teams": "1.30 / 2.42 / 3.54",
+      "file": "s-shot or s-bang",
+      "on_screen": "every team fires shot i at once",
+      "vol": "0.75 (s-bang) / 0.7 (s-shot)"
+     },
+     {
+      "t_2teams": "1.34 / 2.46 / 3.58",
+      "t_8teams": "1.34 / 2.46 / 3.58",
+      "file": "s-shot",
+      "on_screen": "the other teams' ordinary shots under the bang",
+      "vol": 0.45
+     },
+     {
+      "t_2teams": "1.42 / 2.54 / 3.66",
+      "t_8teams": "1.42 / 2.54 / 3.66",
+      "file": "s-can",
+      "on_screen": "a can knocked flying, total over head goes up",
+      "vol": 0.8
+     },
+     {
+      "t_2teams": "1.54 / 2.66 / 3.78",
+      "t_8teams": "1.54 / 2.66 / 3.78",
+      "file": "s-coin",
+      "on_screen": "points on the head total",
+      "vol": 0.25
+     },
+     {
+      "t_2teams": "1.52 / 2.64 / 3.76 (or 1.42...)",
+      "t_8teams": "1.52 / 2.64 / 3.76",
+      "file": "s-ricochet",
+      "on_screen": "a miss kicks up dust",
+      "vol": 0.7
+     },
+     {
+      "t_2teams": 4.66,
+      "t_8teams": 4.66,
+      "file": "s-win",
+      "on_screen": "places: sheriff's star, tumbleweed rolls through"
+     },
+     {
+      "t_2teams": 4.76,
+      "t_8teams": 4.76,
+      "file": "c-cheer",
+      "on_screen": "places and adds shown",
+      "vol": 0.6
+     },
+     {
+      "t_2teams": 5.81,
+      "t_8teams": 5.81,
+      "file": "m-ride",
+      "on_screen": "points fly up",
+      "vol": 0.7
+     },
+     {
+      "t_2teams": 6.67,
+      "t_8teams": 6.67,
+      "file": "s-point",
+      "on_screen": "first points land",
+      "vol": 0.7
+     },
+     {
+      "t_8teams": 7.37,
+      "file": "s-point",
+      "on_screen": "last points land",
+      "vol": 0.7
+     }
+    ]
+   },
+   {
+    "game": "Majority Rules",
+    "component": "components/ElectionNight.tsx",
+    "when": null,
+    "plays_in": {
+     "two_teams": true,
+     "three_to_eight": true,
+     "tv": true,
+     "no_tv_phone": true,
+     "note": "No TV: plays once on every phone, but only the phone running the game makes sound (lib/sound.ts soundHere); a phone that already saw it (reload) shows it held and silent (sound={!hold}). 2 teams still tied (host decides): the count only (pending), then on the TV the scene plays again in full once the host calls it (keyed on pending)."
+    },
+    "secs": {
+     "2": 5.2,
+     "8": 5.96
+    },
+    "events": [
+     {
+      "t_2teams": 0,
+      "t_8teams": 0,
+      "file": "s-win",
+      "on_screen": "scene starts"
+     },
+     {
+      "t_2teams": 0,
+      "t_8teams": 0,
+      "file": "a-count",
+      "on_screen": "the counting hall",
+      "vol": "file gain 0.104"
+     },
+     {
+      "t_2teams": 0.6,
+      "t_8teams": 0.6,
+      "file": "s-shuffle",
+      "on_screen": "ballots about to land",
+      "vol": 0.5
+     },
+     {
+      "t_2teams": 0.75,
+      "t_8teams": 0.75,
+      "file": "s-drumroll",
+      "on_screen": "the count starts"
+     },
+     {
+      "t_2teams": "0.87, 1.07, ... 2.07 (7)",
+      "t_8teams": "0.87, 1.07, ... 2.27 (8)",
+      "file": "s-thud",
+      "on_screen": "a bundle lands on every table at once, share counts up",
+      "vol": 0.6
+     },
+     {
+      "t_2teams": 2.5,
+      "t_8teams": 2.7,
+      "file": "s-trumpet",
+      "on_screen": "declaration: winner in the spotlight"
+     },
+     {
+      "t_2teams": 2.55,
+      "t_8teams": 2.75,
+      "file": "s-balloons",
+      "on_screen": "nets open, balloons pour down",
+      "vol": 0.8
+     },
+     {
+      "t_2teams": 2.8,
+      "t_8teams": 3,
+      "file": "c-cheer",
+      "on_screen": "places and adds",
+      "vol": 0.6
+     },
+     {
+      "t_2teams": 3.05,
+      "t_8teams": 3.25,
+      "file": "s-win",
+      "on_screen": "game's line along the bottom (R+0.6)"
+     },
+     {
+      "t_2teams": 3.95,
+      "t_8teams": 4.15,
+      "file": "m-ride",
+      "on_screen": "points fly up",
+      "vol": 0.7
+     },
+     {
+      "t_2teams": 4.85,
+      "t_8teams": 5.05,
+      "file": "s-point",
+      "on_screen": "winner's points land",
+      "vol": 0.7
+     },
+     {
+      "t_8teams": 5.61,
+      "file": "s-point",
+      "on_screen": "last points land",
+      "vol": 0.7
+     }
+    ],
+    "fixed": "4 Dec: the game's extra win sound at 0 s removed (it played twice)."
+   },
+   {
+    "game": "Guess the Flag",
+    "component": "components/FlagNight.tsx",
+    "when": null,
+    "plays_in": {
+     "two_teams": true,
+     "three_to_eight": true,
+     "tv": true,
+     "no_tv_phone": true,
+     "note": "No TV: plays once on every phone, but only the phone running the game makes sound (lib/sound.ts soundHere); a phone that already saw it (reload) shows it held and silent (sound={!hold}). 2 teams: no scene when the host must decide (needsHost); then the engine's s-win plays instead."
+    },
+    "secs": {
+     "2": 6.9,
+     "8": 7.46
+    },
+    "events": [
+     {
+      "t_2teams": 0,
+      "t_8teams": 0,
+      "file": "a-stadium",
+      "on_screen": "the stadium",
+      "vol": "file gain 0.123"
+     },
+     {
+      "t_2teams": 0.15,
+      "t_8teams": 0.15,
+      "file": "s-spotlight",
+      "on_screen": "floodlights come on, a bank at a time",
+      "vol": 0.8
+     },
+     {
+      "t_2teams": 0.3,
+      "t_8teams": 0.3,
+      "file": "m-march",
+      "on_screen": "mascots march out along the track",
+      "vol": 0.8
+     },
+     {
+      "t_2teams": 1.45,
+      "t_8teams": 1.45,
+      "file": "m-jump",
+      "on_screen": "top three hop onto the podium",
+      "vol": 0.8
+     },
+     {
+      "t_2teams": 2.2,
+      "t_8teams": 2.2,
+      "file": "s-trumpet",
+      "on_screen": "the anthem: flags go up their masts (2.3 s)"
+     },
+     {
+      "t_2teams": 4.4,
+      "t_8teams": 4.4,
+      "file": "m-crown",
+      "on_screen": "medals go round the mascots' necks",
+      "vol": 0.8
+     },
+     {
+      "t_2teams": 4.5,
+      "t_8teams": 4.5,
+      "file": "s-flashbulbs",
+      "on_screen": "flashbulbs round the stands, winner in the spotlight",
+      "vol": 0.8
+     },
+     {
+      "t_2teams": 4.55,
+      "t_8teams": 4.55,
+      "file": "c-cheer",
+      "on_screen": "crowd cheers",
+      "vol": 0.7
+     },
+     {
+      "t_2teams": 4.9,
+      "t_8teams": 4.9,
+      "file": "s-bang",
+      "on_screen": "fireworks over the roof",
+      "vol": 0.45
+     },
+     {
+      "t_2teams": 5.45,
+      "t_8teams": 5.45,
+      "file": "s-bang",
+      "on_screen": "second firework",
+      "vol": 0.35
+     },
+     {
+      "t_2teams": 5.7,
+      "t_8teams": 5.7,
+      "file": "m-ride",
+      "on_screen": "points fly up, winner's mascot riding",
+      "vol": 0.7
+     },
+     {
+      "t_2teams": 6.5,
+      "t_8teams": 6.5,
+      "file": "s-point",
+      "on_screen": "winner's points land",
+      "vol": 0.7
+     },
+     {
+      "t_8teams": 7.06,
+      "file": "s-point",
+      "on_screen": "last points land",
+      "vol": 0.6
+     }
+    ]
+   },
+   {
+    "game": "Guess the Airport",
+    "component": "components/AirportNight.tsx",
+    "when": null,
+    "plays_in": {
+     "two_teams": true,
+     "three_to_eight": true,
+     "tv": true,
+     "no_tv_phone": true,
+     "note": "No TV: plays once on every phone, but only the phone running the game makes sound (lib/sound.ts soundHere); a phone that already saw it (reload) shows it held and silent (sound={!hold}). 2 teams: no scene when the host must decide."
+    },
+    "secs": {
+     "2": 4.835,
+     "8": 5.935
+    },
+    "events": [
+     {
+      "t_2teams": 0.55,
+      "t_8teams": 0.55,
+      "file": "s-flaps",
+      "on_screen": "split-flap board clatters into life",
+      "vol": 0.8
+     },
+     {
+      "t_2teams": 1.75,
+      "t_8teams": 1.75,
+      "file": "s-flaps",
+      "on_screen": "board still flipping (numbers, statuses)",
+      "vol": 0.6
+     },
+     {
+      "t_2teams": 2.635,
+      "t_8teams": 3.175,
+      "file": "s-climb",
+      "on_screen": "a plane takes off outside",
+      "vol": 0.7
+     },
+     {
+      "t_2teams": 2.835,
+      "t_8teams": 3.375,
+      "file": "s-win",
+      "on_screen": "Boarding blinks for the winner, its mascot jumps up with its suitcase"
+     },
+     {
+      "t_2teams": 2.935,
+      "t_8teams": 3.475,
+      "file": "c-cheer",
+      "on_screen": "statuses (On time, Delayed, Cancelled)",
+      "vol": 0.7
+     },
+     {
+      "t_2teams": 3.635,
+      "t_8teams": 4.175,
+      "file": "m-ride",
+      "on_screen": "points fly up",
+      "vol": 0.7
+     },
+     {
+      "t_2teams": 4.435,
+      "t_8teams": 4.975,
+      "file": "s-point",
+      "on_screen": "winner's points land",
+      "vol": 0.7
+     },
+     {
+      "t_8teams": 5.535,
+      "file": "s-point",
+      "on_screen": "last points land",
+      "vol": 0.6
+     }
+    ]
+   },
+   {
+    "game": "The Auction",
+    "component": "components/AuctionHouse.tsx",
+    "when": null,
+    "plays_in": {
+     "two_teams": true,
+     "three_to_eight": false,
+     "tv": true,
+     "no_tv_phone": true,
+     "note": "2 teams only (the Auction is 2 teams only): TV with a host or without, and no TV. No TV: plays once on every phone, but only the phone running the game makes sound (lib/sound.ts soundHere); a phone that already saw it (reload) shows it held and silent (sound={!hold})."
+    },
+    "secs": {
+     "2": 6.86,
+     "8": null
+    },
+    "events": [
+     {
+      "t_2teams": "0.55 / 2.00 / 3.45",
+      "file": "s-spotlight",
+      "on_screen": "lot i lights up on the easel",
+      "vol": 0.45
+     },
+     {
+      "t_2teams": "0.83 / 2.28 / 3.73",
+      "file": "s-bet",
+      "on_screen": "buyer raises its paddle, count goes up",
+      "vol": 0.7
+     },
+     {
+      "t_2teams": "1.17 / 2.62 / 4.07",
+      "file": "s-gavel",
+      "on_screen": "gavel comes down: SOLD",
+      "vol": "0.8; the last lot 1.0"
+     },
+     {
+      "t_2teams": "1.41 / 2.86 / 4.31",
+      "file": "s-curtain (removed: SILENT)",
+      "on_screen": "painting carried up to the buyer's wall",
+      "vol": 0.45
+     },
+     {
+      "t_2teams": 4.91,
+      "file": "s-win",
+      "on_screen": "winner in the spotlight with its paintings"
+     },
+     {
+      "t_2teams": 5.01,
+      "file": "c-applause",
+      "on_screen": "the room applauds",
+      "vol": 0.7
+     },
+     {
+      "t_2teams": 5.66,
+      "file": "m-ride",
+      "on_screen": "winner's points fly up",
+      "vol": 0.7
+     },
+     {
+      "t_2teams": 6.46,
+      "file": "s-point",
+      "on_screen": "winner's points land",
+      "vol": 0.7
+     }
+    ],
+    "fixed": "4 Dec: with 4 or 5 lots the lots come quicker (7.91 s, was 8.31 and 9.76)."
+   },
+   {
+    "game": "Fool Me Twice",
+    "component": "components/Interrogation.tsx",
+    "when": null,
+    "plays_in": {
+     "two_teams": true,
+     "three_to_eight": true,
+     "tv": true,
+     "no_tv_phone": true,
+     "note": "No TV: plays once on every phone, but only the phone running the game makes sound (lib/sound.ts soundHere); a phone that already saw it (reload) shows it held and silent (sound={!hold}). 2 teams: no scene when the host must decide."
+    },
+    "secs": {
+     "2": 6.6,
+     "8": 7.46
+    },
+    "events": [
+     {
+      "t_2teams": 0.15,
+      "t_8teams": 0.15,
+      "file": "s-click",
+      "on_screen": "the lamp clicks on"
+     },
+     {
+      "t_2teams": "1.183, 1.617, 2.05, 2.483, 2.917, 3.35",
+      "t_8teams": "same",
+      "file": "s-click",
+      "on_screen": "lie-detector pens draw fact i's points"
+     },
+     {
+      "t_2teams": "3.92, 4.22, 4.52",
+      "t_8teams": "3.92, 4.22, 4.52, 4.82",
+      "file": "s-thud",
+      "on_screen": "case file i slapped down (mugshot clipped on)",
+      "vol": 0.75
+     },
+     {
+      "t_2teams": 4.85,
+      "t_8teams": 5.15,
+      "file": "s-lie",
+      "on_screen": "the lamp swings onto the winner, places",
+      "vol": 0.7
+     },
+     {
+      "t_2teams": 5,
+      "t_8teams": 5.3,
+      "file": "s-win",
+      "on_screen": "winner's places shown"
+     },
+     {
+      "t_2teams": 5.4,
+      "t_8teams": 5.7,
+      "file": "m-ride",
+      "on_screen": "points fly up",
+      "vol": 0.7
+     },
+     {
+      "t_2teams": 6.2,
+      "t_8teams": 6.5,
+      "file": "s-point",
+      "on_screen": "winner's points land",
+      "vol": 0.7
+     },
+     {
+      "t_8teams": 7.06,
+      "file": "s-point",
+      "on_screen": "last points land",
+      "vol": 0.6
+     }
+    ],
+    "fixed": "4 Dec: its softer clicks now play soft (the level was ignored)."
+   },
+   {
+    "game": "Guess the Map",
+    "component": "components/MapNight.tsx",
+    "when": null,
+    "plays_in": {
+     "two_teams": true,
+     "three_to_eight": true,
+     "tv": true,
+     "no_tv_phone": true,
+     "note": "No TV: plays once on every phone, but only the phone running the game makes sound (lib/sound.ts soundHere); a phone that already saw it (reload) shows it held and silent (sound={!hold}). 2 teams: no scene when the host must decide."
+    },
+    "secs": {
+     "2": 6.25,
+     "8": 6.81
+    },
+    "events": [
+     {
+      "t_2teams": 0.9,
+      "t_8teams": 0.9,
+      "file": "s-soft",
+      "on_screen": "they set off from camp"
+     },
+     {
+      "t_2teams": "1.512, 2.232, 2.952",
+      "t_8teams": "1.512, 2.232, 2.952",
+      "file": "s-click",
+      "on_screen": "mascots hop to stop i, a pin goes in"
+     },
+     {
+      "t_2teams": 3.1,
+      "t_8teams": 3.1,
+      "file": "s-reveal",
+      "on_screen": "compass needle spins to point at the winner",
+      "vol": 0.8
+     },
+     {
+      "t_2teams": 3.8,
+      "t_8teams": 3.8,
+      "file": "s-win",
+      "on_screen": "winner's last stop circled in red ink, gold light"
+     },
+     {
+      "t_2teams": 4,
+      "t_8teams": 4,
+      "file": "c-ooh",
+      "on_screen": "the room as the stop is circled",
+      "vol": 0.7
+     },
+     {
+      "t_2teams": 4.05,
+      "t_8teams": 4.05,
+      "file": "m-happy",
+      "on_screen": "winner's mascot jumps for joy",
+      "vol": 0.7
+     },
+     {
+      "t_2teams": 4.15,
+      "t_8teams": 4.15,
+      "file": "s-thud",
+      "on_screen": "wax seals with the places go on",
+      "vol": 0.6
+     },
+     {
+      "t_2teams": 5.05,
+      "t_8teams": 5.05,
+      "file": "m-ride",
+      "on_screen": "points fly up",
+      "vol": 0.7
+     },
+     {
+      "t_2teams": 5.85,
+      "t_8teams": 5.85,
+      "file": "s-point",
+      "on_screen": "winner's points land",
+      "vol": 0.7
+     },
+     {
+      "t_8teams": 6.41,
+      "file": "s-point",
+      "on_screen": "last points land",
+      "vol": 0.6
+     }
+    ]
+   },
+   {
+    "game": "Closest To Wins",
+    "component": "components/DartsPub.tsx",
+    "when": null,
+    "plays_in": {
+     "two_teams": true,
+     "three_to_eight": true,
+     "tv": true,
+     "no_tv_phone": true,
+     "note": "No TV: plays once on every phone, but only the phone running the game makes sound (lib/sound.ts soundHere); a phone that already saw it (reload) shows it held and silent (sound={!hold}). 2 teams: no scene when the host must decide."
+    },
+    "secs": {
+     "2": 5.6,
+     "8": 6.62
+    },
+    "events": [
+     {
+      "t_2teams": "1.18, 2.28",
+      "t_8teams": "1.18, 1.86, 2.54, 3.22, 3.56",
+      "file": "s-pin",
+      "on_screen": "a dart thunks into the board, the board shakes, slate gets +N and place",
+      "vol": 0.75
+     },
+     {
+      "t_2teams": "1.43",
+      "t_8teams": "3.13, 3.47",
+      "file": "s-clink",
+      "on_screen": "a pint arrives for a top-3 team",
+      "vol": 0.55
+     },
+     {
+      "t_2teams": 2.33,
+      "t_8teams": 3.61,
+      "file": "s-reveal",
+      "on_screen": "BULLSEYE: the bull lights up",
+      "vol": 0.8
+     },
+     {
+      "t_2teams": 2.43,
+      "t_8teams": 3.71,
+      "file": "c-cheer",
+      "on_screen": "the pub cheers",
+      "vol": 0.7
+     },
+     {
+      "t_2teams": 2.58,
+      "t_8teams": 3.86,
+      "file": "s-win",
+      "on_screen": "winner celebrates"
+     },
+     {
+      "t_2teams": 2.78,
+      "t_8teams": 4.06,
+      "file": "s-clink",
+      "on_screen": "winner's pint",
+      "vol": 0.6
+     },
+     {
+      "t_2teams": 4.4,
+      "t_8teams": 4.86,
+      "file": "m-ride",
+      "on_screen": "points fly up",
+      "vol": 0.7
+     },
+     {
+      "t_2teams": 5.2,
+      "t_8teams": 5.66,
+      "file": "s-point",
+      "on_screen": "winner's points land",
+      "vol": 0.7
+     },
+     {
+      "t_8teams": 6.22,
+      "file": "s-point",
+      "on_screen": "last points land",
+      "vol": 0.6
+     }
+    ]
+   },
+   {
+    "game": "What Do You See?",
+    "component": "components/GalleryNight.tsx",
+    "when": null,
+    "plays_in": {
+     "two_teams": true,
+     "three_to_eight": true,
+     "tv": true,
+     "no_tv_phone": true,
+     "note": "No TV: plays once on every phone, but only the phone running the game makes sound (lib/sound.ts soundHere); a phone that already saw it (reload) shows it held and silent (sound={!hold}). 2 teams: no scene when the host must decide."
+    },
+    "secs": {
+     "2": 6,
+     "8": 6.56
+    },
+    "events": [
+     {
+      "t_2teams": "0.70, 1.02, 1.35, 1.68, 2.00, 2.33, 2.65, 2.97",
+      "t_8teams": "0.70, 1.07, 1.44, 1.81, 2.19, 2.56, 2.93",
+      "file": "s-click",
+      "on_screen": "a spotlight clunks on over a picture, numbers count up"
+     },
+     {
+      "t_2teams": 3.75,
+      "t_8teams": 3.75,
+      "file": "s-flashbulbs",
+      "on_screen": "the press: camera flashes",
+      "vol": 0.8
+     },
+     {
+      "t_2teams": 3.85,
+      "t_8teams": 3.85,
+      "file": "s-win",
+      "on_screen": "places on the walls, 1st rosette, winner raises its glass"
+     },
+     {
+      "t_2teams": 3.95,
+      "t_8teams": 3.95,
+      "file": "c-applause",
+      "on_screen": "the applause",
+      "vol": 0.7
+     },
+     {
+      "t_2teams": 4.8,
+      "t_8teams": 4.8,
+      "file": "m-ride",
+      "on_screen": "points fly up",
+      "vol": 0.7
+     },
+     {
+      "t_2teams": 5.6,
+      "t_8teams": 5.6,
+      "file": "s-point",
+      "on_screen": "winner's points land",
+      "vol": 0.7
+     },
+     {
+      "t_8teams": 6.16,
+      "file": "s-point",
+      "on_screen": "last points land",
+      "vol": 0.6
+     }
+    ]
+   },
+   {
+    "game": "Drop the Pin",
+    "component": "components/PinNight.tsx",
+    "when": null,
+    "plays_in": {
+     "two_teams": true,
+     "three_to_eight": true,
+     "tv": true,
+     "no_tv_phone": true,
+     "note": "No TV: plays once on every phone, but only the phone running the game makes sound (lib/sound.ts soundHere); a phone that already saw it (reload) shows it held and silent (sound={!hold}). 2 teams: no scene when the host must decide."
+    },
+    "secs": {
+     "2": 6.05,
+     "8": 7.13
+    },
+    "events": [
+     {
+      "t_2teams": 0.1,
+      "t_8teams": 0.1,
+      "file": "s-lead",
+      "on_screen": "the jump plane comes over the airfield"
+     },
+     {
+      "t_2teams": "0.55, 1.40",
+      "t_8teams": "0.55, 0.97, 1.39, 1.81, 2.02",
+      "file": "m-jump",
+      "on_screen": "a team jumps from the plane",
+      "vol": 0.6
+     },
+     {
+      "t_2teams": "2.85",
+      "t_8teams": "2.75, 3.38, 4.01",
+      "file": "s-thud",
+      "on_screen": "a team lands near the target, +N over its head",
+      "vol": 0.5
+     },
+     {
+      "t_2teams": 3.7,
+      "t_8teams": 4.22,
+      "file": "s-win",
+      "on_screen": "winner lands dead centre, bull lights up"
+     },
+     {
+      "t_2teams": 3.8,
+      "t_8teams": 4.32,
+      "file": "c-cheer",
+      "on_screen": "the crowd cheers",
+      "vol": 0.7
+     },
+     {
+      "t_2teams": 4.25,
+      "t_8teams": 4.77,
+      "file": "s-pin",
+      "on_screen": "a giant map pin drops in beside the bull",
+      "vol": 0.8
+     },
+     {
+      "t_2teams": 4.85,
+      "t_8teams": 5.37,
+      "file": "m-ride",
+      "on_screen": "points fly up",
+      "vol": 0.7
+     },
+     {
+      "t_2teams": 5.65,
+      "t_8teams": 6.17,
+      "file": "s-point",
+      "on_screen": "winner's points land",
+      "vol": 0.7
+     },
+     {
+      "t_8teams": 6.73,
+      "file": "s-point",
+      "on_screen": "last points land",
+      "vol": 0.6
+     }
+    ],
+    "fixed": "4 Dec: the plane's whoosh now plays at 0.6 (the level was ignored)."
+   },
+   {
+    "game": "Battle of the Captains",
+    "component": "components/PirateShip.tsx",
+    "when": null,
+    "plays_in": {
+     "two_teams": true,
+     "three_to_eight": false,
+     "tv": true,
+     "no_tv_phone": true,
+     "note": "2 teams only (the Battle is 2 teams only): TV with a host or without, and no TV. No TV: plays once on every phone, but only the phone running the game makes sound (lib/sound.ts soundHere); a phone that already saw it (reload) shows it held and silent (sound={!hold})."
+    },
+    "secs": {
+     "2": 6.95,
+     "8": null
+    },
+    "events": [
+     {
+      "t_2teams": 0.05,
+      "file": "s-boxing",
+      "on_screen": "the fight begins: ship at sunset, cutlasses drawn",
+      "vol": 0.5
+     },
+     {
+      "t_2teams": "0.70, 1.04, 1.39, 1.73, 2.08, 2.42, 2.77, 3.11, 3.46, 3.80",
+      "file": "(built-in tone: s-clang has no file)",
+      "on_screen": "blades ring and spark; a right call marks its row"
+     },
+     {
+      "t_2teams": "4.294, 4.354",
+      "file": "(built-in tone)",
+      "on_screen": "the sudden-death clash"
+     },
+     {
+      "t_2teams": "4.30 (tb 4.794)",
+      "file": "(built-in tone)",
+      "on_screen": "the winner disarms the other (tied: they cross swords)"
+     },
+     {
+      "t_2teams": "4.45 (tb 4.944)",
+      "file": "s-lead",
+      "on_screen": "the loser's sword spins away"
+     },
+     {
+      "t_2teams": "5.12 (tb 5.614)",
+      "file": "s-pin",
+      "on_screen": "the sword sticks in the mast",
+      "vol": 0.9
+     },
+     {
+      "t_2teams": "5.20 (tb 5.694)",
+      "file": "s-win",
+      "on_screen": "the treasure chest bursts open in gold light"
+     },
+     {
+      "t_2teams": "5.25",
+      "file": "s-chips",
+      "on_screen": "gold in the chest",
+      "vol": 0.7
+     },
+     {
+      "t_2teams": "5.30",
+      "file": "c-cheer",
+      "on_screen": "the crew cheers",
+      "vol": 0.7
+     },
+     {
+      "t_2teams": "5.75 (tb 6.244)",
+      "file": "m-ride",
+      "on_screen": "points fly up out of the chest",
+      "vol": 0.7
+     },
+     {
+      "t_2teams": "6.55 (tb 7.044)",
+      "file": "s-point",
+      "on_screen": "first points land",
+      "vol": 0.7
+     }
+    ],
+    "fixed": "4 Dec: the clash is a real sword clash now (s-clang, one take), not a made tone."
+   },
+   {
+    "game": "Cocktail or Dish",
+    "component": "components/DishBar.tsx",
+    "when": null,
+    "plays_in": {
+     "two_teams": true,
+     "three_to_eight": true,
+     "tv": true,
+     "no_tv_phone": true,
+     "note": "No TV: plays once on every phone, but only the phone running the game makes sound (lib/sound.ts soundHere); a phone that already saw it (reload) shows it held and silent (sound={!hold})."
+    },
+    "secs": {
+     "2": 7.05,
+     "8": 6.95
+    },
+    "events": [
+     {
+      "t_2teams": "0.6, 1.8",
+      "t_8teams": "0.6, 1.8",
+      "file": "s-pour",
+      "on_screen": "the shakers go, a glass a beat"
+     },
+     {
+      "t_2teams": 3.15,
+      "t_8teams": 3.05,
+      "file": "s-win",
+      "on_screen": "the winner: spotlight, cherry, confetti, its mascot comes in"
+     },
+     {
+      "t_2teams": 4.95,
+      "t_8teams": 4.85,
+      "file": "s-point",
+      "on_screen": "winner's points land in the header"
+     }
+    ]
+   }
+  ],
+  "scene_notes": "Times come from each scene's own timing code on a typical case (2 teams: one winner paid; 8 teams: every team paid). The MC never speaks under a scene: its line comes 1.65-1.8 s after. No scene starts, stops or ducks the music."
+ }
 }

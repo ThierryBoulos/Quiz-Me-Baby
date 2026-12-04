@@ -44,10 +44,11 @@ export function sktPlan(k: number) {
   const dealGap = k === 2 ? 0.12 : k <= 4 ? 0.07 : 0.04;
   const at = { deal: 0.08, push: 0.55, settle: 1.0, sweep: 1.35, done: 1.55 };
   const fin = hand(3) + 0.05;          // 5.5: big stacks and small, the props, the light on the biggest winner
-  const fly = fin + 1.0, gap = k > 4 ? 0.08 : 0.1, ride = 0.8;
+  /* (with 5 to 8 teams the points leave a touch sooner and closer: it ran to 8.2 s, over the owner's 8, 4 Dec) */
+  const fly = fin + (k > 4 ? 0.9 : 1.0), gap = k > 4 ? 0.06 : 0.1, ride = 0.8;
   /* n: its place in the order they fly (the biggest winner first) */
   const flyAt = (n: number) => fly + n * gap, land = (n: number) => flyAt(n) + ride;
-  const landed = land(k - 1);          // the last in (7.4 s with 2 teams, 7.9 with 8)
+  const landed = land(k - 1);          // the last in (7.4 s with 2 teams, 7.6 with 8)
   return { R0, RD, hand, dealGap, at, fin, fly, gap, ride, flyAt, land, landed, end: landed + 0.35 };
 }
 export type SktPlan = ReturnType<typeof sktPlan>;

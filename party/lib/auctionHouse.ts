@@ -39,7 +39,9 @@ export function auctionOfTwo(pub: Pub): AuctionHouseData | null {
 
 /* the clock, in seconds from the start */
 export function ahPlan(d: { lots: (0 | 1)[]; places: number[]; award: number[] }) {
-  const n = d.lots.length, t0 = 0.55, gap = n > 2 ? 1.45 : 1.6;
+  /* (8 s at most, the owner's rule for result scenes: with 4 or 5 lots the lots come quicker, each lighting as the one
+     before is carried up; it ran to 8.3 s and 9.8 s, 4 Dec) */
+  const n = d.lots.length, t0 = 0.55, gap = Math.min(n > 2 ? 1.45 : 1.6, 3.85 / Math.max(1, n - 1));
   const lotAt = (i: number) => t0 + i * gap;            // the lot lights up
   const paddleAt = (i: number) => lotAt(i) + 0.28;      // its buyer's paddle goes up (the count on it with it)
   const gavelAt = (i: number) => lotAt(i) + 0.62;       // the gavel comes down: SOLD

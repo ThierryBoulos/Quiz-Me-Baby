@@ -2269,7 +2269,8 @@
      "status": "made"
     }
    ],
-   "picked": "c"
+   "picked": "b",
+   "pickNote": "the owner's pick on the sounds page (3-4 Dec)"
   },
   {
    "id": "s-counter",
@@ -2395,7 +2396,8 @@
      "status": "made"
     }
    ],
-   "picked": "b"
+   "picked": "a",
+   "pickNote": "the owner's pick on the sounds page (3-4 Dec)"
   },
   {
    "id": "s-trumpet",
@@ -2585,7 +2587,8 @@
     }
    ],
    "single": true,
-   "picked": "c"
+   "picked": "b",
+   "pickNote": "the owner's pick on the sounds page (3-4 Dec)"
   },
   {
    "id": "s-balloons",
@@ -2648,7 +2651,8 @@
      ]
     }
    ],
-   "picked": "b"
+   "picked": "a",
+   "pickNote": "the owner's pick on the sounds page (3-4 Dec)"
   },
   {
    "id": "s-lie",
@@ -6324,7 +6328,8 @@
     }
    ],
    "single": true,
-   "picked": "b"
+   "picked": "a",
+   "pickNote": "the owner's pick on the sounds page (3-4 Dec)"
   },
   {
    "id": "s-chips",
@@ -6387,7 +6392,8 @@
      ]
     }
    ],
-   "picked": "c"
+   "picked": "a",
+   "pickNote": "the owner's pick on the sounds page (3-4 Dec)"
   },
   {
    "id": "s-clink",
@@ -6450,7 +6456,8 @@
      ]
     }
    ],
-   "picked": "c"
+   "picked": "a",
+   "pickNote": "the owner's pick on the sounds page (3-4 Dec)"
   },
   {
    "id": "s-lighter",
@@ -6576,7 +6583,8 @@
      ]
     }
    ],
-   "picked": "b"
+   "picked": "a",
+   "pickNote": "the owner's pick on the sounds page (3-4 Dec)"
   },
   {
    "id": "s-flashbulbs",
@@ -6639,7 +6647,8 @@
      ]
     }
    ],
-   "picked": "b"
+   "picked": "a",
+   "pickNote": "the owner's pick on the sounds page (3-4 Dec)"
   },
   {
    "id": "s-can",
@@ -6700,8 +6709,9 @@
     }
    ],
    "single": true,
-   "picked": "c",
-   "why": "c: the clang right on the hit (0.06 s in), then the can clattering away, as asked; a is only the clang (0.1 s), b starts a beat late (picked by Claude, 3 Dec, for the owner to check)"
+   "picked": "a",
+   "why": "c: the clang right on the hit (0.06 s in), then the can clattering away, as asked; a is only the clang (0.1 s), b starts a beat late (picked by Claude, 3 Dec, for the owner to check)",
+   "pickNote": "the owner's pick on the sounds page (3-4 Dec)"
   },
   {
    "id": "s-ricochet",
@@ -6762,8 +6772,9 @@
     }
    ],
    "single": true,
-   "picked": "b",
-   "why": "b: the quickest start (0.04 s) and the brightest whine; a is duller, c longer (picked by Claude, 3 Dec, for the owner to check)"
+   "picked": "a",
+   "why": "b: the quickest start (0.04 s) and the brightest whine; a is duller, c longer (picked by Claude, 3 Dec, for the owner to check)",
+   "pickNote": "the owner's pick on the sounds page (3-4 Dec)"
   },
   {
    "id": "a-western",
@@ -6825,6 +6836,37 @@
    ],
    "picked": "a",
    "why": "a: the steadiest under the scene (within 2 dB start to end, so the loop doesn't jump); b is louder and busier, c dips at its end (picked by Claude, 3 Dec, for the owner to check)"
+  },
+  {
+   "id": "s-clang",
+   "name": "Swords clash",
+   "when": "Battle of the Captains' result, the pirate-ship sword fight: each time the two captains' swords meet (components/PirateShip.tsx).",
+   "group": "Result scenes",
+   "kind": "effect",
+   "replaces": "the built-in tone (no file until 4 Dec)",
+   "seconds": 0.6,
+   "single": true,
+   "options": [
+    {
+     "k": "a",
+     "make": "Two steel cutlasses clash once in a sword fight on a wooden ship deck, a bright metallic clang with a short ringing tail, about 0.5 seconds",
+     "file": "party/public/sounds/s-clang.a.mp3",
+     "status": "made",
+     "versions": [
+      {
+       "v": 1,
+       "at": "2026-12-04 12:39",
+       "make": "Two steel cutlasses clash once in a sword fight on a wooden ship deck, a bright metallic clang with a short ringing tail, about 0.5 seconds",
+       "model": "eleven_text_to_sound_v3",
+       "plan": "Starter",
+       "seconds": 0.5,
+       "credits": 6
+      }
+     ]
+    }
+   ],
+   "picked": "a",
+   "pickNote": "one take (working lean, 3 Dec): in the game until the owner says otherwise"
   }
  ]
 }

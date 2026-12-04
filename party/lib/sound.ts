@@ -65,14 +65,18 @@ export const hush = (ids: string[], ms: number) => { const until = Date.now() + 
 type FOpt = { rate?: number; offset?: number; force?: boolean; vol?: number };   // (vol: a moment playing several at once, a little quieter)
 /* play the owner's pick for this sound, at (seconds from now): true when it has one (played, or being fetched), so the
    built-in tone stays quiet; false when nothing is picked (the tone plays) */
+/* a level asked for by playSound (a result scene's softer click or whoosh, 4 Dec): the built-in sounds took no level and
+   played full; it holds for the one call (the file, or the notes the sound is made of) */
+let scale = 1;
 function pick(id: string, at = 0, o: FOpt = {}): boolean {
   if (!SFX[id]) return false;
+  const vol = (o.vol ?? 1) * scale;
   if (!o.force && (hushed[id] || 0) > Date.now() + at * 1000) return true;
   if (!ctx || !bus || !on || !here) return true;
   const go = (b: AudioBuffer | null, late = 0) => {
     if (!b || !ctx || !bus || !on || !here) return;
     const src = ctx.createBufferSource(), g = ctx.createGain(); src.buffer = b; if (o.rate) src.playbackRate.value = o.rate;
-    g.gain.value = SFX[id].g * (o.vol ?? 1); src.connect(g); g.connect(bus);
+    g.gain.value = SFX[id].g * vol; src.connect(g); g.connect(bus);
     const off = (o.offset || 0) + Math.max(0, late - at);
     if (off >= b.duration) return;
     src.start(ctx.currentTime + Math.max(0, at - late), off);
@@ -92,7 +96,7 @@ function note(freq: number, at: number, dur: number, opt: Opt = {}) {
   const o = ctx.createOscillator(), g = ctx.createGain();
   o.type = opt.type || "sine"; o.frequency.setValueAtTime(freq, t);
   if (opt.to) o.frequency.exponentialRampToValueAtTime(opt.to, t + (opt.glide || dur * 0.5));   // a pitch that slides (a bubble)
-  const peak = opt.gain == null ? 0.16 : opt.gain;
+  const peak = (opt.gain == null ? 0.16 : opt.gain) * scale;
   g.gain.setValueAtTime(0.0001, t);
   g.gain.exponentialRampToValueAtTime(peak, t + (opt.att || 0.035));
   g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
@@ -112,8 +116,8 @@ function noise(at: number, dur: number, opt: NOpt = {}) {
   if (opt.f1) f.frequency.exponentialRampToValueAtTime(opt.f1, t + dur);
   const g = ctx.createGain();
   g.gain.setValueAtTime(0.0001, t);
-  g.gain.exponentialRampToValueAtTime(opt.gain || 0.2, t + (opt.att || dur * 0.6));
-  if (opt.hold) g.gain.setValueAtTime(opt.gain || 0.2, t + opt.hold);                              // held, then let go
+  g.gain.exponentialRampToValueAtTime((opt.gain || 0.2) * scale, t + (opt.att || dur * 0.6));
+  if (opt.hold) g.gain.setValueAtTime((opt.gain || 0.2) * scale, t + opt.hold);                              // held, then let go
   g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
   src.connect(f); f.connect(g); g.connect(out || master);
   src.start(t); src.stop(t + dur + 0.05);
@@ -265,7 +269,7 @@ const PICKED = { open: "s-open", spotlight: "s-spotlight", nobody: "s-nobody", e
   /* (Guess the Map's result, the expedition map, 4 Dec: components/MapNight.tsx; the room as the winner's stop is circled) */
   ooh: "c-ooh" } as const;
 export type Picked = keyof typeof PICKED;
-export const playSound = (n: SoundName, at = 0, vol = 1) => { try { if (n in PICKED) { Snd.resume(); pick(PICKED[n as Picked], at, { vol }); } else (Snd[n as Exclude<SoundName, Picked>] as (a?: number) => void)(at || undefined); } catch { /* no audio */ } };
+export const playSound = (n: SoundName, at = 0, vol = 1) => { try { if (n in PICKED) { Snd.resume(); pick(PICKED[n as Picked], at, { vol }); } else { scale = Math.max(0.0002, vol); try { (Snd[n as Exclude<SoundName, Picked>] as (a?: number) => void)(at || undefined); } finally { scale = 1; } } } catch { /* no audio */ } };
 /* THE NIGHT'S FIRST TITLE (2 Dec): the kick-off show says the night has started; the first game's opening then plays the
    show's opening sting (s-open, the owner's pick: "right before the MC line welcoming the game, overlapping by
    milliseconds") in place of its title sound, and the welcome comes as it ends (components/McVoice.tsx) */

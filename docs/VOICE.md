@@ -31,6 +31,10 @@ made once, saved as a sound file, and the game plays the file.
 - `from`: Imad's (kept word for word or cut down) or new; `batch`: the day it's made; `status`: to review, made,
   approved.
 
+Deleted lines (the owner, 4 Dec: hook-line-and-sinker, beep, buzz-scream-your-answer-out-loud) stay in the file's
+`deleted` list with status "deleted"; their sound files move to `party/public/voice/mc-deleted/`, out of the game.
+Where each line plays, and how often: `party/data/voice/soundmap.json` ("plan"), docs/SOUND-MAP.md.
+
 Rules (the owner, 1 Dec): no doubled letters to stretch a word (Google reads "Welcomeeee" as "Welcome-y"): say it in the
 description instead. Lines that need a team name come last.
 

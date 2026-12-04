@@ -21,6 +21,8 @@ TARGET.update({"a-western": -38, "s-can": -31, "s-ricochet": -32})
 TARGET.update({"a-studio": -38, "s-counter": -31, "s-cannon": -28})
 # (Majority Rules' election night, 3 Dec: the count hall a bed under it all; a ballot bundle small, the balloons light)
 TARGET.update({"a-count": -38, "s-thud": -31, "s-balloons": -29})
+# (Battle of the Captains' pirate ship, 4 Dec: the swords' clash, several in a row, kept small)
+TARGET.update({"s-clang": -30})
 DEFAULT = -26
 
 FULL_PEAK = {"s-coin", "s-point"}

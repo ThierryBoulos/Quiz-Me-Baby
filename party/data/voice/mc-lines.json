@@ -1774,10 +1774,16 @@
      "v": 3,
      "at": "2026-12-03 08:18",
      "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Bright and upbeat, quick, keeping the show moving, a smile in the voice. Say it as a quick, natural game title, one breath, no odd stress on any word. (the owner, 2 Dec: \"weird one... fix it\"): What Do You See?",
+     "file": "mc-what-do-you-see.v3.mp3"
+    },
+    {
+     "v": 4,
+     "at": "2026-12-04 12:30",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Bright and upbeat, quick, keeping the show moving, a smile in the voice. Smooth and flowing: all four words joined in one quick breath, like a single word, no gap or pause between them, no stress on any one word. (the owner, 4 Dec: \"too broken down, make it flow\"): What Do You See?",
      "file": "mc-what-do-you-see.mp3"
     }
    ],
-   "also": "Say it as a quick, natural game title, one breath, no odd stress on any word. (the owner, 2 Dec: \"weird one... fix it\")"
+   "also": "Smooth and flowing: all four words joined in one quick breath, like a single word, no gap or pause between them, no stress on any one word. (the owner, 4 Dec: \"too broken down, make it flow\")"
   },
   {
    "n": 84,
@@ -2032,7 +2038,7 @@
    "id": "mc-the-losers-pick",
    "line": "Losers, pick your next game!",
    "when": "The The losers pick opens, as its curtains part.",
-   "style": "Teasing",
+   "style": "Upbeat",
    "from": "the game's title",
    "batch": "2 (2 Dec)",
    "needsName": false,
@@ -2049,10 +2055,23 @@
      "v": 2,
      "at": "2026-12-03 08:19",
      "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Smug and teasing, a cheeky grin, roasting someone in the audience, playful, not angry. Normal excitement, cheeky and quick. (the owner, 2 Dec: \"Losers, pick your next game!\"): Losers, pick your next game!",
-     "file": "mc-the-losers-pick.mp3"
+     "file": "mc-the-losers-pick.v2.mp3"
+    },
+    {
+     "v": 3,
+     "at": "2026-12-04 12:30",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Bright and upbeat, quick, keeping the show moving, a smile in the voice. Fast. Say \"Losers\" flat and unexcited, a little dismissive; then \"pick your next game!\" bright and excited, straight after. (the owner, 4 Dec): Losers, pick your next game!",
+     "file": "mc-the-losers-pick.v3.mp3"
+    },
+    {
+     "v": 4,
+     "at": "2026-12-04 12:31",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Bright and upbeat, quick, keeping the show moving, a smile in the voice. Fast, under three seconds. Say \"Losers\" flat and unexcited, a little dismissive; then \"pick your next game!\" bright and excited, straight after. Say only these words. (the owner, 4 Dec): Losers, pick your next game!",
+     "file": "mc-the-losers-pick.mp3",
+     "edit": "the 1.9 s pause after \"Losers\" cut to 0.2 s (4 Dec)"
     }
    ],
-   "also": "Normal excitement, cheeky and quick. (the owner, 2 Dec: \"Losers, pick your next game!\")"
+   "also": "Fast, under three seconds. Say \"Losers\" flat and unexcited, a little dismissive; then \"pick your next game!\" bright and excited, straight after. Say only these words. (the owner, 4 Dec)"
   },
   {
    "n": 96,
@@ -2276,10 +2295,16 @@
      "v": 2,
      "at": "2026-12-03 08:19",
      "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels. Say \"Place your bids!\" quick and short, no stretching. (the owner, 2 Dec): How many can you name? Place your bids!",
+     "file": "mc-how-many-can-you-name-place-your-bids.v2.mp3"
+    },
+    {
+     "v": 3,
+     "at": "2026-12-04 12:30",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels. Say \"How many can you name?\" fast and punchy, no stretching; then \"Place your bids!\" quick and short. (the owner, 4 Dec: the first part faster; \"Place your bids\" is perfect): How many can you name? Place your bids!",
      "file": "mc-how-many-can-you-name-place-your-bids.mp3"
     }
    ],
-   "also": "Say \"Place your bids!\" quick and short, no stretching. (the owner, 2 Dec)"
+   "also": "Say \"How many can you name?\" fast and punchy, no stretching; then \"Place your bids!\" quick and short. (the owner, 4 Dec: the first part faster; \"Place your bids\" is perfect)"
   },
   {
    "n": 107,
@@ -3776,7 +3801,7 @@
    "id": "mc-round-eighteen",
    "line": "Round eighteen!",
    "when": "Round 18 opens (a night has up to 14 rounds; 15 to 24 are spares).",
-   "style": "Hype",
+   "style": "Upbeat",
    "from": "new",
    "batch": "3 (3 Dec), with the team names",
    "needsName": false,
@@ -3787,9 +3812,22 @@
      "v": 1,
      "at": "2026-12-03 08:21",
      "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels.: Round eighteen!",
+     "file": "mc-round-eighteen.v1.mp3"
+    },
+    {
+     "v": 2,
+     "at": "2026-12-04 12:30",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels. Short and punchy, quick, like \"Round ten!\": no stretching, no long vowels. (the owner, 4 Dec: too long): Round eighteen!",
+     "file": "mc-round-eighteen.v2.mp3"
+    },
+    {
+     "v": 3,
+     "at": "2026-12-04 12:32",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Bright and upbeat, quick, keeping the show moving, a smile in the voice. Say only these words, nothing else, fast and punchy, under two seconds: no stretching, no long vowels. (the owner, 4 Dec: too long): Round eighteen!",
      "file": "mc-round-eighteen.mp3"
     }
-   ]
+   ],
+   "also": "Say only these words, nothing else, fast and punchy, under two seconds: no stretching, no long vowels. (the owner, 4 Dec: too long)"
   },
   {
    "n": 179,
@@ -3807,9 +3845,16 @@
      "v": 1,
      "at": "2026-12-03 08:21",
      "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels.: Round nineteen!",
+     "file": "mc-round-nineteen.v1.mp3"
+    },
+    {
+     "v": 2,
+     "at": "2026-12-04 12:30",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels. Short and punchy, quick, like \"Round ten!\": no stretching, no long vowels. (the owner, 4 Dec: too long): Round nineteen!",
      "file": "mc-round-nineteen.mp3"
     }
-   ]
+   ],
+   "also": "Short and punchy, quick, like \"Round ten!\": no stretching, no long vowels. (the owner, 4 Dec: too long)"
   },
   {
    "n": 180,
@@ -3856,7 +3901,7 @@
    "id": "mc-round-twenty-two",
    "line": "Round twenty-two!",
    "when": "Round 22 opens (a night has up to 14 rounds; 15 to 24 are spares).",
-   "style": "Hype",
+   "style": "Upbeat",
    "from": "new",
    "batch": "3 (3 Dec), with the team names",
    "needsName": false,
@@ -3867,9 +3912,22 @@
      "v": 1,
      "at": "2026-12-03 08:22",
      "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels.: Round twenty-two!",
+     "file": "mc-round-twenty-two.v1.mp3"
+    },
+    {
+     "v": 2,
+     "at": "2026-12-04 12:31",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels. Short and punchy, quick, like \"Round ten!\": no stretching, no long vowels. (the owner, 4 Dec: too long): Round twenty-two!",
+     "file": "mc-round-twenty-two.v2.mp3"
+    },
+    {
+     "v": 3,
+     "at": "2026-12-04 12:32",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Bright and upbeat, quick, keeping the show moving, a smile in the voice. Say only these words, nothing else, fast and punchy, under two seconds: no stretching, no long vowels. (the owner, 4 Dec: too long): Round twenty-two!",
      "file": "mc-round-twenty-two.mp3"
     }
-   ]
+   ],
+   "also": "Say only these words, nothing else, fast and punchy, under two seconds: no stretching, no long vowels. (the owner, 4 Dec: too long)"
   },
   {
    "n": 183,
@@ -3887,16 +3945,23 @@
      "v": 1,
      "at": "2026-12-03 08:22",
      "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels.: Round twenty-three!",
+     "file": "mc-round-twenty-three.v1.mp3"
+    },
+    {
+     "v": 2,
+     "at": "2026-12-04 12:31",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels. Short and punchy, quick, like \"Round ten!\": no stretching, no long vowels. (the owner, 4 Dec: too long): Round twenty-three!",
      "file": "mc-round-twenty-three.mp3"
     }
-   ]
+   ],
+   "also": "Short and punchy, quick, like \"Round ten!\": no stretching, no long vowels. (the owner, 4 Dec: too long)"
   },
   {
    "n": 184,
    "id": "mc-round-twenty-four",
    "line": "Round twenty-four!",
    "when": "Round 24 opens (a night has up to 14 rounds; 15 to 24 are spares).",
-   "style": "Hype",
+   "style": "Upbeat",
    "from": "new",
    "batch": "3 (3 Dec), with the team names",
    "needsName": false,
@@ -3907,9 +3972,22 @@
      "v": 1,
      "at": "2026-12-03 08:22",
      "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels.: Round twenty-four!",
+     "file": "mc-round-twenty-four.v1.mp3"
+    },
+    {
+     "v": 2,
+     "at": "2026-12-04 12:31",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels. Short and punchy, quick, like \"Round ten!\": no stretching, no long vowels. (the owner, 4 Dec: too long): Round twenty-four!",
+     "file": "mc-round-twenty-four.v2.mp3"
+    },
+    {
+     "v": 3,
+     "at": "2026-12-04 12:32",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Bright and upbeat, quick, keeping the show moving, a smile in the voice. Say only these words, nothing else, fast and punchy, under two seconds: no stretching, no long vowels. (the owner, 4 Dec: too long): Round twenty-four!",
      "file": "mc-round-twenty-four.mp3"
     }
-   ]
+   ],
+   "also": "Say only these words, nothing else, fast and punchy, under two seconds: no stretching, no long vowels. (the owner, 4 Dec: too long)"
   },
   {
    "n": 185,
@@ -4376,47 +4454,6 @@
    ]
   },
   {
-   "n": 211,
-   "id": "mc-buzz-scream-your-answer-out-loud",
-   "line": "Buzz! Scream your answer out loud!",
-   "when": "A buzzer game: a team buzzes (instead of \"Buzz!\", one of two).",
-   "style": "Hype",
-   "from": "your words",
-   "batch": "3 (3 Dec), with the team names",
-   "needsName": false,
-   "file": "party/public/voice/mc/mc-buzz-scream-your-answer-out-loud.mp3",
-   "status": "made",
-   "versions": [
-    {
-     "v": 1,
-     "at": "2026-12-03 08:25",
-     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels.: Buzz! Scream your answer out loud!",
-     "file": "mc-buzz-scream-your-answer-out-loud.mp3"
-    }
-   ]
-  },
-  {
-   "n": 212,
-   "id": "mc-beep",
-   "line": "Beep!",
-   "when": "A buzzer game: a team buzzes, now and then.",
-   "style": "Hype",
-   "also": "Stretch the 'ee' long, like a buzzer.",
-   "from": "your words",
-   "batch": "3 (3 Dec), with the team names",
-   "needsName": false,
-   "file": "party/public/voice/mc/mc-beep.mp3",
-   "status": "made",
-   "versions": [
-    {
-     "v": 1,
-     "at": "2026-12-03 08:25",
-     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels. Stretch the 'ee' long, like a buzzer.: Beep!",
-     "file": "mc-beep.mp3"
-    }
-   ]
-  },
-  {
    "n": 213,
    "id": "mc-bamboozled",
    "line": "Bamboozled!",
@@ -4433,26 +4470,6 @@
      "at": "2026-12-03 08:25",
      "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Smug and teasing, a cheeky grin, roasting someone in the audience, playful, not angry.: Bamboozled!",
      "file": "mc-bamboozled.mp3"
-    }
-   ]
-  },
-  {
-   "n": 214,
-   "id": "mc-hook-line-and-sinker",
-   "line": "Hook, line and sinker!",
-   "when": "Fool Me Twice: a team fell for a lie (one of eight).",
-   "style": "Teasing",
-   "from": "new",
-   "batch": "3 (3 Dec), with the team names",
-   "needsName": false,
-   "file": "party/public/voice/mc/mc-hook-line-and-sinker.mp3",
-   "status": "made",
-   "versions": [
-    {
-     "v": 1,
-     "at": "2026-12-03 08:25",
-     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Smug and teasing, a cheeky grin, roasting someone in the audience, playful, not angry.: Hook, line and sinker!",
-     "file": "mc-hook-line-and-sinker.mp3"
     }
    ]
   },
@@ -4580,7 +4597,7 @@
    "n": 221,
    "id": "mc-most-of-you-agreed-congratulations-on-be",
    "line": "Most of you agreed. Congratulations on being normal.",
-   "when": "Majority Rules: the right answer lights up (one of five).",
+   "when": "Majority Rules: only when the answer most teams chose was the right one (one of five). (the owner, 4 Dec)",
    "style": "Teasing",
    "from": "new",
    "batch": "3 (3 Dec), with the team names",
@@ -4621,7 +4638,7 @@
    "id": "mc-majority-wins-democracy",
    "line": "Majority wins! Democracy!",
    "when": "Majority Rules: the right answer lights up (one of five).",
-   "style": "Hype",
+   "style": "Upbeat",
    "from": "new",
    "batch": "3 (3 Dec), with the team names",
    "needsName": false,
@@ -4632,9 +4649,16 @@
      "v": 1,
      "at": "2026-12-03 08:26",
      "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels.: Majority wins! Democracy!",
+     "file": "mc-majority-wins-democracy.v1.mp3"
+    },
+    {
+     "v": 2,
+     "at": "2026-12-04 12:31",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Bright and upbeat, quick, keeping the show moving, a smile in the voice. Say only these four words and nothing else, excited. (the owner, 4 Dec: the description was read out): Majority wins! Democracy!",
      "file": "mc-majority-wins-democracy.mp3"
     }
-   ]
+   ],
+   "also": "Say only these four words and nothing else, excited. (the owner, 4 Dec: the description was read out)"
   },
   {
    "n": 224,
@@ -4642,7 +4666,7 @@
    "line": "You must have been there… cheeky.",
    "when": "Drop the Pin: a pin very close to the place (one of the very-close lines).",
    "style": "Teasing",
-   "also": "A knowing pause before 'cheeky'.",
+   "also": "Say it quickly: \"cheeky\" comes straight after, no pause. (the owner, 4 Dec: too long)",
    "from": "your words",
    "batch": "3 (3 Dec), with the team names",
    "needsName": false,
@@ -4653,6 +4677,12 @@
      "v": 1,
      "at": "2026-12-03 08:26",
      "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Smug and teasing, a cheeky grin, roasting someone in the audience, playful, not angry. A knowing pause before 'cheeky'.: You must have been there… cheeky.",
+     "file": "mc-you-must-have-been-there-cheeky.v1.mp3"
+    },
+    {
+     "v": 2,
+     "at": "2026-12-04 12:31",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Smug and teasing, a cheeky grin, roasting someone in the audience, playful, not angry. Say it quickly: \"cheeky\" comes straight after, no pause. (the owner, 4 Dec: too long): You must have been there… cheeky.",
      "file": "mc-you-must-have-been-there-cheeky.mp3"
     }
    ]
@@ -4745,7 +4775,7 @@
    "line": "I just saw random colours on a map… well done!",
    "when": "Guess the Map: guessed right.",
    "style": "Teasing",
-   "also": "A pause before 'well done'.",
+   "also": "Say the whole line quickly in one go: no pause before \"well done\", it follows at once. (the owner, 4 Dec: too long)",
    "from": "your words",
    "batch": "3 (3 Dec), with the team names",
    "needsName": false,
@@ -4756,6 +4786,12 @@
      "v": 1,
      "at": "2026-12-03 08:27",
      "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Smug and teasing, a cheeky grin, roasting someone in the audience, playful, not angry. A pause before 'well done'.: I just saw random colours on a map… well done!",
+     "file": "mc-i-just-saw-random-colours-on-a-map-well.v1.mp3"
+    },
+    {
+     "v": 2,
+     "at": "2026-12-04 12:31",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Smug and teasing, a cheeky grin, roasting someone in the audience, playful, not angry. Say the whole line quickly in one go: no pause before \"well done\", it follows at once. (the owner, 4 Dec: too long): I just saw random colours on a map… well done!",
      "file": "mc-i-just-saw-random-colours-on-a-map-well.mp3"
     }
    ]
@@ -4924,6 +4960,72 @@
      "file": "mc-okay-we-can-now-call-this-a-massacre-som.mp3"
     }
    ]
+  }
+ ],
+ "deleted": [
+  {
+   "n": 211,
+   "id": "mc-buzz-scream-your-answer-out-loud",
+   "line": "Buzz! Scream your answer out loud!",
+   "when": "A buzzer game: a team buzzes (instead of \"Buzz!\", one of two).",
+   "style": "Hype",
+   "from": "your words",
+   "batch": "3 (3 Dec), with the team names",
+   "needsName": false,
+   "file": "party/public/voice/mc/mc-buzz-scream-your-answer-out-loud.mp3",
+   "status": "deleted",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-03 08:25",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels.: Buzz! Scream your answer out loud!",
+     "file": "mc-buzz-scream-your-answer-out-loud.mp3"
+    }
+   ],
+   "deleted": "the owner, 4 Dec"
+  },
+  {
+   "n": 212,
+   "id": "mc-beep",
+   "line": "Beep!",
+   "when": "A buzzer game: a team buzzes, now and then.",
+   "style": "Hype",
+   "also": "Stretch the 'ee' long, like a buzzer.",
+   "from": "your words",
+   "batch": "3 (3 Dec), with the team names",
+   "needsName": false,
+   "file": "party/public/voice/mc/mc-beep.mp3",
+   "status": "deleted",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-03 08:25",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Huge excitement, shouting to a cheering studio audience, a big smile in the voice, stretching the long vowels. Stretch the 'ee' long, like a buzzer.: Beep!",
+     "file": "mc-beep.mp3"
+    }
+   ],
+   "deleted": "the owner, 4 Dec"
+  },
+  {
+   "n": 214,
+   "id": "mc-hook-line-and-sinker",
+   "line": "Hook, line and sinker!",
+   "when": "Fool Me Twice: a team fell for a lie (one of eight).",
+   "style": "Teasing",
+   "from": "new",
+   "batch": "3 (3 Dec), with the team names",
+   "needsName": false,
+   "file": "party/public/voice/mc/mc-hook-line-and-sinker.mp3",
+   "status": "deleted",
+   "versions": [
+    {
+     "v": 1,
+     "at": "2026-12-03 08:25",
+     "prompt": "Say this as a male American TV game show host with a deep, warm, welcoming voice. Smug and teasing, a cheeky grin, roasting someone in the audience, playful, not angry.: Hook, line and sinker!",
+     "file": "mc-hook-line-and-sinker.mp3"
+    }
+   ],
+   "deleted": "the owner, 4 Dec"
   }
  ]
 }
